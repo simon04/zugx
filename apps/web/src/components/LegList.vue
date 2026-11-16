@@ -36,17 +36,24 @@ const isChangeWalk = (i: number) => {
 };
 
 /**
- * the change before leg i from the train before it (none if one walks to another station):
- * minutes, and how many the station needs between the two platforms
+ * the change before leg i from the train before it: minutes, and how many it needs, between the two
+ * platforms or for the walk to another station
  */
 const changes = computed(() =>
   props.journey.legs.map((cur, i, legs) => {
-    const prev = legs[isChangeWalk(i - 1) ? i - 2 : i - 1];
-    if (cur.kind !== "journey" || prev?.kind !== "journey") return undefined;
+    const before = legs.slice(0, i);
+    const prev = before.findLast((l) => l.kind === "journey");
+    if (cur.kind !== "journey" || !prev) return undefined;
     const min = Math.round(
       (ms(cur.dep.actual ?? cur.dep.planned) - ms(prev.arr.actual ?? prev.arr.planned)) / 60_000,
     );
-    const needed = neededChange(prev, cur);
+    const walk = before
+      .slice(before.lastIndexOf(prev) + 1)
+      .reduce((n, l) => n + (l.duration ?? 0), 0);
+    const needed =
+      prev.destination.id === cur.origin.id
+        ? neededChange(prev, cur)
+        : walk || neededChange(prev, cur);
     return { min, needed, tight: min < needed, broken: min < 0 };
   }),
 );
