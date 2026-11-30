@@ -863,7 +863,16 @@ function pathMetres(feed: Feed, trip: Trip, i: number, j: number): number {
   return km * 1000;
 }
 
-export function corridorStations(feed: Feed, def: CorridorDef, names?: Map<string, string>) {
+export function corridorStations(
+  feed: Feed,
+  def: CorridorDef,
+  names?: Map<string, string>,
+  /**
+   * trains of the whole year, for segments without a train on the reference day (a closure,
+   * e.g. Finnentrop – Siegen on 2026-11-24): their stations from these
+   */
+  fallback?: Feed,
+) {
   const anchorIdx = new Map(def.anchors.map((a, i) => [a, i]));
   // station → list of relative positions (0..1) within anchor segment k
   const between = new Map<string, { k: number; f: number[] }>();
@@ -882,21 +891,31 @@ export function corridorStations(feed: Feed, def: CorridorDef, names?: Map<strin
   }
   const hops: Hop[] = [];
   const byPath = new Set((def.detourByPath ?? []).map((a) => def.anchors.indexOf(a)));
-  for (const trip of feed.trips) {
-    const idx = trip.stops.map((s) => anchorIdx.get(s.st));
-    for (let i = 0; i < trip.stops.length; i++) {
-      const ai = idx[i];
-      if (ai === undefined) continue;
-      // next anchor stop of this trip
-      let j = i + 1;
-      while (j < trip.stops.length && idx[j] === undefined) j++;
-      const aj = idx[j];
-      if (aj === undefined || Math.abs(aj - ai) !== 1) continue;
-      const span = trip.stops[j]!.dist - trip.stops[i]!.dist;
-      const k = Math.min(ai, aj);
-      const len = Number.isFinite(span) || !byPath.has(k) ? span : pathMetres(feed, trip, i, j);
-      hops.push({ trip, i, j, k, forward: aj > ai, span, len });
+  const collect = (from: Feed, only?: Set<number>) => {
+    for (const trip of from.trips) {
+      const idx = trip.stops.map((s) => anchorIdx.get(s.st));
+      for (let i = 0; i < trip.stops.length; i++) {
+        const ai = idx[i];
+        if (ai === undefined) continue;
+        // next anchor stop of this trip
+        let j = i + 1;
+        while (j < trip.stops.length && idx[j] === undefined) j++;
+        const aj = idx[j];
+        if (aj === undefined || Math.abs(aj - ai) !== 1) continue;
+        const span = trip.stops[j]!.dist - trip.stops[i]!.dist;
+        const k = Math.min(ai, aj);
+        if (only && !only.has(k)) continue;
+        const len = Number.isFinite(span) || !byPath.has(k) ? span : pathMetres(from, trip, i, j);
+        hops.push({ trip, i, j, k, forward: aj > ai, span, len });
+      }
     }
+  };
+  collect(feed);
+  if (fallback) {
+    const empty = new Set(
+      def.anchors.slice(1).flatMap((_, k) => (hops.some((h) => h.k === k) ? [] : [k])),
+    );
+    if (empty.size) collect(fallback, empty);
   }
   // the corridor follows the shortest route between anchors: hops more than
   // `detour` longer than the shortest one took a parallel line (see detourByPath without track
@@ -1271,7 +1290,7 @@ export function buildCorridor(
   /** the railway line (VzG id) a trip runs on between two positions of its shape (metres) */
   lineOf?: (trip: Trip, fromM: number, toM: number) => string | undefined,
 ): Corridor {
-  const stations = corridorStations(feed, def, names);
+  const stations = corridorStations(feed, def, names, year?.feed);
   const idx = new Map(stations.map((s, i) => [s.id, i]));
   const onLine = shapes ? shapeOnLine(year?.feed ?? feed, stations, shapes) : undefined;
   const withPassing = shapes
