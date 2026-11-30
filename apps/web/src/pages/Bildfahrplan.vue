@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // Bildfahrplan (time–distance diagram) for a corridor: x = km, y = time (downwards).
+import { decodeCorridor, type CorridorFile } from "@zugx/netz/format";
 import { addDays, daysBetween, viennaDate, viennaMinutes, viennaNow } from "../lib/format.ts";
 import {
   useDebounceFn,
@@ -94,7 +95,7 @@ type CorridorRef = Pick<CorridorIndexEntry, "id" | "name" | "oebb" | "lines"> &
 
 // the sheets of all countries (packages/netz/data/corridors, data/<country>/corridors; ids are
 // unique: "101", "si-10"), one index per country
-const files = import.meta.glob<{ default: Corridor }>(
+const files = import.meta.glob<{ default: Corridor | CorridorFile }>(
   "../../../../packages/netz/data/**/corridors/*.toml",
 );
 const indexFiles = Object.entries(
@@ -359,7 +360,7 @@ watch(
     const loader = Object.entries(files).find(([p]) => p.endsWith(`/${c}.toml`))?.[1];
     if (!loader) return;
     loading.value = true;
-    data.value = (await loader()).default;
+    data.value = decodeCorridor((await loader()).default);
     loading.value = false;
   },
   { immediate: true },

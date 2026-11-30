@@ -19,6 +19,7 @@ import {
   type StopTime,
   type Trip,
 } from "./gtfs.ts";
+import { encodeCorridor } from "./format.ts";
 import type { Corridor, CorridorStation, CorridorTrain } from "./types.ts";
 
 export interface CorridorDef {
@@ -1356,6 +1357,7 @@ export function buildCorridor(
 }
 
 /** TOML text of a corridor: one station / train per line. */
+/** a sheet's file (compact layout, format 2: ./format.ts) */
 export function corridorToml(c: Corridor): string {
-  return toToml(c);
+  return toToml(encodeCorridor(c));
 }

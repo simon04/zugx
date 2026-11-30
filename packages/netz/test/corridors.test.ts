@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { fromToml } from "@zugx/toml";
+import { decodeCorridor, type CorridorFile } from "../src/format.ts";
 import {
   buildCorridor,
   corridorToml,
@@ -114,9 +115,10 @@ describe("buildCorridor", () => {
     const c = buildCorridor(f, def, "2026-03-10", "test");
     // sorted by first departure: 360, 400, 420, 511
     expect(c.trains.map((t) => t.nr)).toEqual(["1", "2", "3", "77"]);
+    // the file (compact format 2) reads back as the sheet, one train row per line
     const toml = corridorToml(c);
-    expect(fromToml(toml)).toEqual(c);
-    expect(toml.split("\n").filter((l) => l.startsWith("  { cat = "))).toHaveLength(4);
+    expect(decodeCorridor(fromToml<CorridorFile>(toml))).toEqual(c);
+    expect(toml.split("\n").filter((l) => /^ {2}\["/.test(l))).toHaveLength(4);
   });
 });
 

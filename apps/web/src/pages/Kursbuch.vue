@@ -3,6 +3,7 @@
 // timetable sheet (ÖBB Fahrplanbild number, from 100 on) in the Kursbuch layout — both directions,
 // pages of a fixed number of train columns, A4 portrait with page numbers. Print from the browser
 // ("PDF") or headless: `vp run kursbuch:pdf`. ?d=YYYY-MM-DD, ?von=100&bis=199, ?cols=12.
+import { decodeCorridor, type CorridorFile } from "@zugx/netz/format";
 import type { Corridor, CorridorIndex, CorridorTrain } from "@zugx/netz";
 import { computed, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -16,7 +17,7 @@ import { compareSheetNumbers, sheetGroup, sheetNumber } from "../lib/sheets.ts";
 const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
-const ALL = import.meta.glob<{ default: Corridor }>(
+const ALL = import.meta.glob<{ default: Corridor | CorridorFile }>(
   "../../../../packages/netz/data/**/corridors/*.toml",
 );
 /** the selected country's sheets (navbar) */
@@ -128,7 +129,7 @@ watch(
       while (next < list.length) {
         const i = next++;
         const f = Object.entries(files.value).find(([p]) => p.endsWith(`/${list[i]!.file}`))?.[1];
-        out[i] = f ? (await f()).default : undefined;
+        out[i] = f ? decodeCorridor((await f()).default) : undefined;
         if (my === run) loading.value--;
       }
     };
