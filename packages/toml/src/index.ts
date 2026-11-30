@@ -7,6 +7,7 @@
  * Layout (keeps one record per line, like the JSON files had, so data diffs stay reviewable):
  * - records without nested tables (and short ones with only flat nested tables) are written
  *   inline, `{ id = "…", … }`, one per line inside a multi-line array or as `key = { … }`;
+ * - arrays of rows with text (`["RJ", "820", …]`) likewise one row per line;
  * - everything else becomes `[table]` / `[[array.of.tables]]` sections.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -67,6 +68,15 @@ function table(o: Obj, path: string[], out: string[]) {
           `${key(k)} = [\n${v.map((x, i) => `  ${inline(x, `${here}[${i}]`)},`).join("\n")}\n]`,
         );
       else subArrays.push([k, v]);
+    } else if (
+      Array.isArray(v) &&
+      v.length > 1 &&
+      v.every((x) => Array.isArray(x) && x.some((y) => typeof y === "string"))
+    ) {
+      // rows (arrays with text, e.g. a sheet's trains in format 2): one per line
+      lines.push(
+        `${key(k)} = [\n${v.map((x, i) => `  ${inline(x, `${here}[${i}]`)},`).join("\n")}\n]`,
+      );
     } else if (isObj(v) && Object.keys(v).length > 20 && !Object.values(v).some(hasObject)) {
       // big flat maps (e.g. station id → name): a section with one entry per line
       sub.push([k, v]);
