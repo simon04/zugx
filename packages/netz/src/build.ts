@@ -7,7 +7,7 @@
  *
  * Shapes: env GTFS_DIR (unzipped) or the country's feed zip (GTFS_ZIP, downloaded if missing).
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { currentCountry, dataDir, osmRailPath, sourceLabel } from "@zugx/gtfs/country";
@@ -215,6 +215,12 @@ async function main() {
   const pairs = net || osm ? pairTrips(year.feed.trips, shapes) : undefined;
   for (const def of countryCorridors(COUNTRY.id)) {
     const c = buildCorridor(feed, def, day, SOURCE, names, year, shapes, speeds, lineOf);
+    // no trains (stations missing in the feed, e.g. DELFI's Gardelegen): no sheet
+    if (!c.trains.length) {
+      rmSync(join(out, "corridors", `${c.id}.toml`), { force: true });
+      console.log(`corridors/${c.id}.toml: no trains, left out`);
+      continue;
+    }
     for (const st of c.stations) {
       const h = hafas?.get(st.id);
       if (h) st.hafasId = h;

@@ -7,6 +7,7 @@
  * distances are median track distances, intermediate stations are placed by
  * their relative position between the two anchors (haversine fallback).
  */
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { readToml, toToml } from "@zugx/toml";
 import {
@@ -811,12 +812,18 @@ export const CORRIDORS: CorridorDef[] = [...OEBB_CORRIDORS, ...ZUGX_CORRIDORS];
 
 /**
  * the Bildfahrplan sheets of a country: Austria's above, the others' from
- * `packages/netz/countries/<id>.toml` (`[[corridors]]`, none if the file is missing)
+ * `packages/netz/countries/<id>.toml` and generated `<id>-*.toml` (Germany: de-kbs.toml from the
+ * Kursbuch's tables, scripts/kbs-de.ts) (`[[corridors]]`, none if there's no file)
  */
 export function countryCorridors(country: string): CorridorDef[] {
   if (country === "at") return CORRIDORS;
-  const file = join(import.meta.dirname, "..", "countries", `${country}.toml`);
-  return readToml<{ corridors?: CorridorDef[] }>(file, {}).corridors ?? [];
+  const dir = join(import.meta.dirname, "..", "countries");
+  const files = readdirSync(dir)
+    .filter((f) => f === `${country}.toml` || (f.startsWith(`${country}-`) && f.endsWith(".toml")))
+    .sort();
+  return files.flatMap(
+    (f) => readToml<{ corridors?: CorridorDef[] }>(join(dir, f), {}).corridors ?? [],
+  );
 }
 
 /** ids of zugx corridors replaced by ÖBB Fahrplanbilder (old links keep working) */
