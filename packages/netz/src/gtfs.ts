@@ -185,8 +185,10 @@ export function loadFeed(src: Source, day: string | null): Feed {
     } else {
       // some platforms (e.g. Feldkirch, Bludenz) lack parent_station: derive the
       // parent DHID from the stop DHID (`at:48:817:0:2` → `Pat:48:817`); a stop with a
-      // station-level DHID (Germany: Hannover Hbf `de:03241:31`) is its own station
-      const parent = /^[a-z]{2}:[^:]+:[^:]+$/.test(id) ? id : parentDhid(id);
+      // station-level DHID (Germany: Hannover Hbf `de:03241:31`) is its own station; DELFI's
+      // "_G" stops (`de:05970:10097_G`, Siegen Hbf without platform) belong to the plain station
+      const base = id.replace(/_G$/, "");
+      const parent = /^[a-z]{2}:[^:]+:[^:]+$/.test(base) ? base : parentDhid(base);
       parentOf.set(id, parent);
       orphans.push({ ...st, id: parent });
     }
