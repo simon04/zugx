@@ -122,15 +122,16 @@ name = "Amstetten – Waidhofen a.d.Ybbs – Kleinreifling – Selzthal"
 oebb = "130"
 from = "Amstetten"
 to = "Selzthal"
-km = 91.9
-stations = 16
-trains = 252
+km = 118.8
+stations = 21
+trains = 257
 file = "130.toml"
 major = ["Amstetten", "Waidhofen/Ybbs", "Kleinreifling", "Selzthal"]
-names = ["Amstetten", "Greinsfurth", "Ulmerfeld-Hausmening", "Kröllendorf", "Hilm-Kematen", "Rosenau am Sonntagberg", "Sonntagberg", "Böhlerwerk an der Ybbs", "Waidhofen/Ybbs", "Waidhofen/Ybbs Stadt", "Oberland OÖ", "Gaflenz", "Weyer/Enns", "Kastenreith", "Kleinreifling", "Selzthal"]
-cats = { R = 100, RJX = 57, IC = 43, REX = 17, NJ = 11, ICE = 8, EN = 8, RJ = 4, EC = 2, D = 2 }
+names = ["Amstetten", "Greinsfurth", "Ulmerfeld-Hausmening", "Kröllendorf", "Hilm-Kematen", "Rosenau am Sonntagberg", "Sonntagberg", "Böhlerwerk an der Ybbs", "Waidhofen/Ybbs", "Waidhofen/Ybbs Stadt", "Oberland OÖ", "Gaflenz", "Weyer/Enns", "Kastenreith", "Kleinreifling", "Weißenbach-St.Gallen", "Hieflau", "Gstatterboden", "Johnsbach", "Admont", "Selzthal"]
+cats = { R = 103, RJX = 57, IC = 43, REX = 19, NJ = 11, ICE = 8, EN = 8, RJ = 4, EC = 2, D = 2 }
 lines = [
-  { id = "102-01", ref = "102 01", name = "Ennstalbahn", stations = 15 },
+  { id = "102-01", ref = "102 01", name = "Ennstalbahn", stations = 20 },
+  { id = "412-01", ref = "412 01", name = "Erzbergbahn", stations = 5 },
 ]
 
 [[corridors]]
@@ -139,16 +140,17 @@ name = "St. Valentin – Steyr – Kleinreifling – Selzthal"
 oebb = "131"
 from = "St. Valentin"
 to = "Selzthal"
-km = 111.9
-stations = 19
-trains = 86
+km = 138.7
+stations = 24
+trains = 91
 file = "131.toml"
 major = ["St. Valentin", "Steyr", "Kleinreifling", "Selzthal"]
-names = ["St. Valentin", "Herzograd", "Ernsthofen", "Dorf an der Enns", "Ramingdorf-Haidershofen Bf.", "Steyr-Münichholz", "Steyr", "Garsten", "Lahrndorf b.Garsten", "Dürnbach/Enns", "Ternberg", "Trattenbach/Enns", "Losenstein", "Reichraming", "Großraming", "Küpfern", "Kastenreith", "Kleinreifling", "Selzthal"]
-cats = { S = 40, R = 25, REX = 21 }
+names = ["St. Valentin", "Herzograd", "Ernsthofen", "Dorf an der Enns", "Ramingdorf-Haidershofen Bf.", "Steyr-Münichholz", "Steyr", "Garsten", "Lahrndorf b.Garsten", "Dürnbach/Enns", "Ternberg", "Trattenbach/Enns", "Losenstein", "Reichraming", "Großraming", "Küpfern", "Kastenreith", "Kleinreifling", "Weißenbach-St.Gallen", "Hieflau", "Gstatterboden", "Johnsbach", "Admont", "Selzthal"]
+cats = { S = 40, R = 28, REX = 23 }
 lines = [
   { id = "203-01", ref = "203 01", name = "Rudolfsbahn", stations = 12 },
-  { id = "102-01", ref = "102 01", name = "Ennstalbahn", stations = 3 },
+  { id = "102-01", ref = "102 01", name = "Ennstalbahn", stations = 8 },
+  { id = "412-01", ref = "412 01", name = "Erzbergbahn", stations = 5 },
 ]
 
 [[corridors]]
