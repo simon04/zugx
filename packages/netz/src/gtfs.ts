@@ -100,11 +100,15 @@ export function activeServices(src: Source, day: string): Set<string> {
 
 /** Strips the generic " Bahnhof" / " Hauptbahnhof" suffixes used in ÖBB stop names. */
 export function shortStationName(name: string): string {
-  return name
-    .replace(/ Hauptbahnhof$/, " Hbf")
-    .replace(/ Bahnhof$/, "")
-    .replace(/ Bahnhst$/, "")
-    .trim();
+  return (
+    name
+      .replace(/ Hauptbahnhof$/, " Hbf")
+      .replace(/ Bahnhof$/, "")
+      .replace(/ Bahnhst$/, "")
+      // DELFI "Werdohl, Bahnhof" → "Werdohl"
+      .replace(/,$/, "")
+      .trim()
+  );
 }
 
 /** Parent station DHID of a stop DHID: `at:48:817:0:2` → `Pat:48:817`. */

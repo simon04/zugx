@@ -37,6 +37,11 @@ export interface Country {
    */
   trainRuns?: boolean;
   /**
+   * Bildfahrplan sheets name their stations as HAFAS does (stations data's gtfs-hafas-map), not as
+   * the feed (Germany: DELFI's "Iserl., Letmathe Bf" → HAFAS "Iserlohn-Letmathe")
+   */
+  hafasNames?: boolean;
+  /**
    * train categories left out of the timetable routing input (route:export): Germany's S-Bahn,
    * a third of its trains, would make the day files of the journey search five times as big
    */

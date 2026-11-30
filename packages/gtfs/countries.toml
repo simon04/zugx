@@ -25,6 +25,8 @@ timezone = "Europe/Berlin"
 # a login, and the feed is all modes (4.9 GB unpacked): download it by hand, then extract the rail
 # part: vp run gtfs:rail -- <…_fahrplaene_gesamtdeutschland_gtfs.zip> .cache/de-rail
 feeds = [".cache/de-rail"]
+# Bildfahrplan sheets name the stations as HAFAS does (DELFI: "Iserl., Letmathe Bf")
+hafasNames = true
 osm = "germany"
 # DB InfraGO line numbers (VzG Streckennummer, "5600" München – Nürnberg)
 lineRef = '^\d{4}$'

@@ -74,6 +74,15 @@ function loadHafasMap(): Map<string, string> | undefined {
   return map;
 }
 
+/** GTFS station id → HAFAS name (stations data, gtfs-hafas-map.toml) */
+function loadHafasNames(): Map<string, string> {
+  const p = join(dataDir("stations", COUNTRY), "gtfs-hafas-map.toml");
+  const raw = existsSync(p) ? readToml<Record<string, { name?: string }>>(p, {}) : {};
+  return new Map(
+    Object.entries(raw).flatMap(([k, v]) => (v && typeof v.name === "string" ? [[k, v.name]] : [])),
+  );
+}
+
 /** top speed per category (km/h) for the passing-time weighting: assumptions, see docs */
 const VMAX: Record<string, number> = {
   RJX: 230,
@@ -155,6 +164,7 @@ async function main() {
   }
 
   const names = new Map(NODES.filter((n) => n.name).map((n) => [n.id, n.name!]));
+  if (COUNTRY.hafasNames) for (const [id, name] of loadHafasNames()) names.set(id, name);
   // corridors: trains of the whole timetable year, each with its running days
   const period = feedPeriod(src);
   const year = {
