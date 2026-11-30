@@ -1171,6 +1171,25 @@ Feedback: HIM messages sometimes announce unplanned diversions; could zugx recog
 
 **Suggested**: start with the stop-pattern cases (GZU, Neumarkter Sattel, Zell am See / corridor) on train page and Bildfahrplan; log real diversions meanwhile; then the HIM-text cases (Pottendorfer Linie, old Westbahn) once there are examples.
 
+### Data storage: slimmer formats and an orphan data branch (planned 2026-11-30)
+
+Trigger: Germany's Kursbuch sheets (461 tables, `packages/netz/countries/de-kbs.toml`) build to ~140 MB of TOML (S-Bahn-only tables 64 MB); not committed until the format is slimmer.
+
+**Measured (2026-11-30)**: ~280 MB of data in the working tree (trains 182 MB, route 39 MB, vzg 32 MB, netz 28 MB), but `.git` with all history is only 53 MB (git compresses the text well). One sheet (100.toml): 557 KB TOML, 45 KB gzip (12×), 33 KB zstd (17×); the browser gets it compressed. So the cost is the working tree and history growing with each rebuild (~12–20 MB per full German sheet rebuild), not the wire.
+
+| Option                                              | Gain                                                                                 | Cost                                                                               | Verdict                            |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- | ---------------------------------- |
+| Slimmer text format                                 | probably 2–4× smaller raw (estimate), smaller diffs                                  | rewrite sheet writer and reader                                                    | yes, first                         |
+| Orphan `data` branch (or repo `zugx-data`)          | main history lean; data branch squashed/force-pushed per refresh, no growing history | build/CI check out the data (worktree / sparse fetch, pinned by commit id in main) | yes, for the big generated outputs |
+| GitHub Releases (`data-YYYYMMDD.tar.zst`)           | no history, 2 GB per file                                                            | no reviewable diffs; download step                                                 | alternative to the branch          |
+| Git LFS                                             | —                                                                                    | free tier 1 GB storage / 1 GB traffic per month                                    | no                                 |
+| SQLite in the browser (sql.js, HTTP range requests) | queries, one file                                                                    | ~1 MB WebAssembly, binary, refactor of all data loading                            | no                                 |
+| Protobuf / FlatBuffers / MessagePack                | ~3–5× smaller raw                                                                    | compresses worse than text, small gain after gzip, schemas, no diffs               | no                                 |
+
+**Slimmer sheet format**: each distinct day bitmap once in a table (trains refer by index: S-Bahn sheets have thousands of runs, few patterns); a string table for origins/headsigns; stop times as one compact string per run (differences) instead of nested arrays. Still TOML, readable and diffable; decoded when a sheet loads. The same ideas later for the departure plans (Germany 117 MB).
+
+**Plan**: 1. slimmer sheet format, measured on the German sheets; then build and commit them. 2. Move the large generated outputs (trains, departures, sheets, routing input) to an orphan `data` branch, updated by the data workflow (or locally), squashed per update; main pins the data commit. 3. No SQLite / binary formats.
+
 ## Sources
 
 - public-transport-enabler `OebbProvider`: https://github.com/schildbach/public-transport-enabler/blob/master/src/de/schildbach/pte/OebbProvider.java
