@@ -126,6 +126,11 @@ for (const file of readdirSync(dir)
   const ag = basename(file, ".xml");
   const name = AGENCIES.find(([re]) => re.test(ag))?.[1] ?? ag;
   agency.push([ag, name, "https://data.gov.ro", "Europe/Bucharest"]);
+  // the file's validity (<Mt MtValabilDeLa MtValabilPinaLa>): some trains' calendars reach years
+  // back (2023), which would make the build take the wrong timetable year
+  const mt = attrs(/<Mt\b([^>]*)>/.exec(text)?.[1] ?? "");
+  const from = mt.MtValabilDeLa ?? "00000000";
+  const to = mt.MtValabilPinaLa ?? "99999999";
   for (const m of text.matchAll(/<Tren\b([^>]*)>([\s\S]*?)<\/Tren>/g)) {
     const t = attrs(m[1]!);
     const body = m[2]!;
@@ -137,7 +142,7 @@ for (const file of readdirSync(dir)
       routes.push([routeId, ag, cat, "2"]);
     }
     const ranges = [...body.matchAll(/<CalendarTren\b([^>]*)\/?>/g)].map((c) => attrs(c[1]!));
-    const runDays = days(ranges);
+    const runDays = days(ranges).filter((d) => d >= from && d <= to);
     const sections = [...body.matchAll(/<ElementTrasa\b([^>]*)\/>/g)].map((e) => attrs(e[1]!));
     if (!runDays.length || !sections.length) {
       nSkipped++;
