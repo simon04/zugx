@@ -84,6 +84,13 @@ describe("build helpers", () => {
     expect(operatorSlug("OEBB Personenverkehr AG Kundenservice")).toBe("oebb");
     expect(operatorSlug("Montafonerbahn AG")).toBe("montafonerbahn");
     expect(operatorSlug("City Air Terminal Betriebsgesellschaft m.b.H.")).toBe("cat");
+    expect(operatorSlug("Österreichische Bundesbahnen")).toBe("oebb");
+    expect(operatorSlug("Schweizerische Bundesbahnen SBB")).toBe("sbb");
+    expect(operatorSlug("SBB GmbH (Grenzverkehr)")).toBe("sbb");
+    expect(operatorSlug("BLS AG (bls)")).toBe("bls");
+    expect(operatorSlug("Rhätische Bahn")).toBe("rhb");
+    expect(operatorSlug("Société Nationale des Chemins de fer Français")).toBe("sncf");
+    expect(operatorSlug("THURBO")).toBe("thurbo");
   });
 
   it("sorts by category, then number", () => {

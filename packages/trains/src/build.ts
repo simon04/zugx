@@ -50,7 +50,7 @@ const GENERIC_NAMES =
   /^(railjet( xpress)?|nightjet|euronight|eurocity|intercity(.express)?|interregio|westbahn|ice)$/i;
 
 const OPERATORS: [RegExp, string][] = [
-  [/^(OEBB|ÖBB)/i, "oebb"],
+  [/^(OEBB|ÖBB)|österreichische bundesbahnen/i, "oebb"],
   [/montafonerbahn/i, "montafonerbahn"],
   [/city air terminal|city airport train/i, "cat"],
   [/westbahn/i, "westbahn"],
@@ -62,6 +62,20 @@ const OPERATORS: [RegExp, string][] = [
   [/raab|gysev/i, "gysev"],
   [/wiener lokalbahnen/i, "wlb"],
   [/stern.*hafferl/i, "sth"],
+  // Switzerland
+  [/schweizerische bundesbahnen|^sbb\b/i, "sbb"],
+  [/^bls\b/i, "bls"],
+  [/rhätische bahn/i, "rhb"],
+  [/südostbahn/i, "sob"],
+  [/matterhorn gotthard/i, "mgb"],
+  [/montreux-oberland/i, "mob"],
+  [/aargau verkehr/i, "avag"],
+  [/appenzeller bahnen/i, "ab"],
+  [/berner oberland-bahnen/i, "bob"],
+  [/regionalverkehr bern-solothurn/i, "rbs"],
+  [/sihltal-zürich-uetliberg/i, "szu"],
+  [/chemins de fer français/i, "sncf"],
+  [/^db\b|deutsche bahn/i, "db"],
 ];
 
 export function operatorSlug(agencyName: string): string {
