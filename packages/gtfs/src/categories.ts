@@ -19,6 +19,7 @@ export const CATEGORY_ORDER = [
   "NJ",
   "ES",
   "IR",
+  "IRN",
   "D",
   "WB",
   "FLX",
@@ -38,6 +39,7 @@ export const CATEGORY_ORDER = [
   "RR",
   "OS",
   "R",
+  "RM",
   "CC",
   "REG",
   "S",
@@ -66,6 +68,8 @@ export const LONG_DISTANCE_CATEGORIES: readonly string[] = [
   "FLX",
   // Switzerland: panorama trains (Glacier, Bernina, GoldenPass Express)
   "PE",
+  // Romania: InterRegio night trains
+  "IRN",
   // other countries' long-distance trains: Slovenia InterCity Slovenija, Croatia international,
   // Montenegro / Serbia brzi voz, Bulgaria бърз, експресен, международен бърз влак; Spain
   // (Renfe) AVE, AVLO (low-cost AVE), Euromed

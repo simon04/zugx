@@ -30,6 +30,8 @@ export const LONG_DISTANCE = new Set([
   "FLX",
   // Switzerland: panorama trains (Glacier, Bernina, GoldenPass Express)
   "PE",
+  // Romania: InterRegio night trains
+  "IRN",
 ]);
 export const REGIONAL = new Set([
   ...["CJX", "REX", "R", "RB", "RE", "ER", "Os", "SB"],
@@ -41,6 +43,8 @@ export const REGIONAL = new Set([
   ...["IRE", "MEX", "FEX"],
   // Switzerland: French TER (Geneva, Basel), rack railways (Jungfraubahn, Gornergrat …)
   ...["TER", "CC"],
+  // Romania: Regio Metropolitan
+  ...["RM"],
 ]);
 /** S-Bahn and suburban trains (Bulgaria: KPV крайградски, Spain: C Cercanías/Rodalies, Switzerland: SN night S-Bahn) */
 export const SUBURBAN = new Set(["S", "KPV", "C", "SN"]);
