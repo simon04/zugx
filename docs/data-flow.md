@@ -36,6 +36,19 @@ COUNTRY=de vp run stations:abbr && COUNTRY=de vp run netz:build && COUNTRY=de vp
 vp run route:build
 ```
 
+Switzerland: opentransportdata.swiss's "Timetable 2027 (GTFS2020)" (anonymous download, its permalink always gives the newest file; the terms ask for data as current as the source, which changes twice a week), all modes, so extract the rail part first. The Bildfahrplan sheets come from the official timetable tables (Fahrplanfelder, `packages/netz/kbs/ch-index.toml`) via `scripts/kbs.ts`:
+
+```sh
+curl -L -o .cache/ch-download/gtfs-2027.zip https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020/permalink
+vp run gtfs:rail -- .cache/ch-download/gtfs-2027.zip .cache/ch-rail
+COUNTRY=ch vp run db:build && COUNTRY=ch vp run stations:build
+COUNTRY=ch vp run trains:build && COUNTRY=ch vp run departures:build && COUNTRY=ch vp run lines:build
+COUNTRY=ch vp run vzg:extract && COUNTRY=ch vp run vzg:build && COUNTRY=ch vp run vzg:boundaries && COUNTRY=ch vp run vzg:platforms
+COUNTRY=ch vp run stations:abbr && COUNTRY=ch vpx packages/netz/scripts/kbs.ts
+COUNTRY=ch vp run netz:build && COUNTRY=ch vp run route:export
+vp run route:build
+```
+
 The diagram shows the Austrian pipeline; the others are the same.
 
 ```mermaid
