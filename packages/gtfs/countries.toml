@@ -194,6 +194,22 @@ fixups = [
   """,
 ]
 
+[ro]
+name = { de = "Rumänien", en = "Romania", it = "Romania", sl = "Romunija", es = "Rumanía" }
+uic = "53"
+timezone = "Europe/Bucharest"
+# the "Mers tren" XML of every passenger operator on data.gov.ro (Informatică Feroviară;
+# OGL-ROU-1.0, Ferotrafic CC BY 4.0; licence check in docs/europe-rail-data.md), converted to
+# GTFS: download the operators' 2026-2027 files into .cache/ro-download, then
+# vp run gtfs:ro-stations -- .cache/ro-download .cache/ro-stations.json (coordinates via HAFAS)
+# vp run gtfs:ro -- .cache/ro-download .cache/ro-stations.json .cache/ro-rail
+feeds = [".cache/ro-rail"]
+osm = "romania"
+# CFR line numbers on the OSM tracks (to check)
+lineRef = '^\d{3}[A-Z]?$'
+day = "2026-12-15"
+licence = { name = "OGL-ROU-1.0 / CC BY 4.0", url = "https://data.gov.ro/pages/licence", source = "Informatică Feroviară (data.gov.ro)", page = "https://data.gov.ro/dataset/mers-tren-sntfc-cfr-calatori-s-a" }
+
 [si]
 name = { de = "Slowenien", en = "Slovenia", it = "Slovenia", sl = "Slovenija", es = "Eslovenia" }
 uic = "79"
