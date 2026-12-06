@@ -1,0 +1,1138 @@
+source = "Fahrplanfelder (opentransportdata.swiss, 2026-12-06): numbers and routes; stations: opentransportdata.swiss timetable"
+corridors = [
+  { id = "ch-90.731", name = "Tirano – Lugano (Bernina-Express)", anchors = [
+    "Parentch:1:sloid:9369",
+    "Parentch:1:sloid:5300",
+  ] },
+  { id = "ch-100", name = "Lausanne – Sion – Brig (R1, R2, R3, R4)", anchors = [
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:1506",
+    "Parentch:1:sloid:1609",
+  ] },
+  { id = "ch-100.1", name = "Lausanne – Sion – Brig (R1, R2, R3, R4)", anchors = [
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:1506",
+    "Parentch:1:sloid:1609",
+  ] },
+  { id = "ch-101", name = "Lausanne-Flon – Echallens – Bercher", anchors = [
+    "Parentch:1:sloid:1181",
+    "Parentch:1:sloid:1173",
+    "Parentch:1:sloid:1177",
+  ] },
+  { id = "ch-112", name = "Vevey – Blonay – Les Pléiades (Blonay-Les Pléiades à crémaillère)", anchors = [
+    "Parentch:1:sloid:1200",
+    "Parentch:1:sloid:1281",
+    "Parentch:1:sloid:1288",
+  ] },
+  { id = "ch-115", name = "Blonay – Chamby – Chamby-Musée (Chemin de fer-musée)", anchors = [
+    "Parentch:1:sloid:1281",
+    "Parentch:1:sloid:1376",
+    "Parentch:1:sloid:1306",
+  ] },
+  { id = "ch-116", name = "Chamby-Musée – Blonay – Vevey (Trains à vapeur)", anchors = [
+    "Parentch:1:sloid:1306",
+    "Parentch:1:sloid:1281",
+    "Parentch:1:sloid:1200",
+  ] },
+  { id = "ch-120", name = "Montreux – Château-d'Oex – Gstaad – Zweisimmen – Lenk im Simmental", anchors = [
+    "Parentch:1:sloid:1300",
+    "Parentch:1:sloid:1394",
+    "Parentch:1:sloid:1399",
+    "Parentch:1:sloid:7290",
+    "Parentch:1:sloid:7279",
+  ] },
+  { id = "ch-121", name = "Montreux – Glion – Caux – Rochers-de-Naye", anchors = [
+    "Parentch:1:sloid:1300",
+    "Parentch:1:sloid:1370",
+    "Parentch:1:sloid:1371",
+    "Parentch:1:sloid:1369",
+  ] },
+  { id = "ch-124", name = "Aigle – Le Sépey – Les Diablerets", anchors = [
+    "Parentch:1:sloid:1400",
+    "Parentch:1:sloid:1474",
+    "Parentch:1:sloid:1479",
+  ] },
+  { id = "ch-125", name = "Aigle – Leysin", anchors = [
+    "Parentch:1:sloid:1400",
+    "Parentch:1:sloid:1481",
+  ] },
+  { id = "ch-126", name = "Aigle – Ollon – Monthey – Champéry", anchors = [
+    "Parentch:1:sloid:1400",
+    "Parentch:1:sloid:1461",
+    "Parentch:1:sloid:1229",
+    "Parentch:1:sloid:1448",
+  ] },
+  { id = "ch-127", name = "Bex – Villars-sur-Ollon – Col-de-Bretaye", anchors = [
+    "Parentch:1:sloid:1402",
+    "Parentch:1:sloid:1495",
+    "Parentch:1:sloid:1499",
+  ] },
+  { id = "ch-127.1", name = "Bex – Villars-sur-Ollon – Col-de-Bretaye", anchors = [
+    "Parentch:1:sloid:1402",
+    "Parentch:1:sloid:1495",
+    "Parentch:1:sloid:1499",
+  ] },
+  { id = "ch-130", name = "St-Gingolph – Bouveret – Monthey – St-Maurice", anchors = [
+    "Parentch:1:sloid:1428",
+    "Parentch:1:sloid:1426",
+    "Parentch:1:sloid:1421",
+    "Parentch:1:sloid:1403",
+  ] },
+  { id = "ch-132", name = "Martigny – Le Châtelard-Frontière – Vallorcine (-Chamonix-St-Gervais)", anchors = [
+    "Parentch:1:sloid:1500",
+    "Parentch:1:sloid:1568",
+    "Parent8774687",
+  ] },
+  { id = "ch-132.1", name = "Martigny – Le Châtelard-Frontière – Vallorcine (-Chamonix-St-Gervais)", anchors = [
+    "Parentch:1:sloid:1500",
+    "Parentch:1:sloid:1568",
+    "Parent8774687",
+  ] },
+  { id = "ch-133", name = "Martigny – Sembrancher – Le Châble (Verbier)", anchors = [
+    "Parentch:1:sloid:1500",
+    "Parentch:1:sloid:1576",
+    "Parentch:1:sloid:1579",
+  ] },
+  { id = "ch-138", name = "Brig – Visp (alle Züge)", anchors = [
+    "Parentch:1:sloid:1609",
+    "Parentch:1:sloid:1605",
+  ] },
+  { id = "ch-139", name = "Zermatt – Gornergrat", anchors = [
+    "Parentch:1:sloid:1690",
+    "Parentch:1:sloid:1694",
+  ] },
+  { id = "ch-140", name = "Brig – Visp – Zermatt", anchors = [
+    "Parentch:1:sloid:1609",
+    "Parentch:1:sloid:1605",
+    "Parentch:1:sloid:1689",
+  ] },
+  { id = "ch-141", name = "Täsch – Zermatt (Shuttle-Züge mit Gepäck-Trolley)", anchors = [
+    "Parentch:1:sloid:1688",
+    "Parentch:1:sloid:1689",
+  ] },
+  { id = "ch-142", name = "Visp – Brig – Oberwald – Andermatt – Göschenen", anchors = [
+    "Parentch:1:sloid:1605",
+    "Parentch:1:sloid:15296",
+    "Parentch:1:sloid:1661",
+    "Parentch:1:sloid:5165",
+    "Parentch:1:sloid:5119",
+  ] },
+  { id = "ch-145", name = "Brig – Domodossola", anchors = [
+    "Parentch:1:sloid:1609",
+    "Parent8301003",
+  ] },
+  { id = "ch-150", name = "Genève-Aéroport FLUG.Z – Genève – Nyon – Morges – Lausanne (R8, R9)", anchors = [
+    "Parentch:1:sloid:1026",
+    "Parentch:1:sloid:1008",
+    "Parentch:1:sloid:1030",
+    "Parentch:1:sloid:1037",
+    "Parentch:1:sloid:1120",
+  ] },
+  { id = "ch-151", name = "Annemasse – Genève – Coppet", anchors = [
+    "Parent8774549",
+    "Parentch:1:sloid:1008",
+    "Parentch:1:sloid:1023",
+  ] },
+  { id = "ch-151.1", name = "Annemasse – Genève – Coppet", anchors = [
+    "Parent8774549",
+    "Parentch:1:sloid:1008",
+    "Parentch:1:sloid:1023",
+  ] },
+  { id = "ch-152", name = "Bellegarde-sur-Valserine – La Plaine – Genève", anchors = [
+    "Parent8774500",
+    "Parentch:1:sloid:1001",
+    "Parentch:1:sloid:1008",
+  ] },
+  { id = "ch-152.1", name = "Bellegarde-sur-Valserine – La Plaine – Genève", anchors = [
+    "Parent8774500",
+    "Parentch:1:sloid:1001",
+    "Parentch:1:sloid:1008",
+  ] },
+  { id = "ch-153", name = "(Genève-Aéroport / La Plaine-Vernier) – Lancy-Pont-Rouge – Annemasse", anchors = [
+    "Parentch:1:sloid:16155",
+    "Parent8774549",
+  ] },
+  { id = "ch-154", name = "Genève-Aéroport – Genève (tous les trains)", anchors = [
+    "Parentch:1:sloid:1026",
+    "Parentch:1:sloid:1008",
+  ] },
+  { id = "ch-155", name = "Nyon – St-Cergue – La Cure", anchors = [
+    "Parentch:1:sloid:1030",
+    "Parentch:1:sloid:1062",
+    "Parentch:1:sloid:1060",
+  ] },
+  { id = "ch-156", name = "Morges – Apples – Bière", anchors = [
+    "Parentch:1:sloid:1037",
+    "Parentch:1:sloid:1094",
+    "Parentch:1:sloid:1096",
+  ] },
+  { id = "ch-157", name = "Apples – L'Isle", anchors = [
+    "Parentch:1:sloid:1094",
+    "Parentch:1:sloid:1099",
+  ] },
+  { id = "ch-201", name = "St-Maurice – Aigle – Lausanne – Yverdon-les-Bains – Grandson (R1, R2)", anchors = [
+    "Parentch:1:sloid:1403",
+    "Parentch:1:sloid:1400",
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:4200",
+    "Parentch:1:sloid:4201",
+  ] },
+  { id = "ch-201.1", name = "St-Maurice – Aigle – Lausanne – Yverdon-les-Bains – Grandson (R1, R2)", anchors = [
+    "Parentch:1:sloid:1403",
+    "Parentch:1:sloid:1400",
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:4200",
+    "Parentch:1:sloid:4201",
+  ] },
+  { id = "ch-202", name = "Le Brassus/Vallorbe – Le Day – Lausanne – Vevey (R3, R4)", anchors = [
+    "Parentch:1:sloid:1159",
+    "Parentch:1:sloid:1104",
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:1200",
+  ] },
+  { id = "ch-202.1", name = "Le Brassus/Vallorbe – Le Day – Lausanne – Vevey (R3, R4)", anchors = [
+    "Parentch:1:sloid:1159",
+    "Parentch:1:sloid:1104",
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:1200",
+  ] },
+  { id = "ch-203", name = "Lausanne – Palézieux – Romont – Fribourg/Freiburg (S30, S31)", anchors = [
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:4014",
+    "Parentch:1:sloid:4023",
+    "Parentch:1:sloid:4100",
+  ] },
+  { id = "ch-203.1", name = "Lausanne – Palézieux – Romont – Fribourg/Freiburg (R7, R8, S40, S41)", anchors = [
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:4014",
+    "Parentch:1:sloid:4023",
+    "Parentch:1:sloid:4100",
+  ] },
+  { id = "ch-204", name = "Vevey – Puidoux – Palézieux (R7)", anchors = [
+    "Parentch:1:sloid:1200",
+    "Parentch:1:sloid:4012",
+    "Parentch:1:sloid:4014",
+  ] },
+  { id = "ch-204.1", name = "Vevey – Puidoux – Palézieux – Romont FR (R7)", anchors = [
+    "Parentch:1:sloid:1200",
+    "Parentch:1:sloid:4012",
+    "Parentch:1:sloid:4014",
+    "Parentch:1:sloid:4023",
+  ] },
+  { id = "ch-205", name = "Allaman – Lausanne – Palézieux – Payerne – Murten/Morat (R8, R9)", anchors = [
+    "Parentch:1:sloid:1035",
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:4014",
+    "Parentch:1:sloid:4134",
+    "Parentch:1:sloid:4128",
+  ] },
+  { id = "ch-205.1", name = "Allaman – Lausanne – Palézieux – Payerne – Murten/Morat (R8, R9, S41)", anchors = [
+    "Parentch:1:sloid:1035",
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:4014",
+    "Parentch:1:sloid:4134",
+    "Parentch:1:sloid:4128",
+  ] },
+  { id = "ch-205.2", name = "Allaman – Lausanne – Palézieux – Payerne – Murten/Morat (R8, R9, S41)", anchors = [
+    "Parentch:1:sloid:1035",
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:4014",
+    "Parentch:1:sloid:4134",
+    "Parentch:1:sloid:4128",
+  ] },
+  { id = "ch-205.3", name = "Allaman – Lausanne – Palézieux – Payerne – Murten/Morat (R8, R9)", anchors = [
+    "Parentch:1:sloid:1035",
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:4014",
+    "Parentch:1:sloid:4134",
+    "Parentch:1:sloid:4128",
+  ] },
+  { id = "ch-206", name = "Vevey – Lausanne – Cossonay-Penthalaz (R1, R4, R10)", anchors = [
+    "Parentch:1:sloid:1200",
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:1115",
+  ] },
+  { id = "ch-210", name = "Lausanne – Yverdon-les-Bains – Neuchâtel – Biel/Bienne (R1, R2)", anchors = [
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:4200",
+    "Parentch:1:sloid:4221",
+    "Parentch:1:sloid:4300",
+  ] },
+  { id = "ch-212", name = "Ste-Croix – Yverdon-les-Bains", anchors = [
+    "Parentch:1:sloid:4298",
+    "Parentch:1:sloid:4200",
+  ] },
+  { id = "ch-215", name = "Neuchâtel – Areuse – Boudry (R15)", anchors = [
+    "Parentch:1:sloid:4398",
+    "Parentch:1:sloid:95245",
+    "Parentch:1:sloid:4511",
+  ] },
+  { id = "ch-221", name = "Frasne/Buttes – Fleurier – Travers – Neuchâtel (R21)", anchors = [
+    "Parent8771513",
+    "Parentch:1:sloid:4287",
+    "Parentch:1:sloid:4215",
+    "Parentch:1:sloid:4221",
+  ] },
+  { id = "ch-222", name = "Les Ponts-de-Martel – La Chaux-de-Fonds (R22)", anchors = [
+    "Parentch:1:sloid:4388",
+    "Parentch:1:sloid:4314",
+  ] },
+  { id = "ch-223", name = "Col-des-Roches – Le Locle – La Chaux-de-Fonds – Neuchâtel", anchors = [
+    "Parentch:1:sloid:4317",
+    "Parentch:1:sloid:4316",
+    "Parentch:1:sloid:4314",
+    "Parentch:1:sloid:4221",
+  ] },
+  { id = "ch-224", name = "Les Brenets – Le Locle (R24)", anchors = [
+    "Parentch:1:sloid:4392",
+    "Parentch:1:sloid:4316",
+  ] },
+  { id = "ch-225", name = "La Chaux-de-Fonds – St-Imier – Sonceboz – Biel/Bienne", anchors = [
+    "Parentch:1:sloid:4314",
+    "Parentch:1:sloid:4310",
+    "Parentch:1:sloid:4304",
+    "Parentch:1:sloid:4300",
+  ] },
+  { id = "ch-226", name = "Moutier – Tavannes – Sonceboz – Biel/Bienne", anchors = [
+    "Parentch:1:sloid:105",
+    "Parentch:1:sloid:100",
+    "Parentch:1:sloid:4304",
+    "Parentch:1:sloid:4300",
+  ] },
+  { id = "ch-230", name = "Biel/Bienne – Moutier – Delémont – Laufen – Basel", anchors = [
+    "Parentch:1:sloid:4300",
+    "Parentch:1:sloid:105",
+    "Parentch:1:sloid:109",
+    "Parentch:1:sloid:113",
+    "Parentch:1:sloid:10",
+  ] },
+  { id = "ch-231", name = "Biel/Bienne – Grenchen Nord/Süd (alle Züge)", anchors = [
+    "Parentch:1:sloid:4300",
+    "Parentch:1:sloid:159",
+  ] },
+  { id = "ch-236", name = "La Chaux-de-Fonds – Le Noirmont – Saignelégier – Glovelier", anchors = [
+    "Parentch:1:sloid:4314",
+    "Parentch:1:sloid:174",
+    "Parentch:1:sloid:191",
+    "Parentch:1:sloid:123",
+  ] },
+  { id = "ch-237", name = "Le Noirmont – Tavannes", anchors = [
+    "Parentch:1:sloid:174",
+    "Parentch:1:sloid:100",
+  ] },
+  { id = "ch-240", name = "Delle – Boncourt – (Bonfol-) Porrentruy – Delémont (R1, R2, R11, R22)", anchors = [
+    "Parent8718444",
+    "Parentch:1:sloid:128",
+    "Parentch:1:sloid:126",
+    "Parentch:1:sloid:109",
+  ] },
+  { id = "ch-249", name = "Lausanne – Puidoux- Palézieux (tous les trains)", anchors = [
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:4012",
+  ] },
+  { id = "ch-250", name = "Lausanne – Romont – Fribourg/Freiburg – Bern (S30, S31)", anchors = [
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:4023",
+    "Parentch:1:sloid:4100",
+    "Parentch:1:sloid:7000",
+  ] },
+  { id = "ch-250.1", name = "Lausanne – Romont – Fribourg/Freiburg – Bern (S40, S41)", anchors = [
+    "Parentch:1:sloid:1120",
+    "Parentch:1:sloid:4023",
+    "Parentch:1:sloid:4100",
+    "Parentch:1:sloid:7000",
+  ] },
+  { id = "ch-252", name = "Yverdon-les-Bains – Payerne – Fribourg/Freiburg (S30, S31)", anchors = [
+    "Parentch:1:sloid:4200",
+    "Parentch:1:sloid:4134",
+    "Parentch:1:sloid:4100",
+  ] },
+  { id = "ch-253", name = "Montbovon – Bulle – Châtel-St-Denis – Palézieux (S50, S51)", anchors = [
+    "Parentch:1:sloid:4070",
+    "Parentch:1:sloid:4086",
+    "Parentch:1:sloid:4062",
+    "Parentch:1:sloid:4014",
+  ] },
+  { id = "ch-254", name = "Broc-Chocolaterie – Bulle – Romont", anchors = [
+    "Parentch:1:sloid:4089",
+    "Parentch:1:sloid:4086",
+    "Parentch:1:sloid:4023",
+  ] },
+  { id = "ch-255", name = "Neuchâtel – Ins – Murten/Morat – Fribourg/Freiburg (S20, S21)", anchors = [
+    "Parentch:1:sloid:4221",
+    "Parentch:1:sloid:4483",
+    "Parentch:1:sloid:4128",
+    "Parentch:1:sloid:4100",
+  ] },
+  { id = "ch-290", name = "Biel/Bienne – Täuffelen – Ins (S37)", anchors = [
+    "Parentch:1:sloid:4300",
+    "Parentch:1:sloid:4463",
+    "Parentch:1:sloid:4483",
+  ] },
+  { id = "ch-291", name = "Kerzers – Lyss – Büren an der Aare", anchors = [
+    "Parentch:1:sloid:4400",
+    "Parentch:1:sloid:4414",
+    "Parentch:1:sloid:221",
+  ] },
+  { id = "ch-299", name = "Bern Europaplatz – Bern – Bern Wankdorf (alle Züge)", anchors = [
+    "Parentch:1:sloid:4108",
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:16161",
+  ] },
+  { id = "ch-300", name = "Bern – Thun – Spiez – Visp – Brig", anchors = [
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:7100",
+    "Parentch:1:sloid:7483",
+    "Parentch:1:sloid:1605",
+    "Parentch:1:sloid:1609",
+  ] },
+  { id = "ch-301", name = "Fribourg/Freiburg – Bern – Thun (S-Bahn Bern, Linien S1, S2)", anchors = [
+    "Parentch:1:sloid:4100",
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:7100",
+  ] },
+  { id = "ch-302", name = "Laupen – Bern – Langnau (S-Bahn Bern, Linie S2)", anchors = [
+    "Parentch:1:sloid:4194",
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:8207",
+  ] },
+  { id = "ch-303", name = "Biel/Bienne – Lyss – Bern – Belp – Thun (S3, S4, S31, S44)", anchors = [
+    "Parentch:1:sloid:4300",
+    "Parentch:1:sloid:4414",
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:7076",
+    "Parentch:1:sloid:7100",
+  ] },
+  { id = "ch-304", name = "Bern – Burgdorf – Langnau/Sumiswald-Grünen (S4, S44)", anchors = [
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:8005",
+    "Parentch:1:sloid:8272",
+  ] },
+  { id = "ch-305", name = "Neuchâtel – Ins – Kerzers – Bern (S-Bahn Bern, Linien S5, S51, S52)", anchors = [
+    "Parentch:1:sloid:4221",
+    "Parentch:1:sloid:4483",
+    "Parentch:1:sloid:4400",
+    "Parentch:1:sloid:7000",
+  ] },
+  { id = "ch-306", name = "Bern – Schwarzenburg (S-Bahn Bern, Linie S6)", anchors = [
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:7089",
+  ] },
+  { id = "ch-307", name = "Bern – Bolligen – Worb Dorf (S-Bahn Bern, Linie S7)", anchors = [
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:7068",
+    "Parentch:1:sloid:7063",
+  ] },
+  { id = "ch-308", name = "Bern – Solothurn (S-Bahn Bern, Linie S8)", anchors = [
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:207",
+  ] },
+  { id = "ch-309", name = "Bern – Unterzollikofen (S-Bahn Bern, Linie S9)", anchors = [
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:8055",
+  ] },
+  { id = "ch-310", name = "Bern – Thun – Spiez – Interlaken", anchors = [
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:7100",
+    "Parentch:1:sloid:7483",
+    "Parentch:1:sloid:7492",
+  ] },
+  { id = "ch-311", name = "Interlaken – Lauterbrunnen – Wengen – Kleine Scheidegg – Jungfraujoch", anchors = [
+    "Parentch:1:sloid:7492",
+    "Parentch:1:sloid:7384",
+    "Parentch:1:sloid:7372",
+    "Parentch:1:sloid:7374",
+    "Parentch:1:sloid:7364",
+  ] },
+  { id = "ch-312", name = "Interlaken – Grindelwald – Kleine Scheidegg – Jungfraujoch", anchors = [
+    "Parentch:1:sloid:7492",
+    "Parentch:1:sloid:7380",
+    "Parentch:1:sloid:7374",
+    "Parentch:1:sloid:7364",
+  ] },
+  { id = "ch-313", name = "Grütschalp – Mürren", anchors = [
+    "Parentch:1:sloid:7378",
+    "Parentch:1:sloid:7379",
+  ] },
+  { id = "ch-314", name = "Wilderswil – Schynige Platte", anchors = [
+    "Parentch:1:sloid:7388",
+    "Parentch:1:sloid:7387",
+  ] },
+  { id = "ch-320", name = "Spiez – Zweisimmen", anchors = [
+    "Parentch:1:sloid:7483",
+    "Parentch:1:sloid:7290",
+  ] },
+  { id = "ch-330", name = "Spiez – Lötschberg – Brig", anchors = [
+    "Parentch:1:sloid:7483",
+    "Parentch:1:sloid:1609",
+  ] },
+  { id = "ch-340", name = "Burgdorf – Konolfingen – Thun", anchors = [
+    "Parentch:1:sloid:8005",
+    "Parentch:1:sloid:8202",
+    "Parentch:1:sloid:7100",
+  ] },
+  { id = "ch-344", name = "Bern – Burgdorf – Solothurn (S-Bahn Bern, Linien S4, S44)", anchors = [
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:8005",
+    "Parentch:1:sloid:207",
+  ] },
+  { id = "ch-355", name = "Payerne – Murten/Morat – Kerzers – Bern", anchors = [
+    "Parentch:1:sloid:4134",
+    "Parentch:1:sloid:4128",
+    "Parentch:1:sloid:4400",
+    "Parentch:1:sloid:7000",
+  ] },
+  { id = "ch-410", name = "Biel/Bienne – Solothurn – Olten", anchors = [
+    "Parentch:1:sloid:4300",
+    "Parentch:1:sloid:207",
+    "Parentch:1:sloid:218",
+  ] },
+  { id = "ch-411", name = "Moutier – Solothurn", anchors = [
+    "Parentch:1:sloid:105",
+    "Parentch:1:sloid:207",
+  ] },
+  { id = "ch-412", name = "Balsthal – Oensingen", anchors = [
+    "Parentch:1:sloid:294",
+    "Parentch:1:sloid:212",
+  ] },
+  { id = "ch-413", name = "Solothurn – Oensingen – Langenthal (S11)", anchors = [
+    "Parentch:1:sloid:207",
+    "Parentch:1:sloid:212",
+    "Parentch:1:sloid:8100",
+  ] },
+  { id = "ch-414", name = "Langenthal – St. Urban Ziegelei (S12)", anchors = [
+    "Parentch:1:sloid:8100",
+    "Parentch:1:sloid:8164",
+  ] },
+  { id = "ch-440", name = "Langnau – Wolhusen – Luzern", anchors = [
+    "Parentch:1:sloid:8207",
+    "Parentch:1:sloid:8215",
+    "Parentch:1:sloid:5000",
+  ] },
+  { id = "ch-448", name = "Huttwil – Sumiswald-Grünen – Wasen i.E. (Museumsbahn)", anchors = [
+    "Parentch:1:sloid:8187",
+    "Parentch:1:sloid:8272",
+    "Parentch:1:sloid:8273",
+  ] },
+  { id = "ch-450", name = "Bern – Olten", anchors = [
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:218",
+  ] },
+  { id = "ch-455", name = "Bern – Luzern", anchors = [
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:5000",
+  ] },
+  { id = "ch-460", name = "Bern – Langnau – Luzern", anchors = [
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:8207",
+    "Parentch:1:sloid:5000",
+  ] },
+  { id = "ch-470", name = "Luzern – Brünig – Interlaken", anchors = [
+    "Parentch:1:sloid:5000",
+    "Parentch:1:sloid:8309",
+    "Parentch:1:sloid:7492",
+  ] },
+  { id = "ch-472", name = "Luzern – Hergiswil  (alle Züge)", anchors = [
+    "Parentch:1:sloid:5000",
+    "Parentch:1:sloid:8318",
+  ] },
+  { id = "ch-473", name = "Alpnachstad – Pilatus", anchors = [
+    "Parentch:1:sloid:8458",
+    "Parentch:1:sloid:8456",
+  ] },
+  { id = "ch-474", name = "Meiringen – Innertkirchen", anchors = [
+    "Parentch:1:sloid:8308",
+    "Parentch:1:sloid:30800",
+  ] },
+  { id = "ch-476", name = "Brienz – Rothorn", anchors = [
+    "Parentch:1:sloid:8350",
+    "Parentch:1:sloid:8352",
+  ] },
+  { id = "ch-476.1", name = "Brienz – Planalp", anchors = [
+    "Parentch:1:sloid:8350",
+    "Parentch:1:sloid:8351",
+  ] },
+  { id = "ch-480", name = "Luzern – Stans – Engelberg", anchors = [
+    "Parentch:1:sloid:5000",
+    "Parentch:1:sloid:8391",
+    "Parentch:1:sloid:8399",
+  ] },
+  { id = "ch-498", name = "Basel SBB – Saint-Louis (Haut-Rhin)", anchors = [
+    "Parentch:1:sloid:10",
+    "Parent8718213",
+  ] },
+  { id = "ch-499", name = "Basel SBB – Basel Bad Bf", anchors = [
+    "Parentch:1:sloid:10",
+    "Parentch:1:sloid:90",
+  ] },
+  { id = "ch-500", name = "Basel – Olten", anchors = [
+    "Parentch:1:sloid:10",
+    "Parentch:1:sloid:218",
+  ] },
+  { id = "ch-501", name = "Basel SBB – Lörrach Hbf – Zell (Wiesental) (S6) (S5)", anchors = [
+    "Parentch:1:sloid:10",
+    "Parent8014441",
+    "Parent8014450",
+  ] },
+  { id = "ch-503", name = "Sissach – Läufelfingen – Olten", anchors = [
+    "Parentch:1:sloid:26",
+    "Parentch:1:sloid:35",
+    "Parentch:1:sloid:218",
+  ] },
+  { id = "ch-510", name = "Olten – Luzern", anchors = [
+    "Parentch:1:sloid:218",
+    "Parentch:1:sloid:5000",
+  ] },
+  { id = "ch-514", name = "Zofingen – Suhr – Lenzburg", anchors = [
+    "Parentch:1:sloid:2001",
+    "Parentch:1:sloid:2103",
+    "Parentch:1:sloid:2119",
+  ] },
+  { id = "ch-550", name = "Bern – Zürich HB", anchors = [
+    "Parentch:1:sloid:7000",
+    "Parentch:1:sloid:3000",
+  ] },
+  { id = "ch-600", name = "Basel/Zürich – Arth-Goldau – (Gotthard Basistunnel) – Bellinzona – Milano", anchors = [
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:5004",
+    "Parentch:1:sloid:5213",
+    "Parent8301700",
+  ] },
+  { id = "ch-601", name = "Luzern – Küssnacht am Rigi – Arth-Goldau – Göschenen", anchors = [
+    "Parentch:1:sloid:5000",
+    "Parentch:1:sloid:5002",
+    "Parentch:1:sloid:5004",
+    "Parentch:1:sloid:5119",
+  ] },
+  { id = "ch-602", name = "Arth-Goldau – Rigi Kulm", anchors = [
+    "Parentch:1:sloid:5063",
+    "Parentch:1:sloid:5069",
+  ] },
+  { id = "ch-603", name = "Vitznau – Rigi Kulm", anchors = [
+    "Parentch:1:sloid:8464",
+    "Parentch:1:sloid:5069",
+  ] },
+  { id = "ch-615", name = "Realp DFB – Furka – Gletsch – Oberwald", anchors = [
+    "Parentch:1:sloid:30612",
+    "Parentch:1:sloid:30614",
+    "Parentch:1:sloid:1635",
+    "Parentch:1:sloid:1661",
+  ] },
+  { id = "ch-620", name = "Locarno – Domodossola (Centovalli)", anchors = [
+    "Parentch:1:sloid:5470",
+    "Parent8301003",
+  ] },
+  { id = "ch-630", name = "Como – Chiasso – Mendrisio – Varese (S40) (S40, S50)", anchors = [
+    "Parent8301307",
+    "Parentch:1:sloid:5307",
+    "Parentch:1:sloid:5305",
+    "Parent8301205",
+  ] },
+  { id = "ch-631", name = "Göschenen – Airolo – Bellinzona – Chiasso – Milano (RE80, S10, S90)", anchors = [
+    "Parentch:1:sloid:5119",
+    "Parentch:1:sloid:5201",
+    "Parentch:1:sloid:5213",
+    "Parentch:1:sloid:5307",
+    "Parent8301700",
+  ] },
+  { id = "ch-632", name = "Castione – Bellinzona – Locarno   (TILO-Linea S20) (RE80)", anchors = [
+    "Parentch:1:sloid:5212",
+    "Parentch:1:sloid:5213",
+    "Parentch:1:sloid:5400",
+  ] },
+  { id = "ch-633", name = "(Bellinzona -) Cadenazzo – Luino – Gallarate (S30)", anchors = [
+    "Parentch:1:sloid:5404",
+    "Parent8301113",
+    "Parent8301030",
+  ] },
+  { id = "ch-635", name = "Lugano – Ponte Tresa (Linea S60)", anchors = [
+    "Parentch:1:sloid:5391",
+    "Parentch:1:sloid:5398",
+  ] },
+  { id = "ch-636", name = "Capolago – Monte Generoso", anchors = [
+    "Parentch:1:sloid:5304",
+    "Parentch:1:sloid:5374",
+  ] },
+  { id = "ch-643", name = "Aarau – Schöftland  (S14)", anchors = [
+    "Parentch:1:sloid:2113",
+    "Parentch:1:sloid:2199",
+  ] },
+  { id = "ch-644", name = "Aarau – Menziken  (S14)", anchors = [
+    "Parentch:1:sloid:2113",
+    "Parentch:1:sloid:2169",
+  ] },
+  { id = "ch-650", name = "Olten – Brugg – Baden – Zürich", anchors = [
+    "Parentch:1:sloid:218",
+    "Parentch:1:sloid:309",
+    "Parentch:1:sloid:3504",
+    "Parentch:1:sloid:3000",
+  ] },
+  { id = "ch-651", name = "Olten – Lenzburg – Zürich", anchors = [
+    "Parentch:1:sloid:218",
+    "Parentch:1:sloid:2119",
+    "Parentch:1:sloid:3000",
+  ] },
+  { id = "ch-652", name = "Brugg – Othmarsingen – Lenzburg   (S23) (S25)", anchors = [
+    "Parentch:1:sloid:309",
+    "Parentch:1:sloid:2105",
+    "Parentch:1:sloid:2119",
+  ] },
+  { id = "ch-653", name = "Aarau – Lenzburg/Othmarsingen – Wohlen – Rotkreuz", anchors = [
+    "Parentch:1:sloid:2113",
+    "Parentch:1:sloid:2119",
+    "Parentch:1:sloid:2213",
+    "Parentch:1:sloid:2202",
+  ] },
+  { id = "ch-654", name = "Wohlen – Bremgarten – Dietikon (S17)", anchors = [
+    "Parentch:1:sloid:2213",
+    "Parentch:1:sloid:2273",
+    "Parentch:1:sloid:3508",
+  ] },
+  { id = "ch-655", name = "Lenzburg – Luzern", anchors = [
+    "Parentch:1:sloid:2119",
+    "Parentch:1:sloid:5000",
+  ] },
+  { id = "ch-660", name = "Zürich – Zug – Luzern", anchors = [
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:2204",
+    "Parentch:1:sloid:5000",
+  ] },
+  { id = "ch-670", name = "Rapperswil SG – Pfäffikon SZ – Arth-Goldau", anchors = [
+    "Parentch:1:sloid:3110",
+    "Parentch:1:sloid:3209",
+    "Parentch:1:sloid:5004",
+  ] },
+  { id = "ch-671", name = "Rapperswil SG – Pfäffikon SZ (alle Züge)", anchors = [
+    "Parentch:1:sloid:3110",
+    "Parentch:1:sloid:3209",
+  ] },
+  { id = "ch-672", name = "Wädenswil – Einsiedeln", anchors = [
+    "Parentch:1:sloid:3206",
+    "Parentch:1:sloid:3283",
+  ] },
+  { id = "ch-700", name = "Basel SBB – Frick – Brugg AG – Zürich HB", anchors = [
+    "Parentch:1:sloid:10",
+    "Parentch:1:sloid:305",
+    "Parentch:1:sloid:309",
+    "Parentch:1:sloid:3000",
+  ] },
+  { id = "ch-701", name = "Baden – Koblenz – Bad Zurzach", anchors = [
+    "Parentch:1:sloid:3504",
+    "Parentch:1:sloid:329",
+    "Parentch:1:sloid:3409",
+  ] },
+  { id = "ch-703", name = "Baden – Regensdorf-Watt – Zürich", anchors = [
+    "Parentch:1:sloid:3504",
+    "Parentch:1:sloid:3526",
+    "Parentch:1:sloid:3000",
+  ] },
+  { id = "ch-710", name = "Brugg AG – Zürich", anchors = [
+    "Parentch:1:sloid:309",
+    "Parentch:1:sloid:3000",
+  ] },
+  { id = "ch-711", name = "Zürich – Affoltern am Albis – Zug", anchors = [
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:2224",
+    "Parentch:1:sloid:2204",
+  ] },
+  { id = "ch-712", name = "Zürich HB – Adliswil – Langnau-Gattikon – Sihlwald (S4)", anchors = [
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3096",
+    "Parentch:1:sloid:3097",
+    "Parentch:1:sloid:3098",
+  ] },
+  { id = "ch-713", name = "Zürich HB – Triemli – Uetliberg (S10)", anchors = [
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3054",
+    "Parentch:1:sloid:3057",
+  ] },
+  { id = "ch-720", name = "Zürich – Thalwil – Ziegelbrücke", anchors = [
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3202",
+    "Parentch:1:sloid:3225",
+  ] },
+  { id = "ch-730", name = "Zürich – Meilen – Rapperswil SG", anchors = [
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3104",
+    "Parentch:1:sloid:3110",
+  ] },
+  { id = "ch-731", name = "Zürich Stadelhofen – Forch – Esslingen (S18)", anchors = [
+    "Parentch:1:sloid:3059",
+    "Parentch:1:sloid:3065",
+    "Parentch:1:sloid:3060",
+  ] },
+  { id = "ch-735", name = "Rapperswil SG – Ziegelbrücke", anchors = [
+    "Parentch:1:sloid:3110",
+    "Parentch:1:sloid:3225",
+  ] },
+  { id = "ch-736", name = "Ziegelbrücke – Linthal", anchors = [
+    "Parentch:1:sloid:3225",
+    "Parentch:1:sloid:3239",
+  ] },
+  { id = "ch-740", name = "Zürich – Uster – Wetzikon – Hinwil", anchors = [
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3125",
+    "Parentch:1:sloid:3123",
+    "Parentch:1:sloid:3130",
+  ] },
+  { id = "ch-742", name = "Bauma – Hinwil (historische Züge)", anchors = [
+    "Parentch:1:sloid:3134",
+    "Parentch:1:sloid:3130",
+  ] },
+  { id = "ch-749", name = "Zürich HB – Wallisellen (alle Züge)", anchors = [
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3129",
+  ] },
+  { id = "ch-750", name = "Zürich – Winterthur (via Flughafen/Kloten)", anchors = [
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:6000",
+  ] },
+  { id = "ch-751", name = "Zürich – Winterthur (via Wallisellen/Stadelhofen)", anchors = [
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:6000",
+  ] },
+  { id = "ch-752", name = "Zürich HB – Zürich Flughafen (alle Züge)", anchors = [
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3016",
+  ] },
+  { id = "ch-753", name = "Effretikon – Wetzikon", anchors = [
+    "Parentch:1:sloid:3305",
+    "Parentch:1:sloid:3123",
+  ] },
+  { id = "ch-754", name = "Winterthur – Bauma – Rüti ZH", anchors = [
+    "Parentch:1:sloid:6000",
+    "Parentch:1:sloid:3134",
+    "Parentch:1:sloid:3121",
+  ] },
+  { id = "ch-760", name = "Schaffhausen – Bülach – Zürich", anchors = [
+    "Parentch:1:sloid:3424",
+    "Parentch:1:sloid:3400",
+    "Parentch:1:sloid:3000",
+  ] },
+  { id = "ch-761", name = "Waldshut – Koblenz – Bad Zurzach – Bülach – Winterthur", anchors = [
+    "Parent8014474",
+    "Parentch:1:sloid:329",
+    "Parentch:1:sloid:3409",
+    "Parentch:1:sloid:3400",
+    "Parentch:1:sloid:6000",
+  ] },
+  { id = "ch-762", name = "Schaffhausen – Winterthur", anchors = [
+    "Parentch:1:sloid:3424",
+    "Parentch:1:sloid:6000",
+  ] },
+  { id = "ch-763", name = "Erzingen – Schaffhausen – Singen (Hohentwiel)", anchors = [
+    "Parent8014481",
+    "Parentch:1:sloid:3424",
+    "Parent8014558",
+  ] },
+  { id = "ch-800.02", name = "Zürich Flughafen – Zürich HB – Ziegelbrücke (S2)", anchors = [
+    "Parentch:1:sloid:3016",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3225",
+  ] },
+  { id = "ch-800.03", name = "Bülach – Zürich HB – Wetzikon ZH (S3)", anchors = [
+    "Parentch:1:sloid:3400",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3123",
+  ] },
+  { id = "ch-800.05", name = "Zug – Zürich HB – Pfäffikon SZ (S5)", anchors = [
+    "Parentch:1:sloid:2204",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3209",
+  ] },
+  { id = "ch-800.06", name = "Uetikon – Zürich HB – Baden (S6)", anchors = [
+    "Parentch:1:sloid:3105",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3504",
+  ] },
+  { id = "ch-800.07", name = "Rapperswil SG – Zürich HB – Winterthur (S7)", anchors = [
+    "Parentch:1:sloid:3110",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:6000",
+  ] },
+  { id = "ch-800.08", name = "Ziegelbrücke – Zürich HB – Winterthur (S8)", anchors = [
+    "Parentch:1:sloid:3225",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:6000",
+  ] },
+  { id = "ch-800.09", name = "Uster – Zürich HB – Schaffhausen (S9)", anchors = [
+    "Parentch:1:sloid:3125",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3424",
+  ] },
+  { id = "ch-800.11", name = "Seuzach – Zürich HB – Aarau (S11)", anchors = [
+    "Parentch:1:sloid:6020",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:2113",
+  ] },
+  { id = "ch-800.111", name = "Winterthur – Zürich HB – Olten (SN11)", anchors = [
+    "Parentch:1:sloid:6000",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:218",
+  ] },
+  { id = "ch-800.12", name = "Brugg AG – Zürich HB – Wil SG (S12)", anchors = [
+    "Parentch:1:sloid:309",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:6206",
+  ] },
+  { id = "ch-800.121", name = "Winterthur – St. Gallen (SN21)", anchors = [
+    "Parentch:1:sloid:6000",
+    "Parentch:1:sloid:6302",
+  ] },
+  { id = "ch-800.122", name = "Winterthur – Heerbrugg (SN22)", anchors = [
+    "Parentch:1:sloid:6000",
+    "Parentch:1:sloid:6317",
+  ] },
+  { id = "ch-800.13", name = "Wädenswil – Einsiedeln (S13)", anchors = [
+    "Parentch:1:sloid:3206",
+    "Parentch:1:sloid:3283",
+  ] },
+  { id = "ch-800.14", name = "Rapperswil SG – Zürich HB – Affoltern am Albis (S14)", anchors = [
+    "Parentch:1:sloid:3110",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:2224",
+  ] },
+  { id = "ch-800.15", name = "Niederweningen – Zürich HB – Rapperswil SG (S15)", anchors = [
+    "Parentch:1:sloid:3319",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3110",
+  ] },
+  { id = "ch-800.16", name = "Rapperswil SG – Zürich HB – Zürich Flughafen (S16)", anchors = [
+    "Parentch:1:sloid:3110",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3016",
+  ] },
+  { id = "ch-800.165", name = "Schaffhausen – Bülach (SN65)", anchors = [
+    "Parentch:1:sloid:3424",
+    "Parentch:1:sloid:3400",
+  ] },
+  { id = "ch-800.19", name = "Koblenz – Zürich HB – Pfäffikon ZH (S19)", anchors = [
+    "Parentch:1:sloid:329",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3301",
+  ] },
+  { id = "ch-800.20", name = "Uerikon – Zürich HB – Zürich Hardbrücke (S20)", anchors = [
+    "Parentch:1:sloid:3108",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3020",
+  ] },
+  { id = "ch-800.21", name = "Zürich HB – Zürich Oerlikon – Regensdorf-Watt (S21)", anchors = [
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3006",
+    "Parentch:1:sloid:3526",
+  ] },
+  { id = "ch-800.23", name = "Romanshorn – Zürich Stadelhofen – Zürich HB (S23)", anchors = [
+    "Parentch:1:sloid:6121",
+    "Parentch:1:sloid:3003",
+    "Parentch:1:sloid:3000",
+  ] },
+  { id = "ch-800.24", name = "Zug – Zürich HB – Weinfelden (S24)", anchors = [
+    "Parentch:1:sloid:2204",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:6105",
+  ] },
+  { id = "ch-800.25", name = "Linthal – Zürich HB (S25)", anchors = [
+    "Parentch:1:sloid:3239",
+    "Parentch:1:sloid:3000",
+  ] },
+  { id = "ch-800.26", name = "Winterthur – Rüti ZH (S26)", anchors = [
+    "Parentch:1:sloid:6000",
+    "Parentch:1:sloid:3121",
+  ] },
+  { id = "ch-800.29", name = "Baden – Olten (S29)", anchors = [
+    "Parentch:1:sloid:3504",
+    "Parentch:1:sloid:218",
+  ] },
+  { id = "ch-800.30", name = "Winterthur – Weinfelden (S30)", anchors = [
+    "Parentch:1:sloid:6000",
+    "Parentch:1:sloid:6105",
+  ] },
+  { id = "ch-800.33", name = "Winterthur – Schaffhausen (S33)", anchors = [
+    "Parentch:1:sloid:6000",
+    "Parentch:1:sloid:3424",
+  ] },
+  { id = "ch-800.35", name = "Winterthur – Wil SG (S35)", anchors = [
+    "Parentch:1:sloid:6000",
+    "Parentch:1:sloid:6206",
+  ] },
+  { id = "ch-800.36", name = "Waldshut – Bülach (S36)", anchors = [
+    "Parent8014474",
+    "Parentch:1:sloid:3400",
+  ] },
+  { id = "ch-800.40", name = "Einsiedeln – Rapperswil SG (S40)", anchors = [
+    "Parentch:1:sloid:3283",
+    "Parentch:1:sloid:3110",
+  ] },
+  { id = "ch-800.41", name = "Bülach – Winterthur (S41)", anchors = [
+    "Parentch:1:sloid:3400",
+    "Parentch:1:sloid:6000",
+  ] },
+  { id = "ch-800.42", name = "Muri AG – Zürich Altstetten – Zürich HB (S42)", anchors = [
+    "Parentch:1:sloid:2215",
+    "Parentch:1:sloid:3001",
+    "Parentch:1:sloid:3000",
+  ] },
+  { id = "ch-800.SN1", name = "Aarau – Zürich HB – Oberwinterthur (SN1)", anchors = [
+    "Parentch:1:sloid:2113",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:6016",
+  ] },
+  { id = "ch-800.SN3", name = "Winterthur – Stein am Rhein (SN3)", anchors = [
+    "Parentch:1:sloid:6000",
+    "Parentch:1:sloid:6139",
+  ] },
+  { id = "ch-800.SN6", name = "Würenlos – Zürich HB – Winterthur (SN6)", anchors = [
+    "Parentch:1:sloid:3529",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:6000",
+  ] },
+  { id = "ch-800.SN8", name = "Lachen SZ – Zürich HB – Pfäffikon ZH (SN8)", anchors = [
+    "Parentch:1:sloid:3220",
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3301",
+  ] },
+  { id = "ch-820", name = "Schaffhausen – Kreuzlingen – Romanshorn", anchors = [
+    "Parentch:1:sloid:3424",
+    "Parentch:1:sloid:6131",
+    "Parentch:1:sloid:6121",
+  ] },
+  { id = "ch-821", name = "Stein am Rhein – Winterthur", anchors = [
+    "Parentch:1:sloid:6139",
+    "Parentch:1:sloid:6000",
+  ] },
+  { id = "ch-830", name = "Konstanz – Weinfelden", anchors = [
+    "Parent8014586",
+    "Parentch:1:sloid:6105",
+  ] },
+  { id = "ch-835", name = "Weinfelden – Wil SG", anchors = [
+    "Parentch:1:sloid:6105",
+    "Parentch:1:sloid:6206",
+  ] },
+  { id = "ch-840", name = "Winterthur – Frauenfeld – Romanshorn", anchors = [
+    "Parentch:1:sloid:6000",
+    "Parentch:1:sloid:6100",
+    "Parentch:1:sloid:6121",
+  ] },
+  { id = "ch-841", name = "Frauenfeld – Wil SG", anchors = [
+    "Parentch:1:sloid:6100",
+    "Parentch:1:sloid:6206",
+  ] },
+  { id = "ch-845", name = "Romanshorn – Rorschach", anchors = [
+    "Parentch:1:sloid:6121",
+    "Parentch:1:sloid:6311",
+  ] },
+  { id = "ch-850", name = "Winterthur – St. Gallen", anchors = [
+    "Parentch:1:sloid:6000",
+    "Parentch:1:sloid:6302",
+  ] },
+  { id = "ch-852", name = "Weinfelden – St. Gallen", anchors = [
+    "Parentch:1:sloid:6105",
+    "Parentch:1:sloid:6302",
+  ] },
+  { id = "ch-853", name = "Wil SG – Wattwil", anchors = [
+    "Parentch:1:sloid:6206",
+    "Parentch:1:sloid:6200",
+  ] },
+  { id = "ch-854", name = "Gossau SG – Herisau – Appenzell – Wasserauen", anchors = [
+    "Parentch:1:sloid:6210",
+    "Parentch:1:sloid:6290",
+    "Parentch:1:sloid:6286",
+    "Parentch:1:sloid:6289",
+  ] },
+  { id = "ch-855", name = "Appenzell-Gais-St. Gallen-Speicher-Trogen", anchors = [
+    "Parentch:1:sloid:6286",
+    "Parentch:1:sloid:6378",
+    "Parentch:1:sloid:6302",
+    "Parentch:1:sloid:6366",
+    "Parentch:1:sloid:6369",
+  ] },
+  { id = "ch-856", name = "Gais – Altstätten Stadt", anchors = [
+    "Parentch:1:sloid:6378",
+    "Parentch:1:sloid:6379",
+  ] },
+  { id = "ch-857", name = "Rorschach – Heiden", anchors = [
+    "Parentch:1:sloid:6311",
+    "Parentch:1:sloid:6355",
+  ] },
+  { id = "ch-858", name = "Rheineck – Walzenhausen", anchors = [
+    "Parentch:1:sloid:6313",
+    "Parentch:1:sloid:6350",
+  ] },
+  { id = "ch-870", name = "St. Gallen – Wattwil – Rapperswil SG", anchors = [
+    "Parentch:1:sloid:6302",
+    "Parentch:1:sloid:6200",
+    "Parentch:1:sloid:3110",
+  ] },
+  { id = "ch-871", name = "Romanshorn – St. Gallen", anchors = [
+    "Parentch:1:sloid:6121",
+    "Parentch:1:sloid:6302",
+  ] },
+  { id = "ch-873", name = "St. Gallen – Wattwil – Nesslau-Neu St. Johann", anchors = [
+    "Parentch:1:sloid:6302",
+    "Parentch:1:sloid:6200",
+    "Parentch:1:sloid:6299",
+  ] },
+  { id = "ch-880", name = "St. Gallen – Rorschach – Buchs SG – Sargans", anchors = [
+    "Parentch:1:sloid:6302",
+    "Parentch:1:sloid:6311",
+    "Parentch:1:sloid:9404",
+    "Parentch:1:sloid:9411",
+  ] },
+  { id = "ch-881", name = "Wil SG – St. Gallen – Altstätten SG (alle Züge)", anchors = [
+    "Parentch:1:sloid:6206",
+    "Parentch:1:sloid:6302",
+    "Parentch:1:sloid:6319",
+  ] },
+  { id = "ch-900", name = "Zürich HB – Ziegelbrücke – Sargans – Chur", anchors = [
+    "Parentch:1:sloid:3000",
+    "Parentch:1:sloid:3225",
+    "Parentch:1:sloid:9411",
+    "Parentch:1:sloid:9000",
+  ] },
+  { id = "ch-905", name = "Sargans – Chur", anchors = [
+    "Parentch:1:sloid:9411",
+    "Parentch:1:sloid:9000",
+  ] },
+  { id = "ch-910", name = "Landquart – Davos Platz", anchors = [
+    "Parentch:1:sloid:9002",
+    "Parentch:1:sloid:9073",
+  ] },
+  { id = "ch-915", name = "Davos – Filisur", anchors = [
+    "Parentch:1:sloid:9073",
+    "Parentch:1:sloid:9195",
+  ] },
+  { id = "ch-920", name = "Chur – Disentis/Mustér – Andermatt", anchors = [
+    "Parentch:1:sloid:9000",
+    "Parentch:1:sloid:9179",
+    "Parentch:1:sloid:5165",
+  ] },
+  { id = "ch-930", name = "Chur – Arosa", anchors = [
+    "Parentch:1:sloid:9000",
+    "Parentch:1:sloid:9157",
+  ] },
+  { id = "ch-940", name = "Chur – Thusis – St. Moritz", anchors = [
+    "Parentch:1:sloid:9000",
+    "Parentch:1:sloid:9189",
+    "Parentch:1:sloid:9253",
+  ] },
+  { id = "ch-940.1", name = "Filisur – Alvaneu (Viaduktshuttle)", anchors = [
+    "Parentch:1:sloid:9195",
+    "Parentch:1:sloid:9194",
+  ] },
+  { id = "ch-941", name = "Schiers – Landquart – Chur – Thusis", anchors = [
+    "Parentch:1:sloid:9060",
+    "Parentch:1:sloid:9002",
+    "Parentch:1:sloid:9000",
+    "Parentch:1:sloid:9189",
+  ] },
+  { id = "ch-950", name = "St. Moritz – Pontresina – Tirano", anchors = [
+    "Parentch:1:sloid:9253",
+    "Parentch:1:sloid:9255",
+    "Parentch:1:sloid:9369",
+  ] },
+  { id = "ch-960", name = "Pontresina – Samedan – Scuol-Tarasp", anchors = [
+    "Parentch:1:sloid:9255",
+    "Parentch:1:sloid:9251",
+    "Parentch:1:sloid:9268",
+  ] },
+]
