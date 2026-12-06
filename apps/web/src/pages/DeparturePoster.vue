@@ -12,6 +12,7 @@ import { trainSlug } from "../lib/url.ts";
 import { useKeys } from "../lib/keys.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { loadStations, stationById } from "../lib/stations.ts";
+import { countryOfPath, countryOfStation } from "../lib/country.ts";
 
 /** [minutes after midnight of the service day, category, number, destination id, following stop ids, days index, platform] */
 type Row = [number, string, string, string, string[], number, string];
@@ -38,7 +39,11 @@ const missing = shallowRef(false);
 watch(
   id,
   async (sid) => {
-    const load = Object.entries(files).find(([p]) => p.endsWith(`/${sid}.toml`))?.[1];
+    // a station abroad can have a plan in several countries' data (București Nord also in
+    // Austria's, for ÖBB's trains there): its own country's first, which has all its trains
+    const own = countryOfStation(sid);
+    const all = Object.entries(files).filter(([p]) => p.endsWith(`/${sid}.toml`));
+    const load = (all.find(([p]) => own && countryOfPath(p) === own) ?? all[0])?.[1];
     missing.value = !load;
     data.value = load ? (await load()).default : undefined;
   },
