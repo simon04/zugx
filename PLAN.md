@@ -1116,6 +1116,19 @@ Feedback: DB long-distance realtime is well covered in ÖBB HAFAS, but many Swis
 
 **Suggested**: Switzerland first (opentransportdata.swiss GTFS-RT, licence check first), proxy fetching every minute, merged into train run, departure board and Bildfahrplan, radar delay colour only; then Renfe GTFS-RT for Spain the same way.
 
+**Germany (checked 2026-12-06)**: DB switched off its HAFAS API (mgate) around January 2025 (hafas-client's DB profile, KDE bug 499193, v6.db.transport.rest). Its replacement in the community, db-vendo-client, wraps the DB Navigator's "vendo"/"movas" API: unofficial, much tighter rate limits, may be switched off, no radar, and its readme says DB's permission is needed.
+
+| Option                              | Gives                                                               | Catch                                                                                         |
+| ----------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| ÖBB HAFAS (today)                   | radar, train runs, boards                                           | German realtime partial (München 27/41, Frankfurt 15/40, Berlin/Köln almost none)             |
+| DB Navigator API (db-vendo-client)  | train runs, boards, journeys with realtime                          | unofficial, tight limits, permission needed, may disappear; no radar                          |
+| DB API Marketplace "Timetables"     | official station boards with realtime changes, free with an API key | per station only; licence and limits not yet verified; no positions (radar would interpolate) |
+| regional HAFAS (VBB, RMV, NAH.SH …) | some with radar and realtime for their region                       | mostly unofficial (RMV: official API with key); one setup per region                          |
+
+zugx's HAFAS client speaks the mgate protocol of the regional servers (a profile with their credentials); DB Navigator and Timetables need their own small clients. All via the server proxy (API keys not in the browser).
+
+**Suggested for Germany**: the official DB "Timetables" API first (licence and limits checked first): realtime for German stations' boards, train runs and the Bildfahrplan where ÖBB HAFAS has none — fetched on the server, cached, marked as the source, like Switzerland above. The radar stays on ÖBB HAFAS. db-vendo-client only with DB's permission.
+
 ### Historical realtime and transfer success probability (idea 2026-11-25)
 
 Question: how well is historical realtime data available as open data, and could it give the journey search a success probability per transfer? (Scotty shows a train's realtime of the last week: HAFAS keeps it a few days, not an archive, and only via the unofficial API.)
