@@ -20,8 +20,8 @@ const EMAIL = "simon.legner@gmail.com";
       <h2>Grundlegende Richtung</h2>
       <p>
         zugx ist eine private, nicht-kommerzielle Website mit Fahrplan- und Echtzeitinformationen zu
-        Zügen in Österreich, Deutschland, der Schweiz, Slowenien und Spanien. Es gibt keine Werbung
-        und keine Bezahlfunktionen.
+        Zügen in Österreich, Deutschland, der Schweiz, Rumänien, Slowenien und Spanien. Es gibt
+        keine Werbung und keine Bezahlfunktionen.
       </p>
       <h2>Keine Verbindung zur ÖBB</h2>
       <p>
@@ -35,7 +35,11 @@ const EMAIL = "simon.legner@gmail.com";
         >), CC BY 4.0;
         <a href="https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
           >opentransportdata.swiss</a
-        >, <a href="https://opentransportdata.swiss/en/terms-of-use/">Nutzungsbedingungen</a>).
+        >, <a href="https://opentransportdata.swiss/en/terms-of-use/">Nutzungsbedingungen</a>;
+        Informatică Feroviară (<a
+          href="https://data.gov.ro/dataset/mers-tren-sntfc-cfr-calatori-s-a"
+          >data.gov.ro</a
+        >), <a href="https://data.gov.ro/pages/licence">OGL-ROU-1.0</a> (Ferotrafic: CC BY 4.0)).
         Angaben ohne Gewähr – verbindlich sind die Informationen des jeweiligen
         Verkehrsunternehmens.
       </p>
@@ -67,8 +71,8 @@ const EMAIL = "simon.legner@gmail.com";
       <h2>Namen</h2>
       <p>
         zugx je zasebna, nekomercialna spletna stran z informacijami o voznem redu in podatki v
-        realnem času za vlake v Avstriji, Nemčiji, Švici, Sloveniji in Španiji. Ni oglasov in
-        ničesar ni mogoče kupiti.
+        realnem času za vlake v Avstriji, Nemčiji, Švici, Romuniji, Sloveniji in Španiji. Ni oglasov
+        in ničesar ni mogoče kupiti.
       </p>
       <h2>Ni povezave z ÖBB ali SŽ</h2>
       <p>
@@ -82,8 +86,12 @@ const EMAIL = "simon.legner@gmail.com";
         >), CC BY 4.0;
         <a href="https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
           >opentransportdata.swiss</a
-        >, <a href="https://opentransportdata.swiss/en/terms-of-use/">pogoji uporabe</a>). Brez
-        jamstva za točnost – zavezujoče so informacije prevoznika.
+        >, <a href="https://opentransportdata.swiss/en/terms-of-use/">pogoji uporabe</a>;
+        Informatică Feroviară (<a
+          href="https://data.gov.ro/dataset/mers-tren-sntfc-cfr-calatori-s-a"
+          >data.gov.ro</a
+        >), <a href="https://data.gov.ro/pages/licence">OGL-ROU-1.0</a> (Ferotrafic: CC BY 4.0)).
+        Brez jamstva za točnost – zavezujoče so informacije prevoznika.
       </p>
       <h2>Zunanje povezave</h2>
       <p>
@@ -112,8 +120,8 @@ const EMAIL = "simon.legner@gmail.com";
       <h2>Finalidad</h2>
       <p>
         zugx es un sitio web privado y sin ánimo de lucro con información de horarios y en tiempo
-        real sobre trenes en Austria, Alemania, Suiza, Eslovenia y España. No hay publicidad ni nada
-        que comprar.
+        real sobre trenes en Austria, Alemania, Suiza, Rumanía, Eslovenia y España. No hay
+        publicidad ni nada que comprar.
       </p>
       <h2>Sin vinculación con ÖBB</h2>
       <p>
@@ -127,8 +135,12 @@ const EMAIL = "simon.legner@gmail.com";
         >), CC BY 4.0;
         <a href="https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
           >opentransportdata.swiss</a
-        >, <a href="https://opentransportdata.swiss/en/terms-of-use/">condiciones de uso</a>). Sin
-        garantía de exactitud – la información vinculante es la del operador correspondiente.
+        >, <a href="https://opentransportdata.swiss/en/terms-of-use/">condiciones de uso</a>;
+        Informatică Feroviară (<a
+          href="https://data.gov.ro/dataset/mers-tren-sntfc-cfr-calatori-s-a"
+          >data.gov.ro</a
+        >), <a href="https://data.gov.ro/pages/licence">OGL-ROU-1.0</a> (Ferotrafic: CC BY 4.0)).
+        Sin garantía de exactitud – la información vinculante es la del operador correspondiente.
       </p>
       <h2>Enlaces externos</h2>
       <p>
@@ -157,8 +169,8 @@ const EMAIL = "simon.legner@gmail.com";
       <h2>Purpose</h2>
       <p>
         zugx is a private, non-commercial website with timetable and realtime information on trains
-        in Austria, Germany, Switzerland, Slovenia and Spain. There is no advertising and nothing to
-        buy.
+        in Austria, Germany, Switzerland, Romania, Slovenia and Spain. There is no advertising and
+        nothing to buy.
       </p>
       <h2>Not affiliated with ÖBB</h2>
       <p>
@@ -173,7 +185,10 @@ const EMAIL = "simon.legner@gmail.com";
         >), CC BY 4.0;
         <a href="https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
           >opentransportdata.swiss</a
-        >, <a href="https://opentransportdata.swiss/en/terms-of-use/">terms of use</a>). No
+        >, <a href="https://opentransportdata.swiss/en/terms-of-use/">terms of use</a>; Informatică
+        Feroviară (<a href="https://data.gov.ro/dataset/mers-tren-sntfc-cfr-calatori-s-a"
+          >data.gov.ro</a
+        >), <a href="https://data.gov.ro/pages/licence">OGL-ROU-1.0</a> (Ferotrafic: CC BY 4.0)). No
         guarantee of accuracy – the operator's information is binding.
       </p>
       <h2>External links</h2>
