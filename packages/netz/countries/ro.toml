@@ -1,0 +1,124 @@
+# Bildfahrplan sheets (corridors) of Romania along the CFR main lines (line numbers from OSM,
+# packages/vzg/data/ro). No open list of the timetable tables exists, so these are hand-made.
+# Anchors: CFR station codes (the stop ids of the converted "Mers tren" data, gtfs:ro) in corridor
+# order; the stations between them come from the trains (see CorridorDef in src/corridors.ts).
+
+[[corridors]]
+id = "ro-300-ploiesti"
+name = "București – Ploiești – Câmpina – Sinaia – Predeal – Brașov"
+anchors = [
+  "10017", # București Nord
+  "30304", # Ploiești Vest
+  "30421", # Câmpina
+  "30524", # Sinaia
+  "30615", # Predeal
+  "30691", # Brașov
+]
+
+[[corridors]]
+id = "ro-300-transilvania"
+name = "Brașov – Sighișoara – Mediaș – Teiuș – Războieni – Cluj-Napoca"
+anchors = [
+  "30691", # Brașov
+  "31217", # Sighișoara
+  "31334", # Mediaș
+  "31645", # Teiuș
+  "31774", # Războieni
+  "32015", # Cluj Napoca
+]
+
+[[corridors]]
+id = "ro-300-oradea"
+name = "Cluj-Napoca – Huedin – Oradea"
+anchors = [
+  "32015", # Cluj Napoca
+  "32261", # Huedin
+  "32663", # Oradea
+]
+
+[[corridors]]
+id = "ro-800"
+name = "București – Fetești – Medgidia – Constanța"
+anchors = [
+  "10017", # București Nord
+  "80505", # Fetești
+  "80684", # Medgidia
+  "80892", # Constanța
+]
+
+[[corridors]]
+id = "ro-900"
+name = "București – Roșiori – Craiova – Orșova – Caransebeș – Timișoara"
+anchors = [
+  "10017", # București Nord
+  "10287", # Videle
+  "10445", # Roșiori Nord
+  "10770", # Craiova
+  "10902", # Filiași
+  "11231", # Orșova
+  "11308", # Băile Herculane
+  "11554", # Caransebeș
+  "11695", # Lugoj
+  "11906", # Timișoara Nord
+]
+
+[[corridors]]
+id = "ro-500"
+name = "București – Ploiești – Buzău – Focșani – Bacău – Pașcani – Suceava"
+anchors = [
+  "10017", # București Nord
+  "50017", # Ploiești Sud
+  "50342", # Buzău
+  "50603", # Focșani
+  "50691", # Mărășești
+  "50811", # Adjud
+  "51059", # Bacău
+  "51190", # Roman
+  "51358", # Pașcani
+  "51607", # Suceava
+]
+
+[[corridors]]
+id = "ro-600"
+name = "Pașcani – Iași"
+anchors = [
+  "51358", # Pașcani
+  "60921", # Iași
+]
+
+[[corridors]]
+id = "ro-200"
+name = "Brașov – Făgăraș – Sibiu"
+anchors = [
+  "30691", # Brașov
+  "20232", # Făgăraș
+  "20658", # Sibiu
+]
+
+[[corridors]]
+id = "ro-100"
+name = "Arad – Deva – Simeria – Alba Iulia – Teiuș"
+anchors = [
+  "21834", # Arad
+  "21286", # Deva
+  "21236", # Simeria
+  "23038", # Alba Iulia
+  "31645", # Teiuș
+]
+
+[[corridors]]
+id = "ro-700"
+name = "Buzău – Brăila – Galați"
+anchors = [
+  "50342", # Buzău
+  "70706", # Brăila
+  "71059", # Galați
+]
+
+[[corridors]]
+id = "ro-aeroport"
+name = "București Nord – Aeroport Henri Coandă"
+anchors = [
+  "10017", # București Nord
+  "69989", # Aeroport H. Coandă T1
+]
