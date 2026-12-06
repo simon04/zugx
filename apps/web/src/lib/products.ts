@@ -28,6 +28,8 @@ export const LONG_DISTANCE = new Set([
   // Germany: Eurostar (ex Thalys), FlixTrain
   "EUR",
   "FLX",
+  // Switzerland: panorama trains (Glacier, Bernina, GoldenPass Express)
+  "PE",
 ]);
 export const REGIONAL = new Set([
   ...["CJX", "REX", "R", "RB", "RE", "ER", "Os", "SB"],
@@ -37,9 +39,11 @@ export const REGIONAL = new Set([
   ...["AVANT", "REG"],
   // Germany: Interregio-Express, Metropol-Express (Baden-Württemberg), Flughafen-Express (Berlin)
   ...["IRE", "MEX", "FEX"],
+  // Switzerland: French TER (Geneva, Basel), rack railways (Jungfraubahn, Gornergrat …)
+  ...["TER", "CC"],
 ]);
-/** S-Bahn and suburban trains (Bulgaria: KPV крайградски, Spain: C Cercanías/Rodalies) */
-export const SUBURBAN = new Set(["S", "KPV", "C"]);
+/** S-Bahn and suburban trains (Bulgaria: KPV крайградски, Spain: C Cercanías/Rodalies, Switzerland: SN night S-Bahn) */
+export const SUBURBAN = new Set(["S", "KPV", "C", "SN"]);
 export const NIGHT = new Set(["NJ", "EN"]);
 
 /** private long-distance operators (WESTbahn, RegioJet, Leo Express): orange */

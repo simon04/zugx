@@ -14,6 +14,7 @@ export const CATEGORY_ORDER = [
   "FR",
   "EC",
   "IC",
+  "PE",
   "EN",
   "NJ",
   "ES",
@@ -32,12 +33,15 @@ export const CATEGORY_ORDER = [
   "MEX",
   "FEX",
   "RE",
+  "TER",
   "RB",
   "RR",
   "OS",
   "R",
+  "CC",
   "REG",
   "S",
+  "SN",
   "C",
 ] as const;
 
@@ -60,6 +64,8 @@ export const LONG_DISTANCE_CATEGORIES: readonly string[] = [
   // Germany: Eurostar (ex Thalys), FlixTrain
   "EUR",
   "FLX",
+  // Switzerland: panorama trains (Glacier, Bernina, GoldenPass Express)
+  "PE",
   // other countries' long-distance trains: Slovenia InterCity Slovenija, Croatia international,
   // Montenegro / Serbia brzi voz, Bulgaria бърз, експресен, международен бърз влак; Spain
   // (Renfe) AVE, AVLO (low-cost AVE), Euromed
