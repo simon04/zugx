@@ -1,0 +1,42 @@
+id = "301d"
+ref = "301D"
+name = "Linia 301D Pantelimon - Jilava"
+operator = "CFR Infrastructură"
+gauge = "1435"
+from = "Pantelimon"
+to = "Jilava"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 25.486
+length = 25.486
+speeds = [[0, 7.728, 50, 50], [7.728, 13.204, 30, 30], [13.204, 13.241, 15, 15], [13.241, 17.363, 30, 30], [17.363, 25.486, 50, 50]]
+curves = [[0.1, 0.4, 270], [1.85, 2.05, 990], [3.475, 3.675, 1110], [5.225, 5.475, 1070], [6.8, 6.85, 2630], [8.525, 8.85, 740], [9.85, 10.075, 720], [10.25, 10.925, 450], [11, 12, 430], [12.525, 12.8, 620], [13.15, 13.7, 270], [14.2, 14.575, 500], [15.025, 15.3, 910], [16.125, 16.25, 1370], [17.6, 17.675, 2750], [20.85, 21.175, 1190], [22.25, 22.725, 420]]
+points = [
+  { km = 2.547, kind = "halt", label = "Berceni", pos = [44.33674, 26.13965] },
+  { km = 25.486, kind = "station", label = "Pantelimon", pos = [44.47806, 26.19186], uic = "5380103" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.57, kmTo = 0.585, length = 14 },
+  { kind = "bridge", kmFrom = 13.204, kmTo = 13.241, length = 36 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "isrmGamj~C~FmE`AyBl@wDZa|BSyGiQavBgg@{`C}q@gzA{[sx@", v = 50 },
+  { line = "}qvmGwp{~CgZav@mFyH{w@ck@uDoAaQ}AeDeBcEeEmBsDsAmFo@eVoAoIsDaHqH_FuHaBwGjAm^|XiEtBuD`@wVJ", v = 30 },
+  { line = "m_~mG_m`_D_AB", v = 15 },
+  { line = "ma~mG{l`_DiBVgFvCyBEwAy@wA_CgMgj@eCgGqEoEi_@kRyFeAwq@qD{`A`D", v = 30 },
+  { line = "akdnGm}b_DyOLqbB_EsrAB_MbCe~@|]sBzB}AfDqBrNgX|sE", v = 50 },
+]
+posts = [[0, 44.33733, 26.10913], [1, 44.33542, 26.12044], [2, 44.33544, 26.133], [3, 44.33731, 26.1453], [4, 44.3399, 26.15729], [5, 44.34345, 26.16884], [6, 44.34834, 26.1793], [7, 44.35384, 26.18925], [8, 44.35897, 26.19958], [9, 44.365, 26.2086], [10, 44.37292, 26.21454], [11, 44.37901, 26.22133], [12, 44.38557, 26.22618], [13, 44.39375, 26.22176], [14, 44.40046, 26.22596], [15, 44.40707, 26.23357], [16, 44.41593, 26.23526], [17, 44.42491, 26.23489], [18, 44.4339, 26.23474], [19, 44.44288, 26.2353], [20, 44.45187, 26.23554], [21, 44.46086, 26.23538], [22, 44.46941, 26.2315], [23, 44.47456, 26.22277], [24, 44.47602, 26.21034], [25, 44.47748, 26.1979]]
+
+[[connections]]
+km = 25.486
+station = "Pantelimon"
+lines = [
+  { id = "700", name = "700", km = 317.489 },
+  { id = "801b", ref = "801B", name = "Linia 801B București Obor - Pantelimon", km = 6.066 },
+]

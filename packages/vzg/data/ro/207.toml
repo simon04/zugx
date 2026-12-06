@@ -1,0 +1,39 @@
+id = "207"
+name = "207"
+operator = "CFR"
+gauge = "1435"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.167
+length = 6.167
+speeds = [[0, 5.957, "", ""], [5.957, 6.167, 60, 60]]
+curves = [[0.125, 0.425, 620], [0.75, 1.125, 560], [1.175, 1.7, 510], [1.85, 2.1, 1390], [3.65, 4.25, 370], [5.225, 5.4, 920]]
+points = [
+  { km = 1.357, kind = "halt", label = "Bârcea Mare", pos = [45.84139, 22.96485] },
+  { km = 6.167, kind = "station", label = "Simeria", pos = [45.84647, 23.01411], uic = "5321236" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.126, kmTo = 1.162, length = 36 },
+  { kind = "bridge", kmFrom = 2.774, kmTo = 2.803, length = 30 },
+  { kind = "bridge", kmFrom = 3.628, kmTo = 3.666, length = 38 },
+  { kind = "bridge", kmFrom = 3.843, kmTo = 3.862, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qdwvGesakCiI_FgDqDuPa_@qBmK}@kYiAiGeBsEwBiD}MgMkDcFm}@qzAmCyFs@gDMcIxAgJ|f@_hAjOqo@" },
+  { line = "uryvGygmkCtCqN", v = 60 },
+]
+posts = [[0, 45.83513, 22.95107], [1, 45.84103, 22.96028], [2, 45.84555, 22.97039], [3, 45.85187, 22.97958], [4, 45.85707, 22.98959], [5, 45.85186, 23.00001], [6, 45.84748, 23.0112]]
+
+[[connections]]
+km = 6.167
+station = "Simeria"
+lines = [
+  { id = "116", ref = "116", name = "202", km = 202.159 },
+  { id = "200", ref = "200", name = "200", km = 0.893 },
+  { id = "300", ref = "300", name = "300", km = 460.78 },
+]

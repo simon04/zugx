@@ -1,0 +1,41 @@
+id = "301f"
+ref = "301F"
+operator = "CFR"
+gauge = "1435"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.457
+length = 5.457
+speeds = [[0, 5.457, 50, 50]]
+curves = [[0.975, 1.025, 1740], [1.075, 1.65, 260], [1.9, 2.525, 360], [2.85, 3.2, 410], [3.3, 3.675, 470], [3.85, 4, 1120], [5.3, 5.35, 1200]]
+points = [
+  { km = 0.357, kind = "station", label = "Chitila", uic = "5330110", pos = [44.50199, 25.98459] },
+  { km = 4.968, kind = "station", label = "Chiajna", uic = "5310146", pos = [44.47045, 25.9803] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{dsnGslq}Cxc@g}@`FeJfCuBpDa@|DfBzOn_@`DdCrG|A~B]fBqAvQuZ|B_C|DsA~M@vDdAvBjBxLvTh`AtkA", v = 50 },
+]
+posts = [[0, 44.50398, 25.98106], [1, 44.49824, 25.99076], [2, 44.49195, 25.98814], [3, 44.48481, 25.99229], [4, 44.47728, 25.98788], [5, 44.47041, 25.97974]]
+
+[[connections]]
+km = 0.357
+station = "Chitila"
+lines = [
+  { id = "101", ref = "101", name = "101", km = 10.274 },
+  { id = "107", ref = "107", name = "104", km = 46.416 },
+  { id = "300", ref = "300", name = "300", km = 12.939 },
+  { id = "301n", ref = "301N", name = "101", km = 5.951 },
+]
+
+[[connections]]
+km = 4.968
+station = "Chiajna"
+lines = [
+  { id = "103", ref = "103", name = "Linia 103 București - Giurgiu", km = 110.392 },
+  { id = "107", ref = "107", name = "104", km = 51.019 },
+]

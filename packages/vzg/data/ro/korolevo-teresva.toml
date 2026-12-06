@@ -1,0 +1,33 @@
+id = "korolevo-teresva"
+name = "Королево - Тересва"
+operator = "Укрзалізниця"
+gauge = "1520"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 14.215
+length = 14.215
+speeds = [[0, 5.3, 60, 60], [5.3, 11.701, 80, 80], [11.701, 13.937, 40, 40], [13.937, 14.215, 60, 60]]
+curves = [[4.075, 4.375, 700], [11.675, 11.85, 940], [13.575, 13.825, 560]]
+points = [
+  { km = 4.65, kind = "station", label = "Тячів", uic = "2218105", pos = [48.01498, 23.576] },
+  { km = 11.21, kind = "halt", label = "Бедевля", uic = "2218555", pos = [48.00352, 23.66251] },
+  { km = 14.215, kind = "station", label = "Тересва", pos = [47.99573, 23.70047] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.875, kmTo = 0.888, length = 13 },
+  { kind = "bridge", kmFrom = 6.328, kmTo = 6.343, length = 15 },
+  { kind = "bridge", kmFrom = 6.835, kmTo = 6.851, length = 16 },
+  { kind = "bridge", kmFrom = 12.168, kmTo = 12.399, length = 231 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yuedHk|qnC|pCepGjA{Et@_H~HelA", v = 60 },
+  { line = "yu`dHsj}nCbeAmnO", v = 80 },
+  { line = "uo~cHazmoCzHkc@ba@ynBf@gGMeP", v = 40 },
+  { line = "{b}cHugsoCm@gV", v = 60 },
+]
+posts = [[0, 48.03949, 23.52598], [1, 48.03387, 23.53648], [2, 48.02825, 23.54698], [3, 48.02264, 23.55749], [4, 48.01703, 23.568], [5, 48.01438, 23.58062], [6, 48.01267, 23.59382], [7, 48.01091, 23.607], [8, 48.00915, 23.62019], [9, 48.0074, 23.63337], [10, 48.00564, 23.64655], [11, 48.00389, 23.65974], [12, 48.00169, 23.67272], [13, 47.99797, 23.68495], [14, 47.99554, 23.69759]]

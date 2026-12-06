@@ -1,0 +1,41 @@
+id = "110a"
+ref = "110A"
+name = "Linia 110A Roșiori Nord - Roșiori Est"
+operator = "CFR Infrastructură"
+gauge = "1435"
+from = "Roșiori Nord"
+to = "Roșiori Est"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.993
+length = 2.993
+speeds = [[0, 2.993, 30, 30]]
+curves = [[0.1, 0.15, 1510], [0.675, 0.975, 2000], [1.075, 1.225, 750], [1.275, 1.6, 520], [1.95, 2.025, 1620], [2.075, 2.15, 2480], [2.825, 2.875, 1670]]
+points = [
+  { km = 0, kind = "station", label = "Roșiori Est", uic = "5314312", pos = [44.1107, 25.00487] },
+  { km = 2.444, kind = "station", label = "Roșiori Nord", pos = [44.12337, 24.97889], uic = "5310445" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "atflGmnrwCc\\`b@oHtLkFtKuF~GcCrEsApG}G`dA}Ezh@", v = 30 },
+]
+posts = [[0, 44.11217, 25.00343], [1, 44.11875, 24.99493], [2, 44.12262, 24.98416]]
+
+[[connections]]
+km = 0
+station = "Roșiori Est"
+lines = [
+  { id = "111", ref = "111", name = "Linia 111 Roșiori Est - Alexandria", km = 0.187 },
+]
+
+[[connections]]
+km = 2.444
+station = "Roșiori Nord"
+lines = [
+  { id = "107", ref = "107", name = "104", km = 141.762 },
+  { id = "110", ref = "110", name = "Linia 110 Roșiori Nord - Costești", km = 164.918 },
+]

@@ -1,0 +1,59 @@
+id = "125"
+ref = "125"
+name = "Linia 125 Timișoara Sud - Buziaș"
+operator = "CFR"
+gauge = "1435"
+from = "Timișoara Sud"
+to = "Buziaș"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 31.936
+length = 31.936
+speeds = [[0, 31.936, 80, 80]]
+curves = [[1, 1.525, 380], [1.8, 2.075, 580], [2.825, 2.975, 1070], [8.775, 9.025, 530], [9.55, 9.825, 500], [12.45, 12.725, 580], [12.775, 13.325, 450], [13.625, 13.9, 340], [14.175, 14.375, 960], [19.65, 19.875, 1120], [22.8, 23.15, 1640], [24.4, 24.75, 800], [25.875, 26, 1240], [27.325, 27.675, 910], [28.725, 28.825, 1570], [30.35, 30.625, 590], [30.675, 30.9, 570]]
+points = [
+  { km = 0.663, kind = "station", label = "Timișoara Sud", pos = [45.71596, 21.20282], uic = "5315914" },
+  { km = 3.586, kind = "halt", label = "Giroc", uic = "5316308", pos = [45.70644, 21.23511] },
+  { km = 5.895, kind = "station", label = "Semenic", pos = [45.7017, 21.26401], uic = "5316310" },
+  { km = 9.337, kind = "halt", label = "Urseni", uic = "5316334", pos = [45.69644, 21.30713] },
+  { km = 14.486, kind = "halt", label = "Uliuc", uic = "5316358", pos = [45.68052, 21.36644] },
+  { km = 19.453, kind = "station", label = "Sacoșu Mic", uic = "5316372", pos = [45.66452, 21.42612] },
+  { km = 24.874, kind = "halt", label = "Chevereș", uic = "5316396", pos = [45.65472, 21.49382] },
+  { km = 29.485, kind = "halt", label = "Bacova", uic = "5316401", pos = [45.65905, 21.55214] },
+  { km = 31.781, kind = "station", label = "Buziaș", uic = "5315756", pos = [45.6577, 21.58132] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 13.386, kmTo = 13.604, length = 218 },
+  { kind = "bridge", kmFrom = 24.402, kmTo = 24.43, length = 28 },
+  { kind = "bridge", kmFrom = 30.988, kmTo = 31.007, length = 18 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{}`vGeok`Clx@qc@~CoEdAgE\\wG_Aca@VeH`T_fAxkAymMQyH{Hwq@JoHh}@skE`@_Ke@yOx@oKrAcEbDiF|S}QrBqGtBme@`mBq{K~Uc}Fl]yjBl@{Dd@kLoHcdBiV_mBu@{O`E{~A?}bCp@gIpCeKn@sFRixA", v = 80 },
+]
+posts = [[0, 45.72142, 21.19939], [1, 45.71319, 21.20458], [2, 45.71106, 21.21588], [3, 45.70764, 21.22776], [4, 45.70557, 21.2403], [5, 45.7035, 21.25283], [6, 45.70142, 21.26536], [7, 45.69928, 21.27786], [8, 45.69721, 21.29039], [9, 45.69563, 21.30295], [10, 45.69617, 21.31524], [11, 45.69256, 21.32704], [12, 45.68896, 21.33883], [13, 45.68694, 21.35109], [14, 45.68146, 21.36038], [15, 45.67889, 21.37263], [16, 45.67562, 21.38463], [17, 45.6724, 21.39664], [18, 45.66918, 21.40866], [19, 45.66596, 21.42068], [20, 45.66322, 21.43288], [21, 45.6621, 21.44564], [22, 45.66098, 21.45841], [23, 45.65974, 21.47115], [24, 45.65638, 21.48308], [25, 45.65487, 21.49543], [26, 45.65616, 21.50815], [27, 45.65878, 21.52046], [28, 45.65971, 21.53307], [29, 45.65905, 21.54589], [30, 45.65906, 21.55876], [31, 45.65779, 21.57127]]
+
+[[connections]]
+km = 0.663
+station = "Timișoara Sud"
+lines = [
+  { id = "124", ref = "124", name = "Linia 124 Timișoara Nord - Reșița Sud", km = 5.512 },
+]
+
+[[connections]]
+km = 3.586
+station = "Giroc"
+lines = [
+  { id = "123", ref = "123", name = "Linia 123 Lugoj - Jamu Mare", km = 56.354 },
+]
+
+[[connections]]
+km = 31.781
+station = "Buziaș"
+lines = [
+  { id = "123", ref = "123", name = "Linia 123 Lugoj - Jamu Mare", km = 28.158 },
+]

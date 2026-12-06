@@ -1,0 +1,34 @@
+id = "109a"
+ref = "109A"
+name = "106"
+operator = "CFR"
+gauge = "1435"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 15.302
+length = 15.302
+speeds = [[0, 1.036, 70, 70], [1.036, 1.055, 80, 80], [1.055, 15.302, 70, 70]]
+curves = [[0.125, 0.175, 2730], [0.75, 0.8, 2350], [4.15, 4.525, 750], [13.75, 14.025, 1040], [14.425, 14.475, 2090]]
+points = [
+  { km = 0.462, kind = "station", label = "Curtea de Argeș", pos = [45.13613, 24.67235], uic = "5313667" },
+  { km = 5.696, kind = "halt", label = "Zigoneni", uic = "5313655", pos = [45.09033, 24.67331] },
+  { km = 9.934, kind = "station", label = "Băiculești", pos = [45.05522, 24.69443], uic = "5313643" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.036, kmTo = 1.055, length = 18 },
+  { kind = "bridge", kmFrom = 4.036, kmTo = 4.097, length = 61 },
+  { kind = "tunnel", kmFrom = 14.81, kmTo = 14.894, length = 85 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mnorGyzquC`y@lD", v = 70 },
+  { line = "ktmrGkuquC`@@", v = 80 },
+  { line = "ismrGiuquC~g@|BnV`C~nBdVtI_A~oJuyEz\\qMnYeJdbAuV~FgDpUgSlOyO", v = 70 },
+  { line = "q|vqGqnzuCzB}B", tunnel = true, v = 70 },
+  { line = "uxvqGorzuCnQcR", v = 70 },
+]
+posts = [[0, 45.14039, 24.67261], [1, 45.13142, 24.67177], [2, 45.12246, 24.67076], [3, 45.11355, 24.66899], [4, 45.10466, 24.66712], [5, 45.09611, 24.66992], [6, 45.08781, 24.67485], [7, 45.07952, 24.67978], [8, 45.07123, 24.6847], [9, 45.06294, 24.68963], [10, 45.05465, 24.69457], [11, 45.04635, 24.69949], [12, 45.03795, 24.704], [13, 45.02929, 24.70745], [14, 45.02069, 24.71098], [15, 45.01326, 24.71815]]

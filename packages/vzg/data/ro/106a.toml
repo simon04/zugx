@@ -1,0 +1,37 @@
+id = "106a"
+ref = "106A"
+name = "Linia 106A Giurgiu Nord - Ax Pod Dunăre"
+operator = "CFR Infrastructură"
+gauge = "1435"
+from = "Giurgiu Nord"
+to = "Ax Pod Dunăre"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.222
+length = 6.222
+speeds = [[0, 6.222, 80, 80]]
+curves = [[1.25, 1.45, 1010], [3.375, 3.425, 2290], [3.5, 3.8, 810], [4.175, 4.85, 450]]
+points = [
+  { km = 5.611, kind = "station", label = "Giurgiu Nord", pos = [43.92393, 25.96483], uic = "5314037" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 1.141, length = 1141 },
+  { kind = "bridge", kmFrom = 2.754, kmTo = 2.771, length = 17 },
+  { kind = "bridge", kmFrom = 3.902, kmTo = 3.931, length = 29 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yzzjGmlv}Cq|@f}@{jAfvBsGbPgHxl@}AdFoDxEiF~CeFb@goAeJ", v = 80 },
+]
+posts = [[0, 43.88797, 26.00663], [1, 43.89528, 25.99936], [2, 43.90165, 25.99064], [3, 43.9076, 25.98127], [4, 43.91217, 25.97081], [5, 43.9184, 25.96455], [6, 43.92735, 25.96584]]
+
+[[connections]]
+km = 5.611
+station = "Giurgiu Nord"
+lines = [
+  { id = "103", ref = "103", name = "Linia 103 București - Giurgiu", km = 3.288 },
+]

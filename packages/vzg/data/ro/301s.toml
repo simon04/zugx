@@ -1,0 +1,38 @@
+id = "301s"
+ref = "301S"
+operator = "CFR"
+gauge = "1435"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.723
+length = 0.723
+speeds = [[0, 0.723, "", ""]]
+curves = [[0.1, 0.6, 300]]
+points = [
+  { km = 0.171, kind = "halt", label = "Pantelimon Vest PO", uic = "5380115", pos = [44.47714, 26.17745] },
+  { km = 0.234, kind = "halt", label = "Pantelimon Sud", uic = "5380098", pos = [44.47773, 26.1789] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qtmnGkrw~CeCwBkC}@_EDaC~@wBjBgBlD_B~M" },
+]
+posts = [[0, 44.47577, 26.17654]]
+
+[[connections]]
+km = 0.171
+station = "Pantelimon Vest PO"
+lines = [
+  { id = "801b", ref = "801B", name = "Linia 801B București Obor - Pantelimon", km = 4.862 },
+]
+
+[[connections]]
+km = 0.234
+station = "Pantelimon Sud"
+lines = [
+  { id = "700", name = "700", km = 318.5 },
+  { id = "801b", ref = "801B", name = "Linia 801B București Obor - Pantelimon", km = 4.986 },
+]

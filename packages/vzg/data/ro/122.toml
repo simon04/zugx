@@ -1,0 +1,33 @@
+id = "122"
+ref = "122"
+name = "Linia 122 Caransebeș - Zăgujeni"
+operator = "CFR"
+gauge = "1435"
+from = "Caransebeș"
+to = "Zăgujeni"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.223
+length = 4.223
+speeds = [[0, 1.431, 120, 120], [1.431, 4.223, 70, 70]]
+curves = [[0.45, 0.625, 1370], [1.65, 1.825, 1350], [1.875, 1.95, 2210], [2.075, 2.175, 1450], [3.025, 3.1, 1800], [3.15, 3.35, 590], [3.4, 3.575, 660]]
+points = [
+  { km = 1.16, kind = "halt", label = "Tibiscu", uic = "5311580", pos = [45.45565, 22.18294] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "a~ntGosjfCl\\aRvm@aO", v = 120 },
+  { line = "{qltGsvkfCtMyChW_Cbx@sQdFgB`HgFtf@qL", v = 70 },
+]
+posts = [[0, 45.46545, 22.178], [1, 45.45703, 22.18234], [2, 45.44822, 22.18479], [3, 45.43945, 22.18758], [4, 45.43089, 22.19119]]
+
+[[connections]]
+km = 1.16
+station = "Tibiscu"
+lines = [
+  { id = "101", ref = "101", name = "101", km = 480.353 },
+]

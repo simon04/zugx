@@ -1,0 +1,28 @@
+id = "113b"
+ref = "113B"
+name = "Linia 113B Racord Golenți - Calafat"
+operator = "CFR Infrastructură"
+gauge = "1435"
+from = "Racord Golenți"
+to = "Calafat"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.776
+length = 5.776
+speeds = [[0, 5.11, 50, 50], [5.11, 5.776, "", ""]]
+curves = [[2.9, 3.325, 1150], [3.625, 4.275, 450], [5.125, 5.45, 360], [5.5, 5.575, 1830]]
+points = [
+  { km = 0, kind = "halt", label = "Ram. Golenţi", pos = [43.97842, 22.97146] },
+  { km = 1.154, kind = "stop", label = "Cobuz h", pos = [43.97888, 22.95667] },
+  { km = 5.11, kind = "station", label = "Calafat", uic = "5315172", pos = [43.99394, 22.92477] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "eplkG{oekCoH`fFkAnOoIna@eB|FeDbFiCzAaE~@mC?kr@}K", v = 50 },
+  { line = "cqokGyn|jCuEcAyCqCcDiJiE}Q" },
+]
+posts = [[0, 43.97843, 22.97102], [1, 43.97893, 22.95855], [2, 43.97945, 22.94607], [3, 43.97999, 22.9336], [4, 43.98412, 22.92299], [5, 43.99296, 22.92453]]

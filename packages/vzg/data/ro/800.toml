@@ -1,0 +1,53 @@
+id = "800"
+ref = "800"
+name = "800"
+operator = "CFR"
+gauge = "1435"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 20.902
+length = 20.902
+speeds = [[0, 0.423, 50, 50], [0.423, 4.993, 80, 80], [4.993, 5.128, "", ""], [5.128, 19.803, 80, 80], [19.803, 20.693, 50, 50], [20.693, 20.902, 60, 60]]
+curves = [[0.1, 0.625, 430], [0.775, 1.2, 620], [1.525, 1.675, 1340], [1.775, 1.9, 1480], [2.05, 2.15, 1530], [3.225, 3.55, 680], [3.75, 4.375, 1070], [4.45, 4.65, 1150], [5.075, 5.175, 1670], [6.3, 7.2, 670], [7.425, 8.175, 670], [8.75, 8.95, 1450], [10, 10.175, 1040], [11.275, 11.5, 1370], [12.05, 12.8, 710], [13.05, 13.95, 670], [14.975, 15.175, 2230], [15.575, 15.75, 1030], [15.85, 16.025, 960], [16.15, 16.475, 790], [16.675, 17, 690], [18.075, 18.175, 1920], [18.3, 18.45, 1470], [18.55, 18.7, 1730], [19, 19.45, 600], [19.6, 20.175, 520], [20.325, 20.8, 410]]
+points = [
+  { km = 0, kind = "station", label = "Constanța", pos = [44.16874, 28.63157], uic = "5380892" },
+  { km = 10.559, kind = "station", label = "Agigea Ecluză Hm.", uic = "5381054", pos = [44.08952, 28.62439] },
+  { km = 15.216, kind = "station", label = "Agigea Nord", uic = "5381016", pos = [44.1269, 28.63484] },
+  { km = 20.221, kind = "stop", label = "Constanța", pos = [44.16885, 28.63136] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 4.067, kmTo = 4.144, length = 78 },
+  { kind = "bridge", kmFrom = 8.286, kmTo = 8.666, length = 381 },
+  { kind = "bridge", kmFrom = 9.142, kmTo = 9.246, length = 103 },
+  { kind = "bridge", kmFrom = 10.983, kmTo = 11.087, length = 104 },
+  { kind = "bridge", kmFrom = 11.563, kmTo = 11.943, length = 380 },
+  { kind = "bridge", kmFrom = 16.079, kmTo = 16.152, length = 73 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mvqlGkawmDtEuBfC[xJrC", v = 50 },
+  { line = "u_qlGiawmD~D`D|K`S~FvEnCbAlU`DrQVvK_A|`AeQtF}CtNeQjE{CtM{DlSa@lUaE", v = 80 },
+  { line = "eqilGuvwmDlF}@" },
+  { line = "wiilGsxwmDnbAoGzEInFl@dGhCpGnHtBlEfIv^`C|G~D|FjHdFtJvAza@z@phAkHmbAjHyEP}e@sA_FeAwDsBeFwF{CsGkIw^eDsIaImImJkCqHAw}@vFua@xG_OLkQrEaDfBuPtRoFzCi|@`PsPdBuQYmU_DoCeA_GwE_LeS}D{C", v = 80 },
+  { line = "y_qlG}`wmDaH_CiCIqP`HwD~E_BtK", v = 50 },
+  { line = "ogrlGohvmDRjO", v = 60 },
+]
+posts = [[0, 44.16887, 28.63142], [1, 44.16141, 28.62665], [2, 44.15257, 28.62521], [3, 44.14374, 28.6275], [4, 44.13585, 28.63294], [5, 44.12701, 28.63485], [6, 44.11807, 28.63612], [7, 44.10977, 28.63356], [8, 44.10447, 28.62404], [9, 44.09551, 28.62362], [10, 44.08656, 28.62481], [11, 44.09347, 28.62386], [12, 44.10244, 28.62363], [13, 44.10883, 28.63096], [14, 44.11602, 28.63631], [15, 44.12498, 28.63522], [16, 44.13387, 28.63354], [17, 44.14175, 28.62798], [18, 44.15057, 28.62556], [19, 44.1595, 28.62574], [20, 44.16695, 28.63205]]
+
+[[connections]]
+km = 0
+station = "Constanța"
+lines = [
+  { id = "813", ref = "813", name = "Linia 813 Constanța - Mangalia", km = 0 },
+]
+
+[[connections]]
+km = 15.216
+station = "Agigea Nord"
+lines = [
+  { id = "813", ref = "813", name = "Linia 813 Constanța - Mangalia", km = 5.011 },
+]

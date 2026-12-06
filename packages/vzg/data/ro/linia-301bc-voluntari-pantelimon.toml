@@ -1,0 +1,32 @@
+id = "linia-301bc-voluntari-pantelimon"
+ref = "301Bc"
+name = "Linia 301Bc Voluntari - Pantelimon"
+operator = "CFR Infrastructură"
+gauge = "1435"
+from = "Voluntari"
+to = "Pantelimon"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.54
+length = 2.54
+speeds = [[0, 2.54, "", ""]]
+curves = [[0.1, 0.15, 1740], [1.575, 2.425, 370]]
+points = [
+  { km = 0.581, kind = "station", label = "Voluntari", pos = [44.48723, 26.21641] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yvpnG{p~~Cj~@{dAtLcLzEc@dBZlC`A~ExFlCrJI~O" },
+]
+posts = [[0, 44.49149, 26.21214], [1, 44.4844, 26.2199], [2, 44.47681, 26.2251]]
+
+[[connections]]
+km = 0.581
+station = "Voluntari"
+lines = [
+  { id = "linia-301bb-mogosoaia-voluntari", ref = "301Bb", name = "Linia 301Bb Mogoșoaia - Voluntari", km = 18.168 },
+]

@@ -1,0 +1,56 @@
+id = "129"
+ref = "129"
+name = "Linia 129 Voiteni - Stamora Moravița"
+operator = "CFR"
+gauge = "1435"
+from = "Voiteni"
+to = "Stamora Moravița"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 26.826
+length = 26.826
+speeds = [[0, 9.815, 80, 80], [9.815, 9.843, "", ""], [9.843, 13.972, 80, 80], [13.972, 14.007, "", ""], [14.007, 26.826, 80, 80]]
+curves = [[19.05, 19.525, 1720], [22.375, 22.8, 910], [26.6, 26.725, 2230]]
+points = [
+  { km = 0.62, kind = "station", label = "Voiteni", pos = [45.47557, 21.22372], uic = "5316009" },
+  { km = 9.417, kind = "station", label = "Deta", pos = [45.39661, 21.2308], uic = "5316607" },
+  { km = 15.02, kind = "stop", label = "Denta", uic = "5316621", pos = [45.34634, 21.23558] },
+  { km = 22.377, kind = "stop", label = "Stamora Germană", pos = [45.28246, 21.25471], uic = "5316633" },
+  { km = 23.414, kind = "station", label = "Stamora Moravița", pos = [45.27325, 21.25518], uic = "5316645" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 9.815, kmTo = 9.843, length = 27 },
+  { kind = "bridge", kmFrom = 10.167, kmTo = 10.21, length = 44 },
+  { kind = "bridge", kmFrom = 11.223, kmTo = 11.242, length = 18 },
+  { kind = "bridge", kmFrom = 12.447, kmTo = 12.471, length = 24 },
+  { kind = "bridge", kmFrom = 13.972, kmTo = 14.007, length = 35 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{_rtGe`p`C~q@oFhrNkm@", v = 80 },
+  { line = "qy`tGavq`Cp@E" },
+  { line = "_x`tGgvq`CpfFmT", v = 80 },
+  { line = "mpysGukr`C~@E" },
+  { line = "mnysG{kr`CdqGkXfRmB`LiDjuCszAbHgCpDa@beBpInvBbNnJD", v = 80 },
+]
+posts = [[0, 45.4811, 21.22259], [1, 45.47216, 21.22386], [2, 45.46318, 21.2247], [3, 45.45421, 21.22553], [4, 45.44523, 21.22636], [5, 45.43626, 21.22719], [6, 45.42729, 21.22803], [7, 45.41831, 21.22884], [8, 45.40934, 21.22971], [9, 45.40036, 21.23052], [10, 45.39139, 21.23137], [11, 45.38242, 21.2322], [12, 45.37344, 21.23303], [13, 45.36447, 21.23386], [14, 45.35549, 21.2347], [15, 45.34652, 21.23553], [16, 45.33755, 21.23636], [17, 45.32857, 21.23719], [18, 45.3196, 21.23802], [19, 45.31062, 21.23888], [20, 45.30211, 21.24275], [21, 45.29385, 21.24779], [22, 45.28559, 21.25285], [23, 45.27697, 21.25547], [24, 45.268, 21.25445], [25, 45.25905, 21.2533], [26, 45.25009, 21.25223]]
+
+[[connections]]
+km = 0.62
+station = "Voiteni"
+lines = [
+  { id = "107", ref = "107", name = "104", km = 575.632 },
+  { id = "123", ref = "123", name = "Linia 123 Lugoj - Jamu Mare", km = 86.186 },
+  { id = "124", ref = "124", name = "Linia 124 Timișoara Nord - Reșița Sud", km = 33.095 },
+]
+
+[[connections]]
+km = 23.414
+station = "Stamora Moravița"
+lines = [
+  { id = "107", ref = "107", name = "104", km = 599.666 },
+]

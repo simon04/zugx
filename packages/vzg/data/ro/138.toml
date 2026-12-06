@@ -1,0 +1,43 @@
+id = "138"
+ref = "138"
+name = "Linia 138 Amaradia - Bârsești"
+operator = "CFR Infrastructură"
+gauge = "1435"
+from = "Amaradia"
+to = "Bârsești"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.442
+length = 10.442
+speeds = [[0, 10.442, "", ""]]
+curves = [[0.15, 0.325, 1000], [0.375, 0.55, 890], [0.725, 1.225, 320], [2.275, 2.45, 1140], [3, 3.275, 760], [3.35, 3.75, 480], [4.9, 5.2, 500], [7.475, 7.6, 1180], [7.675, 8.325, 320], [9.9, 10.2, 1080]]
+points = [
+  { km = 9.974, kind = "station", label = "Amaradia", uic = "5324575", pos = [44.98661, 23.24629] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.738, kmTo = 3.784, length = 46 },
+  { kind = "bridge", kmFrom = 4.02, kmTo = 4.039, length = 19 },
+  { kind = "bridge", kmFrom = 4.311, kmTo = 4.359, length = 48 },
+  { kind = "bridge", kmFrom = 5.455, kmTo = 5.521, length = 66 },
+  { kind = "bridge", kmFrom = 6.09, kmTo = 6.111, length = 21 },
+  { kind = "bridge", kmFrom = 6.864, kmTo = 6.9, length = 36 },
+  { kind = "bridge", kmFrom = 7.112, kmTo = 7.287, length = 175 },
+  { kind = "bridge", kmFrom = 7.735, kmTo = 7.789, length = 53 },
+  { kind = "bridge", kmFrom = 8.115, kmTo = 8.183, length = 68 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "u~~qGwnxlCzH~JfKfHbLlPpCnKjEzEbeAvLvi@wA~OhHdBPnEs@xaAim@|CoD|Z}fApg@k`BrDwQnAgCxBqB~CkAjEHfD~ArnAzoA|FlDrN~E" },
+]
+posts = [[0, 45.05595, 23.23196], [1, 45.04943, 23.22356], [2, 45.04073, 23.22106], [3, 45.03177, 23.22092], [4, 45.02333, 23.22157], [5, 45.01528, 23.22723], [6, 45.01075, 23.23815], [7, 45.00623, 23.24914], [8, 45.00137, 23.25949], [9, 44.99373, 23.25351], [10, 44.98643, 23.2461]]
+
+[[connections]]
+km = 9.974
+station = "Amaradia"
+lines = [
+  { id = "143", ref = "143", name = "Linia 143 Filiași - Târgu Jiu", km = 65.288 },
+]

@@ -1,0 +1,38 @@
+id = "602"
+ref = "602"
+name = "Linia 602 Mărășești - Tecuci"
+operator = "CFR Infrastructură"
+gauge = "1435"
+from = "Mărășești"
+to = "Tecuci"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 19.462
+length = 19.462
+speeds = [[0, 19.462, 80, 80]]
+curves = [[0.5, 1.025, 860], [1.125, 1.325, 1280], [1.75, 1.825, 2200], [1.95, 2.05, 1770], [5.8, 6.325, 1910], [8.85, 9.1, 1540], [9.25, 9.5, 1960], [13.925, 14.875, 790], [17.975, 18.525, 780], [18.6, 18.7, 1770]]
+points = [
+  { km = 0, kind = "station", label = "Tecuci", uic = "5360309", pos = [45.83516, 27.4231] },
+  { km = 7.566, kind = "station", label = "Cosmești", uic = "5361250", pos = [45.85969, 27.33529] },
+  { km = 12.229, kind = "station", label = "General Eremia Grigorescu", uic = "5361224", pos = [45.85019, 27.27784] },
+  { km = 19.158, kind = "station", label = "Mărășești", pos = [45.87571, 27.2144], uic = "5350691" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 9.753, kmTo = 10.345, length = 592 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}dwvGwakfDw]~WsFjJ{CnJiElT_F~f@oCbR_qA|wGkB`NwAjRgGlsELzIpAdU|DxXzyAzcIfA~Qm@fOaDlOmFjL}}AzlCe_@fm@aGjEeKtC_u@E", v = 80 },
+]
+posts = [[0, 45.83519, 27.42316], [1, 45.84214, 27.41541], [2, 45.84483, 27.40313], [3, 45.8483, 27.39122], [4, 45.85177, 27.3793], [5, 45.85524, 27.36739], [6, 45.85859, 27.35542], [7, 45.85947, 27.34259], [8, 45.85995, 27.3297], [9, 45.86033, 27.3168], [10, 45.85777, 27.30449], [11, 45.85436, 27.29254], [12, 45.85098, 27.28057], [13, 45.84768, 27.26857], [14, 45.84437, 27.25656], [15, 45.84714, 27.24509], [16, 45.85338, 27.23579], [17, 45.85961, 27.22647], [18, 45.86586, 27.21719], [19, 45.87434, 27.2145]]
+
+[[connections]]
+km = 0
+station = "Tecuci"
+lines = [
+  { id = "704", ref = "704", name = "Linia 704 Tecuci - Barboși", km = 0.001 },
+]

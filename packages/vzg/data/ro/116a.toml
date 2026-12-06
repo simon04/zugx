@@ -1,0 +1,39 @@
+id = "116a"
+ref = "116A"
+name = "Linia 116A Cărbunești - Albeni"
+operator = "CFR Infrastructură"
+gauge = "1435"
+from = "Cărbunești"
+to = "Albeni"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 15.943
+length = 15.943
+speeds = [[0, 15.943, "", ""]]
+curves = [[2.35, 2.725, 300], [2.775, 3.05, 590], [3.2, 3.4, 930], [3.525, 3.8, 500], [3.85, 4.125, 540], [4.4, 4.9, 840], [5.15, 5.325, 1150], [5.75, 5.975, 950], [6.125, 6.525, 570], [6.8, 7.075, 630], [7.225, 7.475, 1000], [7.65, 7.85, 950], [8.075, 8.5, 450], [9.125, 9.3, 1330], [9.725, 9.95, 1300], [10.625, 10.875, 850], [11.05, 11.5, 560], [11.75, 12.025, 430], [12.125, 12.2, 2440], [12.25, 12.65, 500], [12.775, 13.075, 400], [13.125, 13.55, 340], [13.65, 14.05, 300], [14.3, 14.575, 690], [15.3, 15.75, 1040]]
+points = [
+  { km = 0.527, kind = "station", label = "Cărbunești", uic = "5323313", pos = [44.95508, 23.50848] },
+  { km = 9.899, kind = "station", label = "Gara Albeni", pos = [45.01351, 23.56906] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.561, kmTo = 2.638, length = 77 },
+  { kind = "bridge", kmFrom = 11.514, kmTo = 11.537, length = 23 },
+  { kind = "bridge", kmFrom = 11.615, kmTo = 11.788, length = 172 },
+  { kind = "bridge", kmFrom = 14.663, kmTo = 14.686, length = 23 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "okjqGgynnC}bBxe@q^lIcCA}D{CiEmNiDuFcO_NwOuHuC{DqG}LuA_A_WuCgFyBcI_HkNwSoRwe@yQeXkAqCeAaFqD{e@_I}TkE_IeKoMaViQsEwIcAeGwH{x@}Lom@sHubAsH_ZeAkII}F^uGpDy[CmDs@gFuGyToC{E_E{CgR{GgBiCsDeLyCiEeC{A{Ca@mOt@cDeB_BeCyIo\\{@cGwBqlAoBgN{FiS" },
+]
+posts = [[0, 44.95048, 23.51012], [1, 44.95915, 23.50673], [2, 44.96783, 23.50344], [3, 44.97514, 23.50688], [4, 44.98245, 23.51391], [5, 44.99055, 23.5185], [6, 44.99625, 23.52827], [7, 44.9999, 23.53937], [8, 45.00644, 23.54781], [9, 45.01037, 23.55849], [10, 45.01335, 23.57043], [11, 45.0157, 23.58262], [12, 45.01581, 23.59483], [13, 45.02249, 23.60234], [14, 45.02977, 23.60752], [15, 45.03181, 23.61967]]
+
+[[connections]]
+km = 0.527
+station = "Cărbunești"
+lines = [
+  { id = "116", ref = "116", name = "202", km = 47.348 },
+]

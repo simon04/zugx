@@ -1,0 +1,51 @@
+id = "114"
+ref = "114"
+name = "Linia 114 Banu Mărăcine - Jiu"
+operator = "CFR Infrastructură"
+gauge = "1435"
+from = "Banu Mărăcine"
+to = "Jiu Hm"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.825
+length = 2.825
+speeds = [[0, 2.825, 80, 80]]
+curves = [[1.55, 1.65, 1590], [1.95, 2.5, 240], [2.625, 2.7, 1260]]
+points = [
+  { km = 0.845, kind = "station", label = "Banu Mărăcine", uic = "5310732", pos = [44.29721, 23.85872] },
+  { km = 2.38, kind = "halt", label = "Jiu Hm.", pos = [44.30551, 23.84571] },
+  { km = 2.818, kind = "halt", label = "R. 1 Jiu", pos = [44.3022, 23.84276] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.165, kmTo = 2.182, length = 17 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "csimG}dtpCueAhhAkTfYq@dGPzC`AjDnPjOjDnE", v = 80 },
+]
+posts = [[0, 44.29122, 23.86527], [1, 44.29843, 23.85776], [2, 44.30552, 23.85003]]
+
+[[connections]]
+km = 0.845
+station = "Banu Mărăcine"
+lines = [
+  { id = "107", ref = "107", name = "104", km = 245.189 },
+]
+
+[[connections]]
+km = 2.38
+station = "Jiu Hm."
+lines = [
+  { id = "113", ref = "113", name = "112", km = 0.958 },
+]
+
+[[connections]]
+km = 2.818
+station = "R. 1 Jiu"
+lines = [
+  { id = "113", ref = "113", name = "112", km = 1.405 },
+]

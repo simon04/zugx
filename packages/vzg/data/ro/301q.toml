@@ -1,0 +1,46 @@
+id = "301q"
+ref = "301Q"
+operator = "CFR"
+gauge = "1435"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.515
+length = 5.515
+speeds = [[0, 4.246, 100, 100], [4.246, 5.515, 70, 70]]
+curves = [[0.1, 0.2, 1630], [0.475, 0.675, 1590], [0.9, 1.1, 990], [1.85, 1.95, 2680], [4.05, 5.1, 750], [5.2, 5.275, 2320]]
+points = [
+  { km = 0.967, kind = "halt", label = "Depoul București Triaj", uic = "5330108", pos = [44.49164, 26.00236] },
+  { km = 3.129, kind = "station", label = "Pajura", pos = [44.47936, 26.02333], uic = "5370017" },
+  { km = 3.82, kind = "halt", label = "Depoul Buc.Triaj (IIIK)", pos = [44.47543, 26.03004] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 5.317, kmTo = 5.341, length = 24 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qzqnGwvs}ChR}a@hLy\\xc@su@hjAc_CdDwJ", v = 100 },
+  { line = "sdmnG_z{}CxA_Kd@yM_@aKwAeKmBaH{PkZ", v = 70 },
+]
+posts = [[0, 44.49721, 25.99292], [1, 44.49204, 26.0032], [2, 44.48588, 26.01238], [3, 44.48016, 26.02211], [4, 44.47445, 26.03184], [5, 44.47352, 26.04355]]
+
+[[connections]]
+km = 0.967
+station = "Depoul București Triaj"
+lines = [
+  { id = "300", ref = "300", name = "300", km = 11.12 },
+  { id = "301n", ref = "301N", name = "101", km = 4.117 },
+  { id = "700", name = "700", km = 335.775 },
+]
+
+[[connections]]
+km = 3.82
+station = "Depoul Buc.Triaj"
+lines = [
+  { id = "300", ref = "300", name = "300", km = 8.279 },
+  { id = "301n", ref = "301N", name = "101", km = 1.289 },
+  { id = "700", name = "700", km = 338.621 },
+]

@@ -1,0 +1,47 @@
+id = "801b"
+ref = "801B"
+name = "Linia 801B București Obor - Pantelimon"
+operator = "CFR Infrastructură"
+gauge = "1435"
+wikidata = "Q134475862"
+from = "București Obor"
+to = "Pantelimon"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.066
+length = 6.066
+speeds = [[0, 6.066, 50, 50]]
+curves = [[0.3, 1.025, 470], [1.1, 1.45, 610], [1.5, 1.825, 840], [3.05, 3.2, 1290], [4.9, 5.45, 510], [5.55, 5.6, 2100]]
+points = [
+  { km = 0, kind = "station", label = "București Obor", pos = [44.44871, 26.14049], uic = "5380074" },
+  { km = 4.862, kind = "halt", label = "Pantelimon Vest PO", uic = "5380115", pos = [44.47714, 26.17745] },
+  { km = 4.986, kind = "halt", label = "Pantelimon Sud", uic = "5380098", pos = [44.47773, 26.1789] },
+  { km = 6.066, kind = "station", label = "Pantelimon", pos = [44.47806, 26.19186], uic = "5380103" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.964, kmTo = 1.988, length = 24 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{lhnG_qp~ClHqVtCyNHiE]oEoCeKyHyJyD{C_EsAmLkAuFcCo`Acv@goAa}AoEmKoAkL^qNvCkg@", v = 50 },
+]
+posts = [[0, 44.44894, 26.14048], [1, 44.44813, 26.15164], [2, 44.45624, 26.15652], [3, 44.46395, 26.16299], [4, 44.47096, 26.17087], [5, 44.47783, 26.179], [6, 44.47828, 26.19104]]
+
+[[connections]]
+km = 4.986
+station = "Pantelimon Sud"
+lines = [
+  { id = "700", name = "700", km = 318.5 },
+]
+
+[[connections]]
+km = 6.066
+station = "Pantelimon"
+lines = [
+  { id = "301d", ref = "301D", name = "Linia 301D Pantelimon - Jilava", km = 25.486 },
+  { id = "700", name = "700", km = 317.489 },
+]

@@ -1,0 +1,28 @@
+id = "teresva-solotvyno"
+name = "Тересва - Солотвино"
+operator = "Укрзалізниця"
+gauge = "1520"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 12.308
+length = 12.308
+speeds = [[0, 12.308, 60, 60]]
+curves = [[1.05, 1.35, 1090], [2.2, 2.7, 740], [4.525, 4.9, 1050], [5, 5.3, 700], [5.6, 5.825, 750], [7.225, 7.475, 740], [7.825, 8.1, 610], [8.85, 9.45, 510], [10.125, 10.325, 1100], [11.125, 11.575, 590], [11.7, 12.05, 880]]
+points = [
+  { km = 0.501, kind = "halt", label = "Солотвино-Лікарня", uic = "2218480", pos = [47.96591, 23.86276] },
+  { km = 4.797, kind = "halt", label = "Нижня Апша", pos = [47.98699, 23.81718] },
+  { km = 9.03, kind = "halt", label = "Грушово", uic = "2218440", pos = [48.00402, 23.76753] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 7.599, kmTo = 7.663, length = 64 },
+  { kind = "bridge", kmFrom = 8.051, kmTo = 8.1, length = 49 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "o|vcHcztpCgXpcAsD~PeAnJoHrkAiAfHgH~QesAvgB{E`M}GzXuRlZwChGed@ztBo@rJcAbe@g@vEq[daAmAbGi@jN~@tK`Xn~@rRziA\\dKKbE_E~[m@dJ`A`_@", v = 60 },
+]
+posts = [[0, 47.96376, 23.86866], [1, 47.96807, 23.85688], [2, 47.97018, 23.84388], [3, 47.97492, 23.83309], [4, 47.98184, 23.82451], [5, 47.9878, 23.81472], [6, 47.99333, 23.80436], [7, 47.99716, 23.7922], [8, 47.99911, 23.77924], [9, 48.00393, 23.76791], [10, 48.00106, 23.75574], [11, 47.99742, 23.74349], [12, 47.99787, 23.73051]]

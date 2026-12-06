@@ -1,0 +1,60 @@
+id = "301n"
+ref = "301N"
+name = "101"
+operator = "CFR"
+gauge = "1435"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.337
+length = 6.337
+speeds = [[0, 6.337, 100, 100]]
+curves = [[0.4, 0.45, 2670], [1.45, 1.55, 1560], [1.625, 1.725, 1460], [2.125, 2.175, 2420], [2.275, 2.35, 2360]]
+points = [
+  { km = 0.097, kind = "stop", label = "Carpați h", pos = [44.46824, 26.04096], uic = "5310081" },
+  { km = 1.289, kind = "halt", label = "Depoul Buc.Triaj (IIIK)", pos = [44.47543, 26.03004] },
+  { km = 1.987, kind = "station", label = "Pajura", pos = [44.47936, 26.02333], uic = "5370017" },
+  { km = 4.117, kind = "stop", label = "Depoul București Triaj", pos = [44.49164, 26.00236], uic = "5330108" },
+  { km = 5.951, kind = "station", label = "Chitila", pos = [44.50199, 25.98459], uic = "5330110" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}alnGcj}}Cqa@ft@_St`@gGbO_Vnd@mmCnqF", v = 100 },
+]
+posts = [[0, 44.46767, 26.0421], [1, 44.47369, 26.03275], [2, 44.47932, 26.02293], [3, 44.48511, 26.01329], [4, 44.49084, 26.00358], [5, 44.49656, 25.99384], [6, 44.50226, 25.98409]]
+
+[[connections]]
+km = 0.097
+station = "Carpați h"
+lines = [
+  { id = "300", ref = "300", name = "300", km = 7.099 },
+  { id = "700", name = "700", km = 339.801 },
+]
+
+[[connections]]
+km = 1.289
+station = "Depoul Buc.Triaj"
+lines = [
+  { id = "301q", ref = "301Q", km = 3.82 },
+]
+
+[[connections]]
+km = 4.117
+station = "Depoul București Triaj"
+lines = [
+  { id = "301q", ref = "301Q", km = 0.967 },
+  { id = "700", name = "700", km = 335.775 },
+]
+
+[[connections]]
+km = 5.951
+station = "Chitila"
+lines = [
+  { id = "101", ref = "101", name = "101", km = 10.274 },
+  { id = "107", ref = "107", name = "104", km = 46.416 },
+  { id = "300", ref = "300", name = "300", km = 12.939 },
+  { id = "301f", ref = "301F", km = 0.357 },
+]
