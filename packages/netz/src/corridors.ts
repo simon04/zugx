@@ -814,7 +814,7 @@ export const CORRIDORS: CorridorDef[] = [...OEBB_CORRIDORS, ...ZUGX_CORRIDORS];
 /**
  * the Bildfahrplan sheets of a country: Austria's above, the others' from
  * `packages/netz/countries/<id>.toml` and generated `<id>-*.toml` (Germany: de-kbs.toml from the
- * Kursbuch's tables, scripts/kbs-de.ts) (`[[corridors]]`, none if there's no file)
+ * Kursbuch's tables, scripts/kbs.ts) (`[[corridors]]`, none if there's no file)
  */
 export function countryCorridors(country: string): CorridorDef[] {
   if (country === "at") return CORRIDORS;

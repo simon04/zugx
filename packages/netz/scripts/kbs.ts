@@ -1,20 +1,21 @@
 /**
- * Germany's Bildfahrplan sheets from the DB Kursbuch's list of regional tables
- * (packages/netz/kbs/de-index.toml: number, lines, route "Hamburg - Schwerin - Rostock") →
- * packages/netz/countries/de-kbs.toml (one `[[corridors]]` per table, read by the netz build
- * besides de.toml).
+ * A country's Bildfahrplan sheets from its official timetable tables (packages/netz/kbs/
+ * <country>-index.toml: number, lines, route "Hamburg - Schwerin - Rostock"; Germany: the DB
+ * Kursbuch's regional tables, Switzerland: the Fahrplanfelder of opentransportdata.swiss) →
+ * packages/netz/countries/<country>-kbs.toml (one `[[corridors]]` per table, read by the netz
+ * build besides <country>.toml).
  *
- *   COUNTRY=de vpx packages/netz/scripts/kbs-de.ts
+ *   COUNTRY=de vpx packages/netz/scripts/kbs.ts
  *
- * The route's stations are found in the DELFI timetable (.cache/zugx-de.sqlite) by name (DELFI's
- * and HAFAS's names: "Hamburg" → Hamburg Hbf, "S Wannsee Bhf"); where a name fits several
- * stations, the combination the trains connect best (and the table's lines serve) wins. They
- * become the sheet's anchors; the stations between them come from the trains (netz build).
- * Tables whose route can't be resolved to two stations are left out (listed).
+ * The route's stations are found in the country's timetable (.cache/zugx-<country>.sqlite) by
+ * name (the feed's and HAFAS's names: "Hamburg" → Hamburg Hbf, "S Wannsee Bhf"); where a name
+ * fits several stations, the combination the trains connect best (and the table's lines serve)
+ * wins. They become the sheet's anchors; the stations between them come from the trains (netz
+ * build). Tables whose route can't be resolved to two stations are left out (listed).
  */
 import { join } from "node:path";
 import { openZugxDb, rows } from "@zugx/db/query";
-import { dataDir } from "@zugx/gtfs/country";
+import { currentCountry, dataDir } from "@zugx/gtfs/country";
 import { readToml, writeToml } from "@zugx/toml";
 
 interface Table {
@@ -23,13 +24,16 @@ interface Table {
   route: string;
 }
 const ROOT = join(import.meta.dirname, "..");
-const tables = readToml<{ tables: Table[] }>(join(ROOT, "kbs", "de-index.toml"), {
-  tables: [],
-}).tables;
-const out = join(ROOT, "countries", "de-kbs.toml");
+const CC = currentCountry().id;
+const index = readToml<{ source?: string; tables: Table[] }>(
+  join(ROOT, "kbs", `${CC}-index.toml`),
+  { tables: [] },
+);
+const tables = index.tables;
+const out = join(ROOT, "countries", `${CC}-kbs.toml`);
 const t0 = Date.now();
 
-// ---- stations: names (DELFI, HAFAS), trips and lines serving them
+// ---- stations: names (the feed's, HAFAS's), trips and lines serving them
 const db = openZugxDb();
 interface Station {
   id: string;
@@ -197,14 +201,13 @@ for (const tb of tables) {
     continue;
   }
   corridors.push({
-    id: `de-${tb.nr}`,
+    id: `${CC}-${tb.nr}`,
     name: `${tb.route.replace(/\s+-\s+/g, " – ").trim()}${tb.lines ? ` (${tb.lines})` : ""}`,
     anchors,
   });
 }
 writeToml(out, {
-  source:
-    "DB Kursbuch, regional tables (kursbuch.bahn.de, 2026-11-30): numbers and routes; stations: DELFI",
+  source: index.source ?? "",
   corridors,
 });
 console.log(`${corridors.length} sheets → ${out}; ${missing.length} tables not resolved:`);
