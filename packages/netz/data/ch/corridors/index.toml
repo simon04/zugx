@@ -1,0 +1,3751 @@
+day = "2026-12-15"
+begin = "2026-12-13"
+end = "2027-12-11"
+source = "opentransportdata.swiss 2026 (opentransportdata.swiss terms of use)"
+aliases = {}
+
+[[corridors]]
+id = "ch-100"
+name = "Lausanne – Sion – Brig (R1, R2, R3, R4)"
+from = "Lausanne"
+to = "Brig"
+km = 131.1
+stations = 17
+trains = 414
+file = "ch-100.toml"
+major = ["Lausanne", "Sion", "Brig"]
+names = ["Lausanne", "Vevey", "Montreux", "Aigle", "Bex", "St-Maurice", "Martigny", "Sion", "St-Léonard", "Sierre/Siders", "Salgesch", "Leuk", "Turtmann", "Gampel-Steg", "Raron", "Visp", "Brig"]
+cats = { R = 154, RE = 122, IR = 78, IC = 41, EC = 14, ICE = 5 }
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", stations = 17 },
+]
+
+[[corridors]]
+id = "ch-100.1"
+name = "Lausanne – Sion – Brig (R1, R2, R3, R4)"
+from = "Lausanne"
+to = "Brig"
+km = 131.1
+stations = 17
+trains = 414
+file = "ch-100.1.toml"
+major = ["Lausanne", "Sion", "Brig"]
+names = ["Lausanne", "Vevey", "Montreux", "Aigle", "Bex", "St-Maurice", "Martigny", "Sion", "St-Léonard", "Sierre/Siders", "Salgesch", "Leuk", "Turtmann", "Gampel-Steg", "Raron", "Visp", "Brig"]
+cats = { R = 154, RE = 122, IR = 78, IC = 41, EC = 14, ICE = 5 }
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", stations = 17 },
+]
+
+[[corridors]]
+id = "ch-101"
+name = "Lausanne-Flon – Echallens – Bercher"
+from = "Lausanne-Flon"
+to = "Bercher"
+km = 24.4
+stations = 19
+trains = 144
+file = "ch-101.toml"
+major = ["Lausanne-Flon", "Echallens", "Bercher"]
+names = ["Lausanne-Flon", "Lausanne-Chauderon", "Union-Prilly", "Prilly-Chasseur", "Cery-Fleur-de-Lys", "Jouxtens-Mézery", "Romanel-sur-Lausanne", "Vernand-Camarès", "Bel-Air LEB", "Cheseaux", "Les Ripes", "Etagnières", "Assens", "Echallens", "Sur Roche", "Grésaley", "Sugnens", "Fey", "Bercher"]
+cats = { R = 144 }
+
+[[corridors]]
+id = "ch-112"
+name = "Vevey – Blonay – Les Pléiades (Blonay-Les Pléiades à crémaillère)"
+from = "Vevey"
+to = "Les Pléiades"
+km = 7.2
+stations = 17
+trains = 167
+file = "ch-112.toml"
+major = ["Vevey", "Blonay", "Les Pléiades"]
+names = ["Vevey", "Vevey Vignerons", "Hauteville", "Château-d'Hauteville", "St-Légier-Gare", "St-Légier-Village", "La Chiésaz", "Château-de-Blonay", "Blonay", "Prélaz-sur-Blonay", "Tusinge", "Fayaux", "Bois-de-Chexbres", "Les Chevalleyres", "Ondallaz-L'Alliaz", "Lally", "Les Pléiades"]
+cats = { R = 167 }
+lines = [
+  { id = "112", ref = "112", stations = 9 },
+  { id = "113", ref = "113", stations = 9 },
+]
+
+[[corridors]]
+id = "ch-115"
+name = "Blonay – Chamby – Chamby-Musée (Chemin de fer-musée)"
+from = "Blonay"
+to = "Chamby-Musée"
+km = 3.2
+stations = 3
+trains = 0
+file = "ch-115.toml"
+major = ["Blonay", "Chamby", "Chamby-Musée"]
+names = ["Blonay", "Chamby", "Chamby-Musée"]
+cats = {}
+lines = [
+  { id = "114", ref = "114", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-116"
+name = "Chamby-Musée – Blonay – Vevey (Trains à vapeur)"
+from = "Chamby-Musée"
+to = "Vevey"
+km = 6.7
+stations = 11
+trains = 100
+file = "ch-116.toml"
+major = ["Chamby-Musée", "Blonay", "Vevey"]
+names = ["Chamby-Musée", "Chamby", "Blonay", "Château-de-Blonay", "La Chiésaz", "St-Légier-Village", "St-Légier-Gare", "Château-d'Hauteville", "Hauteville", "Vevey Vignerons", "Vevey"]
+cats = { R = 100 }
+lines = [
+  { id = "112", ref = "112", stations = 9 },
+  { id = "114", ref = "114", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-120"
+name = "Montreux – Château-d'Oex – Gstaad – Zweisimmen – Lenk im Simmental"
+from = "Montreux"
+to = "Lenk im Simmental"
+km = 60
+stations = 39
+trains = 255
+file = "ch-120.toml"
+major = ["Montreux", "Château-d'Oex", "Gstaad", "Zweisimmen", "Lenk im Simmental"]
+names = ["Montreux", "Montreux-Collège", "Vuarennes", "Belmont-sur-Montreux", "Sonzier", "Chernex", "Châtelard VD", "Chamby", "Planchamp", "Fontanivent", "Sendy-Sollard", "Les Avants", "Jor", "Les Cases", "Allières", "Les Sciernes", "Montbovon", "La Tine", "Rossinière", "La Chaudanne-Les Moulins", "Château-d'Oex", "Château-d'Oex La Palaz", "Les Granges-Gérignoz", "Les Combes", "Flendruz", "Rougemont", "Saanen", "Gstaad", "Gruben", "Schönried", "Saanenmöser", "Oeschseite", "Zweisimmen", "Blankenburg", "Stöckli", "St. Stephan", "Matten i.S.", "Boden", "Lenk im Simmental"]
+cats = { R = 187, PE = 62, S = 6 }
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", stations = 4 },
+  { id = "121", ref = "121", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-121"
+name = "Montreux – Glion – Caux – Rochers-de-Naye"
+from = "Montreux"
+to = "Rochers-de-Naye"
+km = 6.2
+stations = 16
+trains = 38
+file = "ch-121.toml"
+major = ["Montreux", "Glion", "Caux", "Rochers-de-Naye"]
+names = ["Montreux", "Montreux-Les Planches", "Toveyre", "Valmont", "Glion", "Glion-Alpes", "Glion-Collège", "Le Tremblex", "Caux", "Les Echets", "Haut-de-Caux", "Crêt-d'y-Bau", "Paccot", "Jaman", "La Perche", "Rochers-de-Naye"]
+cats = { R = 38 }
+lines = [
+  { id = "122", ref = "122", stations = 12 },
+  { id = "121", ref = "121", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-124"
+name = "Aigle – Le Sépey – Les Diablerets"
+from = "Aigle"
+to = "Les Diablerets"
+km = 18.8
+stations = 18
+trains = 121
+file = "ch-124.toml"
+major = ["Aigle", "Le Sépey", "Les Diablerets"]
+names = ["Aigle", "Aigle-Place-du-Marché", "Aigle-Château", "Verschiez", "Aigle-Parc Aventure", "Plambuit", "Exergillod", "Le Sépey", "Les Planches (Aigle)", "Les Echenards", "Sur-le-Buis", "Les Aviolats", "Les Nicolets", "Plan Morier", "Vers-l'Eglise", "Les Bovets", "La Faverge", "Les Diablerets"]
+cats = { R = 121 }
+lines = [
+  { id = "124", ref = "124", stations = 10 },
+  { id = "123", ref = "123", stations = 9 },
+]
+
+[[corridors]]
+id = "ch-125"
+name = "Aigle – Leysin"
+from = "Aigle"
+to = "Leysin-Village"
+km = 4.7
+stations = 8
+trains = 84
+file = "ch-125.toml"
+major = ["Aigle", "Leysin-Village"]
+names = ["Aigle", "Aigle-Place-du-Marché", "Aigle-Dépôt", "Fontanney", "Pont-de-Drapel", "Rennaz (Leysin)", "La Roulaz", "Leysin-Village"]
+cats = { R = 84 }
+lines = [
+  { id = "126", ref = "126", stations = 6 },
+  { id = "123", ref = "123", stations = 4 },
+  { id = "125", ref = "125", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-126"
+name = "Aigle – Ollon – Monthey – Champéry"
+from = "Aigle"
+to = "Champéry"
+km = 22.7
+stations = 22
+trains = 121
+file = "ch-126.toml"
+major = ["Aigle", "Ollon VD", "Monthey-En Place", "Champéry"]
+names = ["Aigle", "Ollon VD", "Les Arnoux", "Villy", "St-Triphon-Gare", "Pont du Rhône", "Corbier", "Collombey-Village", "Monthey-En Place", "Monthey-Hôpital", "Chemex", "Croix-du-Nant", "Les Neys", "Route de Morgins", "Troistorrents", "Pont de Fayot", "Fayot", "Val-d'Illiez", "En Charnet", "La Cour", "Champéry-Village", "Champéry"]
+cats = { R = 121 }
+lines = [
+  { id = "130", ref = "130", stations = 13 },
+  { id = "129", ref = "129", stations = 9 },
+]
+
+[[corridors]]
+id = "ch-127"
+name = "Bex – Villars-sur-Ollon – Col-de-Bretaye"
+from = "Bex"
+to = "Col-de-Bretaye"
+km = 11.2
+stations = 22
+trains = 77
+file = "ch-127.toml"
+major = ["Bex", "Villars-sur-Ollon", "Col-de-Bretaye"]
+names = ["Bex", "La Ruaz", "Bex-Place-du-Marché", "Bex Pont-Neuf", "Grand-Moulin", "Les Salines", "Foyer Dents-du-Midi", "Bévieux", "Fontannaz-Seulaz", "Les Posses", "Gryon-Chalméry", "Gryon", "Gryon Bois-Gentil", "Gryon Barboleuse", "La Clairière", "Arveyes", "Villars-sur-Ollon", "Roches Grises", "Col-de-Soud", "Villars-sur-Ollon Golf", "Bouquetins", "Col-de-Bretaye"]
+cats = { R = 77 }
+lines = [
+  { id = "127", ref = "127", stations = 17 },
+  { id = "128", ref = "128", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-127.1"
+name = "Bex – Villars-sur-Ollon – Col-de-Bretaye"
+from = "Bex"
+to = "Col-de-Bretaye"
+km = 11.2
+stations = 22
+trains = 77
+file = "ch-127.1.toml"
+major = ["Bex", "Villars-sur-Ollon", "Col-de-Bretaye"]
+names = ["Bex", "La Ruaz", "Bex-Place-du-Marché", "Bex Pont-Neuf", "Grand-Moulin", "Les Salines", "Foyer Dents-du-Midi", "Bévieux", "Fontannaz-Seulaz", "Les Posses", "Gryon-Chalméry", "Gryon", "Gryon Bois-Gentil", "Gryon Barboleuse", "La Clairière", "Arveyes", "Villars-sur-Ollon", "Roches Grises", "Col-de-Soud", "Villars-sur-Ollon Golf", "Bouquetins", "Col-de-Bretaye"]
+cats = { R = 77 }
+lines = [
+  { id = "127", ref = "127", stations = 17 },
+  { id = "128", ref = "128", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-130"
+name = "St-Gingolph – Bouveret – Monthey – St-Maurice"
+from = "St-Gingolph (Suisse)"
+to = "St-Maurice"
+km = 29.7
+stations = 9
+trains = 76
+file = "ch-130.toml"
+major = ["St-Gingolph (Suisse)", "Bouveret", "Monthey", "St-Maurice"]
+names = ["St-Gingolph (Suisse)", "Bouveret", "Les Evouettes", "Vouvry", "Vionnaz", "Collombey", "Monthey", "Massongex", "St-Maurice"]
+cats = { R = 76 }
+lines = [
+  { id = "131", ref = "131", name = "131", stations = 8 },
+]
+
+[[corridors]]
+id = "ch-132"
+name = "Martigny – Le Châtelard-Frontière – Vallorcine (-Chamonix-St-Gervais)"
+from = "Martigny"
+to = "Vallorcine (F)"
+km = 16.2
+stations = 11
+trains = 43
+file = "ch-132.toml"
+major = ["Martigny", "Le Châtelard-Frontière", "Vallorcine (F)"]
+names = ["Martigny", "Les Fumeaux", "Vernayaz MC", "Salvan", "Les Marécottes", "La Médettaz", "Le Trétien", "Finhaut", "Le Châtelard VS", "Le Châtelard-Frontière", "Vallorcine (F)"]
+cats = { R = 43 }
+lines = [
+  { id = "132", ref = "132", name = "Pont CFF", stations = 10 },
+  { id = "100", ref = "100", name = "Pont CFF", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-132.1"
+name = "Martigny – Le Châtelard-Frontière – Vallorcine (-Chamonix-St-Gervais)"
+from = "Martigny"
+to = "Vallorcine (F)"
+km = 16.2
+stations = 11
+trains = 43
+file = "ch-132.1.toml"
+major = ["Martigny", "Le Châtelard-Frontière", "Vallorcine (F)"]
+names = ["Martigny", "Les Fumeaux", "Vernayaz MC", "Salvan", "Les Marécottes", "La Médettaz", "Le Trétien", "Finhaut", "Le Châtelard VS", "Le Châtelard-Frontière", "Vallorcine (F)"]
+cats = { R = 43 }
+lines = [
+  { id = "132", ref = "132", name = "Pont CFF", stations = 10 },
+  { id = "100", ref = "100", name = "Pont CFF", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-133"
+name = "Martigny – Sembrancher – Le Châble (Verbier)"
+from = "Martigny"
+to = "Le Châble VS"
+km = 13.1
+stations = 7
+trains = 53
+file = "ch-133.toml"
+major = ["Martigny", "Sembrancher", "Le Châble VS"]
+names = ["Martigny", "Martigny-Bourg", "Martigny-Croix", "Bovernier", "Sembrancher", "Etiez", "Le Châble VS"]
+cats = { R = 53 }
+lines = [
+  { id = "133", ref = "133", stations = 5 },
+  { id = "134", ref = "134", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-138"
+name = "Brig – Visp (alle Züge)"
+from = "Brig"
+to = "Visp"
+km = 10
+stations = 2
+trains = 202
+file = "ch-138.toml"
+major = ["Brig", "Visp"]
+names = ["Brig", "Visp"]
+cats = { R = 74, IR = 73, IC = 41, EC = 7, ICE = 5, RE = 2 }
+
+[[corridors]]
+id = "ch-139"
+name = "Zermatt – Gornergrat"
+from = "Zermatt GGB"
+to = "Gornergrat"
+km = 6
+stations = 7
+trains = 51
+file = "ch-139.toml"
+major = ["Zermatt GGB", "Gornergrat"]
+names = ["Zermatt GGB", "Zermatt Ferienhaus legendär", "Findelbach", "Riffelalp", "Riffelberg", "Rotenboden", "Gornergrat"]
+cats = { CC = 51 }
+lines = [
+  { id = "142", ref = "142", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-140"
+name = "Brig – Visp – Zermatt"
+from = "Brig"
+to = "Zermatt"
+km = 46.5
+stations = 9
+trains = 374
+file = "ch-140.toml"
+major = ["Brig", "Visp", "Zermatt"]
+names = ["Brig", "Visp", "Stalden-Saas", "Kalpetran", "St. Niklaus VS", "Herbriggen", "Randa", "Täsch", "Zermatt"]
+cats = { R = 246, IR = 73, IC = 41, EC = 7, ICE = 5, RE = 2 }
+lines = [
+  { id = "140", ref = "140", name = "X1.1", stations = 9 },
+]
+
+[[corridors]]
+id = "ch-141"
+name = "Täsch – Zermatt (Shuttle-Züge mit Gepäck-Trolley)"
+from = "Täsch"
+to = "Zermatt"
+km = 6
+stations = 2
+trains = 172
+file = "ch-141.toml"
+major = ["Täsch", "Zermatt"]
+names = ["Täsch", "Zermatt"]
+cats = { R = 172 }
+
+[[corridors]]
+id = "ch-142"
+name = "Visp – Brig – Oberwald – Andermatt – Göschenen"
+from = "Visp"
+to = "Göschenen"
+km = 80.9
+stations = 25
+trains = 154
+file = "ch-142.toml"
+major = ["Visp", "Brig Bahnhofplatz", "Oberwald", "Andermatt", "Göschenen"]
+names = ["Visp", "Eyholz", "Brig Bahnhofplatz", "Bitsch", "Mörel", "Bettmeralp Talstation", "Grengiols", "Lax", "Fiesch Feriendorf", "Fiesch", "Fürgangen-Bellwald Talstation", "Niederwald", "Blitzingen", "Biel (Goms)", "Gluringen", "Reckingen VS", "Münster VS", "Geschinen", "Ulrichen", "Obergesteln", "Oberwald", "Realp", "Hospental", "Andermatt", "Göschenen"]
+cats = { R = 150, PE = 4 }
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", stations = 3 },
+  { id = "140", ref = "140", name = "X1.1", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-145"
+name = "Brig – Domodossola"
+from = "Brig"
+to = "Domodossola (I)"
+km = 37.7
+stations = 5
+trains = 46
+file = "ch-145.toml"
+major = ["Brig", "Domodossola (I)"]
+names = ["Brig", "Iselle di Trasquera", "Varzo", "Preglia", "Domodossola (I)"]
+cats = { RE = 28, EC = 14, IR = 4 }
+
+[[corridors]]
+id = "ch-150"
+name = "Genève-Aéroport FLUG.Z – Genève – Nyon – Morges – Lausanne (R8, R9)"
+from = "Genève-Aéroport"
+to = "Lausanne"
+km = 67.5
+stations = 14
+trains = 396
+file = "ch-150.toml"
+major = ["Genève-Aéroport", "Genève", "Nyon", "Morges", "Lausanne"]
+names = ["Genève-Aéroport", "Genève", "Versoix", "Coppet", "Nyon", "Gland", "Rolle", "Allaman", "Morges", "Morges-St-Jean", "Lonay-Préverenges", "Denges-Echandens", "Renens VD", "Lausanne"]
+cats = { IR = 117, IC = 105, RE = 86, R = 80, EC = 8 }
+lines = [
+  { id = "150", ref = "150", stations = 13 },
+  { id = "151", ref = "151", stations = 11 },
+]
+
+[[corridors]]
+id = "ch-151"
+name = "Annemasse – Genève – Coppet"
+from = "Annemasse"
+to = "Coppet"
+km = 22.7
+stations = 17
+trains = 491
+file = "ch-151.toml"
+major = ["Annemasse", "Genève", "Coppet"]
+names = ["Annemasse", "Chêne-Bourg", "Lancy-Bachet", "Genève-Eaux-Vives", "Lancy-Pont-Rouge", "Genève-Champel", "Genève", "Genève-Sécheron", "Chambésy", "Les Tuileries", "Genthod-Bellevue", "Creux-de-Genthod", "Versoix", "Pont-Céard", "Mies", "Tannay", "Coppet"]
+cats = { R = 344, RE = 147 }
+lines = [
+  { id = "150", ref = "150", stations = 11 },
+  { id = "151", ref = "151", stations = 11 },
+  { id = "152", ref = "152", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-151.1"
+name = "Annemasse – Genève – Coppet"
+from = "Annemasse"
+to = "Coppet"
+km = 22.7
+stations = 17
+trains = 491
+file = "ch-151.1.toml"
+major = ["Annemasse", "Genève", "Coppet"]
+names = ["Annemasse", "Chêne-Bourg", "Lancy-Bachet", "Genève-Eaux-Vives", "Lancy-Pont-Rouge", "Genève-Champel", "Genève", "Genève-Sécheron", "Chambésy", "Les Tuileries", "Genthod-Bellevue", "Creux-de-Genthod", "Versoix", "Pont-Céard", "Mies", "Tannay", "Coppet"]
+cats = { R = 344, RE = 147 }
+lines = [
+  { id = "150", ref = "150", stations = 11 },
+  { id = "151", ref = "151", stations = 11 },
+  { id = "152", ref = "152", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-152"
+name = "Bellegarde-sur-Valserine – La Plaine – Genève"
+from = "Bellegarde-sur-Valserine"
+to = "Genève"
+km = 30.9
+stations = 8
+trains = 138
+file = "ch-152.toml"
+major = ["Bellegarde-sur-Valserine", "La Plaine", "Genève"]
+names = ["Bellegarde-sur-Valserine", "La Plaine", "Russin", "Satigny", "Zimeysa", "Meyrin", "Vernier", "Genève"]
+cats = { R = 90, TER = 32, TGV = 16 }
+lines = [
+  { id = "151", ref = "151", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-152.1"
+name = "Bellegarde-sur-Valserine – La Plaine – Genève"
+from = "Bellegarde-sur-Valserine"
+to = "Genève"
+km = 30.9
+stations = 8
+trains = 138
+file = "ch-152.1.toml"
+major = ["Bellegarde-sur-Valserine", "La Plaine", "Genève"]
+names = ["Bellegarde-sur-Valserine", "La Plaine", "Russin", "Satigny", "Zimeysa", "Meyrin", "Vernier", "Genève"]
+cats = { R = 90, TER = 32, TGV = 16 }
+lines = [
+  { id = "151", ref = "151", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-153"
+name = "(Genève-Aéroport / La Plaine-Vernier) – Lancy-Pont-Rouge – Annemasse"
+from = "Lancy-Pont-Rouge"
+to = "Annemasse"
+km = 10
+stations = 6
+trains = 233
+file = "ch-153.toml"
+major = ["Lancy-Pont-Rouge", "Annemasse"]
+names = ["Lancy-Pont-Rouge", "Lancy-Bachet", "Genève-Champel", "Genève-Eaux-Vives", "Chêne-Bourg", "Annemasse"]
+cats = { R = 172, RE = 61 }
+lines = [
+  { id = "152", ref = "152", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-154"
+name = "Genève-Aéroport – Genève (tous les trains)"
+from = "Genève-Aéroport"
+to = "Genève"
+km = 3.9
+stations = 2
+trains = 161
+file = "ch-154.toml"
+major = ["Genève-Aéroport", "Genève"]
+names = ["Genève-Aéroport", "Genève"]
+cats = { IR = 112, IC = 31, RE = 18 }
+
+[[corridors]]
+id = "ch-155"
+name = "Nyon – St-Cergue – La Cure"
+from = "Nyon"
+to = "La Cure"
+km = 18.5
+stations = 19
+trains = 233
+file = "ch-155.toml"
+major = ["Nyon", "St-Cergue", "La Cure"]
+names = ["Nyon", "Les Plantaz", "La Vuarpillière", "L'Asse", "Trélex dépôt", "Trélex", "Givrins", "Genolier", "Genolier clinique/campus", "Bassins", "Genolier Sus-Châtel", "Le Muids", "Arzier", "La Chèvrerie-Monterêt", "St-Cergue", "St-Cergue Les Cheseaux", "Les Pralies", "La Givrine", "La Cure"]
+cats = { R = 233 }
+lines = [
+  { id = "155", ref = "155", stations = 19 },
+]
+
+[[corridors]]
+id = "ch-156"
+name = "Morges – Apples – Bière"
+from = "Morges"
+to = "Bière"
+km = 15.8
+stations = 14
+trains = 68
+file = "ch-156.toml"
+major = ["Morges", "Apples", "Bière"]
+names = ["Morges", "La Gottaz", "Prélionne", "Chigny", "Vufflens-le-Château", "Le Marais", "Bussy-Chardonney", "Yens", "Chardonney-Château", "Reverolle", "Apples", "Ballens-Froideville", "Ballens", "Bière"]
+cats = { R = 68 }
+lines = [
+  { id = "156", ref = "156", stations = 14 },
+]
+
+[[corridors]]
+id = "ch-157"
+name = "Apples – L'Isle"
+from = "Apples"
+to = "L'Isle"
+km = 8.6
+stations = 8
+trains = 40
+file = "ch-157.toml"
+major = ["Apples", "L'Isle"]
+names = ["Apples", "Le Manège", "Pampigny-Sévery", "Mauraz", "Tuilerie", "Montricher", "Villars-Bozon", "L'Isle"]
+cats = { R = 40 }
+lines = [
+  { id = "157", ref = "157", stations = 8 },
+]
+
+[[corridors]]
+id = "ch-201"
+name = "St-Maurice – Aigle – Lausanne – Yverdon-les-Bains – Grandson (R1, R2)"
+from = "St-Maurice"
+to = "Grandson"
+km = 89.4
+stations = 31
+trains = 588
+file = "ch-201.toml"
+major = ["St-Maurice", "Aigle", "Lausanne", "Yverdon-les-Bains", "Grandson"]
+names = ["St-Maurice", "Bex", "Aigle", "Roche VD", "Villeneuve VD", "Veytaux-Chillon", "Territet", "Montreux", "Clarens", "Burier", "La Tour-de-Peilz", "Vevey", "St-Saphorin", "Rivaz", "Epesses", "Cully", "Lutry", "Pully", "Lausanne", "Prilly-Malley", "Renens VD", "Bussigny", "Vufflens-la-Ville", "Cossonay-Penthalaz", "Eclépens", "Bavois", "Chavornay", "Essert-Pittet", "Ependes VD", "Yverdon-les-Bains", "Grandson"]
+cats = { R = 316, IC = 105, RE = 81, IR = 78, EC = 8 }
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", stations = 19 },
+  { id = "151", ref = "151", stations = 10 },
+  { id = "210", ref = "210", stations = 7 },
+  { id = "150", ref = "150", stations = 3 },
+  { id = "200", ref = "200", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-201.1"
+name = "St-Maurice – Aigle – Lausanne – Yverdon-les-Bains – Grandson (R1, R2)"
+from = "St-Maurice"
+to = "Grandson"
+km = 89.4
+stations = 31
+trains = 588
+file = "ch-201.1.toml"
+major = ["St-Maurice", "Aigle", "Lausanne", "Yverdon-les-Bains", "Grandson"]
+names = ["St-Maurice", "Bex", "Aigle", "Roche VD", "Villeneuve VD", "Veytaux-Chillon", "Territet", "Montreux", "Clarens", "Burier", "La Tour-de-Peilz", "Vevey", "St-Saphorin", "Rivaz", "Epesses", "Cully", "Lutry", "Pully", "Lausanne", "Prilly-Malley", "Renens VD", "Bussigny", "Vufflens-la-Ville", "Cossonay-Penthalaz", "Eclépens", "Bavois", "Chavornay", "Essert-Pittet", "Ependes VD", "Yverdon-les-Bains", "Grandson"]
+cats = { R = 316, IC = 105, RE = 81, IR = 78, EC = 8 }
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", stations = 19 },
+  { id = "151", ref = "151", stations = 10 },
+  { id = "210", ref = "210", stations = 7 },
+  { id = "150", ref = "150", stations = 3 },
+  { id = "200", ref = "200", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-202"
+name = "Le Brassus/Vallorbe – Le Day – Lausanne – Vevey (R3, R4)"
+from = "Le Brassus"
+to = "Vevey"
+km = 76.7
+stations = 28
+trains = 544
+file = "ch-202.toml"
+major = ["Le Brassus", "Le Day", "Lausanne", "Vevey"]
+names = ["Le Brassus", "Chez-le-Maître-Ecoles", "Le Sentier-L'Orient", "Le Solliat-La Golisse", "Le Rocheray", "Les Esserts-de-Rive", "Le Lieu", "Le Séchey", "Les Charbonnières", "Le Pont", "Le Day", "Bretonnières", "Croy-Romainmôtier", "Arnex", "La Sarraz", "Cossonay-Penthalaz", "Bussigny", "Renens VD", "Prilly-Malley", "Lausanne", "Pully", "Lutry", "Villette VD", "Cully", "Epesses", "Rivaz", "St-Saphorin", "Vevey"]
+cats = { R = 281, IC = 105, RE = 81, IR = 76, EC = 1 }
+lines = [
+  { id = "201", ref = "201", name = "Tunnel des Epoisats", stations = 11 },
+  { id = "100", ref = "100", name = "Pont CFF", stations = 9 },
+  { id = "200", ref = "200", stations = 7 },
+  { id = "150", ref = "150", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-202.1"
+name = "Le Brassus/Vallorbe – Le Day – Lausanne – Vevey (R3, R4)"
+from = "Le Brassus"
+to = "Vevey"
+km = 76.7
+stations = 28
+trains = 544
+file = "ch-202.1.toml"
+major = ["Le Brassus", "Le Day", "Lausanne", "Vevey"]
+names = ["Le Brassus", "Chez-le-Maître-Ecoles", "Le Sentier-L'Orient", "Le Solliat-La Golisse", "Le Rocheray", "Les Esserts-de-Rive", "Le Lieu", "Le Séchey", "Les Charbonnières", "Le Pont", "Le Day", "Bretonnières", "Croy-Romainmôtier", "Arnex", "La Sarraz", "Cossonay-Penthalaz", "Bussigny", "Renens VD", "Prilly-Malley", "Lausanne", "Pully", "Lutry", "Villette VD", "Cully", "Epesses", "Rivaz", "St-Saphorin", "Vevey"]
+cats = { R = 281, IC = 105, RE = 81, IR = 76, EC = 1 }
+lines = [
+  { id = "201", ref = "201", name = "Tunnel des Epoisats", stations = 11 },
+  { id = "100", ref = "100", name = "Pont CFF", stations = 9 },
+  { id = "200", ref = "200", stations = 7 },
+  { id = "150", ref = "150", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-203"
+name = "Lausanne – Palézieux – Romont – Fribourg/Freiburg (S30, S31)"
+from = "Lausanne"
+to = "Fribourg/Freiburg"
+km = 64.2
+stations = 18
+trains = 345
+file = "ch-203.toml"
+major = ["Lausanne", "Palézieux", "Romont FR", "Fribourg/Freiburg"]
+names = ["Lausanne", "Pully-Nord", "La Conversion", "Bossière", "Grandvaux", "Puidoux", "Moreillon", "Palézieux", "Oron", "Vauderens", "Romont FR", "Villaz-St-Pierre", "Chénens", "Cottens FR", "Neyruz FR", "Avry-Matran", "Villars-sur-Glâne", "Fribourg/Freiburg"]
+cats = { R = 112, S = 80, RE = 80, IR = 38, IC = 35 }
+lines = [
+  { id = "250", ref = "250", stations = 17 },
+]
+
+[[corridors]]
+id = "ch-203.1"
+name = "Lausanne – Palézieux – Romont – Fribourg/Freiburg (R7, R8, S40, S41)"
+from = "Lausanne"
+to = "Fribourg/Freiburg"
+km = 64.2
+stations = 18
+trains = 345
+file = "ch-203.1.toml"
+major = ["Lausanne", "Palézieux", "Romont FR", "Fribourg/Freiburg"]
+names = ["Lausanne", "Pully-Nord", "La Conversion", "Bossière", "Grandvaux", "Puidoux", "Moreillon", "Palézieux", "Oron", "Vauderens", "Romont FR", "Villaz-St-Pierre", "Chénens", "Cottens FR", "Neyruz FR", "Avry-Matran", "Villars-sur-Glâne", "Fribourg/Freiburg"]
+cats = { R = 112, S = 80, RE = 80, IR = 38, IC = 35 }
+lines = [
+  { id = "250", ref = "250", stations = 17 },
+]
+
+[[corridors]]
+id = "ch-204"
+name = "Vevey – Puidoux – Palézieux (R7)"
+from = "Vevey"
+to = "Palézieux"
+km = 16.8
+stations = 6
+trains = 191
+file = "ch-204.toml"
+major = ["Vevey", "Puidoux", "Palézieux"]
+names = ["Vevey", "Corseaux-Cornalles", "Chexbres-Village", "Puidoux", "Moreillon", "Palézieux"]
+cats = { R = 111, S = 80 }
+lines = [
+  { id = "111", ref = "111", stations = 3 },
+  { id = "250", ref = "250", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-204.1"
+name = "Vevey – Puidoux – Palézieux – Romont FR (R7)"
+from = "Vevey"
+to = "Romont FR"
+km = 37.2
+stations = 9
+trains = 210
+file = "ch-204.1.toml"
+major = ["Vevey", "Puidoux", "Palézieux", "Romont FR"]
+names = ["Vevey", "Corseaux-Cornalles", "Chexbres-Village", "Puidoux", "Moreillon", "Palézieux", "Oron", "Vauderens", "Romont FR"]
+cats = { R = 111, S = 80, IR = 19 }
+lines = [
+  { id = "250", ref = "250", stations = 6 },
+  { id = "111", ref = "111", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-205"
+name = "Allaman – Lausanne – Palézieux – Payerne – Murten/Morat (R8, R9)"
+from = "Allaman"
+to = "Murten/Morat"
+km = 96.5
+stations = 30
+trains = 553
+file = "ch-205.toml"
+major = ["Allaman", "Lausanne", "Palézieux", "Payerne", "Murten/Morat"]
+names = ["Allaman", "Etoy", "St-Prex", "Morges", "Morges-St-Jean", "Lonay-Préverenges", "Denges-Echandens", "Renens VD", "Lausanne", "Pully-Nord", "La Conversion", "Bossière", "Grandvaux", "Puidoux", "Moreillon", "Palézieux", "Palézieux-Village", "Châtillens", "Ecublens-Rue", "Moudon", "Lucens", "Henniez", "Granges-Marnand", "Payerne", "Corcelles-Nord", "Dompierre FR", "Domdidier", "Avenches", "Faoug", "Murten/Morat"]
+cats = { S = 136, R = 121, IR = 109, IC = 105, RE = 81, EC = 1 }
+lines = [
+  { id = "251", ref = "251", stations = 14 },
+  { id = "150", ref = "150", stations = 9 },
+  { id = "151", ref = "151", stations = 7 },
+  { id = "250", ref = "250", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-205.1"
+name = "Allaman – Lausanne – Palézieux – Payerne – Murten/Morat (R8, R9, S41)"
+from = "Allaman"
+to = "Murten/Morat"
+km = 96.5
+stations = 30
+trains = 553
+file = "ch-205.1.toml"
+major = ["Allaman", "Lausanne", "Palézieux", "Payerne", "Murten/Morat"]
+names = ["Allaman", "Etoy", "St-Prex", "Morges", "Morges-St-Jean", "Lonay-Préverenges", "Denges-Echandens", "Renens VD", "Lausanne", "Pully-Nord", "La Conversion", "Bossière", "Grandvaux", "Puidoux", "Moreillon", "Palézieux", "Palézieux-Village", "Châtillens", "Ecublens-Rue", "Moudon", "Lucens", "Henniez", "Granges-Marnand", "Payerne", "Corcelles-Nord", "Dompierre FR", "Domdidier", "Avenches", "Faoug", "Murten/Morat"]
+cats = { S = 136, R = 121, IR = 109, IC = 105, RE = 81, EC = 1 }
+lines = [
+  { id = "251", ref = "251", stations = 14 },
+  { id = "150", ref = "150", stations = 9 },
+  { id = "151", ref = "151", stations = 7 },
+  { id = "250", ref = "250", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-205.2"
+name = "Allaman – Lausanne – Palézieux – Payerne – Murten/Morat (R8, R9, S41)"
+from = "Allaman"
+to = "Murten/Morat"
+km = 96.5
+stations = 30
+trains = 553
+file = "ch-205.2.toml"
+major = ["Allaman", "Lausanne", "Palézieux", "Payerne", "Murten/Morat"]
+names = ["Allaman", "Etoy", "St-Prex", "Morges", "Morges-St-Jean", "Lonay-Préverenges", "Denges-Echandens", "Renens VD", "Lausanne", "Pully-Nord", "La Conversion", "Bossière", "Grandvaux", "Puidoux", "Moreillon", "Palézieux", "Palézieux-Village", "Châtillens", "Ecublens-Rue", "Moudon", "Lucens", "Henniez", "Granges-Marnand", "Payerne", "Corcelles-Nord", "Dompierre FR", "Domdidier", "Avenches", "Faoug", "Murten/Morat"]
+cats = { S = 136, R = 121, IR = 109, IC = 105, RE = 81, EC = 1 }
+lines = [
+  { id = "251", ref = "251", stations = 14 },
+  { id = "150", ref = "150", stations = 9 },
+  { id = "151", ref = "151", stations = 7 },
+  { id = "250", ref = "250", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-205.3"
+name = "Allaman – Lausanne – Palézieux – Payerne – Murten/Morat (R8, R9)"
+from = "Allaman"
+to = "Murten/Morat"
+km = 96.5
+stations = 30
+trains = 553
+file = "ch-205.3.toml"
+major = ["Allaman", "Lausanne", "Palézieux", "Payerne", "Murten/Morat"]
+names = ["Allaman", "Etoy", "St-Prex", "Morges", "Morges-St-Jean", "Lonay-Préverenges", "Denges-Echandens", "Renens VD", "Lausanne", "Pully-Nord", "La Conversion", "Bossière", "Grandvaux", "Puidoux", "Moreillon", "Palézieux", "Palézieux-Village", "Châtillens", "Ecublens-Rue", "Moudon", "Lucens", "Henniez", "Granges-Marnand", "Payerne", "Corcelles-Nord", "Dompierre FR", "Domdidier", "Avenches", "Faoug", "Murten/Morat"]
+cats = { S = 136, R = 121, IR = 109, IC = 105, RE = 81, EC = 1 }
+lines = [
+  { id = "251", ref = "251", stations = 14 },
+  { id = "150", ref = "150", stations = 9 },
+  { id = "151", ref = "151", stations = 7 },
+  { id = "250", ref = "250", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-206"
+name = "Vevey – Lausanne – Cossonay-Penthalaz (R1, R4, R10)"
+from = "Vevey"
+to = "Cossonay-Penthalaz"
+km = 34.8
+stations = 14
+trains = 506
+file = "ch-206.toml"
+major = ["Vevey", "Lausanne", "Cossonay-Penthalaz"]
+names = ["Vevey", "St-Saphorin", "Rivaz", "Epesses", "Cully", "Villette VD", "Lutry", "Pully", "Lausanne", "Prilly-Malley", "Renens VD", "Bussigny", "Vufflens-la-Ville", "Cossonay-Penthalaz"]
+cats = { R = 243, IC = 105, RE = 81, IR = 76, EC = 1 }
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", stations = 9 },
+  { id = "150", ref = "150", stations = 3 },
+  { id = "151", ref = "151", stations = 3 },
+  { id = "200", ref = "200", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-210"
+name = "Lausanne – Yverdon-les-Bains – Neuchâtel – Biel/Bienne (R1, R2)"
+from = "Lausanne"
+to = "Biel/Bienne"
+km = 103.5
+stations = 28
+trains = 623
+file = "ch-210.toml"
+major = ["Lausanne", "Yverdon-les-Bains", "Neuchâtel", "Biel/Bienne"]
+names = ["Lausanne", "Prilly-Malley", "Renens VD", "Bussigny", "Vufflens-la-Ville", "Cossonay-Penthalaz", "Eclépens", "Bavois", "Chavornay", "Essert-Pittet", "Ependes VD", "Yverdon-les-Bains", "Concise", "Gorgier-St-Aubin", "Bevaix", "Boudry", "Colombier NE", "Auvernier", "Neuchâtel-Serrières", "Neuchâtel", "St-Blaise CFF", "Cornaux NE", "Cressier NE", "Le Landeron", "La Neuveville", "Twann", "Tüscherz", "Biel/Bienne"]
+cats = { R = 362, IC = 105, RE = 81, IR = 74, EC = 1 }
+lines = [
+  { id = "151", ref = "151", stations = 25 },
+  { id = "210", ref = "210", stations = 22 },
+  { id = "150", ref = "150", stations = 3 },
+  { id = "200", ref = "200", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-212"
+name = "Ste-Croix – Yverdon-les-Bains"
+from = "Ste-Croix"
+to = "Yverdon-les-Bains"
+km = 13.2
+stations = 9
+trains = 128
+file = "ch-212.toml"
+major = ["Ste-Croix", "Yverdon-les-Bains"]
+names = ["Ste-Croix", "Baulmes", "Six-Fontaines", "Vuiteboeuf", "Essert-sous-Champvent", "Valeyres-sous-Montagny", "La Brinaz", "Yverdon William Barbey", "Yverdon-les-Bains"]
+cats = { R = 128 }
+lines = [
+  { id = "212", ref = "212", stations = 9 },
+]
+
+[[corridors]]
+id = "ch-215"
+name = "Neuchâtel – Areuse – Boudry (R15)"
+from = "Neuchâtel Place Pury Littorail"
+to = "Boudry Littorail"
+km = 9.3
+stations = 12
+trains = 118
+file = "ch-215.toml"
+major = ["Neuchâtel Place Pury Littorail", "Areuse Littorail", "Boudry Littorail"]
+names = ["Neuchâtel Place Pury Littorail", "Neuchâtel Evole", "Neuchâtel Champ-Bougin", "Neuchâtel Port-de-Serrières", "Neuchâtel Serrières Ruau", "Auvernier Littorail", "Colombier NE Allées Littorail", "Colombier NE Littorail", "Colombier NE Les Chézards", "Areuse Littorail", "Boudry Tuilière", "Boudry Littorail"]
+cats = { R = 118 }
+
+[[corridors]]
+id = "ch-221"
+name = "Frasne/Buttes – Fleurier – Travers – Neuchâtel (R21)"
+from = "Frasne"
+to = "Neuchâtel"
+km = 70.8
+stations = 12
+trains = 103
+file = "ch-221.toml"
+major = ["Frasne", "Fleurier", "Travers", "Neuchâtel"]
+names = ["Frasne", "Fleurier", "Môtiers NE", "Couvet", "La Presta Mines d'asphalte", "Travers", "Noiraigue", "Champ-du-Moulin", "Bôle", "Auvernier", "Neuchâtel-Serrières", "Neuchâtel"]
+cats = { R = 97, RE = 6 }
+lines = [
+  { id = "219", ref = "219", stations = 5 },
+  { id = "221", ref = "221", stations = 5 },
+  { id = "151", ref = "151", stations = 3 },
+  { id = "210", ref = "210", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-222"
+name = "Les Ponts-de-Martel – La Chaux-de-Fonds (R22)"
+from = "Les Ponts-de-Martel"
+to = "La Chaux-de-Fonds"
+km = 15
+stations = 12
+trains = 35
+file = "ch-222.toml"
+major = ["Les Ponts-de-Martel", "La Chaux-de-Fonds"]
+names = ["Les Ponts-de-Martel", "Le Stand", "Petit-Martel", "Petit-Martel-Est", "Les Coeudres", "Les Coeudres-Est", "La Sagne", "La Sagne-Eglise", "La Corbatière", "Le Reymond", "La Chaux-de-Fonds-Grenier", "La Chaux-de-Fonds"]
+cats = { R = 35 }
+lines = [
+  { id = "234", ref = "234", stations = 12 },
+]
+
+[[corridors]]
+id = "ch-223"
+name = "Col-des-Roches – Le Locle – La Chaux-de-Fonds – Neuchâtel"
+from = "Le Locle-Col-des-Roches"
+to = "Neuchâtel"
+km = 26.8
+stations = 9
+trains = 166
+file = "ch-223.toml"
+major = ["Le Locle-Col-des-Roches", "Le Locle", "La Chaux-de-Fonds", "Neuchâtel"]
+names = ["Le Locle-Col-des-Roches", "Le Locle", "Le Crêt-du-Locle", "La Chaux-de-Fonds Les Forges", "La Chaux-de-Fonds", "Les Hauts-Geneveys", "Les Geneveys-sur-Coffrane", "Chambrelien", "Neuchâtel"]
+cats = { R = 76, IR = 38, RE = 38, TER = 14 }
+lines = [
+  { id = "224", ref = "224", name = "Tunnel du Col-des-Roches", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-224"
+name = "Les Brenets – Le Locle (R24)"
+from = "Les Brenets"
+to = "Le Locle"
+km = 3.6
+stations = 4
+trains = 40
+file = "ch-224.toml"
+major = ["Les Brenets", "Le Locle"]
+names = ["Les Brenets", "Les Frêtes", "Le Locle Le Chalet", "Le Locle"]
+cats = { R = 40 }
+lines = [
+  { id = "233", ref = "233", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-225"
+name = "La Chaux-de-Fonds – St-Imier – Sonceboz – Biel/Bienne"
+from = "La Chaux-de-Fonds"
+to = "Biel/Bienne"
+km = 42.5
+stations = 14
+trains = 109
+file = "ch-225.toml"
+major = ["La Chaux-de-Fonds", "St-Imier", "Sonceboz-Sombeval", "Biel/Bienne"]
+names = ["La Chaux-de-Fonds", "Renan BE", "Sonvilier", "St-Imier", "Villeret", "Cormoret", "Courtelary", "Cortébert", "Corgémont", "Sonceboz-Sombeval", "La Heutte", "Reuchenette-Péry", "Frinvillier-Taubenloch", "Biel/Bienne"]
+cats = { R = 79, RE = 30 }
+lines = [
+  { id = "225", ref = "225", stations = 12 },
+  { id = "226", ref = "226", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-226"
+name = "Moutier – Tavannes – Sonceboz – Biel/Bienne"
+from = "Moutier"
+to = "Biel/Bienne"
+km = 31.9
+stations = 12
+trains = 79
+file = "ch-226.toml"
+major = ["Moutier", "Tavannes", "Sonceboz-Sombeval", "Biel/Bienne"]
+names = ["Moutier", "Court", "Sorvilier", "Malleray-Bévilard", "Pontenet", "Reconvilier", "Tavannes", "Sonceboz-Sombeval", "La Heutte", "Reuchenette-Péry", "Frinvillier-Taubenloch", "Biel/Bienne"]
+cats = { R = 49, RE = 30 }
+lines = [
+  { id = "226", ref = "226", stations = 6 },
+  { id = "225", ref = "225", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-230"
+name = "Biel/Bienne – Moutier – Delémont – Laufen – Basel"
+from = "Biel/Bienne"
+to = "Basel SBB"
+km = 66.3
+stations = 13
+trains = 164
+file = "ch-230.toml"
+major = ["Biel/Bienne", "Moutier", "Delémont", "Laufen", "Basel SBB"]
+names = ["Biel/Bienne", "Grenchen Nord", "Moutier", "Delémont", "Laufen", "Zwingen", "Grellingen", "Duggingen", "Aesch BL", "Dornach-Arlesheim", "Münchenstein", "Basel Dreispitz", "Basel SBB"]
+cats = { S = 86, IC = 40, IR = 36, RE = 2 }
+lines = [
+  { id = "230", ref = "230", name = "Gleis 3", stations = 8 },
+  { id = "226", ref = "226", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-231"
+name = "Biel/Bienne – Grenchen Nord/Süd (alle Züge)"
+from = "Biel/Bienne"
+to = "Grenchen Nord"
+km = 14.8
+stations = 2
+trains = 74
+file = "ch-231.toml"
+major = ["Biel/Bienne", "Grenchen Nord"]
+names = ["Biel/Bienne", "Grenchen Nord"]
+cats = { IC = 38, IR = 34, RE = 2 }
+
+[[corridors]]
+id = "ch-236"
+name = "La Chaux-de-Fonds – Le Noirmont – Saignelégier – Glovelier"
+from = "La Chaux-de-Fonds"
+to = "Glovelier"
+km = 46.1
+stations = 20
+trains = 59
+file = "ch-236.toml"
+major = ["La Chaux-de-Fonds", "Le Noirmont", "Saignelégier", "Glovelier"]
+names = ["La Chaux-de-Fonds", "La Chaux-de-Fonds-Est", "La Cibourg", "La Ferrière", "La Chaux-d'Abel", "La Large-Journée", "Les Bois", "Le Boéchet", "Le Creux-des-Biches", "Le Noirmont", "Sous la Velle", "Les Emibois", "Muriaux", "Saignelégier", "Le Bémont JU", "Pré-Petitjean", "La Combe", "Bollement", "Combe-Tabeillon", "Glovelier"]
+cats = { R = 59 }
+
+[[corridors]]
+id = "ch-237"
+name = "Le Noirmont – Tavannes"
+from = "Le Noirmont"
+to = "Tavannes"
+km = 21.3
+stations = 10
+trains = 41
+file = "ch-237.toml"
+major = ["Le Noirmont", "Tavannes"]
+names = ["Le Noirmont", "Les Breuleux-Eglise", "Les Breuleux", "La Chaux-des-Breuleux", "Le Pied-d'Or", "Les Reussilles", "Tramelan-Chalet", "Tramelan", "Tramelan-Dessous", "Tavannes"]
+cats = { R = 41 }
+lines = [
+  { id = "235", ref = "235", stations = 9 },
+]
+
+[[corridors]]
+id = "ch-240"
+name = "Delle – Boncourt – (Bonfol-) Porrentruy – Delémont (R1, R2, R11, R22)"
+from = "Delle"
+to = "Delémont"
+km = 37
+stations = 13
+trains = 117
+file = "ch-240.toml"
+major = ["Delle", "Boncourt", "Porrentruy", "Delémont"]
+names = ["Delle", "Boncourt", "Buix", "Courtemaîche", "Courchavon", "Porrentruy", "Courgenay", "St-Ursanne", "Glovelier", "Bassecourt", "Courfaivre", "Courtételle", "Delémont"]
+cats = { R = 117 }
+lines = [
+  { id = "240", ref = "240", stations = 12 },
+]
+
+[[corridors]]
+id = "ch-249"
+name = "Lausanne – Puidoux- Palézieux (tous les trains)"
+from = "Lausanne"
+to = "Puidoux"
+km = 12.4
+stations = 6
+trains = 153
+file = "ch-249.toml"
+major = ["Lausanne", "Puidoux"]
+names = ["Lausanne", "Pully-Nord", "La Conversion", "Bossière", "Grandvaux", "Puidoux"]
+cats = { S = 80, R = 73 }
+lines = [
+  { id = "250", ref = "250", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-250"
+name = "Lausanne – Romont – Fribourg/Freiburg – Bern (S30, S31)"
+from = "Lausanne"
+to = "Bern"
+km = 90.1
+stations = 30
+trains = 716
+file = "ch-250.toml"
+major = ["Lausanne", "Romont FR", "Fribourg/Freiburg", "Bern"]
+names = ["Lausanne", "Pully-Nord", "La Conversion", "Bossière", "Grandvaux", "Puidoux", "Moreillon", "Palézieux", "Oron", "Vauderens", "Romont FR", "Villaz-St-Pierre", "Chénens", "Cottens FR", "Neyruz FR", "Avry-Matran", "Villars-sur-Glâne", "Fribourg/Freiburg", "Fribourg/Freiburg Poya", "Düdingen", "Schmitten FR", "Wünnewil", "Flamatt", "Thörishaus Dorf", "Thörishaus Station", "Oberwangen", "Niederwangen", "Bern Bümpliz Süd", "Bern Europaplatz", "Bern"]
+cats = { S = 447, R = 112, RE = 80, IR = 40, IC = 37 }
+lines = [
+  { id = "250", ref = "250", stations = 28 },
+]
+
+[[corridors]]
+id = "ch-250.1"
+name = "Lausanne – Romont – Fribourg/Freiburg – Bern (S40, S41)"
+from = "Lausanne"
+to = "Bern"
+km = 90.1
+stations = 30
+trains = 716
+file = "ch-250.1.toml"
+major = ["Lausanne", "Romont FR", "Fribourg/Freiburg", "Bern"]
+names = ["Lausanne", "Pully-Nord", "La Conversion", "Bossière", "Grandvaux", "Puidoux", "Moreillon", "Palézieux", "Oron", "Vauderens", "Romont FR", "Villaz-St-Pierre", "Chénens", "Cottens FR", "Neyruz FR", "Avry-Matran", "Villars-sur-Glâne", "Fribourg/Freiburg", "Fribourg/Freiburg Poya", "Düdingen", "Schmitten FR", "Wünnewil", "Flamatt", "Thörishaus Dorf", "Thörishaus Station", "Oberwangen", "Niederwangen", "Bern Bümpliz Süd", "Bern Europaplatz", "Bern"]
+cats = { S = 447, R = 112, RE = 80, IR = 40, IC = 37 }
+lines = [
+  { id = "250", ref = "250", stations = 28 },
+]
+
+[[corridors]]
+id = "ch-252"
+name = "Yverdon-les-Bains – Payerne – Fribourg/Freiburg (S30, S31)"
+from = "Yverdon-les-Bains"
+to = "Fribourg/Freiburg"
+km = 45.2
+stations = 13
+trains = 157
+file = "ch-252.toml"
+major = ["Yverdon-les-Bains", "Payerne", "Fribourg/Freiburg"]
+names = ["Yverdon-les-Bains", "Yvonand", "Cheyres", "Estavayer-le-Lac", "Cugy FR", "Payerne", "Corcelles-Sud", "Cousset", "Léchelles", "Grolley", "Belfaux CFF", "Givisiez", "Fribourg/Freiburg"]
+cats = { S = 157 }
+lines = [
+  { id = "253", ref = "253", stations = 8 },
+  { id = "252", ref = "252", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-253"
+name = "Montbovon – Bulle – Châtel-St-Denis – Palézieux (S50, S51)"
+from = "Montbovon"
+to = "Palézieux"
+km = 40.7
+stations = 18
+trains = 89
+file = "ch-253.toml"
+major = ["Montbovon", "Bulle", "Châtel-St-Denis", "Palézieux"]
+names = ["Montbovon", "Lessoc", "Albeuve", "Neirivue", "Villars-sous-Mont", "Enney", "Gruyères", "Le Pâquier-Montbarry", "La Tour-de-Trême Ronclina", "Bulle", "Vuadens-Sud", "Vaulruz-Sud", "La Verrerie", "Semsales", "Châtel-St-Denis", "Remaufens", "Bossonnens", "Palézieux"]
+cats = { S = 89 }
+lines = [
+  { id = "247", ref = "247", stations = 10 },
+  { id = "248", ref = "248", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-254"
+name = "Broc-Chocolaterie – Bulle – Romont"
+from = "Broc-Chocolaterie"
+to = "Romont FR"
+km = 20.9
+stations = 5
+trains = 79
+file = "ch-254.toml"
+major = ["Broc-Chocolaterie", "Bulle", "Romont FR"]
+names = ["Broc-Chocolaterie", "Broc-Village", "La Tour-de-Trême", "Bulle", "Romont FR"]
+cats = { RE = 77, R = 2 }
+lines = [
+  { id = "249", ref = "249", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-255"
+name = "Neuchâtel – Ins – Murten/Morat – Fribourg/Freiburg (S20, S21)"
+from = "Neuchâtel"
+to = "Fribourg/Freiburg"
+km = 39.9
+stations = 16
+trains = 300
+file = "ch-255.toml"
+major = ["Neuchâtel", "Ins", "Murten/Morat", "Fribourg/Freiburg"]
+names = ["Neuchâtel", "St-Blaise-Lac", "Marin-Epagnier", "Zihlbrücke", "Gampelen", "Ins", "Sugiez", "Muntelier-Löwenberg", "Murten/Morat", "Münchenwiler-Courgevaux", "Cressier FR", "Courtepin", "Pensier", "Belfaux-Village", "Givisiez", "Fribourg/Freiburg"]
+cats = { S = 261, IR = 39 }
+lines = [
+  { id = "255", ref = "255", stations = 6 },
+  { id = "220", ref = "220", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-290"
+name = "Biel/Bienne – Täuffelen – Ins (S37)"
+from = "Biel/Bienne"
+to = "Ins"
+km = 21.5
+stations = 16
+trains = 115
+file = "ch-290.toml"
+major = ["Biel/Bienne", "Täuffelen", "Ins"]
+names = ["Biel/Bienne", "Nidau", "Nidau Beunden", "Ipsach", "Ipsach Herdi", "Sutz", "Lattrigen", "Mörigen", "Gerolfingen", "Täuffelen", "Hagneck", "Lüscherz", "Siselen-Finsterhennen", "Brüttelen", "Ins Dorf", "Ins"]
+cats = { S = 115 }
+lines = [
+  { id = "261", ref = "261", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-291"
+name = "Kerzers – Lyss – Büren an der Aare"
+from = "Kerzers"
+to = "Büren an der Aare"
+km = 26
+stations = 11
+trains = 165
+file = "ch-291.toml"
+major = ["Kerzers", "Lyss", "Büren an der Aare"]
+names = ["Kerzers", "Kerzers Papiliorama", "Fräschels", "Kallnach", "Bargen BE", "Aarberg", "Lyss Grien", "Lyss", "Busswil BE", "Dotzigen", "Büren an der Aare"]
+cats = { S = 165 }
+lines = [
+  { id = "251", ref = "251", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-299"
+name = "Bern Europaplatz – Bern – Bern Wankdorf (alle Züge)"
+from = "Bern Europaplatz"
+to = "Bern Wankdorf"
+km = 6.3
+stations = 3
+trains = 458
+file = "ch-299.toml"
+major = ["Bern Europaplatz", "Bern", "Bern Wankdorf"]
+names = ["Bern Europaplatz", "Bern", "Bern Wankdorf"]
+cats = { S = 454, IC = 4 }
+
+[[corridors]]
+id = "ch-300"
+name = "Bern – Thun – Spiez – Visp – Brig"
+from = "Bern"
+to = "Brig"
+km = 102.9
+stations = 28
+trains = 1058
+file = "ch-300.toml"
+major = ["Bern", "Thun", "Spiez", "Visp", "Brig"]
+names = ["Bern", "Bern Weissenbühl", "Bern Europaplatz", "Wabern bei Bern", "Bern Wankdorf", "Ostermundigen", "Kehrsatz Nord", "Gümligen", "Kehrsatz", "Belp Steinbach", "Belp", "Rubigen", "Toffen", "Münsingen", "Kaufdorf", "Wichtrach", "Thurnen", "Burgistein", "Kiesen", "Seftigen", "Uttigen", "Uetendorf", "Uetendorf Allmend", "Thun", "Spiez", "Frutigen", "Visp", "Brig"]
+cats = { S = 772, IC = 91, R = 74, IR = 73, RE = 30, ICE = 11, EC = 7 }
+
+[[corridors]]
+id = "ch-301"
+name = "Fribourg/Freiburg – Bern – Thun (S-Bahn Bern, Linien S1, S2)"
+from = "Fribourg/Freiburg"
+to = "Thun"
+km = 61.2
+stations = 35
+trains = 900
+file = "ch-301.toml"
+major = ["Fribourg/Freiburg", "Bern", "Thun"]
+names = ["Fribourg/Freiburg", "Fribourg/Freiburg Poya", "Düdingen", "Schmitten FR", "Wünnewil", "Flamatt", "Thörishaus Dorf", "Thörishaus Station", "Oberwangen", "Niederwangen", "Bern Bümpliz Süd", "Bern Europaplatz", "Bern", "Bern Weissenbühl", "Wabern bei Bern", "Bern Wankdorf", "Ostermundigen", "Kehrsatz Nord", "Gümligen", "Kehrsatz", "Belp Steinbach", "Belp", "Rubigen", "Toffen", "Münsingen", "Kaufdorf", "Wichtrach", "Thurnen", "Burgistein", "Kiesen", "Seftigen", "Uttigen", "Uetendorf", "Uetendorf Allmend", "Thun"]
+cats = { S = 632, IC = 127, RE = 84, IR = 40, ICE = 11, EC = 6 }
+lines = [
+  { id = "250", ref = "250", stations = 12 },
+]
+
+[[corridors]]
+id = "ch-302"
+name = "Laupen – Bern – Langnau (S-Bahn Bern, Linie S2)"
+from = "Laupen BE"
+to = "Langnau i.E."
+km = 48.4
+stations = 34
+trains = 756
+file = "ch-302.toml"
+major = ["Laupen BE", "Bern", "Langnau i.E."]
+names = ["Laupen BE", "Neuenegg", "Flamatt Dorf", "Flamatt", "Thörishaus Dorf", "Thörishaus Station", "Oberwangen", "Niederwangen", "Bern Bümpliz Süd", "Bern Europaplatz", "Bern", "Bern Wankdorf", "Ostermundigen", "Zollikofen", "Gümligen", "Schönbühl SBB", "Worb SBB", "Hindelbank", "Tägertschi", "Lyssach", "Burgdorf Steinhof", "Burgdorf", "Oberburg", "Konolfingen", "Hasle-Rüegsau", "Zäziwil", "Lützelflüh-Goldbach", "Ramsei", "Bowil", "Signau", "Zollbrück", "Neumühle", "Emmenmatt", "Langnau i.E."]
+cats = { S = 623, IR = 79, RE = 50, IC = 4 }
+lines = [
+  { id = "460", ref = "460", stations = 10 },
+  { id = "250", ref = "250", stations = 7 },
+  { id = "440", ref = "440", stations = 7 },
+  { id = "450", ref = "450", stations = 7 },
+  { id = "257", ref = "257", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-303"
+name = "Biel/Bienne – Lyss – Bern – Belp – Thun (S3, S4, S31, S44)"
+from = "Biel/Bienne"
+to = "Thun"
+km = 59
+stations = 26
+trains = 823
+file = "ch-303.toml"
+major = ["Biel/Bienne", "Lyss", "Bern", "Belp", "Thun"]
+names = ["Biel/Bienne", "Brügg BE", "Studen BE", "Busswil BE", "Lyss", "Suberg-Grossaffoltern", "Schüpfen", "Münchenbuchsee", "Zollikofen", "Bern Wankdorf", "Bern", "Bern Weissenbühl", "Bern Europaplatz", "Wabern bei Bern", "Kehrsatz Nord", "Kehrsatz", "Belp Steinbach", "Belp", "Toffen", "Kaufdorf", "Thurnen", "Burgistein", "Seftigen", "Uetendorf", "Uetendorf Allmend", "Thun"]
+cats = { S = 649, IC = 89, IR = 68, ICE = 11, EC = 6 }
+lines = [
+  { id = "260", ref = "260", stations = 7 },
+  { id = "415", ref = "415", stations = 4 },
+  { id = "450", ref = "450", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-304"
+name = "Bern – Burgdorf – Langnau/Sumiswald-Grünen (S4, S44)"
+from = "Bern"
+to = "Sumiswald-Grünen"
+km = 32.4
+stations = 14
+trains = 567
+file = "ch-304.toml"
+major = ["Bern", "Burgdorf", "Sumiswald-Grünen"]
+names = ["Bern", "Bern Wankdorf", "Zollikofen", "Schönbühl SBB", "Hindelbank", "Lyssach", "Burgdorf", "Burgdorf Steinhof", "Oberburg", "Hasle-Rüegsau", "Lützelflüh-Goldbach", "Ramsei", "Grünenmatt", "Sumiswald-Grünen"]
+cats = { S = 487, IR = 77, IC = 3 }
+lines = [
+  { id = "450", ref = "450", stations = 7 },
+  { id = "440", ref = "440", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-305"
+name = "Neuchâtel – Ins – Kerzers – Bern (S-Bahn Bern, Linien S5, S51, S52)"
+from = "Neuchâtel"
+to = "Bern"
+km = 44.8
+stations = 14
+trains = 245
+file = "ch-305.toml"
+major = ["Neuchâtel", "Ins", "Kerzers", "Bern"]
+names = ["Neuchâtel", "St-Blaise-Lac", "Marin-Epagnier", "Zihlbrücke", "Gampelen", "Ins", "Müntschemier", "Kerzers", "Gümmenen", "Rosshäusern", "Bern Riedbach", "Bern Brünnen Westside", "Bern Bümpliz Nord", "Bern"]
+cats = { S = 206, IR = 39 }
+lines = [
+  { id = "220", ref = "220", stations = 13 },
+]
+
+[[corridors]]
+id = "ch-306"
+name = "Bern – Schwarzenburg (S-Bahn Bern, Linie S6)"
+from = "Bern"
+to = "Schwarzenburg"
+km = 18.6
+stations = 11
+trains = 367
+file = "ch-306.toml"
+major = ["Bern", "Schwarzenburg"]
+names = ["Bern", "Bern Europaplatz", "Liebefeld", "Köniz", "Moos", "Gasel", "Niederscherli", "Mittelhäusern", "Schwarzwasserbrücke", "Lanzenhäusern", "Schwarzenburg"]
+cats = { S = 366, IC = 1 }
+lines = [
+  { id = "297", ref = "297", name = "Scherlibachbrücke", stations = 10 },
+]
+
+[[corridors]]
+id = "ch-307"
+name = "Bern – Bolligen – Worb Dorf (S-Bahn Bern, Linie S7)"
+from = "Bern"
+to = "Worb Dorf"
+km = 13.3
+stations = 11
+trains = 355
+file = "ch-307.toml"
+major = ["Bern", "Bolligen", "Worb Dorf"]
+names = ["Bern", "Worblaufen", "Papiermühle", "Ittigen bei Bern", "Bolligen", "Deisswil", "Stettlen", "Boll-Utzigen", "Vechigen", "Worbboden", "Worb Dorf"]
+cats = { S = 354, RE = 1 }
+lines = [
+  { id = "294", ref = "294", stations = 10 },
+]
+
+[[corridors]]
+id = "ch-308"
+name = "Bern – Solothurn (S-Bahn Bern, Linie S8)"
+from = "Bern"
+to = "Solothurn"
+km = 33.9
+stations = 17
+trains = 479
+file = "ch-308.toml"
+major = ["Bern", "Solothurn"]
+names = ["Bern", "Worblaufen", "Oberzollikofen", "Zollikofen", "Moosseedorf", "Schönbühl Shoppyland", "Schönbühl RBS", "Urtenen", "Jegenstorf", "Grafenried", "Fraubrunnen", "Büren zum Hof", "Schalunen", "Bätterkinden", "Lohn-Lüterkofen", "Biberist RBS", "Solothurn"]
+cats = { S = 353, RE = 126 }
+lines = [
+  { id = "450", ref = "450", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-309"
+name = "Bern – Unterzollikofen (S-Bahn Bern, Linie S9)"
+from = "Bern"
+to = "Unterzollikofen"
+km = 5.7
+stations = 6
+trains = 480
+file = "ch-309.toml"
+major = ["Bern", "Unterzollikofen"]
+names = ["Bern", "Bern Felsenau", "Bern Tiefenau", "Worblaufen", "Steinibach", "Unterzollikofen"]
+cats = { S = 479, RE = 1 }
+lines = [
+  { id = "292", ref = "292", stations = 3 },
+  { id = "293", ref = "293", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-310"
+name = "Bern – Thun – Spiez – Interlaken"
+from = "Bern"
+to = "Interlaken Ost"
+km = 56.4
+stations = 27
+trains = 936
+file = "ch-310.toml"
+major = ["Bern", "Thun", "Spiez", "Interlaken Ost"]
+names = ["Bern", "Bern Weissenbühl", "Bern Europaplatz", "Wabern bei Bern", "Bern Wankdorf", "Ostermundigen", "Kehrsatz Nord", "Gümligen", "Kehrsatz", "Belp Steinbach", "Belp", "Rubigen", "Toffen", "Münsingen", "Kaufdorf", "Wichtrach", "Thurnen", "Burgistein", "Kiesen", "Seftigen", "Uttigen", "Uetendorf", "Uetendorf Allmend", "Thun", "Spiez", "Interlaken West", "Interlaken Ost"]
+cats = { S = 772, IC = 91, RE = 48, ICE = 11, PE = 8, EC = 6 }
+
+[[corridors]]
+id = "ch-311"
+name = "Interlaken – Lauterbrunnen – Wengen – Kleine Scheidegg – Jungfraujoch"
+from = "Interlaken Ost"
+to = "Jungfraujoch"
+km = 23.2
+stations = 12
+trains = 271
+file = "ch-311.toml"
+major = ["Interlaken Ost", "Lauterbrunnen", "Wengen", "Kleine Scheidegg", "Jungfraujoch"]
+names = ["Interlaken Ost", "Matten b. Interlaken", "Wilderswil", "Zweilütschinen", "Lauterbrunnen", "Wengwald", "Wengen", "Allmend", "Wengernalp", "Kleine Scheidegg", "Eigergletscher", "Jungfraujoch"]
+cats = { CC = 137, R = 134 }
+lines = [
+  { id = "316", ref = "316", stations = 6 },
+  { id = "311", ref = "311", stations = 5 },
+  { id = "318", ref = "318", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-312"
+name = "Interlaken – Grindelwald – Kleine Scheidegg – Jungfraujoch"
+from = "Interlaken Ost"
+to = "Jungfraujoch"
+km = 30
+stations = 15
+trains = 220
+file = "ch-312.toml"
+major = ["Interlaken Ost", "Grindelwald", "Kleine Scheidegg", "Jungfraujoch"]
+names = ["Interlaken Ost", "Matten b. Interlaken", "Wilderswil", "Zweilütschinen", "Lütschental", "Burglauenen", "Schwendi bei Grindelwald", "Grindelwald Terminal", "Grindelwald", "Grindelwald Grund", "Brandegg", "Alpiglen", "Kleine Scheidegg", "Eigergletscher", "Jungfraujoch"]
+cats = { R = 134, CC = 86 }
+lines = [
+  { id = "312", ref = "312", stations = 6 },
+  { id = "311", ref = "311", stations = 4 },
+  { id = "316", ref = "316", stations = 4 },
+  { id = "318", ref = "318", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-313"
+name = "Grütschalp – Mürren"
+from = "Grütschalp"
+to = "Mürren BLM"
+km = 4.2
+stations = 3
+trains = 90
+file = "ch-313.toml"
+major = ["Grütschalp", "Mürren BLM"]
+names = ["Grütschalp", "Winteregg", "Mürren BLM"]
+cats = { R = 90 }
+lines = [
+  { id = "313", ref = "313", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-314"
+name = "Wilderswil – Schynige Platte"
+from = "Wilderswil"
+to = "Schynige Platte"
+km = 4.1
+stations = 3
+trains = 0
+file = "ch-314.toml"
+major = ["Wilderswil", "Schynige Platte"]
+names = ["Wilderswil", "Breitlauenen", "Schynige Platte"]
+cats = {}
+lines = [
+  { id = "314", ref = "314", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-320"
+name = "Spiez – Zweisimmen"
+from = "Spiez"
+to = "Zweisimmen"
+km = 31.7
+stations = 16
+trains = 56
+file = "ch-320.toml"
+major = ["Spiez", "Zweisimmen"]
+names = ["Spiez", "Lattigen bei Spiez", "Eifeld", "Wimmis", "Burgholz", "Oey-Diemtigen", "Erlenbach im Simmental", "Ringoldingen", "Därstetten", "Weissenburg", "Oberwil im Simmental", "Enge im Simmental", "Boltigen", "Weissenbach", "Grubenwald", "Zweisimmen"]
+cats = { R = 38, RE = 10, PE = 8 }
+
+[[corridors]]
+id = "ch-330"
+name = "Spiez – Lötschberg – Brig"
+from = "Spiez"
+to = "Brig"
+km = 54.2
+stations = 12
+trains = 256
+file = "ch-330.toml"
+major = ["Spiez", "Brig"]
+names = ["Spiez", "Mülenen", "Reichenbach im Kandertal", "Frutigen", "Kandersteg", "Goppenstein", "Hohtenn", "Ausserberg", "Visp", "Eggerberg", "Lalden", "Brig"]
+cats = { R = 92, IR = 73, IC = 41, RE = 38, EC = 7, ICE = 5 }
+
+[[corridors]]
+id = "ch-340"
+name = "Burgdorf – Konolfingen – Thun"
+from = "Burgdorf"
+to = "Thun"
+km = 39.1
+stations = 18
+trains = 187
+file = "ch-340.toml"
+major = ["Burgdorf", "Konolfingen", "Thun"]
+names = ["Burgdorf", "Burgdorf Steinhof", "Oberburg", "Hasle-Rüegsau", "Schafhausen i.E.", "Bigenthal", "Walkringen", "Biglen", "Grosshöchstetten", "Konolfingen", "Stalden i.E.", "Oberdiessbach", "Brenzikofen", "Heimberg", "Lädeli", "Steffisburg", "Schwäbis", "Thun"]
+cats = { S = 187 }
+lines = [
+  { id = "430", ref = "430", stations = 15 },
+  { id = "440", ref = "440", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-344"
+name = "Bern – Burgdorf – Solothurn (S-Bahn Bern, Linien S4, S44)"
+from = "Bern"
+to = "Solothurn"
+km = 41
+stations = 15
+trains = 529
+file = "ch-344.toml"
+major = ["Bern", "Burgdorf", "Solothurn"]
+names = ["Bern", "Bern Wankdorf", "Zollikofen", "Schönbühl SBB", "Hindelbank", "Lyssach", "Burgdorf", "Burgdorf Buchmatt", "Kirchberg-Alchenflüh", "Aefligen", "Utzenstorf", "Wiler", "Gerlafingen", "Biberist Ost", "Solothurn"]
+cats = { S = 449, IR = 77, IC = 3 }
+lines = [
+  { id = "421", ref = "421", stations = 8 },
+  { id = "450", ref = "450", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-355"
+name = "Payerne – Murten/Morat – Kerzers – Bern"
+from = "Payerne"
+to = "Bern"
+km = 51.5
+stations = 16
+trains = 276
+file = "ch-355.toml"
+major = ["Payerne", "Murten/Morat", "Kerzers", "Bern"]
+names = ["Payerne", "Corcelles-Nord", "Dompierre FR", "Domdidier", "Avenches", "Faoug", "Murten/Morat", "Muntelier-Löwenberg", "Galmiz", "Kerzers", "Gümmenen", "Rosshäusern", "Bern Riedbach", "Bern Brünnen Westside", "Bern Bümpliz Nord", "Bern"]
+cats = { S = 197, R = 40, IR = 39 }
+lines = [
+  { id = "251", ref = "251", stations = 10 },
+  { id = "220", ref = "220", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-410"
+name = "Biel/Bienne – Solothurn – Olten"
+from = "Biel/Bienne"
+to = "Olten"
+km = 64.5
+stations = 23
+trains = 227
+file = "ch-410.toml"
+major = ["Biel/Bienne", "Solothurn", "Olten"]
+names = ["Biel/Bienne", "Biel Mett", "Biel/Bienne Bözingenfeld/Champ", "Pieterlen", "Lengnau BE", "Grenchen Süd", "Bettlach", "Selzach", "Bellach", "Solothurn Allmend", "Solothurn West", "Solothurn", "Luterbach-Attisholz", "Deitingen", "Wangen an der Aare", "Niederbipp", "Oensingen", "Oberbuchsiten", "Egerkingen", "Hägendorf", "Wangen bei Olten", "Olten Hammer", "Olten"]
+cats = { S = 154, IC = 37, IR = 36 }
+lines = [
+  { id = "151", ref = "151", stations = 23 },
+  { id = "415", ref = "415", stations = 12 },
+  { id = "226", ref = "226", stations = 5 },
+  { id = "410", ref = "410", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-411"
+name = "Moutier – Solothurn"
+from = "Moutier"
+to = "Solothurn"
+km = 17.1
+stations = 12
+trains = 171
+file = "ch-411.toml"
+major = ["Moutier", "Solothurn"]
+names = ["Moutier", "Grandval", "Crémines", "Corcelles BE", "Crémines-Zoo", "Gänsbrunnen", "Im Holz", "Lommiswil", "Oberdorf SO", "Langendorf", "Solothurn West", "Solothurn"]
+cats = { S = 171 }
+
+[[corridors]]
+id = "ch-412"
+name = "Balsthal – Oensingen"
+from = "Balsthal"
+to = "Oensingen"
+km = 3.8
+stations = 4
+trains = 58
+file = "ch-412.toml"
+major = ["Balsthal", "Oensingen"]
+names = ["Balsthal", "Thalbrücke", "Klus", "Oensingen"]
+cats = { S = 58 }
+lines = [
+  { id = "412", ref = "412", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-413"
+name = "Solothurn – Oensingen – Langenthal (S11)"
+from = "Solothurn"
+to = "Langenthal"
+km = 28.6
+stations = 28
+trains = 410
+file = "ch-413.toml"
+major = ["Solothurn", "Oensingen", "Langenthal"]
+names = ["Solothurn", "Solothurn Baseltor", "Solothurn Sternen", "St. Katharinen", "Feldbrunnen", "Bei den Weihern", "Luterbach-Attisholz", "Riedholz", "Flumenthal", "Deitingen", "Attiswil", "Wangen an der Aare", "Wiedlisbach", "Oberbipp", "Buchli", "Niederbipp", "Niederbipp Industrie", "Oensingen", "Niederbipp Dorf", "Scharnageln", "Holzhäusern", "Bannwil", "Aarwangen Schloss", "Aarwangen", "Aarwangen Vorstadt", "Hard-Mumenthal", "Langenthal Gaswerk", "Langenthal"]
+cats = { S = 371, IR = 36, IC = 3 }
+lines = [
+  { id = "413", ref = "413", stations = 23 },
+  { id = "411", ref = "411", stations = 8 },
+  { id = "151", ref = "151", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-414"
+name = "Langenthal – St. Urban Ziegelei (S12)"
+from = "Langenthal"
+to = "St. Urban Ziegelei"
+km = 4.6
+stations = 9
+trains = 146
+file = "ch-414.toml"
+major = ["Langenthal", "St. Urban Ziegelei"]
+names = ["Langenthal", "Langenthal Gaswerk", "Langenthal Industrie Nord", "Kaltenherberg", "Roggwil Schmitten", "Roggwil Dorf", "Roggwil Buchägerten", "St. Urban", "St. Urban Ziegelei"]
+cats = { S = 146 }
+lines = [
+  { id = "414", ref = "414", stations = 8 },
+]
+
+[[corridors]]
+id = "ch-440"
+name = "Langnau – Wolhusen – Luzern"
+from = "Langnau i.E."
+to = "Luzern"
+km = 49.8
+stations = 12
+trains = 164
+file = "ch-440.toml"
+major = ["Langnau i.E.", "Wolhusen", "Luzern"]
+names = ["Langnau i.E.", "Trubschachen", "Escholzmatt", "Schüpfheim", "Hasle LU", "Entlebuch", "Wolhusen", "Werthenstein", "Schachen LU", "Malters", "Luzern Littau", "Luzern"]
+cats = { S = 92, RE = 72 }
+lines = [
+  { id = "460", ref = "460", stations = 11 },
+]
+
+[[corridors]]
+id = "ch-448"
+name = "Huttwil – Sumiswald-Grünen – Wasen i.E. (Museumsbahn)"
+from = "Huttwil"
+to = "Wasen i.E."
+km = 19.9
+stations = 12
+trains = 0
+file = "ch-448.toml"
+major = ["Huttwil", "Sumiswald-Grünen", "Wasen i.E."]
+names = ["Huttwil", "Huttwil Sportzentrum", "Dürrenroth", "Mussachen", "Häusernmoos", "Affoltern-Weier", "Griesbach", "Gammenthal", "Sumiswald-Grünen", "Ei im Emmental", "Oberei bei Wasen i.E.", "Wasen i.E."]
+cats = {}
+
+[[corridors]]
+id = "ch-450"
+name = "Bern – Olten"
+from = "Bern"
+to = "Olten"
+km = 65.7
+stations = 6
+trains = 192
+file = "ch-450.toml"
+major = ["Bern", "Olten"]
+names = ["Bern", "Burgdorf", "Wynigen", "Herzogenbuchsee", "Langenthal", "Olten"]
+cats = { IR = 109, IC = 66, ICE = 11, EC = 6 }
+lines = [
+  { id = "450", ref = "450", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-455"
+name = "Bern – Luzern"
+from = "Bern"
+to = "Luzern"
+km = 77.1
+stations = 17
+trains = 235
+file = "ch-455.toml"
+major = ["Bern", "Luzern"]
+names = ["Bern", "Worb SBB", "Konolfingen", "Langnau i.E.", "Trubschachen", "Escholzmatt", "Zofingen", "Schüpfheim", "Hasle LU", "Entlebuch", "Sursee", "Wolhusen", "Werthenstein", "Schachen LU", "Malters", "Luzern Littau", "Luzern"]
+cats = { S = 93, RE = 72, IR = 70 }
+lines = [
+  { id = "460", ref = "460", stations = 13 },
+]
+
+[[corridors]]
+id = "ch-460"
+name = "Bern – Langnau – Luzern"
+from = "Bern"
+to = "Luzern"
+km = 78.2
+stations = 35
+trains = 780
+file = "ch-460.toml"
+major = ["Bern", "Langnau i.E.", "Luzern"]
+names = ["Bern", "Bern Wankdorf", "Ostermundigen", "Zollikofen", "Gümligen", "Schönbühl SBB", "Worb SBB", "Hindelbank", "Tägertschi", "Lyssach", "Burgdorf Steinhof", "Burgdorf", "Oberburg", "Konolfingen", "Hasle-Rüegsau", "Zäziwil", "Lützelflüh-Goldbach", "Ramsei", "Bowil", "Signau", "Zollbrück", "Neumühle", "Emmenmatt", "Langnau i.E.", "Trubschachen", "Escholzmatt", "Schüpfheim", "Hasle LU", "Entlebuch", "Wolhusen", "Werthenstein", "Schachen LU", "Malters", "Luzern Littau", "Luzern"]
+cats = { S = 628, IR = 77, RE = 72, IC = 3 }
+lines = [
+  { id = "460", ref = "460", stations = 20 },
+  { id = "440", ref = "440", stations = 7 },
+  { id = "450", ref = "450", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-470"
+name = "Luzern – Brünig – Interlaken"
+from = "Luzern"
+to = "Interlaken Ost"
+km = 65.3
+stations = 16
+trains = 157
+file = "ch-470.toml"
+major = ["Luzern", "Brünig-Hasliberg", "Interlaken Ost"]
+names = ["Luzern", "Sarnen", "Sachseln", "Giswil", "Kaiserstuhl OW", "Lungern", "Brünig-Hasliberg", "Meiringen", "Brienzwiler", "Brienz", "Brienz West", "Ebligen", "Oberried am Brienzersee", "Niederried", "Ringgenberg", "Interlaken Ost"]
+cats = { S = 86, R = 37, PE = 34 }
+lines = [
+  { id = "469", ref = "469", stations = 8 },
+  { id = "470", ref = "470", stations = 8 },
+]
+
+[[corridors]]
+id = "ch-472"
+name = "Luzern – Hergiswil  (alle Züge)"
+from = "Luzern"
+to = "Hergiswil NW"
+km = 8.6
+stations = 6
+trains = 217
+file = "ch-472.toml"
+major = ["Luzern", "Hergiswil NW"]
+names = ["Luzern", "Luzern Allmend/Messe", "Kriens Mattenhof", "Horw", "Hergiswil Matt", "Hergiswil NW"]
+cats = { S = 186, RE = 29, IR = 2 }
+lines = [
+  { id = "470", ref = "470", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-473"
+name = "Alpnachstad – Pilatus"
+from = "Alpnachstad PB"
+to = "Pilatus Kulm"
+km = 3.6
+stations = 3
+trains = 0
+file = "ch-473.toml"
+major = ["Alpnachstad PB", "Pilatus Kulm"]
+names = ["Alpnachstad PB", "Aemsigen", "Pilatus Kulm"]
+cats = {}
+lines = [
+  { id = "473", ref = "473", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-474"
+name = "Meiringen – Innertkirchen"
+from = "Meiringen"
+to = "Innertkirchen Unterwasser"
+km = 4.4
+stations = 4
+trains = 54
+file = "ch-474.toml"
+major = ["Meiringen", "Innertkirchen Unterwasser"]
+names = ["Meiringen", "Meiringen Alpbach", "Aareschlucht West", "Innertkirchen Unterwasser"]
+cats = { R = 54 }
+lines = [
+  { id = "474", ref = "474", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-476"
+name = "Brienz – Rothorn"
+from = "Brienz BRB"
+to = "Brienzer Rothorn"
+km = 4.1
+stations = 3
+trains = 0
+file = "ch-476.toml"
+major = ["Brienz BRB", "Brienzer Rothorn"]
+names = ["Brienz BRB", "Planalp", "Brienzer Rothorn"]
+cats = {}
+lines = [
+  { id = "475", ref = "475", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-476.1"
+name = "Brienz – Planalp"
+from = "Brienz BRB"
+to = "Planalp"
+km = 2.7
+stations = 2
+trains = 0
+file = "ch-476.1.toml"
+major = ["Brienz BRB", "Planalp"]
+names = ["Brienz BRB", "Planalp"]
+cats = {}
+
+[[corridors]]
+id = "ch-480"
+name = "Luzern – Stans – Engelberg"
+from = "Luzern"
+to = "Engelberg"
+km = 30.8
+stations = 13
+trains = 252
+file = "ch-480.toml"
+major = ["Luzern", "Stans", "Engelberg"]
+names = ["Luzern", "Luzern Allmend/Messe", "Kriens Mattenhof", "Horw", "Hergiswil Matt", "Hergiswil NW", "Stansstad", "Stans", "Dallenwil", "Niederrickenbach Station", "Wolfenschiessen", "Grafenort", "Engelberg"]
+cats = { S = 186, IR = 37, RE = 29 }
+lines = [
+  { id = "480", ref = "480", stations = 8 },
+  { id = "470", ref = "470", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-498"
+name = "Basel SBB – Saint-Louis (Haut-Rhin)"
+from = "Basel SBB"
+to = "Saint-Louis (Haut-Rhin)"
+km = 6.2
+stations = 3
+trains = 92
+file = "ch-498.toml"
+major = ["Basel SBB", "Saint-Louis (Haut-Rhin)"]
+names = ["Basel SBB", "Basel St. Johann", "Saint-Louis (Haut-Rhin)"]
+cats = { TER = 92 }
+
+[[corridors]]
+id = "ch-499"
+name = "Basel SBB – Basel Bad Bf"
+from = "Basel SBB"
+to = "Basel Bad Bf"
+km = 3
+stations = 2
+trains = 145
+file = "ch-499.toml"
+major = ["Basel SBB", "Basel Bad Bf"]
+names = ["Basel SBB", "Basel Bad Bf"]
+cats = { S = 74, ICE = 49, RE = 10, EC = 7, NJ = 4, RB = 1 }
+
+[[corridors]]
+id = "ch-500"
+name = "Basel – Olten"
+from = "Basel SBB"
+to = "Olten"
+km = 37.2
+stations = 11
+trains = 409
+file = "ch-500.toml"
+major = ["Basel SBB", "Olten"]
+names = ["Basel SBB", "Muttenz", "Pratteln", "Frenkendorf-Füllinsdorf", "Liestal", "Lausen", "Itingen", "Sissach", "Gelterkinden", "Tecknau", "Olten"]
+cats = { S = 229, IR = 93, IC = 68, ICE = 11, EC = 8 }
+lines = [
+  { id = "500", ref = "500", stations = 10 },
+]
+
+[[corridors]]
+id = "ch-501"
+name = "Basel SBB – Lörrach Hbf – Zell (Wiesental) (S6) (S5)"
+from = "Basel SBB"
+to = "Zell (Wiesental)"
+km = 30.4
+stations = 13
+trains = 128
+file = "ch-501.toml"
+major = ["Basel SBB", "Lörrach Hbf", "Zell (Wiesental)"]
+names = ["Basel SBB", "Lörrach Hbf", "Lörrach Schwarzwaldstrasse", "Lörrach Haagen/Messe", "Lörrach Brombach/Hauingen", "Steinen (D)", "Maulburg", "Schopfheim West", "Schopfheim", "Schopfheim-Schlattholz", "Fahrnau", "Hausen-Raitbach", "Zell (Wiesental)"]
+cats = { S = 128 }
+
+[[corridors]]
+id = "ch-503"
+name = "Sissach – Läufelfingen – Olten"
+from = "Sissach"
+to = "Olten"
+km = 16.6
+stations = 8
+trains = 42
+file = "ch-503.toml"
+major = ["Sissach", "Läufelfingen", "Olten"]
+names = ["Sissach", "Diepflingen", "Sommerau", "Rümlingen", "Buckten", "Läufelfingen", "Trimbach", "Olten"]
+cats = { S = 41, IC = 1 }
+lines = [
+  { id = "503", ref = "503", name = "Hauensteinstrecke", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-510"
+name = "Olten – Luzern"
+from = "Olten"
+to = "Luzern"
+km = 52.1
+stations = 17
+trains = 548
+file = "ch-510.toml"
+major = ["Olten", "Luzern"]
+names = ["Olten", "Aarburg-Oftringen", "Zofingen", "Brittnau-Wikon", "Reiden", "Dagmersellen", "Nebikon", "Wauwil", "St. Erhard-Knutwil", "Sursee", "Oberkirch LU", "Nottwil", "Sempach-Neuenkirch", "Rothenburg Station", "Emmenbrücke Kapf", "Emmenbrücke", "Luzern"]
+cats = { S = 399, IR = 91, RE = 40, IC = 16, EC = 2 }
+lines = [
+  { id = "500", ref = "500", stations = 16 },
+]
+
+[[corridors]]
+id = "ch-514"
+name = "Zofingen – Suhr – Lenzburg"
+from = "Zofingen"
+to = "Lenzburg"
+km = 24.1
+stations = 10
+trains = 75
+file = "ch-514.toml"
+major = ["Zofingen", "Suhr", "Lenzburg"]
+names = ["Zofingen", "Küngoldingen", "Walterswil-Striegel", "Safenwil", "Kölliken Oberdorf", "Kölliken", "Oberentfelden", "Suhr", "Hunzenschwil", "Lenzburg"]
+cats = { S = 75 }
+lines = [
+  { id = "504", ref = "504", stations = 8 },
+  { id = "645", ref = "645", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-550"
+name = "Bern – Zürich HB"
+from = "Bern"
+to = "Zürich HB"
+km = 110.4
+stations = 14
+trains = 1230
+file = "ch-550.toml"
+major = ["Bern", "Zürich HB"]
+names = ["Bern", "Bern Wankdorf", "Burgdorf", "Wynigen", "Herzogenbuchsee", "Langenthal", "Olten", "Aarau", "Lenzburg", "Brugg AG", "Baden", "Dietikon", "Zürich Altstetten", "Zürich HB"]
+cats = { S = 703, IR = 257, IC = 170, RE = 83, ICE = 11, EC = 6 }
+lines = [
+  { id = "450", ref = "450", stations = 7 },
+  { id = "151", ref = "151", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-600"
+name = "Basel/Zürich – Arth-Goldau – (Gotthard Basistunnel) – Bellinzona – Milano"
+from = "Zürich HB"
+to = "Milano Centrale"
+km = 251
+stations = 21
+trains = 565
+file = "ch-600.toml"
+major = ["Zürich HB", "Arth-Goldau", "Bellinzona", "Milano Centrale"]
+names = ["Zürich HB", "Zug", "Arth-Goldau", "Schwyz", "Brunnen", "Flüelen", "Altdorf UR", "Erstfeld", "Göschenen", "Airolo", "Ambrì-Piotta", "Faido", "Lavorgo", "Bodio TI", "Biasca", "Castione-Arbedo", "Bellinzona", "Lugano", "Chiasso", "Como S. Giovanni", "Milano Centrale"]
+cats = { S = 384, IR = 78, IC = 38, RE = 36, EC = 29 }
+lines = [
+  { id = "600", ref = "600", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-601"
+name = "Luzern – Küssnacht am Rigi – Arth-Goldau – Göschenen"
+from = "Luzern"
+to = "Göschenen"
+km = 71.7
+stations = 14
+trains = 280
+file = "ch-601.toml"
+major = ["Luzern", "Küssnacht am Rigi", "Arth-Goldau", "Göschenen"]
+names = ["Luzern", "Luzern Verkehrshaus", "Meggen Zentrum", "Meggen", "Merlischachen", "Küssnacht am Rigi", "Immensee", "Arth-Goldau", "Schwyz", "Brunnen", "Flüelen", "Altdorf UR", "Erstfeld", "Göschenen"]
+cats = { S = 176, IR = 67, IC = 35, EC = 2 }
+lines = [
+  { id = "570", ref = "570", stations = 6 },
+  { id = "600", ref = "600", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-602"
+name = "Arth-Goldau – Rigi Kulm"
+from = "Arth-Goldau RB"
+to = "Rigi Kulm"
+km = 5.5
+stations = 8
+trains = 40
+file = "ch-602.toml"
+major = ["Arth-Goldau RB", "Rigi Kulm"]
+names = ["Arth-Goldau RB", "Goldau A4", "Kräbel", "Fruttli", "Rigi Klösterli", "Rigi Wölfertschen-First", "Rigi Staffel", "Rigi Kulm"]
+cats = { CC = 40 }
+lines = [
+  { id = "602", ref = "602", stations = 8 },
+]
+
+[[corridors]]
+id = "ch-603"
+name = "Vitznau – Rigi Kulm"
+from = "Vitznau"
+to = "Rigi Kulm"
+km = 5.9
+stations = 9
+trains = 49
+file = "ch-603.toml"
+major = ["Vitznau", "Rigi Kulm"]
+names = ["Vitznau", "Mittlerschwanden", "Grubisbalm", "Freibergen", "Romiti Felsentor", "Rigi Kaltbad-First", "Rigi Staffelhöhe", "Rigi Staffel", "Rigi Kulm"]
+cats = { CC = 49 }
+lines = [
+  { id = "603", ref = "603", stations = 9 },
+]
+
+[[corridors]]
+id = "ch-615"
+name = "Realp DFB – Furka – Gletsch – Oberwald"
+from = "Realp DFB"
+to = "Oberwald"
+km = 17.3
+stations = 6
+trains = 0
+file = "ch-615.toml"
+major = ["Realp DFB", "Furka DFB", "Gletsch", "Oberwald"]
+names = ["Realp DFB", "Tiefenbach DFB", "Furka DFB", "Muttbach-Belvédère", "Gletsch", "Oberwald"]
+cats = {}
+lines = [
+  { id = "615", ref = "615", name = "Wilerbrücke", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-620"
+name = "Locarno – Domodossola (Centovalli)"
+from = "Locarno FART"
+to = "Domodossola (I)"
+km = 45.5
+stations = 23
+trains = 56
+file = "ch-620.toml"
+major = ["Locarno FART", "Domodossola (I)"]
+names = ["Locarno FART", "Ponte Brolla", "Tegna", "Verscio", "Cavigliano", "Intragna", "Corcapolo", "Verdasio", "Palagnedra", "Camedo", "Folsogno-Dissimo", "Re", "Malesco", "Zornasco", "Prestinone", "S. Maria Maggiore", "Druogno", "Gagnone-Orcesco", "Verigo", "Trontano", "Masera", "Creggio", "Domodossola (I)"]
+cats = { R = 33, PE = 12, RE = 11 }
+lines = [
+  { id = "621", ref = "621", stations = 9 },
+]
+
+[[corridors]]
+id = "ch-630"
+name = "Como – Chiasso – Mendrisio – Varese (S40) (S40, S50)"
+from = "Como S. Giovanni"
+to = "Varese"
+km = 26
+stations = 9
+trains = 286
+file = "ch-630.toml"
+major = ["Como S. Giovanni", "Chiasso", "Mendrisio", "Varese"]
+names = ["Como S. Giovanni", "Chiasso", "Balerna", "Mendrisio", "Stabio", "Cantello Gaggiolo", "Arcisate", "Induno Olona", "Varese"]
+cats = { S = 183, RE = 69, EC = 28, IC = 6 }
+
+[[corridors]]
+id = "ch-631"
+name = "Göschenen – Airolo – Bellinzona – Chiasso – Milano (RE80, S10, S90)"
+from = "Göschenen"
+to = "Milano Centrale"
+km = 167.4
+stations = 36
+trains = 488
+file = "ch-631.toml"
+major = ["Göschenen", "Airolo", "Bellinzona", "Chiasso", "Milano Centrale"]
+names = ["Göschenen", "Airolo", "Ambrì-Piotta", "Faido", "Lavorgo", "Bodio TI", "Biasca", "Castione-Arbedo", "Bellinzona", "Giubiasco", "Rivera-Bironico", "Mezzovico", "Taverne-Torricella", "Lamone-Cadempino", "Lugano", "Paradiso", "Melide", "Maroggia-Melano", "Capolago-Riva S. Vitale", "Mendrisio S. Martino", "Mendrisio", "Balerna", "Chiasso", "Como S. Giovanni", "Como Camerlata", "Cucciago", "Cantù-Cermenate", "Carimate", "Camnago-Lentate", "Seregno", "Desio", "Lissone-Muggiò", "Monza", "Sesto S. Giovanni", "Milano Greco Pirelli", "Milano Centrale"]
+cats = { S = 316, RE = 72, IC = 38, IR = 33, EC = 29 }
+
+[[corridors]]
+id = "ch-632"
+name = "Castione – Bellinzona – Locarno   (TILO-Linea S20) (RE80)"
+from = "Castione-Arbedo"
+to = "Locarno"
+km = 24.1
+stations = 10
+trains = 287
+file = "ch-632.toml"
+major = ["Castione-Arbedo", "Bellinzona", "Locarno"]
+names = ["Castione-Arbedo", "Bellinzona", "Giubiasco", "S. Antonino", "Cadenazzo", "Riazzino", "Gordola", "Tenero", "Minusio", "Locarno"]
+cats = { S = 178, RE = 76, IR = 33 }
+
+[[corridors]]
+id = "ch-633"
+name = "(Bellinzona -) Cadenazzo – Luino – Gallarate (S30)"
+from = "Cadenazzo"
+to = "Gallarate"
+km = 70.4
+stations = 20
+trains = 8
+file = "ch-633.toml"
+major = ["Cadenazzo", "Luino (I)", "Gallarate"]
+names = ["Cadenazzo", "Quartino", "Magadino-Vira", "S. Nazzaro", "Gerra (Gambarogno)", "Ranzo-S. Abbondio", "Pino-Tronzano", "Maccagno", "Colmegna", "Luino (I)", "Porto Valtravaglia", "Calde", "Laveno-Mombello", "Sangiano", "Besozzo", "Travedona-Biandronno", "Ternate-Varano Borghi", "Mornago-Cimbro", "Besnate", "Gallarate"]
+cats = { S = 8 }
+lines = [
+  { id = "631", ref = "631", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-635"
+name = "Lugano – Ponte Tresa (Linea S60)"
+from = "Lugano FLP"
+to = "Ponte Tresa"
+km = 8.9
+stations = 12
+trains = 132
+file = "ch-635.toml"
+major = ["Lugano FLP", "Ponte Tresa"]
+names = ["Lugano FLP", "Sorengo", "Sorengo Laghetto", "Cappella-Agnuzzo", "Bioggio Molinazzo", "Bioggio", "Serocca", "Agno", "Magliaso Paese", "Magliaso", "Caslano", "Ponte Tresa"]
+cats = { S = 132 }
+lines = [
+  { id = "635", ref = "635", stations = 12 },
+]
+
+[[corridors]]
+id = "ch-636"
+name = "Capolago – Monte Generoso"
+from = "Capolago-Riva S. Vitale"
+to = "Monte Generoso Vetta"
+km = 4.8
+stations = 4
+trains = 0
+file = "ch-636.toml"
+major = ["Capolago-Riva S. Vitale", "Monte Generoso Vetta"]
+names = ["Capolago-Riva S. Vitale", "S. Nicolao", "Bellavista", "Monte Generoso Vetta"]
+cats = {}
+lines = [
+  { id = "636", ref = "636", name = "Galleria San Nicolao", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-643"
+name = "Aarau – Schöftland  (S14)"
+from = "Aarau"
+to = "Schöftland"
+km = 10.9
+stations = 14
+trains = 153
+file = "ch-643.toml"
+major = ["Aarau", "Schöftland"]
+names = ["Aarau", "Binzenhof", "Distelberg", "Unterentfelden Post", "Unterentfelden Oberdorf", "Oberentfelden Uerkenbrücke", "Oberentfelden Engelplatz", "Muhen Nord", "Muhen", "Mittelmuhen", "Obermuhen", "Hirschthal", "Schöftland Nordweg", "Schöftland"]
+cats = { S = 153 }
+lines = [
+  { id = "643", ref = "643", stations = 14 },
+]
+
+[[corridors]]
+id = "ch-644"
+name = "Aarau – Menziken  (S14)"
+from = "Aarau"
+to = "Menziken"
+km = 22.7
+stations = 19
+trains = 153
+file = "ch-644.toml"
+major = ["Aarau", "Menziken"]
+names = ["Aarau", "Aarau Torfeld", "Buchs AG", "Suhr", "Gränichen Töndler", "Gränichen", "Gränichen Oberdorf", "Bleien Liebegg", "Teufenthal AG", "Unterkulm Nord", "Unterkulm", "Oberkulm", "Gontenschwil", "Zetzwil", "Leimbach AG", "Reinach AG Nord", "Reinach AG Mitte", "Reinach AG", "Menziken"]
+cats = { S = 153 }
+lines = [
+  { id = "644", ref = "644", stations = 19 },
+]
+
+[[corridors]]
+id = "ch-650"
+name = "Olten – Brugg – Baden – Zürich"
+from = "Olten"
+to = "Zürich HB"
+km = 63.1
+stations = 33
+trains = 1841
+file = "ch-650.toml"
+major = ["Olten", "Brugg AG", "Baden", "Zürich HB"]
+names = ["Olten", "Dulliken", "Däniken SO", "Schönenwerd SO", "Aarau", "Rupperswil", "Lenzburg", "Wildegg", "Othmarsingen", "Holderbank AG", "Schinznach Bad", "Birr", "Lupfig", "Brugg AG", "Turgi", "Baden", "Wettingen", "Neuenhof", "Würenlos", "Killwangen-Spreitenbach", "Otelfingen", "Otelfingen Golfpark", "Buchs-Dällikon", "Dietikon", "Glanzenberg", "Regensdorf-Watt", "Schlieren", "Zürich Affoltern", "Zürich Altstetten", "Zürich Seebach", "Zürich Oerlikon", "Zürich Hardbrücke", "Zürich HB"]
+cats = { S = 1376, IR = 266, RE = 116, IC = 83 }
+lines = [
+  { id = "151", ref = "151", stations = 11 },
+  { id = "703", ref = "703", stations = 8 },
+  { id = "640", ref = "640", stations = 5 },
+  { id = "540", ref = "540", stations = 4 },
+  { id = "647", ref = "647", stations = 4 },
+  { id = "650", ref = "650", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-651"
+name = "Olten – Lenzburg – Zürich"
+from = "Olten"
+to = "Zürich HB"
+km = 55.4
+stations = 17
+trains = 1308
+file = "ch-651.toml"
+major = ["Olten", "Lenzburg", "Zürich HB"]
+names = ["Olten", "Dulliken", "Däniken SO", "Schönenwerd SO", "Aarau", "Rupperswil", "Lenzburg", "Othmarsingen", "Mägenwil", "Mellingen Heitersberg", "Killwangen-Spreitenbach", "Dietikon", "Glanzenberg", "Schlieren", "Zürich Altstetten", "Zürich Hardbrücke", "Zürich HB"]
+cats = { S = 1004, IR = 170, RE = 83, IC = 51 }
+lines = [
+  { id = "151", ref = "151", stations = 6 },
+  { id = "650", ref = "650", stations = 6 },
+  { id = "540", ref = "540", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-652"
+name = "Brugg – Othmarsingen – Lenzburg   (S23) (S25)"
+from = "Brugg AG"
+to = "Lenzburg"
+km = 13.8
+stations = 5
+trains = 151
+file = "ch-652.toml"
+major = ["Brugg AG", "Othmarsingen", "Lenzburg"]
+names = ["Brugg AG", "Lupfig", "Birr", "Othmarsingen", "Lenzburg"]
+cats = { S = 151 }
+lines = [
+  { id = "647", ref = "647", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-653"
+name = "Aarau – Lenzburg/Othmarsingen – Wohlen – Rotkreuz"
+from = "Aarau"
+to = "Rotkreuz"
+km = 50.4
+stations = 13
+trains = 415
+file = "ch-653.toml"
+major = ["Aarau", "Lenzburg", "Wohlen AG", "Rotkreuz"]
+names = ["Aarau", "Rupperswil", "Lenzburg", "Hendschiken", "Dottikon-Dintikon", "Wohlen AG", "Boswil-Bünzen", "Muri AG", "Benzenschwil", "Mühlau", "Sins", "Oberrüti", "Rotkreuz"]
+cats = { S = 333, IR = 40, RE = 39, IC = 3 }
+lines = [
+  { id = "650", ref = "650", stations = 3 },
+  { id = "653", ref = "653", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-654"
+name = "Wohlen – Bremgarten – Dietikon (S17)"
+from = "Wohlen AG"
+to = "Dietikon"
+km = 15.2
+stations = 20
+trains = 313
+file = "ch-654.toml"
+major = ["Wohlen AG", "Bremgarten", "Dietikon"]
+names = ["Wohlen AG", "Wohlen Oberdorf", "Erdmannlistein", "Bremgarten West", "Bremgarten Isenlauf", "Bremgarten Obertor", "Bremgarten", "Bibenlos-Sonnenhof", "Zufikon", "Zufikon Hammergut", "Zufikon Belvédère", "Widen Heinrüti", "Berikon-Widen", "Rudolfstetten Hofacker", "Rudolfstetten", "Reppischhof", "Dietikon Stoffelbach", "Bergfrieden", "Dietikon Schöneggstrasse", "Dietikon"]
+cats = { S = 313 }
+lines = [
+  { id = "656", ref = "656", stations = 17 },
+  { id = "655", ref = "655", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-655"
+name = "Lenzburg – Luzern"
+from = "Lenzburg"
+to = "Luzern"
+km = 45.3
+stations = 21
+trains = 212
+file = "ch-655.toml"
+major = ["Lenzburg", "Luzern"]
+names = ["Lenzburg", "Seon Nord", "Seon", "Hallwil", "Boniswil", "Birrwil", "Beinwil am See", "Mosen", "Ermensee", "Hitzkirch", "Gelfingen", "Baldegg", "Baldegg Kloster", "Hochdorf", "Hochdorf Schönau", "Ballwil", "Eschenbach LU", "Waldibrücke", "Emmenbrücke Gersag", "Emmenbrücke", "Luzern"]
+cats = { S = 172, RE = 40 }
+lines = [
+  { id = "651", ref = "651", stations = 18 },
+]
+
+[[corridors]]
+id = "ch-660"
+name = "Zürich – Zug – Luzern"
+from = "Zürich HB"
+to = "Luzern"
+km = 50.1
+stations = 35
+trains = 1450
+file = "ch-660.toml"
+major = ["Zürich HB", "Zug", "Luzern"]
+names = ["Zürich HB", "Zürich Wiedikon", "Zürich Enge", "Zürich Hardbrücke", "Zürich Altstetten", "Zürich Wollishofen", "Urdorf", "Urdorf Weihermatt", "Kilchberg ZH", "Birmensdorf ZH", "Bonstetten-Wettswil", "Rüschlikon", "Thalwil", "Hedingen", "Oberrieden Dorf", "Affoltern am Albis", "Horgen Oberdorf", "Mettmenstetten", "Knonau", "Steinhausen", "Steinhausen Rigiblick", "Baar", "Zug", "Zug Schutzengel", "Zug Chollermüli", "Cham Alpenblick", "Cham", "Hünenberg Zythus", "Hünenberg Chämleten", "Rotkreuz", "Gisikon-Root", "Root D4", "Buchrain", "Ebikon", "Luzern"]
+cats = { S = 1219, IR = 173, EC = 26, IC = 22, RE = 10 }
+lines = [
+  { id = "660", ref = "660", stations = 16 },
+  { id = "720", ref = "720", stations = 8 },
+  { id = "462", ref = "462", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-670"
+name = "Rapperswil SG – Pfäffikon SZ – Arth-Goldau"
+from = "Rapperswil SG"
+to = "Arth-Goldau"
+km = 32.4
+stations = 16
+trains = 362
+file = "ch-670.toml"
+major = ["Rapperswil SG", "Pfäffikon SZ", "Arth-Goldau"]
+names = ["Rapperswil SG", "Hurden", "Pfäffikon SZ", "Freienbach SOB", "Wilen bei Wollerau", "Wollerau", "Riedmatt SZ", "Schindellegi-Feusisberg", "Samstagern", "Biberbrugg", "Altmatt", "Rothenthurm", "Biberegg", "Sattel", "Steinerberg", "Arth-Goldau"]
+cats = { S = 320, IR = 42 }
+lines = [
+  { id = "672", ref = "672", name = "Pfäffikon SZ–Samstagern", stations = 6 },
+  { id = "673", ref = "673", stations = 6 },
+  { id = "670", ref = "670", name = "Wädenswil–Einsiedeln", stations = 3 },
+  { id = "671", ref = "671", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-671"
+name = "Rapperswil SG – Pfäffikon SZ (alle Züge)"
+from = "Rapperswil SG"
+to = "Pfäffikon SZ"
+km = 4.4
+stations = 3
+trains = 179
+file = "ch-671.toml"
+major = ["Rapperswil SG", "Pfäffikon SZ"]
+names = ["Rapperswil SG", "Hurden", "Pfäffikon SZ"]
+cats = { S = 142, IR = 37 }
+lines = [
+  { id = "671", ref = "671", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-672"
+name = "Wädenswil – Einsiedeln"
+from = "Wädenswil"
+to = "Einsiedeln"
+km = 14.2
+stations = 7
+trains = 157
+file = "ch-672.toml"
+major = ["Wädenswil", "Einsiedeln"]
+names = ["Wädenswil", "Burghalden", "Grüenfeld", "Samstagern", "Schindellegi-Feusisberg", "Biberbrugg", "Einsiedeln"]
+cats = { S = 151, IR = 6 }
+lines = [
+  { id = "670", ref = "670", name = "Wädenswil–Einsiedeln", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-700"
+name = "Basel SBB – Frick – Brugg AG – Zürich HB"
+from = "Basel SBB"
+to = "Zürich HB"
+km = 85.7
+stations = 24
+trains = 1597
+file = "ch-700.toml"
+major = ["Basel SBB", "Frick", "Brugg AG", "Zürich HB"]
+names = ["Basel SBB", "Muttenz", "Pratteln", "Pratteln Salina Raurica", "Kaiseraugst", "Rheinfelden Augarten", "Rheinfelden", "Möhlin", "Mumpf", "Stein-Säckingen", "Eiken", "Frick", "Brugg AG", "Turgi", "Baden", "Wettingen", "Neuenhof", "Killwangen-Spreitenbach", "Dietikon", "Glanzenberg", "Schlieren", "Zürich Altstetten", "Zürich Hardbrücke", "Zürich HB"]
+cats = { S = 1343, IR = 140, RE = 45, IC = 38, ICE = 12, TGV = 11, EC = 4, NJ = 4 }
+lines = [
+  { id = "700", ref = "700", stations = 11 },
+]
+
+[[corridors]]
+id = "ch-701"
+name = "Baden – Koblenz – Bad Zurzach"
+from = "Baden"
+to = "Bad Zurzach"
+km = 23.4
+stations = 9
+trains = 283
+file = "ch-701.toml"
+major = ["Baden", "Koblenz", "Bad Zurzach"]
+names = ["Baden", "Turgi", "Siggenthal-Würenlingen", "Döttingen", "Klingnau", "Koblenz", "Koblenz Dorf", "Rietheim", "Bad Zurzach"]
+cats = { S = 245, RE = 38 }
+lines = [
+  { id = "702", ref = "702", stations = 5 },
+  { id = "701", ref = "701", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-703"
+name = "Baden – Regensdorf-Watt – Zürich"
+from = "Baden"
+to = "Zürich HB"
+km = 24.6
+stations = 12
+trains = 1336
+file = "ch-703.toml"
+major = ["Baden", "Regensdorf-Watt", "Zürich HB"]
+names = ["Baden", "Wettingen", "Würenlos", "Otelfingen", "Otelfingen Golfpark", "Buchs-Dällikon", "Regensdorf-Watt", "Zürich Affoltern", "Zürich Seebach", "Zürich Oerlikon", "Zürich Hardbrücke", "Zürich HB"]
+cats = { S = 1080, IR = 148, RE = 73, IC = 35 }
+lines = [
+  { id = "703", ref = "703", stations = 8 },
+]
+
+[[corridors]]
+id = "ch-710"
+name = "Brugg AG – Zürich"
+from = "Brugg AG"
+to = "Zürich HB"
+km = 31.5
+stations = 12
+trains = 1299
+file = "ch-710.toml"
+major = ["Brugg AG", "Zürich HB"]
+names = ["Brugg AG", "Turgi", "Baden", "Wettingen", "Neuenhof", "Killwangen-Spreitenbach", "Dietikon", "Glanzenberg", "Schlieren", "Zürich Altstetten", "Zürich Hardbrücke", "Zürich HB"]
+cats = { S = 1114, IR = 140, RE = 45 }
+
+[[corridors]]
+id = "ch-711"
+name = "Zürich – Affoltern am Albis – Zug"
+from = "Zürich HB"
+to = "Zug"
+km = 29.7
+stations = 14
+trains = 1022
+file = "ch-711.toml"
+major = ["Zürich HB", "Affoltern am Albis", "Zug"]
+names = ["Zürich HB", "Zürich Hardbrücke", "Zürich Altstetten", "Urdorf", "Urdorf Weihermatt", "Birmensdorf ZH", "Bonstetten-Wettswil", "Hedingen", "Affoltern am Albis", "Mettmenstetten", "Knonau", "Steinhausen", "Steinhausen Rigiblick", "Zug"]
+cats = { S = 847, IR = 118, EC = 26, IC = 22, RE = 9 }
+
+[[corridors]]
+id = "ch-712"
+name = "Zürich HB – Adliswil – Langnau-Gattikon – Sihlwald (S4)"
+from = "Zürich HB"
+to = "Sihlwald"
+km = 14.9
+stations = 13
+trains = 321
+file = "ch-712.toml"
+major = ["Zürich HB", "Adliswil", "Langnau-Gattikon", "Sihlwald"]
+names = ["Zürich HB", "Zürich Selnau", "Zürich Giesshübel", "Zürich Saalsporthalle", "Zürich Brunau", "Zürich Manegg", "Zürich Leimbach", "Sood-Oberleimbach", "Adliswil", "Sihlau", "Wildpark-Höfli", "Langnau-Gattikon", "Sihlwald"]
+cats = { S = 321 }
+lines = [
+  { id = "712", ref = "712", stations = 12 },
+]
+
+[[corridors]]
+id = "ch-713"
+name = "Zürich HB – Triemli – Uetliberg (S10)"
+from = "Zürich HB"
+to = "Uetliberg"
+km = 6
+stations = 9
+trains = 322
+file = "ch-713.toml"
+major = ["Zürich HB", "Zürich Triemli", "Uetliberg"]
+names = ["Zürich HB", "Zürich Selnau", "Zürich Binz", "Zürich Friesenberg", "Zürich Schweighof", "Zürich Triemli", "Uitikon Waldegg", "Ringlikon", "Uetliberg"]
+cats = { S = 322 }
+lines = [
+  { id = "713", ref = "713", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-720"
+name = "Zürich – Thalwil – Ziegelbrücke"
+from = "Zürich HB"
+to = "Ziegelbrücke"
+km = 58.3
+stations = 22
+trains = 361
+file = "ch-720.toml"
+major = ["Zürich HB", "Thalwil", "Ziegelbrücke"]
+names = ["Zürich HB", "Zürich Wiedikon", "Zürich Enge", "Zürich Wollishofen", "Kilchberg ZH", "Rüschlikon", "Thalwil", "Oberrieden", "Horgen", "Au ZH", "Wädenswil", "Richterswil", "Bäch SZ", "Freienbach SBB", "Pfäffikon SZ", "Altendorf", "Lachen SZ", "Siebnen-Wangen", "Schübelbach-Buttikon", "Reichenburg", "Bilten", "Ziegelbrücke"]
+cats = { S = 276, IR = 84, RE = 1 }
+lines = [
+  { id = "720", ref = "720", stations = 21 },
+]
+
+[[corridors]]
+id = "ch-730"
+name = "Zürich – Meilen – Rapperswil SG"
+from = "Zürich HB"
+to = "Rapperswil SG"
+km = 32.6
+stations = 17
+trains = 688
+file = "ch-730.toml"
+major = ["Zürich HB", "Meilen", "Rapperswil SG"]
+names = ["Zürich HB", "Zürich Stadelhofen", "Zürich Tiefenbrunnen", "Zollikon", "Küsnacht Goldbach", "Küsnacht ZH", "Erlenbach ZH", "Winkel am Zürichsee", "Herrliberg-Feldmeilen", "Meilen", "Uetikon", "Männedorf", "Stäfa", "Uerikon", "Feldbach", "Kempraten", "Rapperswil SG"]
+cats = { S = 688 }
+lines = [
+  { id = "730", ref = "730", stations = 16 },
+]
+
+[[corridors]]
+id = "ch-731"
+name = "Zürich Stadelhofen – Forch – Esslingen (S18)"
+from = "Zürich Stadelhofen"
+to = "Esslingen"
+km = 17.3
+stations = 19
+trains = 179
+file = "ch-731.toml"
+major = ["Zürich Stadelhofen", "Forch", "Esslingen"]
+names = ["Zürich Stadelhofen", "Zürich, Kreuzplatz", "Zürich, Hegibachplatz", "Zürich, Balgrist", "Zürich Rehalp", "Spital Zollikerberg", "Zollikerberg", "Waltikon", "Zumikon", "Maiacher", "Neue Forch", "Forch", "Scheuren", "Neuhaus bei Hinteregg", "Hinteregg", "Egg", "Langwies ZH", "Emmat", "Esslingen"]
+cats = { S = 179 }
+lines = [
+  { id = "731", ref = "731", stations = 14 },
+]
+
+[[corridors]]
+id = "ch-735"
+name = "Rapperswil SG – Ziegelbrücke"
+from = "Rapperswil SG"
+to = "Ziegelbrücke"
+km = 24
+stations = 7
+trains = 154
+file = "ch-735.toml"
+major = ["Rapperswil SG", "Ziegelbrücke"]
+names = ["Rapperswil SG", "Blumenau", "Schmerikon", "Uznach", "Benken SG", "Schänis", "Ziegelbrücke"]
+cats = { S = 116, IR = 38 }
+lines = [
+  { id = "735", ref = "735", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-736"
+name = "Ziegelbrücke – Linthal"
+from = "Ziegelbrücke"
+to = "Linthal"
+km = 27.5
+stations = 15
+trains = 72
+file = "ch-736.toml"
+major = ["Ziegelbrücke", "Linthal"]
+names = ["Ziegelbrücke", "Nieder- und Oberurnen", "Näfels-Mollis", "Netstal", "Glarus", "Ennenda", "Mitlödi", "Schwanden GL", "Nidfurn-Haslen", "Leuggelbach", "Luchsingen-Hätzingen", "Diesbach-Betschwanden", "Rüti GL", "Linthal Braunwaldbahn", "Linthal"]
+cats = { S = 72 }
+lines = [
+  { id = "736", ref = "736", stations = 12 },
+]
+
+[[corridors]]
+id = "ch-740"
+name = "Zürich – Uster – Wetzikon – Hinwil"
+from = "Zürich HB"
+to = "Hinwil"
+km = 28.2
+stations = 12
+trains = 1120
+file = "ch-740.toml"
+major = ["Zürich HB", "Uster", "Wetzikon ZH", "Hinwil"]
+names = ["Zürich HB", "Zürich Stadelhofen", "Zürich Oerlikon", "Stettbach", "Wallisellen", "Dübendorf", "Schwerzenbach ZH", "Nänikon-Greifensee", "Uster", "Aathal", "Wetzikon ZH", "Hinwil"]
+cats = { S = 979, IR = 71, IC = 35, RE = 35 }
+lines = [
+  { id = "745", ref = "745", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-742"
+name = "Bauma – Hinwil (historische Züge)"
+from = "Bauma"
+to = "Hinwil"
+km = 9.4
+stations = 5
+trains = 0
+file = "ch-742.toml"
+major = ["Bauma", "Hinwil"]
+names = ["Bauma", "Neuthal", "Bäretswil", "Ettenhausen-Emmetschloo", "Hinwil"]
+cats = {}
+lines = [
+  { id = "742", ref = "742", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-749"
+name = "Zürich HB – Wallisellen (alle Züge)"
+from = "Zürich HB"
+to = "Wallisellen"
+km = 6.3
+stations = 3
+trains = 430
+file = "ch-749.toml"
+major = ["Zürich HB", "Wallisellen"]
+names = ["Zürich HB", "Zürich Oerlikon", "Wallisellen"]
+cats = { S = 289, IR = 71, IC = 35, RE = 35 }
+
+[[corridors]]
+id = "ch-750"
+name = "Zürich – Winterthur (via Flughafen/Kloten)"
+from = "Zürich HB"
+to = "Winterthur"
+km = 22.3
+stations = 16
+trains = 1707
+file = "ch-750.toml"
+major = ["Zürich HB", "Winterthur"]
+names = ["Zürich HB", "Zürich Stadelhofen", "Zürich Hardbrücke", "Zürich Wipkingen", "Zürich Oerlikon", "Stettbach", "Wallisellen", "Opfikon", "Kloten Balsberg", "Zürich Flughafen", "Dietlikon", "Kloten", "Bassersdorf", "Effretikon", "Kemptthal", "Winterthur"]
+cats = { S = 1431, IC = 115, IR = 106, RE = 38, EC = 17 }
+lines = [
+  { id = "751", ref = "751", stations = 7 },
+  { id = "745", ref = "745", stations = 4 },
+  { id = "752", ref = "752", stations = 4 },
+  { id = "760", ref = "760", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-751"
+name = "Zürich – Winterthur (via Wallisellen/Stadelhofen)"
+from = "Zürich HB"
+to = "Winterthur"
+km = 22.3
+stations = 16
+trains = 1707
+file = "ch-751.toml"
+major = ["Zürich HB", "Winterthur"]
+names = ["Zürich HB", "Zürich Stadelhofen", "Zürich Hardbrücke", "Zürich Wipkingen", "Zürich Oerlikon", "Stettbach", "Wallisellen", "Opfikon", "Kloten Balsberg", "Zürich Flughafen", "Dietlikon", "Kloten", "Bassersdorf", "Effretikon", "Kemptthal", "Winterthur"]
+cats = { S = 1431, IC = 115, IR = 106, RE = 38, EC = 17 }
+lines = [
+  { id = "751", ref = "751", stations = 7 },
+  { id = "745", ref = "745", stations = 4 },
+  { id = "752", ref = "752", stations = 4 },
+  { id = "760", ref = "760", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-752"
+name = "Zürich HB – Zürich Flughafen (alle Züge)"
+from = "Zürich HB"
+to = "Zürich Flughafen"
+km = 9.4
+stations = 5
+trains = 1343
+file = "ch-752.toml"
+major = ["Zürich HB", "Zürich Flughafen"]
+names = ["Zürich HB", "Zürich Hardbrücke", "Zürich Wipkingen", "Zürich Oerlikon", "Zürich Flughafen"]
+cats = { S = 1067, IC = 115, IR = 106, RE = 38, EC = 17 }
+
+[[corridors]]
+id = "ch-753"
+name = "Effretikon – Wetzikon"
+from = "Effretikon"
+to = "Wetzikon ZH"
+km = 16.5
+stations = 6
+trains = 98
+file = "ch-753.toml"
+major = ["Effretikon", "Wetzikon ZH"]
+names = ["Effretikon", "Illnau", "Fehraltorf", "Pfäffikon ZH", "Kempten", "Wetzikon ZH"]
+cats = { S = 98 }
+lines = [
+  { id = "753", ref = "753", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-754"
+name = "Winterthur – Bauma – Rüti ZH"
+from = "Winterthur"
+to = "Rüti ZH"
+km = 35.5
+stations = 17
+trains = 190
+file = "ch-754.toml"
+major = ["Winterthur", "Bauma", "Rüti ZH"]
+names = ["Winterthur", "Winterthur Grüze", "Winterthur Seen", "Sennhof-Kyburg", "Kollbrunn", "Rikon", "Rämismühle-Zell", "Turbenthal", "Wila", "Saland", "Bauma", "Steg", "Fischenthal", "Gibswil", "Wald ZH", "Tann-Dürnten", "Rüti ZH"]
+cats = { S = 190 }
+lines = [
+  { id = "754", ref = "754", stations = 15 },
+]
+
+[[corridors]]
+id = "ch-760"
+name = "Schaffhausen – Bülach – Zürich"
+from = "Schaffhausen"
+to = "Zürich HB"
+km = 42.4
+stations = 17
+trains = 1329
+file = "ch-760.toml"
+major = ["Schaffhausen", "Bülach", "Zürich HB"]
+names = ["Schaffhausen", "Neuhausen", "Neuhausen Rheinfall", "Jestetten", "Lottstetten", "Rafz", "Hüntwangen-Wil", "Eglisau", "Glattfelden", "Bülach", "Niederglatt ZH", "Oberglatt ZH", "Rümlang", "Glattbrugg", "Zürich Oerlikon", "Zürich Hardbrücke", "Zürich HB"]
+cats = { S = 1155, IR = 71, IC = 68, RE = 35 }
+lines = [
+  { id = "760", ref = "760", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-761"
+name = "Waldshut – Koblenz – Bad Zurzach – Bülach – Winterthur"
+from = "Waldshut"
+to = "Winterthur"
+km = 47.7
+stations = 17
+trains = 195
+file = "ch-761.toml"
+major = ["Waldshut", "Koblenz", "Bad Zurzach", "Bülach", "Winterthur"]
+names = ["Waldshut", "Koblenz", "Koblenz Dorf", "Rietheim", "Bad Zurzach", "Rekingen AG", "Mellikon", "Rümikon AG", "Kaiserstuhl AG", "Zweidlen", "Eglisau", "Bülach", "Embrach-Rorbas", "Pfungen", "Winterthur Wülflingen", "Winterthur Töss", "Winterthur"]
+cats = { S = 195 }
+lines = [
+  { id = "701", ref = "701", stations = 10 },
+  { id = "770", ref = "770", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-762"
+name = "Schaffhausen – Winterthur"
+from = "Schaffhausen"
+to = "Winterthur"
+km = 26.5
+stations = 9
+trains = 188
+file = "ch-762.toml"
+major = ["Schaffhausen", "Winterthur"]
+names = ["Schaffhausen", "Neuhausen", "Schloss Laufen am Rheinfall", "Dachsen", "Marthalen", "Andelfingen", "Henggart", "Hettlingen", "Winterthur"]
+cats = { S = 188 }
+lines = [
+  { id = "770", ref = "770", stations = 8 },
+]
+
+[[corridors]]
+id = "ch-763"
+name = "Erzingen – Schaffhausen – Singen (Hohentwiel)"
+from = "Erzingen (Baden)"
+to = "Singen (Hohentwiel)"
+km = 37.7
+stations = 10
+trains = 217
+file = "ch-763.toml"
+major = ["Erzingen (Baden)", "Schaffhausen", "Singen (Hohentwiel)"]
+names = ["Erzingen (Baden)", "Trasadingen", "Wilchingen-Hallau", "Neunkirch", "Beringen Bad Bf", "Beringerfeld", "Neuhausen Bad Bf", "Schaffhausen", "Gottmadingen", "Singen (Hohentwiel)"]
+cats = { S = 150, RE = 35, IC = 32 }
+
+[[corridors]]
+id = "ch-800.02"
+name = "Zürich Flughafen – Zürich HB – Ziegelbrücke (S2)"
+from = "Zürich Flughafen"
+to = "Ziegelbrücke"
+km = 64.1
+stations = 26
+trains = 1478
+file = "ch-800.02.toml"
+major = ["Zürich Flughafen", "Zürich HB", "Ziegelbrücke"]
+names = ["Zürich Flughafen", "Zürich Oerlikon", "Zürich Wipkingen", "Zürich Hardbrücke", "Zürich HB", "Zürich Wiedikon", "Zürich Enge", "Zürich Wollishofen", "Kilchberg ZH", "Rüschlikon", "Thalwil", "Oberrieden", "Horgen", "Au ZH", "Wädenswil", "Richterswil", "Bäch SZ", "Freienbach SBB", "Pfäffikon SZ", "Altendorf", "Lachen SZ", "Siebnen-Wangen", "Schübelbach-Buttikon", "Reichenburg", "Bilten", "Ziegelbrücke"]
+cats = { S = 1121, IR = 186, IC = 115, RE = 39, EC = 17 }
+lines = [
+  { id = "720", ref = "720", stations = 22 },
+]
+
+[[corridors]]
+id = "ch-800.03"
+name = "Bülach – Zürich HB – Wetzikon ZH (S3)"
+from = "Bülach"
+to = "Wetzikon ZH"
+km = 41.8
+stations = 23
+trains = 1440
+file = "ch-800.03.toml"
+major = ["Bülach", "Zürich HB", "Wetzikon ZH"]
+names = ["Bülach", "Niederglatt ZH", "Oberglatt ZH", "Rümlang", "Glattbrugg", "Zürich Hardbrücke", "Zürich HB", "Zürich Stadelhofen", "Zürich Oerlikon", "Stettbach", "Wallisellen", "Dübendorf", "Dietlikon", "Schwerzenbach ZH", "Effretikon", "Nänikon-Greifensee", "Illnau", "Fehraltorf", "Uster", "Pfäffikon ZH", "Aathal", "Kempten", "Wetzikon ZH"]
+cats = { S = 1299, IR = 71, IC = 35, RE = 35 }
+lines = [
+  { id = "760", ref = "760", stations = 6 },
+  { id = "745", ref = "745", stations = 4 },
+  { id = "751", ref = "751", stations = 4 },
+  { id = "753", ref = "753", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-800.05"
+name = "Zug – Zürich HB – Pfäffikon SZ (S5)"
+from = "Zug"
+to = "Pfäffikon SZ"
+km = 56.7
+stations = 38
+trains = 1594
+file = "ch-800.05.toml"
+major = ["Zug", "Zürich HB", "Pfäffikon SZ"]
+names = ["Zug", "Baar", "Steinhausen Rigiblick", "Steinhausen", "Knonau", "Mettmenstetten", "Horgen Oberdorf", "Affoltern am Albis", "Oberrieden Dorf", "Hedingen", "Thalwil", "Rüschlikon", "Bonstetten-Wettswil", "Birmensdorf ZH", "Kilchberg ZH", "Urdorf Weihermatt", "Urdorf", "Zürich Wollishofen", "Zürich Altstetten", "Zürich Hardbrücke", "Zürich Enge", "Zürich Wiedikon", "Zürich HB", "Zürich Stadelhofen", "Oberrieden", "Uster", "Horgen", "Au ZH", "Wetzikon ZH", "Wädenswil", "Bubikon", "Rüti ZH", "Richterswil", "Jona", "Bäch SZ", "Rapperswil SG", "Freienbach SBB", "Pfäffikon SZ"]
+cats = { S = 1292, IR = 244, EC = 26, IC = 22, RE = 10 }
+lines = [
+  { id = "720", ref = "720", stations = 16 },
+  { id = "462", ref = "462", stations = 6 },
+  { id = "660", ref = "660", stations = 6 },
+  { id = "745", ref = "745", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.06"
+name = "Uetikon – Zürich HB – Baden (S6)"
+from = "Uetikon"
+to = "Baden"
+km = 43.1
+stations = 28
+trains = 1374
+file = "ch-800.06.toml"
+major = ["Uetikon", "Zürich HB", "Baden"]
+names = ["Uetikon", "Meilen", "Herrliberg-Feldmeilen", "Winkel am Zürichsee", "Erlenbach ZH", "Küsnacht ZH", "Küsnacht Goldbach", "Zollikon", "Zürich Tiefenbrunnen", "Zürich Stadelhofen", "Zürich HB", "Zürich Hardbrücke", "Zürich Oerlikon", "Zürich Seebach", "Zürich Altstetten", "Zürich Affoltern", "Schlieren", "Regensdorf-Watt", "Glanzenberg", "Dietikon", "Buchs-Dällikon", "Otelfingen Golfpark", "Otelfingen", "Killwangen-Spreitenbach", "Würenlos", "Neuenhof", "Wettingen", "Baden"]
+cats = { S = 1064, IR = 195, RE = 80, IC = 35 }
+lines = [
+  { id = "730", ref = "730", stations = 10 },
+  { id = "703", ref = "703", stations = 8 },
+  { id = "745", ref = "745", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.07"
+name = "Rapperswil SG – Zürich HB – Winterthur (S7)"
+from = "Rapperswil SG"
+to = "Winterthur"
+km = 53.2
+stations = 54
+trains = 2356
+file = "ch-800.07.toml"
+major = ["Rapperswil SG", "Zürich HB", "Winterthur"]
+names = ["Rapperswil SG", "Jona", "Kempraten", "Feldbach", "Pfäffikon SZ", "Rüti ZH", "Freienbach SBB", "Bubikon", "Uerikon", "Bäch SZ", "Stäfa", "Richterswil", "Wetzikon ZH", "Wädenswil", "Männedorf", "Uetikon", "Aathal", "Au ZH", "Meilen", "Uster", "Horgen", "Herrliberg-Feldmeilen", "Oberrieden", "Nänikon-Greifensee", "Winkel am Zürichsee", "Erlenbach ZH", "Thalwil", "Schwerzenbach ZH", "Rüschlikon", "Küsnacht ZH", "Küsnacht Goldbach", "Dübendorf", "Kilchberg ZH", "Zollikon", "Wallisellen", "Zürich Tiefenbrunnen", "Zürich Wollishofen", "Zürich Enge", "Zürich Wiedikon", "Zürich HB", "Zürich Stadelhofen", "Zürich Hardbrücke", "Zürich Wipkingen", "Zürich Oerlikon", "Stettbach", "Opfikon", "Kloten Balsberg", "Zürich Flughafen", "Dietlikon", "Kloten", "Bassersdorf", "Effretikon", "Kemptthal", "Winterthur"]
+cats = { S = 1962, IR = 223, IC = 115, RE = 39, EC = 17 }
+lines = [
+  { id = "730", ref = "730", stations = 16 },
+  { id = "720", ref = "720", stations = 15 },
+  { id = "751", ref = "751", stations = 7 },
+  { id = "745", ref = "745", stations = 4 },
+  { id = "752", ref = "752", stations = 4 },
+  { id = "760", ref = "760", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.08"
+name = "Ziegelbrücke – Zürich HB – Winterthur (S8)"
+from = "Ziegelbrücke"
+to = "Winterthur"
+km = 77
+stations = 37
+trains = 1842
+file = "ch-800.08.toml"
+major = ["Ziegelbrücke", "Zürich HB", "Winterthur"]
+names = ["Ziegelbrücke", "Bilten", "Reichenburg", "Schübelbach-Buttikon", "Siebnen-Wangen", "Lachen SZ", "Altendorf", "Pfäffikon SZ", "Freienbach SBB", "Bäch SZ", "Richterswil", "Wädenswil", "Au ZH", "Horgen", "Oberrieden", "Thalwil", "Rüschlikon", "Kilchberg ZH", "Zürich Wollishofen", "Zürich Enge", "Zürich Wiedikon", "Zürich HB", "Zürich Stadelhofen", "Zürich Hardbrücke", "Zürich Wipkingen", "Zürich Oerlikon", "Stettbach", "Wallisellen", "Opfikon", "Kloten Balsberg", "Zürich Flughafen", "Dietlikon", "Kloten", "Bassersdorf", "Effretikon", "Kemptthal", "Winterthur"]
+cats = { S = 1485, IR = 186, IC = 115, RE = 39, EC = 17 }
+lines = [
+  { id = "720", ref = "720", stations = 22 },
+  { id = "751", ref = "751", stations = 7 },
+  { id = "745", ref = "745", stations = 4 },
+  { id = "752", ref = "752", stations = 4 },
+  { id = "760", ref = "760", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.09"
+name = "Uster – Zürich HB – Schaffhausen (S9)"
+from = "Uster"
+to = "Schaffhausen"
+km = 57.6
+stations = 36
+trains = 2585
+file = "ch-800.09.toml"
+major = ["Uster", "Zürich HB", "Schaffhausen"]
+names = ["Uster", "Nänikon-Greifensee", "Schwerzenbach ZH", "Dübendorf", "Wallisellen", "Zürich Oerlikon", "Zürich HB", "Zürich Stadelhofen", "Zürich Wipkingen", "Zürich Hardbrücke", "Stettbach", "Glattbrugg", "Zürich Flughafen", "Rümlang", "Bassersdorf", "Oberglatt ZH", "Effretikon", "Niederglatt ZH", "Kemptthal", "Bülach", "Winterthur", "Glattfelden", "Hettlingen", "Eglisau", "Hüntwangen-Wil", "Henggart", "Rafz", "Andelfingen", "Lottstetten", "Marthalen", "Jestetten", "Dachsen", "Schloss Laufen am Rheinfall", "Neuhausen Rheinfall", "Neuhausen", "Schaffhausen"]
+cats = { S = 2220, IC = 166, IR = 125, RE = 57, EC = 17 }
+lines = [
+  { id = "770", ref = "770", stations = 9 },
+  { id = "751", ref = "751", stations = 6 },
+  { id = "760", ref = "760", stations = 6 },
+  { id = "745", ref = "745", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-800.11"
+name = "Seuzach – Zürich HB – Aarau (S11)"
+from = "Seuzach"
+to = "Aarau"
+km = 68.8
+stations = 26
+trains = 1757
+file = "ch-800.11.toml"
+major = ["Seuzach", "Zürich HB", "Aarau"]
+names = ["Seuzach", "Reutlingen", "Winterthur Wallrüti", "Oberwinterthur", "Winterthur", "Stettbach", "Zürich Stadelhofen", "Zürich HB", "Zürich Hardbrücke", "Zürich Altstetten", "Schlieren", "Glanzenberg", "Dietikon", "Killwangen-Spreitenbach", "Neuenhof", "Wettingen", "Baden", "Mellingen Heitersberg", "Turgi", "Mägenwil", "Brugg AG", "Othmarsingen", "Lenzburg", "Wildegg", "Rupperswil", "Aarau"]
+cats = { S = 1459, IR = 178, RE = 81, IC = 39 }
+lines = [
+  { id = "650", ref = "650", stations = 6 },
+  { id = "151", ref = "151", stations = 5 },
+  { id = "745", ref = "745", stations = 4 },
+  { id = "821", ref = "821", stations = 4 },
+  { id = "640", ref = "640", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.111"
+name = "Winterthur – Zürich HB – Olten (SN11)"
+from = "Winterthur"
+to = "Olten"
+km = 77.2
+stations = 30
+trains = 2601
+file = "ch-800.111.toml"
+major = ["Winterthur", "Zürich HB", "Olten"]
+names = ["Winterthur", "Kemptthal", "Effretikon", "Bassersdorf", "Kloten", "Dietlikon", "Zürich Flughafen", "Kloten Balsberg", "Opfikon", "Wallisellen", "Stettbach", "Zürich Oerlikon", "Zürich Wipkingen", "Zürich Hardbrücke", "Zürich Stadelhofen", "Zürich HB", "Zürich Altstetten", "Schlieren", "Glanzenberg", "Dietikon", "Killwangen-Spreitenbach", "Neuenhof", "Wettingen", "Baden", "Turgi", "Brugg AG", "Lenzburg", "Wildegg", "Aarau", "Olten"]
+cats = { S = 2051, IR = 284, IC = 130, RE = 119, EC = 17 }
+lines = [
+  { id = "751", ref = "751", stations = 7 },
+  { id = "151", ref = "151", stations = 5 },
+  { id = "745", ref = "745", stations = 4 },
+  { id = "752", ref = "752", stations = 4 },
+  { id = "760", ref = "760", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.12"
+name = "Brugg AG – Zürich HB – Wil SG (S12)"
+from = "Brugg AG"
+to = "Wil SG"
+km = 76.2
+stations = 27
+trains = 2168
+file = "ch-800.12.toml"
+major = ["Brugg AG", "Zürich HB", "Wil SG"]
+names = ["Brugg AG", "Turgi", "Baden", "Wettingen", "Neuenhof", "Killwangen-Spreitenbach", "Dietikon", "Glanzenberg", "Schlieren", "Zürich Altstetten", "Zürich Hardbrücke", "Zürich HB", "Zürich Stadelhofen", "Zürich Oerlikon", "Stettbach", "Zürich Flughafen", "Winterthur", "Winterthur Grüze", "Winterthur Hegi", "Räterschen", "Schottikon", "Elgg", "Aadorf", "Guntershausen", "Eschlikon TG", "Sirnach", "Wil SG"]
+cats = { S = 1738, IR = 213, IC = 115, RE = 85, EC = 17 }
+lines = [
+  { id = "745", ref = "745", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-800.121"
+name = "Winterthur – St. Gallen (SN21)"
+from = "Winterthur"
+to = "St. Gallen"
+km = 56.7
+stations = 8
+trains = 294
+file = "ch-800.121.toml"
+major = ["Winterthur", "St. Gallen"]
+names = ["Winterthur", "Wil SG", "Uzwil", "Flawil", "Gossau SG", "St. Gallen Winkeln", "St. Gallen Bruggen", "St. Gallen"]
+cats = { S = 154, IC = 79, IR = 42, EC = 17, RE = 2 }
+
+[[corridors]]
+id = "ch-800.122"
+name = "Winterthur – Heerbrugg (SN22)"
+from = "Winterthur"
+to = "Heerbrugg"
+km = 79
+stations = 9
+trains = 259
+file = "ch-800.122.toml"
+major = ["Winterthur", "Heerbrugg"]
+names = ["Winterthur", "Wil SG", "Uzwil", "Flawil", "Gossau SG", "St. Gallen", "Rorschach", "St. Margrethen SG", "Heerbrugg"]
+cats = { S = 82, IC = 79, IR = 74, EC = 17, RE = 7 }
+
+[[corridors]]
+id = "ch-800.13"
+name = "Wädenswil – Einsiedeln (S13)"
+from = "Wädenswil"
+to = "Einsiedeln"
+km = 14.2
+stations = 7
+trains = 157
+file = "ch-800.13.toml"
+major = ["Wädenswil", "Einsiedeln"]
+names = ["Wädenswil", "Burghalden", "Grüenfeld", "Samstagern", "Schindellegi-Feusisberg", "Biberbrugg", "Einsiedeln"]
+cats = { S = 151, IR = 6 }
+lines = [
+  { id = "670", ref = "670", name = "Wädenswil–Einsiedeln", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-800.14"
+name = "Rapperswil SG – Zürich HB – Affoltern am Albis (S14)"
+from = "Rapperswil SG"
+to = "Affoltern am Albis"
+km = 46.3
+stations = 51
+trains = 1759
+file = "ch-800.14.toml"
+major = ["Rapperswil SG", "Zürich HB", "Affoltern am Albis"]
+names = ["Rapperswil SG", "Jona", "Kempraten", "Feldbach", "Pfäffikon SZ", "Rüti ZH", "Freienbach SBB", "Bubikon", "Uerikon", "Bäch SZ", "Stäfa", "Richterswil", "Wetzikon ZH", "Wädenswil", "Männedorf", "Uetikon", "Aathal", "Au ZH", "Meilen", "Uster", "Horgen", "Herrliberg-Feldmeilen", "Oberrieden", "Nänikon-Greifensee", "Winkel am Zürichsee", "Erlenbach ZH", "Thalwil", "Schwerzenbach ZH", "Rüschlikon", "Küsnacht ZH", "Küsnacht Goldbach", "Dübendorf", "Kilchberg ZH", "Zollikon", "Wallisellen", "Stettbach", "Zürich Tiefenbrunnen", "Zürich Wollishofen", "Zürich Oerlikon", "Zürich Enge", "Zürich Stadelhofen", "Zürich Wiedikon", "Zürich HB", "Zürich Hardbrücke", "Zürich Altstetten", "Urdorf", "Urdorf Weihermatt", "Birmensdorf ZH", "Bonstetten-Wettswil", "Hedingen", "Affoltern am Albis"]
+cats = { S = 1485, IR = 194, RE = 45, IC = 35 }
+lines = [
+  { id = "730", ref = "730", stations = 16 },
+  { id = "720", ref = "720", stations = 15 },
+  { id = "745", ref = "745", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-800.15"
+name = "Niederweningen – Zürich HB – Rapperswil SG (S15)"
+from = "Niederweningen"
+to = "Rapperswil SG"
+km = 53.5
+stations = 53
+trains = 1822
+file = "ch-800.15.toml"
+major = ["Niederweningen", "Zürich HB", "Rapperswil SG"]
+names = ["Niederweningen", "Niederweningen Dorf", "Schöfflisdorf-Oberweningen", "Steinmaur", "Dielsdorf", "Niederhasli", "Oberglatt ZH", "Rümlang", "Glattbrugg", "Zürich Hardbrücke", "Zürich HB", "Zürich Wiedikon", "Zürich Stadelhofen", "Zürich Enge", "Zürich Oerlikon", "Zürich Wollishofen", "Zürich Tiefenbrunnen", "Stettbach", "Wallisellen", "Zollikon", "Kilchberg ZH", "Dübendorf", "Küsnacht Goldbach", "Küsnacht ZH", "Rüschlikon", "Schwerzenbach ZH", "Thalwil", "Erlenbach ZH", "Winkel am Zürichsee", "Nänikon-Greifensee", "Oberrieden", "Herrliberg-Feldmeilen", "Horgen", "Uster", "Meilen", "Au ZH", "Aathal", "Uetikon", "Männedorf", "Wädenswil", "Wetzikon ZH", "Richterswil", "Stäfa", "Bäch SZ", "Uerikon", "Bubikon", "Freienbach SBB", "Rüti ZH", "Pfäffikon SZ", "Feldbach", "Kempraten", "Jona", "Rapperswil SG"]
+cats = { S = 1559, IR = 192, RE = 36, IC = 35 }
+lines = [
+  { id = "730", ref = "730", stations = 16 },
+  { id = "720", ref = "720", stations = 15 },
+  { id = "761", ref = "761", stations = 7 },
+  { id = "760", ref = "760", stations = 5 },
+  { id = "745", ref = "745", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-800.16"
+name = "Rapperswil SG – Zürich HB – Zürich Flughafen (S16)"
+from = "Rapperswil SG"
+to = "Zürich Flughafen"
+km = 40.4
+stations = 46
+trains = 1640
+file = "ch-800.16.toml"
+major = ["Rapperswil SG", "Zürich HB", "Zürich Flughafen"]
+names = ["Rapperswil SG", "Jona", "Kempraten", "Feldbach", "Pfäffikon SZ", "Rüti ZH", "Freienbach SBB", "Bubikon", "Uerikon", "Bäch SZ", "Stäfa", "Richterswil", "Wetzikon ZH", "Wädenswil", "Männedorf", "Uetikon", "Aathal", "Au ZH", "Meilen", "Uster", "Horgen", "Herrliberg-Feldmeilen", "Oberrieden", "Nänikon-Greifensee", "Winkel am Zürichsee", "Erlenbach ZH", "Thalwil", "Schwerzenbach ZH", "Rüschlikon", "Küsnacht ZH", "Küsnacht Goldbach", "Dübendorf", "Kilchberg ZH", "Zollikon", "Wallisellen", "Stettbach", "Zürich Tiefenbrunnen", "Zürich Wollishofen", "Zürich Enge", "Zürich Stadelhofen", "Zürich Wiedikon", "Zürich HB", "Zürich Hardbrücke", "Zürich Wipkingen", "Zürich Oerlikon", "Zürich Flughafen"]
+cats = { S = 1246, IR = 223, IC = 115, RE = 39, EC = 17 }
+lines = [
+  { id = "730", ref = "730", stations = 16 },
+  { id = "720", ref = "720", stations = 15 },
+  { id = "745", ref = "745", stations = 4 },
+  { id = "751", ref = "751", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.165"
+name = "Schaffhausen – Bülach (SN65)"
+from = "Schaffhausen"
+to = "Bülach"
+km = 23.8
+stations = 10
+trains = 279
+file = "ch-800.165.toml"
+major = ["Schaffhausen", "Bülach"]
+names = ["Schaffhausen", "Neuhausen", "Neuhausen Rheinfall", "Jestetten", "Lottstetten", "Rafz", "Hüntwangen-Wil", "Eglisau", "Glattfelden", "Bülach"]
+cats = { S = 244, RE = 35 }
+
+[[corridors]]
+id = "ch-800.19"
+name = "Koblenz – Zürich HB – Pfäffikon ZH (S19)"
+from = "Koblenz"
+to = "Pfäffikon ZH"
+km = 60.5
+stations = 19
+trains = 1558
+file = "ch-800.19.toml"
+major = ["Koblenz", "Zürich HB", "Pfäffikon ZH"]
+names = ["Koblenz", "Klingnau", "Döttingen", "Siggenthal-Würenlingen", "Turgi", "Baden", "Wettingen", "Dietikon", "Zürich Altstetten", "Zürich HB", "Zürich Stadelhofen", "Zürich Oerlikon", "Stettbach", "Wallisellen", "Dietlikon", "Effretikon", "Illnau", "Fehraltorf", "Pfäffikon ZH"]
+cats = { S = 1263, IR = 179, RE = 81, IC = 35 }
+lines = [
+  { id = "702", ref = "702", stations = 5 },
+  { id = "751", ref = "751", stations = 4 },
+  { id = "745", ref = "745", stations = 3 },
+  { id = "753", ref = "753", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.20"
+name = "Uerikon – Zürich HB – Zürich Hardbrücke (S20)"
+from = "Uerikon"
+to = "Zürich Hardbrücke"
+km = 28.1
+stations = 15
+trains = 729
+file = "ch-800.20.toml"
+major = ["Uerikon", "Zürich HB", "Zürich Hardbrücke"]
+names = ["Uerikon", "Stäfa", "Männedorf", "Uetikon", "Meilen", "Herrliberg-Feldmeilen", "Winkel am Zürichsee", "Erlenbach ZH", "Küsnacht ZH", "Küsnacht Goldbach", "Zollikon", "Zürich Tiefenbrunnen", "Zürich Stadelhofen", "Zürich HB", "Zürich Hardbrücke"]
+cats = { S = 729 }
+lines = [
+  { id = "730", ref = "730", stations = 13 },
+  { id = "745", ref = "745", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.21"
+name = "Zürich HB – Zürich Oerlikon – Regensdorf-Watt (S21)"
+from = "Zürich HB"
+to = "Regensdorf-Watt"
+km = 11.3
+stations = 7
+trains = 1208
+file = "ch-800.21.toml"
+major = ["Zürich HB", "Zürich Oerlikon", "Regensdorf-Watt"]
+names = ["Zürich HB", "Zürich Hardbrücke", "Zürich Wipkingen", "Zürich Oerlikon", "Zürich Seebach", "Zürich Affoltern", "Regensdorf-Watt"]
+cats = { S = 1067, IR = 71, IC = 35, RE = 35 }
+lines = [
+  { id = "703", ref = "703", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.23"
+name = "Romanshorn – Zürich Stadelhofen – Zürich HB (S23)"
+from = "Romanshorn"
+to = "Zürich HB"
+km = 77.8
+stations = 8
+trains = 872
+file = "ch-800.23.toml"
+major = ["Romanshorn", "Zürich Stadelhofen", "Zürich HB"]
+names = ["Romanshorn", "Amriswil", "Sulgen", "Weinfelden", "Frauenfeld", "Winterthur", "Zürich Stadelhofen", "Zürich HB"]
+cats = { S = 797, IC = 36, IR = 34, RE = 5 }
+
+[[corridors]]
+id = "ch-800.24"
+name = "Zug – Zürich HB – Weinfelden (S24)"
+from = "Zug"
+to = "Weinfelden"
+km = 80.8
+stations = 41
+trains = 2122
+file = "ch-800.24.toml"
+major = ["Zug", "Zürich HB", "Weinfelden"]
+names = ["Zug", "Baar", "Steinhausen Rigiblick", "Steinhausen", "Knonau", "Mettmenstetten", "Horgen Oberdorf", "Affoltern am Albis", "Oberrieden Dorf", "Hedingen", "Thalwil", "Rüschlikon", "Bonstetten-Wettswil", "Birmensdorf ZH", "Kilchberg ZH", "Urdorf Weihermatt", "Urdorf", "Zürich Wollishofen", "Zürich Altstetten", "Zürich Hardbrücke", "Zürich Enge", "Zürich Wiedikon", "Zürich HB", "Zürich Stadelhofen", "Zürich Wipkingen", "Zürich Oerlikon", "Zürich Flughafen", "Bassersdorf", "Effretikon", "Kemptthal", "Winterthur", "Oberwinterthur", "Wiesendangen", "Rickenbach-Attikon", "Islikon", "Frauenfeld", "Felben-Wellhausen", "Hüttlingen-Mettendorf", "Müllheim-Wigoltingen", "Märstetten", "Weinfelden"]
+cats = { S = 1648, IR = 242, IC = 137, RE = 52, EC = 43 }
+lines = [
+  { id = "720", ref = "720", stations = 8 },
+  { id = "462", ref = "462", stations = 5 },
+  { id = "660", ref = "660", stations = 5 },
+  { id = "751", ref = "751", stations = 5 },
+  { id = "745", ref = "745", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.25"
+name = "Linthal – Zürich HB (S25)"
+from = "Linthal"
+to = "Zürich HB"
+km = 70.2
+stations = 20
+trains = 191
+file = "ch-800.25.toml"
+major = ["Linthal", "Zürich HB"]
+names = ["Linthal", "Linthal Braunwaldbahn", "Rüti GL", "Diesbach-Betschwanden", "Luchsingen-Hätzingen", "Leuggelbach", "Nidfurn-Haslen", "Schwanden GL", "Mitlödi", "Ennenda", "Glarus", "Netstal", "Näfels-Mollis", "Nieder- und Oberurnen", "Ziegelbrücke", "Siebnen-Wangen", "Lachen SZ", "Pfäffikon SZ", "Wädenswil", "Zürich HB"]
+cats = { S = 151, IR = 40 }
+lines = [
+  { id = "736", ref = "736", stations = 12 },
+  { id = "720", ref = "720", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-800.26"
+name = "Winterthur – Rüti ZH (S26)"
+from = "Winterthur"
+to = "Rüti ZH"
+km = 32.7
+stations = 17
+trains = 190
+file = "ch-800.26.toml"
+major = ["Winterthur", "Rüti ZH"]
+names = ["Winterthur", "Winterthur Grüze", "Winterthur Seen", "Sennhof-Kyburg", "Kollbrunn", "Rikon", "Rämismühle-Zell", "Turbenthal", "Wila", "Saland", "Bauma", "Steg", "Fischenthal", "Gibswil", "Wald ZH", "Tann-Dürnten", "Rüti ZH"]
+cats = { S = 190 }
+lines = [
+  { id = "754", ref = "754", stations = 15 },
+]
+
+[[corridors]]
+id = "ch-800.29"
+name = "Baden – Olten (S29)"
+from = "Baden"
+to = "Olten"
+km = 38.1
+stations = 14
+trains = 779
+file = "ch-800.29.toml"
+major = ["Baden", "Olten"]
+names = ["Baden", "Turgi", "Brugg AG", "Lupfig", "Birr", "Othmarsingen", "Wildegg", "Lenzburg", "Rupperswil", "Aarau", "Schönenwerd SO", "Däniken SO", "Dulliken", "Olten"]
+cats = { S = 510, IR = 149, RE = 81, IC = 39 }
+lines = [
+  { id = "151", ref = "151", stations = 9 },
+  { id = "540", ref = "540", stations = 4 },
+  { id = "647", ref = "647", stations = 4 },
+  { id = "650", ref = "650", stations = 4 },
+  { id = "640", ref = "640", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.30"
+name = "Winterthur – Weinfelden (S30)"
+from = "Winterthur"
+to = "Weinfelden"
+km = 34.1
+stations = 11
+trains = 268
+file = "ch-800.30.toml"
+major = ["Winterthur", "Weinfelden"]
+names = ["Winterthur", "Oberwinterthur", "Wiesendangen", "Rickenbach-Attikon", "Islikon", "Frauenfeld", "Felben-Wellhausen", "Hüttlingen-Mettendorf", "Müllheim-Wigoltingen", "Märstetten", "Weinfelden"]
+cats = { S = 193, IC = 36, IR = 34, RE = 5 }
+
+[[corridors]]
+id = "ch-800.33"
+name = "Winterthur – Schaffhausen (S33)"
+from = "Winterthur"
+to = "Schaffhausen"
+km = 26.5
+stations = 9
+trains = 188
+file = "ch-800.33.toml"
+major = ["Winterthur", "Schaffhausen"]
+names = ["Winterthur", "Hettlingen", "Henggart", "Andelfingen", "Marthalen", "Dachsen", "Schloss Laufen am Rheinfall", "Neuhausen", "Schaffhausen"]
+cats = { S = 188 }
+lines = [
+  { id = "770", ref = "770", stations = 8 },
+]
+
+[[corridors]]
+id = "ch-800.35"
+name = "Winterthur – Wil SG (S35)"
+from = "Winterthur"
+to = "Wil SG"
+km = 27.8
+stations = 11
+trains = 265
+file = "ch-800.35.toml"
+major = ["Winterthur", "Wil SG"]
+names = ["Winterthur", "Winterthur Grüze", "Winterthur Hegi", "Räterschen", "Schottikon", "Elgg", "Aadorf", "Guntershausen", "Eschlikon TG", "Sirnach", "Wil SG"]
+cats = { S = 189, IR = 39, IC = 35, RE = 2 }
+
+[[corridors]]
+id = "ch-800.36"
+name = "Waldshut – Bülach (S36)"
+from = "Waldshut"
+to = "Bülach"
+km = 30
+stations = 12
+trains = 174
+file = "ch-800.36.toml"
+major = ["Waldshut", "Bülach"]
+names = ["Waldshut", "Koblenz Dorf", "Koblenz", "Rietheim", "Bad Zurzach", "Rekingen AG", "Mellikon", "Rümikon AG", "Kaiserstuhl AG", "Zweidlen", "Eglisau", "Bülach"]
+cats = { S = 174 }
+lines = [
+  { id = "701", ref = "701", stations = 10 },
+]
+
+[[corridors]]
+id = "ch-800.40"
+name = "Einsiedeln – Rapperswil SG (S40)"
+from = "Einsiedeln"
+to = "Rapperswil SG"
+km = 13.8
+stations = 11
+trains = 258
+file = "ch-800.40.toml"
+major = ["Einsiedeln", "Rapperswil SG"]
+names = ["Einsiedeln", "Biberbrugg", "Schindellegi-Feusisberg", "Samstagern", "Riedmatt SZ", "Wollerau", "Wilen bei Wollerau", "Freienbach SOB", "Pfäffikon SZ", "Hurden", "Rapperswil SG"]
+cats = { S = 221, IR = 37 }
+lines = [
+  { id = "672", ref = "672", name = "Pfäffikon SZ–Samstagern", stations = 6 },
+  { id = "670", ref = "670", name = "Wädenswil–Einsiedeln", stations = 4 },
+  { id = "671", ref = "671", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.41"
+name = "Bülach – Winterthur (S41)"
+from = "Bülach"
+to = "Winterthur"
+km = 16.5
+stations = 6
+trains = 79
+file = "ch-800.41.toml"
+major = ["Bülach", "Winterthur"]
+names = ["Bülach", "Embrach-Rorbas", "Pfungen", "Winterthur Wülflingen", "Winterthur Töss", "Winterthur"]
+cats = { S = 79 }
+lines = [
+  { id = "770", ref = "770", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-800.42"
+name = "Muri AG – Zürich Altstetten – Zürich HB (S42)"
+from = "Muri AG"
+to = "Zürich HB"
+km = 24.3
+stations = 10
+trains = 1045
+file = "ch-800.42.toml"
+major = ["Muri AG", "Zürich Altstetten", "Zürich HB"]
+names = ["Muri AG", "Boswil-Bünzen", "Wohlen AG", "Dottikon-Dintikon", "Hendschiken", "Othmarsingen", "Dietikon", "Zürich Altstetten", "Zürich Hardbrücke", "Zürich HB"]
+cats = { S = 973, IR = 63, RE = 9 }
+
+[[corridors]]
+id = "ch-800.SN1"
+name = "Aarau – Zürich HB – Oberwinterthur (SN1)"
+from = "Aarau"
+to = "Oberwinterthur"
+km = 67.6
+stations = 29
+trains = 2548
+file = "ch-800.SN1.toml"
+major = ["Aarau", "Zürich HB", "Oberwinterthur"]
+names = ["Aarau", "Rupperswil", "Wildegg", "Lenzburg", "Othmarsingen", "Brugg AG", "Mägenwil", "Turgi", "Mellingen Heitersberg", "Baden", "Wettingen", "Neuenhof", "Killwangen-Spreitenbach", "Dietikon", "Glanzenberg", "Schlieren", "Zürich Altstetten", "Zürich Hardbrücke", "Zürich HB", "Zürich Stadelhofen", "Zürich Wipkingen", "Zürich Oerlikon", "Stettbach", "Zürich Flughafen", "Bassersdorf", "Effretikon", "Kemptthal", "Winterthur", "Oberwinterthur"]
+cats = { S = 2036, IR = 251, IC = 125, RE = 119, EC = 17 }
+lines = [
+  { id = "650", ref = "650", stations = 6 },
+  { id = "151", ref = "151", stations = 5 },
+  { id = "751", ref = "751", stations = 5 },
+  { id = "745", ref = "745", stations = 4 },
+  { id = "640", ref = "640", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.SN3"
+name = "Winterthur – Stein am Rhein (SN3)"
+from = "Winterthur"
+to = "Stein am Rhein"
+km = 22.9
+stations = 11
+trains = 268
+file = "ch-800.SN3.toml"
+major = ["Winterthur", "Stein am Rhein"]
+names = ["Winterthur", "Oberwinterthur", "Winterthur Wallrüti", "Reutlingen", "Seuzach", "Dinhard", "Thalheim-Altikon", "Ossingen", "Stammheim", "Etzwilen", "Stein am Rhein"]
+cats = { S = 268 }
+lines = [
+  { id = "821", ref = "821", stations = 9 },
+]
+
+[[corridors]]
+id = "ch-800.SN6"
+name = "Würenlos – Zürich HB – Winterthur (SN6)"
+from = "Würenlos"
+to = "Winterthur"
+km = 40.3
+stations = 23
+trains = 1796
+file = "ch-800.SN6.toml"
+major = ["Würenlos", "Zürich HB", "Winterthur"]
+names = ["Würenlos", "Otelfingen", "Otelfingen Golfpark", "Buchs-Dällikon", "Regensdorf-Watt", "Zürich Affoltern", "Zürich Seebach", "Zürich HB", "Zürich Stadelhofen", "Zürich Hardbrücke", "Zürich Wipkingen", "Zürich Oerlikon", "Stettbach", "Wallisellen", "Opfikon", "Kloten Balsberg", "Zürich Flughafen", "Dietlikon", "Kloten", "Bassersdorf", "Effretikon", "Kemptthal", "Winterthur"]
+cats = { S = 1520, IC = 115, IR = 106, RE = 38, EC = 17 }
+lines = [
+  { id = "703", ref = "703", stations = 7 },
+  { id = "751", ref = "751", stations = 7 },
+  { id = "745", ref = "745", stations = 4 },
+  { id = "752", ref = "752", stations = 4 },
+  { id = "760", ref = "760", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-800.SN8"
+name = "Lachen SZ – Zürich HB – Pfäffikon ZH (SN8)"
+from = "Lachen SZ"
+to = "Pfäffikon ZH"
+km = 57.5
+stations = 26
+trains = 1315
+file = "ch-800.SN8.toml"
+major = ["Lachen SZ", "Zürich HB", "Pfäffikon ZH"]
+names = ["Lachen SZ", "Altendorf", "Pfäffikon SZ", "Freienbach SBB", "Bäch SZ", "Richterswil", "Wädenswil", "Au ZH", "Horgen", "Oberrieden", "Thalwil", "Rüschlikon", "Kilchberg ZH", "Zürich Wollishofen", "Zürich Enge", "Zürich Wiedikon", "Zürich HB", "Zürich Stadelhofen", "Zürich Oerlikon", "Stettbach", "Wallisellen", "Dietlikon", "Effretikon", "Illnau", "Fehraltorf", "Pfäffikon ZH"]
+cats = { S = 1089, IR = 155, RE = 36, IC = 35 }
+lines = [
+  { id = "720", ref = "720", stations = 16 },
+  { id = "751", ref = "751", stations = 4 },
+  { id = "745", ref = "745", stations = 3 },
+  { id = "753", ref = "753", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-820"
+name = "Schaffhausen – Kreuzlingen – Romanshorn"
+from = "Schaffhausen"
+to = "Romanshorn"
+km = 67.8
+stations = 29
+trains = 189
+file = "ch-820.toml"
+major = ["Schaffhausen", "Kreuzlingen", "Romanshorn"]
+names = ["Schaffhausen", "Feuerthalen", "Langwiesen", "Schlatt TG", "St. Katharinental", "Diessenhofen", "Schlattingen", "Etzwilen", "Stein am Rhein", "Eschenz", "Mammern", "Steckborn", "Berlingen", "Mannenbach-Salenstein", "Ermatingen", "Triboltingen", "Tägerwilen-Gottlieben", "Kreuzlingen", "Kreuzlingen Hafen", "Kurzrickenbach Seepark", "Bottighofen", "Münsterlingen-Scherzingen", "Münsterlingen Spital", "Landschlacht", "Altnau", "Güttingen", "Kesswil", "Uttwil", "Romanshorn"]
+cats = { S = 157, RE = 32 }
+lines = [
+  { id = "831", ref = "831", stations = 12 },
+  { id = "820", ref = "820", stations = 8 },
+]
+
+[[corridors]]
+id = "ch-821"
+name = "Stein am Rhein – Winterthur"
+from = "Stein am Rhein"
+to = "Winterthur"
+km = 22.9
+stations = 11
+trains = 268
+file = "ch-821.toml"
+major = ["Stein am Rhein", "Winterthur"]
+names = ["Stein am Rhein", "Etzwilen", "Stammheim", "Ossingen", "Thalheim-Altikon", "Dinhard", "Seuzach", "Reutlingen", "Winterthur Wallrüti", "Oberwinterthur", "Winterthur"]
+cats = { S = 268 }
+lines = [
+  { id = "821", ref = "821", stations = 9 },
+]
+
+[[corridors]]
+id = "ch-830"
+name = "Konstanz – Weinfelden"
+from = "Konstanz"
+to = "Weinfelden"
+km = 13.3
+stations = 10
+trains = 372
+file = "ch-830.toml"
+major = ["Konstanz", "Weinfelden"]
+names = ["Konstanz", "Kreuzlingen", "Kreuzlingen Hafen", "Kreuzlingen Bernrain", "Tägerwilen Dorf", "Lengwil", "Siegershausen", "Berg", "Kehlhof", "Weinfelden"]
+cats = { S = 301, RE = 37, IR = 34 }
+
+[[corridors]]
+id = "ch-835"
+name = "Weinfelden – Wil SG"
+from = "Weinfelden"
+to = "Wil SG"
+km = 14.4
+stations = 10
+trains = 71
+file = "ch-835.toml"
+major = ["Weinfelden", "Wil SG"]
+names = ["Weinfelden", "Bussnang", "Oppikon", "Märwil", "Tobel-Affeltrangen", "Tägerschen", "Bettwiesen", "Bronschhofen AMP", "Bronschhofen", "Wil SG"]
+cats = { S = 71 }
+lines = [
+  { id = "830", ref = "830", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-840"
+name = "Winterthur – Frauenfeld – Romanshorn"
+from = "Winterthur"
+to = "Romanshorn"
+km = 58.3
+stations = 10
+trains = 377
+file = "ch-840.toml"
+major = ["Winterthur", "Frauenfeld", "Romanshorn"]
+names = ["Winterthur", "Oberwinterthur", "Wiesendangen", "Rickenbach-Attikon", "Islikon", "Frauenfeld", "Weinfelden", "Sulgen", "Amriswil", "Romanshorn"]
+cats = { S = 302, IC = 36, IR = 34, RE = 5 }
+
+[[corridors]]
+id = "ch-841"
+name = "Frauenfeld – Wil SG"
+from = "Frauenfeld"
+to = "Wil SG"
+km = 17.5
+stations = 12
+trains = 96
+file = "ch-841.toml"
+major = ["Frauenfeld", "Wil SG"]
+names = ["Frauenfeld", "Frauenfeld Marktplatz", "Lüdem", "Weberei Matzingen", "Matzingen", "Jakobstal", "Wiesengrund", "Wängi", "Rosental", "Münchwilen Pflegeheim", "Münchwilen TG", "Wil SG"]
+cats = { S = 96 }
+lines = [
+  { id = "851", ref = "851", name = "779", stations = 12 },
+]
+
+[[corridors]]
+id = "ch-845"
+name = "Romanshorn – Rorschach"
+from = "Romanshorn"
+to = "Rorschach"
+km = 15.6
+stations = 8
+trains = 96
+file = "ch-845.toml"
+major = ["Romanshorn", "Rorschach"]
+names = ["Romanshorn", "Egnach", "Arbon Seemoosriet", "Arbon", "Steinach", "Horn", "Rorschach Hafen", "Rorschach"]
+cats = { S = 96 }
+lines = [
+  { id = "831", ref = "831", stations = 8 },
+  { id = "825", ref = "825", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-850"
+name = "Winterthur – St. Gallen"
+from = "Winterthur"
+to = "St. Gallen"
+km = 56.7
+stations = 8
+trains = 294
+file = "ch-850.toml"
+major = ["Winterthur", "St. Gallen"]
+names = ["Winterthur", "Wil SG", "Uzwil", "Flawil", "Gossau SG", "St. Gallen Winkeln", "St. Gallen Bruggen", "St. Gallen"]
+cats = { S = 154, IC = 79, IR = 42, EC = 17, RE = 2 }
+
+[[corridors]]
+id = "ch-852"
+name = "Weinfelden – St. Gallen"
+from = "Weinfelden"
+to = "St. Gallen"
+km = 29.2
+stations = 13
+trains = 308
+file = "ch-852.toml"
+major = ["Weinfelden", "St. Gallen"]
+names = ["Weinfelden", "Bürglen TG", "Sulgen", "Kradolf", "Bischofszell Nord", "Sitterdorf", "Bischofszell Stadt", "Hauptwil", "Arnegg", "Gossau SG", "St. Gallen Winkeln", "St. Gallen Bruggen", "St. Gallen"]
+cats = { S = 228, IR = 42, IC = 35, RE = 3 }
+
+[[corridors]]
+id = "ch-853"
+name = "Wil SG – Wattwil"
+from = "Wil SG"
+to = "Wattwil"
+km = 21.2
+stations = 7
+trains = 152
+file = "ch-853.toml"
+major = ["Wil SG", "Wattwil"]
+names = ["Wil SG", "Bazenheid", "Lütisburg", "Bütschwil", "Dietfurt", "Lichtensteig", "Wattwil"]
+cats = { S = 152 }
+lines = [
+  { id = "853", ref = "853", name = "808", stations = 7 },
+]
+
+[[corridors]]
+id = "ch-854"
+name = "Gossau SG – Herisau – Appenzell – Wasserauen"
+from = "Gossau SG"
+to = "Wasserauen"
+km = 23.1
+stations = 14
+trains = 68
+file = "ch-854.toml"
+major = ["Gossau SG", "Herisau", "Appenzell", "Wasserauen"]
+names = ["Gossau SG", "Herisau", "Herisau Wilen", "Waldstatt", "Zürchersmühle", "Urnäsch", "Jakobsbad", "Gonten", "Gontenbad", "Appenzell", "Steinegg", "Weissbad", "Schwende", "Wasserauen"]
+cats = { S = 68 }
+lines = [
+  { id = "854", ref = "854", stations = 14 },
+]
+
+[[corridors]]
+id = "ch-855"
+name = "Appenzell-Gais-St. Gallen-Speicher-Trogen"
+from = "Appenzell"
+to = "Trogen"
+km = 24.3
+stations = 28
+trains = 120
+file = "ch-855.toml"
+major = ["Appenzell", "Gais", "St. Gallen", "Speicher", "Trogen"]
+names = ["Appenzell", "Hirschberg", "Sammelplatz", "Gais", "Zweibrücken", "Strahlholz", "Bühler", "Steigbach", "Teufen AR", "Teufen AR Stofel", "Sternen bei Teufen", "Niederteufen", "Lustmühle", "St. Gallen Riethüsli", "St. Gallen Güterbahnhof", "St. Gallen", "St. Gallen Marktplatz", "St. Gallen Spisertor", "St. Gallen Schülerhaus", "St. Gallen Birnbäumen", "St. Gallen Notkersegg", "Schwarzer Bären", "Vögelinsegg", "Schützengarten", "Speicher", "Bendlehn", "Gfeld", "Trogen"]
+cats = { S = 120 }
+lines = [
+  { id = "859", ref = "859", stations = 7 },
+  { id = "855", ref = "855", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-856"
+name = "Gais – Altstätten Stadt"
+from = "Gais"
+to = "Altstätten Stadt"
+km = 7.7
+stations = 9
+trains = 26
+file = "ch-856.toml"
+major = ["Gais", "Altstätten Stadt"]
+names = ["Gais", "Hebrig", "Schachen (Gais)", "Rietli", "Stoss AR", "Kreuzstrasse", "Warmesberg", "Alter Zoll", "Altstätten Stadt"]
+cats = { S = 26 }
+lines = [
+  { id = "856", ref = "856", stations = 9 },
+]
+
+[[corridors]]
+id = "ch-857"
+name = "Rorschach – Heiden"
+from = "Rorschach"
+to = "Heiden"
+km = 4.9
+stations = 7
+trains = 32
+file = "ch-857.toml"
+major = ["Rorschach", "Heiden"]
+names = ["Rorschach", "Seebleiche", "Sandbüchel", "Wartensee", "Wienacht-Tobel", "Schwendi bei Heiden", "Heiden"]
+cats = { S = 32 }
+lines = [
+  { id = "857", ref = "857", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-858"
+name = "Rheineck – Walzenhausen"
+from = "Rheineck"
+to = "Walzenhausen"
+km = 2.2
+stations = 3
+trains = 50
+file = "ch-858.toml"
+major = ["Rheineck", "Walzenhausen"]
+names = ["Rheineck", "Ruderbach", "Walzenhausen"]
+cats = { S = 50 }
+lines = [
+  { id = "858", ref = "858", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-870"
+name = "St. Gallen – Wattwil – Rapperswil SG"
+from = "St. Gallen"
+to = "Rapperswil SG"
+km = 54.5
+stations = 14
+trains = 345
+file = "ch-870.toml"
+major = ["St. Gallen", "Wattwil", "Rapperswil SG"]
+names = ["St. Gallen", "St. Gallen Haggen", "Herisau", "Schachen (Herisau)", "Degersheim", "Mogelsberg", "Brunnadern-Neckertal", "Lichtensteig", "Wattwil", "Kaltbrunn", "Uznach", "Schmerikon", "Blumenau", "Rapperswil SG"]
+cats = { S = 268, IR = 39, RE = 38 }
+lines = [
+  { id = "853", ref = "853", name = "808", stations = 4 },
+  { id = "735", ref = "735", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-871"
+name = "Romanshorn – St. Gallen"
+from = "Romanshorn"
+to = "St. Gallen"
+km = 18.2
+stations = 9
+trains = 235
+file = "ch-871.toml"
+major = ["Romanshorn", "St. Gallen"]
+names = ["Romanshorn", "Neukirch-Egnach", "Steinebrunn", "Muolen", "Häggenschwil-Winden", "Roggwil-Berg", "Wittenbach", "St. Gallen St. Fiden", "St. Gallen"]
+cats = { S = 203, RE = 32 }
+lines = [
+  { id = "869", ref = "869", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-873"
+name = "St. Gallen – Wattwil – Nesslau-Neu St. Johann"
+from = "St. Gallen"
+to = "Nesslau-Neu St. Johann"
+km = 42.6
+stations = 12
+trains = 268
+file = "ch-873.toml"
+major = ["St. Gallen", "Wattwil", "Nesslau-Neu St. Johann"]
+names = ["St. Gallen", "St. Gallen Haggen", "Herisau", "Schachen (Herisau)", "Degersheim", "Mogelsberg", "Brunnadern-Neckertal", "Lichtensteig", "Wattwil", "Ebnat-Kappel", "Krummenau", "Nesslau-Neu St. Johann"]
+cats = { S = 191, IR = 39, RE = 38 }
+
+[[corridors]]
+id = "ch-880"
+name = "St. Gallen – Rorschach – Buchs SG – Sargans"
+from = "St. Gallen"
+to = "Sargans"
+km = 69.3
+stations = 19
+trains = 345
+file = "ch-880.toml"
+major = ["St. Gallen", "Rorschach", "Buchs SG", "Sargans"]
+names = ["St. Gallen", "St. Gallen St. Fiden", "Mörschwil", "Goldach", "Rorschach Stadt", "Rorschach", "Staad SG", "Rheineck", "St. Margrethen SG", "Au SG", "Heerbrugg", "Rebstein-Marbach", "Altstätten SG", "Oberriet SG", "Rüthi SG", "Salez-Sennwald", "Buchs SG", "Sevelen", "Sargans"]
+cats = { S = 212, IR = 65, IC = 29, EC = 18, RJX = 12, RE = 5, NJ = 4 }
+lines = [
+  { id = "831", ref = "831", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-881"
+name = "Wil SG – St. Gallen – Altstätten SG (alle Züge)"
+from = "Wil SG"
+to = "Altstätten SG"
+km = 46.2
+stations = 19
+trains = 416
+file = "ch-881.toml"
+major = ["Wil SG", "St. Gallen", "Altstätten SG"]
+names = ["Wil SG", "Uzwil", "Flawil", "Gossau SG", "St. Gallen Winkeln", "St. Gallen Bruggen", "St. Gallen", "St. Gallen St. Fiden", "Mörschwil", "Goldach", "Rorschach Stadt", "Rorschach", "Staad SG", "Rheineck", "St. Margrethen SG", "Au SG", "Heerbrugg", "Rebstein-Marbach", "Altstätten SG"]
+cats = { S = 255, IR = 74, IC = 64, EC = 16, RE = 7 }
+lines = [
+  { id = "831", ref = "831", stations = 4 },
+]
+
+[[corridors]]
+id = "ch-900"
+name = "Zürich HB – Ziegelbrücke – Sargans – Chur"
+from = "Zürich HB"
+to = "Chur"
+km = 115.9
+stations = 33
+trains = 587
+file = "ch-900.toml"
+major = ["Zürich HB", "Ziegelbrücke", "Sargans", "Chur"]
+names = ["Zürich HB", "Zürich Wiedikon", "Zürich Enge", "Zürich Wollishofen", "Kilchberg ZH", "Rüschlikon", "Thalwil", "Oberrieden", "Horgen", "Au ZH", "Wädenswil", "Richterswil", "Bäch SZ", "Freienbach SBB", "Pfäffikon SZ", "Altendorf", "Lachen SZ", "Siebnen-Wangen", "Schübelbach-Buttikon", "Reichenburg", "Bilten", "Ziegelbrücke", "Mühlehorn", "Murg", "Unterterzen", "Walenstadt", "Flums", "Mels", "Sargans", "Bad Ragaz", "Maienfeld", "Landquart", "Chur"]
+cats = { S = 391, IR = 116, IC = 53, RJX = 12, ICE = 8, NJ = 4, EC = 2, RE = 1 }
+lines = [
+  { id = "720", ref = "720", stations = 21 },
+  { id = "900", ref = "900", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-905"
+name = "Sargans – Chur"
+from = "Sargans"
+to = "Chur"
+km = 25.6
+stations = 5
+trains = 209
+file = "ch-905.toml"
+major = ["Sargans", "Chur"]
+names = ["Sargans", "Bad Ragaz", "Maienfeld", "Landquart", "Chur"]
+cats = { S = 76, IR = 72, IC = 53, ICE = 8 }
+lines = [
+  { id = "900", ref = "900", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-910"
+name = "Landquart – Davos Platz"
+from = "Landquart"
+to = "Davos Platz"
+km = 32.4
+stations = 17
+trains = 204
+file = "ch-910.toml"
+major = ["Landquart", "Davos Platz"]
+names = ["Landquart", "Malans GR", "Seewis-Pardisla", "Grüsch", "Schiers", "Furna", "Jenaz", "Fideris", "Küblis", "Saas im Prättigau", "Klosters Dorf", "Cavadürli", "Klosters Platz", "Davos Laret", "Davos Wolfgang", "Davos Dorf", "Davos Platz"]
+cats = { RE = 151, S = 53 }
+lines = [
+  { id = "910", ref = "910", name = "Vereinatunnel", stations = 17 },
+  { id = "915", ref = "915", name = "Wiesner Viadukt", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-915"
+name = "Davos – Filisur"
+from = "Davos Platz"
+to = "Filisur"
+km = 19.2
+stations = 6
+trains = 34
+file = "ch-915.toml"
+major = ["Davos Platz", "Filisur"]
+names = ["Davos Platz", "Davos Frauenkirch", "Davos Glaris", "Davos Monstein", "Davos Wiesen", "Filisur"]
+cats = { RE = 34 }
+lines = [
+  { id = "910", ref = "910", name = "Vereinatunnel", stations = 6 },
+  { id = "915", ref = "915", name = "Wiesner Viadukt", stations = 6 },
+]
+
+[[corridors]]
+id = "ch-920"
+name = "Chur – Disentis/Mustér – Andermatt"
+from = "Chur"
+to = "Andermatt"
+km = 86.5
+stations = 29
+trains = 250
+file = "ch-920.toml"
+major = ["Chur", "Disentis/Mustér", "Andermatt"]
+names = ["Chur", "Chur West", "Felsberg", "Domat/Ems", "Domat/Ems Werk", "Reichenau-Tamins", "Trin", "Versam-Safien", "Valendas-Sagogn", "Castrisch", "Ilanz", "Rueun", "Waltensburg/Vuorz", "Tavanasa-Breil/Brigels", "Trun", "Rabius-Surrein", "Sumvitg-Cumpadials", "Disentis/Mustér", "Acla da Fontauna", "Segnas", "Mumpé Tujetsch", "Bugnei", "Sedrun", "Rueras", "Dieni", "Tschamut-Selva", "Oberalppass", "Nätschen", "Andermatt"]
+cats = { RE = 114, S = 70, IR = 31, R = 26, PE = 9 }
+lines = [
+  { id = "610", ref = "610", stations = 12 },
+]
+
+[[corridors]]
+id = "ch-930"
+name = "Chur – Arosa"
+from = "Chur"
+to = "Arosa"
+km = 15.9
+stations = 8
+trains = 36
+file = "ch-930.toml"
+major = ["Chur", "Arosa"]
+names = ["Chur", "Chur Altstadt", "Lüen-Castiel", "St. Peter-Molinis", "Peist", "Langwies GR", "Litzirüti", "Arosa"]
+cats = { R = 36 }
+lines = [
+  { id = "930", ref = "930", stations = 8 },
+]
+
+[[corridors]]
+id = "ch-940"
+name = "Chur – Thusis – St. Moritz"
+from = "Chur"
+to = "St. Moritz"
+km = 65.1
+stations = 22
+trains = 249
+file = "ch-940.toml"
+major = ["Chur", "Thusis", "St. Moritz"]
+names = ["Chur", "Chur West", "Felsberg", "Domat/Ems", "Domat/Ems Werk", "Reichenau-Tamins", "Bonaduz", "Rhäzüns", "Rothenbrunnen", "Rodels-Realta", "Cazis", "Thusis", "Tiefencastel", "Surava", "Filisur", "Bergün/Bravuogn", "Preda", "Spinas", "Bever", "Samedan", "Celerina", "St. Moritz"]
+cats = { RE = 92, S = 70, IR = 42, R = 39, PE = 6 }
+lines = [
+  { id = "910", ref = "910", name = "Vereinatunnel", stations = 5 },
+  { id = "940", ref = "940", name = "Landwasserviadukt", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-940.1"
+name = "Filisur – Alvaneu (Viaduktshuttle)"
+from = "Filisur"
+to = "Alvaneu"
+km = 2.8
+stations = 3
+trains = 0
+file = "ch-940.1.toml"
+major = ["Filisur", "Alvaneu"]
+names = ["Filisur", "Schmitten GR Landwasserviadukt", "Alvaneu"]
+cats = {}
+lines = [
+  { id = "940", ref = "940", name = "Landwasserviadukt", stations = 3 },
+]
+
+[[corridors]]
+id = "ch-941"
+name = "Schiers – Landquart – Chur – Thusis"
+from = "Schiers"
+to = "Thusis"
+km = 47.8
+stations = 23
+trains = 452
+file = "ch-941.toml"
+major = ["Schiers", "Landquart", "Chur", "Thusis"]
+names = ["Schiers", "Grüsch", "Seewis-Pardisla", "Malans GR", "Landquart", "Landquart Ried", "Igis", "Zizers", "Untervaz-Trimmis", "Haldenstein", "Chur Wiesental", "Chur", "Chur West", "Felsberg", "Domat/Ems", "Domat/Ems Werk", "Reichenau-Tamins", "Bonaduz", "Rhäzüns", "Rothenbrunnen", "Rodels-Realta", "Cazis", "Thusis"]
+cats = { S = 151, RE = 134, IR = 104, IC = 53, ICE = 8, PE = 2 }
+lines = [
+  { id = "900", ref = "900", stations = 6 },
+  { id = "910", ref = "910", name = "Vereinatunnel", stations = 5 },
+]
+
+[[corridors]]
+id = "ch-950"
+name = "St. Moritz – Pontresina – Tirano"
+from = "St. Moritz"
+to = "Tirano"
+km = 47
+stations = 21
+trains = 37
+file = "ch-950.toml"
+major = ["St. Moritz", "Pontresina", "Tirano"]
+names = ["St. Moritz", "Celerina Staz", "Punt Muragl Staz", "Pontresina", "Surovas", "Morteratsch", "Bernina Suot", "Bernina Diavolezza", "Bernina Lagalb", "Ospizio Bernina", "Alp Grüm", "Cavaglia", "Cadera", "Poschiavo", "Li Curt", "Le Prese", "Miralago", "Brusio", "Campascio", "Campocologno", "Tirano"]
+cats = { R = 23, RE = 10, PE = 4 }
+
+[[corridors]]
+id = "ch-960"
+name = "Pontresina – Samedan – Scuol-Tarasp"
+from = "Pontresina"
+to = "Scuol-Tarasp"
+km = 55.1
+stations = 17
+trains = 112
+file = "ch-960.toml"
+major = ["Pontresina", "Samedan", "Scuol-Tarasp"]
+names = ["Pontresina", "Punt Muragl", "Samedan", "Bever", "La Punt Chamues-ch", "Madulain", "Zuoz", "S-chanf", "Cinuos-chel-Brail", "Zernez", "Susch", "Sagliains", "Lavin", "Guarda", "Ardez", "Ftan Baraigla", "Scuol-Tarasp"]
+cats = { RE = 62, R = 41, IR = 9 }
+lines = [
+  { id = "960", ref = "960", stations = 14 },
+  { id = "910", ref = "910", name = "Vereinatunnel", stations = 9 },
+  { id = "959", ref = "959", stations = 3 },
+]

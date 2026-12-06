@@ -1,0 +1,38 @@
+id = "ch-115"
+name = "Blonay – Chamby – Chamby-Musée (Chemin de fer-musée)"
+day = "2026-12-15"
+begin = "2026-12-13"
+end = "2027-12-11"
+source = "opentransportdata.swiss 2026 (opentransportdata.swiss terms of use)"
+stations = [
+  { id = "Parentch:1:sloid:1281", name = "Blonay", km = 0, major = true, hafasId = "8501281" },
+  { id = "Parentch:1:sloid:1376", name = "Chamby", km = 2.6, major = true, hafasId = "8501376" },
+  { id = "Parentch:1:sloid:1306", name = "Chamby-Musée", km = 3.2, major = true, hafasId = "8501306" },
+]
+blocks = { up = [], down = [], known = [[0, 2.6], [2.6, 3.2]], places = [2.18] }
+minRun = { R = [[1.1, 1.1], [0.3, 0.3]] }
+format = 2
+texts = ["Blonay", "Chamby-Musée", "Vevey"]
+calendars = ["AAAAAAAAAAAAAAAAAAAAAAAYMGDBgwYMGDBgwYMGDBgwYMGDBgwYMGAAAAAAAA==", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAACAAAAIAAAAAQAAABAAAAACAAAAAAAA=="]
+trains = [
+  ["R", "9", 1, 0, 1, 0, "0,,610 1,15,1 1,4,"],
+  ["R", "12", -1, 1, 0, 0, "2,,640 -2,15,"],
+  ["R", "15", 1, 0, 1, 0, "0,,670 1,15,1 1,4,"],
+  ["R", "1721", 1, 2, 1, 1, "0,,670 2,20,"],
+  ["R", "17", 1, 0, 1, 1, "0,,685 1,19,0 1,4,"],
+  ["R", "18", -1, 1, 0, 0, "2,,700 -2,15,"],
+  ["R", "21", 1, 0, 1, 0, "0,,725 1,16,0 1,4,"],
+  ["R", "24", -1, 1, 0, 0, "2,,815 -2,15,"],
+  ["R", "27", 1, 0, 1, 0, "0,,845 1,19,0 1,4,"],
+  ["R", "30", -1, 1, 0, 0, "2,,860 -2,15,"],
+  ["R", "33", 1, 0, 1, 0, "0,,880 1,19,0 1,4,"],
+  ["R", "34", -1, 1, 0, 0, "2,,895 -2,15,"],
+  ["R", "1718", -1, 1, 2, 1, "2,,905 -2,15,"],
+  ["R", "41", 1, 0, 1, 0, "0,,925 1,15,4 1,4,"],
+  ["R", "44", -1, 1, 0, 0, "2,,940 -2,15,"],
+  ["R", "47", 1, 0, 1, 0, "0,,970 1,15,1 1,4,"],
+  ["R", "50", -1, 1, 0, 0, "2,,1000 -2,15,"],
+  ["R", "1723", 1, 2, 1, 1, "0,,1030 2,20,"],
+  ["R", "53", 1, 0, 1, 0, "0,,1030 1,15,1 1,4,"],
+  ["R", "60", -1, 1, 0, 0, "2,,1070 -2,15,"],
+]
