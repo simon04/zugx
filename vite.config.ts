@@ -63,6 +63,8 @@ export default defineConfig({
     cache: true,
     tasks: {
       "gtfs:rail": { command: "vpx packages/gtfs/src/rail-extract.ts", cache: false },
+      "gtfs:ro": { command: "vpx packages/gtfs/src/ro-xml.ts", cache: false },
+      "gtfs:ro-stations": { command: "vpx packages/gtfs/src/ro-stations.ts", cache: false },
       "db:build": { command: "vpx packages/db/src/build.ts", cache: false },
       "stations:build": { command: "vpx packages/stations/src/build.ts", cache: false },
       "stations:abbr": { command: "vpx packages/stations/src/abbr.ts", cache: false },
