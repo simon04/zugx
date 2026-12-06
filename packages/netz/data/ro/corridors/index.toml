@@ -1,0 +1,197 @@
+day = "2026-12-15"
+begin = "2026-12-13"
+end = "2027-12-11"
+source = "Informatică Feroviară (data.gov.ro) 2026 (OGL-ROU-1.0 / CC BY 4.0)"
+aliases = {}
+
+[[corridors]]
+id = "ro-300-ploiesti"
+name = "București – Ploiești – Câmpina – Sinaia – Predeal – Brașov"
+from = "Bucureşti Nord Gr.A"
+to = "Braşov"
+km = 169.9
+stations = 34
+trains = 191
+file = "ro-300-ploiesti.toml"
+major = ["Bucureşti Nord Gr.A", "Ploieşti Vest", "Câmpina", "Sinaia", "Predeal", "Braşov"]
+names = ["Bucureşti Nord Gr.A", "Bucureşti Triaj h.", "Depoul Buc.Triaj h. (IIIK)", "Chitila", "P. mac. R1 Buciumeni", "Buftea Hm.", "Dârza h.", "Periş", "Scroviştea h.", "Crivina Hm.", "Prahova h.", "Brazi", "P. M. Ram. Ploieşti Tj.", "Ploieşti Vest", "Buda", "Floreşti Prahova Hm.", "Bobolia h.", "Câmpina", "Breaza hc.", "Nistoreşti h.", "Breaza Nord h.", "Comarnic Hm.", "Posada h.", "Valea Largă Hm.", "Sinaia Sud h.", "Sinaia", "Poiana Ţapului h.", "Buşteni Hm.", "Azuga Hm.", "Predeal", "Timişu de Sus Hm.", "Timişu de Jos h.", "Dârste Hm.", "Braşov"]
+cats = { IR = 71, RE = 61, R = 38, IC = 12, IRN = 9 }
+lines = [
+  { id = "300", ref = "300", name = "300", stations = 33 },
+  { id = "301n", ref = "301N", name = "101", stations = 3 },
+]
+
+[[corridors]]
+id = "ro-300-transilvania"
+name = "Brașov – Sighișoara – Mediaș – Teiuș – Războieni – Cluj-Napoca"
+from = "Braşov"
+to = "Cluj Napoca"
+km = 287.3
+stations = 60
+trains = 157
+file = "ro-300-transilvania.toml"
+major = ["Braşov", "Sighişoara", "Mediaş", "Teiuş", "Războieni", "Cluj Napoca"]
+names = ["Braşov", "Stupini Hm.", "Bod Hm.", "Feldioara Hm.", "Rotbav h.", "Vadu Roşu h.", "Măieruş h.", "Apaţa", "Ormeniş h.", "Racoş Hm.", "Mateiaş h.", "Rupea", "Caţa Hm.", "Paloş Ardeal h.", "Beia Hm.", "Archita h.", "Mureni Hm.", "Saschiz h.", "Vânători Hm.", "Albeşti Târnava Hm.", "Sighişoara", "Daneş Hm.", "Luna h.", "Dumbrăveni Hm.", "Aţel h.", "Bratei h.", "Mediaş", "Târnava h.", "Copşa Mică", "Şeica Mică h.", "Micăsasa h.", "Lunca h.", "Valea Lungă Hm.", "Glogoveţ h.", "Mănărade h.", "Câmpu Libertăţii h.", "Blaj", "Crăciunel Hm.", "Cistei h.", "Teiuş", "Aiud Hm.", "Mirăslău h.", "Decea h.", "Unirea Hm.", "Unirea hc.", "Războieni", "Grindeni h.", "Călăraşi Turda Hm.", "Câmpia Turzii", "Cânepişti h.", "Ploscoş h.", "Valea Florilor Hm.", "Boju Hm.", "Tunel Hm.", "Cojocna Hm.", "Apahida Hm.", "Dezmir h.", "Cluj Napoca Est", "Clujana h.", "Cluj Napoca"]
+cats = { R = 106, IR = 29, RE = 15, IRN = 6, IC = 1 }
+lines = [
+  { id = "205", ref = "205", name = "Linia 205 Brașov - Podu Olt", stations = 35 },
+  { id = "300", ref = "300", name = "300", stations = 35 },
+]
+
+[[corridors]]
+id = "ro-300-oradea"
+name = "Cluj-Napoca – Huedin – Oradea"
+from = "Cluj Napoca"
+to = "Oradea"
+km = 148.8
+stations = 41
+trains = 125
+file = "ro-300-oradea.toml"
+major = ["Cluj Napoca", "Huedin", "Oradea"]
+names = ["Cluj Napoca", "Baciu Triaj Hm.", "Baciu h.", "Suceag h.", "Rădaia h.", "Mera Hm.", "Nădăşel h.", "Gârbău h.", "Macău h.", "Dorolţu h.", "Aghireş h.", "Aghireş Hm.", "Gălăşeni h.", "Stana Hm.", "Jebuc h.", "Huedin", "Brăişoru Hm.", "Bologa h.", "Poieni Hm.", "Valea Drăganului h.", "Ciucea Hm.", "Negreni h.", "Lacu Crişului h.", "Piatra Craiului Hm.", "Bulz Hm.", "Stâna de Vale h.", "Bratca Hm.", "Bălnaca h.", "Şuncuiuş Hm.", "Vadu Crişului h.", "Vadu Crişului Hm.", "Butan h.", "Aleşd h.", "Aleşd", "Ţeţchea h.", "Tileagd", "Săbolciu h.", "Săcădat h.", "Oşorhei Hm.", "Oradea Est Hm.", "Oradea"]
+cats = { R = 117, IR = 4, RE = 4 }
+lines = [
+  { id = "300", ref = "300", name = "300", stations = 8 },
+]
+
+[[corridors]]
+id = "ro-800"
+name = "București – Fetești – Medgidia – Constanța"
+from = "Bucureşti Nord Gr.A"
+to = "Constanţa"
+km = 240.6
+stations = 38
+trains = 79
+file = "ro-800.toml"
+major = ["Bucureşti Nord Gr.A", "Feteşti", "Medgidia", "Constanţa"]
+names = ["Bucureşti Nord Gr.A", "Pasărea Hm.", "Brăneşti Sat h.", "Brăneşti Hm.", "Islaz h.", "Fundulea Hm.", "Mostiştea h.", "Săruleşti", "Preasna h.", "Lehliu", "Dor Mărunt Sat h.", "Dor Mărunt Hm.", "Dâlga h.", "Bogdana h.", "Dragoş Vodă Hm.", "Ivăneşti h", "Ciulniţa", "Ogoarele h", "Perişoru Hm.", "Recolta h.", "Jegălia Hm.", "Ştefan cel Mare h.", "Bărăganu Hm.", "Feteşti", "Ramificaţia Borcea Hm.", "Ovidiu Hm.", "Dunărea Hm.", "Cernavodă Pod", "Mircea Vodă Hm.", "Medgidia", "Castelu h.", "Dorobanţu Hm.", "Poarta Albă h.", "Basarabi", "Murfatlar h.", "Valul lui Traian Hm.", "Palas", "Constanţa"]
+cats = { IR = 32, R = 27, RE = 10, IC = 10 }
+lines = [
+  { id = "700", name = "700", stations = 23 },
+  { id = "807", ref = "807", name = "Linia 807 Slobozia Nouă - Slobozia Veche - Ciulnița - Călărași", stations = 14 },
+]
+
+[[corridors]]
+id = "ro-900"
+name = "București – Roșiori – Craiova – Orșova – Caransebeș – Timișoara"
+from = "Bucureşti Nord Gr.A"
+to = "Timişoara Nord"
+km = 555.6
+stations = 98
+trains = 186
+file = "ro-900.toml"
+major = ["Bucureşti Nord Gr.A", "Videle", "Roşiori Nord", "Craiova", "Filiaşi", "Orşova", "Băile Herculane", "Caransebeş", "Lugoj", "Timişoara Nord"]
+names = ["Bucureşti Nord Gr.A", "Bucureştii Noi Hm.", "Chiajna", "Domneştii de Sus h.", "Grădinari Hm.", "Zorile h.", "Vadu Lat Hm.", "Angheleşti h.", "Zăvestreni Hm.", "Videle", "Gălăteni Hm.", "Olteni", "Vârtoapele hc.", "Rădoieşti Hm.", "Atârnaţi Hm.", "Roşiori Nord", "Măldăeni Hm.", "Mihăeşti Hm.", "Radomireşti Hm.", "Dăneasa h.", "Drăgăneşti Olt", "Stoeneşti h.", "Fărcaşele Hm.", "Caracal", "Cezieni h.", "Grozăveşti Hm.", "Radomiru h.", "Jianca", "Ţărţăl h.", "Leu Hm.", "Pasaju Coşoveni h.", "Malu Mare Hm.", "Viaductu Cârcea h.", "Banu Mărăcine Hm.", "Bordei hc. (901)", "Craiova", "Craiova Triaj hc.", "Cernele", "Işalniţa h.", "Işalniţa", "Almăj h.", "Coţofeni Hm.", "Brădeşti h.", "Răcari Hm.", "Canton 282 h.", "Filiaşi", "Orşova", "Valea Cernei Hm.", "Topleţ Hm.", "Băile Herculane", "Mehadia Nouă Hm.", "Mehadia Hm.", "Iablaniţa Hm.", "Crusovat", "Cornea h.", "Domaşnea Cornea Hm.", "Luncaviţa h.", "Poarta Hm.", "Teregova Hm.", "Armeniş Hm.", "Slatina Timiş", "Vălişoara Hm.", "Petroşniţa h.", "Valea Timişului Hm.", "Balta Sărată Hm.", "Caransebeş haltă h.", "Caransebeş", "Tibiscu h.", "Zăgujeni Hm.", "Căvăran Hm.", "Sacu h.", "Jena Hm.", "Găvojdia Hm.", "Tapia Hm.", "Lugoj", "Jabăr h.", "Boldur h.", "Belinţ Hm.", "Sinia PO", "Chizătău h.", "Căpăt h.", "Topolovăţ Hm.", "Buziaş Hm.", "Şuştra h.", "Bacova h.", "Chevereş h.", "Recaş", "Izvin h.", "Sacoşu Mic Hm.", "Uliuc h.", "Remetea Mare Hm.", "Urseni h.", "Ghiroda h.", "Semenic Hm.", "Giroc h.", "Timişoara Sud", "Timişoara Est", "Timişoara Nord"]
+cats = { R = 87, RE = 57, IR = 29, IRN = 11, IC = 2 }
+lines = [
+  { id = "107", ref = "107", name = "104", stations = 60 },
+  { id = "101", ref = "101", name = "101", stations = 39 },
+  { id = "123", ref = "123", name = "Linia 123 Lugoj - Jamu Mare", stations = 12 },
+  { id = "125", ref = "125", name = "Linia 125 Timișoara Sud - Buziaș", stations = 9 },
+  { id = "103", ref = "103", name = "Linia 103 București - Giurgiu", stations = 8 },
+  { id = "110", ref = "110", name = "Linia 110 Roșiori Nord - Costești", stations = 8 },
+  { id = "112", ref = "112", name = "Linia 112 Piatra Olt - Grupa Tehnică Caracal", stations = 3 },
+]
+
+[[corridors]]
+id = "ro-500"
+name = "București – Ploiești – Buzău – Focșani – Bacău – Pașcani – Suceava"
+from = "Bucureşti Nord Gr.A"
+to = "Suceava"
+km = 490.6
+stations = 74
+trains = 341
+file = "ro-500.toml"
+major = ["Bucureşti Nord Gr.A", "Ploieşti Sud", "Buzău", "Focşani", "Mărăşeşti", "Adjud", "Bacău", "Roman", "Paşcani", "Suceava"]
+names = ["Bucureşti Nord Gr.A", "Pajura PM. (700)", "Bucureşti Triaj h.", "Depoul Buc.Triaj h. (IIIK)", "Chitila", "P. mac. R1 Buciumeni", "Buftea Hm.", "Dârza h.", "Periş", "Scroviştea h.", "Crivina Hm.", "Prahova h.", "Brazi", "P. M. Ram. Ploieşti Tj.", "Ploieşti Sud", "Ploieşti Est", "Valea Călugărească Hm", "Muru h.", "Cricov Hm.", "Tomşani hc.", "Inoteşti Hm.", "Mizil", "Săhăteni Hm.", "Clondiru h.", "Ulmeni Hm.", "Băile Sarata Monteoru PM.", "Buzău", "Boboc Hm.", "Zoita Hm.", "Râmnicu Sărat", "Voetin h.", "Sihlea Hm.", "Gugeşti", "Coteşti Hm.", "Focşani", "Putna Seacă Hm.", "Mărăşeşti", "Pădureni Putna Hm.", "Călimăneşti Vrancea h.", "Pufeşti Hm.", "Domneşti Târg h.", "Adjud", "Adjudu Vechi h.", "Şişcani h.", "Sascut Hm.", "Orbeni Hm.", "Răcăciuni h.", "Faraoani Hm.", "Siretu Bacău h.", "Valea Seacă Hm.", "Letea h.", "Bacău", "Iteşti Hm.", "Şerbeşti Bacău h.", "Galbeni Hm.", "Săcuieni Roman Hm.", "Trifeşti", "Roman", "Săbăoani Hm.", "Mirceşti Hm.", "Hălăuceşti h.", "Mogoşeşti h.", "Muncel Hm.", "Stolniceni h.", "Paşcani", "Lespezi Hm.", "Probota h.", "Dolhasca", "Corni h.", "Liteni Hm.", "Băneşti Suceava h.", "Vereşti Hm.", "Văratec Hm.", "Suceava"]
+cats = { R = 121, RE = 88, IR = 81, RM = 25, IC = 15, IRN = 11 }
+lines = [
+  { id = "500", ref = "500", name = "500", stations = 20 },
+  { id = "300", ref = "300", name = "300", stations = 13 },
+  { id = "301n", ref = "301N", name = "101", stations = 4 },
+  { id = "301q", ref = "301Q", stations = 3 },
+  { id = "700", name = "700", stations = 3 },
+]
+
+[[corridors]]
+id = "ro-600"
+name = "Pașcani – Iași"
+from = "Paşcani"
+to = "Iaşi"
+km = 74.4
+stations = 9
+trains = 51
+file = "ro-600.toml"
+major = ["Paşcani", "Iaşi"]
+names = ["Paşcani", "Ruginoasa Hm.", "Costeşti Iaşi h.", "Pietrişu h.", "Târgu Frumos Hm.", "Budăi h.", "Podu Iloaiei", "Leţcani Hm.", "Iaşi"]
+cats = { R = 35, RE = 10, IR = 4, IRN = 2 }
+lines = [
+  { id = "606", ref = "606", stations = 9 },
+]
+
+[[corridors]]
+id = "ro-200"
+name = "Brașov – Făgăraș – Sibiu"
+from = "Braşov"
+to = "Sibiu"
+km = 133.5
+stations = 36
+trains = 49
+file = "ro-200.toml"
+major = ["Braşov", "Făgăraş", "Sibiu"]
+names = ["Braşov", "Bartolomeu", "Ghimbav Hm.", "Codlea Hm.", "Dumbrăviţa Bârsei Hm.", "Vlădeni Ardeal Hm.", "Valea Homorod h.", "Brădet Hm.", "Perşani h.", "Şercaia Hm.", "Şercaia h.", "Mândra Oltului h.", "Făgăraş", "Beclean pe Olt h.", "Dridif h.", "Voila Hm.", "Olteţ h.", "Viştea h.", "Ucea Hm.", "Arpaş Hm.", "Cârţa h.", "Scoreiu h.", "Sărata Colun h.", "Porumbacu Hm.", "Mârşa h.", "Avrig Hm.", "Racoviţa h.", "Sebeş Olt h.", "Podu Olt", "Tălmaciu Hm.", "Veştem h.", "Mohu h.", "Sibiu Gr. Şelimbăr Hm.", "Sibiu Triaj Hm.", "Atelier Zona h. (Tj.)", "Sibiu"]
+cats = { R = 36, RE = 7, IR = 4, IRN = 2 }
+lines = [
+  { id = "203", ref = "203", name = "Linia 203 Piatra Olt - Copșa Mică", stations = 8 },
+  { id = "205", ref = "205", name = "Linia 205 Brașov - Podu Olt", stations = 8 },
+]
+
+[[corridors]]
+id = "ro-100"
+name = "Arad – Deva – Simeria – Alba Iulia – Teiuș"
+from = "Arad"
+to = "Teiuş"
+km = 234.5
+stations = 41
+trains = 47
+file = "ro-100.toml"
+major = ["Arad", "Deva", "Simeria", "Alba Iulia", "Teiuş"]
+names = ["Arad", "Ghioroc Hm.", "Păuliş h.", "Păuliş Hm.", "Radna", "Milova Hm.", "Conop PO", "Bârzava Nouă Hm.", "Lalaşinţ P.O.", "Vărădia Hm.", "Vărădia h.", "Săvârşin", "Ilteu Hm.", "Petriş pe Mureş h.", "Zam Hm.", "Burjuc h.", "Câmpuri Surduc Hm.", "Gurasada PO", "Ilia", "Bretea Mureşeană h.", "Brănişca P.O", "Veţel P.O.", "Mintia h.", "Mintia Hm.", "Deva", "Simeria", "Simeria Veche h.", "Turdaş h.", "Pricaz h.", "Orăştie Hm.", "Geoagiu h.", "Aurel Vlaicu Hm.", "Şibot Hm.", "Balomiru de Câmp h.", "Tărtăria h.", "Blandiana Hm.", "Alba Iulia", "Bărăbanţ Hm.", "Sântimbru Hm.", "Coşlariu Hm.", "Teiuş"]
+cats = { R = 23, IR = 16, IRN = 8 }
+lines = [
+  { id = "300", ref = "300", name = "300", stations = 30 },
+  { id = "101", ref = "101", name = "101", stations = 13 },
+  { id = "200", ref = "200", name = "200", stations = 12 },
+  { id = "200a", name = "200A", stations = 4 },
+  { id = "213", name = "213", stations = 4 },
+]
+
+[[corridors]]
+id = "ro-700"
+name = "Buzău – Brăila – Galați"
+from = "Buzău"
+to = "Galaţi"
+km = 126.3
+stations = 25
+trains = 49
+file = "ro-700.toml"
+major = ["Buzău", "Brăila", "Galaţi"]
+names = ["Buzău", "Buzău Sud", "Tăbărăşti h.", "Tăbărăşti Sud h.", "Bentu h.", "Cilibia Hm.", "Movila Oii h.", "C.A.Rosetti Hm.", "Vizireni h.", "CTF Făurei h.", "Făurei", "Găiseanca h.", "Deduleşti Hm.", "Plopu", "Ianca hc.", "Urleasca Hm.", "Traian Sat Hm.", "Lacu Sărat Hm.", "Brăila", "Baldovineşti Hm.", "Vădeni Hm.", "Zagna Vădeni h.", "Barboşi", "Fileşti Hm.", "Galaţi"]
+cats = { R = 31, IR = 18 }
+lines = [
+  { id = "700", name = "700", stations = 13 },
+  { id = "701", ref = "701", name = "702", stations = 11 },
+]
+
+[[corridors]]
+id = "ro-aeroport"
+name = "București Nord – Aeroport Henri Coandă"
+from = "Bucureşti Nord Gr.A"
+to = "Aeroport H. Coanda T1"
+km = 15.6
+stations = 5
+trains = 97
+file = "ro-aeroport.toml"
+major = ["Bucureşti Nord Gr.A", "Aeroport H. Coanda T1"]
+names = ["Bucureşti Nord Gr.A", "Pajura PM. (700)", "Mogoşoaia", "R. Aeroport T1 Hm.", "Aeroport H. Coanda T1"]
+cats = { RM = 54, RE = 29, R = 14 }
