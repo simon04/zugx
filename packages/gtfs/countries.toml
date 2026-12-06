@@ -170,6 +170,30 @@ fixups = [
   """,
 ]
 
+[ch]
+name = { de = "Schweiz", en = "Switzerland", it = "Svizzera", sl = "Švica", es = "Suiza" }
+uic = "85"
+timezone = "Europe/Zurich"
+# opentransportdata.swiss "Timetable 2027 (GTFS2020)" (from 2026-12-13; terms: cite the source,
+# keep the data as current as the source, twice a week; licence check in docs/europe-rail-data.md).
+# All modes (1.5 GB stop_times): download the permalink, then extract the rail part:
+# vp run gtfs:rail -- <gtfs_fp2027_YYYYMMDD.zip> .cache/ch-rail
+feeds = [".cache/ch-rail"]
+osm = "switzerland"
+# BAV/SBB line numbers on the OSM track ways ("450"); hardly any route=tracks relations
+lineRef = '^\d{3}$'
+# the S-Bahn (45,400 of 96,900 trips) stays out of the timetable journey search, as Germany's
+routeSkip = ["S", "SN"]
+day = "2026-12-15"
+licence = { name = "opentransportdata.swiss terms of use", url = "https://opentransportdata.swiss/en/terms-of-use/", source = "opentransportdata.swiss", page = "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020" }
+# the category is the route's description ("IC", "S", "PE", "TER"), the number is trip_short_name
+fixups = [
+  """
+  update trips set trip_short_name = (select route_desc from routes r where r.route_id = trips.route_id) || ' ' || ltrim(trim(trip_short_name), '0')
+  where (select route_desc from routes r where r.route_id = trips.route_id) is not null
+  """,
+]
+
 [si]
 name = { de = "Slowenien", en = "Slovenia", it = "Slovenia", sl = "Slovenija", es = "Eslovenia" }
 uic = "79"

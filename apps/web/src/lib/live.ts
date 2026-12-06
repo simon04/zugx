@@ -7,7 +7,7 @@ import { computed } from "vue";
 import { country } from "./country.ts";
 
 const stored = useLocalStorage("zugx:live", true);
-const LIVE_COUNTRIES = new Set(["at", "de"]);
+const LIVE_COUNTRIES = new Set(["at", "de", "ch"]);
 
 /** realtime data exists for the selected country */
 export const liveAvailable = computed(() => LIVE_COUNTRIES.has(country.value));
