@@ -151,10 +151,64 @@ export interface VzgIndexEntry {
 }
 
 /** URL/file id of a line: "101 01" → "101-01", "Lokalbahn Wien – Baden" → "lokalbahn-wien-baden" */
+/** Cyrillic → Latin (Ukrainian, Russian, Bulgarian, Serbian letters; for line ids) */
+const CYRILLIC: Record<string, string> = Object.fromEntries(
+  [..."абвгдезийклмнопрстуфхцчшщъыьэюяєіїґёђјљњћџ".split("")].map((c, i) => [
+    c,
+    [
+      "a",
+      "b",
+      "v",
+      "h",
+      "d",
+      "e",
+      "z",
+      "y",
+      "i",
+      "k",
+      "l",
+      "m",
+      "n",
+      "o",
+      "p",
+      "r",
+      "s",
+      "t",
+      "u",
+      "f",
+      "kh",
+      "ts",
+      "ch",
+      "sh",
+      "shch",
+      "",
+      "y",
+      "",
+      "e",
+      "yu",
+      "ya",
+      "ye",
+      "i",
+      "yi",
+      "g",
+      "yo",
+      "dj",
+      "j",
+      "lj",
+      "nj",
+      "c",
+      "dz",
+    ][i]!,
+  ]),
+);
+/** "ж" separately (its index would shift the table above) */
+CYRILLIC["ж"] = "zh";
+
 export function lineId(refOrName: string): string {
   if (/^\d{3} \d{2}$/.test(refOrName)) return refOrName.replace(" ", "-");
-  return refOrName
+  const id = refOrName
     .toLowerCase()
+    .replace(/[\u0400-\u04ff]/g, (c) => CYRILLIC[c] ?? "")
     .replace(/ä/g, "ae")
     .replace(/ö/g, "oe")
     .replace(/ü/g, "ue")
@@ -163,6 +217,11 @@ export function lineId(refOrName: string): string {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+  // nothing left (another script): a stable id from the text
+  if (id) return id;
+  let h = 0;
+  for (const c of refOrName) h = (Math.imul(h, 31) + c.codePointAt(0)!) >>> 0;
+  return `line-${h.toString(36)}`;
 }
 
 export interface VzgStructure {
