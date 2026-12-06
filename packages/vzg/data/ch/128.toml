@@ -1,0 +1,42 @@
+id = "128"
+ref = "128"
+operator = "TPC"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.498
+length = 4.498
+speeds = [[0, 0.179, 10, 10], [0.179, 4.346, 18, 18], [4.346, 4.386, "", ""], [4.386, 4.498, 18, 18]]
+curves = [[0.1, 0.425, 1010], [0.475, 0.625, 370], [0.7, 1.725, 360], [1.775, 2.3, 300], [2.35, 2.65, 260], [2.7, 3.025, 360], [3.15, 3.375, 890], [3.5, 3.825, 600], [3.875, 4.375, 260]]
+points = [
+  { km = 0.022, kind = "stop", label = "Col-de-Bretaye", uic = "8501499", pos = [46.32197, 7.07343] },
+  { km = 0.041, kind = "station", label = "Col de Bretaye", uic = "8501499", ele = 1813, pos = [46.32189, 7.07317] },
+  { km = 0.723, kind = "station", label = "Bouquetins", uic = "8501498", pos = [46.31653, 7.07219], ele = 1758 },
+  { km = 1.642, kind = "stop", label = "Le Golf", uic = "8501446", pos = [46.30948, 7.07563], ele = 1604 },
+  { km = 2.441, kind = "station", label = "Col-de-Soud", uic = "8501497", pos = [46.30489, 7.06957], ele = 1524 },
+  { km = 3.899, kind = "station", label = "Roches Grises", uic = "8501447", pos = [46.29402, 7.06179], ele = 1302 },
+  { km = 4.461, kind = "station", label = "Villars-sur-Ollon", uic = "8501495", pos = [46.2959, 7.05626], ele = 1252 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.169, kmTo = 0.179, length = 10 },
+  { kind = "bridge", kmFrom = 2.115, kmTo = 2.126, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "agvyGuqdj@ExFv@`AdAD", v = 10 },
+  { line = "icvyGsgdj@lUhApJiEtEyHbGyGvDy@zCeBxAXfDzDzBFfDu@~C`BzE@xDfEPlE~A~I|BnE~@hK|@fBpJvHvFJ|N`JfNrB~E@jAt@nEfNf@~EeB`Pu@jAiAX", v = 18 },
+  { line = "c}pyGahaj@gAR" },
+  { line = "k_qyGmgaj@cE|@", v = 18 },
+]
+posts = [[0, 46.32193, 7.07371], [1, 46.31463, 7.0745], [2, 46.30652, 7.0746], [3, 46.30106, 7.06609], [4, 46.29364, 7.06059]]
+
+[[connections]]
+km = 4.461
+station = "Villars-sur-Ollon"
+lines = [
+  { id = "127", ref = "127", km = 12.187 },
+]

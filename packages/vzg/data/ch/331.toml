@@ -1,0 +1,29 @@
+id = "331"
+ref = "331"
+operator = "BLS"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 13.835
+length = 13.835
+speeds = [[0, 0.226, 160, 160], [0.226, 0.914, 200, 200], [0.914, 13.636, 250, 250], [13.636, 13.835, 180, 180]]
+curves = [[0.225, 0.9, 1690], [3.05, 3.15, 1750], [3.45, 3.525, 1990], [3.8, 3.85, 2140], [4.05, 4.125, 1970], [4.7, 4.75, 2080]]
+points = [
+  { km = 0.102, kind = "signal", label = "A489", signal = "combined", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.016, kmTo = 0.849, length = 833 },
+  { kind = "tunnel", kmFrom = 0.914, kmTo = 13.835, length = 12921, name = "Lötschberg-Basistunnel" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "sesyGstzn@kA~P", v = 160 },
+  { line = "_hsyGsbzn@wDlYoHpW", v = 200 },
+  { line = "gwsyGsoxn@sz@lxB_K~TaN`VwMpRwUdXeQ~OkcIreGqS~PozAviA", tunnel = true, v = 250 },
+  { line = "azezG_hfn@yHxF", tunnel = true, v = 180 },
+]
+posts = [[0, 46.30634, 7.84218], [1, 46.30961, 7.83022], [2, 46.3148, 7.81958], [3, 46.32013, 7.8091], [4, 46.32654, 7.8], [5, 46.33406, 7.79289], [6, 46.34193, 7.78658], [7, 46.34978, 7.78023], [8, 46.35763, 7.77386], [9, 46.36548, 7.7675], [10, 46.37332, 7.76113], [11, 46.38117, 7.75477], [12, 46.38895, 7.74823], [13, 46.39679, 7.74183]]

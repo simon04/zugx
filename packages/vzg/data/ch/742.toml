@@ -1,0 +1,46 @@
+id = "742"
+ref = "742"
+operator = "DVZO"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.976
+length = 10.976
+speeds = [[0, 10.976, 30, 30]]
+curves = [[0.175, 1, 220], [1.05, 1.425, 210], [1.5, 1.7, 430], [1.8, 1.925, 890], [1.975, 2.075, 480], [2.125, 2.35, 570], [2.55, 2.775, 360], [2.825, 3.175, 380], [3.225, 3.95, 810], [4.025, 4.2, 1020], [4.275, 5.025, 290], [5.5, 5.55, 2250], [5.6, 5.675, 840], [5.725, 6.275, 460], [6.4, 6.475, 550], [6.525, 6.875, 340], [6.925, 7.025, 1590], [7.15, 7.35, 580], [7.575, 7.725, 390], [7.775, 8, 270], [8.05, 8.725, 320], [8.775, 8.85, 810], [8.9, 9.3, 350], [9.45, 9.625, 760], [9.9, 10.075, 740], [10.15, 10.875, 250]]
+points = [
+  { km = 0, kind = "station", label = "Bauma", uic = "8503134", ele = 639, pos = [47.36882, 8.87821] },
+  { km = 2.584, kind = "stop", label = "Neuthal", pos = [47.35789, 8.86443] },
+  { km = 5.376, kind = "station", label = "Bäretswil", pos = [47.33737, 8.85201] },
+  { km = 7.428, kind = "stop", label = "Ettenhausen-Emmetschloo", pos = [47.32528, 8.83438] },
+  { km = 10.976, kind = "station", label = "Hinwil", uic = "8503130", ele = 565, pos = [47.30009, 8.83976] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.51, kmTo = 0.527, length = 17 },
+  { kind = "bridge", kmFrom = 1.206, kmTo = 1.251, length = 45 },
+  { kind = "bridge", kmFrom = 1.841, kmTo = 1.861, length = 21 },
+  { kind = "bridge", kmFrom = 1.949, kmTo = 1.97, length = 21 },
+  { kind = "bridge", kmFrom = 2.04, kmTo = 2.059, length = 18 },
+  { kind = "bridge", kmFrom = 2.361, kmTo = 2.444, length = 83 },
+  { kind = "bridge", kmFrom = 5.846, kmTo = 5.915, length = 69 },
+  { kind = "bridge", kmFrom = 7.895, kmTo = 7.926, length = 31 },
+  { kind = "bridge", kmFrom = 10.238, kmTo = 10.273, length = 35 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}sb`Hkpeu@dCiPdBmF|CiChEBjBlAlApBr@xCPhDm@lH}DtJ", v = 30 },
+  { line = "u`b`Haheu@IX", tunnel = true, v = 30 },
+  { line = "_ab`Hggeu@c@vFp@`FzLpOpExPbDhH~BbKfBhExPzRfCn@zFWvCrAbDjElErM~CdExKvFxHpBpMiAdNp@zBw@jEmDnCo@vDZ|CxBvBbFlN`p@nCjIjB~LzCrHlAlIxEfLnD~EbCrIzB~BzXpJlSAhKiEdC\\`E`DzBn@`JsBnKV`CiArFaG~DoCzDkIzAaBpUmFbR{L~IyMhDaB|BNzEfBvCjBvAtBt@hDD~Dm@hDyAbC", v = 30 },
+]
+posts = [[0, 47.36847, 8.88086], [1, 47.36483, 8.88054], [2, 47.36131, 8.8701], [3, 47.35437, 8.86315], [4, 47.34692, 8.85741], [5, 47.33879, 8.85655], [6, 47.33493, 8.84461], [7, 47.329, 8.83556], [8, 47.32031, 8.83506], [9, 47.31212, 8.83761], [10, 47.30414, 8.84294]]
+
+[[connections]]
+km = 0
+station = "Bauma"
+lines = [
+  { id = "754", ref = "754", km = 23.085 },
+]

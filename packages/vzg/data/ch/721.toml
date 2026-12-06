@@ -1,0 +1,38 @@
+id = "721"
+ref = "721"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.662
+length = 0.662
+speeds = [[0, 0.662, 95, 95]]
+curves = [[0.175, 0.275, 1370], [0.35, 0.55, 610]]
+points = [
+  { km = 0, kind = "station", label = "Thalwil", uic = "8503202", ele = 435, pos = [47.29601, 8.56484] },
+  { km = 0.256, kind = "signal", label = "H86", signal = "combined,speed_limit", dir = -1 },
+  { km = 0.472, kind = "signal", label = "J86", signal = "combined,speed_limit", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.072, kmTo = 0.087, length = 16 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gdt_Hwahs@lKkU", v = 95 },
+  { line = "yws_Hcxhs@x@_B", tunnel = true, v = 95 },
+  { line = "_vs_Hc{hs@|CkEjFoD", v = 95 },
+]
+posts = [[0, 47.29428, 8.5662]]
+
+[[connections]]
+km = 0
+station = "Thalwil"
+lines = [
+  { id = "462", ref = "462", km = -17.127 },
+  { id = "660", ref = "660", km = 0.218 },
+  { id = "720", ref = "720", km = 16.822 },
+]

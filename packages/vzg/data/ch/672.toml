@@ -1,0 +1,58 @@
+id = "672"
+ref = "672"
+name = "Pfäffikon SZ–Samstagern"
+operator = "SOB"
+gauge = "1435"
+wikidata = "Q110257250"
+from = "Pfäffikon SZ"
+to = "Samstagern"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 8.187
+length = 8.187
+speeds = [[0, 4.222, 70, 70], [4.222, 7.482, 80, 80], [7.482, 8.187, "", ""]]
+curves = [[0.1, 0.95, 230], [1, 1.4, 310], [1.525, 1.675, 800], [1.975, 2.15, 1120], [2.375, 2.65, 480], [2.9, 3.225, 340], [3.275, 3.625, 570], [3.725, 4.15, 550], [4.2, 4.35, 630], [4.575, 4.675, 1280], [5.975, 6.1, 1680], [6.25, 6.425, 1770], [6.775, 7.4, 840], [7.675, 7.8, 1060], [8, 8.075, 1320]]
+points = [
+  { km = 0, kind = "station", label = "Samstagern", uic = "8503286", ele = 629, pos = [47.1916, 8.68601] },
+  { km = 0.327, kind = "signal", signal = "distant,main", dir = -1 },
+  { km = 0.559, kind = "signal", signal = "distant", dir = -1 },
+  { km = 2.93, kind = "stop", label = "Riedmatt SZ", uic = "8503294", pos = [47.19673, 8.7121] },
+  { km = 2.93, kind = "halt", label = "Riedmatt", uic = "8503294", ele = 551, pos = [47.19672, 8.71211] },
+  { km = 3.942, kind = "station", label = "Wollerau", uic = "8503288", pos = [47.19553, 8.72489], ele = 504 },
+  { km = 4.693, kind = "halt", label = "Wilen", uic = "8503295", ele = 495, pos = [47.19756, 8.73437] },
+  { km = 4.697, kind = "stop", label = "Wilen bei Wollerau", uic = "8503295", pos = [47.19764, 8.73438] },
+  { km = 6.704, kind = "station", label = "Freienbach SOB", uic = "8503289", pos = [47.2041, 8.75923], ele = 415 },
+  { km = 8.187, kind = "station", label = "Pfäffikon SZ", uic = "8503209", pos = [47.20295, 8.77808], ele = 412 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.728, kmTo = 2.791, length = 63 },
+  { kind = "bridge", kmFrom = 3.037, kmTo = 3.051, length = 14 },
+  { kind = "bridge", kmFrom = 3.723, kmTo = 3.748, length = 26 },
+  { kind = "bridge", kmFrom = 6.218, kmTo = 6.245, length = 27 },
+  { kind = "bridge", kmFrom = 6.815, kmTo = 6.859, length = 44 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cd`_Hmh_t@qE`L}BlBmCp@oCSiCgBaBeDm@cEAsDh@uDlIyN|@sDRmEoDoZeA}`@dAqa@I_Fo@iEkI_Zo@sFRyFtBgLXwOhDqYa@gJeDyM", v = 70 },
+  { line = "caa_Hcwgt@_Ec`@yLcx@aMoq@gDeXkKki@y@sMB{I\\wGxAiK", v = 80 },
+  { line = "qrb_H_vot@zCyTjB}a@" },
+]
+posts = [[0, 47.19186, 8.68503], [1, 47.19514, 8.68797], [2, 47.19531, 8.70046], [3, 47.19702, 8.71292], [4, 47.19561, 8.72571], [5, 47.19855, 8.73816], [6, 47.20182, 8.75049], [7, 47.20493, 8.76287], [8, 47.20325, 8.77574]]
+
+[[connections]]
+km = 0
+station = "Samstagern"
+lines = [
+  { id = "670", ref = "670", name = "Wädenswil–Einsiedeln", km = 5.446 },
+]
+
+[[connections]]
+km = 8.187
+station = "Pfäffikon SZ"
+lines = [
+  { id = "720", ref = "720", km = 38.114 },
+]

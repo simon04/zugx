@@ -1,0 +1,63 @@
+id = "647"
+ref = "647"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 11.393
+length = 11.393
+speeds = [[0, 3.846, 110, 110], [3.846, 10.214, 125, 125], [10.214, 11.393, 80, 80]]
+curves = [[0.525, 1.2, 590], [1.925, 2.3, 890], [3.175, 3.85, 620], [5.825, 5.875, 2410], [6, 6.15, 1910], [6.25, 6.3, 2400], [7.125, 7.2, 2300], [7.9, 8.075, 1230], [8.875, 9.275, 750], [9.65, 10.4, 870], [10.525, 11.025, 300], [11.075, 11.275, 620]]
+points = [
+  { km = 0.276, kind = "station", label = "Hendschiken", uic = "8502211", pos = [47.38924, 8.20739], ele = 419 },
+  { km = 2.64, kind = "station", label = "Othmarsingen", uic = "8502105", pos = [47.40736, 8.21488], ele = 419 },
+  { km = 3.778, kind = "signal", label = "A**4", signal = "distant", dir = -1 },
+  { km = 4.027, kind = "signal", label = "S509", signal = "combined,speed_limit", dir = 1 },
+  { km = 4.141, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+  { km = 4.571, kind = "signal", label = "P507", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 5.08, kind = "signal", label = "S507", signal = "combined", dir = 1 },
+  { km = 5.571, kind = "signal", label = "P505", signal = "combined,speed_limit_distant", dir = -1 },
+  { km = 6.139, kind = "station", label = "Birr", uic = "8502247", pos = [47.43648, 8.21755], ele = 408 },
+  { km = 7.163, kind = "station", label = "Lupfig", uic = "8502237", pos = [47.44511, 8.21496], ele = 404 },
+  { km = 11.365, kind = "station", label = "Brugg", uic = "8500309", ele = 352, pos = [47.48083, 8.20875] },
+  { km = 11.393, kind = "stop", label = "Brugg AG", uic = "8500309", pos = [47.48087, 8.2094] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.069, kmTo = 1.109, length = 40 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "eif`Hkpbq@eYr\\kDtCaJbCaK_Aaj@sXwGgFqGyJ}`@yv@qE{F_EmCaEoAiEYkEZ", v = 110 },
+  { line = "o}k`He_eq@{xBj]ugBvZsw@x\\kIRyXwDgGUuJ|AcIpE", v = 125 },
+  { line = "}zv`Hqcbq@uQfQiCbAmCDsFgCiHkMcJcI", v = 80 },
+]
+posts = [[0, 47.38723, 8.21014], [1, 47.39493, 8.20401], [2, 47.40331, 8.20871], [3, 47.40966, 8.21803], [4, 47.41744, 8.2224], [5, 47.4263, 8.22013], [6, 47.43517, 8.21797], [7, 47.44402, 8.21561], [8, 47.45287, 8.21324], [9, 47.46132, 8.20871], [10, 47.47023, 8.2092], [11, 47.47813, 8.2062]]
+
+[[connections]]
+km = 2.64
+station = "Othmarsingen"
+lines = [
+  { id = "650", ref = "650", km = 11.204 },
+]
+
+[[connections]]
+km = 11.365
+station = "Brugg"
+lines = [
+  { id = "151", ref = "151", km = 7.99 },
+  { id = "640", ref = "640", km = 12.108 },
+  { id = "700", ref = "700", km = 49.841 },
+]
+
+[[connections]]
+km = 11.393
+station = "Brugg AG"
+lines = [
+  { id = "151", ref = "151", km = 7.963 },
+  { id = "640", ref = "640", km = 12.135 },
+  { id = "700", ref = "700", km = 49.869 },
+]

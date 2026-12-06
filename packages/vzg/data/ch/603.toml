@@ -1,0 +1,60 @@
+id = "603"
+ref = "603"
+operator = "RB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.964
+length = 6.964
+speeds = [[0, 0.117, "", ""], [0.117, 6.964, 18, 18]]
+curves = [[0.2, 0.5, 250], [0.55, 0.625, 740], [0.825, 1.15, 490], [1.275, 1.575, 220], [1.625, 2.525, 310], [2.65, 2.775, 480], [2.825, 2.9, 2260], [3.025, 3.25, 690], [3.7, 3.8, 1750], [4.75, 5.575, 250], [5.675, 5.775, 600], [5.825, 5.9, 760], [5.95, 6.35, 460], [6.4, 6.575, 410], [6.625, 6.85, 570]]
+points = [
+  { km = 0.015, kind = "station", label = "Vitznau", uic = "8505070", pos = [47.00964, 8.48299], ele = 1025 },
+  { km = 1.242, kind = "stop", label = "Mittlerschwanden", uic = "8505079", pos = [47.01926, 8.48258] },
+  { km = 2.131, kind = "stop", label = "Grubisbalm", uic = "8505071", pos = [47.02614, 8.48318], ele = 909 },
+  { km = 2.665, kind = "stop", label = "Freibergen", uic = "8505072", pos = [47.03005, 8.47973], ele = 1026 },
+  { km = 3.434, kind = "stop", label = "Romiti-Felsentor", pos = [47.03646, 8.47574], uic = "8505073", ele = 1195 },
+  { km = 4.51, kind = "station", label = "Rigi Kaltbad-First", uic = "8505074", pos = [47.04395, 8.46662], ele = 1440 },
+  { km = 5.074, kind = "stop", label = "Rigi Staffelhöhe", uic = "8505075", pos = [47.04823, 8.46449], ele = 1552 },
+  { km = 5.943, kind = "station", label = "Rigi Staffel", uic = "8505068", pos = [47.05344, 8.47417], ele = 1604 },
+  { km = 6.788, kind = "signal", signal = "catenary_mast,station", dir = 1 },
+  { km = 6.789, kind = "signal", signal = "catenary_mast,speed_limit,station", dir = -1 },
+  { km = 6.814, kind = "signal", signal = "catenary_mast,slope", dir = -1 },
+  { km = 6.835, kind = "signal", signal = "catenary_mast,workrules", dir = 1 },
+  { km = 6.836, kind = "signal", signal = "catenary_mast,workrules", dir = -1 },
+  { km = 6.844, kind = "stop", label = "Rigi Kulm", uic = "8505069", pos = [47.05521, 8.48456], ele = 1748 },
+  { km = 6.945, kind = "stop", label = "Rigi Kulm", uic = "8505069", pos = [47.05519, 8.48518] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.043, kmTo = 0.093, length = 50 },
+  { kind = "tunnel", kmFrom = 1.572, kmTo = 1.642, length = 69 },
+  { kind = "bridge", kmFrom = 1.642, kmTo = 1.73, length = 88 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ap|}Gyxwr@s@qA" },
+  { line = "uq|}Gk{wr@_A_B", tunnel = true },
+  { line = "us|}Gk~wr@[m@" },
+  { line = "qt|}Gy_xr@sEuH{BuAiBSmG~BiPzCoGhG}M|EsDWgDsD", v = 18 },
+  { line = "m~~}Ga{wr@eAwC", tunnel = true, v = 18 },
+  { line = "s`_~Gy_xr@yDiDoDDmGrGyIpBqGfJgJjI_TzEiDxAaYh[eU|[oU`ZaBtA{BXgCs@kByB{@iCe@_G{@{CuGwH_GcNoC_DgLsRa@aFh@yPeBsM@cGi@yHLwD", v = 18 },
+]
+posts = [[0, 47.00945, 8.48285], [1, 47.01731, 8.48387], [2, 47.02512, 8.48374], [3, 47.03312, 8.4785], [4, 47.04045, 8.47112], [5, 47.04764, 8.46399], [6, 47.05338, 8.47372]]
+
+[[connections]]
+km = 5.943
+station = "Rigi Staffel"
+lines = [
+  { id = "602", ref = "602", km = 7.656 },
+]
+
+[[connections]]
+km = 6.844
+station = "Rigi Kulm"
+lines = [
+  { id = "602", ref = "602", km = 8.468 },
+]

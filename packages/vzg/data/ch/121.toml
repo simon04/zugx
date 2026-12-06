@@ -1,0 +1,81 @@
+id = "121"
+ref = "121"
+operator = "MVR-mtgn"
+gauge = "800"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.851
+length = 2.851
+speeds = [[0, 0.242, 15, 15], [0.242, 0.642, 25, 25], [0.642, 0.704, 10, 10], [0.704, 2.771, 25, 25], [2.771, 2.851, 15, 15]]
+curves = [[0.1, 0.35, 370], [0.5, 0.7, 280], [0.75, 0.9, 660], [0.975, 1.125, 880], [1.175, 1.3, 980], [1.35, 1.6, 440], [1.65, 2.75, 260]]
+points = [
+  { km = 0, kind = "halt", label = "Vuarennes", uic = "8501381", ele = 442, pos = [46.43914, 6.91099] },
+  { km = 0.109, kind = "stop", label = "Montreux MVR", uic = "8501353", pos = [46.4362, 6.91096] },
+  { km = 0.109, kind = "station", label = "Montreux", uic = "8501300", ele = 395, pos = [46.43586, 6.91037] },
+  { km = 0.211, kind = "halt", label = "Montreux-Collège", uic = "8501380", ele = 426, pos = [46.43607, 6.91267] },
+  { km = 0.723, kind = "stop", label = "Montreux-Les Planches", uic = "8501360", pos = [46.43328, 6.91735], ele = 450 },
+  { km = 1.472, kind = "halt", label = "Collonge (funi)", uic = "8592618", ele = 461, pos = [46.42829, 6.92353] },
+  { km = 1.508, kind = "halt", label = "Territet (funi)", uic = "8530673", ele = 388, pos = [46.42677, 6.92345] },
+  { km = 1.807, kind = "stop", label = "Toveyre", uic = "8501361", pos = [46.42789, 6.92857], ele = 576 },
+  { km = 2.277, kind = "stop", label = "Valmont", uic = "8501362", pos = [46.42854, 6.92939], ele = 637 },
+  { km = 2.851, kind = "station", label = "Glion", uic = "8501370", pos = [46.43193, 6.92406], ele = 688 },
+  { km = 2.851, kind = "halt", label = "Glion-Alpes", uic = "8501230", ele = 707, pos = [46.43383, 6.92583] },
+  { km = 2.851, kind = "halt", label = "Glion (funi)", uic = "8530031", ele = 686, pos = [46.43193, 6.92377] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 0.204, length = 204 },
+  { kind = "tunnel", kmFrom = 0.242, kmTo = 0.631, length = 389, name = "Montreux" },
+  { kind = "bridge", kmFrom = 0.642, kmTo = 0.704, length = 62 },
+  { kind = "tunnel", kmFrom = 1.376, kmTo = 1.457, length = 81, name = "Tunnel du funiculaire" },
+  { kind = "bridge", kmFrom = 1.826, kmTo = 1.846, length = 20 },
+  { kind = "tunnel", kmFrom = 1.846, kmTo = 2.236, length = 390, name = "Valmont" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cwlzGsvdi@fDg@lCaE", tunnel = true, v = 15 },
+  { line = "mmlzG}}di@n@gA", v = 15 },
+  { line = "}klzGe`ei@n@cBzCsUx@cB", tunnel = true, v = 25 },
+  { line = "wclzGa}ei@NK", v = 25 },
+  { line = "gclzGm}ei@bBkA", v = 10 },
+  { line = "c`lzGy_fi@lDgCjHkKdFgMzAyG", v = 25 },
+  { line = "ggkzGoggi@~A{C", tunnel = true, v = 25 },
+  { line = "gdkzGklgi@x@iBfCiO", v = 25 },
+  { line = "e~jzG_`hi@BmA", tunnel = true, v = 25 },
+  { line = "a~jzGmbhi@L_B|@mB", v = 25 },
+  { line = "u{jzG{hhi@tAcB`@aBGsBe@qAiAq@{AVaAjBIvB", tunnel = true, v = 25 },
+  { line = "}`kzG}nhi@[pGsA|DeHjIeCdA_AlB", v = 25 },
+  { line = "yskzGmpgi@sAbD", v = 15 },
+]
+posts = [[0, 46.43714, 6.91066], [1, 46.43135, 6.91955], [2, 46.42709, 6.93056]]
+
+[[connections]]
+km = 0
+station = "Vuarennes"
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", km = 24.19 },
+]
+
+[[connections]]
+km = 1.508
+station = "Territet"
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", km = 25.934 },
+]
+
+[[connections]]
+km = 2.851
+station = "Glion"
+lines = [
+  { id = "122", ref = "122", km = 7.609 },
+]
+
+[[connections]]
+km = 2.851
+station = "Glion-Alpes"
+lines = [
+  { id = "122", ref = "122", km = 7.347 },
+]

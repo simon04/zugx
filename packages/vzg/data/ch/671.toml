@@ -1,0 +1,65 @@
+id = "671"
+ref = "671"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.182
+length = 4.182
+speeds = [[0, 0.13, "", ""], [0.13, 4.01, 100, 100], [4.01, 4.182, 40, 40]]
+curves = [[0.85, 1.225, 400], [1.45, 1.6, 1290], [1.75, 1.9, 1210], [1.975, 2.125, 980], [2.2, 2.5, 1340], [3.05, 3.225, 1640], [4, 4.075, 1230]]
+points = [
+  { km = 0.289, kind = "station", label = "Pfäffikon SZ", uic = "8503209", pos = [47.20295, 8.77808], ele = 412 },
+  { km = 0.994, kind = "signal", signal = "catenary_mast,electricity", dir = 1 },
+  { km = 1.041, kind = "signal", signal = "catenary_mast,electricity", dir = -1 },
+  { km = 1.351, kind = "signal", label = "F96", signal = "distant", dir = 1 },
+  { km = 1.356, kind = "signal", label = "E96", signal = "distant,main", dir = -1 },
+  { km = 1.883, kind = "signal", signal = "catenary_mast,station_distant", dir = 1 },
+  { km = 2.061, kind = "signal", label = "F96", signal = "main", dir = 1 },
+  { km = 2.071, kind = "signal", label = "E*96", signal = "distant", dir = -1 },
+  { km = 2.484, kind = "signal", label = "G703", signal = "main", dir = -1 },
+  { km = 2.646, kind = "stop", label = "Hurden", uic = "8503299", pos = [47.21413, 8.80075], ele = 411 },
+  { km = 2.896, kind = "signal", signal = "catenary_mast,electricity", dir = 1 },
+  { km = 2.99, kind = "signal", signal = "distant,speed_limit_distant,station_distant", dir = 1 },
+  { km = 3.152, kind = "signal", signal = "catenary_mast,electricity", dir = 1 },
+  { km = 3.153, kind = "signal", signal = "catenary_mast,electricity", dir = -1 },
+  { km = 3.235, kind = "signal", signal = "catenary_mast,electricity", dir = 1 },
+  { km = 3.236, kind = "signal", signal = "catenary_mast,electricity", dir = -1 },
+  { km = 3.491, kind = "signal", label = "G*703", signal = "distant,station_distant", dir = -1 },
+  { km = 3.528, kind = "signal", signal = "catenary_mast,electricity", dir = -1 },
+  { km = 3.692, kind = "signal", signal = "combined,speed_limit,speed_limit_distant,station", dir = 1 },
+  { km = 3.693, kind = "signal", signal = "station", dir = -1 },
+  { km = 4.182, kind = "station", label = "Rapperswil SG", uic = "8503110", ele = 409, pos = [47.22496, 8.81684] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.658, kmTo = 1.728, length = 71 },
+  { kind = "bridge", kmFrom = 3.362, kmTo = 3.465, length = 103 },
+  { kind = "bridge", kmFrom = 3.885, kmTo = 4.035, length = 149 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "amb_Hawpt@RuI" },
+  { line = "mlb_Hwaqt@dB_`AYmFyAmFaQqVgKuJcLgHwJ_KeEiGgXmg@ae@qm@", v = 100 },
+  { line = "qif_Hmixt@mEoI", v = 40 },
+]
+posts = [[0, 47.20353, 8.77441], [1, 47.20302, 8.7876], [2, 47.20996, 8.79564], [3, 47.21657, 8.8045], [4, 47.22339, 8.81311]]
+
+[[connections]]
+km = 0.289
+station = "Pfäffikon SZ"
+lines = [
+  { id = "672", ref = "672", name = "Pfäffikon SZ–Samstagern", km = 8.187 },
+  { id = "720", ref = "720", km = 38.114 },
+]
+
+[[connections]]
+km = 4.182
+station = "Rapperswil SG"
+lines = [
+  { id = "730", ref = "730", km = 0.155 },
+  { id = "735", ref = "735", km = 59.536 },
+]

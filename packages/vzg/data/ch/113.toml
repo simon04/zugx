@@ -1,0 +1,50 @@
+id = "113"
+ref = "113"
+operator = "MVR-cev"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.905
+length = 4.905
+speeds = [[0, 4.905, "", ""]]
+curves = [[0.1, 2.175, 300], [2.225, 2.925, 370], [2.975, 3.25, 400], [3.325, 3.75, 410], [3.825, 3.95, 660], [4, 4.3, 330], [4.35, 4.475, 450], [4.55, 4.8, 120]]
+points = [
+  { km = 0.057, kind = "station", label = "Blonay", uic = "8501281", pos = [46.46571, 6.89578], ele = 620 },
+  { km = 0.12, kind = "station", label = "Blonay BC", pos = [46.4652, 6.8962] },
+  { km = 0.545, kind = "stop", label = "Prélaz-sur-Blonay", uic = "8501282", pos = [46.46779, 6.89792], ele = 670 },
+  { km = 1.257, kind = "stop", label = "Tusinge", uic = "8501283", pos = [46.47389, 6.89617], ele = 727 },
+  { km = 1.691, kind = "stop", label = "Les Chevalleyres", uic = "8501284", pos = [46.47557, 6.89815], ele = 773 },
+  { km = 2.053, kind = "stop", label = "Bois-de-Chexbres", uic = "8530261", pos = [46.47333, 6.90142] },
+  { km = 2.055, kind = "halt", label = "Bois de Chexbres", uic = "8530261", ele = 800, pos = [46.47331, 6.90144] },
+  { km = 2.789, kind = "stop", label = "Fayaux", uic = "8501285", pos = [46.47009, 6.90766], ele = 970 },
+  { km = 3.379, kind = "stop", label = "Ondallaz-L'Alliaz", uic = "8501286", pos = [46.47323, 6.91385], ele = 1085 },
+  { km = 4.157, kind = "stop", label = "Lally", uic = "8501287", pos = [46.47948, 6.91405], ele = 1235 },
+  { km = 4.854, kind = "station", label = "Les Pléiades", uic = "8501288", pos = [46.48324, 6.90992], ele = 1348 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.485, kmTo = 0.5, length = 15 },
+  { kind = "bridge", kmFrom = 1.085, kmTo = 1.105, length = 20 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ulrzGuwai@zCyC|@qBSaD}AgAmG|BqE}BaIXgGhE}JAsGdDeGRkBkBOqBZiBtGgGzEwHtA}GvAkBfCcAhE{EbB{DhDsCd@oBSyD_FaI{AgIcG}JkFsP}H}BkJzAyIvEuHx@cFnEkKhBcAzAMnCpDxI" },
+]
+posts = [[0, 46.46619, 6.89547], [1, 46.47169, 6.89677], [2, 46.47344, 6.90075], [3, 46.47111, 6.91011], [4, 46.47815, 6.9145]]
+
+[[connections]]
+km = 0.057
+station = "Blonay"
+lines = [
+  { id = "112", ref = "112", km = 5.7 },
+]
+
+[[connections]]
+km = 0.12
+station = "Blonay BC"
+lines = [
+  { id = "112", ref = "112", km = 5.715 },
+]

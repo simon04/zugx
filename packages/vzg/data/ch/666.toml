@@ -1,0 +1,43 @@
+id = "666"
+ref = "666"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 8.893
+kmTo = 9.3
+length = 0.402
+speeds = [[8.893, 9.3, 75, 75]]
+curves = [[8.996, 9.071, 720]]
+points = [
+  { km = 8.893, kind = "station", label = "Arth-Goldau Rigibahn", uic = "8505063", ele = 510, pos = [47.0488, 8.54777] },
+  { km = 8.893, kind = "station", label = "Arth-Goldau", uic = "8505004", ele = 510, pos = [47.04913, 8.54965] },
+  { km = 9.001, kind = "signal", label = "D*4", signal = "distant", dir = 1 },
+  { km = 9.142, kind = "signal", label = "D4", signal = "main", dir = 1 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "aid~Ga|ds@~@uGr@yV", v = 75 },
+]
+posts = [[9, 47.04898, 8.55121]]
+
+[[connections]]
+km = 8.893
+station = "Arth-Goldau Rigibahn"
+lines = [
+  { id = "462", ref = "462", km = 8.854 },
+  { id = "602", ref = "602", km = 0.007 },
+  { id = "665", ref = "665", km = 15.706 },
+]
+
+[[connections]]
+km = 8.893
+station = "Arth-Goldau"
+lines = [
+  { id = "462", ref = "462", km = 8.885 },
+  { id = "602", ref = "602", km = 0 },
+  { id = "665", ref = "665", km = 15.706 },
+]

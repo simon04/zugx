@@ -1,0 +1,57 @@
+id = "722"
+ref = "722"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 9.098
+length = 9.098
+speeds = [[0, 1.144, 80, 80], [1.144, 2.398, 120, 120], [2.398, 9.098, 160, 160]]
+curves = [[0.1, 0.675, 440], [0.825, 1.25, 590], [1.325, 1.65, 990], [1.725, 2.025, 960]]
+points = [
+  { km = 0.041, kind = "signal", label = "N2", signal = "combined", dir = 1 },
+  { km = 0.488, kind = "signal", label = "P151", signal = "combined", dir = 1 },
+  { km = 0.917, kind = "signal", label = "A14", signal = "combined", dir = 1 },
+  { km = 2.572, kind = "halt", label = "Zürich Binz", uic = "8503051", ele = 421, pos = [47.36285, 8.51809] },
+  { km = 2.632, kind = "station", label = "Zürich Giesshübel", uic = "8503091", ele = 418, pos = [47.36261, 8.52201] },
+  { km = 3.14, kind = "station", label = "Zürich Saalsporthalle", uic = "8503087", ele = 420, pos = [47.35801, 8.52183] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.294, kmTo = 0.391, length = 97 },
+  { kind = "tunnel", kmFrom = 1.144, kmTo = 9.098, length = 7955 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cbe`H}v`s@gAvIHbL", v = 80 },
+  { line = "ade`Ha_`s@X|F", tunnel = true, v = 80 },
+  { line = "gce`Hcw_s@z@fE`BlD|LjMhE|BzGX", v = 80 },
+  { line = "ead`Hix~r@nPuBrXxBzYaC", tunnel = true, v = 120 },
+  { line = "e{a`Hg|~r@``AuJjq@gLp^mJpd@mQnmDeeB", tunnel = true, v = 160 },
+]
+posts = [[0, 47.38098, 8.52863], [1, 47.37699, 8.5187], [2, 47.36807, 8.51866], [3, 47.35913, 8.52015], [4, 47.35024, 8.5221], [5, 47.34145, 8.52488], [6, 47.33295, 8.5292], [7, 47.3246, 8.5341], [8, 47.31624, 8.53899], [9, 47.30788, 8.54388]]
+
+[[connections]]
+km = 2.572
+station = "Zürich Binz"
+lines = [
+  { id = "712", ref = "712", km = 16.392 },
+  { id = "713", ref = "713", km = 7.62 },
+]
+
+[[connections]]
+km = 2.632
+station = "Zürich Giesshübel"
+lines = [
+  { id = "713", ref = "713", km = 7.929 },
+]
+
+[[connections]]
+km = 3.14
+station = "Zürich Saalsporthalle"
+lines = [
+  { id = "712", ref = "712", km = 15.932 },
+]

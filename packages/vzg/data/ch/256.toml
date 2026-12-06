@@ -1,0 +1,30 @@
+id = "256"
+ref = "256"
+operator = "TPF"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 7.195
+length = 7.195
+speeds = [[0, 0.46, 60, 60], [0.46, 6.857, 100, 100], [6.857, 7.195, 60, 60]]
+curves = [[0.1, 0.5, 310], [3.175, 3.375, 780], [6.8, 7.075, 330]]
+points = [
+  { km = 2.958, kind = "station", label = "Sugiez", uic = "8504188", pos = [46.96416, 7.1193], ele = 434 },
+  { km = 6.857, kind = "signal", signal = "distant,main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.947, kmTo = 3.958, length = 12 },
+  { kind = "bridge", kmFrom = 5.027, kmTo = 5.038, length = 11 },
+  { kind = "bridge", kmFrom = 6.678, kmTo = 6.693, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ueo}G{cqj@qCcEuEkBeEPuDxB", v = 60 },
+  { line = "y|o}G_iqj@uiB`kB{VjTyaEhlA", v = 100 },
+  { line = "ebz}Ggzjj@gCzAuBjCuAlD{@vE", v = 60 },
+]
+posts = [[0, 46.94123, 7.13806], [1, 46.94892, 7.13484], [2, 46.95632, 7.12734], [3, 46.96377, 7.11997], [4, 46.97218, 7.11559], [5, 46.98086, 7.11217], [6, 46.98954, 7.10872], [7, 46.9981, 7.10487]]

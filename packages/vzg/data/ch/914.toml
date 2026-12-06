@@ -1,0 +1,26 @@
+id = "914"
+ref = "914"
+operator = "RhB"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.45
+length = 0.45
+speeds = [[0, 0.45, 60, 60]]
+curves = [[0.1, 0.325, 170]]
+points = [
+  { km = 0.376, kind = "signal", label = "G", signal = "distant,main", dir = 1 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 0.361, length = 361, name = "Sasslatsch II" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kel|Gs_q|@bB}EfCgCdDCrBzA", tunnel = true, v = 60 },
+  { line = "euk|Gahq|@fBnD", v = 60 },
+]
+posts = [[0, 46.76198, 10.0865]]

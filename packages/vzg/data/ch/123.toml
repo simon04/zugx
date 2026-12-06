@@ -1,0 +1,85 @@
+id = "123"
+ref = "123"
+operator = "TPC"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 13.813
+length = 13.813
+speeds = [[0, 1.154, "", ""], [1.154, 6.907, 35, 35], [6.907, 8.072, 30, 30], [8.072, 10.487, 35, 35], [10.487, 11.272, 30, 30], [11.272, 12.734, 35, 35], [12.734, 12.882, "", ""], [12.882, 13.693, 35, 35], [13.693, 13.813, "", ""]]
+curves = [[0.1, 0.65, 190], [0.7, 0.85, 380], [0.9, 1.825, 230], [1.875, 4.8, 200], [4.85, 5.375, 460], [5.425, 5.525, 1220], [5.575, 5.65, 800], [5.7, 6.375, 430], [6.575, 6.675, 490], [6.725, 7.025, 230], [7.075, 7.175, 210], [7.225, 7.625, 420], [7.725, 7.775, 930], [7.875, 8.225, 450], [8.275, 8.475, 490], [8.525, 8.725, 940], [8.775, 10.325, 350], [10.375, 10.575, 170], [10.625, 11.55, 320], [11.7, 11.95, 210], [12, 12.375, 630], [12.425, 12.55, 1010], [12.6, 13.025, 210], [13.075, 13.7, 180]]
+points = [
+  { km = 0, kind = "station", label = "Aigle", uic = "8501400", ele = 415, pos = [46.31684, 6.96377] },
+  { km = 0.016, kind = "stop", label = "Aigle TPC", uic = "8519338", pos = [46.31634, 6.9641] },
+  { km = 0.633, kind = "halt", label = "Aigle-Place-du-Marché", uic = "8517500", ele = 415, pos = [46.31784, 6.97109] },
+  { km = 0.984, kind = "station", label = "Aigle-Dépôt", uic = "8501484", ele = 430, pos = [46.31828, 6.97545] },
+  { km = 1.312, kind = "stop", label = "Aigle-Château", uic = "8501468", pos = [46.31683, 6.9789], ele = 440 },
+  { km = 1.413, kind = "halt", label = "Fontanney", uic = "8501485", ele = 548, pos = [46.31823, 6.98224] },
+  { km = 2.351, kind = "stop", label = "Aigle-Parc Aventure", uic = "8517484", pos = [46.31546, 6.98604], ele = 488 },
+  { km = 3.752, kind = "stop", label = "Verschiez", uic = "8501470", pos = [46.30811, 6.98344], ele = 565 },
+  { km = 8.001, kind = "stop", label = "Plambuit", uic = "8501471", pos = [46.32714, 7.02377], ele = 798 },
+  { km = 10.117, kind = "station", label = "Exergillod", uic = "8501472", ele = 863, pos = [46.337, 7.03829] },
+  { km = 12.753, kind = "stop", label = "Les Planches", uic = "8501473", pos = [46.35468, 7.05528] },
+  { km = 12.753, kind = "halt", label = "Les Planches (Aigle)", uic = "8501473", ele = 943, pos = [46.35467, 7.05543] },
+  { km = 13.804, kind = "station", label = "Le Sépey", uic = "8501474", pos = [46.36139, 7.05212], ele = 975 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 2.388, kmTo = 2.509, length = 121 },
+  { kind = "bridge", kmFrom = 5.733, kmTo = 5.762, length = 29 },
+  { kind = "bridge", kmFrom = 6.907, kmTo = 6.99, length = 83, name = "Pont du Vanel" },
+  { kind = "bridge", kmFrom = 7.878, kmTo = 7.894, length = 16 },
+  { kind = "bridge", kmFrom = 8.706, kmTo = 8.718, length = 12 },
+  { kind = "tunnel", kmFrom = 9.254, kmTo = 9.456, length = 202 },
+  { kind = "bridge", kmFrom = 9.465, kmTo = 9.506, length = 41 },
+  { kind = "bridge", kmFrom = 9.57, kmTo = 9.584, length = 14 },
+  { kind = "bridge", kmFrom = 12.779, kmTo = 12.882, length = 103 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_euyGedoi@fEeC^aB@}C}A}EcCeC[gAQiNr@aFyAqPz@}Gq@gE" },
+  { line = "aguyG{tqi@OoJ`AeGrA_BdEO`BoAn@qB?mGxCmEM{BiAcAcAPsBfCiBg@YuC`BuG", v = 35 },
+  { line = "{|tyGypsi@pAUjBfB", tunnel = true, v = 35 },
+  { line = "}vtyGgnsi@xEdChGg@lJdAlAjCRhH|@bAlDj@|A`F", v = 35 },
+  { line = "_osyG{pri@\\X", tunnel = true, v = 35 },
+  { line = "ansyGapri@`ADt@m@XoAK_BwD_DcBwEm@yDgE_HqHyBaEAuC`BaBeAOgBb@wEsBmF[}KjCcJPcPiCaQkC}JUaDy@oA{CSiEuC}DoJcCqIgK}P{CaKBiC", v = 35 },
+  { line = "ebvyGgrxi@AoA", tunnel = true, v = 35 },
+  { line = "gbvyGwtxi@Ok@", v = 35 },
+  { line = "wbvyGcvxi@iBoDeD_CgAgBk@yDyAcDc@yD_BuCa@wFaK{UoFuC", v = 30 },
+  { line = "mjwyGs{zi@aI_KaCwEsE{O{AcC", v = 35 },
+  { line = "abxyGkc|i@_AwA", tunnel = true, v = 35 },
+  { line = "adxyGcf|i@eGkMv@uR", v = 35 },
+  { line = "ojxyGeh}i@pDiM", tunnel = true, v = 35 },
+  { line = "}dxyGov}i@e@qCcBo@mHtF_HVkCjAgAIoD}EyC_V", v = 35 },
+  { line = "slyyG_p~i@mA_B_Dj@cBw@yAoBqAaFgAaA_Bc@kFf@_H_D", v = 30 },
+  { line = "erzyG{d_j@aBoA}GgBsKrAsBc@wB}A_AiAgB{GyEwH}DgEoIuR_CgB", v = 35 },
+  { line = "ur|yGe~`j@iGV" },
+  { line = "_{|yGm}`j@mC|AaA|JqE|EmEYeDoDq@oDq@aAiAGu@v@", v = 35 },
+  { line = "yz}yG_t`j@{AxG" },
+]
+posts = [[0, 46.31648, 6.96403], [1, 46.31679, 6.97509], [2, 46.31393, 6.98489], [3, 46.30996, 6.98528], [4, 46.30935, 6.98611], [5, 46.31359, 6.99311], [6, 46.31685, 7.00339], [7, 46.3218, 7.01389], [8, 46.32702, 7.02371], [9, 46.33297, 7.03313], [10, 46.33601, 7.03795], [11, 46.34187, 7.04538], [12, 46.34992, 7.04854], [13, 46.35668, 7.05431]]
+
+[[connections]]
+km = 0
+station = "Aigle"
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", km = 39.269 },
+  { id = "129", ref = "129", km = 0 },
+]
+
+[[connections]]
+km = 0.016
+station = "Aigle TPC"
+lines = [
+  { id = "129", ref = "129", km = 0.011 },
+]
+
+[[connections]]
+km = 12.753
+station = "Les Planches"
+lines = [
+  { id = "124", ref = "124", km = 8.573 },
+]

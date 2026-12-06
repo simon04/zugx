@@ -1,0 +1,49 @@
+id = "649"
+ref = "649"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.971
+length = 0.971
+speeds = [[0, 0.689, 150, 150], [0.689, 0.971, 140, 140]]
+curves = []
+points = [
+  { km = 0.748, kind = "signal", label = "J3", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 0.971, kind = "station", label = "Aarau", uic = "8502113", pos = [47.39146, 8.05131], ele = 383 },
+  { km = 0.971, kind = "station", label = "Aarau AVA", uic = "8502170", ele = 383, pos = [47.39085, 8.05251] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.111, kmTo = 0.689, length = 578 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "iof`Hefap@aAuG", v = 150 },
+  { line = "kqf`H{nap@iJ_l@", tunnel = true, v = 150 },
+  { line = "u|f`H{{bp@iD_U", v = 140 },
+]
+posts = [[0, 47.38821, 8.03955]]
+
+[[connections]]
+km = 0.971
+station = "Aarau"
+lines = [
+  { id = "151", ref = "151", km = 26.024 },
+  { id = "643", ref = "643", km = 0.073 },
+  { id = "644", ref = "644", km = 0 },
+  { id = "650", ref = "650", km = 24.961 },
+]
+
+[[connections]]
+km = 0.971
+station = "Aarau AVA"
+lines = [
+  { id = "151", ref = "151", km = 25.98 },
+  { id = "643", ref = "643", km = 0 },
+  { id = "644", ref = "644", km = 0 },
+  { id = "650", ref = "650", km = 24.916 },
+]

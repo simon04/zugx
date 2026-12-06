@@ -1,0 +1,84 @@
+id = "311"
+ref = "311"
+operator = "BOB"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 12.584
+length = 12.584
+speeds = [[0, 0.236, "", ""], [0.236, 0.806, 30, 30], [0.806, 1.831, 50, 50], [1.831, 1.925, "", ""], [1.925, 2.993, 30, 30], [2.993, 3.663, 50, 50], [3.663, 4.685, "", ""], [4.685, 8.155, 70, 70], [8.155, 8.613, 50, 50], [8.613, 9.023, 40, 40], [9.023, 9.371, "", ""], [9.371, 9.572, 50, 50], [9.572, 12.584, "", ""]]
+curves = [[0.1, 0.85, 530], [0.9, 1.45, 290], [1.5, 1.85, 930], [1.9, 2.5, 280], [2.55, 2.775, 440], [2.875, 3, 560], [3.125, 4.025, 490], [4.25, 4.75, 250], [4.875, 5.675, 310], [5.725, 6.025, 380], [6.225, 6.55, 720], [6.6, 6.775, 770], [6.85, 7.825, 490], [7.875, 8.25, 310], [8.3, 8.4, 840], [8.5, 9.175, 350], [9.3, 9.55, 380], [9.675, 10.025, 270], [10.325, 10.65, 480], [10.775, 11.075, 480], [11.125, 11.35, 700], [11.975, 12.35, 230]]
+points = [
+  { km = 0.087, kind = "station", label = "Lauterbrunnen", pos = [46.59836, 7.90804], uic = "8507384", ele = 797 },
+  { km = 4.138, kind = "station", label = "Zweilütschinen", uic = "8507389", pos = [46.63257, 7.89983] },
+  { km = 4.216, kind = "stop", label = "Zweilütschinen", uic = "8507389", pos = [46.63281, 7.8998] },
+  { km = 9.138, kind = "station", label = "Wilderswil", uic = "8507388", pos = [46.66562, 7.86928], ele = 584 },
+  { km = 10.181, kind = "stop", label = "Matten b. Interlaken", uic = "8510470", pos = [46.67396, 7.87263] },
+  { km = 12.271, kind = "signal", signal = "main", dir = -1 },
+  { km = 12.381, kind = "station", label = "Interlaken Ost", uic = "8507492", pos = [46.69045, 7.869], ele = 567 },
+  { km = 12.472, kind = "stop", label = "Interlaken Ost", uic = "8507492", pos = [46.6906, 7.86898] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.216, kmTo = 0.236, length = 20 },
+  { kind = "bridge", kmFrom = 2.13, kmTo = 2.156, length = 26 },
+  { kind = "bridge", kmFrom = 3.663, kmTo = 3.692, length = 29 },
+  { kind = "bridge", kmFrom = 4.36, kmTo = 4.393, length = 32 },
+  { kind = "bridge", kmFrom = 5.216, kmTo = 5.231, length = 15 },
+  { kind = "bridge", kmFrom = 6.683, kmTo = 6.701, length = 18 },
+  { kind = "bridge", kmFrom = 7.598, kmTo = 7.618, length = 20 },
+  { kind = "bridge", kmFrom = 8.069, kmTo = 8.083, length = 14 },
+  { kind = "bridge", kmFrom = 8.504, kmTo = 8.536, length = 32 },
+  { kind = "tunnel", kmFrom = 11.054, kmTo = 11.122, length = 68 },
+  { kind = "bridge", kmFrom = 11.866, kmTo = 11.885, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ibl{Gupgo@iGv@mCvA" },
+  { line = "aol{Gelgo@aBzB{B~@qLs@{HhB", v = 30 },
+  { line = "mmm{Gsdgo@eHzCoFVsAdBgBtF}ChC}InAwE|AiE{@", v = 50 },
+  { line = "}`o{Gglfo@yCeB" },
+  { line = "weo{Gmofo@kD[}InE{Cc@gEuBiJ`B{MmGgBU", v = 30 },
+  { line = "s~p{Gutfo@aMw@mQfEkCK", v = 50 },
+  { line = "ocr{Gqpfo@sB]}Ad@eFxHgQ`McAjCu@bKiAlCkBdB" },
+  { line = "_ms{Gi`eo@yLvFmCdDiA|FSfQiAtF}BtDcIbF{C|DmI|^{KxT{JpJ_LzEsHlAiBlBaF`JiG`D}FbFiDNaEaB", v = 70 },
+  { line = "gww{G_|_o@{HDsNwA", v = 50 },
+  { line = "wpx{Gq~_o@oCuBiEoAaBf@{E~D", v = 40 },
+  { line = "oey{Go}_o@gCC}L}G" },
+  { line = "uwy{Gqf`o@aDW{DtA", v = 50 },
+  { line = "sbz{Gsd`o@yHnC}Es@wAuAeQq[cFcE}OqB}C^{CdB" },
+  { line = "ej|{Gofao@kBpA", tunnel = true },
+  { line = "qm|{G}cao@gGvCei@pEiC~@kBtCe@nDrAhX" },
+]
+posts = [[0, 46.59765, 7.90811], [1, 46.60619, 7.90537], [2, 46.61421, 7.90297], [3, 46.62272, 7.90363], [4, 46.63109, 7.90111], [5, 46.6378, 7.89366], [6, 46.64246, 7.8836], [7, 46.64815, 7.87407], [8, 46.65599, 7.86844], [9, 46.66454, 7.86932], [10, 46.67287, 7.87087], [11, 46.6804, 7.87608], [12, 46.68913, 7.87359]]
+
+[[connections]]
+km = 0.087
+station = "Lauterbrunnen"
+lines = [
+  { id = "316", ref = "316", km = 17.82 },
+]
+
+[[connections]]
+km = 4.138
+station = "Zweilütschinen"
+lines = [
+  { id = "312", ref = "312", km = 10.984 },
+]
+
+[[connections]]
+km = 9.138
+station = "Wilderswil"
+lines = [
+  { id = "314", ref = "314", km = 0.015 },
+]
+
+[[connections]]
+km = 12.381
+station = "Interlaken Ost"
+lines = [
+  { id = "469", ref = "469", km = 0.09 },
+]

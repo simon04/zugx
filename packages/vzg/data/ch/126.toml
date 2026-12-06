@@ -1,0 +1,63 @@
+id = "126"
+ref = "126"
+operator = "TPC"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.875
+length = 4.875
+speeds = [[0, 0.023, "", ""], [0.023, 4.072, 25, 25], [4.072, 4.875, "", ""]]
+curves = [[0.1, 0.725, 330], [0.775, 1, 510], [1.05, 1.15, 850], [1.325, 1.95, 620], [2, 2.1, 560], [2.15, 2.4, 390], [2.45, 2.625, 280], [2.675, 3.15, 210], [3.2, 3.375, 460], [3.425, 3.525, 150], [3.575, 4.5, 250], [4.55, 4.75, 880]]
+points = [
+  { km = 0.047, kind = "station", label = "Aigle-Dépôt", uic = "8501484", pos = [46.31828, 6.97545], ele = 430 },
+  { km = 0.397, kind = "halt", label = "Aigle-Château", uic = "8501468", ele = 440, pos = [46.31683, 6.9789] },
+  { km = 0.638, kind = "stop", label = "Fontanney", uic = "8501485", pos = [46.31823, 6.98224], ele = 548 },
+  { km = 1.018, kind = "stop", label = "Pont-de-Drapel", uic = "8501179", pos = [46.31987, 6.98649], ele = 616 },
+  { km = 2.458, kind = "stop", label = "Rennaz", uic = "8501480", pos = [46.32734, 7.0008], ele = 918 },
+  { km = 3.003, kind = "stop", label = "La Roulaz", uic = "8501199", pos = [46.33135, 7.0015], ele = 1048 },
+  { km = 4.153, kind = "station", label = "Leysin-Village", uic = "8501481", pos = [46.33928, 7.00604], ele = 1269 },
+  { km = 4.43, kind = "stop", label = "Versmont", uic = "8501725", pos = [46.34155, 7.00703], ele = 1327 },
+  { km = 4.81, kind = "station", label = "Leysin-Feydey", uic = "8501482", pos = [46.34465, 7.00854], ele = 1398 },
+  { km = 4.875, kind = "station", label = "Leysin-Grand-Hôtel", uic = "8501483", ele = 1450, pos = [46.34561, 7.00674] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.9, kmTo = 0.955, length = 55 },
+  { kind = "bridge", kmFrom = 2.183, kmTo = 2.195, length = 12 },
+  { kind = "tunnel", kmFrom = 2.659, kmTo = 2.808, length = 148 },
+  { kind = "bridge", kmFrom = 3.012, kmTo = 3.064, length = 52 },
+  { kind = "bridge", kmFrom = 3.459, kmTo = 3.497, length = 38 },
+  { kind = "bridge", kmFrom = 4.072, kmTo = 4.084, length = 12 },
+  { kind = "bridge", kmFrom = 4.246, kmTo = 4.447, length = 201 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wpuyGwhqi@D{@" },
+  { line = "qpuyGsjqi@a@iBgC{B[cCXaErAwDvB{Py@iEeEaM", v = 25 },
+  { line = "qwuyG_hsi@OkC", tunnel = true, v = 25 },
+  { line = "axuyGklsi@mBiFyFoXyFkIoE_KgCkIk@eFgD}JcDuEyI}BmBRkBzB", v = 25 },
+  { line = "gswyGegvi@oBjByBi@", tunnel = true, v = 25 },
+  { line = "qzwyGcevi@sAyE}@aA{Il@gCm@", v = 25 },
+  { line = "gnxyG_nvi@]D", tunnel = true, v = 25 },
+  { line = "eoxyGymvi@yEh@mDnBeHiD}@uBFkHuAaGoAiBgCy@", v = 25 },
+  { line = "woyyGqhwi@mCaB_E{EaHp@gJ}BsGcF" },
+  { line = "cwzyG_|wi@o@O", tunnel = true },
+]
+posts = [[0, 46.31836, 6.975], [1, 46.31975, 6.98631], [2, 46.32445, 6.99717], [3, 46.33136, 7.00148], [4, 46.33805, 7.00543]]
+
+[[connections]]
+km = 0.047
+station = "Aigle-Dépôt"
+lines = [
+  { id = "123", ref = "123", km = 0.984 },
+]
+
+[[connections]]
+km = 0.638
+station = "Fontanney"
+lines = [
+  { id = "123", ref = "123", km = 1.413 },
+]

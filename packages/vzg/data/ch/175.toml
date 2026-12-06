@@ -1,0 +1,53 @@
+id = "175"
+ref = "175"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.441
+length = 2.441
+speeds = [[0, 0.91, 60, 60], [0.91, 1.274, "", ""], [1.274, 2.278, 40, 40], [2.278, 2.441, 60, 60]]
+curves = [[0.1, 0.375, 520], [0.95, 1.175, 1950], [1.25, 1.425, 1580], [1.475, 1.575, 1370], [1.625, 1.8, 640], [1.925, 2.225, 870]]
+points = [
+  { km = 0.134, kind = "signal", signal = "combined", dir = 1 },
+  { km = 0.2, kind = "signal", signal = "combined,speed_limit", dir = -1 },
+  { km = 1.233, kind = "station", label = "Prilly-Malley", uic = "8518452", ele = 430, pos = [46.52669, 6.60275] },
+  { km = 1.392, kind = "signal", label = "E283", signal = "combined,speed_limit_distant", dir = -1 },
+  { km = 1.497, kind = "signal", label = "D283", signal = "combined", dir = 1 },
+  { km = 1.645, kind = "signal", label = "C201", signal = "combined", dir = -1 },
+  { km = 1.808, kind = "halt", label = "Provence", uic = "8501208", ele = 427, pos = [46.52326, 6.60865] },
+  { km = 2.057, kind = "signal", label = "B201", signal = "combined", dir = 1 },
+  { km = 2.235, kind = "station", label = "Montelly", uic = "8501207", ele = 441, pos = [46.5219, 6.61331] },
+  { km = 2.277, kind = "signal", label = "L225", signal = "combined,speed_limit_distant", dir = 1 },
+  { km = 2.278, kind = "signal", signal = "combined,short_route", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.2, kmTo = 0.223, length = 23 },
+  { kind = "bridge", kmFrom = 0.91, kmTo = 1.274, length = 365 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kj_{G}}eg@hBuFrAePlLkj@", v = 60 },
+  { line = "_w~zGebhg@`I{X" },
+  { line = "}l~zGa|hg@vNyX~IsZxFoI", v = 40 },
+  { line = "kj}zG_|jg@`FiG", v = 60 },
+]
+posts = [[0, 46.53238, 6.58927], [1, 46.52894, 6.60126], [2, 46.52384, 6.61193]]
+
+[[connections]]
+km = 1.233
+station = "Prilly-Malley"
+lines = [
+  { id = "150", ref = "150", km = 2.583 },
+]
+
+[[connections]]
+km = 2.235
+station = "Montelly"
+lines = [
+  { id = "150", ref = "150", km = 1.589 },
+]

@@ -1,0 +1,87 @@
+id = "643"
+ref = "643"
+operator = "AVA"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.088
+length = 10.088
+speeds = [[0, 0.12, "", ""], [0.12, 0.441, 40, 40], [0.441, 10.088, "", ""]]
+curves = [[0.1, 0.275, 380], [0.325, 0.525, 420], [0.775, 0.825, 2530], [0.95, 1.25, 1320], [1.8, 2.075, 760], [2.3, 2.4, 600], [2.45, 2.625, 250], [2.725, 3.425, 430], [3.725, 4.125, 320], [4.175, 4.3, 490], [4.35, 4.45, 470], [4.55, 4.7, 1360], [4.8, 4.9, 1070], [4.975, 5.1, 860], [5.15, 5.225, 1260], [5.6, 5.7, 1400], [5.925, 6.35, 400], [6.4, 6.5, 460], [6.55, 6.825, 580], [6.875, 7, 1030], [7.075, 7.25, 1010], [7.475, 7.575, 1500], [7.65, 7.875, 1010], [8.2, 8.275, 1940], [8.65, 8.775, 480], [8.825, 9, 340], [9.05, 9.825, 1300], [9.9, 9.975, 980]]
+points = [
+  { km = 0, kind = "station", label = "Aarau AVA", uic = "8502113", pos = [47.39085, 8.05251], ele = 383 },
+  { km = 0.073, kind = "station", label = "Aarau", uic = "8502113", ele = 383, pos = [47.39146, 8.05131] },
+  { km = 0.951, kind = "stop", label = "Binzenhof", uic = "8502191", pos = [47.3833, 8.05054], ele = 411 },
+  { km = 1.788, kind = "station", label = "Distelberg", uic = "8502192", ele = 435, pos = [47.37581, 8.04932] },
+  { km = 2.312, kind = "signal", label = "A*", signal = "catenary_mast,distant", dir = 1 },
+  { km = 2.569, kind = "signal", label = "A", signal = "catenary_mast,main", dir = 1 },
+  { km = 2.603, kind = "signal", label = "B", signal = "catenary_mast,main", dir = -1 },
+  { km = 2.693, kind = "station", label = "Unterentfelden Post", uic = "8502196", pos = [47.36869, 8.04454], ele = 414 },
+  { km = 2.77, kind = "signal", label = "C", signal = "catenary_mast,main", dir = 1 },
+  { km = 2.874, kind = "signal", label = "D", signal = "catenary_mast,main", dir = -1 },
+  { km = 3.063, kind = "signal", label = "D*", signal = "catenary_mast,distant", dir = -1 },
+  { km = 3.143, kind = "stop", label = "Unterentfelden Oberdorf", uic = "8502182", pos = [47.36477, 8.04204], ele = 414 },
+  { km = 3.774, kind = "station", label = "Oberentfelden Uerkenbrücke", uic = "8502181", ele = 412, pos = [47.361, 8.0458] },
+  { km = 4.288, kind = "halt", label = "Oberentfelden", uic = "8502102", ele = 415, pos = [47.35647, 8.04839] },
+  { km = 4.354, kind = "stop", label = "Oberentfelden Engelplatz", uic = "8502194", pos = [47.35605, 8.04653], ele = 413 },
+  { km = 5.806, kind = "stop", label = "Muhen Nord", uic = "8502180", pos = [47.34361, 8.05259], ele = 425 },
+  { km = 6.371, kind = "station", label = "Muhen", uic = "8502195", pos = [47.33884, 8.05323], ele = 427 },
+  { km = 6.859, kind = "stop", label = "Mittelmuhen", uic = "8502179", pos = [47.33447, 8.0543], ele = 428 },
+  { km = 7.445, kind = "station", label = "Obermuhen", uic = "8502178", pos = [47.32929, 8.05448], ele = 435 },
+  { km = 8.494, kind = "station", label = "Hirschthal", uic = "8502197", pos = [47.31997, 8.0528], ele = 444 },
+  { km = 9.527, kind = "stop", label = "Schöftland Nordweg", uic = "8502177", pos = [47.31091, 8.05121], ele = 457 },
+  { km = 10.088, kind = "station", label = "Schöftland", uic = "8502199", pos = [47.30551, 8.04997], ele = 456 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.179, kmTo = 0.441, length = 261, name = "Stadttunnel" },
+  { kind = "bridge", kmFrom = 3.61, kmTo = 3.626, length = 16 },
+  { kind = "bridge", kmFrom = 3.839, kmTo = 3.869, length = 30 },
+  { kind = "bridge", kmFrom = 5.296, kmTo = 5.366, length = 70 },
+  { kind = "bridge", kmFrom = 6.779, kmTo = 6.796, length = 17 },
+  { kind = "bridge", kmFrom = 6.977, kmTo = 7.005, length = 28 },
+  { kind = "bridge", kmFrom = 7.786, kmTo = 7.816, length = 29 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "k`g`Hsxcp@x@fEp@`A" },
+  { line = "_}f`Hipcp@nAfB", v = 40 },
+  { line = "ozf`Hamcp@tLlF", tunnel = true, v = 40 },
+  { line = "ylf`Hsecp@hd@mEji@tHdFdChMlLhGvIdB`@hJK|EjApGfDbEfIfBhAhBmAvOoZpAeApI~@zIwBtFj@nLaCvgAsf@`NvB`GyBlIq@bGoBxHBrLoAtQb@hM]xYnGbWdDtJgAzNdFjIvArLa@zCvBxJbAbFxA" },
+]
+posts = [[0, 47.39094, 8.05274], [1, 47.38282, 8.05066], [2, 47.37399, 8.04858], [3, 47.366, 8.04366], [4, 47.35914, 8.04617], [5, 47.35049, 8.04889], [6, 47.34206, 8.05346], [7, 47.33326, 8.05437], [8, 47.32433, 8.0541], [9, 47.3155, 8.05252], [10, 47.30676, 8.05032]]
+
+[[connections]]
+km = 0
+station = "Aarau AVA"
+lines = [
+  { id = "151", ref = "151", km = 25.98 },
+  { id = "644", ref = "644", km = 0 },
+  { id = "650", ref = "650", km = 24.916 },
+]
+
+[[connections]]
+km = 0.073
+station = "Aarau"
+lines = [
+  { id = "151", ref = "151", km = 26.024 },
+  { id = "644", ref = "644", km = 0 },
+  { id = "650", ref = "650", km = 24.961 },
+]
+
+[[connections]]
+km = 4.288
+station = "Oberentfelden"
+lines = [
+  { id = "504", ref = "504", km = 3.085 },
+]
+
+[[connections]]
+km = 4.354
+station = "Oberentfelden Engelplatz"
+lines = [
+  { id = "504", ref = "504", km = 3.222 },
+]

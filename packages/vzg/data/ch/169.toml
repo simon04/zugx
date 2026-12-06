@@ -1,0 +1,39 @@
+id = "169"
+ref = "169"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.545
+length = 2.545
+speeds = [[0, 2.545, 90, 90]]
+curves = [[0.175, 0.25, 2470], [0.55, 1.025, 590], [1.15, 1.5, 780], [1.575, 1.9, 640], [2.1, 2.275, 830], [2.325, 2.425, 650]]
+points = [
+  { km = 0.411, kind = "station", label = "Bussigny", uic = "8501117", ele = 407, pos = [46.54765, 6.55185] },
+  { km = 1.333, kind = "signal", signal = "combined", dir = 1 },
+  { km = 1.503, kind = "signal", signal = "combined", dir = -1 },
+  { km = 2.12, kind = "signal", signal = "combined,speed_limit", dir = 1 },
+  { km = 2.282, kind = "signal", signal = "combined", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.105, kmTo = 1.175, length = 70 },
+  { kind = "bridge", kmFrom = 1.531, kmTo = 1.591, length = 60 },
+  { kind = "bridge", kmFrom = 1.892, kmTo = 2.117, length = 224 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "avb{Gsw}f@pSag@`DkFjIiFdQ_ClH|ApHfDbDdClC~D|JlTjHjJjDjH", v = 90 },
+]
+posts = [[0, 46.54961, 6.5473], [1, 46.54337, 6.55621], [2, 46.53548, 6.55213]]
+
+[[connections]]
+km = 0.411
+station = "Bussigny"
+lines = [
+  { id = "151", ref = "151", km = 196.547 },
+  { id = "200", ref = "200", km = 1.344 },
+]

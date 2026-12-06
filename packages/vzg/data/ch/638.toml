@@ -1,0 +1,29 @@
+id = "638"
+ref = "638"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.332
+length = 2.332
+speeds = [[0, 2.301, 40, 40], [2.301, 2.332, "", ""]]
+curves = [[0.1, 0.175, 1330], [0.375, 1.425, 360], [1.5, 2.225, 410]]
+points = [
+  { km = 0.467, kind = "station", label = "Balerna", uic = "8505306", pos = [45.84676, 9.00511] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.325, kmTo = 0.943, length = 618 },
+  { kind = "bridge", kmFrom = 1.064, kmTo = 1.082, length = 18 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "e|yvGcy|u@d@iHtB}N", v = 40 },
+  { line = "iwyvGkr}u@~AiKlAmDjBsCnGiD`FI", tunnel = true, v = 40 },
+  { line = "}~xvGkn~u@~GnAdEzEvAnF~BjWdBnFrBbD~CfC~DlAfE?xDuA", v = 40 },
+  { line = "ckwvGot|u@l@m@" },
+]
+posts = [[0, 45.84915, 9.00002], [1, 45.84396, 9.00848], [2, 45.8388, 8.99909]]

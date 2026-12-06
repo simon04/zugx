@@ -1,0 +1,58 @@
+id = "761"
+ref = "761"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 12.428
+length = 12.428
+speeds = [[0, 0.636, 60, 60], [0.636, 4.205, 100, 100], [4.205, 4.777, 80, 80], [4.777, 5.621, 90, 90], [5.621, 6.503, 70, 70], [6.503, 12.047, 90, 90], [12.047, 12.428, 40, 40]]
+curves = [[0.125, 0.175, 2270], [0.525, 0.95, 580], [1.975, 2.5, 1350], [3.45, 3.775, 770], [4.025, 4.475, 580], [4.575, 4.65, 1840], [4.8, 5.025, 590], [5.275, 5.475, 830], [5.55, 6, 330], [6.05, 6.5, 430], [6.85, 7.125, 660], [7.375, 7.65, 1030], [7.725, 7.825, 1630], [11.3, 11.725, 1420], [11.925, 12.075, 1450]]
+points = [
+  { km = 0.281, kind = "station", label = "Oberglatt", uic = "8503312", ele = 430, pos = [47.47042, 8.51054] },
+  { km = 0.306, kind = "stop", label = "Oberglatt ZH", uic = "8503312", pos = [47.47048, 8.51004] },
+  { km = 2.203, kind = "stop", label = "Niederhasli", uic = "8503314", pos = [47.47837, 8.48851], ele = 424 },
+  { km = 4.569, kind = "station", label = "Dielsdorf", uic = "8503315", pos = [47.48241, 8.45937], ele = 429 },
+  { km = 5.882, kind = "stop", label = "Steinmaur", uic = "8503316", pos = [47.49005, 8.44721], ele = 451 },
+  { km = 8.752, kind = "stop", label = "Schöfflisdorf-Oberweningen", uic = "8503317", pos = [47.49789, 8.41211], ele = 461 },
+  { km = 11.261, kind = "stop", label = "Niederweningen Dorf", uic = "8503318", pos = [47.5062, 8.38004], ele = 444 },
+  { km = 12.302, kind = "station", label = "Niederweningen", uic = "8503319", pos = [47.51135, 8.36942], ele = 444 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.675, kmTo = 0.701, length = 26 },
+  { kind = "bridge", kmFrom = 2.298, kmTo = 2.308, length = 11 },
+  { kind = "bridge", kmFrom = 4.252, kmTo = 4.284, length = 32 },
+  { kind = "bridge", kmFrom = 5.511, kmTo = 5.536, length = 25 },
+  { kind = "bridge", kmFrom = 5.824, kmTo = 5.846, length = 21 },
+  { kind = "bridge", kmFrom = 11.45, kmTo = 11.465, length = 15 },
+  { kind = "bridge", kmFrom = 11.958, kmTo = 11.97, length = 12 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wbv`Hyo}r@w]~Y", v = 60 },
+  { line = "oaw`Hyt|r@{CrFyBhImStrAiB|Ok@dVbChzAcA~LsEzXqBpH", v = 100 },
+  { line = "okx`Hizsr@oFrIyQ|N", v = 80 },
+  { line = "yey`Hw_sr@cFfFeMh[gJlM", v = 90 },
+  { line = "kfz`Hwmqr@oBjE}@dG?hGdBdOPlGk@lIcChI", v = 70 },
+  { line = "qmz`Hoior@qKjX_BhGcEjk@{EpUafAxpGuFfS{MjX", v = 90 },
+  { line = "wg~`Hmebr@cK`Y", v = 40 },
+]
+posts = [[0, 47.46812, 8.51213], [1, 47.47473, 8.50375], [2, 47.47778, 8.49123], [3, 47.4781, 8.47806], [4, 47.47895, 8.46506], [5, 47.4855, 8.4565], [6, 47.48987, 8.44574], [7, 47.49284, 8.43399], [8, 47.49542, 8.42133], [9, 47.49864, 8.4089], [10, 47.50186, 8.39647], [11, 47.50509, 8.38404], [12, 47.50963, 8.37274]]
+
+[[connections]]
+km = 0.281
+station = "Oberglatt"
+lines = [
+  { id = "760", ref = "760", km = 6.844 },
+]
+
+[[connections]]
+km = 0.306
+station = "Oberglatt ZH"
+lines = [
+  { id = "760", ref = "760", km = 6.82 },
+]

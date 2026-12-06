@@ -1,0 +1,37 @@
+id = "605"
+ref = "605"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 26.5
+kmTo = 30.55
+length = 3.556
+speeds = [[26.5, 26.615, 100, 100], [26.615, 28.679, 130, 130], [28.679, 30.46, 125, 125], [30.46, 30.55, 80, 80]]
+curves = [[26.642, 26.87, 630]]
+points = [
+  { km = 26.5, kind = "halt", label = "Sisikon", uic = "8505111", ele = 446, pos = [46.94926, 8.62073] },
+  { km = 30.493, kind = "signal", label = "GRUO 883P", signal = "train_protection", dir = 1 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 26.615, kmTo = 30.46, length = 3376, name = "Stutzeck-Axenberg" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "iqp}Ggwrs@dDgB", v = 100 },
+  { line = "clp}Gozrs@hHaC~zAyE", tunnel = true, v = 130 },
+  { line = "yfm}Gkess@vvAoE", tunnel = true, v = 125 },
+  { line = "aoj}G{kss@lCM", v = 80 },
+]
+posts = [[27, 46.94441, 8.62213], [28, 46.93653, 8.62271], [29, 46.92864, 8.62329], [30, 46.92075, 8.62388]]
+
+[[connections]]
+km = 26.5
+station = "Sisikon"
+lines = [
+  { id = "600", ref = "600", km = 12.851 },
+  { id = "604", ref = "604", km = 0 },
+]

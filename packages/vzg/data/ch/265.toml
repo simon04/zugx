@@ -1,0 +1,39 @@
+id = "265"
+ref = "265"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.368
+length = 1.368
+speeds = [[0, 0.493, 60, 60], [0.493, 1.368, 40, 40]]
+curves = [[0.15, 0.35, 740], [0.875, 1.05, 1160]]
+points = [
+  { km = 1.188, kind = "signal", label = "E193", signal = "combined", dir = -1 },
+  { km = 96.25, kind = "halt", label = "Biel Mett/Bienne Mâche", uic = "8504419", ele = 443, pos = [47.14473, 7.27249], measured = true },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 0.058, length = 58 },
+  { kind = "bridge", kmFrom = 1.119, kmTo = 1.146, length = 27 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "c}u~G{iik@qA{A", tunnel = true, v = 60 },
+  { line = "u_v~Gwlik@{GwIgFyN", v = 60 },
+  { line = "yov~Gigjk@cMa_@oNeX", v = 40 },
+]
+posts = [[0, 47.13954, 7.2619], [1, 47.14505, 7.27218]]
+
+[[connections]]
+km = 96.25
+station = "Biel Mett/Bienne Mâche"
+lines = [
+  { id = "151", ref = "151", km = 96.25 },
+  { id = "226", ref = "226", km = 95.878 },
+  { id = "410", ref = "410", km = 96.232 },
+  { id = "415", ref = "415", km = 96.25 },
+]

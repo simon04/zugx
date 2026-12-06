@@ -1,0 +1,67 @@
+id = "473"
+ref = "473"
+operator = "PB"
+gauge = "800"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.282
+length = 4.282
+speeds = [[0, 2.132, 15, 15], [2.132, 2.22, "", ""], [2.22, 4.257, 15, 15], [4.257, 4.282, "", ""]]
+curves = [[0.2, 0.275, 1150], [0.375, 1.525, 300], [1.575, 2.15, 180], [2.25, 2.35, 390], [2.4, 2.525, 1760], [2.8, 3.1, 350], [3.225, 3.475, 380], [3.525, 3.8, 160], [3.85, 4.125, 130]]
+points = [
+  { km = 0, kind = "station", label = "Alpnachstad", uic = "8508317", ele = 436, pos = [46.95506, 8.27777] },
+  { km = 0.014, kind = "station", label = "Alpnachstad PB", uic = "8508458", pos = [46.95545, 8.27719], ele = 436 },
+  { km = 2.177, kind = "stop", label = "Ämsigen", uic = "8508449", pos = [46.9704, 8.27138] },
+  { km = 4.271, kind = "station", label = "Pilatus Kulm", uic = "8508456", pos = [46.97926, 8.25564], ele = 2132 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.487, kmTo = 0.502, length = 15 },
+  { kind = "bridge", kmFrom = 1.227, kmTo = 1.257, length = 30 },
+  { kind = "bridge", kmFrom = 1.313, kmTo = 1.326, length = 13 },
+  { kind = "tunnel", kmFrom = 1.66, kmTo = 1.763, length = 103, name = "Oberer Spycher" },
+  { kind = "bridge", kmFrom = 1.875, kmTo = 2.022, length = 147 },
+  { kind = "bridge", kmFrom = 2.132, kmTo = 2.142, length = 11 },
+  { kind = "bridge", kmFrom = 2.209, kmTo = 2.22, length = 11 },
+  { kind = "bridge", kmFrom = 3, kmTo = 3.012, length = 13 },
+  { kind = "tunnel", kmFrom = 3.626, kmTo = 3.746, length = 120, name = "Rosegg" },
+  { kind = "tunnel", kmFrom = 3.803, kmTo = 3.859, length = 56, name = "Eselwand" },
+  { kind = "tunnel", kmFrom = 3.949, kmTo = 4.032, length = 83, name = "Fleimen" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_~q}Gmroq@iC}@oQ_A_Dp@wDMuChC_AH{Fm@wGkBuB~AeAdJ", v = 15 },
+  { line = "w|s}Gggoq@aAdA", tunnel = true, v = 15 },
+  { line = "y~s}Gaeoq@sABkDsAoD}E", v = 15 },
+  { line = "ilt}Gonoq@eAiA", tunnel = true, v = 15 },
+  { line = "ont}Gypoq@c@I", v = 15 },
+  { line = "sot}Gcqoq@sAX_AhB", tunnel = true, v = 15 },
+  { line = "gtt}G_moq@QbG_FzJMdE", v = 15 },
+  { line = "g|t}Gyrnq@NdF" },
+  { line = "w{t}Gsknq@J~Hk@jCgDzc@oBvGoA~@sNhB{C`CyHL{@d@", v = 15 },
+  { line = "ehv}Gsdlq@{@lCVjC", tunnel = true, v = 15 },
+  { line = "iiv}Gy{kq@v@zB", v = 15 },
+  { line = "qgv}G}wkq@v@xB", tunnel = true, v = 15 },
+  { line = "yev}Gctkq@z@vE", v = 15 },
+  { line = "}cv}Gkmkq@KlAeAxA", tunnel = true, v = 15 },
+  { line = "ofv}Gchkq@wANmHmB", v = 15 },
+  { line = "urv}Gakkq@i@Y", tunnel = true },
+]
+posts = [[0, 46.95536, 8.27703], [1, 46.96406, 8.27744], [2, 46.97006, 8.27351], [3, 46.97204, 8.26106], [4, 46.97697, 8.25515]]
+
+[[connections]]
+km = 0
+station = "Alpnachstad"
+lines = [
+  { id = "470", ref = "470", km = 32.096 },
+]
+
+[[connections]]
+km = 0.014
+station = "Alpnachstad PB"
+lines = [
+  { id = "470", ref = "470", km = 32.156 },
+]

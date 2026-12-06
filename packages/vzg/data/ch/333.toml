@@ -1,0 +1,28 @@
+id = "333"
+ref = "333"
+operator = "BLS"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.596
+length = 1.596
+speeds = [[0, 1.08, 250, 250], [1.08, 1.596, 120, 120]]
+curves = [[0.375, 0.45, 2620], [1.1, 1.25, 1610]]
+points = [
+  { km = 1.37, kind = "signal", label = "F614**", signal = "distant", dir = 1 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 1.08, length = 1080, name = "Lötschberg-Basistunnel" },
+  { kind = "tunnel", kmFrom = 1.38, kmTo = 1.596, length = 216, name = "Widitunnel" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "esf{Giatm@qx@_[", tunnel = true, v = 250 },
+  { line = "wlh{Gi}tm@oOcD", v = 120 },
+  { line = "g}h{Gmbum@_K{A", tunnel = true, v = 120 },
+]
+posts = [[0, 46.56963, 7.64453], [1, 46.57815, 7.6487]]

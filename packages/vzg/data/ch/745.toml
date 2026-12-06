@@ -1,0 +1,91 @@
+id = "745"
+ref = "745"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 11.832
+length = 11.832
+speeds = [[0, 3.793, 80, 80], [3.793, 11.832, 120, 120]]
+curves = [[0.1, 0.15, 2290], [0.225, 0.275, 2930], [0.475, 0.75, 990], [0.825, 1.025, 580], [1.1, 1.175, 1520], [1.25, 1.35, 1670], [1.4, 1.525, 1010], [1.575, 1.675, 1270], [1.95, 2.975, 720], [3.025, 4.525, 660], [7.4, 8.475, 2030], [8.925, 9.575, 1420], [9.85, 10.075, 2170], [10.225, 11.15, 890], [11.225, 11.475, 900]]
+points = [
+  { km = 0, kind = "station", label = "Zürich Hardbrücke", uic = "8503020", pos = [47.38516, 8.51739], ele = 415 },
+  { km = 0.153, kind = "signal", label = "B3", signal = "combined,speed_limit,speed_limit_distant,station_distant", dir = 1 },
+  { km = 0.446, kind = "signal", signal = "station", dir = 1 },
+  { km = 0.448, kind = "signal", signal = "combined,speed_limit,speed_limit_distant,station", dir = -1 },
+  { km = 0.598, kind = "signal", signal = "combined,speed_limit,speed_limit_distant,station", dir = 1 },
+  { km = 0.642, kind = "signal", label = "W21", signal = "combined,speed_limit,speed_limit_distant,station_distant", dir = -1 },
+  { km = 0.925, kind = "signal", label = "Y11", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 0.94, kind = "signal", label = "U", signal = "combined,speed_limit", dir = -1 },
+  { km = 1.185, kind = "signal", label = "A2", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 1.187, kind = "signal", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 1.473, kind = "signal", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 1.782, kind = "stop", label = "Zürich Hauptbahnhof (Museumstrasse)", uic = "8515163", pos = [47.37874, 8.539] },
+  { km = 1.834, kind = "station", label = "Zürich Hauptbahnhof", uic = "8503000", ele = 408, pos = [47.3781, 8.53936] },
+  { km = 2.25, kind = "station", label = "Central Polybahn", uic = "8503499", ele = 411, pos = [47.37652, 8.54417] },
+  { km = 2.351, kind = "station", label = "Polyterrasse ETH", uic = "8503500", ele = 449, pos = [47.37683, 8.54632] },
+  { km = 3.51, kind = "station", label = "Zürich Stadelhofen", uic = "8503003", pos = [47.36656, 8.54839], ele = 411 },
+  { km = 4.605, kind = "station", label = "Römerhof", uic = "8519525", ele = 445, pos = [47.36844, 8.56087] },
+  { km = 5.042, kind = "halt", label = "Titlisstrasse", uic = "8591394", ele = 484, pos = [47.3711, 8.56516] },
+  { km = 5.396, kind = "halt", label = "Waldhaus Dolder", uic = "8591421", ele = 543, pos = [47.37326, 8.56862] },
+  { km = 8.646, kind = "signal", signal = "combined", dir = 1 },
+  { km = 8.677, kind = "signal", signal = "combined,speed_limit", dir = -1 },
+  { km = 8.85, kind = "station", label = "Stettbach", uic = "8503147", pos = [47.39715, 8.59611], ele = 450 },
+  { km = 9, kind = "signal", label = "1G", signal = "minor", dir = 1 },
+  { km = 9, kind = "signal", label = "C1", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 9.044, kind = "signal", label = "D31", signal = "combined,speed_limit_distant", dir = -1 },
+  { km = 9.458, kind = "signal", signal = "combined,speed_limit", dir = 1 },
+  { km = 9.709, kind = "signal", label = "F61", signal = "combined,speed_limit", dir = -1 },
+  { km = 10.131, kind = "signal", signal = "catenary_mast,speed_limit", dir = 1 },
+  { km = 10.162, kind = "signal", signal = "combined,speed_limit_distant", dir = -1 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 1.239, kmTo = 2.109, length = 869 },
+  { kind = "tunnel", kmFrom = 2.109, kmTo = 3.257, length = 1149, name = "Hirschengrabentunnel" },
+  { kind = "tunnel", kmFrom = 3.257, kmTo = 3.383, length = 126 },
+  { kind = "tunnel", kmFrom = 3.682, kmTo = 8.963, length = 5282, name = "Zürichbergtunnel" },
+  { kind = "bridge", kmFrom = 9.432, kmTo = 10.366, length = 934 },
+  { kind = "tunnel", kmFrom = 10.421, kmTo = 10.615, length = 195 },
+  { kind = "bridge", kmFrom = 10.678, kmTo = 10.689, length = 11 },
+  { kind = "bridge", kmFrom = 10.743, kmTo = 11.306, length = 564 },
+  { kind = "bridge", kmFrom = 11.554, kmTo = 11.57, length = 16 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{{e`H{p~r@|I}h@tJiYxD{W", v = 80 },
+  { line = "m_e`H_nas@hC}QzBgJ|Fe]vEoPhC{E`HwF`HwBvGU|MxCfDUtEkB", tunnel = true, v = 80 },
+  { line = "onb`Hends@fDmDrCwH", v = 80 },
+  { line = "sdb`Hk}ds@zAyJ", tunnel = true, v = 80 },
+  { line = "wab`Heies@f@mMUcHwBiN}C_JouBiqDuN_QwOeLwKyEu^yK", tunnel = true, v = 120 },
+  { line = "gmh`He`ns@kNyImHiJiN}\\eMia@", v = 120 },
+  { line = "qcj`Hqvps@yEsK", tunnel = true, v = 120 },
+  { line = "kjj`Hecqs@uEiGsF}DaFaBqP}ByVyM", v = 120 },
+]
+posts = [[0, 47.3851, 8.51742], [1, 47.38122, 8.5293], [2, 47.37805, 8.54171], [3, 47.37094, 8.5475], [4, 47.36537, 8.55475], [5, 47.3704, 8.56538], [6, 47.3767, 8.57486], [7, 47.383, 8.58434], [8, 47.38989, 8.59275], [9, 47.39843, 8.59684], [10, 47.40485, 8.60571], [11, 47.41083, 8.61511]]
+
+[[connections]]
+km = 0
+station = "Zürich Hardbrücke"
+lines = [
+  { id = "720", ref = "720", km = 1.062 },
+  { id = "748", ref = "748", km = 1.85 },
+  { id = "760", ref = "760", km = 19.769 },
+]
+
+[[connections]]
+km = 2.351
+station = "Polyterrasse ETH"
+lines = [
+  { id = "748", ref = "748", km = 4.298 },
+]
+
+[[connections]]
+km = 3.51
+station = "Zürich Stadelhofen"
+lines = [
+  { id = "730", ref = "730", km = 30.201 },
+]

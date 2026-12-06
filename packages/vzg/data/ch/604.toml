@@ -1,0 +1,45 @@
+id = "604"
+ref = "604"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.14
+length = 5.14
+speeds = [[0, 0.412, 80, 80], [0.412, 3.214, 125, 125], [3.214, 4.661, 115, 115], [4.661, 5.14, 90, 90]]
+curves = [[0.1, 0.275, 400], [0.325, 0.525, 420], [0.6, 0.925, 1030], [2.425, 2.825, 1180], [2.925, 3.15, 990], [3.225, 3.525, 570], [3.6, 3.675, 2040], [3.75, 4.3, 960], [4.6, 4.775, 710], [4.825, 5.025, 380]]
+points = [
+  { km = 0, kind = "halt", label = "Sisikon", uic = "8505111", ele = 446, pos = [46.94926, 8.62073] },
+  { km = 0.424, kind = "signal", label = "SK 865S", signal = "catenary_mast,train_protection", dir = 1 },
+  { km = 4.628, kind = "signal", signal = "distant", dir = 1 },
+  { km = 4.872, kind = "signal", label = "E851", signal = "distant,main" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.412, kmTo = 0.425, length = 13 },
+  { kind = "tunnel", kmFrom = 0.425, kmTo = 3.214, length = 2790, name = "Fronalp" },
+  { kind = "tunnel", kmFrom = 3.65, kmTo = 4.661, length = 1011, name = "Morschach, links" },
+  { kind = "tunnel", kmFrom = 4.661, kmTo = 5.021, length = 359, name = "Morschach" },
+  { kind = "bridge", kmFrom = 5.021, kmTo = 5.14, length = 120 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{cq}Goxrs@}GC_LbG", v = 80 },
+  { line = "yyq}Goprs@UF", v = 125 },
+  { line = "ozq}Ggprs@yON_Fz@wwAvi@sKxAsPAyGpA", tunnel = true, v = 125 },
+  { line = "crv}Gy}ps@oIl@mLcD", v = 115 },
+  { line = "ajw}Goaqs@wJkBsJ@sHbBwTfK", tunnel = true, v = 115 },
+  { line = "y`y}Gmups@aJxIoEfB", tunnel = true, v = 90 },
+  { line = "kry}Gkgps@uEB", v = 90 },
+]
+posts = [[0, 46.95118, 8.62104], [1, 46.95989, 8.61875], [2, 46.96843, 8.6146], [3, 46.97716, 8.61211], [4, 46.98599, 8.61282], [5, 46.99428, 8.60812]]
+
+[[connections]]
+km = 0
+station = "Sisikon"
+lines = [
+  { id = "600", ref = "600", km = 12.851 },
+]

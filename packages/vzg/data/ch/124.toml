@@ -1,0 +1,54 @@
+id = "124"
+ref = "124"
+operator = "TPC"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 8.6
+length = 8.6
+speeds = [[0, 0.133, "", ""], [0.133, 1.868, 35, 35], [1.868, 2.288, 50, 50], [2.288, 3.047, 35, 35], [3.047, 3.458, 50, 50], [3.458, 8.49, 35, 35], [8.49, 8.6, "", ""]]
+curves = [[0.1, 0.275, 690], [0.375, 0.975, 430], [1.05, 1.675, 470], [1.725, 2.15, 190], [2.2, 2.375, 360], [2.625, 2.725, 990], [2.775, 3.15, 320], [3.275, 3.375, 1780], [3.55, 3.7, 1760], [3.75, 3.975, 600], [4.025, 4.075, 900], [4.125, 4.225, 360], [4.275, 5.025, 430], [5.075, 5.275, 770], [5.325, 5.85, 480], [5.9, 6.05, 550], [6.1, 6.35, 640], [6.4, 6.55, 350], [6.6, 6.7, 170], [6.75, 6.85, 230], [6.9, 7.275, 270], [7.375, 8.35, 380], [8.4, 8.475, 150]]
+points = [
+  { km = 0.053, kind = "station", label = "Les Diablerets", uic = "8501479", pos = [46.35141, 7.15452], ele = 1155 },
+  { km = 0.746, kind = "stop", label = "La Faverge", uic = "8593774", pos = [46.35495, 7.1472], ele = 1147 },
+  { km = 1.175, kind = "stop", label = "Les Bovets", uic = "8593773", pos = [46.35552, 7.1416], ele = 1156 },
+  { km = 1.835, kind = "stop", label = "Vers l'Église", uic = "8501477", pos = [46.35371, 7.13406], ele = 1136 },
+  { km = 2.274, kind = "stop", label = "Plan-Morier", uic = "8593776", pos = [46.35363, 7.12931], ele = 1108 },
+  { km = 3.028, kind = "stop", label = "Les Nicolets", uic = "8593775", pos = [46.35442, 7.11958], ele = 1097 },
+  { km = 3.536, kind = "station", label = "Les Aviolats", uic = "8501476", pos = [46.35297, 7.11332], ele = 1091 },
+  { km = 4.547, kind = "stop", label = "Sur-le-Buis", uic = "8517485", pos = [46.35329, 7.10069], ele = 1124 },
+  { km = 5.878, kind = "stop", label = "Les Echenards", uic = "8501475", pos = [46.35548, 7.0848], ele = 1131 },
+  { km = 8.573, kind = "halt", label = "Les Planches (Aigle)", uic = "8501473", ele = 943, pos = [46.35467, 7.05543] },
+  { km = 8.577, kind = "stop", label = "Les Planches", uic = "8501473", pos = [46.35468, 7.05533] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.691, kmTo = 1.707, length = 16 },
+  { kind = "bridge", kmFrom = 3.921, kmTo = 3.966, length = 45 },
+  { kind = "bridge", kmFrom = 6.598, kmTo = 6.642, length = 44 },
+  { kind = "bridge", kmFrom = 7.26, kmTo = 7.277, length = 17 },
+  { kind = "bridge", kmFrom = 7.285, kmTo = 7.317, length = 32 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}}{yG}ltj@{BhH" },
+  { line = "ya|yGsctj@uA~CeDjQoH`JsAxDkAjIFbQ_BhM@lCl@bGrBpHpFzJr@vD", v = 35 },
+  { line = "sl|yGyhpj@?~CyB`DWhBnCrO", v = 50 },
+  { line = "ul|yGyjoj@cAh^BhNwBxL", v = 35 },
+  { line = "mr|yGknmj@pFn^", v = 50 },
+  { line = "{j|yG{nlj@vCr[bAtFClTaD~V_FbHIdLb@lHqBzKuFlQnBn_@mArISrF_DhTa@rIcAnEEzH_EfIg@zGiCjH", v = 35 },
+  { line = "cn}yGo~cj@CpB", tunnel = true, v = 35 },
+  { line = "gn}yG}zcj@~@dIbEbL|@l@jCQbA`@dH~H|B|FDnB{@dEN~EYbHf@bHx@nDOdC", v = 35 },
+  { line = "_p|yGccaj@aAbB}Ar@" },
+]
+posts = [[0, 46.35119, 7.15487], [1, 46.35537, 7.14388], [2, 46.354, 7.13233], [3, 46.35436, 7.11985], [4, 46.35223, 7.10739], [5, 46.35421, 7.09544], [6, 46.35567, 7.08324], [7, 46.35858, 7.07132], [8, 46.35428, 7.06217]]
+
+[[connections]]
+km = 8.573
+station = "Les Planches"
+lines = [
+  { id = "123", ref = "123", km = 12.753 },
+]

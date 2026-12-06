@@ -1,0 +1,45 @@
+id = "735"
+ref = "735"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 47.235
+kmTo = 59.536
+length = 11.848
+speeds = [[47.235, 49.449, 125, 125], [49.449, 49.71, 95, 95], [49.71, 54, 125, 125], [54, 54.331, 100, 100], [54.331, 55.285, 105, 105], [55.285, 58.953, 125, 125], [58.953, 59.536, 80, 80]]
+curves = [[49.514, 49.69, 930], [49.765, 49.966, 1280], [50.418, 50.493, 2380], [51.12, 51.646, 990], [52.173, 52.548, 1070], [52.774, 53.075, 1040], [53.175, 53.425, 1080], [53.475, 53.676, 1340], [53.901, 54.379, 630], [54.704, 54.855, 1020], [54.905, 55.281, 620], [55.481, 56.038, 900], [58.586, 58.754, 1700], [58.866, 59.146, 770]]
+points = [
+  { km = 49.315, kind = "station", label = "Schmerikon", uic = "8503115", pos = [47.22515, 8.94339], ele = 408 },
+  { km = 57.628, kind = "stop", label = "Blumenau", uic = "8503113", pos = [47.22372, 8.84157], ele = 414 },
+  { km = 59.359, kind = "signal", signal = "combined", dir = -1 },
+  { km = 59.405, kind = "signal", label = "E55", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 59.536, kind = "station", label = "Rapperswil SG", uic = "8503110", ele = 409, pos = [47.22496, 8.81684] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 48.003, kmTo = 48.018, length = 15 },
+  { kind = "bridge", kmFrom = 55.967, kmTo = 55.986, length = 17 },
+  { kind = "bridge", kmFrom = 57.118, kmTo = 57.151, length = 29 },
+  { kind = "bridge", kmFrom = 57.481, kmTo = 57.497, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kqf_Hcdwu@_A|uD", v = 125 },
+  { line = "ksf_Hemqu@GhKk@|G", v = 95 },
+  { line = "_uf_H}wpu@oAjPgAzi@Cpy@h@|NpCrQpRtr@`BlMvCnb@zFpWbD`XlH|^", v = 125 },
+  { line = "ebe_Hkgfu@v@~L[xK", v = 100 },
+  { line = "iae_Hqleu@mEla@iApUmAnGeC`H", v = 105 },
+  { line = "upe_H_bcu@oJ`V_BlHgAjJ{N~`EuB`Y", v = 125 },
+  { line = "_uf_Hazzt@InIzAf_@", v = 80 },
+]
+posts = [[48, 47.2248, 8.96095], [49, 47.22496, 8.94773], [50, 47.22574, 8.93464], [51, 47.22607, 8.92147], [52, 47.22331, 8.90918], [53, 47.22052, 8.89675], [54, 47.21715, 8.88454], [55, 47.21832, 8.87165], [56, 47.22222, 8.86069], [57, 47.22318, 8.84896], [58, 47.22413, 8.83722], [59, 47.22533, 8.82554]]
+
+[[connections]]
+km = 59.536
+station = "Rapperswil SG"
+lines = [
+  { id = "730", ref = "730", km = 0.155 },
+]

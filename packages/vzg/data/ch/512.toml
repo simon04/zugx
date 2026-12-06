@@ -1,0 +1,29 @@
+id = "512"
+ref = "512"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.031
+length = 1.031
+speeds = [[0, 1.031, 40, 40]]
+curves = [[0.1, 0.25, 360], [0.35, 0.475, 500], [0.775, 0.925, 920]]
+points = [
+  { km = 0.664, kind = "halt", label = "Basel Dreispitz", uic = "8500136", ele = 284, pos = [47.53753, 7.60941] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ysdaHglnm@|@pCzB~CzKfGfWpCrIQ", v = 40 },
+]
+posts = [[0, 47.54253, 7.61556], [1, 47.53424, 7.61203]]
+
+[[connections]]
+km = 0.664
+station = "Basel Dreispitz"
+lines = [
+  { id = "230", ref = "230", name = "Gleis 3", km = 36.16 },
+]

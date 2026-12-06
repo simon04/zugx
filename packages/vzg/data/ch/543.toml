@@ -1,0 +1,42 @@
+id = "543"
+ref = "543"
+operator = "ST"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 8.571
+length = 8.571
+speeds = [[0, 2.687, 50, 50], [2.687, 2.975, 30, 30], [2.975, 4.815, 50, 50], [4.815, 4.998, 30, 30], [4.998, 6.106, 50, 50], [6.106, 7.023, 40, 40], [7.023, 7.561, 50, 50], [7.561, 7.886, 30, 30], [7.886, 8.571, "", ""]]
+curves = [[0.1, 0.275, 580], [0.375, 0.55, 1100], [0.775, 1, 680], [1.275, 1.45, 1110], [2.625, 2.675, 2110], [2.725, 2.825, 870], [2.875, 3.175, 420], [3.3, 3.65, 620], [5.475, 5.625, 1560], [6.125, 6.775, 300], [6.825, 7.05, 1690], [7.125, 7.225, 960], [7.275, 8.025, 390], [8.125, 8.35, 1380]]
+points = [
+  { km = 0, kind = "station", label = "Triengen-Winikon", uic = "8502094", ele = 500, pos = [47.23503, 8.07322] },
+  { km = 8.571, kind = "station", label = "Sursee", uic = "8502007", ele = 504, pos = [47.17082, 8.09795] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 7.561, kmTo = 7.611, length = 50 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ukh_He`hp@jFqGjNaHbSeQlZcHlbA}h@", v = 50 },
+  { line = "}ad_Hawjp@|M_H", v = 30 },
+  { line = "_sc_Ha`kp@~CwEzHuUtDkF`~@}m@", v = 50 },
+  { line = "k_a_Hysmp@dHyE", v = 30 },
+  { line = "ev`_Hszmp@hZ_S~\\mN", v = 50 },
+  { line = "{|~~Ga~np@|DwAdDMrDjAvCdDrAfDp@rEz@vZ", v = 40 },
+  { line = "ia~~Garmp@tAh[t@|EfB~E", v = 50 },
+  { line = "uy}~Gyglp@z@bB", tunnel = true, v = 30 },
+  { line = "yw}~Gudlp@dExElFdA", v = 30 },
+  { line = "ej}~Gu{kp@xTiHbIeDhCsB" },
+]
+posts = [[0, 47.23403, 8.07443], [1, 47.22616, 8.08057], [2, 47.2177, 8.08486], [3, 47.20942, 8.08996], [4, 47.20277, 8.09833], [5, 47.19474, 8.10427], [6, 47.18649, 8.10947], [7, 47.18121, 8.10318], [8, 47.17647, 8.09451]]
+
+[[connections]]
+km = 8.571
+station = "Sursee"
+lines = [
+  { id = "500", ref = "500", km = 25.271 },
+]

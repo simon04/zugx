@@ -1,0 +1,70 @@
+id = "640"
+ref = "640"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 12.135
+length = 12.135
+speeds = [[0, 2.219, 125, 125], [2.219, 2.775, 90, 90], [2.775, 7.029, 110, 110], [7.029, 9.061, 95, 95], [9.061, 9.317, 90, 90], [9.317, 11.644, 110, 110], [11.644, 12.135, 80, 80]]
+curves = [[0.1, 0.15, 2050], [0.25, 0.6, 820], [0.675, 0.825, 1800], [2.2, 2.375, 830], [2.45, 2.875, 470], [3.675, 4.075, 610], [4.2, 4.5, 580], [4.55, 4.825, 650], [5.15, 5.475, 750], [6, 6.275, 1090], [6.975, 7.2, 960], [7.325, 7.625, 580], [7.95, 8.25, 660], [9, 9.325, 520], [9.7, 10.1, 790], [11.8, 12.025, 700]]
+points = [
+  { km = 0, kind = "station", label = "Rupperswil", uic = "8502114", ele = 374, pos = [47.40322, 8.12711] },
+  { km = 0.265, kind = "signal", signal = "distant", dir = 1 },
+  { km = 0.59, kind = "signal", signal = "combined,speed_limit_distant", dir = -1 },
+  { km = 0.803, kind = "signal", signal = "main", dir = 1 },
+  { km = 1.244, kind = "signal", signal = "main", dir = -1 },
+  { km = 3.027, kind = "station", label = "Wildegg", uic = "8502115", pos = [47.41553, 8.1631], ele = 354 },
+  { km = 4.636, kind = "station", label = "Holderbank AG", uic = "8502128", pos = [47.42866, 8.16661], ele = 365 },
+  { km = 7.218, kind = "station", label = "Schinznach Bad", uic = "8502116", pos = [47.45177, 8.16688], ele = 352 },
+  { km = 11.97, kind = "signal", label = "D4", signal = "combined", dir = -1 },
+  { km = 12.108, kind = "station", label = "Brugg", uic = "8500309", ele = 352, pos = [47.48083, 8.20875] },
+  { km = 12.135, kind = "stop", label = "Brugg AG", uic = "8500309", pos = [47.48091, 8.20928] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.629, kmTo = 0.651, length = 22 },
+  { kind = "bridge", kmFrom = 1.392, kmTo = 1.41, length = 19 },
+  { kind = "bridge", kmFrom = 2.207, kmTo = 2.219, length = 13 },
+  { kind = "bridge", kmFrom = 3.195, kmTo = 3.227, length = 32 },
+  { kind = "bridge", kmFrom = 10.014, kmTo = 10.059, length = 45 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "goi`H_prp@cB_YsAuJsH_Wyb@_hB", v = 125 },
+  { line = "mbk`Huvwp@{@iEoB}SgBgGyByD", v = 90 },
+  { line = "{nk`H_`yp@wk@uh@iDaCcEgAcThAkD`BmGjGeEbCw]zFwGk@o^cLkHoAqn@^", v = 110 },
+  { line = "cpr`Hgfzp@wWdGaEa@mX}GyG}Foa@gl@", v = 95 },
+  { line = "usu`Hg}{p@iCyG{@{H", v = 90 },
+  { line = "{yu`H}o|p@mD}e@eDoOqx@mhB", v = 110 },
+  { line = "a~w`Hypaq@iHgOiJ}H", v = 80 },
+]
+posts = [[0, 47.40356, 8.12816], [1, 47.40682, 8.14036], [2, 47.41086, 8.15223], [3, 47.41544, 8.16306], [4, 47.42331, 8.16917], [5, 47.4318, 8.16554], [6, 47.44056, 8.16727], [7, 47.44952, 8.16757], [8, 47.4583, 8.16764], [9, 47.4653, 8.17581], [10, 47.46833, 8.18806], [11, 47.47396, 8.19844], [12, 47.47984, 8.20842]]
+
+[[connections]]
+km = 0
+station = "Rupperswil"
+lines = [
+  { id = "151", ref = "151", km = 20.206 },
+  { id = "650", ref = "650", km = 19.12 },
+]
+
+[[connections]]
+km = 12.108
+station = "Brugg"
+lines = [
+  { id = "647", ref = "647", km = 11.365 },
+  { id = "700", ref = "700", km = 49.841 },
+]
+
+[[connections]]
+km = 12.135
+station = "Brugg AG"
+lines = [
+  { id = "151", ref = "151", km = 7.963 },
+  { id = "647", ref = "647", km = 11.393 },
+  { id = "700", ref = "700", km = 49.869 },
+]

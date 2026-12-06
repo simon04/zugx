@@ -1,0 +1,44 @@
+id = "292"
+ref = "292"
+operator = "RBS"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.671
+length = 2.671
+speeds = [[0, 2.488, 75, 75], [2.488, 2.622, 35, 35], [2.622, 2.671, 30, 30]]
+curves = [[0.1, 0.625, 620], [0.675, 1.05, 1240], [1.125, 1.275, 820], [1.325, 1.775, 600], [2.35, 2.55, 330]]
+points = [
+  { km = 0, kind = "station", label = "Bern Tiefenau", uic = "8508052", ele = 531, pos = [46.97259, 7.44987] },
+  { km = 0.44, kind = "station", label = "Bern Felsenau", uic = "8508051", pos = [46.96871, 7.4443], ele = 534 },
+  { km = 2.671, kind = "station", label = "Bern", uic = "8507000", ele = 540, pos = [46.94891, 7.43996] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 0.084, length = 84, name = "Tiefenau" },
+  { kind = "tunnel", kmFrom = 1.343, kmTo = 1.789, length = 447, name = "Schanzentunnel" },
+  { kind = "tunnel", kmFrom = 1.939, kmTo = 2.488, length = 549, name = "Schanzentunnel" },
+  { kind = "tunnel", kmFrom = 2.488, kmTo = 2.671, length = 183 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "eeu}Gmvml@nAzD", tunnel = true, v = 75 },
+  { line = "ubu}Gqpml@`D|FnJfIpW|FdNpIlFfB", v = 75 },
+  { line = "}bs}Gshll@nCvApGlGrHhB", tunnel = true, v = 75 },
+  { line = "glr}Gczkl@fGv@", v = 75 },
+  { line = "_dr}Gkxkl@dYvBpCS", tunnel = true, v = 75 },
+  { line = "geq}Ggukl@pEaD", tunnel = true, v = 35 },
+  { line = "u~p}Gizkl@bAsA", tunnel = true, v = 30 },
+]
+posts = [[0, 46.97187, 7.44823], [1, 46.9641, 7.44264], [2, 46.95577, 7.43819]]
+
+[[connections]]
+km = 2.671
+station = "Bern"
+lines = [
+  { id = "220", ref = "220", km = 41.511 },
+  { id = "450", ref = "450", km = 0 },
+]

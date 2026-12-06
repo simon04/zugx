@@ -1,0 +1,105 @@
+id = "152"
+ref = "152"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 12.029
+length = 12.029
+speeds = [[0, 0.029, 80, 80], [0.029, 0.042, "", ""], [0.042, 1.801, 95, 95], [1.801, 6.035, 90, 90], [6.035, 6.53, 100, 100], [6.53, 8.314, 90, 90], [8.314, 10.618, 100, 100], [10.618, 12.029, 90, 90]]
+curves = [[0.325, 0.575, 930], [1.15, 1.375, 780], [1.625, 1.825, 780], [1.9, 2.125, 1000], [2.55, 2.675, 1660], [2.775, 3.275, 510], [3.625, 4.4, 550], [4.975, 5.275, 1310], [5.8, 6.275, 1090], [6.35, 6.975, 530], [7.15, 7.45, 650], [7.625, 7.85, 1170], [7.9, 8, 1890], [8.225, 8.5, 900], [8.55, 9.05, 540], [10.025, 10.175, 1180], [10.325, 10.625, 520], [10.925, 11.125, 730], [11.175, 11.5, 470]]
+points = [
+  { km = 1.756, kind = "station", label = "Lancy-Pont-Rouge", pos = [46.18697, 6.12517], uic = "8516155", ele = 384 },
+  { km = 2.922, kind = "halt", label = "Genève-Stade", uic = "8516174", ele = 386, pos = [46.17677, 6.12624] },
+  { km = 3.382, kind = "station", label = "Lancy-Bachet", uic = "8517142", pos = [46.17402, 6.13027] },
+  { km = 6.691, kind = "station", label = "Genève-Champel", pos = [46.19248, 6.1537], uic = "8516272" },
+  { km = 8.104, kind = "station", label = "Genève-Eaux-Vives", uic = "8516273", pos = [46.20052, 6.16482] },
+  { km = 10.753, kind = "station", label = "Chêne-Bourg", pos = [46.19661, 6.19725], uic = "8516274" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.042, kmTo = 0.245, length = 203 },
+  { kind = "tunnel", kmFrom = 0.26, kmTo = 1.339, length = 1078, name = "Tunnel de la Bâtie" },
+  { kind = "bridge", kmFrom = 1.688, kmTo = 1.801, length = 113 },
+  { kind = "tunnel", kmFrom = 3.224, kmTo = 3.427, length = 203 },
+  { kind = "tunnel", kmFrom = 3.427, kmTo = 5.946, length = 2519, name = "Tunnel de Pinchat" },
+  { kind = "bridge", kmFrom = 5.946, kmTo = 6.035, length = 89 },
+  { kind = "tunnel", kmFrom = 6.035, kmTo = 7.763, length = 1728, name = "Tunnel de Champel" },
+  { kind = "tunnel", kmFrom = 7.763, kmTo = 9.099, length = 1336 },
+  { kind = "tunnel", kmFrom = 9.099, kmTo = 10.333, length = 1235, name = "Tranchée Couverte" },
+  { kind = "bridge", kmFrom = 10.333, kmTo = 10.385, length = 52 },
+  { kind = "tunnel", kmFrom = 10.385, kmTo = 10.618, length = 233, name = "Tranchée Couverte" },
+  { kind = "tunnel", kmFrom = 10.618, kmTo = 10.926, length = 308 },
+  { kind = "tunnel", kmFrom = 10.926, kmTo = 12.029, length = 1103, name = "Tranchée Couverte" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "e{~xGknjd@r@?", v = 80 },
+  { line = "qy~xGknjd@VA" },
+  { line = "yx~xGmnjd@fK_@", v = 95 },
+  { line = "ql~xGmojd@lLuAlc@kSvFgA", tunnel = true, v = 95 },
+  { line = "}r|xGwhkd@bRm@zEX", v = 95 },
+  { line = "}x{xGkikd@vGxAvER|[o@rKoA`DgAxCeCbF_L", v = 90 },
+  { line = "{nyxGk}kd@bK}b@r@mJ@}Dy@gKeCgJ}BgEk`@_g@oQ{LeVaN", tunnel = true, v = 90 },
+  { line = "av{xGkupd@wCeA", v = 90 },
+  { line = "yz{xGqwpd@sG{@uKlAeES", tunnel = true, v = 100 },
+  { line = "iv|xGswpd@cH{CsDaEuMc]wB}CyQ{PsEcIyKkV", tunnel = true, v = 90 },
+  { line = "w}~xG_ysd@_CaJqBiNSqIb@sHdA_GzZiiAtGwP", tunnel = true, v = 100 },
+  { line = "a~}xGskxd@t@mB", v = 100 },
+  { line = "k|}xGaoxd@tAeGd@uH", tunnel = true, v = 100 },
+  { line = "ox}xG}`yd@l@s\\kAaTLwGpAeH`Naf@", tunnel = true, v = 90 },
+]
+posts = [[0, 46.20227, 6.12086], [1, 46.1936, 6.12379], [2, 46.1848, 6.12467], [3, 46.17597, 6.12615], [4, 46.17257, 6.13776], [5, 46.17854, 6.14711], [6, 46.18655, 6.15291], [7, 46.19454, 6.15657], [8, 46.20093, 6.16544], [9, 46.20355, 6.17708], [10, 46.19928, 6.18851], [11, 46.19649, 6.20045], [12, 46.1941, 6.21241]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0
+kmTo = 12.029
+length = 12.029
+speeds = [[0, 0.029, 80, 80], [0.029, 0.042, "", ""], [0.042, 1.801, 95, 95], [1.801, 6.035, 90, 90], [6.035, 6.53, 100, 100], [6.53, 8.314, 90, 90], [8.314, 10.618, 100, 100], [10.618, 12.029, 90, 90]]
+curves = [[0.325, 0.575, 930], [1.15, 1.375, 780], [1.625, 1.825, 780], [1.9, 2.125, 1000], [2.55, 2.675, 1660], [2.775, 3.275, 510], [3.625, 4.4, 550], [4.975, 5.275, 1310], [5.8, 6.275, 1090], [6.35, 6.975, 530], [7.15, 7.45, 650], [7.625, 7.85, 1170], [7.9, 8, 1890], [8.225, 8.5, 900], [8.55, 9.05, 540], [10.025, 10.175, 1180], [10.325, 10.625, 520], [10.925, 11.125, 730], [11.175, 11.5, 470]]
+points = [
+  { km = 1.756, kind = "station", label = "Lancy-Pont-Rouge", pos = [46.18697, 6.12517], uic = "8516155", ele = 384 },
+  { km = 2.922, kind = "halt", label = "Genève-Stade", uic = "8516174", ele = 386, pos = [46.17677, 6.12624] },
+  { km = 3.382, kind = "station", label = "Lancy-Bachet", uic = "8517142", pos = [46.17402, 6.13027] },
+  { km = 6.691, kind = "station", label = "Genève-Champel", pos = [46.19248, 6.1537], uic = "8516272" },
+  { km = 8.104, kind = "station", label = "Genève-Eaux-Vives", uic = "8516273", pos = [46.20052, 6.16482] },
+  { km = 10.753, kind = "station", label = "Chêne-Bourg", pos = [46.19661, 6.19725], uic = "8516274" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.042, kmTo = 0.245, length = 203 },
+  { kind = "tunnel", kmFrom = 0.26, kmTo = 1.339, length = 1078, name = "Tunnel de la Bâtie" },
+  { kind = "bridge", kmFrom = 1.688, kmTo = 1.801, length = 113 },
+  { kind = "tunnel", kmFrom = 3.224, kmTo = 3.427, length = 203 },
+  { kind = "tunnel", kmFrom = 3.427, kmTo = 5.946, length = 2519, name = "Tunnel de Pinchat" },
+  { kind = "bridge", kmFrom = 5.946, kmTo = 6.035, length = 89 },
+  { kind = "tunnel", kmFrom = 6.035, kmTo = 7.763, length = 1728, name = "Tunnel de Champel" },
+  { kind = "tunnel", kmFrom = 7.763, kmTo = 9.099, length = 1336 },
+  { kind = "tunnel", kmFrom = 9.099, kmTo = 10.333, length = 1235, name = "Tranchée Couverte" },
+  { kind = "bridge", kmFrom = 10.333, kmTo = 10.385, length = 52 },
+  { kind = "tunnel", kmFrom = 10.385, kmTo = 10.618, length = 233, name = "Tranchée Couverte" },
+  { kind = "tunnel", kmFrom = 10.618, kmTo = 10.926, length = 308 },
+  { kind = "tunnel", kmFrom = 10.926, kmTo = 12.029, length = 1103, name = "Tranchée Couverte" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "e{~xGknjd@r@?", v = 80 },
+  { line = "qy~xGknjd@VA" },
+  { line = "yx~xGmnjd@fK_@", v = 95 },
+  { line = "ql~xGmojd@lLuAlc@kSvFgA", tunnel = true, v = 95 },
+  { line = "}r|xGwhkd@bRm@zEX", v = 95 },
+  { line = "}x{xGkikd@vGxAvER|[o@rKoA`DgAxCeCbF_L", v = 90 },
+  { line = "{nyxGk}kd@bK}b@r@mJ@}Dy@gKeCgJ}BgEk`@_g@oQ{LeVaN", tunnel = true, v = 90 },
+  { line = "av{xGkupd@wCeA", v = 90 },
+  { line = "yz{xGqwpd@sG{@uKlAeES", tunnel = true, v = 100 },
+  { line = "iv|xGswpd@cH{CsDaEuMc]wB}CyQ{PsEcIyKkV", tunnel = true, v = 90 },
+  { line = "w}~xG_ysd@_CaJqBiNSqIb@sHdA_GzZiiAtGwP", tunnel = true, v = 100 },
+  { line = "a~}xGskxd@t@mB", v = 100 },
+  { line = "k|}xGaoxd@tAeGd@uH", tunnel = true, v = 100 },
+  { line = "ox}xG}`yd@l@s\\kAaTLwGpAeH`Naf@", tunnel = true, v = 90 },
+]
+posts = [[0, 46.20227, 6.12086], [1, 46.1936, 6.12379], [2, 46.1848, 6.12467], [3, 46.17597, 6.12615], [4, 46.17257, 6.13776], [5, 46.17854, 6.14711], [6, 46.18655, 6.15291], [7, 46.19454, 6.15657], [8, 46.20093, 6.16544], [9, 46.20355, 6.17708], [10, 46.19928, 6.18851], [11, 46.19649, 6.20045], [12, 46.1941, 6.21241]]

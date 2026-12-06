@@ -1,0 +1,28 @@
+id = "601"
+ref = "601"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 39.046
+kmTo = 40.551
+length = 1.505
+speeds = [[39.046, 40.551, 120, 120]]
+curves = [[39.146, 39.196, 2390], [39.571, 40.246, 2160], [40.346, 40.446, 960]]
+points = [
+  { km = 39.367, kind = "signal", signal = "catenary_mast,train_protection" },
+  { km = 40.437, kind = "signal", signal = "catenary_mast,train_protection", dir = 1 },
+  { km = 40.437, kind = "signal", signal = "catenary_mast,train_protection", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 39.454, kmTo = 39.471, length = 16 },
+  { kind = "bridge", kmFrom = 40.291, kmTo = 40.312, length = 20 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "e|{|Gycws@n^iPxP}EfH[dNnBxFH", v = 120 },
+]
+posts = [[40, 46.8343, 8.64726]]

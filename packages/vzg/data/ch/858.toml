@@ -1,0 +1,49 @@
+id = "858"
+ref = "858"
+operator = "AB"
+gauge = "1200"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.939
+length = 1.939
+speeds = [[0, 1.939, "", ""]]
+curves = [[1.275, 1.5, 960]]
+points = [
+  { km = 0, kind = "stop", label = "Walzenhausen", uic = "8506350", pos = [47.45138, 9.60131], ele = 672 },
+  { km = 1.231, kind = "stop", label = "Ruderbach", uic = "8506351", pos = [47.46159, 9.59516] },
+  { km = 1.928, kind = "stop", label = "Rheineck RhW", uic = "8506313", pos = [47.4671, 9.59085] },
+  { km = 1.939, kind = "station", label = "Rheineck", uic = "8506313", ele = 400, pos = [47.46724, 9.5907] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 0.086, length = 86 },
+  { kind = "bridge", kmFrom = 0.614, kmTo = 0.691, length = 77 },
+  { kind = "bridge", kmFrom = 0.705, kmTo = 0.735, length = 30 },
+  { kind = "bridge", kmFrom = 0.775, kmTo = 0.832, length = 57 },
+  { kind = "tunnel", kmFrom = 0.838, kmTo = 1.149, length = 311 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "uyr`Hggry@oCtA", tunnel = true },
+  { line = "e~r`Hqdry@gf@hV" },
+  { line = "met`Hgmqy@gOrH", tunnel = true },
+  { line = "uut`Hscqy@mIhE}CbD{VxQ" },
+]
+posts = [[0, 47.45131, 9.60132], [1, 47.45966, 9.59636]]
+
+[[connections]]
+km = 1.231
+station = "Ruderbach"
+lines = [
+  { id = "831", ref = "831", km = 57.189 },
+]
+
+[[connections]]
+km = 1.939
+station = "Rheineck"
+lines = [
+  { id = "831", ref = "831", km = 57.833 },
+]

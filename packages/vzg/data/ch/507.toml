@@ -1,0 +1,39 @@
+id = "507"
+ref = "507"
+operator = "BVB"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.461
+length = 1.461
+speeds = [[0, 1.461, "", ""]]
+curves = [[0.425, 0.7, 200], [0.75, 0.825, 610], [0.9, 1.05, 1020], [1.1, 1.2, 1590], [1.25, 1.35, 130]]
+points = [
+  { km = 0.07, kind = "halt", label = "Aeschenplatz", uic = "8500073", pos = [47.55102, 7.59447] },
+  { km = 0.483, kind = "halt", label = "Bahnhof SBB", uic = "8578143", pos = [47.54842, 7.59059] },
+  { km = 0.562, kind = "station", label = "Basel SBB", uic = "8500010", pos = [47.54762, 7.58964] },
+  { km = 1.07, kind = "halt", label = "Peter Merian", uic = "8588071", pos = [47.54541, 7.59589] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.746, kmTo = 0.846, length = 100 },
+  { kind = "bridge", kmFrom = 0.895, kmTo = 1.316, length = 422 },
+  { kind = "bridge", kmFrom = 1.34, kmTo = 1.438, length = 98 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "elfaHgijm@f@_@j@X~NjW|BjBlAy@~C{H" },
+  { line = "eneaHkyim@xAgF", tunnel = true },
+  { line = "kkeaHs`jm@tByHtFgYf@e@pCX`@o@" },
+]
+posts = [[0, 47.55155, 7.5946], [1, 47.54564, 7.59502]]
+
+[[connections]]
+km = 0.562
+station = "Basel SBB"
+lines = [
+  { id = "510", ref = "510", km = 0.767 },
+]

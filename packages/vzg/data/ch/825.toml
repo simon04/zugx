@@ -1,0 +1,61 @@
+id = "825"
+ref = "825"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 83.402
+kmTo = 97.125
+length = 13.711
+speeds = [[83.402, 84.967, 90, 90], [84.967, 88.289, 125, 125], [88.289, 89.235, 100, 100], [89.235, 90.485, 90, 90], [90.485, 90.786, 80, 80], [90.786, 96.052, 125, 125], [96.052, 97.124, 50, 50], [97.124, 97.125, "", ""]]
+curves = [[84.151, 84.578, 430], [86.23, 86.405, 1440], [88.008, 88.284, 750], [88.334, 88.71, 630], [89.236, 89.66, 410], [90.533, 90.757, 610], [90.832, 91.355, 990], [92.278, 92.477, 1390], [93.604, 93.958, 960], [94.534, 94.76, 1260], [95.084, 95.912, 1090], [96.086, 96.203, 460], [96.251, 96.376, 530], [96.425, 96.661, 1120], [96.71, 97.015, 810]]
+points = [
+  { km = 84.701, kind = "stop", label = "Egnach", uic = "8506309", pos = [47.54397, 9.38299], ele = 401 },
+  { km = 88.73, kind = "signal", label = "S588", signal = "main", dir = -1 },
+  { km = 88.8, kind = "stop", label = "Arbon Seemoosriet", uic = "8516270", pos = [47.5213, 9.42487] },
+  { km = 88.815, kind = "halt", label = "Seemoosriet", uic = "8516270", ele = 402, pos = [47.5212, 9.42501] },
+  { km = 88.9, kind = "signal", label = "A*588", signal = "distant", dir = 1 },
+  { km = 90.296, kind = "station", label = "Arbon", uic = "8506308", pos = [47.51059, 9.43344], ele = 399 },
+  { km = 91.637, kind = "stop", label = "Steinach", uic = "8516271", pos = [47.50097, 9.44202], ele = 402 },
+  { km = 93.476, kind = "station", label = "Horn", uic = "8506307", pos = [47.49323, 9.46339], ele = 403 },
+  { km = 94.171, kind = "signal", label = "D595;B*", signal = "combined", dir = -1 },
+  { km = 96.363, kind = "station", label = "Rorschach Hafen", uic = "8506306", pos = [47.47857, 9.4937], ele = 398 },
+  { km = 97.125, kind = "station", label = "Rorschach", uic = "8506311", ele = 399, pos = [47.47806, 9.50525] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 84.421, kmTo = 84.44, length = 19 },
+  { kind = "bridge", kmFrom = 90.791, kmTo = 90.812, length = 21 },
+  { kind = "bridge", kmFrom = 90.848, kmTo = 90.887, length = 40 },
+  { kind = "bridge", kmFrom = 91.734, kmTo = 91.751, length = 16 },
+  { kind = "bridge", kmFrom = 94.123, kmTo = 94.137, length = 14 },
+  { kind = "bridge", kmFrom = 94.389, kmTo = 94.409, length = 21 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}~faHorfx@dk@{CtEqAfC}BjBaDfMs`@", v = 90 },
+  { line = "evdaHqdhx@zh@gaBx}@{gBrCgE~DcD", v = 125 },
+  { line = "{baaHa{nx@nG_FdDuFfQ{l@", v = 100 },
+  { line = "}b`aHswpx@lDoIhCeCzCmA`r@iC", v = 90 },
+  { line = "ga~`Hamqx@lG[zFwC", v = 80 },
+  { line = "}p}`Hurqx@zHyFdIkLta@kiAvDaOpXwrA`D_Kl^mn@rWcXxGeL`CiIdCsNfBwZ", v = 125 },
+  { line = "mix`Hom|x@VyGvBwJ~AcStCwP?aKm@wM", v = 50 },
+  { line = "u~w`Hwb_y@AA" },
+]
+posts = [[84, 47.5492, 9.37842], [85, 47.54275, 9.38622], [86, 47.53801, 9.39751], [87, 47.53244, 9.40788], [88, 47.52648, 9.41784], [89, 47.5204, 9.42717], [90, 47.51321, 9.43301], [91, 47.50454, 9.43555], [92, 47.49905, 9.44605], [93, 47.4948, 9.45778], [94, 47.49049, 9.46924], [95, 47.48375, 9.47791], [96, 47.47948, 9.48902], [97, 47.47753, 9.50168]]
+
+[[connections]]
+km = 84.701
+station = "Egnach"
+lines = [
+  { id = "831", ref = "831", km = 79.235 },
+]
+
+[[connections]]
+km = 97.125
+station = "Rorschach"
+lines = [
+  { id = "831", ref = "831", km = 65.131 },
+]

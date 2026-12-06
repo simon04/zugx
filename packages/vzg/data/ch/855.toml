@@ -1,0 +1,35 @@
+id = "855"
+ref = "855"
+operator = "AB"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.003
+kmTo = 2.191
+length = 2.137
+speeds = [[0.003, 0.323, "", ""], [0.323, 0.401, 25, 25], [0.401, 0.976, "", ""], [0.976, 1.046, 50, 50], [1.046, 2.191, "", ""]]
+curves = [[0.195, 0.414, 1290], [0.469, 0.551, 1930], [0.715, 0.852, 960], [0.928, 1.69, 270], [1.739, 2.081, 160]]
+points = [
+  { km = 0.009, kind = "station", label = "St. Gallen AB", uic = "8506370", ele = 669, pos = [47.42222, 9.36892] },
+  { km = 0.052, kind = "station", label = "St. Gallen", uic = "8506302", pos = [47.42325, 9.36981], ele = 670 },
+  { km = 0.811, kind = "station", label = "St. Gallen Güterbahnhof", uic = "8519306", pos = [47.4173, 9.36247] },
+  { km = 1.982, kind = "stop", label = "Riethüsli", uic = "8506371", pos = [47.41141, 9.36723], ele = 749 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.147, kmTo = 1.185, length = 39 },
+  { kind = "tunnel", kmFrom = 1.25, kmTo = 1.956, length = 720, name = "Ruckhaldetunnel" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "edm`H{zdx@pJ`P" },
+  { line = "sxl`Hyidx@`BzB", v = 25 },
+  { line = "qul`H}edx@vMjPnFdK" },
+  { line = "i_l`Hkhcx@|A|B", v = 50 },
+  { line = "k|k`Hmdcx@bCrBxEH" },
+  { line = "mqk`Ho`cx@`EgBzCiGl@aHw@qP`@kCrBsC", tunnel = true },
+  { line = "cbk`Huodx@`Ci@tDj@fBu@" },
+]
+posts = [[1, 47.41621, 9.36063], [2, 47.41132, 9.36733]]

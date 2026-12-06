@@ -1,0 +1,43 @@
+id = "4322-konstanz-konstanz-grenze-romanshorn"
+ref = "4322"
+name = "4322 Konstanz - Konstanz Grenze Romanshorn"
+operator = "DB Netz AG"
+gauge = "1435"
+from = "Konstanz"
+to = "Konstanz Grenze Romanshorn"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.7
+length = 0.7
+speeds = [[0, 0.335, 40, 40], [0.335, 0.7, 20, 20]]
+curves = [[0.1, 0.45, 620]]
+points = [
+  { km = 0.057, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 0.086, kind = "signal", signal = "minor", dir = 1 },
+  { km = 0.2, kind = "signal", signal = "crossing_info", dir = 1 },
+  { km = 0.219, kind = "signal", signal = "crossing_info", dir = 1 },
+  { km = 0.259, kind = "signal", signal = "distant", dir = -1 },
+  { km = 0.263, kind = "signal", signal = "minor", dir = -1 },
+  { km = 0.268, kind = "signal", signal = "crossing_info", dir = -1 },
+  { km = 0.331, kind = "signal", signal = "minor", dir = 1 },
+  { km = 0.518, kind = "signal", label = "N 3", signal = "main,minor,route,traversable", dir = -1 },
+  { km = 0.521, kind = "signal", signal = "stop", dir = -1 },
+  { km = 0.617, kind = "signal", signal = "main_repeated", dir = -1 },
+  { km = 0.636, kind = "signal", signal = "stop", dir = -1 },
+  { km = 0.638, kind = "stop", label = "Konstanz", uic = "8003400", pos = [47.65819, 9.17734] },
+  { km = 0.655, kind = "signal", signal = "stop", dir = -1 },
+  { km = 0.682, kind = "signal", signal = "stop", dir = -1 },
+  { km = 0.687, kind = "signal", label = "3 II", signal = "minor", dir = -1 },
+  { km = 0.69, kind = "signal", label = "3 III", signal = "minor", dir = 1 },
+  { km = 0.7, kind = "stop", label = "Konstanz", uic = "8003400", pos = [47.65874, 9.17749] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "adzaHwp_w@kGtDoHr@", v = 40 },
+  { line = "}uzaHmi_w@eS{C", v = 20 },
+]
+posts = [[0, 47.65265, 9.17788]]

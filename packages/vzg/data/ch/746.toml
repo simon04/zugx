@@ -1,0 +1,28 @@
+id = "746"
+ref = "746"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.702
+length = 0.702
+speeds = [[0, 0.702, 100, 100]]
+curves = [[0.1, 0.6, 480]]
+points = [
+  { km = 0.278, kind = "signal", label = "F291", signal = "combined,speed_limit_distant,station", dir = -1 },
+  { km = 0.521, kind = "signal", label = "G291", signal = "combined,speed_limit_distant", dir = 1 },
+  { km = 0.523, kind = "signal", signal = "distant,speed_limit_distant", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.136, kmTo = 0.159, length = 23 },
+  { kind = "bridge", kmFrom = 0.293, kmTo = 0.702, length = 409 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "usi`Haiqs@uDrOs@`Jf@pKzCrL", v = 100 },
+]
+posts = [[0, 47.40427, 8.61345]]

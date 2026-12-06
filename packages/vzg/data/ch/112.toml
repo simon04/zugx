@@ -1,0 +1,55 @@
+id = "112"
+ref = "112"
+operator = "MVR-cev"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.715
+length = 5.715
+speeds = [[0, 5.715, "", ""]]
+curves = [[0.1, 0.3, 250], [0.4, 0.475, 1490], [0.65, 0.8, 580], [0.875, 1.025, 980], [1.1, 1.15, 440], [1.2, 1.475, 110], [1.55, 2.4, 170], [2.525, 3.15, 350], [3.325, 4.15, 150], [4.2, 4.275, 430], [4.325, 4.725, 1180], [4.775, 5.45, 430], [5.55, 5.6, 1030]]
+points = [
+  { km = 0.066, kind = "station", label = "Vevey MVR", uic = "8519324", pos = [46.46324, 6.84377] },
+  { km = 0.072, kind = "station", label = "Vevey", uic = "8501200", ele = 386, pos = [46.46295, 6.84339] },
+  { km = 1.578, kind = "stop", label = "Vevey Vignerons", uic = "8502476", pos = [46.46921, 6.85287] },
+  { km = 1.889, kind = "stop", label = "Clies", uic = "8501261", pos = [46.46756, 6.85515] },
+  { km = 2.518, kind = "stop", label = "Hauteville", uic = "8501262", pos = [46.46631, 6.86101], ele = 501 },
+  { km = 2.939, kind = "stop", label = "Château-d'Hauteville", uic = "8501263", pos = [46.46851, 6.86529], ele = 515 },
+  { km = 3.549, kind = "station", label = "Saint-Légier-Gare", uic = "8501280", pos = [46.4705, 6.872], ele = 533 },
+  { km = 4.001, kind = "stop", label = "Saint-Légier-Village", uic = "8501264", pos = [46.47102, 6.8764], ele = 553 },
+  { km = 4.519, kind = "stop", label = "La Chiésaz", uic = "8501265", pos = [46.46956, 6.88216], ele = 577 },
+  { km = 5.273, kind = "stop", label = "Château-de-Blonay", uic = "8501266", pos = [46.46836, 6.89184], ele = 605 },
+  { km = 5.7, kind = "station", label = "Blonay", uic = "8501281", pos = [46.46571, 6.89578], ele = 620 },
+  { km = 5.715, kind = "station", label = "Blonay BC", pos = [46.4652, 6.8962] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 1.346, kmTo = 1.432, length = 85, name = "Tunnel de Gilamont" },
+  { kind = "bridge", kmFrom = 2.886, kmTo = 2.904, length = 19 },
+  { kind = "bridge", kmFrom = 3.21, kmTo = 3.341, length = 131 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}wqzGcywh@mBxDsAX{CgBuHuHsJkLaG}M{FoJmCsBWmCt@kB" },
+  { line = "skszGuryh@bA]lA^", tunnel = true },
+  { line = "agszGsryh@hH~DhBEhAmB\\{FfBsDhHeBtA}CuEc`@sC}DqCwIwDaE}@{B_Bg]q@mAgFiDq@uEZcC|BoC\\qAS{BwBuCQsCxBoKdCcF`BwK|AqWlB}Jy@kIHkCvC_MvH_MlCkC" },
+]
+posts = [[0, 46.46287, 6.8445], [1, 46.46966, 6.85056], [2, 46.4667, 6.85573], [3, 46.46892, 6.86575], [4, 46.47099, 6.87641], [5, 46.46841, 6.88846]]
+
+[[connections]]
+km = 0.066
+station = "Vevey MVR"
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", km = 18.345 },
+]
+
+[[connections]]
+km = 0.072
+station = "Vevey"
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", km = 17.522 },
+  { id = "111", ref = "111", km = 0.29 },
+]

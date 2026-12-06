@@ -1,0 +1,83 @@
+id = "504"
+ref = "504"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 16.886
+length = 16.886
+speeds = [[0, 2.738, 100, 100], [2.738, 2.904, 85, 85], [2.904, 3.085, 100, 100], [3.085, 3.293, 60, 60], [3.293, 7.219, 100, 100], [7.219, 7.415, 85, 85], [7.415, 13.482, 100, 100], [13.482, 14.954, 80, 80], [14.954, 14.961, 100, 100], [14.961, 16.886, 80, 80]]
+curves = [[0.1, 0.175, 1810], [0.3, 0.475, 1110], [0.975, 1.15, 2160], [2.125, 2.175, 2290], [2.3, 2.45, 2400], [2.6, 2.95, 1210], [3.75, 3.85, 1680], [5.3, 5.65, 610], [5.875, 5.925, 2760], [6.275, 6.4, 1700], [6.625, 6.825, 1000], [6.975, 7.475, 570], [8.35, 8.525, 1380], [8.9, 8.95, 2380], [9.075, 9.325, 860], [9.425, 9.675, 1000], [10.275, 10.5, 800], [10.55, 10.9, 560], [11.3, 11.575, 830], [11.9, 12.15, 740], [12.225, 12.475, 930], [13.125, 13.4, 890], [13.475, 14.2, 300], [14.325, 14.75, 450], [15.75, 16.3, 610], [16.35, 16.475, 1580]]
+points = [
+  { km = 0.024, kind = "station", label = "Suhr AVA", uic = "8519708", ele = 397, pos = [47.37126, 8.08245] },
+  { km = 0.06, kind = "station", label = "Suhr", uic = "8502103", pos = [47.37163, 8.08206], ele = 397 },
+  { km = 3.085, kind = "stop", label = "Oberentfelden", uic = "8502102", pos = [47.35647, 8.04839], ele = 415 },
+  { km = 3.222, kind = "halt", label = "Oberentfelden Engelplatz", uic = "8502194", ele = 413, pos = [47.35605, 8.04653] },
+  { km = 5.829, kind = "station", label = "Kölliken", uic = "8502101", pos = [47.33729, 8.02643], ele = 428 },
+  { km = 7.478, kind = "stop", label = "Kölliken Oberdorf", uic = "8502122", pos = [47.32459, 8.01861], ele = 444 },
+  { km = 10.139, kind = "station", label = "Safenwil", uic = "8502100", pos = [47.32172, 7.98351], ele = 472 },
+  { km = 11.757, kind = "station", label = "Walterswil-Striegel", uic = "8502121", pos = [47.31991, 7.96322], ele = 467 },
+  { km = 15.01, kind = "stop", label = "Küngoldingen", uic = "8502120", pos = [47.30228, 7.94186] },
+  { km = 16.696, kind = "station", label = "Zofingen", uic = "8502001", pos = [47.28785, 7.94313], ele = 432 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.361, kmTo = 2.379, length = 18 },
+  { kind = "bridge", kmFrom = 3.293, kmTo = 3.309, length = 16 },
+  { kind = "bridge", kmFrom = 6.422, kmTo = 6.434, length = 12 },
+  { kind = "bridge", kmFrom = 6.501, kmTo = 6.512, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "egc`Hgrip@zNtTtUpm@z`@`}AbHf[", v = 100 },
+  { line = "su``Huscp@vDvI", v = 85 },
+  { line = "{o``H}hcp@`FzI", v = 100 },
+  { line = "yh``Ha~bp@bGlK", v = 60 },
+  { line = "u```Hsqbp@pTl_@pw@vfAjJtKhH`Dhg@dFdSnE~PrJ|F~G", v = 100 },
+  { line = "mgz_Hku}o@dBjEdAtF", v = 85 },
+  { line = "abz_Hig}o@~IbqAd@`~@hDxa@Kvy@[dGoC`SL~NjFfk@|Obg@pEd_@~Tzy@nBnT", v = 100 },
+  { line = "o}w_Hkgno@x@fHlBzE`DzCdE~@xC[dCqAzL{PbE}BxGF~LdD", v = 80 },
+  { line = "eyu_Hedno@JB", v = 100 },
+  { line = "yxu_Hadno@dn@lP|GNrIeCzI{HvVeQ", v = 80 },
+]
+posts = [[0, 47.37155, 8.08244], [1, 47.36576, 8.07237], [2, 47.3615, 8.06068], [3, 47.35698, 8.0493], [4, 47.35062, 8.03993], [5, 47.3438, 8.03128], [6, 47.33577, 8.02634], [7, 47.3271, 8.02318], [8, 47.32362, 8.01164], [9, 47.3227, 7.99849], [10, 47.32181, 7.98538], [11, 47.32246, 7.97237], [12, 47.3188, 7.96044], [13, 47.31515, 7.94841], [14, 47.31036, 7.93889], [15, 47.30235, 7.9418], [16, 47.29358, 7.93908]]
+
+[[connections]]
+km = 0.024
+station = "Suhr AVA"
+lines = [
+  { id = "644", ref = "644", km = 4.181 },
+  { id = "645", ref = "645", km = 7.79 },
+]
+
+[[connections]]
+km = 0.06
+station = "Suhr"
+lines = [
+  { id = "644", ref = "644", km = 4.154 },
+  { id = "645", ref = "645", km = 7.79 },
+]
+
+[[connections]]
+km = 3.085
+station = "Oberentfelden"
+lines = [
+  { id = "643", ref = "643", km = 4.288 },
+]
+
+[[connections]]
+km = 3.222
+station = "Oberentfelden Engelplatz"
+lines = [
+  { id = "643", ref = "643", km = 4.354 },
+]
+
+[[connections]]
+km = 16.696
+station = "Zofingen"
+lines = [
+  { id = "500", ref = "500", km = 46.853 },
+]

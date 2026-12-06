@@ -1,0 +1,31 @@
+id = "164"
+ref = "164"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.903
+length = 0.903
+speeds = [[0, 0.903, 90, 90]]
+curves = []
+points = [
+  { km = 0, kind = "halt", label = "Denges-Echandens", uic = "8501045", ele = 397, pos = [46.52912, 6.54046] },
+  { km = 0.746, kind = "signal", signal = "combined", dir = 1 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wx~zGmu|f@s_@ow@", v = 90 },
+]
+posts = [[0, 46.52956, 6.54183]]
+
+[[connections]]
+km = 0
+station = "Denges-Echandens"
+lines = [
+  { id = "150", ref = "150", km = 8.595 },
+  { id = "151", ref = "151", km = 199.275 },
+]

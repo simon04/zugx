@@ -1,0 +1,27 @@
+id = "723"
+ref = "723"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.672
+length = 1.672
+speeds = [[0, 1.119, 160, 160], [1.119, 1.672, 95, 95]]
+curves = [[0.1, 0.975, 790], [1.05, 1.55, 560]]
+points = []
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 1.457, length = 1457 },
+  { kind = "bridge", kmFrom = 1.617, kmTo = 1.634, length = 17 },
+  { kind = "bridge", kmFrom = 1.655, kmTo = 1.672, length = 17 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ctv_Hgycs@pNsJfH_MdBsF`BiJhA_Y", tunnel = true, v = 160 },
+  { line = "wru_Hy_fs@`BaLrDiJ", tunnel = true, v = 95 },
+  { line = "aju_Hexfs@`FiG", v = 95 },
+]
+posts = [[0, 47.30706, 8.54436], [1, 47.30182, 8.55408]]

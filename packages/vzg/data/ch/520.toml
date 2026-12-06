@@ -1,0 +1,76 @@
+id = "520"
+ref = "520"
+name = "Donnerbaum"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 7.805
+length = 7.805
+speeds = [[0, 2.307, 70, 70], [2.307, 2.461, 85, 85], [2.461, 2.615, 125, 85], [2.615, 6.515, 125, 125], [6.515, 6.704, 110, 110], [6.704, 7.805, 90, 90]]
+curves = [[0.325, 1.025, 1100], [1.2, 1.825, 460], [1.875, 3.225, 770], [3.375, 3.475, 2660], [3.875, 4, 1390], [4.075, 4.225, 1840], [6.65, 6.75, 30]]
+points = [
+  { km = 1.785, kind = "signal", label = "1P", signal = "main", dir = -1 },
+  { km = 2.043, kind = "signal", label = "N95", signal = "distant,main", dir = 1 },
+  { km = 2.461, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 2.569, kind = "signal", label = "N96", signal = "distant,main", dir = -1 },
+  { km = 2.615, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 2.859, kind = "signal", label = "P101", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 2.861, kind = "signal", label = "N**96", signal = "distant", dir = -1 },
+  { km = 3.182, kind = "signal", label = "S921", signal = "combined", dir = -1 },
+  { km = 3.269, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+  { km = 3.616, kind = "halt", label = "Basel St. Jakob", uic = "8500038", ele = 276, pos = [47.54263, 7.61927] },
+  { km = 3.633, kind = "signal", label = "P931", signal = "combined,speed_limit_distant", dir = 1 },
+  { km = 3.634, kind = "signal", label = "S931", signal = "combined,speed_limit_distant", dir = -1 },
+  { km = 4.151, kind = "signal", label = "P941", signal = "combined,speed_limit_distant", dir = 1 },
+  { km = 4.708, kind = "signal", label = "P951", signal = "combined,speed_limit_distant", dir = 1 },
+  { km = 4.71, kind = "signal", label = "S105", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 5.178, kind = "signal", label = "A105", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 5.878, kind = "signal", label = "C3", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 6.099, kind = "signal", label = "D3", signal = "combined,speed_limit", dir = 1 },
+  { km = 6.103, kind = "signal", label = "C**3", signal = "distant,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 7.294, kind = "signal", label = "C**4", signal = "distant,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 7.296, kind = "signal", label = "D4", signal = "combined,speed_limit", dir = -1 },
+  { km = 7.406, kind = "station", label = "Muttenz", uic = "8500020", pos = [47.53356, 7.64785], ele = 281 },
+  { km = 7.541, kind = "signal", label = "C4", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.072, kmTo = 0.313, length = 242 },
+  { kind = "bridge", kmFrom = 0.488, kmTo = 0.536, length = 48 },
+  { kind = "bridge", kmFrom = 1.315, kmTo = 1.4, length = 85 },
+  { kind = "tunnel", kmFrom = 1.452, kmTo = 1.738, length = 286, name = "Singertunnel" },
+  { kind = "bridge", kmFrom = 3.537, kmTo = 3.568, length = 31 },
+  { kind = "bridge", kmFrom = 3.806, kmTo = 3.909, length = 104 },
+  { kind = "bridge", kmFrom = 4.178, kmTo = 4.199, length = 21 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}~gaHy_nm@jUmMxF}AhF]bKd@rNvDnEjBnDlD", v = 70 },
+  { line = "uqeaHkbnm@dDpHjAxI", tunnel = true, v = 70 },
+  { line = "cjeaH_nmm@`@vY~@rHjBdH", v = 70 },
+  { line = "uceaHm`lm@wBqJ", v = 85 },
+  { line = "mgeaH_llm@_AmKGwJV_JzAeLfU}}@bEiUxx@ukD", v = 125 },
+  { line = "{obaHi~um@nCgM", v = 110 },
+  { line = "kkbaHqlvm@oZdqA", v = 90 },
+]
+posts = [[0, 47.55967, 7.61357], [1, 47.55107, 7.6161], [2, 47.54602, 7.60723], [3, 47.54564, 7.61233], [4, 47.54158, 7.6242], [5, 47.53766, 7.63618], [6, 47.53375, 7.64818], [7, 47.53212, 7.65304]]
+
+[[connections]]
+km = 3.616
+station = "Basel St. Jakob"
+lines = [
+  { id = "500", ref = "500", km = 91.691 },
+  { id = "511", ref = "511", km = 11.98 },
+  { id = "522", ref = "522", km = 2.189 },
+]
+
+[[connections]]
+km = 7.406
+station = "Muttenz"
+lines = [
+  { id = "500", ref = "500", km = 89.305 },
+]

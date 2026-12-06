@@ -1,0 +1,51 @@
+id = "125"
+ref = "125"
+operator = "TPC"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.143
+length = 1.143
+speeds = [[0, 1.143, "", ""]]
+curves = [[0.1, 0.25, 120], [0.425, 0.6, 310], [0.65, 0.75, 360], [0.925, 1.025, 200]]
+points = [
+  { km = 0.085, kind = "stop", label = "Aigle TPC", uic = "8519338", pos = [46.31638, 6.96423] },
+  { km = 0.135, kind = "station", label = "Aigle", uic = "8501400", ele = 415, pos = [46.31684, 6.96377] },
+  { km = 0.701, kind = "stop", label = "Aigle-Place-du-Marché", uic = "8501554", pos = [46.31784, 6.97109], ele = 415 },
+  { km = 1.111, kind = "station", label = "Aigle-Dépôt", uic = "8501484", ele = 430, pos = [46.31828, 6.97545] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.076, kmTo = 1.091, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{_uyGwgoi@sEjBm@OiFmXQ}DnAiFn@cZQsA{@gAo@J_@lA" },
+]
+posts = [[0, 46.31566, 6.9646], [1, 46.31757, 6.97465]]
+
+[[connections]]
+km = 0.085
+station = "Aigle TPC"
+lines = [
+  { id = "123", ref = "123", km = 0.016 },
+  { id = "129", ref = "129", km = 0.011 },
+]
+
+[[connections]]
+km = 0.135
+station = "Aigle"
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", km = 39.269 },
+  { id = "129", ref = "129", km = 0 },
+]
+
+[[connections]]
+km = 1.111
+station = "Aigle-Dépôt"
+lines = [
+  { id = "123", ref = "123", km = 0.984 },
+]

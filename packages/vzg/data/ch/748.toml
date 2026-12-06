@@ -1,0 +1,58 @@
+id = "748"
+ref = "748"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 8.945
+length = 8.945
+speeds = [[0, 1.964, 120, 120], [1.964, 3.899, 80, 80], [3.899, 8.945, 120, 120]]
+curves = [[0.2, 0.725, 800], [0.8, 1.05, 1120], [1.175, 1.325, 1690], [1.85, 2.15, 640], [2.2, 2.6, 380], [2.65, 2.95, 690], [3.65, 3.7, 2690], [4.075, 5.925, 640], [7.4, 8.55, 1000], [8.6, 8.675, 1250]]
+points = [
+  { km = 1.85, kind = "station", label = "Zürich Hardbrücke", uic = "8503020", ele = 415, pos = [47.38516, 8.51739] },
+  { km = 3.569, kind = "stop", label = "Zürich Hauptbahnhof (Löwenstrasse)", uic = "8516144", pos = [47.37834, 8.5372] },
+  { km = 3.728, kind = "station", label = "Zürich Hauptbahnhof", uic = "8503000", ele = 408, pos = [47.3781, 8.53936] },
+  { km = 4.132, kind = "station", label = "Central Polybahn", uic = "8503499", ele = 411, pos = [47.37652, 8.54417] },
+  { km = 4.298, kind = "station", label = "Polyterrasse ETH", uic = "8503500", ele = 449, pos = [47.37683, 8.54632] },
+  { km = 6.047, kind = "station", label = "Rigiblick", uic = "8530473", ele = 585, pos = [47.38733, 8.55334] },
+  { km = 6.091, kind = "halt", label = "Germaniastrasse", uic = "8591156", ele = 565, pos = [47.3871, 8.55216] },
+  { km = 6.121, kind = "halt", label = "Hadlaubstrasse", uic = "8591171", ele = 538, pos = [47.38676, 8.55109] },
+  { km = 6.144, kind = "halt", label = "Goldauerstrasse", uic = "8591164", ele = 517, pos = [47.38629, 8.54997] },
+  { km = 6.166, kind = "station", label = "Seilbahn Rigiblick", uic = "8591362", ele = 489, pos = [47.38588, 8.54895] },
+  { km = 8.579, kind = "signal", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.405, kmTo = 1.562, length = 1157, name = "Letzigrabenbrücke" },
+  { kind = "bridge", kmFrom = 2.17, kmTo = 2.568, length = 398, name = "Kohlendreieckbrücke" },
+  { kind = "tunnel", kmFrom = 3.183, kmTo = 3.899, length = 716 },
+  { kind = "tunnel", kmFrom = 3.899, kmTo = 8.544, length = 4644, name = "Weinbergtunnel" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "y~f`Hqbzr@x@aVfBiNnCkJfJ_SpE}ObPyz@", v = 120 },
+  { line = "ire`Hau~r@hCgG~FeJ`BmFf@iHO{UjGw]", v = 80 },
+  { line = "yyd`H{nas@xNsu@", tunnel = true, v = 80 },
+  { line = "_jd`Hoecs@fE{RjAwMOuLqBgN_EcKcHaImIgDuIKaHpB}GtFc`A`~A{G~HoIlFyKjCcMIgIaC", tunnel = true, v = 120 },
+  { line = "kui`Hcebs@cTuJ", v = 120 },
+]
+posts = [[0, 47.39069, 8.49465], [1, 47.3871, 8.50641], [2, 47.38339, 8.51848], [3, 47.38029, 8.53021], [4, 47.37673, 8.5424], [5, 47.3781, 8.55427], [6, 47.38616, 8.55249], [7, 47.39254, 8.54312], [8, 47.39974, 8.53554]]
+
+[[connections]]
+km = 1.85
+station = "Zürich Hardbrücke"
+lines = [
+  { id = "720", ref = "720", km = 1.062 },
+  { id = "745", ref = "745", km = 0 },
+  { id = "760", ref = "760", km = 19.769 },
+]
+
+[[connections]]
+km = 4.298
+station = "Polyterrasse ETH"
+lines = [
+  { id = "745", ref = "745", km = 2.351 },
+]

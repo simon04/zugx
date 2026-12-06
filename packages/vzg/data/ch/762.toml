@@ -1,0 +1,38 @@
+id = "762"
+ref = "762"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 52.492
+kmTo = 52.797
+length = 0.303
+speeds = [[52.492, 52.515, 80, 80], [52.515, 52.598, 70, 70], [52.598, 52.797, 80, 80]]
+curves = [[52.593, 52.643, 840]]
+points = [
+  { km = 52.492, kind = "halt", label = "Schloss Laufen am Rheinfall", uic = "8506039", ele = 389, pos = [47.67649, 8.61404] },
+  { km = 52.596, kind = "signal", label = "A752", signal = "distant,slope,speed_limit_distant,station_distant", dir = 1 },
+  { km = 52.597, kind = "signal", label = "D752", signal = "distant,slope,speed_limit_distant,station_distant", dir = -1 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 52.515, kmTo = 52.581, length = 66, name = "Tunnel Laufen" },
+  { kind = "bridge", kmFrom = 52.598, kmTo = 52.781, length = 182, name = "Rheinfallbrücke" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "iy~aHinqs@Kw@", v = 80 },
+  { line = "uy~aHapqs@SmD", tunnel = true, v = 70 },
+  { line = "iz~aHouqs@Ak@", v = 70 },
+  { line = "kz~aH{vqs@?qO", v = 80 },
+]
+posts = []
+
+[[connections]]
+km = 52.492
+station = "Schloss Laufen am Rheinfall"
+lines = [
+  { id = "770", ref = "770", km = 52.479 },
+]

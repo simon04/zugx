@@ -1,0 +1,240 @@
+id = "650"
+ref = "650"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 31.769
+length = 31.769
+speeds = [[0, 1.365, 140, 140], [1.365, 1.489, "", ""], [1.489, 10.805, 140, 140], [10.805, 16.037, 130, 130], [16.037, 18.948, 140, 140], [18.948, 23.381, 160, 160], [23.381, 25.243, 140, 140], [25.243, 26.108, 150, 150], [26.108, 26.777, 155, 155], [26.777, 31.61, 160, 160], [31.61, 31.769, 125, 125]]
+curves = [[0.475, 1.25, 1080], [6.175, 6.525, 1180], [7.05, 8.225, 1140], [8.575, 9.3, 1470], [10.65, 10.975, 1050], [11.55, 11.95, 890], [12.45, 13.25, 730], [14.775, 15.325, 670], [15.425, 15.55, 1910], [17.125, 17.575, 1140], [17.7, 19.125, 1060], [24.2, 24.425, 2550], [27.025, 27.1, 2960], [27.175, 28.525, 1680], [28.725, 30.4, 1680], [30.575, 30.925, 2010]]
+points = [
+  { km = 5.803, kind = "stop", label = "Mellingen Heitersberg", uic = "8516219", pos = [47.42805, 8.27591], ele = 401 },
+  { km = 8.017, kind = "signal", label = "A425", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 8.686, kind = "signal", label = "C43", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 8.688, kind = "signal", label = "D53", signal = "combined,speed_limit", dir = -1 },
+  { km = 8.965, kind = "signal", label = "E3", signal = "combined,speed_limit", dir = -1 },
+  { km = 9.185, kind = "signal", label = "E**3", signal = "distant,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 9.434, kind = "station", label = "Mägenwil", uic = "8502106", pos = [47.41446, 8.23516], ele = 416 },
+  { km = 9.519, kind = "signal", label = "G3", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 10.131, kind = "signal", label = "K426", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 11.204, kind = "station", label = "Othmarsingen", uic = "8502105", pos = [47.40736, 8.21488], ele = 419 },
+  { km = 15.465, kind = "station", label = "Lenzburg", uic = "8502119", pos = [47.39114, 8.1703], ele = 406 },
+  { km = 18.388, kind = "signal", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 18.558, kind = "signal", signal = "combined", dir = -1 },
+  { km = 19.059, kind = "signal", label = "E**3", signal = "distant", dir = 1 },
+  { km = 19.065, kind = "signal", label = "D3", signal = "combined,speed_limit", dir = -1 },
+  { km = 19.12, kind = "station", label = "Rupperswil", uic = "8502114", ele = 374, pos = [47.40322, 8.12711] },
+  { km = 19.466, kind = "signal", label = "E3", signal = "combined", dir = 1 },
+  { km = 20.243, kind = "signal", signal = "combined", dir = 1 },
+  { km = 20.245, kind = "signal", signal = "combined,speed_limit", dir = -1 },
+  { km = 21.777, kind = "signal", signal = "combined,speed_limit_distant", dir = 1 },
+  { km = 21.779, kind = "signal", signal = "combined,speed_limit_distant", dir = -1 },
+  { km = 23.288, kind = "signal", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 23.289, kind = "signal", signal = "combined,speed_limit", dir = -1 },
+  { km = 24.097, kind = "halt", label = "Aarau Torfeld", uic = "8519685", pos = [47.39351, 8.06256] },
+  { km = 24.158, kind = "signal", signal = "combined,speed_limit", dir = 1 },
+  { km = 24.159, kind = "signal", signal = "combined", dir = -1 },
+  { km = 24.754, kind = "signal", label = "F13", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 24.916, kind = "station", label = "Aarau AVA", uic = "8502170", ele = 383, pos = [47.39085, 8.05251] },
+  { km = 24.961, kind = "station", label = "Aarau", uic = "8502113", pos = [47.39146, 8.05131], ele = 383 },
+  { km = 25.184, kind = "signal", label = "J3", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 26.015, kind = "signal", signal = "combined,speed_limit", dir = 1 },
+  { km = 26.777, kind = "signal", signal = "combined", dir = 1 },
+  { km = 26.92, kind = "signal", signal = "combined", dir = -1 },
+  { km = 27.36, kind = "signal", signal = "combined", dir = 1 },
+  { km = 27.538, kind = "signal", signal = "distant", dir = -1 },
+  { km = 31.109, kind = "signal", label = "P456", signal = "combined", dir = -1 },
+  { km = 31.253, kind = "signal", signal = "combined", dir = 1 },
+  { km = 31.617, kind = "signal", signal = "combined", dir = 1 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.61, kmTo = 5.526, length = 4916, name = "Heitersbergtunnel" },
+  { kind = "bridge", kmFrom = 5.986, kmTo = 6.197, length = 212 },
+  { kind = "bridge", kmFrom = 6.743, kmTo = 6.958, length = 215 },
+  { kind = "bridge", kmFrom = 7.496, kmTo = 7.577, length = 81 },
+  { kind = "bridge", kmFrom = 7.982, kmTo = 8.008, length = 26 },
+  { kind = "bridge", kmFrom = 10.14, kmTo = 10.154, length = 13 },
+  { kind = "bridge", kmFrom = 12.691, kmTo = 12.827, length = 136 },
+  { kind = "bridge", kmFrom = 13.182, kmTo = 13.271, length = 90 },
+  { kind = "bridge", kmFrom = 14.624, kmTo = 14.677, length = 54 },
+  { kind = "bridge", kmFrom = 16.037, kmTo = 16.094, length = 56 },
+  { kind = "bridge", kmFrom = 17.83, kmTo = 17.858, length = 29 },
+  { kind = "bridge", kmFrom = 18.477, kmTo = 18.526, length = 49 },
+  { kind = "bridge", kmFrom = 18.605, kmTo = 18.656, length = 51 },
+  { kind = "bridge", kmFrom = 19.934, kmTo = 19.96, length = 26 },
+  { kind = "bridge", kmFrom = 22.507, kmTo = 22.552, length = 45 },
+  { kind = "bridge", kmFrom = 22.605, kmTo = 22.669, length = 64 },
+  { kind = "bridge", kmFrom = 23.148, kmTo = 23.201, length = 54 },
+  { kind = "tunnel", kmFrom = 25.243, kmTo = 25.821, length = 578 },
+  { kind = "bridge", kmFrom = 25.932, kmTo = 25.968, length = 36 },
+  { kind = "tunnel", kmFrom = 27.6, kmTo = 30.703, length = 3103, name = "Eppenberg-Tunnel" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "aso`Hw{}q@sN`l@", v = 140 },
+  { line = "ubp`Hun|q@eBdPYvKRvLrAxP", tunnel = true, v = 140 },
+  { line = "mcp`Heqzq@l@bI", tunnel = true },
+  { line = "_bp`Hagzq@tt@|dI", tunnel = true, v = 140 },
+  { line = "iln`Hcapq@nJv~@RvLq@xu@v@bQ|AvKvDtNzGvMla@pa@rD~FpFtLzDlMfHb\\pXtuA", v = 140 },
+  { line = "cvj`H_edq@vGfOhW|d@jI|Gn_@vOtEtCrHpJvEdNfBtMvQzwBr@jQqAnQwFzUeJbf@", v = 130 },
+  { line = "_qg`Hgkyp@y[vxAgErKuP~WuChHeCjJmBbNq@~NFtLjAvR", v = 140 },
+  { line = "_qi`Hsvrp@dKn~@ji@lfH", v = 160 },
+  { line = "mzg`Huogp@vJ~kA~PxeA", v = 140 },
+  { line = "u|f`H{{bp@hJ~k@", tunnel = true, v = 150 },
+  { line = "kqf`H{nap@fDnU", v = 150 },
+  { line = "clf`Hkx`p@bL`s@", v = 155 },
+  { line = "__f`Hid_p@~Jvb@nJtU", v = 160 },
+  { line = "oge`H{i}o@hKlOlLjKnLhGh[|K|JfHjJhK~InOjHhSrExTfEh]", tunnel = true, v = 160 },
+  { line = "kka`Hiixo@fDpPbQfp@", v = 160 },
+  { line = "_t``Hofvo@hCpJ", v = 125 },
+]
+posts = [[0, 47.43489, 8.3502], [1, 47.43802, 8.33792], [2, 47.43621, 8.32492], [3, 47.43409, 8.312], [4, 47.43195, 8.29909], [5, 47.42981, 8.28617], [6, 47.42757, 8.2733], [7, 47.42697, 8.26016], [8, 47.42379, 8.24825], [9, 47.4167, 8.24021], [10, 47.41268, 8.22836], [11, 47.40871, 8.21651], [12, 47.40199, 8.20796], [13, 47.3943, 8.20175], [14, 47.39196, 8.18897], [15, 47.39017, 8.17597], [16, 47.39346, 8.16369], [17, 47.39726, 8.15165], [18, 47.4028, 8.14135], [19, 47.40373, 8.12855], [20, 47.40141, 8.11572], [21, 47.39952, 8.10274], [22, 47.39762, 8.08975], [23, 47.39577, 8.07675], [24, 47.39393, 8.06374], [25, 47.39108, 8.05118], [26, 47.38802, 8.03869], [27, 47.38479, 8.0263], [28, 47.3791, 8.01624], [29, 47.37075, 8.01147], [30, 47.36419, 8.00269], [31, 47.36087, 7.9904]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0
+kmTo = 31.769
+length = 31.769
+speeds = [[0, 1.365, 140, 140], [1.365, 1.489, "", ""], [1.489, 10.805, 140, 140], [10.805, 16.037, 130, 130], [16.037, 18.948, 140, 140], [18.948, 23.381, 160, 160], [23.381, 25.243, 140, 140], [25.243, 26.108, 150, 150], [26.108, 26.777, 155, 155], [26.777, 31.61, 160, 160], [31.61, 31.769, 125, 125]]
+curves = [[0.475, 1.25, 1080], [6.175, 6.525, 1180], [7.05, 8.225, 1140], [8.575, 9.3, 1470], [10.65, 10.975, 1050], [11.55, 11.95, 890], [12.45, 13.25, 730], [14.775, 15.325, 670], [15.425, 15.55, 1910], [17.125, 17.575, 1140], [17.7, 19.125, 1060], [24.2, 24.425, 2550], [27.025, 27.1, 2960], [27.175, 28.525, 1680], [28.725, 30.4, 1680], [30.575, 30.925, 2010]]
+points = [
+  { km = 5.803, kind = "stop", label = "Mellingen Heitersberg", uic = "8516219", pos = [47.42805, 8.27591], ele = 401 },
+  { km = 8.017, kind = "signal", label = "A425", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 8.686, kind = "signal", label = "C43", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 8.688, kind = "signal", label = "D53", signal = "combined,speed_limit", dir = -1 },
+  { km = 8.965, kind = "signal", label = "E3", signal = "combined,speed_limit", dir = -1 },
+  { km = 9.185, kind = "signal", label = "E**3", signal = "distant,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 9.434, kind = "station", label = "Mägenwil", uic = "8502106", pos = [47.41446, 8.23516], ele = 416 },
+  { km = 9.519, kind = "signal", label = "G3", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 10.131, kind = "signal", label = "K426", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 11.204, kind = "station", label = "Othmarsingen", uic = "8502105", pos = [47.40736, 8.21488], ele = 419 },
+  { km = 15.465, kind = "station", label = "Lenzburg", uic = "8502119", pos = [47.39114, 8.1703], ele = 406 },
+  { km = 18.388, kind = "signal", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 18.558, kind = "signal", signal = "combined", dir = -1 },
+  { km = 19.059, kind = "signal", label = "E**3", signal = "distant", dir = 1 },
+  { km = 19.065, kind = "signal", label = "D3", signal = "combined,speed_limit", dir = -1 },
+  { km = 19.12, kind = "station", label = "Rupperswil", uic = "8502114", ele = 374, pos = [47.40322, 8.12711] },
+  { km = 19.466, kind = "signal", label = "E3", signal = "combined", dir = 1 },
+  { km = 20.243, kind = "signal", signal = "combined", dir = 1 },
+  { km = 20.245, kind = "signal", signal = "combined,speed_limit", dir = -1 },
+  { km = 21.777, kind = "signal", signal = "combined,speed_limit_distant", dir = 1 },
+  { km = 21.779, kind = "signal", signal = "combined,speed_limit_distant", dir = -1 },
+  { km = 23.288, kind = "signal", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 23.289, kind = "signal", signal = "combined,speed_limit", dir = -1 },
+  { km = 24.097, kind = "halt", label = "Aarau Torfeld", uic = "8519685", pos = [47.39351, 8.06256] },
+  { km = 24.158, kind = "signal", signal = "combined,speed_limit", dir = 1 },
+  { km = 24.159, kind = "signal", signal = "combined", dir = -1 },
+  { km = 24.754, kind = "signal", label = "F13", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 24.916, kind = "station", label = "Aarau AVA", uic = "8502170", ele = 383, pos = [47.39085, 8.05251] },
+  { km = 24.961, kind = "station", label = "Aarau", uic = "8502113", pos = [47.39146, 8.05131], ele = 383 },
+  { km = 25.184, kind = "signal", label = "J3", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 26.015, kind = "signal", signal = "combined,speed_limit", dir = 1 },
+  { km = 26.777, kind = "signal", signal = "combined", dir = 1 },
+  { km = 26.92, kind = "signal", signal = "combined", dir = -1 },
+  { km = 27.36, kind = "signal", signal = "combined", dir = 1 },
+  { km = 27.538, kind = "signal", signal = "distant", dir = -1 },
+  { km = 31.109, kind = "signal", label = "P456", signal = "combined", dir = -1 },
+  { km = 31.253, kind = "signal", signal = "combined", dir = 1 },
+  { km = 31.617, kind = "signal", signal = "combined", dir = 1 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.61, kmTo = 5.526, length = 4916, name = "Heitersbergtunnel" },
+  { kind = "bridge", kmFrom = 5.986, kmTo = 6.197, length = 212 },
+  { kind = "bridge", kmFrom = 6.743, kmTo = 6.958, length = 215 },
+  { kind = "bridge", kmFrom = 7.496, kmTo = 7.577, length = 81 },
+  { kind = "bridge", kmFrom = 7.982, kmTo = 8.008, length = 26 },
+  { kind = "bridge", kmFrom = 10.14, kmTo = 10.154, length = 13 },
+  { kind = "bridge", kmFrom = 12.691, kmTo = 12.827, length = 136 },
+  { kind = "bridge", kmFrom = 13.182, kmTo = 13.271, length = 90 },
+  { kind = "bridge", kmFrom = 14.624, kmTo = 14.677, length = 54 },
+  { kind = "bridge", kmFrom = 16.037, kmTo = 16.094, length = 56 },
+  { kind = "bridge", kmFrom = 17.83, kmTo = 17.858, length = 29 },
+  { kind = "bridge", kmFrom = 18.477, kmTo = 18.526, length = 49 },
+  { kind = "bridge", kmFrom = 18.605, kmTo = 18.656, length = 51 },
+  { kind = "bridge", kmFrom = 19.934, kmTo = 19.96, length = 26 },
+  { kind = "bridge", kmFrom = 22.507, kmTo = 22.552, length = 45 },
+  { kind = "bridge", kmFrom = 22.605, kmTo = 22.669, length = 64 },
+  { kind = "bridge", kmFrom = 23.148, kmTo = 23.201, length = 54 },
+  { kind = "tunnel", kmFrom = 25.243, kmTo = 25.821, length = 578 },
+  { kind = "bridge", kmFrom = 25.932, kmTo = 25.968, length = 36 },
+  { kind = "tunnel", kmFrom = 27.6, kmTo = 30.703, length = 3103, name = "Eppenberg-Tunnel" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "aso`Hw{}q@sN`l@", v = 140 },
+  { line = "ubp`Hun|q@eBdPYvKRvLrAxP", tunnel = true, v = 140 },
+  { line = "mcp`Heqzq@l@bI", tunnel = true },
+  { line = "_bp`Hagzq@tt@|dI", tunnel = true, v = 140 },
+  { line = "iln`Hcapq@nJv~@RvLq@xu@v@bQ|AvKvDtNzGvMla@pa@rD~FpFtLzDlMfHb\\pXtuA", v = 140 },
+  { line = "cvj`H_edq@vGfOhW|d@jI|Gn_@vOtEtCrHpJvEdNfBtMvQzwBr@jQqAnQwFzUeJbf@", v = 130 },
+  { line = "_qg`Hgkyp@y[vxAgErKuP~WuChHeCjJmBbNq@~NFtLjAvR", v = 140 },
+  { line = "_qi`Hsvrp@dKn~@ji@lfH", v = 160 },
+  { line = "mzg`Huogp@vJ~kA~PxeA", v = 140 },
+  { line = "u|f`H{{bp@hJ~k@", tunnel = true, v = 150 },
+  { line = "kqf`H{nap@fDnU", v = 150 },
+  { line = "clf`Hkx`p@bL`s@", v = 155 },
+  { line = "__f`Hid_p@~Jvb@nJtU", v = 160 },
+  { line = "oge`H{i}o@hKlOlLjKnLhGh[|K|JfHjJhK~InOjHhSrExTfEh]", tunnel = true, v = 160 },
+  { line = "kka`Hiixo@fDpPbQfp@", v = 160 },
+  { line = "_t``Hofvo@hCpJ", v = 125 },
+]
+posts = [[0, 47.43489, 8.3502], [1, 47.43802, 8.33792], [2, 47.43621, 8.32492], [3, 47.43409, 8.312], [4, 47.43195, 8.29909], [5, 47.42981, 8.28617], [6, 47.42757, 8.2733], [7, 47.42697, 8.26016], [8, 47.42379, 8.24825], [9, 47.4167, 8.24021], [10, 47.41268, 8.22836], [11, 47.40871, 8.21651], [12, 47.40199, 8.20796], [13, 47.3943, 8.20175], [14, 47.39196, 8.18897], [15, 47.39017, 8.17597], [16, 47.39346, 8.16369], [17, 47.39726, 8.15165], [18, 47.4028, 8.14135], [19, 47.40373, 8.12855], [20, 47.40141, 8.11572], [21, 47.39952, 8.10274], [22, 47.39762, 8.08975], [23, 47.39577, 8.07675], [24, 47.39393, 8.06374], [25, 47.39108, 8.05118], [26, 47.38802, 8.03869], [27, 47.38479, 8.0263], [28, 47.3791, 8.01624], [29, 47.37075, 8.01147], [30, 47.36419, 8.00269], [31, 47.36087, 7.9904]]
+
+[[connections]]
+km = 5.803
+station = "Mellingen Heitersberg"
+lines = [
+  { id = "703", ref = "703", km = 0.454 },
+]
+
+[[connections]]
+km = 11.204
+station = "Othmarsingen"
+lines = [
+  { id = "647", ref = "647", km = 2.64 },
+]
+
+[[connections]]
+km = 15.465
+station = "Lenzburg"
+lines = [
+  { id = "645", ref = "645", km = 0.154 },
+  { id = "651", ref = "651", km = 40.909 },
+]
+
+[[connections]]
+km = 19.12
+station = "Rupperswil"
+lines = [
+  { id = "151", ref = "151", km = 20.206 },
+  { id = "640", ref = "640", km = 0 },
+]
+
+[[connections]]
+km = 24.097
+station = "Aarau Torfeld"
+lines = [
+  { id = "644", ref = "644", km = 0.812 },
+]
+
+[[connections]]
+km = 24.916
+station = "Aarau AVA"
+lines = [
+  { id = "643", ref = "643", km = 0 },
+]
+
+[[connections]]
+km = 24.961
+station = "Aarau"
+lines = [
+  { id = "151", ref = "151", km = 26.024 },
+  { id = "643", ref = "643", km = 0.073 },
+  { id = "644", ref = "644", km = 0 },
+]

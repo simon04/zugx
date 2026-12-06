@@ -1,0 +1,33 @@
+id = "824"
+ref = "824"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 82.624
+kmTo = 85.956
+length = 3.332
+speeds = [[82.624, 83.012, 100, 100], [83.012, 85.956, 120, 120]]
+curves = [[82.724, 82.999, 470], [83.95, 84.076, 2260], [85.729, 85.829, 2060]]
+points = [
+  { km = 85.956, kind = "station", label = "Uttwil", uic = "8506122", ele = 406, pos = [47.58598, 9.33969] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 83.305, kmTo = 83.318, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "s}iaHexfx@oDbBiCfC{E`K", v = 100 },
+  { line = "injaHwdfx@g^|dAqY|hAgQ|v@iDlL", v = 120 },
+]
+posts = [[83, 47.57231, 9.37577], [84, 47.57727, 9.36467], [85, 47.58151, 9.35294]]
+
+[[connections]]
+km = 85.956
+station = "Uttwil"
+lines = [
+  { id = "831", ref = "831", km = 86.085 },
+]

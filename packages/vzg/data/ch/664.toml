@@ -1,0 +1,33 @@
+id = "664"
+ref = "664"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.361
+length = 0.361
+speeds = [[0, 0.152, 95, 95], [0.152, 0.361, 65, 65]]
+curves = []
+points = [
+  { km = 0.181, kind = "signal", label = "B3", signal = "main", dir = -1 },
+  { km = 0.361, kind = "station", label = "Zug", uic = "8502204", ele = 425, pos = [47.17378, 8.51513] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gn}~Gqi~r@pGV", v = 95 },
+  { line = "ue}~Gyh~r@tJp@", v = 65 },
+]
+posts = [[0, 47.17812, 8.51625]]
+
+[[connections]]
+km = 0.361
+station = "Zug"
+lines = [
+  { id = "462", ref = "462", km = -0.039 },
+  { id = "660", ref = "660", km = 17.31 },
+  { id = "665", ref = "665", km = 0.107 },
+]

@@ -1,0 +1,41 @@
+id = "317"
+ref = "317"
+operator = "WAB"
+gauge = "800"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.971
+length = 0.971
+speeds = [[0, 0.971, "", ""]]
+curves = [[0.1, 0.15, 1240], [0.2, 0.7, 200], [0.75, 0.85, 240]]
+points = [
+  { km = 0.016, kind = "station", label = "Grindelwald Grund", uic = "8507376", pos = [46.6225, 8.02363], ele = 944 },
+  { km = 0.904, kind = "station", label = "Grindelwald", uic = "8507380", pos = [46.62453, 8.03254], ele = 1034 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.691, kmTo = 0.701, length = 10 },
+  { kind = "bridge", kmFrom = 0.823, kmTo = 0.848, length = 24 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "i~p{Gib~o@~A_CrAgI^sN_@cBsAoBkEKy@q@iE_JH}I" },
+]
+posts = [[0, 46.62261, 8.02357]]
+
+[[connections]]
+km = 0.016
+station = "Grindelwald Grund"
+lines = [
+  { id = "316", ref = "316", km = 18.13 },
+]
+
+[[connections]]
+km = 0.904
+station = "Grindelwald"
+lines = [
+  { id = "312", ref = "312", km = 0.081 },
+]

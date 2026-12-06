@@ -1,0 +1,30 @@
+id = "519"
+ref = "519"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.111
+length = 1.111
+speeds = [[0, 1.111, 70, 70]]
+curves = [[0.1, 0.375, 820], [0.45, 1, 460]]
+points = [
+  { km = 0.33, kind = "signal", label = "N99", signal = "distant,main", dir = -1 },
+  { km = 0.529, kind = "signal", label = "1Q", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.444, kmTo = 0.67, length = 226 },
+  { kind = "tunnel", kmFrom = 0.67, kmTo = 0.87, length = 200, name = "Singertunnel" },
+  { kind = "bridge", kmFrom = 0.907, kmTo = 0.97, length = 63 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qbeaHy_lm@uCkOs@}Q", v = 70 },
+  { line = "{heaHccmm@aAmQuAcF{BeE", tunnel = true, v = 70 },
+  { line = "oqeaH{bnm@wDmDkEeB", v = 70 },
+]
+posts = [[0, 47.54489, 7.60333], [1, 47.54827, 7.61498]]

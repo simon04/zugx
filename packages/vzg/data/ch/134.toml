@@ -1,0 +1,45 @@
+id = "134"
+ref = "134"
+operator = "TMR"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.476
+length = 6.476
+speeds = [[0, 1.245, "", ""], [1.245, 2.092, 60, 60], [2.092, 2.097, "", ""], [2.097, 6.191, 60, 60], [6.191, 6.476, "", ""]]
+curves = [[0.1, 0.35, 260], [0.45, 1.125, 420], [1.175, 1.4, 410], [1.45, 1.9, 280], [1.95, 2.25, 530], [2.4, 2.55, 990], [2.7, 2.9, 820], [3.175, 3.5, 610], [3.55, 3.7, 960], [3.95, 4.475, 580], [4.525, 4.65, 790], [4.7, 4.825, 1030], [4.925, 5.25, 510], [5.3, 5.65, 530], [5.725, 6.35, 880]]
+points = [
+  { km = 0.195, kind = "station", label = "Sembrancher", uic = "8501576", pos = [46.07699, 7.14591], ele = 717 },
+  { km = 1.655, kind = "stop", label = "Etiez", uic = "8501580", pos = [46.08296, 7.16063], ele = 756 },
+  { km = 6.446, kind = "stop", label = "Le Châble VS", uic = "8501579", pos = [46.07918, 7.21492] },
+  { km = 6.476, kind = "station", label = "Le Châble", uic = "8501579", pos = [46.07872, 7.21519] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.288, kmTo = 0.645, length = 357 },
+  { kind = "bridge", kmFrom = 1.2, kmTo = 1.245, length = 45 },
+  { kind = "bridge", kmFrom = 3.422, kmTo = 3.452, length = 30 },
+  { kind = "tunnel", kmFrom = 6.308, kmTo = 6.476, length = 168 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qifxGwarj@NmGoB}HiLiJcB_D]{CVcM_@sM}@eD{DmG" },
+  { line = "_fgxGustj@_ByF{EuHcAoNd@mGlGcP", v = 60 },
+  { line = "khgxGgnvj@BK" },
+  { line = "ghgxGsnvj@n@kGp@qSWaV]uFgDiV{A{IcBgF_I{LuIoR", v = 60 },
+  { line = "yfhxGcuzj@e@_A", tunnel = true, v = 60 },
+  { line = "_hhxGcwzj@gCuJ]yOfFsk@~@aGnAuDvIqKjAiCvBsKjBkWbBiJnCiH", v = 60 },
+  { line = "qegxGox_k@|CcE" },
+  { line = "s`gxGs~_k@dGyE", tunnel = true },
+]
+posts = [[0, 46.07657, 7.14284], [1, 46.07982, 7.15347], [2, 46.08191, 7.16428], [3, 46.0817, 7.17689], [4, 46.08667, 7.18743], [5, 46.086, 7.19991], [6, 46.08195, 7.21094]]
+
+[[connections]]
+km = 0.195
+station = "Sembrancher"
+lines = [
+  { id = "133", ref = "133", km = 12.921 },
+]

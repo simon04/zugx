@@ -1,0 +1,44 @@
+id = "248"
+ref = "248"
+operator = "TPF"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.593
+length = 6.593
+speeds = [[0, 6.593, "", ""]]
+curves = [[0.1, 0.225, 1250], [0.275, 0.375, 960], [0.475, 1.125, 240], [1.25, 1.4, 970], [1.7, 1.85, 1130], [1.925, 2.7, 430], [2.75, 3, 190], [3.05, 3.5, 270], [3.775, 3.85, 1470], [3.9, 4.375, 370], [4.425, 4.65, 310], [4.7, 4.85, 420], [4.9, 5.075, 380], [5.125, 5.225, 500], [5.275, 5.375, 460], [5.425, 6, 530], [6.05, 6.475, 350]]
+points = [
+  { km = 0, kind = "station", label = "Palézieux", uic = "8504014", ele = 669, pos = [46.54276, 6.83793] },
+  { km = 0.024, kind = "stop", label = "Palézieux TPF", uic = "8519342", pos = [46.54198, 6.83765] },
+  { km = 2.937, kind = "stop", label = "Bossonnens", uic = "8504060", pos = [46.52561, 6.85361] },
+  { km = 4.835, kind = "halt", label = "Remaufens", uic = "8504061", ele = 757, pos = [46.52378, 6.87631] },
+  { km = 6.518, kind = "station", label = "Châtel-Saint-Denis", uic = "8504062", ele = 807, pos = [46.52775, 6.89575] },
+  { km = 6.542, kind = "stop", label = "Châtel-St-Denis", uic = "8504062", pos = [46.52793, 6.89591] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 6.367, kmTo = 6.593, length = 226 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "uga{Gmnvh@xH^fGvAjK|@zFfBvAI|AgBbAuIbByChOuExTwM`MsEfEsErCaK~@mIMgH{@oCoFgHi@mExDoPDoDo@iIXyElOkf@EwCuBsLEyGp@}Kc@wEcDqLaA{PcE{I}BsIcEmIcB_Gw@cStCmVI_NwAsEeGcE" },
+]
+posts = [[0, 46.54219, 6.83767], [1, 46.53452, 6.83907], [2, 46.52614, 6.84366], [3, 46.52532, 6.85432], [4, 46.52218, 6.86601], [5, 46.52394, 6.87843], [6, 46.52698, 6.88993]]
+
+[[connections]]
+km = 0
+station = "Palézieux"
+lines = [
+  { id = "250", ref = "250", km = 20.271 },
+]
+
+[[connections]]
+km = 6.518
+station = "Châtel-Saint-Denis"
+lines = [
+  { id = "247", ref = "247", km = 0 },
+]

@@ -1,0 +1,45 @@
+id = "857"
+ref = "857"
+operator = "AB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.072
+kmTo = 5.54
+length = 5.459
+speeds = [[0.072, 0.113, 40, 40], [0.113, 3.774, 25, 25], [3.774, 3.78, "", ""], [3.78, 5.511, 25, 25], [5.511, 5.54, "", ""]]
+curves = [[0.172, 0.274, 460], [0.925, 1.009, 850], [1.201, 1.375, 870], [1.451, 2.24, 380], [2.282, 2.976, 350], [3.027, 3.228, 790], [3.278, 3.378, 1260], [3.628, 3.729, 760], [3.779, 3.928, 460], [4.08, 4.304, 420], [4.404, 4.654, 370], [4.704, 4.805, 580], [4.854, 5.004, 540], [5.155, 5.279, 1650]]
+points = [
+  { km = 0.341, kind = "stop", label = "Seebleiche", uic = "8506278", pos = [47.47752, 9.51658], ele = 415 },
+  { km = 0.76, kind = "stop", label = "Sandbüchel", uic = "8506400", pos = [47.47536, 9.52171], ele = 470 },
+  { km = 1.784, kind = "stop", label = "Wartensee", uic = "8506352", pos = [47.47167, 9.53385], ele = 551 },
+  { km = 2.627, kind = "station", label = "Wienacht-Tobel", uic = "8506353", pos = [47.46625, 9.54073], ele = 616 },
+  { km = 3.707, kind = "stop", label = "Schwendi bei Heiden", uic = "8506354", pos = [47.45951, 9.53065], ele = 671 },
+  { km = 5.54, kind = "station", label = "Heiden", uic = "8506355", ele = 794, pos = [47.44608, 9.53657] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.805, kmTo = 0.825, length = 20 },
+  { kind = "tunnel", kmFrom = 0.925, kmTo = 0.978, length = 53 },
+  { kind = "bridge", kmFrom = 1.815, kmTo = 1.826, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "uax`Hgcay@?kB", v = 40 },
+  { line = "uax`Hsfay@d@aFzSmr@", v = 25 },
+  { line = "skw`Hcacy@n@yB", tunnel = true, v = 25 },
+  { line = "cjw`H}dcy@dEoWx@aQ`AaFdEmHpCeK~HcHxF_NvGsErDSbE`ClI`TzVbc@jAlD", v = 25 },
+  { line = "ijt`H{hdy@DJ" },
+  { line = "cjt`Hohdy@jCfEjL|JlDh@lLq@nBuAtF_JvEiExImRrJsP", v = 25 },
+  { line = "c}q`Hsoey@h@k@" },
+]
+posts = [[1, 47.47429, 9.52457], [2, 47.4706, 9.53603], [3, 47.46372, 9.53748], [4, 47.4575, 9.52806], [5, 47.4498, 9.53107]]
+
+[[connections]]
+km = 0.341
+station = "Seebleiche"
+lines = [
+  { id = "831", ref = "831", km = 64.197 },
+]

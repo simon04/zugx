@@ -1,0 +1,58 @@
+id = "223"
+ref = "223"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 9.241
+length = 9.241
+speeds = [[0, 0.269, 90, 90], [0.269, 0.454, 100, 100], [0.454, 0.676, 110, 100], [0.676, 2.646, 110, 105], [2.646, 8.814, 105, 105], [8.814, 9.241, "", ""]]
+curves = [[0.1, 0.15, 1050], [0.2, 0.275, 1900], [0.325, 0.55, 950], [0.625, 0.925, 670], [1.9, 2.125, 920], [2.425, 2.675, 870], [2.75, 3.025, 870], [3.075, 3.3, 800], [4.125, 4.7, 620], [4.75, 5.05, 720], [5.35, 5.4, 2400], [5.975, 6.175, 880], [6.225, 6.6, 650], [6.675, 6.975, 630], [7.025, 7.225, 810], [7.3, 7.675, 590], [7.775, 8.5, 530], [8.6, 8.725, 2280], [8.8, 8.925, 1610]]
+points = [
+  { km = 0.098, kind = "signal", label = "7A", signal = "minor", dir = -1 },
+  { km = 0.133, kind = "signal", label = "6C", signal = "minor", dir = 1 },
+  { km = 0.185, kind = "signal", label = "6A", signal = "minor", dir = -1 },
+  { km = 0.188, kind = "signal", label = "2E3", signal = "distant,main", dir = -1 },
+  { km = 0.269, kind = "stop", label = "Neuchâtel Vauseyon", uic = "8504230", pos = [46.99095, 6.91633] },
+  { km = 0.393, kind = "signal", label = "2D3", signal = "main", dir = 1 },
+  { km = 0.458, kind = "signal", label = "1A", signal = "minor", dir = -1 },
+  { km = 0.469, kind = "signal", label = "2E**3", signal = "distant", dir = -1 },
+  { km = 0.928, kind = "signal", label = "8C", signal = "distant,main", dir = -1 },
+  { km = 1.673, kind = "signal", label = "8C*", signal = "distant", dir = -1 },
+  { km = 1.744, kind = "stop", label = "Les Deurres", uic = "8504231", pos = [46.98542, 6.89892], ele = 510 },
+  { km = 2.942, kind = "station", label = "Corcelles-Peseux", uic = "8504232", pos = [46.98339, 6.8838], ele = 510 },
+  { km = 9.009, kind = "station", label = "Chambrelien", uic = "8504234", pos = [46.96725, 6.81251], ele = 685 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.913, kmTo = 1.59, length = 678, name = "Tunnel de Gibet" },
+  { kind = "bridge", kmFrom = 2.838, kmTo = 2.857, length = 19 },
+  { kind = "bridge", kmFrom = 3.705, kmTo = 3.726, length = 21 },
+  { kind = "tunnel", kmFrom = 7.899, kmTo = 8.015, length = 116, name = "Tunnel Luche" },
+  { kind = "tunnel", kmFrom = 8.394, kmTo = 8.513, length = 119, name = "Tunnel Sauge" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "uby}Ggnfi@fEdS", v = 90 },
+  { line = "m|x}Gazei@vBbM", v = 100 },
+  { line = "uxx}G}kei@pA~U~BdL", v = 110 },
+  { line = "crx}Gwgdi@~Rpn@", tunnel = true, v = 110 },
+  { line = "c~w}Gexbi@jKr^~Dxd@DrJ", v = 110 },
+  { line = "qkw}Gcg`i@Y|RtBp[e@r]aCjo@\\hMdChMxHpPxBfIxRfqAp@pSv@pHbI~VnAtGtAfRvD|Rh@nGAlIyAbV", v = 105 },
+  { line = "qpu}G{lsh@TlH", tunnel = true, v = 105 },
+  { line = "{ou}Gmcsh@hCzM`FrI", v = 105 },
+  { line = "odu}G}irh@xD|C", tunnel = true, v = 105 },
+  { line = "u~t}G_erh@nMvK", v = 105 },
+  { line = "ept}Ggxqh@|M~PxAjD" },
+]
+posts = [[0, 46.99195, 6.91956], [1, 46.98889, 6.9073], [2, 46.98422, 6.89603], [3, 46.98308, 6.88308], [4, 46.9833, 6.87001], [5, 46.98048, 6.85815], [6, 46.97747, 6.84573], [7, 46.97457, 6.83351], [8, 46.97361, 6.82074], [9, 46.9672, 6.81212]]
+
+[[connections]]
+km = 9.009
+station = "Chambrelien"
+lines = [
+  { id = "224", ref = "224", name = "Tunnel du Col-des-Roches", km = 18.517 },
+]

@@ -1,0 +1,62 @@
+id = "142"
+ref = "142"
+operator = "GGB"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 9.355
+length = 9.355
+speeds = [[0, 9.355, "", ""]]
+curves = [[0.1, 0.725, 270], [0.85, 1.05, 380], [1.1, 1.55, 310], [1.8, 1.975, 260], [2.025, 2.35, 210], [2.45, 2.6, 590], [2.7, 2.875, 240], [2.925, 3.55, 380], [3.6, 3.975, 300], [4.025, 4.225, 120], [4.4, 4.825, 160], [4.875, 5.225, 130], [5.275, 6.875, 330], [6.925, 7.075, 630], [7.125, 7.2, 550], [7.25, 7.425, 880], [7.65, 7.8, 480], [7.875, 8.6, 300], [8.65, 9, 940], [9.075, 9.25, 220]]
+points = [
+  { km = 1.5, kind = "halt", label = "Rotenboden", uic = "8501693", ele = 2819, pos = [45.98451, 7.76524] },
+  { km = 2.9, kind = "station", label = "Riffelberg", uic = "8501692", ele = 2582, pos = [45.99294, 7.75508] },
+  { km = 6.154, kind = "halt", label = "Landtunnel", pos = [46.00241, 7.74472] },
+  { km = 7.616, kind = "station", label = "Findelbach", uic = "8501679", ele = 1770, pos = [46.00962, 7.74885] },
+  { km = 8.409, kind = "halt", label = "Legendär", pos = [46.01643, 7.75011] },
+  { km = 9.114, kind = "station", label = "Sunneggabahn Talstation", uic = "8530212", ele = 1604, pos = [46.02251, 7.75173] },
+  { km = 9.333, kind = "station", label = "Zermatt GGB", pos = [46.02394, 7.74862] },
+  { km = 9.355, kind = "station", label = "Zermatt", uic = "8501689", ele = 1605, pos = [46.02457, 7.74813] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.526, kmTo = 1.537, length = 12 },
+  { kind = "tunnel", kmFrom = 3.093, kmTo = 3.868, length = 775 },
+  { kind = "bridge", kmFrom = 4.148, kmTo = 4.158, length = 10 },
+  { kind = "tunnel", kmFrom = 6.259, kmTo = 6.444, length = 185 },
+  { kind = "tunnel", kmFrom = 6.857, kmTo = 6.924, length = 67 },
+  { kind = "tunnel", kmFrom = 7.213, kmTo = 7.519, length = 306 },
+  { kind = "bridge", kmFrom = 7.727, kmTo = 7.812, length = 85, name = "Findelenbachviadukt" },
+  { kind = "bridge", kmFrom = 8.804, kmTo = 8.815, length = 12 },
+  { kind = "bridge", kmFrom = 9.014, kmTo = 9.04, length = 26, name = "Gewtingbrücke" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gatwG}`on@gBrDSnBPdB`BtDDfC_DxIoDrEuAjWh@bIOnFpAzElAlMe@lC{MrWXvOQ`B{CpGeMfC{KlHmAAgGcDsDB" },
+  { line = "whvwG{win@kAwAkAqIiBmFoDcFoCgAoCqDcGB", tunnel = true },
+  { line = "mgwwGm{jn@gChBaEXiAnBKhBrAjXQjBs@hAqDj@sAa@sEiNcAsAuBBmAjCChDl@rH?jN`ItQj@fPxDvKfAdA" },
+  { line = "gvwwGkmgn@vCnBXxAO~B", tunnel = true },
+  { line = "eqwwGacgn@uA`B{EV{IiH" },
+  { line = "sexwGqhgn@_AqC", tunnel = true },
+  { line = "sgxwGcmgn@gF}FgB{@qAuB" },
+  { line = "utxwGszgn@eE}FuFmE", tunnel = true },
+  { line = "qbywG_ihn@eIeGaKoBgDn@aGcA_DrAsBGqFyFgJsAcEhAiQh@kCtE{@zD" },
+]
+posts = [[0, 45.98308, 7.78271], [1, 45.98507, 7.77139], [2, 45.98681, 7.76009], [3, 45.9937, 7.7557], [4, 46.00052, 7.76079], [5, 46.0042, 7.75747], [6, 46.00313, 7.7464], [7, 46.00512, 7.74431], [8, 46.01292, 7.74991], [9, 46.02145, 7.75103]]
+
+[[connections]]
+km = 9.333
+station = "Zermatt GGB"
+lines = [
+  { id = "140", ref = "140", name = "X1.1", km = 43.593 },
+]
+
+[[connections]]
+km = 9.355
+station = "Zermatt"
+lines = [
+  { id = "140", ref = "140", name = "X1.1", km = 43.579 },
+]

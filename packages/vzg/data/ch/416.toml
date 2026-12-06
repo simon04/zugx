@@ -1,0 +1,27 @@
+id = "416"
+ref = "416"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.582
+length = 2.582
+speeds = [[0, 2.582, 200, 200]]
+curves = [[0.7, 1, 2180], [1.35, 2.025, 2150]]
+points = []
+structures = [
+  { kind = "tunnel", kmFrom = 1.303, kmTo = 1.727, length = 424, name = "Wolfachertunnel Süd" },
+  { kind = "tunnel", kmFrom = 2.232, kmTo = 2.582, length = 350, name = "Gishübeltunnel" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "a{`_H_bxm@eDg~@f@_k@", v = 200 },
+  { line = "__a_Hgm{m@HiN]uR", tunnel = true, v = 200 },
+  { line = "s_a_Hgp|m@mAeReCiT", v = 200 },
+  { line = "gfa_Hwx}m@kD{Z", tunnel = true, v = 200 },
+]
+posts = [[0, 47.19553, 7.66512], [1, 47.19635, 7.67827], [2, 47.19673, 7.69142]]

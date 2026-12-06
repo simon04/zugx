@@ -1,0 +1,26 @@
+id = "606"
+ref = "606"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.818
+length = 0.818
+speeds = [[0, 0.089, 90, 90], [0.089, 0.818, 85, 85]]
+curves = [[0.1, 0.7, 390]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 0.089, length = 89 },
+  { kind = "tunnel", kmFrom = 0.089, kmTo = 0.8, length = 711, name = "Gelleria Precassino-Meggiagra" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "y|sxGyptu@zCl@", v = 90 },
+  { line = "}wsxGkotu@rE`CtBhDrAhFb@~FE`FkBhN", tunnel = true, v = 85 },
+  { line = "mmsxGi`su@Kj@", v = 85 },
+]
+posts = [[0, 46.14621, 8.95773]]

@@ -1,0 +1,43 @@
+id = "312"
+ref = "312"
+operator = "BOB"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.984
+length = 10.984
+speeds = [[0, 10.984, "", ""]]
+curves = [[0.1, 0.65, 400], [0.7, 1.475, 390], [1.55, 1.7, 400], [1.75, 2.025, 380], [2.075, 2.45, 200], [2.6, 2.65, 2580], [2.7, 2.95, 920], [3.1, 3.2, 930], [3.25, 3.35, 840], [3.425, 3.775, 550], [4.7, 4.85, 670], [4.9, 4.975, 1000], [5.025, 5.425, 390], [5.475, 5.675, 510], [5.75, 5.9, 470], [6.05, 6.55, 360], [6.6, 6.9, 340], [6.975, 7.25, 1330], [7.35, 7.45, 1850], [7.6, 7.8, 680], [8.125, 8.375, 600], [8.425, 8.85, 710], [9.125, 9.2, 2370], [9.55, 9.675, 820], [9.725, 10.125, 330], [10.175, 10.325, 260], [10.375, 10.575, 1150], [10.75, 10.875, 500]]
+points = [
+  { km = 0.081, kind = "station", label = "Grindelwald", uic = "8507380", pos = [46.62453, 8.03254], ele = 1034 },
+  { km = 1.319, kind = "stop", label = "Grindelwald Terminal", uic = "8505226", pos = [46.62552, 8.01716] },
+  { km = 2.559, kind = "station", label = "Schwendi", uic = "8507381", pos = [46.63, 8.00364] },
+  { km = 4.9, kind = "station", label = "Burglauenen", uic = "8507382", pos = [46.63584, 7.9755] },
+  { km = 7.074, kind = "station", label = "Lütschental", uic = "8507383", pos = [46.63709, 7.94896] },
+  { km = 10.984, kind = "station", label = "Zweilütschinen", uic = "8507389", pos = [46.63257, 7.89983] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 5.318, kmTo = 5.329, length = 11 },
+  { kind = "bridge", kmFrom = 5.798, kmTo = 5.809, length = 11 },
+  { kind = "bridge", kmFrom = 6.46, kmTo = 6.491, length = 32 },
+  { kind = "bridge", kmFrom = 6.95, kmTo = 6.983, length = 33 },
+  { kind = "tunnel", kmFrom = 8.686, kmTo = 9.37, length = 684 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cjq{G}~_p@e@tGyBpGaBxJK~Bb@`ImD|TRdDbBtF?zGnArH?lIsCzQNvKUnBiExGsE~CgArFH`G[tCgPzTgBnDeGvPgDxGaD`KoAvFm@tGd@`yAkBzUiCjM@dIaCdHQ|EkCxQXhVhBlG`AbJe@jIsBjJGxH~Ej\\dDri@_A~e@DdIdBnJr@jI~ArE" },
+  { line = "gls{Gwoko@fIdc@lB~N", tunnel = true },
+  { line = "q~r{Gq{io@fCnRhD|MJhDa@xLtAtMqAfKm@rb@m@xCiB`C" },
+]
+posts = [[0, 46.6245, 8.03327], [1, 46.62601, 8.02111], [2, 46.62738, 8.00909], [3, 46.63269, 7.99945], [4, 46.63566, 7.98764], [5, 46.63597, 7.97463], [6, 46.63811, 7.96226], [7, 46.63734, 7.94986], [8, 46.63623, 7.937], [9, 46.63397, 7.92466], [10, 46.63145, 7.91233]]
+
+[[connections]]
+km = 10.984
+station = "Zweilütschinen"
+lines = [
+  { id = "311", ref = "311", km = 4.138 },
+]

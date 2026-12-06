@@ -1,0 +1,61 @@
+id = "111"
+ref = "111"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 7.331
+length = 7.331
+speeds = [[0, 5.167, 60, 60], [5.167, 7.331, 70, 70]]
+curves = [[0.125, 0.275, 1100], [0.325, 0.775, 500], [0.825, 1.225, 540], [1.275, 1.6, 670], [1.65, 1.75, 620], [1.8, 2.425, 500], [2.475, 2.575, 900], [2.625, 3.05, 850], [3.1, 3.325, 1070], [3.375, 3.7, 710], [3.75, 3.85, 1060], [4.275, 4.425, 850], [4.475, 4.625, 640], [4.675, 4.975, 370], [5.025, 5.8, 320], [5.85, 6, 540], [6.05, 6.225, 470], [6.275, 6.925, 300]]
+points = [
+  { km = 0.29, kind = "halt", label = "Vevey (funi)", uic = "8501250", ele = 389, pos = [46.46856, 6.83599] },
+  { km = 1.242, kind = "stop", label = "Corseaux-Cornalles", uic = "8504040", pos = [46.47071, 6.8242], ele = 420 },
+  { km = 5.048, kind = "stop", label = "Chexbres-Village", uic = "8504013", pos = [46.48118, 6.77853], ele = 560 },
+  { km = 7.232, kind = "station", label = "Puidoux", uic = "8504012", pos = [46.49386, 6.76563], ele = 618 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.217, kmTo = 0.235, length = 18 },
+  { kind = "bridge", kmFrom = 2.857, kmTo = 2.877, length = 20 },
+  { kind = "tunnel", kmFrom = 4.705, kmTo = 4.823, length = 118, name = "Tunnel du Crêt" },
+  { kind = "bridge", kmFrom = 4.898, kmTo = 4.917, length = 19 },
+  { kind = "tunnel", kmFrom = 5.167, kmTo = 5.251, length = 84, name = "Tunnel du Carroz" },
+  { kind = "bridge", kmFrom = 5.505, kmTo = 5.515, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "inrzGiqvh@iG`LiG|HmBzGa@xKd@lMOnFuBrM}GnS}AfReBxL?dGbBnPc@xLiFra@oCtKmC~P", v = 60 },
+  { line = "wctzGuaoh@Gr@", tunnel = true, v = 60 },
+  { line = "_dtzGa`oh@]dNq@vEqVzv@{CrPsC`I", v = 60 },
+  { line = "qguzGqvkh@wAtG", tunnel = true, v = 60 },
+  { line = "ijuzG{mkh@QvEr@nLMnF", v = 60 },
+  { line = "uiuzGcrjh@w@jE", tunnel = true, v = 70 },
+  { line = "mkuzGwkjh@uCrFiIfFmC|DmDzOkFfMcClR_BpDgCjCyEnAaF{@mVqV", v = 70 },
+]
+posts = [[0, 46.46645, 6.83813], [1, 46.46981, 6.82704], [2, 46.47267, 6.81495], [3, 46.47432, 6.80255], [4, 46.47774, 6.79073], [5, 46.48113, 6.77898], [6, 46.48577, 6.76893], [7, 46.49187, 6.764]]
+
+[[connections]]
+km = 0.29
+station = "Vevey"
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", km = 17.522 },
+  { id = "112", ref = "112", km = 0.072 },
+]
+
+[[connections]]
+km = 1.242
+station = "Corseaux-Cornalles"
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", km = 16.543 },
+]
+
+[[connections]]
+km = 7.232
+station = "Puidoux"
+lines = [
+  { id = "250", ref = "250", km = 11.821 },
+]

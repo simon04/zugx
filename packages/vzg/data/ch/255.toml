@@ -1,0 +1,49 @@
+id = "255"
+ref = "255"
+operator = "TPF"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 18.166
+length = 18.166
+speeds = [[0, 16.037, "", ""], [16.037, 18.166, 80, 80]]
+curves = [[0.15, 0.5, 270], [0.65, 0.825, 940], [0.875, 1.025, 940], [1.1, 1.8, 440], [2.05, 2.35, 330], [2.475, 2.525, 2010], [2.6, 2.725, 1190], [2.9, 3, 590], [3.05, 3.65, 310], [4.875, 5.525, 370], [5.875, 6, 1260], [6.175, 6.35, 1010], [6.425, 6.575, 1170], [6.625, 6.8, 540], [6.85, 6.95, 920], [7, 7.1, 1140], [7.625, 7.95, 340], [8.075, 8.225, 1030], [8.45, 8.85, 600], [8.9, 9.4, 440], [9.6, 9.925, 420], [10.1, 10.275, 650], [10.325, 10.525, 430], [10.6, 10.9, 530], [10.95, 11.05, 1100], [11.175, 11.3, 420], [11.35, 11.725, 380], [11.775, 11.95, 430], [12, 12.45, 610], [12.5, 13.075, 420], [13.15, 13.275, 940], [13.425, 13.7, 1170], [13.775, 13.925, 750], [14, 14.2, 660], [14.375, 14.525, 740], [14.575, 14.75, 650], [14.925, 15.175, 360], [15.275, 15.575, 330], [15.775, 15.825, 2550], [15.925, 16.1, 810], [16.425, 17.3, 340], [17.35, 17.55, 880], [17.9, 18.025, 1620]]
+points = [
+  { km = 0.096, kind = "station", label = "Murten/Morat", uic = "8504128", pos = [46.92542, 7.11531], ele = 448 },
+  { km = 1.818, kind = "station", label = "Münchenwiler-Courgevaux", uic = "8504186", pos = [46.91124, 7.1154], ele = 479 },
+  { km = 5.375, kind = "station", label = "Cressier FR", uic = "8504185", pos = [46.9002, 7.14976], ele = 540 },
+  { km = 9.97, kind = "station", label = "Courtepin", uic = "8504184", pos = [46.8674, 7.12269], ele = 576 },
+  { km = 13.284, kind = "station", label = "Pensier", uic = "8504183", pos = [46.84168, 7.13531], ele = 551 },
+  { km = 16.309, kind = "station", label = "Belfaux-Village", uic = "8504182", pos = [46.82239, 7.10974], ele = 588 },
+  { km = 16.863, kind = "halt", label = "Belfaux CFF", uic = "8504139", ele = 613, pos = [46.81696, 7.10601] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.867, kmTo = 0.898, length = 32 },
+  { kind = "bridge", kmFrom = 2.465, kmTo = 2.476, length = 11 },
+  { kind = "bridge", kmFrom = 2.651, kmTo = 2.663, length = 12 },
+  { kind = "bridge", kmFrom = 2.983, kmTo = 3.012, length = 29 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{dl}Gu}lj@dH`QjDnBrSyDhJFpOjBnGcBxI?xDsCnKwXdAwHyE{`@sE_V{C{JTsNc@eJVkDtAwDtq@qmAfD{CdEeArDlAjGvIlNt]bHhWvGzMtFtO~LnP~Zr^dB|@fDP|OqEhQuAvGZnD~AjJ~HvI`A|CjApPzQpClApDShOkFlKmJhLsBjEwBrQkVvIgF`EiH`BaAxK}BlFcHvFqBvFqD~IkL|Ck@fKlAzBdBrFnItJtTpMnNvHfN`OjMpJxE~LbOfBlFdA|ThAzEzZbX" },
+  { line = "{ix|Gsblj@vPxWpCtBxDd@dC]dJoJpAeEd@qFeAaXt@ee@GuP", v = 80 },
+]
+posts = [[0, 46.92574, 7.11659], [1, 46.91791, 7.11395], [2, 46.91018, 7.11769], [3, 46.91158, 7.12989], [4, 46.90938, 7.14113], [5, 46.90313, 7.15059], [6, 46.89674, 7.14331], [7, 46.89125, 7.13308], [8, 46.8837, 7.12743], [9, 46.87515, 7.12621], [10, 46.86702, 7.12274], [11, 46.85907, 7.12822], [12, 46.85154, 7.13471], [13, 46.84353, 7.13818], [14, 46.83715, 7.12904], [15, 46.82971, 7.12189], [16, 46.8244, 7.11256], [17, 46.81714, 7.10958], [18, 46.81665, 7.12247]]
+
+[[connections]]
+km = 0.096
+station = "Murten/Morat"
+lines = [
+  { id = "251", ref = "251", km = 23.844 },
+]
+
+[[connections]]
+km = 16.863
+station = "Belfaux CFF"
+lines = [
+  { id = "253", ref = "253", km = 16.645 },
+]

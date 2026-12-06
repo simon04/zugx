@@ -1,0 +1,40 @@
+id = "757"
+ref = "757"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.848
+length = 1.848
+speeds = [[0, 0.485, 80, 80], [0.485, 1.548, 115, 125], [1.548, 1.848, 120, 120]]
+curves = [[0.1, 0.25, 920], [1.325, 1.55, 1230]]
+points = [
+  { km = 0, kind = "station", label = "Kloten", uic = "8503308", ele = 447, pos = [47.44866, 8.58377] },
+  { km = 0.105, kind = "signal", label = "E74", signal = "combined", dir = 1 },
+  { km = 0.608, kind = "signal", label = "F610", signal = "combined,short_route,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 0.747, kind = "signal", label = "P610", signal = "combined", dir = 1 },
+  { km = 1.524, kind = "signal", label = "S612", signal = "combined,speed_limit_distant", dir = -1 },
+  { km = 1.548, kind = "signal", label = "B612", signal = "distant,main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.211, kmTo = 0.221, length = 10 },
+  { kind = "bridge", kmFrom = 1.186, kmTo = 1.364, length = 178 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "klr`Hu_ls@HoJfEcZ", v = 80 },
+  { line = "yer`Hifms@xHsa@jJe`@`ByK", v = 125 },
+  { line = "qmq`H}vos@~CyV", v = 120 },
+]
+posts = [[0, 47.44918, 8.58635], [1, 47.44632, 8.59883]]
+
+[[connections]]
+km = 0
+station = "Kloten"
+lines = [
+  { id = "752", ref = "752", km = 4.541 },
+]

@@ -1,0 +1,64 @@
+id = "501"
+ref = "501"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.419
+length = 10.419
+speeds = [[0, 0.206, 125, 125], [0.206, 1.076, 140, 140], [1.076, 7.159, 160, 160], [7.159, 10.419, 125, 125]]
+curves = [[0.2, 1.075, 1270], [1.25, 1.325, 2430], [1.425, 1.475, 2260], [1.725, 1.925, 1800], [2.025, 2.1, 2000], [4.875, 4.925, 2290], [6.225, 6.275, 2480], [7.625, 7.7, 2770], [8.325, 8.4, 2910], [8.95, 9.05, 30], [9.575, 9.65, 2930]]
+points = [
+  { km = 0.45, kind = "signal", label = "F704", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 0.721, kind = "signal", label = "P704", signal = "combined", dir = 1 },
+  { km = 1.076, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 1.077, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 1.571, kind = "signal", label = "S706", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 1.767, kind = "signal", label = "S706", signal = "combined,speed_limit_distant", dir = -1 },
+  { km = 1.964, kind = "signal", label = "P706", signal = "combined", dir = 1 },
+  { km = 3.205, kind = "signal", label = "P707", signal = "combined", dir = 1 },
+  { km = 3.242, kind = "signal", label = "S709", signal = "combined", dir = -1 },
+  { km = 4.45, kind = "signal", label = "P709", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 4.722, kind = "signal", label = "S711", signal = "combined", dir = -1 },
+  { km = 5.698, kind = "signal", label = "P711", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 6.203, kind = "signal", label = "S713", signal = "combined", dir = -1 },
+  { km = 6.777, kind = "signal", label = "A713", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 7.417, kind = "signal", label = "B33", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 7.649, kind = "signal", label = "C3", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 7.893, kind = "station", label = "Liestal", uic = "8500023", pos = [47.48452, 7.73138], ele = 327 },
+  { km = 8.092, kind = "signal", label = "D3", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 8.733, kind = "signal", label = "F62", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 9.256, kind = "signal", label = "F64", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 9.896, kind = "signal", label = "D4", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 10.096, kind = "stop", label = "Liestal", uic = "8500023", pos = [47.48424, 7.73115] },
+  { km = 10.34, kind = "signal", label = "C4", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.67, kmTo = 0.707, length = 36 },
+  { kind = "tunnel", kmFrom = 1.148, kmTo = 6.443, length = 5295, name = "Adlertunnel" },
+  { kind = "bridge", kmFrom = 6.879, kmTo = 6.906, length = 27 },
+  { kind = "bridge", kmFrom = 7.141, kmTo = 7.159, length = 18 },
+  { kind = "bridge", kmFrom = 8.782, kmTo = 8.797, length = 15 },
+  { kind = "bridge", kmFrom = 9.191, kmTo = 9.206, length = 15 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{obaHi~um@dDkN", v = 125 },
+  { line = "ujbaHumvm@jEaOfFkLrGkJbJgI", v = 140 },
+  { line = "iiaaHw`xm@rBuA", v = 160 },
+  { line = "ueaaHmcxm@lS_QzGsHbK}OzcBkvDrd@qmArLgW", tunnel = true, v = 160 },
+  { line = "cd{`Henbn@jLqRlOkS", v = 160 },
+  { line = "ifz`Hcvcn@hTaZlQa[vKsUtOoa@qVzn@yZni@", v = 125 },
+]
+posts = [[0, 47.53166, 7.65429], [1, 47.52609, 7.66444], [2, 47.51868, 7.67188], [3, 47.51294, 7.68212], [4, 47.50727, 7.69246], [5, 47.50164, 7.70284], [6, 47.49645, 7.71371], [7, 47.49028, 7.72333], [8, 47.4836, 7.73222], [9, 47.47813, 7.74256], [10, 47.48364, 7.73207]]
+
+[[connections]]
+km = 7.893
+station = "Liestal"
+lines = [
+  { id = "500", ref = "500", km = 79.788 },
+]

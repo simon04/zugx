@@ -1,0 +1,49 @@
+id = "114"
+ref = "114"
+operator = "MVR-cev"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.938
+length = 2.938
+speeds = [[0, 2.938, "", ""]]
+curves = [[0.15, 1.9, 230], [2.075, 2.35, 410], [2.475, 2.725, 330], [2.775, 2.825, 470]]
+points = [
+  { km = 0, kind = "station", label = "Blonay", uic = "8501281", ele = 620, pos = [46.46571, 6.89578] },
+  { km = 0.051, kind = "station", label = "Blonay BC", pos = [46.4652, 6.8962] },
+  { km = 0.979, kind = "halt", label = "Chantemerle", uic = "8587596", pos = [46.46179, 6.90572], ele = 660 },
+  { km = 1.495, kind = "halt", label = "Vers-chez-Robert", pos = [46.46087, 6.91192] },
+  { km = 1.976, kind = "halt", label = "Cornaux", uic = "8587595", ele = 710, pos = [46.45705, 6.90949] },
+  { km = 2.456, kind = "station", label = "Chamby-Musée", uic = "8501306", ele = 725, pos = [46.45376, 6.9123] },
+  { km = 2.929, kind = "station", label = "Chamby", uic = "8501376", pos = [46.44932, 6.91352], ele = 736 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.405, kmTo = 1.48, length = 75 },
+  { kind = "bridge", kmFrom = 1.614, kmTo = 1.633, length = 19 },
+  { kind = "bridge", kmFrom = 1.704, kmTo = 1.724, length = 21 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "eirzGuzai@zIiI\\{AJwGpEeFg@uOb@aBbCyBj@cBCuEl@qEc@cIfAgFRwI~AaAvCpA~DhG" },
+  { line = "g`qzGasdi@hAv@", tunnel = true },
+  { line = "}}pzGiqdi@|QpAzBO`C}AzHsLlBgBfCcAnG@zD}A" },
+]
+posts = [[0, 46.46563, 6.89595], [1, 46.46178, 6.90599], [2, 46.45683, 6.90952]]
+
+[[connections]]
+km = 0
+station = "Blonay"
+lines = [
+  { id = "112", ref = "112", km = 5.7 },
+]
+
+[[connections]]
+km = 0.051
+station = "Blonay BC"
+lines = [
+  { id = "112", ref = "112", km = 5.715 },
+]

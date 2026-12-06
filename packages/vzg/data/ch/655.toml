@@ -1,0 +1,45 @@
+id = "655"
+ref = "655"
+operator = "AVA"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.94
+length = 6.94
+speeds = [[0, 0.146, "", ""], [0.146, 0.469, 50, 50], [0.469, 1.333, "", ""], [1.333, 6.624, 70, 70], [6.624, 6.637, "", ""], [6.637, 6.771, 30, 30], [6.771, 6.94, "", ""]]
+curves = [[0.225, 0.35, 1150], [0.4, 0.95, 300], [1.225, 1.775, 350], [2, 2.25, 680], [2.4, 2.875, 340], [2.925, 3.15, 520], [3.55, 3.875, 660], [4, 4.3, 510], [4.35, 5, 300], [5.05, 5.475, 360], [5.525, 5.825, 570], [6.075, 6.3, 820], [6.35, 6.825, 300]]
+points = [
+  { km = 0, kind = "station", label = "Wohlen", uic = "8502213", ele = 423, pos = [47.34849, 8.26991] },
+  { km = 0.016, kind = "station", label = "Wohlen AVA", uic = "8502267", pos = [47.34832, 8.27048] },
+  { km = 1.542, kind = "stop", label = "Wohlen Oberdorf", uic = "8502271", pos = [47.34686, 8.28674], ele = 430 },
+  { km = 2.838, kind = "stop", label = "Wohlen Fulenbach", uic = "8518701", pos = [47.34356, 8.30131] },
+  { km = 3.915, kind = "station", label = "Erdmannlistein", uic = "8502269", pos = [47.34931, 8.31245] },
+  { km = 6.94, kind = "station", label = "Bremgarten West", uic = "8502272", pos = [47.34569, 8.33709], ele = 401 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.49, kmTo = 0.512, length = 22 },
+  { kind = "bridge", kmFrom = 1.323, kmTo = 1.333, length = 10 },
+  { kind = "bridge", kmFrom = 6.624, kmTo = 6.637, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "iw~_Hehnq@jEwF" },
+  { line = "}p~_H}onq@tDeF|GmG", v = 50 },
+  { line = "ib~_Hq_oq@hBcD~@yDXyEMeE_AmFgLa^" },
+  { line = "{k~_H_~pq@i@qIj@sI~AqFzLiTjBkFfEyXF_Fe@_F}BmGsJiM{Lyf@aDsHqKgLgDcCyD_A_KG}DgByBqCiA{Co@}DMsEjBqSfCiHvCqCdKcDfD}BrQ}XlMmKbBcD`A_E", v = 70 },
+  { line = "ib~_Hiqzq@Da@" },
+  { line = "cb~_Hkrzq@N_J", v = 30 },
+  { line = "sa~_Hk}zq@uBwK" },
+]
+posts = [[0, 47.34853, 8.27027], [1, 47.34512, 8.28026], [2, 47.34434, 8.29146], [3, 47.34472, 8.30259], [4, 47.34995, 8.31306], [5, 47.35585, 8.31985], [6, 47.34936, 8.32794]]
+
+[[connections]]
+km = 6.94
+station = "Bremgarten West"
+lines = [
+  { id = "656", ref = "656", km = 0 },
+]

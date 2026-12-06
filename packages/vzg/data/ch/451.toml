@@ -1,0 +1,36 @@
+id = "451"
+ref = "451"
+name = "Kriegsschlaufe"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.049
+length = 3.049
+speeds = [[0, 0.839, 80, 80], [0.839, 3.049, 120, 120]]
+curves = [[0.1, 0.5, 330], [0.8, 0.85, 2420]]
+points = [
+  { km = 3.049, kind = "station", label = "Rothrist", uic = "8508103", ele = 407, pos = [47.30641, 7.87945] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.467, kmTo = 0.482, length = 15 },
+  { kind = "bridge", kmFrom = 1.429, kmTo = 1.559, length = 130 },
+  { kind = "bridge", kmFrom = 1.857, kmTo = 1.89, length = 33 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "i|w_H_hio@yEtI{@dFMpD^jGbFd^", v = 80 },
+  { line = "i}w_H_igo@hk@bjD", v = 120 },
+]
+posts = [[0, 47.31349, 7.91696], [1, 47.31314, 7.90488], [2, 47.30996, 7.89247], [3, 47.30672, 7.8801]]
+
+[[connections]]
+km = 3.049
+station = "Rothrist"
+lines = [
+  { id = "450", ref = "450", km = 60.051 },
+]

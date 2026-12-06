@@ -1,0 +1,40 @@
+id = "211"
+ref = "211"
+operator = "TRAVYS"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.037
+length = 4.037
+speeds = [[0, 4.037, "", ""]]
+curves = [[0.1, 0.275, 210], [0.55, 0.875, 700], [1.55, 2, 900], [2.425, 2.775, 220], [2.825, 3.3, 200], [3.35, 3.675, 490], [3.725, 3.925, 460]]
+points = [
+  { km = 0.091, kind = "station", label = "Chavornay", uic = "8501112", ele = 447, pos = [46.71009, 6.56813] },
+  { km = 2.531, kind = "stop", label = "Les Granges", uic = "8501194", pos = [46.72101, 6.54131], ele = 445 },
+  { km = 3.544, kind = "stop", label = "St-Eloi", uic = "8530262", pos = [46.72062, 6.53206] },
+  { km = 3.546, kind = "halt", label = "Saint-Eloi", uic = "8530262", ele = 470, pos = [46.72059, 6.53195] },
+  { km = 3.989, kind = "station", label = "Orbe", uic = "8501191", pos = [46.72423, 6.53024], ele = 473 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.303, kmTo = 1.314, length = 11 },
+  { kind = "bridge", kmFrom = 1.676, kmTo = 1.703, length = 27 },
+  { kind = "bridge", kmFrom = 1.724, kmTo = 1.738, length = 14 },
+  { kind = "bridge", kmFrom = 3.552, kmTo = 3.59, length = 39 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "o{a|Gaxag@oCAiCbCeH``@}BtHkb@np@eDlH_B`G}Fzn@@rDf@dDtApCzGrDdChDv@xGq@rGwAnCiE~C{CnFqDbDyJnFsHR" },
+]
+posts = [[0, 46.7092, 6.56785], [1, 46.71431, 6.55801], [2, 46.71998, 6.54813], [3, 46.71806, 6.53736], [4, 46.72441, 6.53014]]
+
+[[connections]]
+km = 0.091
+station = "Chavornay"
+lines = [
+  { id = "151", ref = "151", km = 176.053 },
+  { id = "210", ref = "210", km = 8.325 },
+]

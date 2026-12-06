@@ -1,0 +1,32 @@
+id = "514"
+ref = "514"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.394
+length = 1.394
+speeds = [[0, 0.305, 60, 60], [0.305, 0.361, "", ""], [0.361, 1.394, 60, 60]]
+curves = [[0.25, 0.425, 240], [0.55, 0.675, 1120], [0.875, 1.225, 350]]
+points = [
+  { km = 0.628, kind = "station", label = "Basel SBB", uic = "8500010", pos = [47.54762, 7.58964] },
+  { km = 0.938, kind = "signal", label = "E19", signal = "main", dir = 1 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mceaHgnjm@gDdW", v = 60 },
+  { line = "uheaHavim@b@iC" },
+  { line = "qgeaHkzim@kBbRaFxX]nEl@bJdFfP", v = 60 },
+]
+posts = [[0, 47.54503, 7.5954], [1, 47.5475, 7.58416]]
+
+[[connections]]
+km = 0.628
+station = "Basel SBB"
+lines = [
+  { id = "510", ref = "510", km = 0.767 },
+]

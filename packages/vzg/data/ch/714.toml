@@ -1,0 +1,44 @@
+id = "714"
+ref = "714"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.108
+length = 3.108
+speeds = [[0, 1.454, 120, 120], [1.454, 2.126, 100, 100], [2.126, 3.108, 80, 80]]
+curves = [[0.1, 0.175, 1700], [0.375, 0.575, 1190], [1.05, 1.175, 1420], [1.25, 1.4, 1200], [2.125, 2.4, 670], [2.45, 2.775, 350], [2.825, 3, 610]]
+points = [
+  { km = 0, kind = "station", label = "Zürich Altstetten", uic = "8503001", ele = 399, pos = [47.39132, 8.48933] },
+  { km = 2.056, kind = "station", label = "Zürich Hardbrücke", uic = "8503020", ele = 415, pos = [47.38516, 8.51739] },
+  { km = 3.019, kind = "signal", label = "N4", signal = "combined", dir = -1 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.388, kmTo = 0.681, length = 293 },
+  { kind = "tunnel", kmFrom = 2.495, kmTo = 2.68, length = 185 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qag`Hqoyr@nDc^", v = 120 },
+  { line = "a|f`Hunzr@zDuU", tunnel = true, v = 120 },
+  { line = "evf`Hke{r@dHa^jHyY", v = 120 },
+  { line = "scf`Hg_}r@vL_s@", v = 100 },
+  { line = "{ue`Hgs~r@pCwK|F_J", v = 80 },
+  { line = "kie`H_k_s@|AiEl@kF", tunnel = true, v = 80 },
+  { line = "_ee`Hux_s@DmShBeM", v = 80 },
+]
+posts = [[0, 47.39113, 8.49161], [1, 47.38816, 8.5041], [2, 47.38456, 8.51625], [3, 47.38124, 8.528]]
+
+[[connections]]
+km = 2.056
+station = "Zürich Hardbrücke"
+lines = [
+  { id = "720", ref = "720", km = 1.062 },
+  { id = "745", ref = "745", km = 0 },
+  { id = "748", ref = "748", km = 1.85 },
+  { id = "760", ref = "760", km = 19.769 },
+]

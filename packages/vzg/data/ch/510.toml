@@ -1,0 +1,39 @@
+id = "510"
+ref = "510"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.429
+length = 6.429
+speeds = [[0, 1.034, 60, 60], [1.034, 1.089, "", ""], [1.089, 2.121, 60, 60], [2.121, 6.429, 75, 75]]
+curves = [[0.175, 0.525, 330], [0.725, 0.85, 1060], [0.975, 1.15, 560], [1.2, 1.35, 1170], [1.55, 1.9, 350], [2, 2.05, 2090], [2.1, 3.575, 990], [3.8, 4.5, 1000], [4.95, 5.4, 440], [6, 6.1, 1800], [6.2, 6.3, 1540]]
+points = [
+  { km = 0.456, kind = "signal", label = "E19", signal = "main", dir = -1 },
+  { km = 0.767, kind = "station", label = "Basel SBB", uic = "8500010", pos = [47.54762, 7.58964] },
+  { km = 1.302, kind = "stop", label = "Basel SBB", uic = "8500010", pos = [47.54635, 7.58879] },
+  { km = 1.611, kind = "signal", label = "E18", signal = "main", dir = 1 },
+  { km = 5.606, kind = "stop", label = "Basel St. Johann", pos = [47.57006, 7.57216] },
+  { km = 5.607, kind = "station", label = "Basel St. Johann", uic = "8500016", ele = 266, pos = [47.57005, 7.57207] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.121, kmTo = 2.181, length = 60 },
+  { kind = "tunnel", kmFrom = 2.991, kmTo = 3.276, length = 285, name = "Schützenmatttunnel" },
+  { kind = "tunnel", kmFrom = 4.15, kmTo = 5.151, length = 1002, name = "Kannenfeldtunnel" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ijeaHqjgm@eFgPm@cJ\\oE`FyXjBcR", v = 60 },
+  { line = "qgeaHkzim@c@hC" },
+  { line = "uheaHavim@_BbPsExV[xFn@rHvGxS", v = 60 },
+  { line = "}heaH{fgm@jBnL@xFe@jFkFbQiIvM", v = 75 },
+  { line = "kxeaHiiem@_MfJ", tunnel = true, v = 75 },
+  { line = "kffaHa~dm@kJhCgQbAyHGaHsA", v = 75 },
+  { line = "{vgaHozdm@}KaGmZq[}FcD", tunnel = true, v = 75 },
+  { line = "egiaHgdfm@yEQ}F|Aoa@`PkQ~K", v = 75 },
+]
+posts = [[0, 47.54613, 7.57945], [1, 47.54578, 7.59179], [2, 47.54651, 7.5802], [3, 47.54845, 7.56894], [4, 47.55706, 7.56625], [5, 47.56487, 7.57253], [6, 47.57343, 7.5705]]

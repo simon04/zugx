@@ -1,0 +1,46 @@
+id = "441"
+ref = "441"
+operator = "BLS"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 13.752
+length = 13.752
+speeds = [[0, 0.081, 40, 40], [0.081, 2.792, 80, 80], [2.792, 4.045, 75, 75], [4.045, 10.413, 80, 80], [10.413, 12.363, 90, 90], [12.363, 13.752, 70, 70]]
+curves = [[0.1, 0.525, 550], [1.1, 1.275, 1350], [3.075, 3.35, 740], [3.45, 3.75, 360], [3.8, 4, 610], [4.125, 4.45, 2060], [4.525, 4.775, 720], [4.825, 5.025, 800], [5.325, 5.525, 1410], [6.15, 6.45, 750], [6.825, 7.075, 980], [7.2, 7.4, 710], [7.925, 8.4, 850], [8.55, 8.775, 850], [9.1, 9.375, 460], [9.425, 9.575, 800], [9.85, 10.1, 1610], [10.175, 10.45, 580], [10.525, 10.575, 1500], [10.95, 11, 2290], [11.325, 11.55, 610], [12.425, 12.825, 470], [12.875, 12.975, 800], [13.025, 13.25, 520], [13.3, 13.625, 740]]
+points = [
+  { km = 1.193, kind = "station", label = "Langenthal Süd", uic = "8508181", pos = [47.20533, 7.78021], ele = 483 },
+  { km = 3.059, kind = "station", label = "Lotzwil", uic = "8508182", pos = [47.18948, 7.78868], ele = 502 },
+  { km = 4.045, kind = "station", label = "Gutenburg", uic = "8508174", pos = [47.18181, 7.7933], ele = 512 },
+  { km = 5.694, kind = "station", label = "Madiswil", uic = "8508183", pos = [47.16696, 7.79585], ele = 534 },
+  { km = 7.18, kind = "station", label = "Lindenholz", uic = "8508184", pos = [47.15456, 7.79041], ele = 545 },
+  { km = 8.103, kind = "station", label = "Kleindietwil", uic = "8508185", pos = [47.14625, 7.79095], ele = 558 },
+  { km = 10.208, kind = "station", label = "Rohrbach", uic = "8508186", pos = [47.13721, 7.81351], ele = 584 },
+  { km = 13.752, kind = "station", label = "Huttwil", uic = "8508187", pos = [47.11443, 7.84247], ele = 638 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.085, kmTo = 0.119, length = 34 },
+  { kind = "bridge", kmFrom = 3.421, kmTo = 3.434, length = 12 },
+  { kind = "bridge", kmFrom = 3.61, kmTo = 3.621, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{vd_Hktnn@jAvD", v = 40 },
+  { line = "otd_Hsnnn@rCxCxK`Cng@eI`vAql@", v = 80 },
+  { line = "oc`_Ho}on@dUyKbLaOjCiB~Bg@bKMvF}B", v = 75 },
+  { line = "}c~~Gicqn@bMoFzOiDnP`At\\mCrf@t@tG`AnZ|TfDdBtLbDfDT``@iB|JkBpH{EhMwNrO}b@`AaGRiRnD{a@tEeWbDcI", v = 80 },
+  { line = "ghu~Gsqun@vUg]fQoZ`o@}^", v = 90 },
+  { line = "eor~Gikxn@lFsCnFq@lCkAlPuSrFmUj@_JHgN", v = 70 },
+]
+posts = [[0, 47.21534, 7.7807], [1, 47.207, 7.77965], [2, 47.19847, 7.78373], [3, 47.19001, 7.78824], [4, 47.18196, 7.79311], [5, 47.17322, 7.7951], [6, 47.16426, 7.79554], [7, 47.15597, 7.79108], [8, 47.14707, 7.79085], [9, 47.14023, 7.79876], [10, 47.13793, 7.81132], [11, 47.1323, 7.82133], [12, 47.12493, 7.82849], [13, 47.11694, 7.83408]]
+
+[[connections]]
+km = 13.752
+station = "Huttwil"
+lines = [
+  { id = "445", ref = "445", km = 24.929 },
+]

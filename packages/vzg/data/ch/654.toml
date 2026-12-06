@@ -1,0 +1,30 @@
+id = "654"
+ref = "654"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.103
+length = 1.103
+speeds = [[0, 1.044, 115, 115], [1.044, 1.103, 110, 110]]
+curves = [[0.3, 1, 590]]
+points = [
+  { km = 1.103, kind = "station", label = "Hendschiken", uic = "8502211", ele = 419, pos = [47.38924, 8.20739] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ijg`H}b_q@uD{^?uOzBuNpBiFpDqF", v = 115 },
+  { line = "_cg`Haraq@nAaB", v = 110 },
+]
+posts = [[0, 47.39253, 8.19263], [1, 47.39167, 8.20492]]
+
+[[connections]]
+km = 1.103
+station = "Hendschiken"
+lines = [
+  { id = "647", ref = "647", km = 0.276 },
+]

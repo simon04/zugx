@@ -1,0 +1,46 @@
+id = "713"
+ref = "713"
+operator = "SZU"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 7.929
+length = 7.929
+speeds = [[0, 7.929, "", ""]]
+curves = [[0.1, 1.7, 200], [1.75, 2.575, 200], [2.625, 2.95, 560], [3.1, 3.575, 210], [3.725, 4.225, 550], [4.275, 4.325, 890], [4.375, 4.625, 790], [4.775, 4.975, 490], [5.075, 5.275, 570], [5.325, 5.45, 810], [5.5, 5.9, 460], [6.6, 6.825, 1160], [7.375, 7.55, 860], [7.675, 7.825, 230]]
+points = [
+  { km = 0.016, kind = "station", label = "Uetliberg", uic = "8503057", pos = [47.35187, 8.48742], ele = 813 },
+  { km = 2.018, kind = "station", label = "Ringlikon", uic = "8503056", pos = [47.36026, 8.47738], ele = 682 },
+  { km = 3.214, kind = "stop", label = "Uitikon Waldegg", uic = "8503055", pos = [47.36602, 8.46583], ele = 620 },
+  { km = 4.697, kind = "stop", label = "Berghof", uic = "8503058", pos = [47.36855, 8.48097] },
+  { km = 5.873, kind = "stop", label = "Zürich Triemli", uic = "8503054", pos = [47.36497, 8.49535], ele = 485 },
+  { km = 6.479, kind = "stop", label = "Zürich Schweighof", uic = "8503053", pos = [47.36497, 8.50353], ele = 459 },
+  { km = 6.791, kind = "stop", label = "Zürich Friesenberg", uic = "8503052", pos = [47.36482, 8.50758], ele = 446 },
+  { km = 7.62, kind = "stop", label = "Zürich Binz", uic = "8503051", pos = [47.36285, 8.51809], ele = 421 },
+  { km = 7.929, kind = "station", label = "Zürich Giesshübel", uic = "8503091", ele = 418, pos = [47.36261, 8.52201] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}j_`Heuxr@qEu@qB^uApAqCpH_BlBeC|@qGFmDtCuAzELpFzAfDpGhEhA`Bl@`Eg@pEeB~BmCZeB_AqDiFuDc@oBnAgEvH_Hp@}BtAsBvFW`OeAzIsHhU}AjC}DhAuDaBsAiCoGwS{@kHWwNrCy\\~@mEpHwS`BoXhDuNlAmKhCwIn@iEPumAnGuw@nGsWA_FeA_D" },
+]
+posts = [[0, 47.35167, 8.48739], [1, 47.35814, 8.48142], [2, 47.36018, 8.47755], [3, 47.36496, 8.46804], [4, 47.37019, 8.47226], [5, 47.36745, 8.48455], [6, 47.36496, 8.49706], [7, 47.36442, 8.51025]]
+
+[[connections]]
+km = 7.62
+station = "Zürich Binz"
+lines = [
+  { id = "712", ref = "712", km = 16.392 },
+  { id = "722", ref = "722", km = 2.572 },
+]
+
+[[connections]]
+km = 7.929
+station = "Zürich Giesshübel"
+lines = [
+  { id = "712", ref = "712", km = 16.54 },
+  { id = "722", ref = "722", km = 2.632 },
+]

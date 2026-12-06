@@ -1,0 +1,99 @@
+id = "400"
+ref = "400"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 50.851
+length = 50.851
+speeds = [[0, 0.96, 140, 140], [0.96, 7.736, 160, 160], [7.736, 49.357, 200, 200], [49.357, 50.281, 170, 170], [50.281, 50.805, 160, 160], [50.805, 50.851, 140, 140]]
+curves = [[0.25, 1.6, 1060], [1.65, 1.75, 2820], [1.8, 2.05, 2790], [2.1, 2.4, 2800], [2.525, 2.625, 2800], [2.675, 2.8, 2560], [3.275, 3.4, 2850], [3.45, 3.55, 2680], [3.625, 3.975, 2770], [4.075, 4.15, 2820], [4.2, 4.35, 2690], [4.475, 4.55, 2750], [4.6, 4.75, 2760], [4.85, 5.05, 2640], [5.15, 5.35, 2740], [5.4, 5.5, 2710], [7.275, 7.35, 2890], [8.9, 8.975, 2950], [9.05, 9.15, 2960], [9.5, 9.7, 2970], [9.95, 10.025, 2970], [10.225, 10.3, 2970], [10.425, 10.5, 2960], [10.75, 10.825, 2980], [10.975, 11.075, 2930], [14.65, 14.7, 2760], [15.05, 15.1, 2930], [22.55, 22.6, 2650], [22.8, 22.85, 2770], [24.8, 24.875, 2560], [25.5, 25.55, 2670], [42, 42.125, 2280], [42.325, 42.375, 2450], [42.625, 42.7, 2250], [43, 43.075, 2660], [43.425, 43.475, 2920], [44.3, 44.35, 2840], [44.9, 44.95, 2900], [46.875, 46.925, 2880], [48.8, 50.45, 1570]]
+points = [
+  { km = 0.433, kind = "signal", label = "S605", signal = "combined", dir = 1 },
+  { km = 0.536, kind = "signal", label = "6M", signal = "combined", dir = -1 },
+  { km = 39.378, kind = "halt", label = "Langenthal Gaswerk", uic = "8508151", pos = [47.22465, 7.78224] },
+  { km = 39.899, kind = "halt", label = "Langenthal Industrie Nord", uic = "8594258", ele = 458, pos = [47.2286, 7.78658] },
+  { km = 43.277, kind = "station", label = "Roggwil-Wynau", uic = "8508101", ele = 432, pos = [47.25174, 7.81475] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 0.093, length = 93 },
+  { kind = "tunnel", kmFrom = 0.96, kmTo = 7.238, length = 6278, name = "Grauholztunnel" },
+  { kind = "tunnel", kmFrom = 7.565, kmTo = 7.64, length = 75 },
+  { kind = "tunnel", kmFrom = 8.443, kmTo = 8.517, length = 74 },
+  { kind = "tunnel", kmFrom = 13.874, kmTo = 14.276, length = 402, name = "Rüdtlingentunnel" },
+  { kind = "tunnel", kmFrom = 14.711, kmTo = 16.345, length = 1634, name = "Emmequerungstunnel" },
+  { kind = "bridge", kmFrom = 23.603, kmTo = 23.619, length = 16 },
+  { kind = "bridge", kmFrom = 24.363, kmTo = 24.385, length = 23 },
+  { kind = "tunnel", kmFrom = 25.527, kmTo = 26.53, length = 1003 },
+  { kind = "tunnel", kmFrom = 28.526, kmTo = 31.673, length = 3147, name = "Oenzbergtunnel" },
+  { kind = "tunnel", kmFrom = 32.003, kmTo = 32.842, length = 839, name = "Gishübeltunnel" },
+  { kind = "tunnel", kmFrom = 34.611, kmTo = 34.694, length = 83 },
+  { kind = "tunnel", kmFrom = 35.674, kmTo = 36.564, length = 890 },
+  { kind = "tunnel", kmFrom = 38.279, kmTo = 39.385, length = 1105, name = "Langenthaltunnel" },
+  { kind = "bridge", kmFrom = 42.264, kmTo = 42.281, length = 17 },
+  { kind = "tunnel", kmFrom = 43.565, kmTo = 44.197, length = 632, name = "Aegertentunnel" },
+  { kind = "bridge", kmFrom = 44.305, kmTo = 44.601, length = 296 },
+  { kind = "tunnel", kmFrom = 44.601, kmTo = 49.357, length = 4756, name = "Murgenthaltunnel" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ilv}Gwmql@sOdHoIpBcLL_KmB", v = 140 },
+  { line = "q`x}G_dql@{JmFyHiIiKeRyIuTyFyRuEcUgJkv@}F{[iEePaG_QwMoXcQgV_R}Pa{Am|@", tunnel = true, v = 160 },
+  { line = "km_~Gc`|l@ePoH", v = 160 },
+  { line = "q~_~Gsi|l@_C{@", tunnel = true, v = 160 },
+  { line = "qb`~Gok|l@eDiA", v = 160 },
+  { line = "wg`~Gym|l@wRcG{Q}C", v = 200 },
+  { line = "kna~G{z|l@cCW", tunnel = true, v = 200 },
+  { line = "ora~Gs{|l@uXsDgVgIeUcNsT_TkMkQsKgSmc@klAyNsZ", v = 200 },
+  { line = "o~f~Gg_cm@s@mA", tunnel = true, v = 200 },
+  { line = "c`g~Guacm@qK{OkM{NaK_J{ReN", v = 200 },
+  { line = "_{h~Gs|dm@mS_M", tunnel = true, v = 200 },
+  { line = "moi~Gsjem@yU}K", v = 200 },
+  { line = "gfj~Gqwem@yQeFsMmBmx@qD", tunnel = true, v = 200 },
+  { line = "cam~Gwgfm@ooBoYsw@cPqj@mO}t@oVsQ_IoQyKiP}MuMgN_QuUqPoZkHuP}HaUqXgfAmNa`@", v = 200 },
+  { line = "wpz~Gqrpm@id@e}@", tunnel = true, v = 200 },
+  { line = "av{~Gwprm@s\\_o@wo@{dA", v = 200 },
+  { line = "md~~Gsfvm@ud@au@iJiRaKqWqJ}[wG{ZeFg]gDw\\", tunnel = true, v = 200 },
+  { line = "gba_Hk}|m@oCoY", v = 200 },
+  { line = "wfa_H{w}m@iK_bA", tunnel = true, v = 200 },
+  { line = "asa_H{z_n@y^qiC", v = 200 },
+  { line = "{rb_Hmedn@o@qE", tunnel = true, v = 200 },
+  { line = "ktb_H_ldn@qPykA", v = 200 },
+  { line = "}ec_Hyxfn@}Gce@aHo]", tunnel = true, v = 200 },
+  { line = "}wc_Hm}hn@gJe\\oK{X_JiRqWoc@", v = 200 },
+  { line = "gse_Hilln@yf@geA", tunnel = true, v = 200 },
+  { line = "a{f_Hqrnn@cR{^}OgUaJaKmx@yv@sKqL_LaPiJwPcL{X}E{OaF}S", v = 200 },
+  { line = "ucl_Hs|un@gKcp@", tunnel = true, v = 200 },
+  { line = "}ol_Hwmwn@eHq]", v = 200 },
+  { line = "cyl_Hilxn@oHuVmFkNiI_Q}GgLeSeWaKmJcNuJ}JmFyNuFwYiGs[oCsf@SqLcBaImC", tunnel = true, v = 200 },
+  { line = "a_t_Haf}n@iH{DsKeJwIkLoGmM", v = 170 },
+  { line = "ghu_H}r~n@kN_d@", v = 160 },
+  { line = "swu_H}w_o@g@kB", v = 140 },
+]
+posts = [[0, 46.97813, 7.46732], [1, 46.98683, 7.46592], [2, 46.9934, 7.47458], [3, 46.997, 7.48659], [4, 47.00035, 7.49876], [5, 47.00635, 7.50848], [6, 47.01422, 7.51478], [7, 47.02243, 7.52018], [8, 47.03088, 7.52463], [9, 47.03974, 7.52683], [10, 47.04801, 7.53185], [11, 47.05471, 7.54056], [12, 47.0598, 7.55143], [13, 47.06591, 7.56106], [14, 47.07366, 7.56769], [15, 47.08207, 7.57228], [16, 47.09101, 7.57353], [17, 47.09992, 7.57519], [18, 47.1088, 7.57731], [19, 47.11764, 7.57971], [20, 47.12639, 7.58279], [21, 47.13502, 7.58647], [22, 47.14334, 7.59141], [23, 47.15058, 7.5992], [24, 47.15629, 7.60938], [25, 47.16051, 7.62105], [26, 47.16593, 7.63156], [27, 47.17197, 7.64136], [28, 47.17827, 7.65079], [29, 47.18475, 7.65998], [30, 47.19075, 7.6698], [31, 47.19497, 7.68144], [32, 47.1974, 7.69418], [33, 47.19982, 7.70692], [34, 47.2027, 7.71946], [35, 47.20558, 7.732], [36, 47.20845, 7.74454], [37, 47.21234, 7.75644], [38, 47.21811, 7.76655], [39, 47.22406, 7.77647], [40, 47.22997, 7.78644], [41, 47.23718, 7.79432], [42, 47.24464, 7.80171], [43, 47.25076, 7.81133], [44, 47.25461, 7.82325], [45, 47.25852, 7.83513], [46, 47.2647, 7.84468], [47, 47.27258, 7.85096], [48, 47.28136, 7.85368], [49, 47.29034, 7.8541], [50, 47.29835, 7.85964]]
+
+[[connections]]
+km = 39.378
+station = "Langenthal Gaswerk"
+lines = [
+  { id = "413", ref = "413", km = 0.863 },
+  { id = "414", ref = "414", km = 0 },
+]
+
+[[connections]]
+km = 39.899
+station = "Langenthal Industrie Nord"
+lines = [
+  { id = "414", ref = "414", km = 0.566 },
+]
+
+[[connections]]
+km = 43.277
+station = "Roggwil-Wynau"
+lines = [
+  { id = "450", ref = "450", km = 51.785 },
+]

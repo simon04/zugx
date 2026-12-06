@@ -1,0 +1,37 @@
+id = "412"
+ref = "412"
+operator = "OeBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.073
+length = 4.073
+speeds = [[0, 4.073, "", ""]]
+curves = [[0.525, 1.125, 290], [1.475, 1.6, 690], [1.65, 1.875, 430], [2, 2.2, 460], [2.25, 3.075, 560], [3.775, 3.95, 380]]
+points = [
+  { km = 0.045, kind = "station", label = "Balsthal", uic = "8500294", pos = [47.31323, 7.69463], ele = 492 },
+  { km = 0.81, kind = "stop", label = "Thalbrücke", uic = "8500293", pos = [47.30841, 7.68833], ele = 486 },
+  { km = 1.463, kind = "station", label = "Klus", uic = "8500292", pos = [47.30428, 7.69386], ele = 434 },
+  { km = 3.948, kind = "signal", signal = "main", dir = -1 },
+  { km = 4.051, kind = "station", label = "Oensingen", uic = "8500212", pos = [47.28505, 7.70978], ele = 462 },
+  { km = 4.068, kind = "signal", label = "G", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.353, kmTo = 3.383, length = 30 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "y|w_H{_~m@tUdg@rEtCxFUdCcB~ByDnNi[fEuOlO{OpEyLdIaJpDqJbFuHjFgC`l@}NdDHnE|B" },
+]
+posts = [[0, 47.31357, 7.6955], [1, 47.30687, 7.68903], [2, 47.30105, 7.69886], [3, 47.29459, 7.7077], [4, 47.28585, 7.71008]]
+
+[[connections]]
+km = 4.051
+station = "Oensingen"
+lines = [
+  { id = "151", ref = "151", km = 56.665 },
+]

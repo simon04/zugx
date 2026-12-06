@@ -1,0 +1,41 @@
+id = "823"
+ref = "823"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.553
+length = 1.553
+speeds = [[0, 1.368, 65, 65], [1.368, 1.553, 100, 100]]
+curves = [[0.675, 1.35, 400]]
+points = [
+  { km = 0.145, kind = "signal", label = "B1", signal = "main", dir = -1 },
+  { km = 0.398, kind = "station", label = "Kreuzlingen Hafen", uic = "8506128", pos = [47.64914, 9.18191], ele = 402 },
+  { km = 0.506, kind = "signal", label = "C1", signal = "main", dir = 1 },
+  { km = 0.603, kind = "signal", label = "G*41", signal = "distant", dir = 1 },
+  { km = 1.553, kind = "station", label = "Kreuzlingen", uic = "8506131", pos = [47.6525, 9.16906], ele = 403 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{|xaHmcaw@_]tg@qBvEoAlKp@xQ_AvK", v = 65 },
+  { line = "kazaH_h~v@eBtM", v = 100 },
+]
+posts = [[0, 47.64638, 9.18599], [1, 47.65215, 9.17618]]
+
+[[connections]]
+km = 0.398
+station = "Kreuzlingen Hafen"
+lines = [
+  { id = "831", ref = "831", km = 100.107 },
+]
+
+[[connections]]
+km = 1.553
+station = "Kreuzlingen"
+lines = [
+  { id = "831", ref = "831", km = 101.262 },
+]

@@ -1,0 +1,63 @@
+id = "711"
+ref = "711"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.63
+length = 4.63
+speeds = [[0, 1.935, 120, 120], [1.935, 2.022, 100, 100], [2.022, 4.63, 120, 120]]
+curves = [[0.175, 0.475, 920], [0.575, 0.75, 1490], [0.85, 1.05, 1200], [1.175, 1.55, 1600], [1.9, 2.1, 110], [2.55, 2.875, 1620], [3, 3.2, 1150], [3.3, 3.475, 1440], [3.575, 3.875, 900], [4.125, 4.325, 1900]]
+points = [
+  { km = 0.157, kind = "signal", signal = "combined,speed_limit,speed_limit_distant,station_distant", dir = 1 },
+  { km = 0.228, kind = "signal", signal = "catenary_mast,electricity", dir = 1 },
+  { km = 0.416, kind = "signal", label = "G992", signal = "combined,speed_limit,speed_limit_distant,station", dir = -1 },
+  { km = 0.834, kind = "signal", label = "R993", signal = "combined,speed_limit,speed_limit_distant,station_distant", dir = -1 },
+  { km = 0.931, kind = "signal", signal = "combined,speed_limit,speed_limit_distant,station", dir = 1 },
+  { km = 1.028, kind = "signal", signal = "catenary_mast,electricity", dir = -1 },
+  { km = 1.211, kind = "signal", label = "E334", signal = "combined,speed_limit,speed_limit_distant,station_distant", dir = -1 },
+  { km = 1.371, kind = "signal", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 1.518, kind = "signal", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 1.614, kind = "signal", label = "H4", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 1.792, kind = "station", label = "Zürich Altstetten", uic = "8503001", pos = [47.39132, 8.48933], ele = 399 },
+  { km = 1.921, kind = "signal", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 2.251, kind = "stop", label = "Zürich Altstetten", uic = "8503001", pos = [47.39159, 8.4891] },
+  { km = 2.439, kind = "signal", label = "H3", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 2.515, kind = "signal", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 2.673, kind = "signal", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 2.834, kind = "signal", label = "E313", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 3.016, kind = "signal", signal = "catenary_mast,electricity", dir = 1 },
+  { km = 3.113, kind = "signal", signal = "combined,speed_limit,speed_limit_distant,station", dir = -1 },
+  { km = 3.21, kind = "signal", label = "S893", signal = "combined,speed_limit,speed_limit_distant,station_distant", dir = 1 },
+  { km = 3.628, kind = "signal", label = "G892", signal = "combined,speed_limit,speed_limit_distant,station", dir = 1 },
+  { km = 3.815, kind = "signal", signal = "catenary_mast,electricity", dir = -1 },
+  { km = 3.886, kind = "signal", signal = "combined,speed_limit,speed_limit_distant,station_distant", dir = -1 },
+  { km = 4.29, kind = "signal", signal = "combined", dir = 1 },
+  { km = 4.326, kind = "signal", label = "C4", signal = "combined,speed_limit", dir = -1 },
+  { km = 4.515, kind = "station", label = "Zürich Hardbrücke", uic = "8503020", pos = [47.38516, 8.51739], ele = 415 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.325, kmTo = 0.641, length = 315 },
+  { kind = "bridge", kmFrom = 3.403, kmTo = 3.718, length = 315 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yff`Hgm}r@mGrXsBpXiDjWmBp\\kK|m@", v = 120 },
+  { line = "_hg`Heuxr@i@zE", v = 100 },
+  { line = "iig`Hinxr@jLsq@~Bc_@fD{W~B_Z~K{c@tGo^", v = 120 },
+]
+posts = [[0, 47.38685, 8.51172], [1, 47.38969, 8.4992], [2, 47.39233, 8.48657], [3, 47.38971, 8.49861], [4, 47.38697, 8.51117]]
+
+[[connections]]
+km = 4.515
+station = "Zürich Hardbrücke"
+lines = [
+  { id = "720", ref = "720", km = 1.062 },
+  { id = "745", ref = "745", km = 0 },
+  { id = "748", ref = "748", km = 1.85 },
+  { id = "760", ref = "760", km = 19.769 },
+]

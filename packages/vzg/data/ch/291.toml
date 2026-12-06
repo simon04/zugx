@@ -1,0 +1,36 @@
+id = "291"
+ref = "291"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.848
+length = 2.848
+speeds = [[0, 0.632, 70, 70], [0.632, 2.848, 100, 100]]
+curves = [[0.1, 0.525, 290], [0.575, 1.025, 530], [1.7, 1.8, 30], [2.475, 2.725, 560]]
+points = [
+  { km = 0.15, kind = "signal", signal = "combined", dir = -1 },
+  { km = 0.463, kind = "signal", label = "3W", signal = "combined", dir = 1 },
+  { km = 0.959, kind = "signal", label = "4W", signal = "combined", dir = 1 },
+  { km = 0.961, kind = "signal", label = "5N", signal = "combined", dir = -1 },
+  { km = 1.498, kind = "signal", signal = "combined", dir = 1 },
+  { km = 2.014, kind = "signal", signal = "distant", dir = -1 },
+  { km = 2.552, kind = "signal", label = "5P", signal = "combined", dir = 1 },
+  { km = 2.554, kind = "signal", label = "4X", signal = "combined", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.667, kmTo = 0.718, length = 52 },
+  { kind = "bridge", kmFrom = 1.567, kmTo = 1.66, length = 93 },
+  { kind = "bridge", kmFrom = 1.852, kmTo = 1.946, length = 93 },
+  { kind = "bridge", kmFrom = 2.796, kmTo = 2.848, length = 52 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "e}s}Gshrl@{C|I}EjD{FCsHmE", v = 70 },
+  { line = "ozt}G{~ql@oG}AgGh@ej@pVni@sVjFs@fG~@", v = 100 },
+]
+posts = [[0, 46.96547, 7.47162], [1, 46.97339, 7.47007], [2, 46.97771, 7.4677]]

@@ -1,0 +1,74 @@
+id = "750"
+ref = "750"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 8.045
+length = 8.045
+speeds = [[0, 0.266, 80, 80], [0.266, 3.788, 105, 105], [3.788, 4.591, 90, 90], [4.591, 8.045, 130, 130]]
+curves = [[0.525, 0.65, 1850], [0.75, 0.875, 2200], [1.575, 1.625, 2570], [1.725, 2.025, 680], [2.25, 2.725, 580], [2.775, 3.2, 600], [3.725, 5.15, 650], [5.35, 6.45, 2030], [7.375, 7.65, 950]]
+points = [
+  { km = 0.031, kind = "signal", label = "N733", signal = "combined,speed_limit_distant", dir = 1 },
+  { km = 0.366, kind = "signal", label = "W201", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 0.437, kind = "signal", label = "P201", signal = "combined", dir = 1 },
+  { km = 0.794, kind = "signal", label = "S203", signal = "combined", dir = -1 },
+  { km = 1.064, kind = "signal", label = "J203", signal = "distant,main", dir = 1 },
+  { km = 1.419, kind = "signal", label = "S*34", signal = "distant", dir = -1 },
+  { km = 1.717, kind = "signal", label = "P**34", signal = "distant", dir = 1 },
+  { km = 1.719, kind = "signal", label = "K204", signal = "main", dir = -1 },
+  { km = 1.909, kind = "station", label = "Opfikon", uic = "8503340", ele = 427, pos = [47.42995, 8.56181] },
+  { km = 1.937, kind = "signal", label = "K**204", signal = "distant", dir = -1 },
+  { km = 1.974, kind = "station", label = "Glattbrugg", uic = "8503310", ele = 432, pos = [47.43085, 8.55893] },
+  { km = 2.121, kind = "signal", label = "P204", signal = "combined", dir = 1 },
+  { km = 2.526, kind = "signal", label = "S205", signal = "distant,main", dir = -1 },
+  { km = 4.258, kind = "station", label = "Zürich Flughafen", uic = "8503016", pos = [47.4501, 8.5619], ele = 430 },
+  { km = 4.563, kind = "halt", label = "Zürich Flughafen Circle", ele = 438, pos = [47.45031, 8.56583] },
+  { km = 4.65, kind = "halt", label = "Zürich Flughafen Park", ele = 459, pos = [47.45024, 8.56674] },
+  { km = 7.551, kind = "signal", label = "A210", signal = "distant,main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.66, kmTo = 0.785, length = 126 },
+  { kind = "tunnel", kmFrom = 1.807, kmTo = 2.109, length = 302 },
+  { kind = "bridge", kmFrom = 2.437, kmTo = 2.501, length = 64 },
+  { kind = "tunnel", kmFrom = 2.706, kmTo = 3.788, length = 1082, name = "Flughafentunnel" },
+  { kind = "tunnel", kmFrom = 3.788, kmTo = 3.949, length = 161 },
+  { kind = "tunnel", kmFrom = 3.958, kmTo = 4.546, length = 588 },
+  { kind = "tunnel", kmFrom = 4.591, kmTo = 7.431, length = 2840, name = "Hagenholztunnel" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mxk`Hmuds@wKmJ", v = 80 },
+  { line = "eel`H{`es@{[_[qk@{f@", v = 105 },
+  { line = "snn`Hwdgs@gFoBgH{@", tunnel = true, v = 105 },
+  { line = "c_o`Hcjgs@gK_AaEJgF|AsEnD", v = 105 },
+  { line = "i_p`Hicgs@gHbHmHfCwf@g@", tunnel = true, v = 105 },
+  { line = "wyq`Hewfs@yGuA", tunnel = true, v = 90 },
+  { line = "qbr`H{yfs@OE", v = 90 },
+  { line = "acr`Hazfs@qFeDeEkFwCmHsByJ", tunnel = true, v = 90 },
+  { line = "eyr`H{{gs@C[", v = 90 },
+  { line = "iyr`Hw|gs@MwA", tunnel = true, v = 90 },
+  { line = "wyr`Ho_hs@G_MvAuN|Smn@fDiPxBsPbByYrAcsA", tunnel = true, v = 130 },
+  { line = "osq`Ho~ns@~@eL|Gab@", v = 130 },
+]
+posts = [[0, 47.41527, 8.54887], [1, 47.42285, 8.55602], [2, 47.43072, 8.56224], [3, 47.43913, 8.55941], [4, 47.44804, 8.56006], [5, 47.45074, 8.57111], [6, 47.44634, 8.58262], [7, 47.44538, 8.59579], [8, 47.44359, 8.60868]]
+
+[[connections]]
+km = 1.909
+station = "Opfikon"
+lines = [
+  { id = "752", ref = "752", km = 1.794 },
+  { id = "760", ref = "760", km = 12.877 },
+]
+
+[[connections]]
+km = 1.974
+station = "Glattbrugg"
+lines = [
+  { id = "752", ref = "752", km = 1.855 },
+  { id = "760", ref = "760", km = 12.726 },
+]

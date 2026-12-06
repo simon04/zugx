@@ -1,0 +1,38 @@
+id = "704"
+ref = "704"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.804
+length = 1.804
+speeds = [[0, 1.804, 95, 95]]
+curves = [[0.2, 1.7, 550]]
+points = [
+  { km = 0, kind = "station", label = "Würenlos", uic = "8503529", ele = 420, pos = [47.44572, 8.35775] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.516, kmTo = 0.915, length = 399 },
+  { kind = "bridge", kmFrom = 0.991, kmTo = 1.001, length = 10 },
+  { kind = "bridge", kmFrom = 1.078, kmTo = 1.207, length = 129 },
+  { kind = "bridge", kmFrom = 1.23, kmTo = 1.241, length = 10 },
+  { kind = "bridge", kmFrom = 1.424, kmTo = 1.664, length = 241 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mwq`H{z~q@JvXn@xF|AxF", v = 95 },
+  { line = "srq`Hoq}q@~CvFbCzBxHfC", tunnel = true, v = 95 },
+  { line = "u_q`Hsa}q@pMThHgB`LqJpBqDrAyE", v = 95 },
+]
+posts = [[0, 47.44583, 8.35518], [1, 47.44127, 8.34591]]
+
+[[connections]]
+km = 0
+station = "Würenlos"
+lines = [
+  { id = "703", ref = "703", km = 11.6 },
+]

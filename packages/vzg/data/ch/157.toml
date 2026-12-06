@@ -1,0 +1,40 @@
+id = "157"
+ref = "157"
+operator = "BAM"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.713
+length = 10.713
+speeds = [[0, 10.713, "", ""]]
+curves = [[0.1, 0.4, 330], [0.45, 0.75, 300], [0.8, 1.15, 360], [1.2, 1.375, 340], [1.675, 1.825, 1040], [2.55, 2.725, 1460], [3.25, 3.4, 590], [3.825, 4.55, 350], [4.6, 5.025, 260], [6.6, 6.925, 780], [7.25, 7.9, 570], [8.25, 8.5, 260], [8.55, 9.1, 320], [9.175, 9.4, 1290], [9.575, 9.75, 680], [9.8, 10.025, 830], [10.075, 10.2, 1330], [10.25, 10.4, 1440], [10.475, 10.6, 660]]
+points = [
+  { km = 0.08, kind = "station", label = "Apples", uic = "8501094", pos = [46.55094, 6.42329], ele = 642 },
+  { km = 1.198, kind = "stop", label = "Le Manège", uic = "8501084", pos = [46.55869, 6.43166], ele = 626 },
+  { km = 3.27, kind = "stop", label = "Pampigny-Sévery", uic = "8501097", pos = [46.57703, 6.4322], ele = 628 },
+  { km = 4.273, kind = "stop", label = "Mauraz", uic = "8501087", pos = [46.58483, 6.42982], ele = 652 },
+  { km = 5.96, kind = "stop", label = "Tuilerie", uic = "8501088", pos = [46.59287, 6.41432], ele = 670 },
+  { km = 7.653, kind = "stop", label = "Montricher", uic = "8501098", pos = [46.59642, 6.39306], ele = 676 },
+  { km = 9.601, kind = "stop", label = "Villars-Bozon", uic = "8501089", pos = [46.61045, 6.40234], ele = 662 },
+  { km = 10.623, kind = "station", label = "L'Isle", uic = "8501099", pos = [46.61727, 6.41118], ele = 666 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.018, kmTo = 3.028, length = 10 },
+  { kind = "bridge", kmFrom = 6.633, kmTo = 6.648, length = 16 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "w}b{Gwjef@}@sFmFmIkBw@eIg@qC_B{AsCmDkMkHaGmD{GyBwAuXoEqn@Gie@bGe^gEiC^eBtB_D`KaG~HeDbAkGaA{CTaDxBoBdEe\\hfCE`QuCji@wCxMuBtCmBp@sCi@cYgRoCPgEvDcCt@wIo@oCqAiBcD}FuTkJiTiJgK}GqMyF_IoIsIuDyH" },
+]
+posts = [[0, 46.55084, 6.42236], [1, 46.55733, 6.42994], [2, 46.56563, 6.43346], [3, 46.57459, 6.43279], [4, 46.58342, 6.43269], [5, 46.59024, 6.42627], [6, 46.59291, 6.41378], [7, 46.59484, 6.40111], [8, 46.59933, 6.39364], [9, 46.60751, 6.39573], [10, 46.61312, 6.40571]]
+
+[[connections]]
+km = 0.08
+station = "Apples"
+lines = [
+  { id = "156", ref = "156", km = 7.572 },
+]

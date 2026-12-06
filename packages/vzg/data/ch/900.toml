@@ -1,0 +1,105 @@
+id = "900"
+ref = "900"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 27.69
+length = 27.69
+speeds = [[0, 1.343, 95, 95], [1.343, 1.527, "", ""], [1.527, 2.13, 95, 95], [2.13, 6.286, 150, 150], [6.286, 7.87, 130, 130], [7.87, 8.986, 150, 150], [8.986, 13.1, 160, 160], [13.1, 13.176, 140, 140], [13.176, 14.33, 100, 100], [14.33, 26.102, 140, 140], [26.102, 27.25, 80, 80], [27.25, 27.69, "", ""]]
+curves = [[0.15, 0.225, 2300], [0.3, 0.35, 2590], [0.475, 0.575, 30], [0.825, 0.875, 2500], [1.075, 1.375, 1200], [6.55, 7.3, 880], [7.4, 7.9, 730], [8.675, 9.625, 2070], [12.05, 12.65, 1700], [17.65, 17.9, 1270], [18.05, 18.3, 1300], [18.525, 18.75, 1480], [19.225, 19.95, 1060], [20.45, 21.025, 1620], [22.25, 22.425, 1670], [22.95, 23.2, 1410], [23.35, 24.1, 2000], [25.775, 25.925, 1660], [26.425, 26.85, 430], [27.075, 27.35, 610]]
+points = [
+  { km = 0, kind = "station", label = "Sargans", uic = "8509411", pos = [47.04539, 9.44537], ele = 482 },
+  { km = 1.035, kind = "stop", label = "Sargans", uic = "8509411", pos = [47.04487, 9.44504] },
+  { km = 3.647, kind = "signal", label = "Q2", signal = "combined", dir = 1 },
+  { km = 3.649, kind = "signal", label = "R2", signal = "combined", dir = -1 },
+  { km = 4.839, kind = "signal", label = "A*403", signal = "distant", dir = 1 },
+  { km = 4.842, kind = "signal", label = "R*2", signal = "distant", dir = -1 },
+  { km = 6.03, kind = "signal", label = "A403", signal = "combined,speed_limit", dir = 1 },
+  { km = 6.583, kind = "signal", label = "B3", signal = "combined,speed_limit", dir = -1 },
+  { km = 6.794, kind = "signal", label = "B**3", signal = "distant,speed_limit_distant", dir = -1 },
+  { km = 6.985, kind = "station", label = "Bad Ragaz", uic = "8509004", pos = [47.01026, 9.50515], ele = 502 },
+  { km = 7.158, kind = "signal", label = "C3", signal = "combined", dir = 1 },
+  { km = 7.474, kind = "signal", label = "P*73", signal = "distant", dir = 1 },
+  { km = 7.637, kind = "signal", label = "D407", signal = "combined,speed_limit_distant", dir = -1 },
+  { km = 8.442, kind = "signal", label = "P407", signal = "combined,speed_limit_distant", dir = 1 },
+  { km = 8.806, kind = "signal", label = "S408", signal = "combined", dir = -1 },
+  { km = 8.986, kind = "stop", label = "Maienfeld", uic = "8509003", pos = [47.00386, 9.52922], ele = 504 },
+  { km = 9.243, kind = "signal", label = "P**408", signal = "combined", dir = -1 },
+  { km = 9.6, kind = "signal", label = "P408", signal = "combined,speed_limit", dir = 1 },
+  { km = 10.103, kind = "signal", label = "P*93", signal = "distant", dir = 1 },
+  { km = 10.107, kind = "signal", label = "S409", signal = "combined,speed_limit", dir = -1 },
+  { km = 11.451, kind = "signal", label = "P409", signal = "combined,speed_limit_distant", dir = 1 },
+  { km = 11.457, kind = "signal", label = "S411", signal = "combined,speed_limit_distant", dir = -1 },
+  { km = 12.784, kind = "signal", label = "A411", signal = "distant,main", dir = 1 },
+  { km = 12.797, kind = "signal", label = "S*13", signal = "distant", dir = -1 },
+  { km = 13.397, kind = "signal", label = "B3", signal = "main", dir = -1 },
+  { km = 13.682, kind = "station", label = "Landquart", uic = "8509002", pos = [46.96729, 9.5547], ele = 523 },
+  { km = 14.111, kind = "signal", label = "C3", signal = "distant,main", dir = 1 },
+  { km = 17.21, kind = "halt", label = "Zizers", uic = "8509054", ele = 531, pos = [46.93494, 9.55961] },
+  { km = 19.029, kind = "station", label = "Untervaz-Trimmis", uic = "8509053", ele = 537, pos = [46.91893, 9.55916] },
+  { km = 24.241, kind = "station", label = "Haldenstein", uic = "8509051", ele = 562, pos = [46.87697, 9.53305] },
+  { km = 25.919, kind = "halt", label = "Chur Wiesental", uic = "8509006", ele = 577, pos = [46.86191, 9.53146] },
+  { km = 26.894, kind = "station", label = "Chur", uic = "8509000", pos = [46.85356, 9.52965], ele = 585 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.595, kmTo = 2.606, length = 11 },
+  { kind = "bridge", kmFrom = 7.185, kmTo = 7.196, length = 11 },
+  { kind = "bridge", kmFrom = 7.312, kmTo = 7.455, length = 143 },
+  { kind = "bridge", kmFrom = 7.496, kmTo = 7.524, length = 28 },
+  { kind = "bridge", kmFrom = 7.711, kmTo = 7.811, length = 100 },
+  { kind = "bridge", kmFrom = 11.88, kmTo = 11.897, length = 17 },
+  { kind = "bridge", kmFrom = 13.1, kmTo = 13.143, length = 43 },
+  { kind = "bridge", kmFrom = 13.404, kmTo = 13.447, length = 43 },
+  { kind = "bridge", kmFrom = 17.856, kmTo = 17.866, length = 10 },
+  { kind = "bridge", kmFrom = 22.436, kmTo = 22.459, length = 23 },
+  { kind = "bridge", kmFrom = 24.376, kmTo = 24.472, length = 96 },
+  { kind = "bridge", kmFrom = 24.573, kmTo = 24.609, length = 36 },
+  { kind = "bridge", kmFrom = 24.911, kmTo = 24.927, length = 16 },
+  { kind = "bridge", kmFrom = 25.692, kmTo = 25.715, length = 23 },
+  { kind = "bridge", kmFrom = 26.129, kmTo = 26.152, length = 23 },
+  { kind = "bridge", kmFrom = 26.51, kmTo = 26.53, length = 21 },
+  { kind = "bridge", kmFrom = 27.544, kmTo = 27.586, length = 42 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "smc~Gsvsx@sKne@tN}m@~DcL", v = 95 },
+  { line = "qdc~Geltx@zEiJ" },
+  { line = "u}b~Gowtx@pUad@", v = 95 },
+  { line = "cgb~Gq|ux@nzCy~F", v = 150 },
+  { line = "sk}}Gk|}x@xLoVrDmOrAiSOyb@x@_JxB{J", v = 130 },
+  { line = "mp|}Gisay@xUkv@~I}T", v = 150 },
+  { line = "sn{}Gs`dy@fL{QpL_MjyBcdB|G}DnI}Cja@yF", v = 160 },
+  { line = "scu}Giyhy@dCU", v = 140 },
+  { line = "m_u}G_zhy@h_AoK", v = 100 },
+  { line = "c_s}Gofiy@|aBoRfyAsHzUwGbHaAbTq@h^pDnMtDpKjInFrHdVnb@lH`JnGpF`dApl@~h@lQh[bRbMxD|KxAz}AfJzOQ", v = 140 },
+  { line = "sk_}Getdy@nUs@nFtAxEdGrJlTzAtG", v = 80 },
+  { line = "ix}|Gylcy@~Chb@" },
+]
+posts = [[0, 47.0449, 9.44506], [1, 47.045, 9.44461], [2, 47.03952, 9.45498], [3, 47.03353, 9.46482], [4, 47.02754, 9.47467], [5, 47.02156, 9.48452], [6, 47.01557, 9.49436], [7, 47.01048, 9.50501], [8, 47.00891, 9.51767], [9, 47.00402, 9.52871], [10, 46.99677, 9.53637], [11, 46.98893, 9.54285], [12, 46.9811, 9.54932], [13, 46.97251, 9.55284], [14, 46.96359, 9.55449], [15, 46.95469, 9.55636], [16, 46.94577, 9.55809], [17, 46.93681, 9.55909], [18, 46.92791, 9.56069], [19, 46.91901, 9.56127], [20, 46.91099, 9.5562], [21, 46.90422, 9.54769], [22, 46.89601, 9.5423], [23, 46.8875, 9.53812], [24, 46.87911, 9.53359], [25, 46.87015, 9.53246], [26, 46.86118, 9.53165], [27, 46.85325, 9.52817]]
+
+[[connections]]
+km = 0
+station = "Sargans"
+lines = [
+  { id = "880", ref = "880", name = "Strecke Rorschach – Sargans", km = 0.281 },
+  { id = "881", ref = "881", name = "Schleife Sargans", km = 5.501 },
+]
+
+[[connections]]
+km = 13.682
+station = "Landquart"
+lines = [
+  { id = "910", ref = "910", name = "Vereinatunnel", km = -4.662 },
+]
+
+[[connections]]
+km = 26.894
+station = "Chur"
+lines = [
+  { id = "930", ref = "930", km = 0.001 },
+]

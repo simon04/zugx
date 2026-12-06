@@ -1,0 +1,122 @@
+id = "132"
+ref = "132"
+name = "Pont CFF"
+operator = "TMR"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 18.353
+length = 18.353
+speeds = [[0, 0.377, 35, 35], [0.377, 2.721, 30, 30], [2.721, 4.489, 25, 25], [4.489, 5.856, 30, 30], [5.856, 6.47, 40, 40], [6.47, 7.674, 30, 30], [7.674, 7.942, 25, 25], [7.942, 8.232, 20, 20], [8.232, 9.192, 35, 35], [9.192, 9.53, 25, 25], [9.53, 9.701, 45, 45], [9.701, 10.095, 25, 25], [10.095, 10.877, 50, 50], [10.877, 14.511, 25, 25], [14.511, 17.883, 70, 70], [17.883, 18.353, 25, 25]]
+curves = [[0.1, 0.2, 430], [0.3, 0.45, 820], [0.5, 0.875, 410], [1, 1.05, 710], [1.15, 1.275, 200], [1.325, 1.45, 290], [1.575, 1.75, 570], [1.8, 1.875, 450], [1.925, 2.1, 430], [2.175, 2.5, 740], [2.6, 2.875, 370], [2.925, 2.975, 2210], [3.025, 3.2, 920], [3.25, 3.675, 660], [3.725, 6.15, 280], [6.425, 6.625, 350], [6.675, 7.075, 560], [7.125, 7.2, 550], [7.25, 7.3, 460], [7.35, 7.45, 440], [7.5, 7.7, 720], [7.8, 8.575, 190], [8.625, 8.975, 600], [9.05, 9.175, 1010], [9.225, 9.325, 1220], [9.375, 9.625, 190], [9.675, 9.975, 90], [10.025, 10.3, 400], [10.35, 10.575, 1330], [10.725, 10.8, 1190], [10.85, 11.125, 920], [11.25, 11.35, 470], [11.4, 11.45, 790], [11.5, 11.55, 1080], [11.675, 12.25, 450], [12.3, 13.625, 140], [13.675, 14.225, 270], [14.275, 14.525, 340], [14.725, 14.875, 1180], [14.975, 15.05, 2000], [16.5, 16.85, 1130], [17.4, 17.9, 1060]]
+points = [
+  { km = 0.271, kind = "station", label = "Le Châtelard-Frontière", uic = "8501568", pos = [46.05329, 6.95023], ele = 1116 },
+  { km = 1.36, kind = "halt", label = "Le Châtelard Village", uic = "8501566", ele = 1129, pos = [46.06029, 6.95787] },
+  { km = 1.38, kind = "stop", label = "Le Châtelard VS", pos = [46.06047, 6.95801] },
+  { km = 4.397, kind = "station", label = "Finhaut", uic = "8501565", ele = 1228, pos = [46.08248, 6.97619] },
+  { km = 7.739, kind = "station", label = "Le Trétien", uic = "8501564", pos = [46.1023, 6.99781], ele = 1062 },
+  { km = 9.003, kind = "stop", label = "La Médettaz", pos = [46.10874, 7.00777], uic = "8530334", ele = 1040 },
+  { km = 9.493, kind = "station", label = "Les Marécottes", uic = "8501563", pos = [46.11236, 7.01167], ele = 1032 },
+  { km = 10.937, kind = "station", label = "Salvan", pos = [46.12151, 7.02108], uic = "8501562", ele = 934 },
+  { km = 14.407, kind = "station", label = "Vernayaz MC", uic = "8501561", pos = [46.13053, 7.04462] },
+  { km = 17.176, kind = "stop", label = "Les Fumeaux", pos = [46.11011, 7.06463], uic = "8530303", ele = 460 },
+  { km = 18.328, kind = "station", label = "Martigny", uic = "8501500", pos = [46.1058, 7.07913], ele = 467 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 1.88, kmTo = 2.03, length = 150, name = "Tunnel du Châtelaret" },
+  { kind = "tunnel", kmFrom = 2.433, kmTo = 2.509, length = 75, name = "Tunnel Noeud Dreit" },
+  { kind = "tunnel", kmFrom = 2.721, kmTo = 3.03, length = 309 },
+  { kind = "tunnel", kmFrom = 3.39, kmTo = 3.507, length = 117 },
+  { kind = "tunnel", kmFrom = 3.598, kmTo = 3.666, length = 68 },
+  { kind = "bridge", kmFrom = 3.941, kmTo = 4.002, length = 62 },
+  { kind = "bridge", kmFrom = 4.052, kmTo = 4.109, length = 58 },
+  { kind = "bridge", kmFrom = 4.605, kmTo = 4.628, length = 23 },
+  { kind = "tunnel", kmFrom = 5.499, kmTo = 5.602, length = 104 },
+  { kind = "tunnel", kmFrom = 5.729, kmTo = 5.822, length = 93 },
+  { kind = "tunnel", kmFrom = 5.856, kmTo = 6.47, length = 614, name = "Grand Tunnel de Lachat" },
+  { kind = "bridge", kmFrom = 6.735, kmTo = 6.745, length = 10 },
+  { kind = "tunnel", kmFrom = 6.79, kmTo = 7.375, length = 585 },
+  { kind = "bridge", kmFrom = 7.942, kmTo = 7.986, length = 44, name = "Viaduc du Triège" },
+  { kind = "tunnel", kmFrom = 7.996, kmTo = 8.144, length = 149 },
+  { kind = "tunnel", kmFrom = 9.551, kmTo = 9.624, length = 73 },
+  { kind = "tunnel", kmFrom = 12.89, kmTo = 13.306, length = 416, name = "Tunnel du Charbon" },
+  { kind = "bridge", kmFrom = 13.418, kmTo = 13.432, length = 14 },
+  { kind = "tunnel", kmFrom = 13.464, kmTo = 13.603, length = 139 },
+  { kind = "tunnel", kmFrom = 14.137, kmTo = 14.217, length = 80 },
+  { kind = "bridge", kmFrom = 14.271, kmTo = 14.298, length = 27 },
+  { kind = "bridge", kmFrom = 17.883, kmTo = 17.922, length = 40 },
+  { kind = "bridge", kmFrom = 18.153, kmTo = 18.173, length = 21 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ilaxG{_li@eE{BcIyM", v = 35 },
+  { line = "s|axGqrli@kCaIgFeIwA}HoOwOgBC", v = 30 },
+  { line = "w~bxGsani@[R", tunnel = true, v = 30 },
+  { line = "s_cxG_ani@iDlAiMwCaJyI", v = 30 },
+  { line = "i~cxGcnni@kBm@wBmC", tunnel = true, v = 30 },
+  { line = "medxG_tni@kN{A_EiD", v = 30 },
+  { line = "yzdxGe|ni@}BiA", tunnel = true, v = 30 },
+  { line = "w~dxGo~ni@gJcD", v = 30 },
+  { line = "_jexGscoi@}A@mB{AiEyJ", tunnel = true, v = 25 },
+  { line = "uvexGgroi@}LkM}AW", v = 25 },
+  { line = "qgfxGkapi@aBHaBkA", tunnel = true, v = 25 },
+  { line = "umfxGmcpi@qCeB", v = 25 },
+  { line = "grfxGsfpi@eBaB", tunnel = true, v = 25 },
+  { line = "mufxGuipi@yDyBgBmD{CBmCwBa@uBHiEgDgKl@iI", v = 25 },
+  { line = "klgxGcwqi@`BgGBeC}@}BsDuCcDoILgIsAsEBiFg@gB", v = 30 },
+  { line = "eygxGcrsi@I[", tunnel = true, v = 30 },
+  { line = "oygxG_ssi@{BaH", v = 30 },
+  { line = "k}gxGa|si@wBgE", tunnel = true, v = 30 },
+  { line = "cahxGibti@]aEgAeA", v = 30 },
+  { line = "idhxGqjti@oCmB", tunnel = true, v = 30 },
+  { line = "yhhxG_nti@w@]", v = 30 },
+  { line = "qjhxG}nti@yFdAwBGeT_K", tunnel = true, v = 40 },
+  { line = "ikixG_yti@qA[", v = 30 },
+  { line = "{mixG{yti@i@H", tunnel = true, v = 30 },
+  { line = "eoixGqyti@gItAcBfA", v = 30 },
+  { line = "q|ixGstti@aI`AsCkCqCmAsD_FkCqA", tunnel = true, v = 30 },
+  { line = "yyjxG}bui@cE{H_EmE", v = 30 },
+  { line = "}ekxGgsui@oGaFaD^", v = 25 },
+  { line = "oskxGiyui@yAk@", v = 20 },
+  { line = "ivkxGuzui@o@qAGyA`A{C", tunnel = true, v = 20 },
+  { line = "_vkxG}dvi@XcBYkB", v = 20 },
+  { line = "_vkxGmkvi@s@wA", tunnel = true, v = 35 },
+  { line = "swkxGenvi@qDgBiCqDwCkLwI{M}IqK", v = 35 },
+  { line = "}{lxGy_xi@{IaIwAuF", v = 25 },
+  { line = "qimxGqqxi@Mq@", v = 45 },
+  { line = "_jmxGcsxi@u@cAy@G", tunnel = true, v = 45 },
+  { line = "ommxGouxi@cCd@", v = 45 },
+  { line = "sqmxGitxi@sAwAAkF}@kB}AFiBpCuAE", v = 25 },
+  { line = "e_nxGe}xi@eG_FmWq^", v = 50 },
+  { line = "y_oxGwczi@_@g@", tunnel = true, v = 50 },
+  { line = "y`oxG_ezi@AE", v = 50 },
+  { line = "{`oxGeezi@}NaYuDaD_KcMoCcBaEoJ{CoDaAqGvBiKGoBo@wA}B]sBfBa@`Qw@zB", v = 25 },
+  { line = "k|pxGmi|i@yFhG_BVaAi@s@mCA_Bv@}A", tunnel = true, v = 25 },
+  { line = "eiqxGal|i@pBoB^gE", v = 25 },
+  { line = "sdqxGyu|i@OaBgAiCCqA", tunnel = true, v = 25 },
+  { line = "ogqxGw_}i@b@aDJaHrCoFf@_CFiM", v = 25 },
+  { line = "{_qxGug~i@j@_E", tunnel = true, v = 25 },
+  { line = "o~pxGum~i@rB{Fh@{EjCeB", v = 25 },
+  { line = "eupxGs__j@bNuFfI}FrkAkgA`F_IrWsi@vEsOpAoJ", v = 70 },
+  { line = "eflxGkhdj@fDkd@", v = 25 },
+]
+posts = [[0, 46.05141, 6.94798], [1, 46.05747, 6.95702], [2, 46.06545, 6.96121], [3, 46.07342, 6.96594], [4, 46.08103, 6.97171], [5, 46.08369, 6.98244], [6, 46.08824, 6.991], [7, 46.09679, 6.9921], [8, 46.10424, 6.99839], [9, 46.10888, 7.00787], [10, 46.11515, 7.01448], [11, 46.12202, 7.02166], [12, 46.12853, 7.03033], [13, 46.13158, 7.03058], [14, 46.13134, 7.03962], [15, 46.1256, 7.04769], [16, 46.11805, 7.05474], [17, 46.11111, 7.06282], [18, 46.10654, 7.07372]]
+
+[[connections]]
+km = 14.407
+station = "Vernayaz MC"
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", km = 62.451 },
+]
+
+[[connections]]
+km = 18.328
+station = "Martigny"
+lines = [
+  { id = "100", ref = "100", name = "Pont CFF", km = 66.414 },
+  { id = "133", ref = "133", km = 0.031 },
+]

@@ -1,0 +1,53 @@
+id = "261"
+ref = "261"
+operator = "asm"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 9.588
+length = 9.588
+speeds = [[0, 0.163, 50, 50], [0.163, 1.73, 80, 80], [1.73, 2.1, "", ""], [2.1, 2.536, 30, 30], [2.536, 4.778, 80, 80], [4.778, 4.86, 50, 50], [4.86, 5.008, 20, 20], [5.008, 5.274, 50, 50], [5.274, 8.454, 80, 80], [8.454, 8.505, 40, 40], [8.505, 8.657, "", ""], [8.657, 9.497, 40, 40], [9.497, 9.588, 20, 20]]
+curves = [[0.1, 0.25, 260], [0.725, 0.95, 370], [1, 1.175, 580], [1.475, 1.975, 460], [2.125, 2.6, 610], [2.775, 2.925, 950], [4.575, 4.85, 590], [5.075, 5.175, 510], [5.225, 5.325, 560], [5.425, 5.55, 1110], [5.6, 5.825, 710], [6.025, 6.3, 760], [6.4, 6.575, 1210], [6.625, 6.875, 810], [8.45, 9, 340], [9.125, 9.475, 130]]
+points = [
+  { km = 0.037, kind = "station", label = "Lüscherz", uic = "8504465", ele = 446, pos = [47.04799, 7.17728] },
+  { km = 1.87, kind = "signal", signal = "main", dir = -1 },
+  { km = 1.971, kind = "signal", signal = "main", dir = 1 },
+  { km = 2.131, kind = "signal", signal = "main", dir = -1 },
+  { km = 2.168, kind = "station", label = "Siselen-Finsterhennen", pos = [47.03117, 7.18045], uic = "8504466", ele = 440 },
+  { km = 2.24, kind = "signal", signal = "main", dir = 1 },
+  { km = 4.931, kind = "halt", label = "Brüttelen", uic = "8504467", ele = 447, pos = [47.02054, 7.14816] },
+  { km = 8.616, kind = "station", label = "Ins Dorf", uic = "8504468", ele = 476, pos = [47.00561, 7.10646] },
+  { km = 8.75, kind = "signal", label = "D331", signal = "main", dir = -1 },
+  { km = 8.92, kind = "signal", signal = "distant", dir = -1 },
+  { km = 9.138, kind = "signal", signal = "distant", dir = 1 },
+  { km = 9.361, kind = "signal", signal = "main", dir = 1 },
+  { km = 9.547, kind = "station", label = "Ins", uic = "8516177", pos = [46.99989, 7.0996], ele = 438 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ybd~Gqzxj@vC|@`Cm@", v = 50 },
+  { line = "_zc~Gazxj@|]e_@tBa@tILbY_J`CJ~BhA", v = 80 },
+  { line = "oja~Geczj@bGbEzFpK" },
+  { line = "oz`~Gopyj@zCnFrGlHdBlG", v = 30 },
+  { line = "yi`~Gcwxj@rCx[|c@nbCxCxI", v = 80 },
+  { line = "m{~}G_lsj@jBrC", v = 50 },
+  { line = "ax~}Gkgsj@fE`G", v = 20 },
+  { line = "yq~}Gi_sj@zDdFdCtG", v = 50 },
+  { line = "wg~}Gmorj@vHxJvIjIvM~ZxCrX`@`Rj@`GvS`iA`Lrr@", v = 80 },
+  { line = "m{{}Gyjkj@^|B", v = 40 },
+  { line = "mz{}G{fkj@~B~I" },
+  { line = "mv{}G{{jj@xAhCfFC|@^hJhSxAf@vBeAlA@jAzAJjC", v = 40 },
+  { line = "ksz}G_|ij@_A|E", v = 20 },
+]
+posts = [[0, 47.04829, 7.17753], [1, 47.0405, 7.18266], [2, 47.0322, 7.18203], [3, 47.02784, 7.17109], [4, 47.02441, 7.15889], [5, 47.02003, 7.14764], [6, 47.01354, 7.13871], [7, 47.01093, 7.1263], [8, 47.00756, 7.11407], [9, 47.00283, 7.1042]]
+
+[[connections]]
+km = 9.547
+station = "Ins"
+lines = [
+  { id = "220", ref = "220", km = 12.251 },
+]

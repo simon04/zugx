@@ -1,0 +1,31 @@
+id = "313"
+ref = "313"
+operator = "BLM"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.349
+length = 4.349
+speeds = [[0, 0.072, "", ""], [0.072, 4.284, 30, 30], [4.284, 4.349, "", ""]]
+curves = [[0.1, 0.5, 540], [0.55, 0.85, 690], [0.9, 1.075, 1230], [1.125, 2.075, 350], [2.125, 3.15, 300], [3.2, 4.225, 310]]
+points = [
+  { km = 0.018, kind = "station", label = "Mürren", uic = "8507379", pos = [46.56369, 7.89712], ele = 1639 },
+  { km = 2.35, kind = "station", label = "Winteregg", uic = "8507560", ele = 1588, pos = [46.58182, 7.896] },
+  { km = 4.263, kind = "station", label = "Grütschalp", uic = "8507378", pos = [46.59656, 7.89071], ele = 1485 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.768, kmTo = 1.808, length = 40 },
+  { kind = "bridge", kmFrom = 1.933, kmTo = 1.965, length = 31 },
+  { kind = "bridge", kmFrom = 2.905, kmTo = 2.916, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ine{Gileo@_CW" },
+  { line = "ire{Gameo@iD_@uBVwDeAkF{CsQwCcJ{EiFeEaD}A}BOcI`CcA~OeA`BcBf@}BpEwI|EeD_AeFQiHjDeDdEi@nFkAvAcA?{ByAgFRcEuD{CQmFh@uGsAsBnA{BtImB`CqErB{DJuBg@eBZ", v = 30 },
+  { line = "}{k{Gkddo@cBhA" },
+]
+posts = [[0, 46.56373, 7.89717], [1, 46.57235, 7.90013], [2, 46.57889, 7.89667], [3, 46.58644, 7.89301], [4, 46.59418, 7.89112]]

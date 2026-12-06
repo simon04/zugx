@@ -1,0 +1,61 @@
+id = "232"
+ref = "232"
+name = "Münster-Lengnau-Bahn"
+operator = "BLS"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 13.066
+length = 13.066
+speeds = [[0, 2.976, 125, 125], [2.976, 3.02, "", ""], [3.02, 3.496, 125, 125], [3.496, 12.532, 140, 140], [12.532, 13.066, 80, 80]]
+curves = [[0.2, 0.275, 2430], [0.7, 0.925, 1730], [1.6, 2, 580], [2.725, 2.95, 780], [3.15, 3.725, 520], [12.225, 12.9, 450]]
+points = [
+  { km = 0.212, kind = "signal", label = "C3", signal = "combined", dir = -1 },
+  { km = 0.315, kind = "station", label = "Lengnau BE", uic = "8500201", pos = [47.17947, 7.36663], ele = 439 },
+  { km = 2.612, kind = "station", label = "Grenchen Nord", uic = "8500159", pos = [47.19165, 7.38972], ele = 467 },
+  { km = 12.608, kind = "signal", signal = "main", dir = 1 },
+  { km = 13.066, kind = "signal", label = "B2", signal = "main", dir = -1 },
+  { km = 13.066, kind = "station", label = "Moutier", uic = "8500105", ele = 529, pos = [47.28086, 7.38124] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.326, kmTo = 1.337, length = 12 },
+  { kind = "bridge", kmFrom = 2.02, kmTo = 2.308, length = 288, name = "Mösliviadukt" },
+  { kind = "bridge", kmFrom = 3.02, kmTo = 3.385, length = 365, name = "Oberdorfbrücke" },
+  { kind = "bridge", kmFrom = 3.485, kmTo = 3.496, length = 11 },
+  { kind = "tunnel", kmFrom = 3.736, kmTo = 12.314, length = 8579, name = "Grenchenbergtunnel" },
+  { kind = "bridge", kmFrom = 12.518, kmTo = 12.532, length = 14 },
+  { kind = "bridge", kmFrom = 12.697, kmTo = 12.707, length = 10 },
+  { kind = "bridge", kmFrom = 12.796, kmTo = 12.813, length = 17 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ml}~Gac}k@cXiz@sPkz@wBqHqEaHgi@g`@oGuI", v = 125 },
+  { line = "gt`_Hixbl@u@sA" },
+  { line = "}u`_H}zbl@oI_NcDeC}DsA", v = 125 },
+  { line = "oka_Hwpcl@mEU}Ep@", v = 140 },
+  { line = "{xa_H{ocl@evMruC", tunnel = true, v = 140 },
+  { line = "app_Hgy~k@}DUsD_C", v = 140 },
+  { line = "s{p_H}}~k@iHeM}CeV", v = 80 },
+]
+posts = [[0, 47.17783, 7.36321], [1, 47.18242, 7.37456], [2, 47.18691, 7.38569], [3, 47.19459, 7.39244], [4, 47.20262, 7.39524], [5, 47.21141, 7.39243], [6, 47.2202, 7.38961], [7, 47.22898, 7.3868], [8, 47.23777, 7.38399], [9, 47.24656, 7.38117], [10, 47.25535, 7.37836], [11, 47.26414, 7.37554], [12, 47.27292, 7.37273], [13, 47.27966, 7.37777]]
+
+[[connections]]
+km = 0.315
+station = "Lengnau BE"
+lines = [
+  { id = "151", ref = "151", km = 87.982 },
+  { id = "226", ref = "226", km = 87.65 },
+  { id = "410", ref = "410", km = 87.982 },
+  { id = "415", ref = "415", km = 87.982 },
+]
+
+[[connections]]
+km = 13.066
+station = "Moutier"
+lines = [
+  { id = "226", ref = "226", km = 74.695 },
+]

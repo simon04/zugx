@@ -1,0 +1,37 @@
+id = "4405-basel-bad-bf-basel-bad-rbf"
+ref = "4405"
+name = "4405 Basel Bad Bf – Basel Bad Rbf"
+operator = "DB InfraGO AG"
+gauge = "1435"
+wikidata = "Q110550752"
+from = "Basel Bad Bf"
+to = "Basel Bad Rbf"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.072
+kmTo = 3.118
+length = 3.215
+speeds = [[-0.072, -0.009, "", ""], [-0.009, 3.049, 40, 40], [3.049, 3.118, "", ""]]
+curves = [[0.201, 0.324, 1500], [0.398, 0.473, 2580], [1.102, 1.202, 1280], [1.277, 1.377, 1330], [1.701, 1.776, 2290], [1.926, 2.026, 810], [2.074, 2.637, 690], [2.735, 2.906, 410], [2.955, 3.004, 450]]
+points = [
+  { km = 0.592, kind = "signal", signal = "main", dir = -1 },
+  { km = 0.762, kind = "signal", label = "R1", signal = "distant,main,speed_limit", dir = -1, measured = true },
+  { km = 0.911, kind = "station", label = "Basel Badischer Bahnhof", uic = "8500090", ele = 277, pos = [47.56746, 7.60731] },
+  { km = 1.501, kind = "signal", signal = "train_protection", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = -0.05, kmTo = 0.006, length = 57 },
+  { kind = "bridge", kmFrom = 1.672, kmTo = 1.707, length = 36 },
+  { kind = "bridge", kmFrom = 1.785, kmTo = 1.859, length = 75 },
+  { kind = "bridge", kmFrom = 1.898, kmTo = 1.92, length = 21 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "o~gaHu~mm@gBfA" },
+  { line = "wahaHm|mm@qMrHci@|`@mInE{i@|_@{EAsLyFyLcDeJsJ", v = 40 },
+  { line = "g}laHablm@oBqA" },
+]
+posts = [[0, 47.56019, 7.61299], [1, 47.56818, 7.60686], [2, 47.57626, 7.60101], [3, 47.58461, 7.60339]]

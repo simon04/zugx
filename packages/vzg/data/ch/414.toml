@@ -1,0 +1,59 @@
+id = "414"
+ref = "414"
+operator = "asm"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.783
+length = 5.783
+speeds = [[0, 0.171, 35, 35], [0.171, 1.696, 80, 80], [1.696, 1.725, "", ""], [1.725, 2.262, 80, 80], [2.262, 2.674, 70, 70], [2.674, 2.783, 50, 50], [2.783, 3.921, 80, 80], [3.921, 4.032, 50, 50], [4.032, 5.15, 80, 80], [5.15, 5.196, 35, 35], [5.196, 5.757, 50, 50], [5.757, 5.783, "", ""]]
+curves = [[0.1, 0.2, 250], [0.525, 0.7, 550], [0.925, 1.075, 1150], [1.5, 1.875, 340], [1.925, 2.025, 1150], [2.2, 2.35, 800], [2.675, 2.85, 880], [3.075, 3.225, 1000], [3.475, 3.6, 860], [3.65, 4.075, 470], [4.425, 4.6, 710], [5.075, 5.275, 330]]
+points = [
+  { km = 0, kind = "halt", label = "Langenthal Gaswerk", uic = "8508151", pos = [47.22465, 7.78224] },
+  { km = 0.566, kind = "stop", label = "Langenthal Industrie Nord", uic = "8594258", pos = [47.2286, 7.78658], ele = 458 },
+  { km = 2.043, kind = "stop", label = "Kaltenherberg", uic = "8508161", pos = [47.23722, 7.79947], ele = 454 },
+  { km = 3.302, kind = "stop", label = "Roggwil Schmitten", uic = "8508173", pos = [47.23761, 7.8157] },
+  { km = 3.817, kind = "station", label = "Roggwil Dorf", uic = "8508162", pos = [47.23927, 7.8224], ele = 456 },
+  { km = 4.698, kind = "stop", label = "Roggwil Buchägerten", uic = "8508168", pos = [47.23565, 7.83188] },
+  { km = 5.219, kind = "stop", label = "St. Urban", uic = "8508163", pos = [47.23176, 7.83599], ele = 450 },
+  { km = 5.742, kind = "stop", label = "St. Urban Ziegelei", uic = "8508164", pos = [47.22715, 7.8361], ele = 450 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.696, kmTo = 1.725, length = 29 },
+  { kind = "bridge", kmFrom = 2.349, kmTo = 2.365, length = 16 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "isf_H{{nn@gCj@yBwC", v = 35 },
+  { line = "k{f_Hg_on@oOo[oRcOmX{YiCgF", v = 80 },
+  { line = "c}h_H_nqn@WcA" },
+  { line = "{}h_Hcpqn@m@wF]ic@", v = 80 },
+  { line = "g`i_He|rn@bBy`@", v = 70 },
+  { line = "c}h_H_~sn@L}G", v = 50 },
+  { line = "u|h_H}ftn@iBq_@iEuZkDgMsAiN", v = 80 },
+  { line = "ini_Hw`wn@C_Ch@uC", v = 50 },
+  { line = "cmi_Hmiwn@lN}`@pZa_@", v = 80 },
+  { line = "cbh_Hmkyn@hAk@", v = 35 },
+  { line = "y_h_Hylyn@n^mA", v = 50 },
+  { line = "i`g_Hgoyn@f@_@" },
+]
+posts = [[0, 47.22501, 7.7819], [1, 47.2319, 7.78942], [2, 47.23715, 7.79897], [3, 47.23701, 7.81212], [4, 47.23951, 7.82466], [5, 47.23357, 7.83437]]
+
+[[connections]]
+km = 0
+station = "Langenthal Gaswerk"
+lines = [
+  { id = "400", ref = "400", km = 39.378 },
+  { id = "413", ref = "413", km = 0.863 },
+]
+
+[[connections]]
+km = 0.566
+station = "Langenthal Industrie Nord"
+lines = [
+  { id = "400", ref = "400", km = 39.899 },
+]

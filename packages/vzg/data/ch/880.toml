@@ -1,0 +1,39 @@
+id = "880"
+ref = "880"
+name = "Strecke Rorschach – Sargans"
+operator = "SBB"
+gauge = "1435"
+from = "Rorschach"
+to = "Sargans"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 9.067
+length = 9.067
+speeds = [[0, 0.281, 95, 95], [0.281, 0.543, 65, 65], [0.543, 0.939, 100, 100], [0.939, 9.067, 125, 125]]
+curves = [[0.1, 0.95, 510], [4.35, 4.725, 1440], [6.575, 6.675, 30], [8.525, 8.9, 1450]]
+points = [
+  { km = 0.281, kind = "station", label = "Sargans", uic = "8509411", pos = [47.04539, 9.44537], ele = 482 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.982, kmTo = 4.014, length = 32 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "uec~G}ktx@gErI_DnD", v = 95 },
+  { line = "}pc~Gy{sx@aEhBeGL", v = 65 },
+  { line = "e_d~Gaxsx@mIwBgHwH", v = 100 },
+  { line = "{rd~Gqetx@cwAu}B}IkR}[yx@qHuNu}Ao`BlyAvzAvFfItIjR", v = 125 },
+]
+posts = [[0, 47.04363, 9.44847], [1, 47.05125, 9.44801], [2, 47.0577, 9.45721], [3, 47.06413, 9.46643], [4, 47.06965, 9.47684], [5, 47.07603, 9.48598], [6, 47.08342, 9.4935], [7, 47.08521, 9.49538], [8, 47.07782, 9.48787], [9, 47.07097, 9.47945]]
+
+[[connections]]
+km = 0.281
+station = "Sargans"
+lines = [
+  { id = "881", ref = "881", name = "Schleife Sargans", km = 5.501 },
+  { id = "900", ref = "900", km = 0 },
+]

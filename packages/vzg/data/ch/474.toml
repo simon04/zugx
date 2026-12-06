@@ -1,0 +1,53 @@
+id = "474"
+ref = "474"
+operator = "ZB"
+gauge = "1000"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.964
+length = 4.964
+speeds = [[0, 0.149, 40, 40], [0.149, 0.48, 50, 50], [0.48, 1.214, 60, 60], [1.214, 1.219, 25, 25], [1.219, 4.332, 60, 60], [4.332, 4.39, 25, 25], [4.39, 4.773, 45, 45], [4.773, 4.964, 25, 25]]
+curves = [[0.45, 0.75, 410], [1.05, 1.275, 1830], [1.75, 1.925, 1120], [2.075, 2.4, 460], [2.5, 2.65, 1000], [3.15, 3.45, 520], [3.625, 4.25, 440], [4.3, 4.575, 930], [4.65, 4.725, 1860]]
+points = [
+  { km = 0, kind = "station", label = "Meiringen", uic = "8508308", ele = 595, pos = [46.72736, 8.18427] },
+  { km = 0.496, kind = "stop", label = "Meiringen Alpbach", pos = [46.72314, 8.18999] },
+  { km = 0.499, kind = "halt", label = "Alpbach MIB", uic = "8530799", ele = 602, pos = [46.72313, 8.19004] },
+  { km = 1.199, kind = "stop", label = "Aareschlucht West", pos = [46.72127, 8.1986], uic = "8530760", ele = 604 },
+  { km = 3.232, kind = "halt", label = "Aareschlucht Ost", uic = "8530801", pos = [46.71201, 8.21789], ele = 620 },
+  { km = 3.984, kind = "halt", label = "Unterwasser", uic = "8530800", ele = 625, pos = [46.70838, 8.22591] },
+  { km = 4.424, kind = "stop", label = "Innertkirchen Grimseltor", uic = "8508395", pos = [46.70555, 8.22957], ele = 625 },
+  { km = 4.848, kind = "station", label = "Innertkirchen Kraftwerk", uic = "8508359", ele = 636, pos = [46.70231, 8.23254] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.514, kmTo = 0.528, length = 14 },
+  { kind = "tunnel", kmFrom = 1.835, kmTo = 3.336, length = 1501, name = "Kirchettunnel" },
+  { kind = "bridge", kmFrom = 4.029, kmTo = 4.051, length = 22 },
+  { kind = "tunnel", kmFrom = 4.095, kmTo = 4.159, length = 64 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ohe|Giy}p@pEqF", v = 40 },
+  { line = "}ae|G{`~p@rMwO", v = 50 },
+  { line = "isd|Gsq~p@~BsDhAkEhEyj@", v = 60 },
+  { line = "ufd|Gmi`q@?M", v = 25 },
+  { line = "ufd|G{i`q@l@mq@", v = 60 },
+  { line = "ged|Gi|aq@pCqWvCoIvKgKf`@qSvDiD", tunnel = true, v = 60 },
+  { line = "ehb|Goedq@rKgX`CcQlA{ArCeA", v = 60 },
+  { line = "mpa|G}ueq@zAaB", tunnel = true, v = 60 },
+  { line = "qma|G_yeq@fD{J", v = 60 },
+  { line = "iha|G{dfq@`AuB", v = 25 },
+  { line = "gfa|Gqhfq@lQeO", v = 45 },
+  { line = "ys`|Gwxfq@~GqG", v = 25 },
+]
+posts = [[0, 46.72664, 8.18597], [1, 46.72157, 8.19603], [2, 46.72062, 8.20902], [3, 46.71393, 8.21669], [4, 46.70824, 8.22598]]
+
+[[connections]]
+km = 0
+station = "Meiringen"
+lines = [
+  { id = "470", ref = "470", km = 0.058 },
+]

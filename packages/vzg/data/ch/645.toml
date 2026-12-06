@@ -1,0 +1,62 @@
+id = "645"
+ref = "645"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 7.79
+length = 7.79
+speeds = [[0, 0.448, 130, 130], [0.448, 3.349, 100, 100], [3.349, 3.745, "", ""], [3.745, 5.862, 100, 100], [5.862, 6.048, 80, 80], [6.048, 7.79, 100, 100]]
+curves = [[0.4, 0.75, 650], [0.8, 0.875, 1010], [3.275, 3.45, 1940], [5.25, 5.575, 1360], [5.775, 6.125, 460], [6.35, 6.65, 1270], [7, 7.3, 580], [7.35, 7.625, 740]]
+points = [
+  { km = 0.154, kind = "station", label = "Lenzburg", uic = "8502119", pos = [47.39114, 8.1703], ele = 406 },
+  { km = 3.563, kind = "station", label = "Hunzenschwil", uic = "8502104", pos = [47.38824, 8.1257], ele = 400 },
+  { km = 7.79, kind = "station", label = "Suhr AVA", uic = "8519708", ele = 397, pos = [47.37126, 8.08245] },
+  { km = 7.79, kind = "station", label = "Suhr", uic = "8502103", ele = 397, pos = [47.37163, 8.08206] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.061, kmTo = 3.111, length = 49 },
+  { kind = "bridge", kmFrom = 3.748, kmTo = 3.768, length = 19 },
+  { kind = "bridge", kmFrom = 4.11, kmTo = 4.215, length = 105 },
+  { kind = "bridge", kmFrom = 5.669, kmTo = 5.69, length = 21 },
+  { kind = "bridge", kmFrom = 6.394, kmTo = 6.432, length = 39 },
+  { kind = "bridge", kmFrom = 7.016, kmTo = 7.048, length = 32 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "w_g`Hya{p@sIt`@", v = 130 },
+  { line = "kjg`Hc`zp@oA`K?lFtAvL|WbjE", v = 100 },
+  { line = "gqf`Hwsrp@l@x_@" },
+  { line = "yof`H}rqp@zCbaChAbN`F`[", v = 100 },
+  { line = "qaf`Hselp@zAbEfCxC", v = 80 },
+  { line = "mze`Huzkp@jT|Mp\\b`@nQfGxLbO", v = 100 },
+]
+posts = [[0, 47.39084, 8.17197], [1, 47.39229, 8.15946], [2, 47.39068, 8.14639], [3, 47.38907, 8.13332], [4, 47.38817, 8.12013], [5, 47.3877, 8.10686], [6, 47.38523, 8.09438], [7, 47.37768, 8.08732]]
+
+[[connections]]
+km = 0.154
+station = "Lenzburg"
+lines = [
+  { id = "650", ref = "650", km = 15.465 },
+  { id = "651", ref = "651", km = 40.909 },
+]
+
+[[connections]]
+km = 7.79
+station = "Suhr AVA"
+lines = [
+  { id = "504", ref = "504", km = 0.024 },
+  { id = "644", ref = "644", km = 4.181 },
+]
+
+[[connections]]
+km = 7.79
+station = "Suhr"
+lines = [
+  { id = "504", ref = "504", km = 0.06 },
+  { id = "644", ref = "644", km = 4.154 },
+]

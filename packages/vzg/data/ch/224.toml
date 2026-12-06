@@ -1,0 +1,56 @@
+id = "224"
+ref = "224"
+name = "Tunnel du Col-des-Roches"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 18.517
+length = 18.517
+speeds = [[0, 0.252, 100, 100], [0.252, 0.506, 90, 90], [0.506, 3.228, 100, 100], [3.228, 3.362, 90, 90], [3.362, 8.449, 100, 100], [8.449, 18.517, 110, 110]]
+curves = [[0.1, 0.5, 490], [0.55, 0.7, 560], [0.75, 1.1, 500], [1.15, 1.55, 600], [3.2, 3.525, 1160], [5.925, 6.9, 600], [7, 7.65, 600], [7.725, 8.1, 780], [8.275, 8.425, 910], [8.8, 8.95, 1050], [9.025, 9.65, 610], [9.9, 10.45, 620], [10.65, 10.825, 1060], [10.9, 11.025, 2150], [11.55, 11.75, 920], [12, 12.175, 1540], [12.575, 12.875, 710], [12.95, 13.225, 730], [13.6, 13.825, 810], [13.975, 14.5, 640], [14.6, 15.35, 610], [15.425, 15.775, 620], [15.85, 16.2, 690], [16.45, 16.625, 1610], [16.9, 17.275, 1580], [17.65, 18.125, 640]]
+points = [
+  { km = 0.299, kind = "halt", label = "La Chaux-de-Fonds-Grenier", uic = "8504381", ele = 1014, pos = [47.09983, 6.8337] },
+  { km = 8.129, kind = "station", label = "Les Hauts-Geneveys", uic = "8504237", pos = [47.04721, 6.87484], ele = 954 },
+  { km = 12.222, kind = "station", label = "Les Geneveys-sur-Coffrane", uic = "8504236", pos = [47.01512, 6.85316], ele = 850 },
+  { km = 15.065, kind = "stop", label = "Montmollin-Montezillon", uic = "8504235", pos = [46.99132, 6.84284] },
+  { km = 18.517, kind = "station", label = "Chambrelien", uic = "8504234", ele = 685, pos = [46.96725, 6.81251] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.252, kmTo = 0.506, length = 254 },
+  { kind = "bridge", kmFrom = 1.232, kmTo = 1.276, length = 44 },
+  { kind = "tunnel", kmFrom = 1.876, kmTo = 3.228, length = 1352, name = "Tunnel de Mont Sagne" },
+  { kind = "tunnel", kmFrom = 3.362, kmTo = 6.62, length = 3258, name = "Tunnel des Loges" },
+  { kind = "bridge", kmFrom = 17.771, kmTo = 17.79, length = 20 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "een~Gu{th@CeIv@eI", v = 100 },
+  { line = "qcn~Gapuh@vBwHrC_F", tunnel = true, v = 90 },
+  { line = "e{m~Gy`vh@xCaF`D{KfCyEbDeD|IgFlE}FzLaa@", v = 100 },
+  { line = "uhl~G_rxh@hd@g`B", tunnel = true, v = 100 },
+  { line = "kck~Ggs{h@xCkG", v = 90 },
+  { line = "q~j~Gs{{h@zzBqwBbIaCvF?zH|BdDfC", tunnel = true, v = 100 },
+  { line = "waf~Gap_i@pFhIzItVrF~GhIxDrNd@jItB~OnL|D`B", v = 100 },
+  { line = "mlc~Gyi}h@|T|HvNtB`I|E~FrJ~Lfb@jDvF~GlFvR~EvNjHl^nNp[~Cp[jIrFrD~L~Mt]dMtPpNtFlC|Jh@pLeCbFYzFv@pEtBzFdGpHfPnCbEjCdClMdH~EdGdNhYdTr\\pDpInMf`@~CdGbG~F~X`M", v = 110 },
+]
+posts = [[0, 47.09987, 6.82955], [1, 47.09543, 6.8404], [2, 47.08964, 6.8499], [3, 47.08523, 6.86141], [4, 47.0787, 6.87011], [5, 47.0712, 6.87739], [6, 47.06368, 6.88462], [7, 47.05621, 6.88018], [8, 47.04832, 6.87539], [9, 47.03993, 6.87091], [10, 47.03375, 6.86236], [11, 47.02573, 6.85702], [12, 47.01706, 6.85386], [13, 47.00876, 6.84943], [14, 47.00056, 6.84427], [15, 46.99185, 6.84322], [16, 46.98473, 6.83557], [17, 46.97842, 6.82622], [18, 46.97286, 6.81604]]
+
+[[connections]]
+km = 0.299
+station = "La Chaux-de-Fonds-Grenier"
+lines = [
+  { id = "225", ref = "225", km = 0.236 },
+  { id = "234", ref = "234", km = 15.561 },
+]
+
+[[connections]]
+km = 18.517
+station = "Chambrelien"
+lines = [
+  { id = "223", ref = "223", km = 9.009 },
+]

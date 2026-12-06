@@ -1,0 +1,51 @@
+id = "300"
+ref = "300"
+operator = "BLS"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 13.604
+kmTo = 14.089
+length = 0.481
+speeds = [[13.604, 13.724, 90, 90], [13.724, 14.049, 120, 120], [14.049, 14.089, 90, 90]]
+curves = []
+points = [
+  { km = 13.604, kind = "station", label = "Frutigen", uic = "8507478", ele = 779, pos = [46.58893, 7.6513] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}gj{Gclum@jEp@", v = 90 },
+  { line = "qaj{Gqjum@`QjC", v = 120 },
+  { line = "ooi{Gefum@fAP", v = 90 },
+]
+posts = [[14, 46.58483, 7.65053]]
+
+[[tracks]]
+track = "2"
+kmFrom = 13.604
+kmTo = 14.089
+length = 0.481
+speeds = [[13.604, 13.724, 90, 90], [13.724, 14.049, 120, 120], [14.049, 14.089, 90, 90]]
+curves = []
+points = [
+  { km = 13.604, kind = "station", label = "Frutigen", uic = "8507478", ele = 779, pos = [46.58893, 7.6513] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}gj{Gclum@jEp@", v = 90 },
+  { line = "qaj{Gqjum@`QjC", v = 120 },
+  { line = "ooi{Gefum@fAP", v = 90 },
+]
+posts = [[14, 46.58483, 7.65053]]
+
+[[connections]]
+km = 13.604
+station = "Frutigen"
+lines = [
+  { id = "330", ref = "330", km = 3.145 },
+  { id = "351", ref = "351", name = "Lötschberg-Bergstrecke", km = 13.537 },
+]

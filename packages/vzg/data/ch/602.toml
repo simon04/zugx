@@ -1,0 +1,88 @@
+id = "602"
+ref = "602"
+operator = "RB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 8.587
+length = 8.587
+speeds = [[0, 0.126, "", ""], [0.126, 1.88, 21, 21], [1.88, 2.063, "", ""], [2.063, 4.07, 21, 21], [4.07, 4.265, "", ""], [4.265, 5.661, 21, 21], [5.661, 5.848, "", ""], [5.848, 7.561, 21, 21], [7.561, 7.754, "", ""], [7.754, 8.587, 21, 21]]
+curves = [[0.125, 0.25, 220], [0.3, 0.4, 530], [0.475, 0.95, 430], [1.175, 1.325, 830], [1.375, 1.525, 270], [1.575, 1.925, 360], [2.025, 2.175, 700], [2.225, 2.625, 430], [2.75, 3.25, 400], [3.325, 3.55, 320], [3.825, 4.3, 530], [4.35, 4.575, 350], [4.7, 5.225, 330], [5.3, 5.45, 660], [5.7, 5.925, 360], [5.975, 6.175, 260], [6.675, 6.825, 940], [6.95, 7.375, 350], [7.5, 7.95, 480], [8, 8.475, 510]]
+points = [
+  { km = 0, kind = "station", label = "Arth-Goldau", uic = "8505004", ele = 510, pos = [47.04913, 8.54965] },
+  { km = 0.007, kind = "station", label = "Arth-Goldau Rigibahn", uic = "8505063", pos = [47.0488, 8.54777], ele = 510 },
+  { km = 0.572, kind = "stop", label = "Goldau A4", uic = "8505062", pos = [47.04348, 8.5472], ele = 543 },
+  { km = 2.005, kind = "station", label = "Kräbel", uic = "8505064", pos = [47.04011, 8.53064], ele = 761 },
+  { km = 4.153, kind = "station", label = "Fruttli", uic = "8505065", pos = [47.03847, 8.50507], ele = 1156 },
+  { km = 5.756, kind = "station", label = "Rigi Klösterli", uic = "8505066", pos = [47.04261, 8.48727], ele = 1316 },
+  { km = 6.779, kind = "stop", label = "Rigi Wölfertschen-First", uic = "8505067", pos = [47.04717, 8.47638], ele = 1479 },
+  { km = 7.656, kind = "station", label = "Rigi Staffel", uic = "8505068", pos = [47.05344, 8.47417], ele = 1604 },
+  { km = 8.41, kind = "signal", signal = "catenary_mast,station", dir = 1 },
+  { km = 8.412, kind = "signal", signal = "catenary_mast,speed_limit,station", dir = -1 },
+  { km = 8.436, kind = "signal", signal = "catenary_mast,slope", dir = -1 },
+  { km = 8.458, kind = "signal", signal = "catenary_mast,workrules", dir = 1 },
+  { km = 8.46, kind = "signal", signal = "catenary_mast,workrules", dir = -1 },
+  { km = 8.468, kind = "stop", label = "Rigi Kulm", uic = "8505069", pos = [47.05521, 8.48456], ele = 1748 },
+  { km = 8.566, kind = "stop", label = "Rigi Kulm", uic = "8505069", pos = [47.05516, 8.48517] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 0.043, length = 43 },
+  { kind = "bridge", kmFrom = 0.491, kmTo = 0.522, length = 31 },
+  { kind = "bridge", kmFrom = 0.618, kmTo = 0.673, length = 55 },
+  { kind = "tunnel", kmFrom = 3.036, kmTo = 3.098, length = 61, name = "Rothenfluhtunnel" },
+  { kind = "bridge", kmFrom = 3.436, kmTo = 3.475, length = 39 },
+  { kind = "bridge", kmFrom = 4.877, kmTo = 4.908, length = 31 },
+  { kind = "bridge", kmFrom = 5.078, kmTo = 5.11, length = 31 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wed~G}nds@nEtB" },
+  { line = "g_d~Ggkds@hCt@tEeArLPlF~B~B`Dp@nDxAn\\KdPpC|MWpKZ~D", v = 21 },
+  { line = "orb~Gmlas@vB`M" },
+  { line = "wnb~Gk~`s@pFtOb@~GsAvK_I`WK`H", v = 21 },
+  { line = "asb~Gyv~r@l@rC", tunnel = true, v = 21 },
+  { line = "sqb~Ger~r@jJzN~@xDJhq@", v = 21 },
+  { line = "{cb~Gej|r@]pGp@|E" },
+  { line = "gcb~Guz{r@fC`Hj@|FYnVsB|K", v = 21 },
+  { line = "abb~Ggezr@CtB", tunnel = true, v = 21 },
+  { line = "ebb~Gqazr@UpD_AnCqJtJmI|O", v = 21 },
+  { line = "{zb~G{zxr@cCbFo@nD" },
+  { line = "o`c~Ggnxr@MbLu@pEyWnf@yH|TuC`DkCl@uOuF", v = 21 },
+  { line = "__e~Gi~ur@cHoG" },
+  { line = "che~Gyfvr@qA{Fv@qRuBmNBwFm@_INqD", v = 21 },
+]
+posts = [[0, 47.04876, 8.54783], [1, 47.04154, 8.54333], [2, 47.04017, 8.53059], [3, 47.0407, 8.51884], [4, 47.03817, 8.50703], [5, 47.03795, 8.49449], [6, 47.04286, 8.48428], [7, 47.04831, 8.47394], [8, 47.05451, 8.47792]]
+
+[[connections]]
+km = 0
+station = "Arth-Goldau"
+lines = [
+  { id = "462", ref = "462", km = 8.885 },
+  { id = "665", ref = "665", km = 15.706 },
+]
+
+[[connections]]
+km = 0.007
+station = "Arth-Goldau Rigibahn"
+lines = [
+  { id = "462", ref = "462", km = 8.854 },
+  { id = "665", ref = "665", km = 15.706 },
+]
+
+[[connections]]
+km = 7.656
+station = "Rigi Staffel"
+lines = [
+  { id = "603", ref = "603", km = 5.943 },
+]
+
+[[connections]]
+km = 8.468
+station = "Rigi Kulm"
+lines = [
+  { id = "603", ref = "603", km = 6.844 },
+]

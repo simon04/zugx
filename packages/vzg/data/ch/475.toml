@@ -1,0 +1,69 @@
+id = "475"
+ref = "475"
+operator = "BRB"
+gauge = "800"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 7.509
+length = 7.509
+speeds = [[0, 1.716, 8, 8], [1.716, 1.842, "", ""], [1.842, 3.899, 8, 8], [3.899, 4.005, "", ""], [4.005, 5.254, 8, 8], [5.254, 5.353, "", ""], [5.353, 7.396, 8, 8], [7.396, 7.509, "", ""]]
+curves = [[0.1, 0.575, 230], [0.625, 1, 430], [1.05, 2.2, 270], [2.25, 3.1, 220], [3.15, 3.35, 250], [3.4, 3.625, 690], [3.675, 3.95, 570], [4, 5.775, 210], [5.825, 6.125, 260], [6.175, 6.675, 230], [6.75, 6.875, 340], [6.925, 7.4, 280]]
+points = [
+  { km = 0, kind = "station", label = "Brienzer Rothorn", pos = [46.78746, 8.0394] },
+  { km = 3.953, kind = "station", label = "Planalp", pos = [46.77226, 8.01991] },
+  { km = 7.509, kind = "station", label = "Brienz", uic = "8508350", pos = [46.75487, 8.03884] },
+  { km = 7.509, kind = "station", label = "Brienz BRB", uic = "8508350", pos = [46.75508, 8.03889] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.163, kmTo = 0.298, length = 135, name = "Schoneggtunnel II" },
+  { kind = "tunnel", kmFrom = 0.357, kmTo = 0.416, length = 60, name = "Schoneggtunnel I" },
+  { kind = "tunnel", kmFrom = 0.416, kmTo = 0.492, length = 75, name = "Schonegggalerie" },
+  { kind = "tunnel", kmFrom = 2.339, kmTo = 2.434, length = 95, name = "Chüemadtunnel" },
+  { kind = "tunnel", kmFrom = 4.588, kmTo = 4.806, length = 217, name = "Planalpfluhtunnel I-IV" },
+  { kind = "tunnel", kmFrom = 4.949, kmTo = 5.067, length = 118, name = "Härdtunnel" },
+  { kind = "bridge", kmFrom = 6.855, kmTo = 6.897, length = 41, name = "Wellenbergbrücke" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kdq|Go`ap@k@bL", v = 8 },
+  { line = "weq|Gks`p@m@fD|@bC", tunnel = true, v = 8 },
+  { line = "geq|G_j`p@bBK", v = 8 },
+  { line = "cbq|Gkj`p@h@kAAuCb@wA", tunnel = true, v = 8 },
+  { line = "w_q|Get`p@tEyI|@yEzAqClF_EnBsCtDiBlAZ`BrBjC|F@xV", v = 8 },
+  { line = "uyo|Gat`p@c@lBqB~B" },
+  { line = "k~o|Gsl`p@k@lB`@|Fe@hMsC`K", v = 8 },
+  { line = "odp|G{f_p@iAjCh@xC", tunnel = true, v = 8 },
+  { line = "oep|Gu}~o@nA`@hCoApAp@lA|HhHnHfCrPv@`BvInEnEj@vDfBzIH", v = 8 },
+  { line = "ohn|G_j}o@xD]" },
+  { line = "ubn|G}j}o@hAKlBmBnCG~BwBtDjBfCMz@cA", v = 8 },
+  { line = "shm|G}q}o@PoB", tunnel = true, v = 8 },
+  { line = "ahm|Gmu}o@I_A", v = 8 },
+  { line = "khm|Gmw}o@{BwGR_F", tunnel = true, v = 8 },
+  { line = "skm|Geg~o@zAyI", v = 8 },
+  { line = "whm|G_r~o@a@iD`@uB", tunnel = true, v = 8 },
+  { line = "whm|G_{~o@`Ae@x@NlBrF", v = 8 },
+  { line = "mam|Gat~o@`AlF" },
+  { line = "k_m|Gsl~o@DlDi@hDXhBt@p@bAEhB_D", v = 8 },
+  { line = "qxl|Geb~o@Lo@", tunnel = true, v = 8 },
+  { line = "cxl|Guc~o@`@cD~@wBb@wE|FqFTgF~BaIAkHh@gCdCyCnKs@jHyGfHu@~DeFl@kD", v = 8 },
+  { line = "i{j|Giw`p@ReH" },
+]
+posts = [[0, 46.78742, 8.03864], [1, 46.78356, 8.04129], [2, 46.78139, 8.03354], [3, 46.77907, 8.02473], [4, 46.77183, 8.01984], [5, 46.76779, 8.02671], [6, 46.7637, 8.02674], [7, 46.75807, 8.03478]]
+
+[[connections]]
+km = 7.509
+station = "Brienz"
+lines = [
+  { id = "469", ref = "469", km = 16.24 },
+]
+
+[[connections]]
+km = 7.509
+station = "Brienz BRB"
+lines = [
+  { id = "469", ref = "469", km = 16.251 },
+]

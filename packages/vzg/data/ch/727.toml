@@ -1,0 +1,42 @@
+id = "727"
+ref = "727"
+operator = "SZU"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.866
+length = 0.866
+speeds = [[0, 0.866, "", ""]]
+curves = [[0.1, 0.375, 230], [0.575, 0.75, 1260]]
+points = [
+  { km = 0.073, kind = "station", label = "Zürich Hauptbahnhof", uic = "8503000", ele = 408, pos = [47.3781, 8.53936] },
+  { km = 0.588, kind = "stop", label = "Zürich HB SZU Süd", uic = "8518396", pos = [47.37512, 8.53393] },
+  { km = 0.866, kind = "station", label = "Zürich Selnau", uic = "8503090", ele = 398, pos = [47.37247, 8.53186] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 0.866, length = 866 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ckd`Hs}bs@oAhJNfDv@pCtNlQvJnH", tunnel = true },
+]
+posts = [[0, 47.3773, 8.53994]]
+
+[[connections]]
+km = 0.073
+station = "Zürich Hauptbahnhof"
+lines = [
+  { id = "745", ref = "745", km = 1.782 },
+  { id = "748", ref = "748", km = 3.569 },
+]
+
+[[connections]]
+km = 0.866
+station = "Zürich Selnau"
+lines = [
+  { id = "712", ref = "712", km = 17.911 },
+]

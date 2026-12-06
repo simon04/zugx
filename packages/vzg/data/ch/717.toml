@@ -1,0 +1,44 @@
+id = "717"
+ref = "717"
+operator = "SZU"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.984
+length = 0.984
+speeds = [[0, 0.524, 40, 40], [0.524, 0.984, "", ""]]
+curves = [[0.1, 0.375, 250], [0.425, 0.75, 860], [0.825, 0.875, 970]]
+points = [
+  { km = 0, kind = "station", label = "Zürich Wiedikon", uic = "8503011", ele = 405, pos = [47.37171, 8.52306] },
+  { km = 0.984, kind = "station", label = "Zürich Giesshübel", uic = "8503091", ele = 418, pos = [47.36261, 8.52201] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 0.524, length = 524, name = "Manessetunnel" },
+  { kind = "bridge", kmFrom = 0.938, kmTo = 0.984, length = 47 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mdc`H{x_s@nDiDvDa@nCv@pIfH", tunnel = true, v = 40 },
+  { line = "cjb`Hgt_s@lEvBzMLzBt@" },
+]
+posts = [[0, 47.37111, 8.52382]]
+
+[[connections]]
+km = 0
+station = "Zürich Wiedikon"
+lines = [
+  { id = "720", ref = "720", km = 7.528 },
+]
+
+[[connections]]
+km = 0.984
+station = "Zürich Giesshübel"
+lines = [
+  { id = "712", ref = "712", km = 16.54 },
+  { id = "713", ref = "713", km = 7.929 },
+  { id = "722", ref = "722", km = 2.632 },
+]

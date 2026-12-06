@@ -1,0 +1,28 @@
+id = "747"
+ref = "747"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.976
+length = 0.976
+speeds = [[0, 0.976, 100, 100]]
+curves = [[0.225, 0.8, 420]]
+points = [
+  { km = 0.247, kind = "signal", label = "G*74", signal = "distant,speed_limit_distant,station_distant", dir = 1 },
+  { km = 0.315, kind = "signal", label = "G191", signal = "combined,speed_limit_distant,station", dir = -1 },
+  { km = 0.703, kind = "signal", label = "F191", signal = "combined,speed_limit_distant,station", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 0.445, length = 445 },
+  { kind = "bridge", kmFrom = 0.817, kmTo = 0.839, length = 22 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{li`Hobos@yJ{SmBuLAqGd@qFbFcS", v = 100 },
+]
+posts = [[0, 47.40318, 8.60216]]

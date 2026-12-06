@@ -1,0 +1,33 @@
+id = "758"
+ref = "758"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.921
+length = 0.921
+speeds = [[0, 0.303, 80, 80], [0.303, 0.921, 100, 100]]
+curves = [[0.1, 0.2, 410], [0.25, 0.6, 370], [0.65, 0.8, 450]]
+points = [
+  { km = 0.921, kind = "station", label = "Zürich Hardbrücke", uic = "8503020", ele = 415, pos = [47.38516, 8.51739] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "iae`Hsu`s@_AlHDdN", v = 80 },
+  { line = "cce`H_}_s@wAxKaJlOsCvK", v = 100 },
+]
+posts = [[0, 47.38085, 8.52842]]
+
+[[connections]]
+km = 0.921
+station = "Zürich Hardbrücke"
+lines = [
+  { id = "720", ref = "720", km = 1.062 },
+  { id = "745", ref = "745", km = 0 },
+  { id = "748", ref = "748", km = 1.85 },
+  { id = "760", ref = "760", km = 19.769 },
+]

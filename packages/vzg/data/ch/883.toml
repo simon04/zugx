@@ -1,0 +1,31 @@
+id = "883"
+ref = "883"
+operator = "SBB"
+gauge = "1435"
+source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.76
+length = 0.76
+speeds = [[0, 0.76, 115, 115]]
+curves = []
+points = [
+  { km = 0.053, kind = "signal", signal = "minor", dir = -1 },
+  { km = 0.067, kind = "signal", signal = "minor", dir = 1 },
+  { km = 0.76, kind = "station", label = "St. Margrethen SG", uic = "8506314", pos = [47.45315, 9.63823], ele = 402 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "szr`Hek{y@gKn{@", v = 115 },
+]
+posts = [[0, 47.45146, 9.64803]]
+
+[[connections]]
+km = 0.76
+station = "St. Margrethen SG"
+lines = [
+  { id = "831", ref = "831", km = 53.823 },
+]
