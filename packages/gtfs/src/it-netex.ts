@@ -362,6 +362,15 @@ async function convert(file: string) {
             });
           }
         }
+        // a stop twice in a row (two codes of one station merged: Palermo De Gasperi, Francia):
+        // one stop, from the first arrival to the last departure
+        for (let k = rows.length - 1; k > 0; k--)
+          if (rows[k]![3] === rows[k - 1]![3]) {
+            rows[k - 1]![2] = rows[k]![2]!;
+            rows[k - 1]![5] = rows[k]![5]!;
+            rows.splice(k, 1);
+          }
+        rows.forEach((r, k) => (r[4] = k + 1));
         stopTimes.push(...rows);
         for (const s of stopIds) usedStops.add(s);
         const headsign = stops.get(stopIds.at(-1)!)?.name ?? "";
