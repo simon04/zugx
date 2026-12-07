@@ -11,6 +11,7 @@ import {
   minutesOn,
   newLiveState,
   plannedTrain,
+  routeOnCorridor,
   trainKey,
 } from "./bf-live.ts";
 
@@ -100,6 +101,27 @@ describe("Bildfahrplan live overlay", () => {
     // Wien Hbf – Meidling only (3 km): not along the corridor
     expect(alongCorridor([0, 1], [st("A", 0), st("B", 3)])).toBe(false);
     expect(alongCorridor([0, 1, 2], [st("A", 0), st("B", 1), st("C", 2)])).toBe(true);
+  });
+
+  it("a train of the train index only where its route runs along the corridor", () => {
+    const idx = new Map(stations.map((s, i) => [s.hafasId!, i]));
+    // stops at A and C, but via X in between (another line): no common stretch
+    expect([...routeOnCorridor(["O", "A", "X", "C", "Z"], idx)]).toEqual([]);
+    expect([...routeOnCorridor(["O", "A", "B", "X", "C"], idx)]).toEqual([0, 2]);
+    const s = newLiveState();
+    s.extra.set("RJ 658", { cat: "RJ", nr: "658", headsign: "Z" });
+    addEvent(s, "RJ 658", 0, "dep", ev("10:10", "10:11"), DAY);
+    addEvent(s, "RJ 658", 3, "dep", ev("11:10", "11:12"), DAY);
+    expect(buildRuns(s, [rjx], stations, 700).has("RJ 658")).toBe(true); // unknown: drawn
+    const routes = new Map([["RJ 658", [["O", "A", "X", "C", "Z"]]]]);
+    expect(buildRuns(s, [rjx], stations, 700, routes).has("RJ 658")).toBe(false);
+    // its route does run A – B – C: drawn there
+    routes.set("RJ 658", [["A", "B", "C"]]);
+    expect(
+      buildRuns(s, [rjx], stations, 700, routes)
+        .get("RJ 658")!
+        .pts.map((p) => p.i),
+    ).toEqual([0, 3]);
   });
 
   it("trains not in the GTFS taking another way between two stations are left out", () => {

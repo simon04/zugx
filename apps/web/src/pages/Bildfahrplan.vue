@@ -74,6 +74,7 @@ import {
   type LiveRun,
 } from "../lib/bf-live.ts";
 import { loadStations, stationById } from "../lib/stations.ts";
+import { loadTrains, yearFor } from "../lib/trains.ts";
 import TripPanelLoading from "../components/TripPanelLoading.vue";
 /**
  * a train's run over the chart: its code loads in the background once the page is shown; a tap
@@ -606,18 +607,43 @@ async function sectionBbox() {
     east: Math.max(...lons) + 0.04,
   };
 }
+/** train key → routes (stops, HAFAS ids) from the sheet country's train index, for the live runs */
+const indexCache = new Map<string, Promise<Map<string, string[][]> | undefined>>();
+function trainRoutes(c: string, day: string) {
+  const year = yearFor(day, c);
+  if (year === undefined) return Promise.resolve(undefined);
+  const k = `${c}:${year}`;
+  let p = indexCache.get(k);
+  if (!p) {
+    p = loadTrains(year, true, c).then((ix) => {
+      if (!ix) return undefined;
+      const m = new Map<string, string[][]>();
+      for (const t of ix.trains) {
+        const key = trainKey(t.cat, t.nr);
+        m.set(key, [...(m.get(key) ?? []), [t.from[0], ...t.stops, t.to[0]]]);
+      }
+      return m;
+    });
+    indexCache.set(k, p);
+  }
+  return p;
+}
 async function updateLive() {
   const c = data.value;
   if (!liveOn.value || !c || liveBusy.value || visibility.value === "hidden") return;
   const round = ++liveRound;
   const st = liveState;
   const nowMin = viennaMinutes(viennaNow());
+  let routes: Map<string, string[][]> | undefined;
   const publish = () => {
     if (round === liveRound && st === liveState)
-      liveRuns.value = buildRuns(st, trainsOnDate.value, c.stations, nowMin);
+      liveRuns.value = buildRuns(st, trainsOnDate.value, c.stations, nowMin, routes);
   };
   liveBusy.value = true;
   try {
+    routes = await trainRoutes(sheetCountry.value ?? country.value, date.value).catch(
+      () => undefined,
+    );
     await refreshLive({
       client: api(true),
       st,

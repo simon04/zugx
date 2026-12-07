@@ -274,6 +274,26 @@ export function plausiblePiece(pts: LivePt[], trains: CorridorTrain[]): LivePt[]
   return cur.length > best.length ? cur : best;
 }
 
+/**
+ * the corridor stations a known train runs along: its stops (HAFAS ids, in route order) mapped to
+ * corridor indices, the longest run of consecutive stops that all lie on the corridor (≥ 2), else
+ * none — e.g. RJ 658 Graz – Klagenfurt – Salzburg stops at two stations of the Ennstal sheet, but
+ * runs elsewhere in between
+ */
+export function routeOnCorridor(stops: string[], idx: Map<string, number>): Set<number> {
+  let best: number[] = [];
+  let cur: number[] = [];
+  for (const s of stops) {
+    const i = idx.get(s);
+    if (i === undefined) {
+      if (cur.length > best.length) best = cur;
+      cur = [];
+    } else cur.push(i);
+  }
+  if (cur.length > best.length) best = cur;
+  return new Set(best.length >= 2 ? best : []);
+}
+
 /** record a HAFAS stop event of train `key` at corridor station `i` */
 export function addEvent(
   st: LiveState,
@@ -308,7 +328,11 @@ export function buildRuns(
   trains: CorridorTrain[],
   stations: CorridorStation[],
   nowMin: number,
+  /** train key → stops (HAFAS ids, route order) of the trains in the train index */
+  routes?: Map<string, string[][]>,
 ): Map<string, LiveRun> {
+  const idx = new Map<string, number>();
+  stations.forEach((s, i) => s.hafasId && idx.set(s.hafasId, i));
   const out = new Map<string, LiveRun>();
   const finish = (r: Omit<LiveRun, "final" | "delay">): LiveRun | null => {
     if (r.pts.length < 2) return null;
@@ -359,9 +383,19 @@ export function buildRuns(
   for (const [key, x] of st.extra) {
     const rt = st.rt.get(key);
     if (!rt || !alongCorridor([...rt.keys()], stations)) continue;
+    // known to the train index: only the stations where its route runs along the corridor
+    const known = routes?.get(key);
+    const on = known
+      ? known
+          .map((r) => routeOnCorridor(r, idx))
+          .reduce((a, b) => (b.size > a.size ? b : a), new Set<number>())
+      : undefined;
     const time = (s: StationRt) => s.arr?.plan ?? s.dep?.plan ?? 0;
     const pts = plausiblePiece(
-      [...rt].sort((a, b) => time(a[1]) - time(b[1])).map(([i, s]) => ({ i, ...s })),
+      [...rt]
+        .filter(([i]) => !on || on.has(i))
+        .sort((a, b) => time(a[1]) - time(b[1]))
+        .map(([i, s]) => ({ i, ...s })),
       trains,
     );
     if (
