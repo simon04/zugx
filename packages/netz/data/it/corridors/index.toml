@@ -57,16 +57,18 @@ lines = [
 id = "it-alessandria-piacenza"
 name = "Alessandria – Piacenza"
 from = "Alessandria"
-to = "Pontecurone"
-km = 29.7
-stations = 5
-trains = 22
+to = "Piacenza"
+km = 92.4
+stations = 7
+trains = 54
 file = "it-alessandria-piacenza.toml"
-major = ["Alessandria", "Tortona", "Pontecurone"]
-names = ["Alessandria", "Spinetta", "S.Giuliano Piemonte", "Tortona", "Pontecurone"]
-cats = { R = 16, RV = 4, ICN = 2 }
+major = ["Alessandria", "Tortona", "Pontecurone", "Voghera", "Piacenza"]
+names = ["Alessandria", "Spinetta", "S.Giuliano Piemonte", "Tortona", "Pontecurone", "Voghera", "Piacenza"]
+cats = { RV = 30, R = 20, IC = 2, ICN = 2 }
 lines = [
-  { id = "ferrovia-alessandria-piacenza", ref = "33", name = "Ferrovia Alessandria-Piacenza", stations = 5 },
+  { id = "ferrovia-alessandria-piacenza", ref = "33", name = "Ferrovia Alessandria-Piacenza", stations = 7 },
+  { id = "ferrovia-milano-genova", name = "Ferrovia Milano-Genova", stations = 3 },
+  { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", stations = 3 },
 ]
 
 [[corridors]]
@@ -92,12 +94,12 @@ name = "Anello ferroviario di Palermo"
 from = "Palermo Notarbartolo"
 to = "Palermo Politeama (M)"
 km = 5.6
-stations = 7
-trains = 60
+stations = 6
+trains = 120
 file = "it-anello-ferroviario-di-palermo.toml"
 major = ["Palermo Notarbartolo", "Palermo Liberta", "Palermo Fiera", "Palermo Giachery", "Palermo Porto (M)", "Palermo Politeama (M)"]
-names = ["Palermo Notarbartolo", "Palermo Liberta", "Palermo Imperatore Federico", "Palermo Fiera", "Palermo Giachery", "Palermo Porto (M)", "Palermo Politeama (M)"]
-cats = { R = 60 }
+names = ["Palermo Notarbartolo", "Palermo Liberta", "Palermo Fiera", "Palermo Giachery", "Palermo Porto (M)", "Palermo Politeama (M)"]
+cats = { R = 120 }
 
 [[corridors]]
 id = "it-arona-novara"
@@ -181,14 +183,14 @@ cats = { R = 32 }
 id = "it-bari-matera"
 name = "Bari – Matera"
 from = "Bari Centrale"
-to = "S.Marinella"
-km = 503.2
-stations = 6
-trains = 95
+to = "Pisticci"
+km = 999.6
+stations = 8
+trains = 105
 file = "it-bari-matera.toml"
-major = ["Bari Centrale", "Bari Zona Industriale", "Modugno (new)", "Bitetto-Palo d.Colle", "Grumo Appula", "S.Marinella"]
-names = ["Bari Centrale", "Bari Zona Industriale", "Modugno (new)", "Bitetto-Palo d.Colle", "Grumo Appula", "S.Marinella"]
-cats = { R = 92, RV = 3 }
+major = ["Bari Centrale", "Bari Zona Industriale", "Modugno (new)", "Bitetto-Palo d.Colle", "Grumo Appula", "S.Marinella", "Ferrandina-Pomarico", "Pisticci"]
+names = ["Bari Centrale", "Bari Zona Industriale", "Modugno (new)", "Bitetto-Palo d.Colle", "Grumo Appula", "S.Marinella", "Ferrandina-Pomarico", "Pisticci"]
+cats = { R = 102, RV = 3 }
 lines = [
   { id = "ferrovia-bari-taranto", name = "Ferrovia Bari-Taranto", stations = 3 },
   { id = "ferrovia-taranto-bari", name = "Ferrovia Taranto-Bari", stations = 3 },
@@ -212,16 +214,16 @@ id = "it-bari-taranto"
 name = "Bari – Taranto"
 from = "Bari Centrale"
 to = "Taranto"
-km = 93.4
-stations = 8
-trains = 121
+km = 100.1
+stations = 11
+trains = 120
 file = "it-bari-taranto.toml"
 major = ["Bari Centrale", "Bari Zona Industriale", "Modugno (new)", "Bitetto-Palo d.Colle", "Grumo Appula", "Gioia del Colle", "Taranto"]
-names = ["Bari Centrale", "Bari Zona Industriale", "Modugno (new)", "Bitetto-Palo d.Colle", "Grumo Appula", "Acquaviva d. Fonti", "Gioia del Colle", "Taranto"]
-cats = { R = 92, RV = 21, IC = 4, FR = 2, ICN = 2 }
+names = ["Bari Centrale", "Bari Zona Industriale", "Modugno (new)", "Bitetto-Palo d.Colle", "Grumo Appula", "Acquaviva d. Fonti", "Gioia del Colle", "Castellaneta", "Palagianello", "Massafra", "Taranto"]
+cats = { R = 92, RV = 21, IC = 3, FR = 2, ICN = 2 }
 lines = [
-  { id = "ferrovia-bari-taranto", name = "Ferrovia Bari-Taranto", stations = 5 },
-  { id = "ferrovia-taranto-bari", name = "Ferrovia Taranto-Bari", stations = 5 },
+  { id = "ferrovia-bari-taranto", name = "Ferrovia Bari-Taranto", stations = 8 },
+  { id = "ferrovia-taranto-bari", name = "Ferrovia Taranto-Bari", stations = 8 },
 ]
 
 [[corridors]]
@@ -233,7 +235,7 @@ km = 173.7
 stations = 22
 trains = 48
 file = "it-battipaglia-potenza-metaponto.toml"
-major = ["Battipaglia", "Eboli", "Buccino-S.Greg.Magno", "Bella Muro", "Potenza Centrale", "Salandra-Grottole", "Metaponto"]
+major = ["Battipaglia", "Eboli", "Buccino-S.Greg.Magno", "Bella Muro", "Potenza Centrale", "Salandra-Grottole", "Ferrandina-Pomarico", "Pisticci", "Metaponto"]
 names = ["Battipaglia", "Eboli", "Campagna-Serre Persa", "Contursi Scalo", "Sicignano degli Alburni", "Buccino-S.Greg.Magno", "Romagnano-Vietri-Sal", "Balvano-Ricigliano", "Bella Muro", "Baragiano Ruoti", "Franciosa", "Picerno", "Tito", "Potenza Centrale", "Trivigno", "Albano di Lucania", "Grassano-Garaguso", "Salandra-Grottole", "Ferrandina-Pomarico", "Pisticci", "Bernalda", "Metaponto"]
 cats = { R = 42, IC = 4, FR = 2 }
 lines = [
@@ -311,17 +313,14 @@ name = "Bologna – Firenze (alta velocità)"
 from = "Bologna Centrale"
 to = "Firenze S.M.N."
 km = 93.7
-stations = 21
-trains = 358
+stations = 5
+trains = 423
 file = "it-bologna-firenze-alta-velocita.toml"
 major = ["Bologna Centrale", "Bologna San Ruffillo", "Firenze Castello", "Firenze Rifredi", "Firenze S.M.N."]
-names = ["Bologna Centrale", "Bologna S. Vitale", "Bologna Mazzini", "Bologna San Ruffillo", "Musiano Pian Di Macina", "Musiano Pian Di Macina", "Pianoro", "Monzuno-Vado", "Grizzana", "San Benedetto Sambro-Castiglione Pepoli", "Vernio-Montepiano-Cantagallo", "Vaiano", "Prato Centrale", "Calenzano", "Pratignone", "Il Neto", "Sesto Fiorentino", "Zambra", "Firenze Castello", "Firenze Rifredi", "Firenze S.M.N."]
-cats = { R = 281, ITA = 65, IC = 10, ICN = 2 }
+names = ["Bologna Centrale", "Bologna San Ruffillo", "Firenze Castello", "Firenze Rifredi", "Firenze S.M.N."]
+cats = { R = 264, FR = 94, ITA = 65 }
 lines = [
-  { id = "linea-bologna-firenze", ref = "82", name = "Linea Bologna-Firenze", stations = 20 },
-  { id = "ferrovia-firenze-lucca", name = "Ferrovia Firenze-Lucca", stations = 8 },
-  { id = "ferrovia-bologna-firenze-alta-velocita", name = "Ferrovia Bologna-Firenze (alta velocità)", stations = 4 },
-  { id = "ferrovia-firenze-bologna", name = "Ferrovia Firenze Bologna", stations = 3 },
+  { id = "linea-bologna-firenze", ref = "82", name = "Linea Bologna-Firenze", stations = 4 },
 ]
 
 [[corridors]]
@@ -345,11 +344,11 @@ id = "it-cagliari-golfo-aranci"
 name = "Cagliari – Golfo Aranci"
 from = "Cagliari"
 to = "Golfo Aranci"
-km = 262.3
+km = 262.2
 stations = 32
 trains = 118
 file = "it-cagliari-golfo-aranci.toml"
-major = ["Cagliari", "Assemini", "S.Gavino", "Oristano", "Macomer", "Ozieri-Chilivani", "Olbia Terranova", "Marinella", "Golfo Aranci"]
+major = ["Cagliari", "Decimomannu", "S.Gavino", "Oristano", "Macomer", "Ozieri-Chilivani", "Olbia Terranova", "Marinella", "Golfo Aranci"]
 names = ["Cagliari", "Cagliari S. Gilla", "Elmas Aeroporto", "Cagliari Elmas", "Assemini Carmine", "Assemini", "Assemini Santa Lucia", "Decimomannu", "Villasor", "Serramanna-Nuraminis", "Samassi-Serrenti", "S.Gavino", "Uras-Mogoro", "Marrubiu-Terralba-Arborea", "Oristano", "Solarussa", "Paulilatino", "Abbasanta", "Borore", "Macomer", "Bonorva", "Giave", "Ozieri-Chilivani", "Oschiri", "Berchidda", "Monti-Telti", "Su Canale", "Olbia Terranova", "Olbia", "Rudalza", "Marinella", "Golfo Aranci"]
 cats = { R = 118 }
 lines = [
@@ -675,7 +674,7 @@ id = "it-domodossola-milano"
 name = "Domodossola – Milano"
 from = "Milano Centrale"
 to = "Domodossola"
-km = 113.8
+km = 115.8
 stations = 24
 trains = 113
 file = "it-domodossola-milano.toml"
@@ -692,15 +691,15 @@ id = "it-domodossola-novara"
 name = "Domodossola – Novara"
 from = "Novara"
 to = "Domodossola"
-km = 88.1
-stations = 15
+km = 90.1
+stations = 19
 trains = 41
 file = "it-domodossola-novara.toml"
 major = ["Novara", "Vignale", "Borgomanero", "Cuzzago", "Premosello-Chiovenda", "Vogogna Ossola", "Domodossola"]
-names = ["Novara", "Vignale", "Borgomanero", "Gozzano", "Bolzano Novarese", "Orta-Miasino", "Pettenasco", "Omegna", "Omegna-Crusinallo", "Gravellona Toce", "Ornavasso", "Cuzzago", "Premosello-Chiovenda", "Vogogna Ossola", "Domodossola"]
+names = ["Novara", "Vignale", "Borgomanero", "Gozzano", "Bolzano Novarese", "Orta-Miasino", "Pettenasco", "Omegna", "Omegna-Crusinallo", "Gravellona Toce", "Ornavasso", "Cuzzago", "Premosello-Chiovenda", "Vogogna Ossola", "Pieve Vergonte", "Piedimulera", "Pallanzeno", "Villadossola", "Domodossola"]
 cats = { R = 41 }
 lines = [
-  { id = "ferrovia-domodossola-novara", name = "Ferrovia Domodossola-Novara", stations = 15 },
+  { id = "ferrovia-domodossola-novara", name = "Ferrovia Domodossola-Novara", stations = 19 },
   { id = "ferrovia-domodossola-milano", name = "Ferrovia Domodossola-Milano", stations = 4 },
 ]
 
@@ -732,19 +731,6 @@ file = "it-faenza-ravenna.toml"
 major = ["Faenza", "Ravenna"]
 names = ["Faenza", "Granarolo Faentino", "Russi", "Ravenna"]
 cats = {}
-
-[[corridors]]
-id = "it-ferrandina-matera"
-name = "Ferrandina – Matera"
-from = "Ferrandina-Pomarico"
-to = "Salandra-Grottole"
-km = 12.8
-stations = 2
-trains = 5
-file = "it-ferrandina-matera.toml"
-major = ["Ferrandina-Pomarico", "Salandra-Grottole"]
-names = ["Ferrandina-Pomarico", "Salandra-Grottole"]
-cats = { R = 5 }
 
 [[corridors]]
 id = "it-ferrara-rimini"
@@ -802,30 +788,13 @@ km = 288.2
 stations = 47
 trains = 948
 file = "it-firenze-roma.toml"
-major = ["Firenze Castello", "Firenze Rifredi", "Firenze S.M.N.", "Firenze Rovezzano", "Pontassieve", "Montevarchi-Terranu.", "Arezzo", "Terontola-Cortona", "Chiusi-Chianciano Terme", "Orvieto", "Attigliano-Bomarzo", "Orte", "Gallese Teverina", "Civita Castel.-Magli", "Collevecchio-Poggio Sommavilla", "Stimigliano", "Gavignano Sabino", "Poggio Mirteto", "Fara Sabina-Montelibretti", "Piana Bella di Montelibretti", "Monterotondo-Mentana", "Sette Bagni", "Fidene", "Nuovo Salario", "Val d'Ala", "Roma Nomentana", "Roma Tiburtina", "Roma Pigneto", "Roma Tuscolana", "Roma Termini"]
+major = ["Firenze Castello", "Firenze Rifredi", "Firenze S.M.N.", "Firenze Campo di Marte", "Firenze Rovezzano", "Pontassieve", "Montevarchi-Terranu.", "Arezzo", "Terontola-Cortona", "Chiusi-Chianciano Terme", "Orvieto", "Attigliano-Bomarzo", "Orte", "Gallese Teverina", "Civita Castel.-Magli", "Collevecchio-Poggio Sommavilla", "Stimigliano", "Gavignano Sabino", "Poggio Mirteto", "Fara Sabina-Montelibretti", "Piana Bella di Montelibretti", "Monterotondo-Mentana", "Sette Bagni", "Fidene", "Nuovo Salario", "Val d'Ala", "Roma Nomentana", "Roma Tiburtina", "Roma Pigneto", "Roma Tuscolana", "Roma Termini"]
 names = ["Firenze Castello", "Firenze Rifredi", "Firenze S.M.N.", "Firenze Campo di Marte", "Firenze Rovezzano", "Compiobbi", "Sieci", "Pontassieve", "S.Ellero", "Rignano sull'Arno-Re", "Incisa", "Figline Valdarno", "S.Giovanni Valdarno", "Montevarchi-Terranu.", "Bucine", "Laterina", "Ponticino", "Arezzo", "Castiglion Fiorentin", "Camucia-Cortona", "Terontola-Cortona", "Castiglione del Lago", "Chiusi-Chianciano Terme", "Fabro-Ficulle", "Allerona-Castel Viscardo", "Orvieto", "Alviano", "Attigliano-Bomarzo", "Orte", "Gallese Teverina", "Civita Castel.-Magli", "Collevecchio-Poggio Sommavilla", "Stimigliano", "Gavignano Sabino", "Poggio Mirteto", "Fara Sabina-Montelibretti", "Piana Bella di Montelibretti", "Monterotondo-Mentana", "Sette Bagni", "Fidene", "Nuovo Salario", "Val d'Ala", "Roma Nomentana", "Roma Tiburtina", "Roma Pigneto", "Roma Tuscolana", "Roma Termini"]
 cats = { R = 728, ITA = 72, FR = 68, RV = 56, IC = 18, ICN = 4, FA = 2 }
 lines = [
   { id = "ferrovia-roma-firenze", name = "Ferrovia Roma Firenze", stations = 43 },
   { id = "direttissima-firenze-s-m-n-roma-termini", name = "Direttissima Firenze S.M.N. - Roma Termini", stations = 10 },
   { id = "ferrovia-roma-fiumicino", name = "Ferrovia Roma-Fiumicino", stations = 3 },
-]
-
-[[corridors]]
-id = "it-firenze-roma-direttissima"
-name = "Firenze – Roma (direttissima)"
-from = "Firenze Rifredi"
-to = "Roma Termini"
-km = 295.2
-stations = 39
-trains = 755
-file = "it-firenze-roma-direttissima.toml"
-major = ["Firenze Rifredi", "Firenze S.M.N.", "Firenze Campo di Marte", "Firenze Rovezzano", "Chiusi-Chianciano Terme", "Gallese Teverina", "Sette Bagni", "Fidene", "Nuovo Salario", "Val d'Ala", "Roma Nomentana", "Roma Tiburtina", "Roma Pigneto", "Roma Termini"]
-names = ["Firenze Rifredi", "Firenze S.M.N.", "Firenze Campo di Marte", "Firenze Rovezzano", "Compiobbi", "Sieci", "Pontassieve", "S.Ellero", "Rignano sull'Arno-Re", "Incisa", "Figline Valdarno", "S.Giovanni Valdarno", "Montevarchi-Terranu.", "Bucine", "Laterina", "Ponticino", "Arezzo", "Castiglion Fiorentin", "Camucia-Cortona", "Terontola-Cortona", "Castiglione del Lago", "Chiusi-Chianciano Terme", "Gallese Teverina", "Civita Castel.-Magli", "Collevecchio-Poggio Sommavilla", "Stimigliano", "Gavignano Sabino", "Poggio Mirteto", "Fara Sabina-Montelibretti", "Piana Bella di Montelibretti", "Monterotondo-Mentana", "Sette Bagni", "Fidene", "Nuovo Salario", "Val d'Ala", "Roma Nomentana", "Roma Tiburtina", "Roma Pigneto", "Roma Termini"]
-cats = { R = 543, ITA = 72, FR = 68, RV = 50, IC = 18, FA = 2, ICN = 2 }
-lines = [
-  { id = "ferrovia-roma-firenze", name = "Ferrovia Roma Firenze", stations = 37 },
-  { id = "direttissima-firenze-s-m-n-roma-termini", name = "Direttissima Firenze S.M.N. - Roma Termini", stations = 9 },
 ]
 
 [[corridors]]
@@ -870,7 +839,7 @@ km = 155.2
 stations = 47
 trains = 450
 file = "it-genova-pisa.toml"
-major = ["Genova Piazza Principe", "Genova Brignole", "Genova Quarto dei Mille", "Genova Nervi", "Recco", "Sestri Levante", "La Spezia Centrale", "La Spezia Migliarina", "Ca' di Boschetti", "Sarzana", "Viareggio", "Pisa S. Rossore", "Pisa Centrale"]
+major = ["Genova Piazza Principe", "Genova Brignole", "Genova Sturla", "Genova Quarto dei Mille", "Genova Quinto al Mar", "Genova Nervi", "Recco", "Sestri Levante", "La Spezia Centrale", "La Spezia Migliarina", "Ca' di Boschetti", "Sarzana", "Viareggio", "Pisa S. Rossore", "Pisa Centrale"]
 names = ["Genova Piazza Principe", "Genova Brignole", "Genova Sturla", "Genova Quarto dei Mille", "Genova Quinto al Mar", "Genova Nervi", "Bogliasco", "Pontetto", "Pieve Ligure", "Sori", "Mulinetti", "Recco", "Camogli-S.Fruttuoso", "S.Margherita Ligure-Portofino", "Rapallo", "Zoagli", "Chiavari", "Lavagna", "Cavi", "Sestri Levante", "Riva Trigoso", "Moneglia", "Deiva Marina", "Framura", "Bonassola", "Levanto", "Monterosso", "Vernazza", "Corniglia", "Manarola", "Riomaggiore", "La Spezia Centrale", "La Spezia Migliarina", "Ca' di Boschetti", "Vezzano Ligure", "Arcola", "Sarzana", "Luni", "Carrara Avenza", "Massa Centro", "Forte dei Marmi-Seravezza-Querceta", "Pietrasanta", "Camaiore Lido-Capezzano", "Viareggio", "Torre del Lago Puccini", "Pisa S. Rossore", "Pisa Centrale"]
 cats = { R = 336, RV = 63, IC = 24, FB = 8, FR = 8, ICN = 5, ITA = 2, FA = 2, EC = 2 }
 lines = [
@@ -900,15 +869,15 @@ id = "it-jonica"
 name = "Jonica"
 from = "Taranto"
 to = "Reggio di Calabria Centrale"
-km = 441.7
-stations = 58
-trains = 142
+km = 444.5
+stations = 61
+trains = 117
 file = "it-jonica.toml"
 major = ["Taranto", "Metaponto", "Trebisacce", "Sibari", "Crotone", "Catanzaro Lido", "Roccella Jonica", "Melito di Porto Salvo", "Reggio di Calabria Centrale"]
-names = ["Taranto", "Palagiona-Chiatona", "Castellaneta Marina", "Ginosa", "Metaponto", "Scanzano Jonico-Montalbano Jonico", "Policoro-Tursi", "Nova Siri-Rotondella", "Rocca Imperiale", "Monte Giordano", "Roseto-Capo Spulico", "Amendolara-Oriolo", "Trebisacce", "Villapiana Lido", "Villapiana-Torre Cerchiara", "Sibari", "Corigliano Calabro", "Rossano", "Mirto-Crosia", "Calopezzati", "Mandatoriccio-Campana", "Cariati", "Crucoli", "Ciro", "Torre Melissa", "Strongoli", "Crotone", "Cutro", "Botricello", "Cropani", "Catanzaro Lido", "Montepaone-Montauro", "Soverato", "Badolato", "S.Caterina dello Jonio", "Guardavalle", "Monasterace-Stilo", "Caulonia", "Roccella Jonica", "Gioiosa Jonica", "Siderno", "Locri", "Ardore", "Bovalino", "Bianco", "Africo Nuovo", "Ferruzzano", "Brancaleone", "Palizzi", "Bova Marina", "Condofuri", "Marina di S. Lorenzo", "Melito di Porto Salvo", "Saline di Reggio", "Motta S.G.-Lazzaro", "Reggio di Calabria Pellaro", "Reggio C.Omeca", "Reggio di Calabria Centrale"]
-cats = { R = 133, IC = 8, FR = 1 }
+names = ["Taranto", "Palagiona-Chiatona", "Castellaneta Marina", "Ginosa", "Metaponto", "Scanzano Jonico-Montalbano Jonico", "Policoro-Tursi", "Nova Siri-Rotondella", "Rocca Imperiale", "Monte Giordano", "Roseto-Capo Spulico", "Amendolara-Oriolo", "Trebisacce", "Villapiana Lido", "Villapiana-Torre Cerchiara", "Sibari", "Corigliano Calabro", "Rossano", "Mirto-Crosia", "Calopezzati", "Mandatoriccio-Campana", "Cariati", "Crucoli", "Ciro", "Torre Melissa", "Strongoli", "Crotone", "Cutro", "Botricello", "Cropani", "Catanzaro Lido", "Montepaone-Montauro", "Soverato", "Badolato", "S.Caterina dello Jonio", "Guardavalle", "Monasterace-Stilo", "Caulonia", "Roccella Jonica", "Gioiosa Jonica", "Siderno", "Locri", "Ardore", "Bovalino", "Bianco", "Africo Nuovo", "Ferruzzano", "Brancaleone", "Palizzi", "Bova Marina", "Condofuri", "Marina di S. Lorenzo", "Melito di Porto Salvo", "Saline di Reggio", "Motta S.G.-Lazzaro", "Reggio C.Bocale", "Reggio di Calabria Pellaro", "Reggio di Calabria San Gregorio", "Reggio Calabria Aeroporto", "Reggio C.Omeca", "Reggio di Calabria Centrale"]
+cats = { R = 108, IC = 8, FR = 1 }
 lines = [
-  { id = "ferrovia-jonica", ref = "135;145", name = "Ferrovia Jonica", stations = 50 },
+  { id = "ferrovia-jonica", ref = "135;145", name = "Ferrovia Jonica", stations = 52 },
 ]
 
 [[corridors]]
@@ -977,15 +946,15 @@ id = "it-lucca-pisa"
 name = "Lucca – Pisa"
 from = "Lucca"
 to = "Pisa Centrale"
-km = 17.8
-stations = 4
+km = 19.8
+stations = 5
 trains = 122
 file = "it-lucca-pisa.toml"
 major = ["Lucca", "Pisa S. Rossore", "Pisa Centrale"]
-names = ["Lucca", "S.Giuliano Terme", "Pisa S. Rossore", "Pisa Centrale"]
+names = ["Lucca", "Rigoli", "S.Giuliano Terme", "Pisa S. Rossore", "Pisa Centrale"]
 cats = { R = 121, RV = 1 }
 lines = [
-  { id = "ferrovia-lucca-pisa", name = "Ferrovia Lucca - Pisa", stations = 4 },
+  { id = "ferrovia-lucca-pisa", name = "Ferrovia Lucca - Pisa", stations = 5 },
 ]
 
 [[corridors]]
@@ -1136,7 +1105,7 @@ id = "it-napoli-battipaglia"
 name = "Napoli – Battipaglia"
 from = "Napoli P. Garibaldi (EAV)"
 to = "Battipaglia"
-km = 69.3
+km = 71.5
 stations = 23
 trains = 356
 file = "it-napoli-battipaglia.toml"
@@ -1275,37 +1244,18 @@ lines = [
 id = "it-palermo-catania"
 name = "Palermo – Catania"
 from = "Palermo Centrale"
-to = "Catenanuova-Centuripe"
-km = 167
-stations = 24
-trains = 142
-file = "it-palermo-catania.toml"
-major = ["Palermo Centrale", "Palermo Brancaccio", "Roccella", "Ficarazzi", "Bagheria", "S.Flavia-Solunto-Porticello", "Casteldaccia", "Altavilla Milicia", "S.Nicola (Tonnara)", "Trabia", "Termini Imerese", "Cerda", "Montemaggiore Belsito", "Roccapalumba-Alia", "Valledolmo", "Vallelunga", "Villalba", "Caltanissetta Xirbi", "Villarosa", "Enna", "Leonforte-Pirato", "Dittaino", "Catenanuova-Centuripe"]
-names = ["Palermo Centrale", "Palermo Brancaccio", "Roccella", "Ficarazzi", "Bagheria", "S.Flavia-Solunto-Porticello", "Casteldaccia", "Altavilla Milicia", "S.Nicola (Tonnara)", "Trabia", "Termini Imerese", "Cerda", "Montemaggiore Belsito", "Roccapalumba-Alia", "Valledolmo", "Valledolmo", "Vallelunga", "Villalba", "Caltanissetta Xirbi", "Villarosa", "Enna", "Leonforte-Pirato", "Dittaino", "Catenanuova-Centuripe"]
-cats = { R = 134, IC = 4, ICN = 4 }
-lines = [
-  { id = "linea-palermo-catania-messina-alta-velocita", name = "Linea Palermo - Catania - Messina (alta velocità)", stations = 24 },
-  { id = "linea-caltanissetta-centrale-palermo-centrale", ref = "157", name = "Linea Caltanissetta Centrale - Palermo Centrale", stations = 19 },
-  { id = "linea-agrigento-centrale-palermo-centrale", ref = "156", name = "Linea Agrigento Centrale - Palermo Centrale", stations = 14 },
-  { id = "linea-catania-centrale-agrigento-centrale-agrigento-bassa-porto-empedocle-motta-s-a-paterno", ref = "155", name = "Linea Catania Centrale - Agrigento Centrale / Agrigento Bassa-Porto Empedocle / Motta S.A. - Paternò", stations = 6 },
-]
-
-[[corridors]]
-id = "it-palermo-catania-ad-alta-capacita"
-name = "Palermo – Catania ad alta capacità"
-from = "Palermo Centrale"
 to = "Catania Centrale"
-km = 204.9
-stations = 23
-trains = 223
-file = "it-palermo-catania-ad-alta-capacita.toml"
-major = ["Palermo Centrale", "Palermo Brancaccio", "Roccella", "Ficarazzi", "Bagheria", "S.Flavia-Solunto-Porticello", "Casteldaccia", "Altavilla Milicia", "S.Nicola (Tonnara)", "Trabia", "Termini Imerese", "Cerda", "Valledolmo", "Vallelunga", "Villalba", "Caltanissetta Xirbi", "Villarosa", "Enna", "Leonforte-Pirato", "Dittaino", "Catenanuova-Centuripe", "Catania Centrale"]
-names = ["Palermo Centrale", "Palermo Brancaccio", "Roccella", "Ficarazzi", "Bagheria", "S.Flavia-Solunto-Porticello", "Casteldaccia", "Altavilla Milicia", "S.Nicola (Tonnara)", "Trabia", "Termini Imerese", "Cerda", "Valledolmo", "Vallelunga", "Villalba", "Caltanissetta Xirbi", "Villarosa", "Enna", "Leonforte-Pirato", "Dittaino", "Catenanuova-Centuripe", "Catania Aeroporto Fontanarossa", "Catania Centrale"]
-cats = { R = 215, IC = 4, ICN = 4 }
+km = 206
+stations = 25
+trains = 208
+file = "it-palermo-catania.toml"
+major = ["Palermo Centrale", "Palermo Brancaccio", "Roccella", "Ficarazzi", "Bagheria", "S.Flavia-Solunto-Porticello", "Casteldaccia", "Altavilla Milicia", "S.Nicola (Tonnara)", "Trabia", "Termini Imerese", "Cerda", "Montemaggiore Belsito", "Roccapalumba-Alia", "Valledolmo", "Vallelunga", "Villalba", "Caltanissetta Xirbi", "Villarosa", "Enna", "Leonforte-Pirato", "Dittaino", "Catenanuova-Centuripe", "Catania Centrale"]
+names = ["Palermo Centrale", "Palermo Brancaccio", "Roccella", "Ficarazzi", "Bagheria", "S.Flavia-Solunto-Porticello", "Casteldaccia", "Altavilla Milicia", "S.Nicola (Tonnara)", "Trabia", "Termini Imerese", "Cerda", "Montemaggiore Belsito", "Roccapalumba-Alia", "Valledolmo", "Vallelunga", "Villalba", "Caltanissetta Xirbi", "Villarosa", "Enna", "Leonforte-Pirato", "Dittaino", "Catenanuova-Centuripe", "Catania Aeroporto Fontanarossa", "Catania Centrale"]
+cats = { R = 200, IC = 4, ICN = 4 }
 lines = [
-  { id = "linea-palermo-catania-messina-alta-velocita", name = "Linea Palermo - Catania - Messina (alta velocità)", stations = 23 },
-  { id = "linea-caltanissetta-centrale-palermo-centrale", ref = "157", name = "Linea Caltanissetta Centrale - Palermo Centrale", stations = 16 },
-  { id = "linea-agrigento-centrale-palermo-centrale", ref = "156", name = "Linea Agrigento Centrale - Palermo Centrale", stations = 12 },
+  { id = "linea-palermo-catania-messina-alta-velocita", name = "Linea Palermo - Catania - Messina (alta velocità)", stations = 25 },
+  { id = "linea-caltanissetta-centrale-palermo-centrale", ref = "157", name = "Linea Caltanissetta Centrale - Palermo Centrale", stations = 18 },
+  { id = "linea-agrigento-centrale-palermo-centrale", ref = "156", name = "Linea Agrigento Centrale - Palermo Centrale", stations = 14 },
   { id = "linea-catania-centrale-agrigento-centrale-agrigento-bassa-porto-empedocle-motta-s-a-paterno", ref = "155", name = "Linea Catania Centrale - Agrigento Centrale / Agrigento Bassa-Porto Empedocle / Motta S.A. - Paternò", stations = 8 },
 ]
 
@@ -1352,7 +1302,7 @@ km = 29.4
 stations = 14
 trains = 312
 file = "it-passante-ferroviario-di-genova.toml"
-major = ["Genova Nervi", "Genova Quarto dei Mille", "Genova Brignole", "Genova Piazza Principe", "Genova Sampierdarena", "Genova Rivarolo", "Genova Borzoli", "Genova Cornigliano", "Genova Sestri Ponente", "Genova Voltri"]
+major = ["Genova Nervi", "Genova Quinto al Mar", "Genova Quarto dei Mille", "Genova Sturla", "Genova Brignole", "Genova Piazza Principe", "Genova Sampierdarena", "Genova Rivarolo", "Genova Borzoli", "Genova Cornigliano", "Genova Sestri Ponente", "Genova Voltri"]
 names = ["Genova Nervi", "Genova Quinto al Mar", "Genova Quarto dei Mille", "Genova Sturla", "Genova Brignole", "Genova Piazza Principe", "Genova Sampierdarena", "Genova Rivarolo", "Genova Borzoli", "Genova Cornigliano", "Genova Sestri Ponente", "Genova Pegli", "Genova Pra", "Genova Voltri"]
 cats = { R = 199, RV = 67, IC = 22, FB = 8, FR = 8, ICN = 4, ITA = 2, FA = 2 }
 lines = [
@@ -1567,16 +1517,16 @@ id = "it-roma-cassino-napoli"
 name = "Roma – Cassino – Napoli"
 from = "Roma Termini"
 to = "Napoli P. Garibaldi (EAV)"
-km = 304.6
-stations = 39
-trains = 645
+km = 309.1
+stations = 43
+trains = 613
 file = "it-roma-cassino-napoli.toml"
 major = ["Roma Termini", "Capannelle", "Ciampino", "Colleferro-Segni-Paliano", "Sgurgola", "Morolo", "Frosinone", "Roccasecca", "Cassino", "Rocca d'Evandro-San Vittore", "Vairano-Caianello", "Pignataro Maggiore", "Capua", "Caserta", "Maddaloni Inferiore", "Cancello", "Napoli Afragola", "Casalnuovo(new)", "Napoli Gianturco", "Napoli Centrale", "Napoli P. Garibaldi (EAV)"]
-names = ["Roma Termini", "Capannelle", "Ciampino", "Tor Vergata", "Colle Mattia", "Colonna Galleria", "Zagarolo", "Labico", "Valmontone", "Colleferro-Segni-Paliano", "Anagni-Fiuggi", "Sgurgola", "Morolo", "Ferentino-Supino", "Frosinone", "Roccasecca", "Piedimonte-Villa S. Lucia-Aquino", "Cassino", "Fontanarosa", "Rocca d'Evandro-San Vittore", "Mignano Monte Lungo", "Tora-Presenzano", "Vairano-Caianello", "Riardo-Pietramelara", "Teano", "Sparanise", "Pignataro Maggiore", "Capua", "S.Maria Capua Vetere", "Caserta", "Maddaloni Inferiore", "Cancello", "Acerra (Nuova Stazione)", "Napoli Afragola", "Casalnuovo(new)", "Traccia", "Napoli Gianturco", "Napoli Centrale", "Napoli P. Garibaldi (EAV)"]
-cats = { R = 336, MET = 226, ITA = 64, FR = 8, RV = 8, IC = 2, FA = 1 }
+names = ["Roma Termini", "Capannelle", "Ciampino", "Tor Vergata", "Colle Mattia", "Colonna Galleria", "Zagarolo", "Labico", "Valmontone", "Colleferro-Segni-Paliano", "Anagni-Fiuggi", "Sgurgola", "Morolo", "Ferentino-Supino", "Frosinone", "Ceccano", "Castro-Pofi-Vallecorsa", "Ceprano-Falvaterra", "Isoletta-S. Giovanni Incarico", "Roccasecca", "Piedimonte-Villa S. Lucia-Aquino", "Cassino", "Fontanarosa", "Rocca d'Evandro-San Vittore", "Mignano Monte Lungo", "Tora-Presenzano", "Vairano-Caianello", "Riardo-Pietramelara", "Teano", "Sparanise", "Pignataro Maggiore", "Capua", "S.Maria Capua Vetere", "Caserta", "Maddaloni Inferiore", "Cancello", "Acerra (Nuova Stazione)", "Napoli Afragola", "Casalnuovo(new)", "Traccia", "Napoli Gianturco", "Napoli Centrale", "Napoli P. Garibaldi (EAV)"]
+cats = { R = 305, MET = 226, ITA = 64, FR = 8, RV = 7, IC = 2, FA = 1 }
 lines = [
-  { id = "ferrovia-roma-cassino-napoli", ref = "116;125", name = "Ferrovia Roma – Cassino – Napoli", stations = 30 },
-  { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", stations = 8 },
+  { id = "ferrovia-roma-cassino-napoli", ref = "116;125", name = "Ferrovia Roma – Cassino – Napoli", stations = 34 },
+  { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", stations = 10 },
   { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", stations = 6 },
   { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", stations = 6 },
   { id = "ferrovia-roma-cassino-napoli-partenza", name = "Ferrovia Roma – Cassino – Napoli (partenza)", stations = 6 },
@@ -1607,16 +1557,16 @@ id = "it-roma-formia-napoli"
 name = "Roma – Formia – Napoli"
 from = "Roma Termini"
 to = "Napoli Centrale"
-km = 201.2
-stations = 23
+km = 203.5
+stations = 24
 trains = 223
 file = "it-roma-formia-napoli.toml"
 major = ["Roma Termini", "Campoleone", "Latina", "Formia-Gaeta", "Minturno-Scauri", "Villa Literno", "Albanova", "S.Marcellino-Frignano", "Aversa", "Napoli Centrale"]
-names = ["Roma Termini", "Torricola", "Pomezia S.P.", "Campoleone", "Cisterna di Latina", "Latina", "Sezze Romano", "Priverno-Fossanova", "Monte S. Biagio", "Fondi-Sperlonga", "Itri", "Formia-Gaeta", "Minturno-Scauri", "Sessa Aurunca-Roccamonfina", "Falciano-Mondragone-Carinola", "Cancello-Arnone", "Villa Literno", "Albanova", "S.Marcellino-Frignano", "Aversa", "S.Antimo-S. Arpino", "Frattamaggiore-Grumo", "Napoli Centrale"]
+names = ["Roma Termini", "Torricola", "Pomezia S.P.", "Campoleone", "Cisterna di Latina", "Latina", "Sezze Romano", "Priverno-Fossanova", "Monte S. Biagio", "Fondi-Sperlonga", "Itri", "Formia-Gaeta", "Minturno-Scauri", "Sessa Aurunca-Roccamonfina", "Falciano-Mondragone-Carinola", "Cancello-Arnone", "Villa Literno", "Albanova", "S.Marcellino-Frignano", "Aversa", "S.Antimo-S. Arpino", "Frattamaggiore-Grumo", "Casoria-Afragola", "Napoli Centrale"]
 cats = { R = 165, IC = 26, ITA = 24, ICN = 8 }
 lines = [
-  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", stations = 23 },
-  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", stations = 4 },
+  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", stations = 24 },
+  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", stations = 5 },
 ]
 
 [[corridors]]
@@ -1625,16 +1575,16 @@ name = "Roma – Napoli (alta velocità)"
 from = "Roma Termini"
 to = "Napoli Centrale"
 km = 232
-stations = 33
-trains = 346
+stations = 11
+trains = 299
 file = "it-roma-napoli-alta-velocita.toml"
 major = ["Roma Termini", "Roma Prenestina", "Serenissima", "Salone", "Sgurgola", "Morolo", "Rocca d'Evandro-San Vittore", "Pignataro Maggiore", "Capua", "Napoli Afragola", "Napoli Centrale"]
-names = ["Roma Termini", "Roma Prenestina", "Serenissima", "Palmiro Togliatti", "Tor Sapienza", "La Rustica Citta", "La Rustica Uir", "Salone", "Sgurgola", "Morolo", "Ferentino-Supino", "Frosinone", "Ceccano", "Castro-Pofi-Vallecorsa", "Ceprano-Falvaterra", "Isoletta-S. Giovanni Incarico", "Roccasecca", "Piedimonte-Villa S. Lucia-Aquino", "Cassino", "Fontanarosa", "Rocca d'Evandro-San Vittore", "Mignano Monte Lungo", "Tora-Presenzano", "Vairano-Caianello", "Riardo-Pietramelara", "Teano", "Sparanise", "Pignataro Maggiore", "Capua", "S.Maria Capua Vetere", "Caserta", "Napoli Afragola", "Napoli Centrale"]
-cats = { R = 185, FR = 73, ITA = 64, MET = 11, RV = 7, IC = 4, FA = 2 }
+names = ["Roma Termini", "Roma Prenestina", "Serenissima", "Salone", "Sgurgola", "Morolo", "Rocca d'Evandro-San Vittore", "Pignataro Maggiore", "Capua", "Napoli Afragola", "Napoli Centrale"]
+cats = { R = 136, FR = 103, ITA = 58, IC = 2 }
 lines = [
-  { id = "ferrovia-roma-cassino-napoli", ref = "116;125", name = "Ferrovia Roma – Cassino – Napoli", stations = 24 },
-  { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", stations = 12 },
-  { id = "ferrovia-roma-sulmona-pescara", ref = "115;104", name = "Ferrovia Roma – Sulmona – Pescara", stations = 6 },
+  { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", stations = 7 },
+  { id = "ferrovia-roma-cassino-napoli", ref = "116;125", name = "Ferrovia Roma – Cassino – Napoli", stations = 6 },
+  { id = "ferrovia-roma-sulmona-pescara", ref = "115;104", name = "Ferrovia Roma – Sulmona – Pescara", stations = 3 },
 ]
 
 [[corridors]]
@@ -1642,15 +1592,15 @@ id = "it-roma-sulmona-pescara"
 name = "Roma – Sulmona – Pescara"
 from = "Roma Termini"
 to = "Pescara Centrale"
-km = 189.2
-stations = 40
-trains = 335
+km = 195.3
+stations = 48
+trains = 342
 file = "it-roma-sulmona-pescara.toml"
 major = ["Roma Termini", "Roma Tiburtina", "Roma Prenestina", "Serenissima", "Salone", "Bagni di Tivoli", "Guidonia Montecelio", "Tivoli", "Mandela-Sambuci", "Carsoli", "Avezzano", "Sulmona", "Pescara Porta Nuova", "Pescara Centrale"]
-names = ["Roma Termini", "Roma Tiburtina", "Roma Prenestina", "Serenissima", "Palmiro Togliatti", "Tor Sapienza", "La Rustica Citta", "La Rustica Uir", "Salone", "Ponte di Nona", "Lunghezza", "Bagni di Tivoli", "Guidonia Montecelio", "Tivoli", "Castel Madama", "Mandela-Sambuci", "Roviano", "Arsoli", "Oricola-Pereto", "Carsoli", "Colli di Monte Bove", "Sante Marie", "Tagliacozzo", "Villa S. Sebastiano", "Scurcola Marsicana", "Avezzano", "Sulmona", "Pratola Peligna", "Popoli-Vittorito", "Bussi", "Torre dei Passeri", "Piano d'Orta Bolognano", "Scafa-S. Valentino-Caramanico Terme", "Alanno", "Manoppello", "Chieti", "Chieti-Madonna delle Piane", "Pescara San Marco", "Pescara Porta Nuova", "Pescara Centrale"]
-cats = { R = 186, FR = 64, ITA = 42, RV = 35, IC = 6, FA = 2 }
+names = ["Roma Termini", "Roma Tiburtina", "Roma Prenestina", "Serenissima", "Palmiro Togliatti", "Tor Sapienza", "La Rustica Citta", "La Rustica Uir", "Salone", "Ponte di Nona", "Lunghezza", "Bagni di Tivoli", "Guidonia Montecelio", "Tivoli", "Castel Madama", "Mandela-Sambuci", "Roviano", "Arsoli", "Oricola-Pereto", "Carsoli", "Colli di Monte Bove", "Sante Marie", "Tagliacozzo", "Villa S. Sebastiano", "Scurcola Marsicana", "Avezzano", "Celano-Ovindoli", "Aielli", "Cerchio", "Collarmele", "Pescina", "Carrito-Ortona", "Cocullo", "Goriano Sicoli", "Sulmona", "Pratola Peligna", "Popoli-Vittorito", "Bussi", "Torre dei Passeri", "Piano d'Orta Bolognano", "Scafa-S. Valentino-Caramanico Terme", "Alanno", "Manoppello", "Chieti", "Chieti-Madonna delle Piane", "Pescara San Marco", "Pescara Porta Nuova", "Pescara Centrale"]
+cats = { R = 193, FR = 64, ITA = 42, RV = 35, IC = 6, FA = 2 }
 lines = [
-  { id = "ferrovia-roma-sulmona-pescara", ref = "115;104", name = "Ferrovia Roma – Sulmona – Pescara", stations = 37 },
+  { id = "ferrovia-roma-sulmona-pescara", ref = "115;104", name = "Ferrovia Roma – Sulmona – Pescara", stations = 45 },
   { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", stations = 7 },
 ]
 
@@ -1780,14 +1730,14 @@ name = "Siena – Grosseto"
 from = "Siena"
 to = "Grosseto"
 km = 87.1
-stations = 10
-trains = 57
+stations = 11
+trains = 55
 file = "it-siena-grosseto.toml"
 major = ["Siena", "Buonconvento", "Monte Antico", "Montepescali", "Grosseto"]
-names = ["Siena", "Ponte a Tressa", "Monteroni d'Arbia", "Buonconvento", "Monte Antico", "Civitella-Paganico", "Roccastrada", "Sticciano", "Montepescali", "Grosseto"]
-cats = { R = 57 }
+names = ["Siena", "Ponte a Tressa", "Monteroni d'Arbia", "Buonconvento", "Murlo", "Monte Antico", "Civitella-Paganico", "Roccastrada", "Sticciano", "Montepescali", "Grosseto"]
+cats = { R = 55 }
 lines = [
-  { id = "ferrovia-montepescali-siena", name = "Ferrovia Montepescali-Siena", stations = 9 },
+  { id = "ferrovia-montepescali-siena", name = "Ferrovia Montepescali-Siena", stations = 10 },
 ]
 
 [[corridors]]
@@ -1795,15 +1745,15 @@ id = "it-siracusa-gela-canicatti"
 name = "Siracusa – Gela – Canicattì"
 from = "Siracusa"
 to = "Campobello Ravanusa"
-km = 179.5
-stations = 16
-trains = 35
+km = 190.2
+stations = 18
+trains = 27
 file = "it-siracusa-gela-canicatti.toml"
 major = ["Siracusa", "Rosolini", "Modica", "Gela", "Campobello Ravanusa"]
-names = ["Siracusa", "Fontane Bianche", "Avola", "Noto", "Rosolini", "Ispica", "Pozzallo", "Sampieri", "Scicli", "Modica", "Ragusa", "Comiso", "Vittoria", "Gela", "Licata", "Campobello Ravanusa"]
-cats = { R = 35 }
+names = ["Siracusa", "Fontane Bianche", "Avola", "Noto", "Rosolini", "Ispica", "Pozzallo", "Sampieri", "Scicli", "Modica", "Ragusa", "Donnafugata", "Comiso", "Vittoria", "Acate", "Gela", "Licata", "Campobello Ravanusa"]
+cats = { R = 27 }
 lines = [
-  { id = "linea-caltanissetta-xirbi-gela-siracusa", ref = "159", name = "Linea Caltanissetta Xirbi - Gela - Siracusa", stations = 16 },
+  { id = "linea-caltanissetta-xirbi-gela-siracusa", ref = "159", name = "Linea Caltanissetta Xirbi - Gela - Siracusa", stations = 18 },
 ]
 
 [[corridors]]
@@ -1860,15 +1810,15 @@ id = "it-terni-sulmona"
 name = "Terni – Sulmona"
 from = "Terni"
 to = "Sulmona"
-km = 127.8
-stations = 24
-trains = 69
+km = 131.7
+stations = 25
+trains = 57
 file = "it-terni-sulmona.toml"
 major = ["Terni", "Rieti", "Antrodoco-Borgo Velino", "L'Aquila", "Bazzano", "Sulmona"]
-names = ["Terni", "Marmore", "Greccio", "Contigliano", "Rieti", "Cittaducale", "Castel S. Angelo", "Canetra", "Antrodoco-Borgo Velino", "Antrodoco-Borgo Velino", "Rocca di Fondi", "Sella di Corno", "Sassa-Tornimparte", "L'Aquila Campo di Pile", "L'Aquila", "Bazzano", "Paganica", "L'Aquila S.Gregorio", "S.Demetrio de Vestini", "Fagnano-Campana", "Molina-Castelvecchio Subequo", "Raiano", "Pratola Peligna Superiore", "Sulmona"]
-cats = { R = 67, RV = 2 }
+names = ["Terni", "Marmore", "Greccio", "Contigliano", "Poggio Fidoni", "Rieti", "Cittaducale", "Castel S. Angelo", "Canetra", "Antrodoco-Borgo Velino", "Antrodoco-Borgo Velino", "Rocca di Fondi", "Sella di Corno", "Sassa-Tornimparte", "L'Aquila Campo di Pile", "L'Aquila", "Bazzano", "Paganica", "L'Aquila S.Gregorio", "S.Demetrio de Vestini", "Fagnano-Campana", "Molina-Castelvecchio Subequo", "Raiano", "Pratola Peligna Superiore", "Sulmona"]
+cats = { R = 55, RV = 2 }
 lines = [
-  { id = "ferrovia-sulmona-terni", ref = "107", name = "Ferrovia Sulmona – Terni", stations = 24 },
+  { id = "ferrovia-sulmona-terni", ref = "107", name = "Ferrovia Sulmona – Terni", stations = 25 },
 ]
 
 [[corridors]]
@@ -1876,13 +1826,13 @@ id = "it-terontola-foligno"
 name = "Terontola – Foligno"
 from = "Terontola-Cortona"
 to = "Foligno"
-km = 68.5
+km = 68.6
 stations = 14
-trains = 59
+trains = 52
 file = "it-terontola-foligno.toml"
 major = ["Terontola-Cortona", "Perugia", "Foligno"]
-names = ["Terontola-Cortona", "Tuoro sul Trasimeno", "Passignano sul Tras.", "Magione", "Ellera-Corciano", "Perugia Capitini", "Perugia Silvestrini", "Perugia Universita", "Perugia", "Perugia Ponte S.G.", "Bastia(I)", "Assisi", "Spello", "Foligno"]
-cats = { R = 30, RV = 23, IC = 4, FR = 2 }
+names = ["Terontola-Cortona", "Tuoro sul Trasimeno", "Passignano sul Tras.", "Magione", "Ellera-Corciano", "Perugia Silvestrini", "Perugia Capitini", "Perugia Universita", "Perugia", "Perugia Ponte S.G.", "Bastia(I)", "Assisi", "Spello", "Foligno"]
+cats = { R = 23, RV = 23, IC = 4, FR = 2 }
 lines = [
   { id = "ferrovia-foligno-terontola", name = "Ferrovia Foligno-Terontola", stations = 14 },
 ]
@@ -1910,15 +1860,15 @@ id = "it-tirrenica-meridionale"
 name = "Tirrenica Meridionale"
 from = "Battipaglia"
 to = "Nicotera"
-km = 407.5
-stations = 43
-trains = 161
+km = 415.1
+stations = 49
+trains = 148
 file = "it-tirrenica-meridionale.toml"
 major = ["Battipaglia", "Agropoli-Castellabate", "Sapri", "Paola", "Lamezia Terme Centrale", "Villa S.Giovanni", "Reggio di Calabria Centrale", "Nicotera"]
-names = ["Battipaglia", "Capaccio-Roccadaspide", "Paestum", "Agropoli-Castellabate", "Omignano-Salento", "Vallo della Lucania", "Sapri", "Acquafredda", "Maratea", "Marina di Maratea", "Praja-Ajeta-Tortora", "Scalea-S.D. Talao", "Marcellina-Verbicaro-Orsomarso", "Grisolia-S. Maria", "Diamante-Buonvicino", "Belvedere Marittimo", "Capo Bonifati", "Cetraro", "Acquappesa", "Guardia Piem. Terme", "Fuscaldo", "Paola", "S.Lucido Marina", "Amantea", "Lamezia Terme Centrale", "Vibo Valentia Pizzo", "Mileto", "Rosarno", "Gioia Tauro", "Palmi", "Bagnara", "Favazzina", "Scilla", "Villa S.G.Cannitello", "Villa S.Giovanni", "Reggio di Calabria Catona", "Reggio di Calabria Gallico", "Reggio di Calabria Archi", "Reggio di Calabria Pentimele", "Reggio di Calabria San Caterina", "Reggio di Calabria Lido", "Reggio di Calabria Centrale", "Nicotera"]
-cats = { R = 106, FR = 18, IC = 17, ICN = 16, ITA = 4 }
+names = ["Battipaglia", "Capaccio-Roccadaspide", "Paestum", "Agropoli-Castellabate", "Omignano-Salento", "Vallo della Lucania", "Ascea", "Pisciotta-Palinuro", "Centola", "Celle Bulgheria-Roccagloriosa", "Torre Orsaia", "Policastro Bussentino", "Sapri", "Acquafredda", "Maratea", "Marina di Maratea", "Praja-Ajeta-Tortora", "Scalea-S.D. Talao", "Marcellina-Verbicaro-Orsomarso", "Grisolia-S. Maria", "Diamante-Buonvicino", "Belvedere Marittimo", "Capo Bonifati", "Cetraro", "Acquappesa", "Guardia Piem. Terme", "Fuscaldo", "Paola", "S.Lucido Marina", "Amantea", "Lamezia Terme Centrale", "Vibo Valentia Pizzo", "Mileto", "Rosarno", "Gioia Tauro", "Palmi", "Bagnara", "Favazzina", "Scilla", "Villa S.G.Cannitello", "Villa S.Giovanni", "Reggio di Calabria Catona", "Reggio di Calabria Gallico", "Reggio di Calabria Archi", "Reggio di Calabria Pentimele", "Reggio di Calabria San Caterina", "Reggio di Calabria Lido", "Reggio di Calabria Centrale", "Nicotera"]
+cats = { R = 96, FR = 20, IC = 14, ICN = 14, ITA = 4 }
 lines = [
-  { id = "ferrovia-tirrenica-meridionale", ref = "123;142", name = "Ferrovia Tirrenica Meridionale", stations = 37 },
+  { id = "ferrovia-tirrenica-meridionale", ref = "123;142", name = "Ferrovia Tirrenica Meridionale", stations = 43 },
 ]
 
 [[corridors]]
@@ -1965,19 +1915,19 @@ name = "Torino – Genova"
 from = "Torino Porta Nuova"
 to = "Genova Brignole"
 km = 156.4
-stations = 32
-trains = 554
+stations = 35
+trains = 549
 file = "it-torino-genova.toml"
 major = ["Torino Porta Nuova", "Torino Lingotto", "Moncalieri", "Trofarello", "Asti", "Alessandria", "Novi Ligure", "Arquata Scrivia", "Ronco Scrivia", "Busalla", "Genova Rivarolo", "Genova Sampierdarena", "Genova Piazza Principe", "Genova Brignole"]
-names = ["Torino Porta Nuova", "Torino Lingotto", "Moncalieri", "Trofarello", "Cambiano-Santena", "Pessione", "Villanova d'Asti", "S.Paolo Solbrito", "Villafranca-Cantarena", "Baldichieri-Tigliole", "S.Damiano d'Asti", "Asti", "Castello d'Annone", "Rocchetta Tanaro-Cerro", "Felizzano", "Solero", "Alessandria", "Frugarolo-Boscomarengo", "Novi Ligure", "Serravalle Scrivia", "Arquata Scrivia", "Ronco Scrivia", "Borgo Fornari per Voltaggio", "Busalla", "Piano Orizzontale dei Giovi", "Genova Pontedecimo", "Genova S. Biagio", "Genova Bolzaneto", "Genova Rivarolo", "Genova Sampierdarena", "Genova Piazza Principe", "Genova Brignole"]
-cats = { R = 211, SFM = 159, RV = 131, IC = 25, FB = 8, FR = 8, ICN = 8, ITA = 2, FA = 2 }
+names = ["Torino Porta Nuova", "Torino Lingotto", "Moncalieri", "Trofarello", "Cambiano-Santena", "Pessione", "Villanova d'Asti", "S.Paolo Solbrito", "Villafranca-Cantarena", "Baldichieri-Tigliole", "S.Damiano d'Asti", "Asti", "Castello d'Annone", "Rocchetta Tanaro-Cerro", "Felizzano", "Solero", "Alessandria", "Frugarolo-Boscomarengo", "Novi Ligure", "Serravalle Scrivia", "Arquata Scrivia", "Rigoroso", "Pietrabissara", "Isola del Cantone", "Ronco Scrivia", "Borgo Fornari per Voltaggio", "Busalla", "Piano Orizzontale dei Giovi", "Genova Pontedecimo", "Genova S. Biagio", "Genova Bolzaneto", "Genova Rivarolo", "Genova Sampierdarena", "Genova Piazza Principe", "Genova Brignole"]
+cats = { R = 206, SFM = 159, RV = 131, IC = 25, FB = 8, FR = 8, ICN = 8, ITA = 2, FA = 2 }
 lines = [
-  { id = "ferrovia-torino-genova-alta-velocita", name = "Ferrovia Torino-Genova (alta velocità)", stations = 27 },
-  { id = "ferrovia-torino-genova", name = "Ferrovia Torino-Genova", stations = 26 },
-  { id = "linea-storica-dei-giovi", name = "Linea Storica dei Giovi", stations = 10 },
-  { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", stations = 9 },
-  { id = "ferrovia-milano-genova", name = "Ferrovia Milano-Genova", stations = 5 },
-  { id = "ferrovia-succursale-dei-giovi", name = "Ferrovia succursale dei Giovi", stations = 5 },
+  { id = "ferrovia-torino-genova-alta-velocita", name = "Ferrovia Torino-Genova (alta velocità)", stations = 28 },
+  { id = "ferrovia-torino-genova", name = "Ferrovia Torino-Genova", stations = 27 },
+  { id = "linea-storica-dei-giovi", name = "Linea Storica dei Giovi", stations = 13 },
+  { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", stations = 10 },
+  { id = "ferrovia-milano-genova", name = "Ferrovia Milano-Genova", stations = 8 },
+  { id = "ferrovia-succursale-dei-giovi", name = "Ferrovia succursale dei Giovi", stations = 8 },
 ]
 
 [[corridors]]
