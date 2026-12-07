@@ -420,6 +420,23 @@ trainRuns = true
 day = "2026-12-09"
 licence = { name = "open data, free use", url = "https://www.agri.ee/avaandmed", source = "Regionaal- ja Põllumajandusministeerium (peatus.ee)", page = "https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed" }
 fixups = [
+  # a stop per platform and direction without parent stations (Narva: 8): the stops of a name
+  # that trains use (at most 170 m apart) get a common parent "P<first stop id>" at their mean
+  # position (the feed's stops.txt also has every bus stop of Estonia)
+  """
+  insert into stops (stop_id, stop_name, stop_lat, stop_lon, location_type)
+  select 'P' || min(stop_id), stop_name, avg(stop_lat), avg(stop_lon), 1
+    from stops where coalesce(parent_station, '') = '' and coalesce(location_type, 0) = 0
+     and stop_id in (select stop_id from stop_times)
+   group by stop_name having count(*) > 1
+  """,
+  """
+  update stops set parent_station = (
+    select p.stop_id from stops p where p.location_type = 1 and p.stop_name = stops.stop_name)
+  where coalesce(location_type, 0) = 0 and coalesce(parent_station, '') = ''
+    and stop_id in (select stop_id from stop_times)
+    and exists (select 1 from stops p where p.location_type = 1 and p.stop_name = stops.stop_name)
+  """,
   """
   update trips set trip_headsign = (
     select s.stop_name from stop_times st join stops s using (stop_id)
@@ -468,6 +485,9 @@ hafasNumbers = { fallback = "route_short_name" }
 day = "2026-12-09"
 licence = { name = "CC BY 4.0", url = "https://creativecommons.org/licenses/by/4.0/", source = "Lietuvos transporto saugos administracija (data.gov.lt)", page = "https://data.gov.lt/datasets/1929/" }
 fixups = [
+  # stop ids with spaces ("90_Kazlų Rūda") break the routing input's space-separated rows
+  "update stops set stop_id = replace(stop_id, ' ', '_'), parent_station = replace(parent_station, ' ', '_') where stop_id like '% %' or parent_station like '% %'",
+  "update stop_times set stop_id = replace(stop_id, ' ', '_') where stop_id like '% %'",
   """
   update trips set trip_headsign = (
     select s.stop_name from stop_times st join stops s using (stop_id)
