@@ -1,0 +1,116 @@
+day = "2026-12-09"
+begin = "2026-08-31"
+end = "2026-12-31"
+source = "Regionaal- ja Põllumajandusministeerium (peatus.ee) 2026 (open data, free use)"
+aliases = {}
+
+[[corridors]]
+id = "ee-tartu"
+name = "Tallinn – Tapa – Tartu"
+from = "Tallinn"
+to = "Tartu"
+km = 189.7
+stations = 27
+trains = 97
+file = "ee-tartu.toml"
+major = ["Tallinn", "Aegviidu", "Tapa", "Jõgeva", "Tartu"]
+names = ["Tallinn", "Kitseküla", "Ülemiste", "Vesse", "Lagedi", "Kulli", "Aruküla", "Raasiku", "Parila", "Kehra", "Lahinguvälja", "Mustjõe", "Aegviidu", "Nelijärve", "Jäneda", "Lehtse", "Tapa", "Tamsalu", "Kiltsi", "Rakke", "Vägeva", "Pedja", "Jõgeva", "Kaarepere", "Tabivere", "Kärkna", "Tartu"]
+cats = { R = 55, RE = 25, IR = 16, INT = 1 }
+lines = [
+  { id = "tallinna-narva", name = "Tallinna – Narva", stations = 17 },
+  { id = "tapa-tartu", name = "Tapa – Tartu", stations = 10 },
+]
+
+[[corridors]]
+id = "ee-narva"
+name = "Tapa – Rakvere – Jõhvi – Narva"
+from = "Tapa"
+to = "Narva"
+km = 131.9
+stations = 12
+trains = 12
+file = "ee-narva.toml"
+major = ["Tapa", "Rakvere", "Jõhvi", "Narva"]
+names = ["Tapa", "Kadrina", "Rakvere", "Kabala", "Sonda", "Kiviõli", "Püssi", "Kohtla-Nõmme", "Jõhvi", "Oru", "Vaivara", "Narva"]
+cats = { RE = 6, IR = 4, R = 2 }
+lines = [
+  { id = "tallinna-narva", name = "Tallinna – Narva", stations = 12 },
+]
+
+[[corridors]]
+id = "ee-valga"
+name = "Tartu – Elva – Valga"
+from = "Tartu"
+to = "Valga"
+km = 82.9
+stations = 13
+trains = 14
+file = "ee-valga.toml"
+major = ["Tartu", "Elva", "Valga"]
+names = ["Tartu", "Aardla", "Ropka", "Nõo", "Tõravere", "Peedu", "Elva", "Palupera", "Puka", "Mägiste", "Keeni", "Sangaste", "Valga"]
+cats = { IR = 7, R = 4, RE = 2, INT = 1 }
+lines = [
+  { id = "tartu-valga", name = "Tartu – Valga", stations = 12 },
+]
+
+[[corridors]]
+id = "ee-koidula"
+name = "Tartu – Põlva – Koidula"
+from = "Tartu"
+to = "Koidula"
+km = 85.7
+stations = 18
+trains = 6
+file = "ee-koidula.toml"
+major = ["Tartu", "Põlva", "Orava", "Koidula"]
+names = ["Tartu", "Kirsi", "Ülenurme", "Uhti", "Reola", "Vana-Kuuste", "Rebase", "Vastse-Kuuste", "Valgemetsa", "Kiidjärve", "Taevaskoja", "Põlva", "Holvandi", "Ruusa", "Veriora", "Ilumetsa", "Orava", "Koidula"]
+cats = { R = 4, IR = 1, INT = 1 }
+lines = [
+  { id = "tartu-koidula", name = "Tartu – Koidula", stations = 17 },
+]
+
+[[corridors]]
+id = "ee-paldiski"
+name = "Tallinn – Keila – Paldiski / Kloogaranna"
+from = "Tallinn"
+to = "Paldiski"
+km = 47.5
+stations = 21
+trains = 215
+file = "ee-paldiski.toml"
+major = ["Tallinn", "Pääsküla", "Keila", "Klooga", "Paldiski"]
+names = ["Tallinn", "Lilleküla", "Tondi", "Järve", "Rahumäe", "Nõmme", "Hiiu", "Kivimäe", "Pääsküla", "Laagri", "Urda", "Padula", "Saue", "Valingu", "Keila", "Niitvälja", "Klooga", "Klooga aedlinn", "Põllküla", "Laoküla", "Paldiski"]
+cats = { R = 162, RE = 36, IR = 16, INT = 1 }
+lines = [
+  { id = "tallinn-paldiski", name = "Tallinn – Paldiski", stations = 6 },
+]
+
+[[corridors]]
+id = "ee-turba"
+name = "Keila – Riisipere – Turba"
+from = "Keila"
+to = "Turba"
+km = 31.1
+stations = 8
+trains = 34
+file = "ee-turba.toml"
+major = ["Keila", "Riisipere", "Turba"]
+names = ["Keila", "Kulna", "Vasalemma", "Kibuna", "Laitse", "Jaanika", "Riisipere", "Turba"]
+cats = { R = 33, RE = 1 }
+
+[[corridors]]
+id = "ee-viljandi"
+name = "Tallinn – Rapla – Türi – Viljandi"
+from = "Tallinn"
+to = "Viljandi"
+km = 157.4
+stations = 15
+trains = 113
+file = "ee-viljandi.toml"
+major = ["Tallinn", "Ülemiste", "Rapla", "Lelle", "Türi", "Viljandi"]
+names = ["Tallinn", "Kitseküla", "Ülemiste", "Rapla", "Keava", "Lelle", "Käru", "Türi", "Taikse", "Kärevere", "Ollepa", "Võhma", "Olustvere", "Sürgavere", "Viljandi"]
+cats = { R = 63, RE = 31, IR = 18, INT = 1 }
+lines = [
+  { id = "tallinn-viljandi", name = "Tallinn - Viljandi", stations = 13 },
+  { id = "tallinna-narva", name = "Tallinna – Narva", stations = 3 },
+]
