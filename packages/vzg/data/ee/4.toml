@@ -1,0 +1,40 @@
+id = "4"
+ref = "4"
+name = "Tartu-Koidula"
+operator = "AS Eesti Raudtee"
+gauge = "1524"
+source = "OpenStreetMap (estonia-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.586
+length = 1.586
+speeds = [[0, 1.586, 50, 50]]
+curves = [[0.85, 1.275, 1080]]
+points = [
+  { km = 0.307, kind = "halt", label = "Aardla", uic = "2600196", pos = [58.35769, 26.71451] },
+  { km = 0.353, kind = "stop", label = "Kirsi", pos = [58.35714, 26.71518] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cnecJ{cabDfu@p^~Kp@hRkB", v = 50 },
+]
+posts = [[0, 58.36018, 26.71694], [1, 58.35158, 26.71192]]
+
+[[connections]]
+km = 0.307
+station = "Aardla"
+lines = [
+  { id = "tartu-koidula", name = "Tartu – Koidula", km = 2.023 },
+  { id = "tartu-valga", name = "Tartu – Valga", km = 429.482 },
+]
+
+[[connections]]
+km = 0.353
+station = "Kirsi"
+lines = [
+  { id = "tartu-koidula", name = "Tartu – Koidula", km = 2.069 },
+  { id = "tartu-valga", name = "Tartu – Valga", km = 429.509 },
+]

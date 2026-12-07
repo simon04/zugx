@@ -1,0 +1,40 @@
+id = "tallinn-paldiski"
+name = "Tallinn – Paldiski"
+operator = "AS Eesti Raudtee"
+gauge = "1520"
+source = "OpenStreetMap (estonia-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 95
+kmTo = 103
+length = 7.98
+speeds = [[95, 102.413, 80, 80], [102.413, 103, 100, 100]]
+curves = [[95.1, 95.623, 2050], [95.772, 96.046, 2110], [97.529, 97.984, 1340], [98.436, 98.912, 1150], [100.491, 101.044, 810], [102.17, 102.32, 2190], [102.82, 102.895, 1390]]
+points = [
+  { km = 95.475, kind = "stop", label = "Hiiu", pos = [59.38302, 24.67038], uic = "2600095" },
+  { km = 96.549, kind = "stop", label = "Nõmme", pos = [59.38614, 24.68661], uic = "2600050" },
+  { km = 97.514, kind = "stop", label = "Rahumäe", pos = [59.38864, 24.70272], uic = "2600890" },
+  { km = 99.335, kind = "stop", label = "Järve", pos = [59.40073, 24.72473], uic = "2600004" },
+  { km = 100.541, kind = "stop", label = "Tondi", pos = [59.41071, 24.73336], uic = "2600675" },
+  { km = 102.256, kind = "stop", label = "Lilleküla", uic = "2600755", pos = [59.42484, 24.72806] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 99.604, kmTo = 99.674, length = 70 },
+  { kind = "bridge", kmFrom = 100.721, kmTo = 100.766, length = 44 },
+  { kind = "bridge", kmFrom = 102.635, kmTo = 102.681, length = 45 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "etliJi|ouC_F_N{FySeKol@aZajDuDwYwBqKcNya@iGkPwEuI{G}H_qAcgAoGeEmEmA{Kf@qk@tScSdKsJ|H", v = 80 },
+  { line = "}tuiJom|uCqU`RaGnC", v = 100 },
+]
+posts = [[95, 59.38003, 24.66261], [96, 59.38474, 24.67756], [97, 59.38737, 24.6944], [98, 59.39069, 24.71045], [99, 59.3974, 24.72176], [100, 59.4056, 24.72897], [101, 59.41404, 24.73364], [102, 59.42277, 24.72945], [103, 59.43113, 24.72303]]
+
+[[connections]]
+km = 102.256
+station = "Lilleküla"
+lines = [
+  { id = "tallinna-narva", name = "Tallinna – Narva", km = 106.51 },
+]
