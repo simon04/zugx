@@ -36,6 +36,13 @@ export interface CorridorDef {
    * stations (stations served between them belong to a parallel line)
    */
   nonstop?: string[];
+  /**
+   * the line's stations in order, where known (Italy: from the route diagram): a trip that
+   * between two anchors stops at none of the line's stations between them, and mostly at others,
+   * runs on another line (the loop via Tropea beside the Tirrenica meridionale) and is left out
+   * there
+   */
+  lineStations?: string[];
   /** max. relative detour vs. the shortest anchor-to-anchor route (default 0.12) */
   detour?: number;
   /**
@@ -46,10 +53,11 @@ export interface CorridorDef {
    */
   detourByPath?: string[];
   /**
-   * compare a hop's length only with those of trains stopping between the two anchors, where any
-   * do (Italy: Trenitalia's track distances grow with the number of stops — Gorizia – Monfalcone
-   * 14.8 km for an ICN running through, 20.2–20.5 km for the stopping trains — so the stopping
-   * trains looked like detours against the nonstop one)
+   * compare a hop's length with the trains with the most stops between the two anchors, not the
+   * shortest of all (Italy: Trenitalia's track distances grow with the number of stops —
+   * Gorizia – Monfalcone 14.8 km for an ICN running through, 20.5 km with all stops; Trento –
+   * Borgo Valsugana Est 26.7 km with one stop, 37.4 km with eleven — so the stopping trains looked
+   * like detours)
    */
   detourStopping?: boolean;
 }
@@ -898,6 +906,24 @@ export function corridorStations(
   }
   const hops: Hop[] = [];
   const byPath = new Set((def.detourByPath ?? []).map((a) => def.anchors.indexOf(a)));
+  const listed = def.lineStations ? new Set(def.lineStations) : undefined;
+  const order = new Map((def.lineStations ?? []).map((id, n) => [id, n]));
+  /** the trip runs on another line between its stops i and j (see lineStations) */
+  const offLine = (trip: Trip, i: number, j: number) => {
+    if (!listed || j - i < 2) return false;
+    const a = order.get(trip.stops[i]!.st);
+    const b = order.get(trip.stops[j]!.st);
+    if (a === undefined || b === undefined) return false;
+    // the line's own stations between the two: none listed (or not resolved) → can't tell
+    const [lo, hi] = a < b ? [a, b] : [b, a];
+    if (hi - lo < 2) return false;
+    const stops = trip.stops.slice(i + 1, j).map((x) => x.st);
+    const own = stops.filter((st) => {
+      const n = order.get(st);
+      return n !== undefined && n > lo && n < hi;
+    }).length;
+    return own === 0 && stops.filter((st) => !listed.has(st)).length > stops.length / 2;
+  };
   const collect = (from: Feed, only?: Set<number>) => {
     for (const trip of from.trips) {
       const idx = trip.stops.map((s) => anchorIdx.get(s.st));
@@ -913,6 +939,7 @@ export function corridorStations(
         const k = Math.min(ai, aj);
         if (only && !only.has(k)) continue;
         const len = Number.isFinite(span) || !byPath.has(k) ? span : pathMetres(from, trip, i, j);
+        if (offLine(trip, i, j)) continue;
         hops.push({ trip, i, j, k, forward: aj > ai, span, len });
       }
     }
@@ -930,9 +957,11 @@ export function corridorStations(
   const segDist: number[][] = def.anchors.slice(1).map(() => []);
   const minSpan = def.anchors.slice(1).map((_, k) => {
     const all = hops.filter((h) => h.k === k && h.len > 0);
-    // detourStopping: the trains stopping between the anchors, where there are any
-    const stopping = def.detourStopping ? all.filter((h) => Math.abs(h.j - h.i) > 1) : [];
-    const spans = (stopping.length ? stopping : all).map((h) => h.len);
+    // detourStopping: the trains with the most stops between the anchors (they measure the line
+    // most finely), the shortest of them
+    const most = Math.max(0, ...all.map((h) => Math.abs(h.j - h.i)));
+    const ref = def.detourStopping ? all.filter((h) => Math.abs(h.j - h.i) === most) : all;
+    const spans = ref.map((h) => h.len);
     return spans.length ? Math.min(...spans) : NaN;
   });
   const detour = def.detour ?? 0.12;
