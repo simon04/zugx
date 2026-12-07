@@ -1,7 +1,8 @@
 // Vite plugin: after the build, writes gzip (.gz) and zstd (.zst) siblings of the text assets in
 // the output directory, served by Caddy's `file_server { precompressed }` instead of compressing
 // on every request. Maximum compression levels (done once per build); files under 1 KB or not
-// getting smaller are skipped.
+// getting smaller are skipped. ZUGX_NO_PRECOMPRESS=1 skips it (e2e: vite preview serves no
+// precompressed files, and it takes a minute).
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
@@ -24,7 +25,7 @@ export function precompress(): Plugin {
   let config: ResolvedConfig;
   return {
     name: "zugx:precompress",
-    apply: "build",
+    apply: (_, env) => env.command === "build" && process.env.ZUGX_NO_PRECOMPRESS !== "1",
     enforce: "post",
     configResolved(c) {
       config = c;

@@ -10,11 +10,12 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    // test the production build (bundling bugs, e.g. a missing map worker, only show up there)
+    // test the production build (bundling bugs, e.g. a missing map worker, only show up there);
+    // without the .gz/.zst siblings, which vite preview doesn't serve
     command:
-      "pnpm --filter @zugx/web exec vp build && pnpm --filter @zugx/web exec vp preview --port 5188 --strictPort --host 127.0.0.1",
+      "ZUGX_NO_PRECOMPRESS=1 pnpm --filter @zugx/web exec vp build && pnpm --filter @zugx/web exec vp preview --port 5188 --strictPort --host 127.0.0.1",
     url: "http://127.0.0.1:5188",
     reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
+    timeout: 240_000,
   },
 });
