@@ -86,10 +86,14 @@ gunzip -k .cache/it-download/*.xml.gz
 vp run gtfs:it -- .cache/it-rail .cache/it-download/trenitalia-l1.xml .cache/it-download/italo-l1.xml
 COUNTRY=it vp run vzg:extract && COUNTRY=it vp run vzg:build && COUNTRY=it vp run vzg:boundaries && COUNTRY=it vp run vzg:platforms
 COUNTRY=it vp run db:build && COUNTRY=it vp run stations:build
-COUNTRY=it NAMES=0 vp run trains:build && COUNTRY=it vp run departures:build
+# the feed spans the change of timetable (to June 2027): train index and routing for both years,
+# departure plans (one year per station) for the coming one
+for y in 2026 2027; do COUNTRY=it TRAINS_YEAR=$y NAMES=0 vp run trains:build; done
+COUNTRY=it TRAINS_YEAR=2027 vp run departures:build
 COUNTRY=it vp run stations:abbr
 COUNTRY=it vpx packages/netz/scripts/it-wiki.ts <Linee_ferroviarie_in_Italia folder> && COUNTRY=it vpx packages/netz/scripts/kbs.ts
-COUNTRY=it vp run netz:build && COUNTRY=it vp run route:export
+COUNTRY=it vp run netz:build
+for y in 2026 2027; do COUNTRY=it TRAINS_YEAR=$y vp run route:export; done
 vp run route:build
 ```
 
