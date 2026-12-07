@@ -428,6 +428,7 @@ export default {
     profEle: "Höhe der Bahnhöfe",
     profDensityValue: "bis {max}, im Mittel {avg} Züge pro Tag (am {day})",
     netDensity: "Züge/Tag",
+    netPerDay: "Züge/Tag",
     netDensityNone: "keine Züge im Fahrplan",
     netDensityTip: "{n} Züge am {day}",
     netDensitySubtitle: "Züge pro Tag am {day} (ÖBB-Fahrplandaten, CC BY 4.0)",

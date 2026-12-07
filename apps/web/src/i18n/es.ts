@@ -427,6 +427,7 @@ export default {
     profEle: "Altitud de las estaciones",
     profDensityValue: "hasta {max}, de media {avg} trenes al día (el {day})",
     netDensity: "Trenes/día",
+    netPerDay: "trenes/día",
     netDensityNone: "sin trenes en el horario",
     netDensityTip: "{n} trenes el {day}",
     netDensitySubtitle: "trenes al día el {day} (datos de horario de ÖBB, CC BY 4.0)",

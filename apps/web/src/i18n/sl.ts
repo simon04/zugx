@@ -425,6 +425,7 @@ export default {
     profEle: "Nadmorska višina postaj",
     profDensityValue: "do {max}, povprečno {avg} vlakov na dan (dne {day})",
     netDensity: "Vlakov/dan",
+    netPerDay: "vlakov/dan",
     netDensityNone: "ni vlakov v voznem redu",
     netDensityTip: "{n} vlakov dne {day}",
     netDensitySubtitle: "vlakov na dan dne {day} (podatki voznega reda)",

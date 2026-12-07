@@ -196,8 +196,8 @@ const legend = computed<[string, number, string][]>(() => {
               c,
               DENSITY_WIDTHS[i]!,
               i === DENSITY_BINS.length - 1
-                ? `> ${DENSITY_BINS[i - 1]}`
-                : `${i ? DENSITY_BINS[i - 1]! + 1 : 1}–${DENSITY_BINS[i]}`,
+                ? `> ${DENSITY_BINS[i - 1]} ${t("vzg.netPerDay")}`
+                : `${i ? DENSITY_BINS[i - 1]! + 1 : 1}–${DENSITY_BINS[i]} ${t("vzg.netPerDay")}`,
             ] as [string, number, string],
         ),
         ["#d5d8dc", 1.2, t("vzg.netDensityNone")],
@@ -210,10 +210,10 @@ const legend = computed<[string, number, string][]>(() => {
               c,
               2.2,
               i === 0
-                ? `≤ ${SPEED_BINS[0]}`
+                ? `≤ ${SPEED_BINS[0]} km/h`
                 : i === SPEED_BINS.length - 1
-                  ? `> ${SPEED_BINS[i - 1]}`
-                  : `≤ ${SPEED_BINS[i]}`,
+                  ? `> ${SPEED_BINS[i - 1]} km/h`
+                  : `≤ ${SPEED_BINS[i]} km/h`,
             ] as [string, number, string],
         ),
         [GREY, 1.4, t("vzg.mapSpeedUnknown")],
