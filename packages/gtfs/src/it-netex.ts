@@ -376,7 +376,17 @@ async function convert(file: string) {
 /** the GTFS stop of an operator's stop: Italo's onto Trenitalia's within 500 m */
 function stopIdOf(agency: string, code: string, s: { name: string; lat: number; lon: number }) {
   if (agency === "TRENITALIA") {
-    if (!stops.has(code)) stops.set(code, { name: nameCase(s.name), lat: s.lat, lon: s.lon });
+    const same = sameAs.get(code);
+    if (same) return same;
+    if (!stops.has(code)) {
+      // one station under two codes at the same place (Palermo De Gasperi = Palermo Francia, 1 m)
+      for (const [id, t] of stops)
+        if (!id.startsWith("ITA-") && haversine([s.lat, s.lon], [t.lat, t.lon]) < 15) {
+          sameAs.set(code, id);
+          return id;
+        }
+      stops.set(code, { name: nameCase(s.name), lat: s.lat, lon: s.lon });
+    }
     return code;
   }
   const own = `ITA-${code}`;
@@ -394,6 +404,8 @@ function stopIdOf(agency: string, code: string, s: { name: string; lat: number; 
   return id;
 }
 const italoStop = new Map<string, string>();
+/** Trenitalia stop codes merged into another at the same place */
+const sameAs = new Map<string, string>();
 
 for (const f of inputs) await convert(f);
 
