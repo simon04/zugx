@@ -1,0 +1,47 @@
+id = "12"
+ref = "12"
+operator = "LTG Infra"
+gauge = "1520"
+source = "OpenStreetMap (lithuania-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 26.576
+length = 26.576
+speeds = [[0, 1.333, 40, 40], [1.333, 11.538, 120, 120], [11.538, 13.34, 100, 100], [13.34, 25.204, 120, 120], [25.204, 26.448, 40, 40], [26.448, 26.576, "", ""]]
+curves = [[2.275, 2.375, 2340], [3.475, 3.775, 1380], [4.625, 4.75, 2620], [7.575, 8, 920], [8.65, 9.025, 1170], [10.225, 11.1, 1000], [13.025, 13.375, 920], [15.375, 15.825, 900], [16.875, 17.65, 810], [19.65, 20.325, 640], [20.725, 21.175, 650], [22.3, 22.55, 1620], [23.475, 24.6, 700], [24.675, 25.225, 540], [26.125, 26.475, 1180]]
+points = [
+  { km = 0.426, kind = "station", label = "Palemonas", uic = "2400364", pos = [54.91446, 24.06096] },
+  { km = 25.744, kind = "station", label = "Gaižiūnai", pos = [55.0392, 24.32734] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 11.401, kmTo = 11.449, length = 47 },
+  { kind = "bridge", kmFrom = 19.77, kmTo = 19.781, length = 10 },
+  { kind = "bridge", kmFrom = 21.735, kmTo = 21.746, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "a_dnIalyqCco@wbB", v = 40 },
+  { line = "eoenIyo|qCyd@qmA{k@knA_HoKon@kq@coCyyB{EuE_DiF_[w_AiEeQgBoM{SovBiEyUyEyMkGeKe\\iY", v = 120 },
+  { line = "ocrnIozprC{lAqbAsDuEkD_H", v = 100 },
+  { line = "k|tnIwmsrCokAk{CgCiEcLeIu|@g`@kDuC_GeIcE}J{CaNmd@}aEs@kJEkJt@uNxAoIfVoq@fCsP\\mJpBy|B~MchBT{Qi@kJ}A{JuGeVoEwIeMoKaGgCoGC_IbE", v = 120 },
+  { line = "q_|nI}fosC}m@do@mMtH", v = 40 },
+  { line = "}|}nIammsC_FnA" },
+]
+posts = [[0, 54.91201, 24.05585], [1, 54.9178, 24.0678], [2, 54.92354, 24.07985], [3, 54.92966, 24.09131], [4, 54.93649, 24.10136], [5, 54.94429, 24.10915], [6, 54.95237, 24.116], [7, 54.96045, 24.12288], [8, 54.96796, 24.13113], [9, 54.97287, 24.14418], [10, 54.97551, 24.15916], [11, 54.98009, 24.1721], [12, 54.98813, 24.17912], [13, 54.99618, 24.18611], [14, 55.00248, 24.19711], [15, 55.00832, 24.20903], [16, 55.01543, 24.21784], [17, 55.02399, 24.22264], [18, 55.02868, 24.23538], [19, 55.03153, 24.25026], [20, 55.03356, 24.26535], [21, 55.02866, 24.27831], [22, 55.02807, 24.29395], [23, 55.02665, 24.30937], [24, 55.02608, 24.32454], [25, 55.03324, 24.33251], [26, 55.04114, 24.32516]]
+
+[[connections]]
+km = 0.426
+station = "Palemonas"
+lines = [
+  { id = "13", ref = "13", km = 15.046 },
+]
+
+[[connections]]
+km = 25.744
+station = "Gaižiūnai"
+lines = [
+  { id = "1", ref = "1", name = "Klaipėda - Pagėgiai", km = 89.928 },
+]

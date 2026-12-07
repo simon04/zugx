@@ -1,0 +1,32 @@
+id = "10"
+ref = "10"
+operator = "LTG Infra"
+gauge = "1520"
+source = "OpenStreetMap (lithuania-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.535
+length = 3.535
+speeds = [[0, 0.208, 25, 25], [0.208, 2.592, 60, 60], [2.592, 3.535, 40, 40]]
+curves = [[0.375, 0.5, 1410], [1.35, 1.725, 870], [2.05, 2.225, 1290], [2.6, 3.425, 500]]
+points = [
+  { km = 0.072, kind = "station", label = "Trakai", pos = [54.62899, 24.93771], uic = "2400065" },
+  { km = 3.535, kind = "station", label = "Senieji Trakai", uic = "2401416", pos = [54.61284, 24.97975] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cxllIanewC|EiO", v = 25 },
+  { line = "eqllIk~ewClG}R`XuiAhEaNnEqH|RoVvVgR", v = 60 },
+  { line = "ewilIk`kwC`EmDhCcEjCyHrAsI`@}IOkKy@oHuBuI", v = 40 },
+]
+posts = [[0, 54.6293, 24.93681], [1, 54.62442, 24.94983], [2, 54.61853, 24.96117], [3, 54.6112, 24.96958]]
+
+[[connections]]
+km = 3.535
+station = "Senieji Trakai"
+lines = [
+  { id = "9", ref = "9", km = 74.527 },
+]

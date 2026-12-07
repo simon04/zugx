@@ -1,0 +1,32 @@
+id = "6"
+ref = "6"
+name = "Kauno geležinkelio tunelis"
+operator = "LTG Infra"
+gauge = "1520;1435"
+source = "OpenStreetMap (lithuania-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.416
+length = 3.416
+speeds = [[0, 0.353, 100, 100], [0.353, 0.816, 40, 40], [0.816, 1.488, 100, 100], [1.488, 3.416, 90, 90]]
+curves = [[0.325, 0.55, 1100], [1.525, 2.2, 1030], [3, 3.25, 920]]
+points = [
+  { km = 0.83, kind = "station", label = "Kaunas", uic = "2400440", pos = [54.88623, 23.93174] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 0.353, length = 353 },
+  { kind = "tunnel", kmFrom = 1.724, kmTo = 3.006, length = 1282 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ky}mI}r_qC_PwP", v = 100 },
+  { line = "kj~mIud`qCyEaH_K{T", v = 40 },
+  { line = "e}~mIscaqCeYkn@", v = 100 },
+  { line = "kw_nI_sbqCqGsP", v = 90 },
+  { line = "}_`nIsdcqCuDuP_BmPkE_uA", tunnel = true, v = 90 },
+  { line = "_o`nIw}fqCmAyP}C}R", v = 90 },
+]
+posts = [[0, 54.88038, 23.92383], [1, 54.88725, 23.93371], [2, 54.89279, 23.94584], [3, 54.89407, 23.96131]]
