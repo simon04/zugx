@@ -1,0 +1,55 @@
+id = "17"
+ref = "17"
+name = "Rīga - Lugaži - Valsts robeža"
+operator = "LDz"
+gauge = "1520"
+source = "OpenStreetMap (latvia-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 5
+kmTo = 13
+length = 7.975
+speeds = [[5, 5.873, 70, 70], [5.873, 11.445, 90, 90], [11.445, 11.604, 120, 120], [11.604, 11.606, 90, 90], [11.606, 13, 120, 120]]
+curves = [[5.101, 5.882, 760], [8.791, 8.866, 2650], [9.093, 9.169, 2570], [9.675, 9.75, 2570], [10.276, 10.475, 2090], [11.171, 11.371, 960], [11.447, 11.547, 1680], [11.772, 12.023, 1180]]
+points = [
+  { km = 5.55, kind = "signal", label = "P", signal = "main", dir = 1 },
+  { km = 5.861, kind = "signal", label = "M6", signal = "shunting", dir = 1 },
+  { km = 5.928, kind = "signal", label = "M12", signal = "shunting", dir = -1 },
+  { km = 6.384, kind = "station", label = "Čiekurkalns", pos = [56.98029, 24.16853], uic = "2500163" },
+  { km = 7.032, kind = "signal", label = "P2", signal = "main", dir = 1 },
+  { km = 7.062, kind = "signal", signal = "whistle", dir = 1 },
+  { km = 7.194, kind = "signal", label = "M15", signal = "shunting", dir = -1 },
+  { km = 7.238, kind = "signal", label = "M13", signal = "shunting", dir = 1 },
+  { km = 7.308, kind = "signal", label = "M3", signal = "shunting", dir = -1 },
+  { km = 7.684, kind = "signal", label = "Np", signal = "main", dir = -1 },
+  { km = 7.69, kind = "signal", signal = "whistle", dir = 1 },
+  { km = 7.893, kind = "signal", label = "A2", signal = "crossing", dir = 1 },
+  { km = 8.162, kind = "signal", label = "2", signal = "main", dir = 1 },
+  { km = 8.412, kind = "station", label = "Šmerlis", pos = [56.98562, 24.20031] },
+  { km = 8.475, kind = "signal", signal = "whistle", dir = 1 },
+  { km = 9.245, kind = "signal", label = "P", signal = "main", dir = 1 },
+  { km = 9.487, kind = "signal", label = "M2", signal = "shunting", dir = 1 },
+  { km = 9.559, kind = "signal", label = "M6", signal = "shunting", dir = -1 },
+  { km = 9.906, kind = "signal", label = "M10", signal = "shunting", dir = 1 },
+  { km = 10.05, kind = "signal", label = "N2", signal = "main", dir = -1 },
+  { km = 10.427, kind = "signal", label = "aP2", signal = "main_repeated", dir = 1 },
+  { km = 10.56, kind = "station", label = "Jugla", pos = [56.99217, 24.23504], uic = "2500164" },
+  { km = 10.902, kind = "signal", label = "P2", signal = "main", dir = 1 },
+  { km = 11.206, kind = "signal", label = "M1", signal = "shunting", dir = -1 },
+  { km = 11.445, kind = "signal", label = "NP", signal = "main", dir = -1 },
+  { km = 12.875, kind = "signal", label = "12", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 11.606, kmTo = 11.707, length = 101, name = "Dzelzceļa tilts pār Juglas kanālu" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wovzIwjlrCiLoDoH_H{HqN}AiGaA}H", v = 70 },
+  { line = "muwzIa{mrCkn@kyGoD_g@iHuv@_Mc`AsT}jAiBuT", v = 90 },
+  { line = "qzzzI{w~rCiA{N", v = 120 },
+  { line = "{|zzIwg_sCAE", v = 90 },
+  { line = "}|zzI}g_sCsEga@i\\q{A", v = 120 },
+]
+posts = [[5, 56.97292, 24.15292], [6, 56.97928, 24.16264], [7, 56.98188, 24.17821], [8, 56.98457, 24.19411], [9, 56.98709, 24.20988], [10, 56.98979, 24.22541], [11, 56.99371, 24.24038], [12, 56.99674, 24.25581], [13, 57.00126, 24.27004]]

@@ -1,0 +1,50 @@
+id = "24"
+ref = "24"
+name = "Rīga Preču – Saurieši"
+operator = "LDz"
+gauge = "1520"
+source = "OpenStreetMap (latvia-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 12.353
+length = 12.353
+speeds = [[0, 12.353, "", ""]]
+curves = [[0.1, 0.175, 2190], [0.3, 0.525, 1080], [1.05, 1.625, 530], [3.825, 3.925, 2100], [4, 4.1, 2000], [8.2, 8.375, 1410], [9.75, 9.95, 1450], [10.575, 11, 1080], [12.15, 12.25, 850]]
+points = [
+  { km = 0.113, kind = "signal", label = "N17J", signal = "main,route", dir = -1 },
+  { km = 0.436, kind = "signal", label = "aP17J", signal = "main_repeated", dir = 1 },
+  { km = 0.44, kind = "signal", label = "aN17J", signal = "main_repeated", dir = -1 },
+  { km = 0.941, kind = "signal", label = "P17J", signal = "main", dir = 1 },
+  { km = 1.05, kind = "signal", label = "M58", signal = "shunting", dir = -1 },
+  { km = 1.184, kind = "station", label = "Jāņavārti", uic = "2500045", pos = [56.91902, 24.18595] },
+  { km = 1.201, kind = "signal", label = "NMRP", signal = "main", dir = -1 },
+  { km = 1.96, kind = "signal", label = "PM", signal = "main", dir = 1 },
+  { km = 2.159, kind = "signal", label = "M2", signal = "shunting", dir = 1 },
+  { km = 2.222, kind = "signal", label = "M4", signal = "shunting", dir = -1 },
+  { km = 2.67, kind = "signal", label = "M6", signal = "shunting", dir = 1 },
+  { km = 2.742, kind = "signal", label = "N1", signal = "main,route", dir = -1 },
+  { km = 3.432, kind = "station", label = "Rīga-Preču", pos = [56.92, 24.22392] },
+  { km = 3.909, kind = "signal", label = "M43", signal = "shunting", dir = 1 },
+  { km = 4.121, kind = "signal", label = "M15", signal = "shunting", dir = -1 },
+  { km = 4.355, kind = "signal", label = "M11", signal = "shunting", dir = 1 },
+  { km = 4.416, kind = "signal", label = "M9", signal = "shunting", dir = -1 },
+  { km = 7.993, kind = "halt", label = "Acone", pos = [56.921, 24.29903] },
+  { km = 11.129, kind = "signal", label = "MA2", signal = "crossing,shunting", dir = 1 },
+  { km = 11.176, kind = "signal", label = "MA1", signal = "crossing,shunting", dir = -1 },
+  { km = 11.877, kind = "station", label = "Saurieši", uic = "2500019", pos = [56.91705, 24.36198] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{vmzIetprCfPs`@f_@cj@jDqMpAkO_DyaDiDkvB{BsxKRoN|JyrCrLalAfAcSD{P{CayB_A}P" },
+]
+posts = [[0, 56.92798, 24.17491], [1, 56.92119, 24.18556], [2, 56.91903, 24.2004], [3, 56.91955, 24.21684], [4, 56.92025, 24.23327], [5, 56.92054, 24.24973], [6, 56.92067, 24.2662], [7, 56.9208, 24.28268], [8, 56.92103, 24.29915], [9, 56.92015, 24.31551], [10, 56.91861, 24.33172], [11, 56.91649, 24.3476], [12, 56.91714, 24.36403]]
+
+[[connections]]
+km = 1.184
+station = "Jāņavārti"
+lines = [
+  { id = "06", ref = "06", name = "Rīga – Krustpils", km = 11.904 },
+]

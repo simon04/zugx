@@ -1,0 +1,46 @@
+id = "14"
+ref = "14"
+name = "Torņakalns - Tukums II"
+operator = "LDz"
+gauge = "1520"
+source = "OpenStreetMap (latvia-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 1
+kmTo = 5
+length = 3.99
+speeds = [[1, 1.946, 100, 100], [1.946, 3.242, 40, 40], [3.242, 5, 120, 120]]
+curves = [[1.73, 1.805, 1970], [1.881, 2.407, 1060], [3.159, 3.335, 1130], [3.863, 3.963, 2410]]
+points = [
+  { km = 1.419, kind = "signal", label = "NT", signal = "main", dir = 1 },
+  { km = 1.875, kind = "signal", label = "NMT", signal = "main,route", dir = 1 },
+  { km = 2.113, kind = "signal", label = "P2T", signal = "main", dir = -1 },
+  { km = 2.429, kind = "signal", label = "aP2T", signal = "main_repeated", dir = -1 },
+  { km = 2.747, kind = "station", label = "Torņakalns", pos = [56.93267, 24.08916], uic = "2500003" },
+  { km = 2.842, kind = "signal", label = "N2T", signal = "main,route", dir = 1 },
+  { km = 3.073, kind = "signal", label = "M214", signal = "shunting", dir = 1 },
+  { km = 3.242, kind = "signal", signal = "whistle", dir = -1 },
+  { km = 3.45, kind = "signal", label = "M202", signal = "shunting", dir = -1 },
+  { km = 3.942, kind = "station", label = "Bieriņi/Bērnu slimnīca", pos = [56.922, 24.08162] },
+  { km = 4.042, kind = "signal", label = "PA", signal = "main", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1, kmTo = 1.685, length = 680 },
+  { kind = "bridge", kmFrom = 1.847, kmTo = 1.871, length = 24 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gtpzI_tcrC`Xry@|EjQ", v = 100 },
+  { line = "gtozI_garC|FpN~FzIdl@tj@", v = 40 },
+  { line = "cwmzI{`_rCza@xQ~{@vV", v = 120 },
+]
+posts = [[1, 56.94292, 24.10832], [2, 56.93749, 24.09532], [3, 56.92994, 24.08664], [4, 56.92151, 24.08138], [5, 56.91268, 24.07797]]
+
+[[connections]]
+km = 2.747
+station = "Torņakalns"
+lines = [
+  { id = "18", ref = "18", name = "Daugavpils šķir. - Rēzekne I - Kārsava - Valsts robeža", km = 0 },
+]
