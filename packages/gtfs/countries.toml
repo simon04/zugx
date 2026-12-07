@@ -398,6 +398,28 @@ fixups = [
 # gtfs:hafas-numbers takes "CAT NR" from ÖBB HAFAS (matching each trip's first departure);
 # trains without a headsign get the name of their last stop (fixup)
 
+[it]
+name = { de = "Italien", en = "Italy", it = "Italia", sl = "Italija", es = "Italia" }
+uic = "83"
+timezone = "Europe/Rome"
+# the operators' NeTEx (Italian profile, Livello 1) on the national access point NAP CCISS:
+# Trenitalia (dataset 1077621) and Italo (1813935). Free reuse without registration or licence
+# agreement, naming the source (NAP operator MIT/CCISS in writing, 2026-12-07; licence check in
+# docs/europe-rail-data.md). Converted to GTFS:
+# vp run gtfs:it -- .cache/it-rail <trenitalia.xml> <italo.xml>
+feeds = [".cache/it-rail"]
+osm = "italy"
+# RFI line numbers on the OSM tracks (to check)
+lineRef = '^\d{1,3}$'
+# stations ÖBB HAFAS doesn't know: the stop id, a UIC number (83 + RFI code, 830001700)
+localStationPrefix = ""
+# HAFAS knows only some Italian trains (no Italo): stops and times from the timetable
+trainRuns = true
+hafasNames = true
+# reference day of the Bildfahrplan sheets: a regular Tuesday of the 2027 timetable
+day = "2026-12-15"
+licence = { name = "free reuse, source named (Reg. (EU) 2017/1926)", url = "https://www.cciss.it/nap/mmtis/public/catalog/Dataset", source = "Trenitalia, Italo (NAP CCISS)", page = "https://www.cciss.it/nap/mmtis/public/catalog/Dataset/1077621" }
+
 [ee]
 name = { de = "Estland", en = "Estonia", it = "Estonia", sl = "Estonija", es = "Estonia" }
 uic = "26"

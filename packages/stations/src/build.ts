@@ -283,13 +283,17 @@ export function addLocalStations(
   c: Country = COUNTRY,
 ): number {
   const prefix = c.localStationPrefix;
-  const inside = prefix ? countryArea(c) : undefined;
-  if (!prefix || !inside) return 0;
+  const inside = prefix === undefined ? undefined : countryArea(c);
+  if (prefix === undefined || !inside) return 0;
+  // a national code ("71" + ADIF 79105), or with an empty prefix the stop id itself, if it is a
+  // UIC station number of the country (Italy: 830001700 Milano Centrale = 83 + RFI code)
+  const ok = (id: string) =>
+    prefix ? /^\d{5}$/.test(id) : /^\d{9}$/.test(id) && id.startsWith(c.uic);
   let n = 0;
   for (const s of groups) {
     const e = map[s.id];
     if (e?.id && !e.local) continue;
-    if (!/^\d{5}$/.test(s.id) || !s.lat || !inside(s.lat, s.lon)) continue;
+    if (!ok(s.id) || !s.lat || !inside(s.lat, s.lon)) continue;
     map[s.id] = {
       id: prefix + s.id,
       name: s.name,

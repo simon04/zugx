@@ -28,7 +28,8 @@ export interface Country {
   /**
    * stations HAFAS doesn't know: id = this prefix + their GTFS stop id, if the stop id is a
    * national station code that HAFAS numbers the same way (Spain: "71" + ADIF code, Gualba 79105
-   * → 7179105) and the station lies inside the country. Without it they are left out.
+   * → 7179105) and the station lies inside the country; empty: the stop id itself, if it is a
+   * 9-digit UIC station number of the country (Italy: 830001700). Without it they are left out.
    */
   localStationPrefix?: string;
   /**
