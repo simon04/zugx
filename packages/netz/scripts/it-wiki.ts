@@ -208,8 +208,7 @@ if (pbf)
   });
 console.log(`${osm.size} OSM stations with an Italian Wikipedia article`);
 
-// ---- the timetable's stops served on the sheets' reference day (lines without trains that day —
-// suspended, or run by an operator not in the data, as Trenord and Trenitalia Tper — are left out)
+// ---- the timetable's stops (on any day: a line's stations may have works on the reference day)
 const db = openZugxDb();
 const day = (currentCountry().day ?? "2026-12-15").replaceAll("-", "");
 const RUNNING = `trip_id in (select trip_id from trips join calendar_dates using(service_id)
@@ -217,7 +216,13 @@ const RUNNING = `trip_id in (select trip_id from trips join calendar_dates using
 const stops = rows<{ stop_id: string; stop_name: string; lat: number; lon: number; n: number }>(
   db,
   `select s.stop_id, s.stop_name, s.stop_lat lat, s.stop_lon lon, count(*) n
-     from stops s join stop_times st using(stop_id) where st.${RUNNING} group by s.stop_id`,
+     from stops s join stop_times st using(stop_id) group by s.stop_id`,
+);
+/** stops served on the reference day */
+const servedOnDay = new Set(
+  rows<{ stop_id: string }>(db, `select distinct stop_id from stop_times where ${RUNNING}`).map(
+    (r) => r.stop_id,
+  ),
 );
 const norm = (s: string | null) =>
   (s ?? "")
@@ -285,6 +290,28 @@ for (const r of rows<{ trip_id: string; stop_id: string }>(
   else tripStops.set(r.trip_id, [r.stop_id]);
 }
 /**
+ * per station of a line: of the trains (on any day) stopping at both its neighbours on the line,
+ * the share that stop there too (Castelrosso between Chivasso and Torrazza: hardly any; Arezzo
+ * between Ponticino and Castiglion Fiorentino: all). Trains via a parallel line (Frecce on the
+ * Direttissima) stop at neither neighbour and don't count
+ */
+function stopShare(ids: string[]): Map<string, number> {
+  const out = new Map<string, number>();
+  for (let k = 1; k + 1 < ids.length; k++) {
+    const [a, x, b] = [ids[k - 1]!, ids[k]!, ids[k + 1]!];
+    let both = 0;
+    let stop = 0;
+    for (const st of allTripSets.values())
+      if (st.has(a) && st.has(b)) {
+        both++;
+        if (st.has(x)) stop++;
+      }
+    if (both) out.set(x, stop / both);
+  }
+  return out;
+}
+
+/**
  * a line's stations where at least 3 trains begin or end their run on the line: the sheet must
  * break there, as its stations between two anchors are those of the trains stopping at both
  * (Torino – Bardonecchia locals, Torino – Modane TGVs)
@@ -307,6 +334,7 @@ for (const r of rows<{ trip_id: string; stop_id: string }>(
   "select trip_id, stop_id from stop_times order by trip_id, stop_sequence",
 ))
   (allTrips.get(r.trip_id) ?? allTrips.set(r.trip_id, []).get(r.trip_id)!).push(r.stop_id);
+const allTripSets = new Map([...allTrips].map(([id, st]) => [id, new Set(st)]));
 const position = new Map(stops.map((s) => [s.stop_id, [s.lat, s.lon] as [number, number]]));
 /**
  * trains run between a and b only along another line: each of them (on any day) takes a way more
@@ -354,8 +382,11 @@ for (const [i, r] of resolved.entries()) {
     skipped.push(`${r.title} (on another line)`);
     continue;
   }
-  if (r.ss.length < 2) {
-    skipped.push(`${r.title} (${r.ss.length}/${r.all} stations)`);
+  // lines without trains on the reference day (suspended, or run by an operator not in the
+  // data, as Trenord and Trenitalia Tper) are left out
+  const onDay = r.ss.filter((x) => servedOnDay.has(x.s.stop_id)).length;
+  if (onDay < 2) {
+    skipped.push(`${r.title} (${onDay}/${r.all} stations served on the reference day)`);
     continue;
   }
   // a stretch the trains run only along another line (otherWayOnly): the line ends there; the part
@@ -373,13 +404,19 @@ for (const [i, r] of resolved.entries()) {
     continue;
   }
   const ends = termini(served.map((x) => x.s.stop_id));
+  const share = stopShare(served.map((x) => x.s.stop_id));
+  if (debug === r.title)
+    console.log(
+      served.map((x) => `${x.s.stop_name} ${(share.get(x.s.stop_id) ?? -1).toFixed(2)}`).join("; "),
+    );
   const keep = served.filter(
     (x, i) =>
       i === 0 ||
       i === served.length - 1 ||
-      x.w.bold ||
-      (lines.get(x.s.stop_id) ?? 0) > 1 ||
-      ends.has(x.s.stop_id),
+      // where most trains on the line stop (an anchor most trains pass would lose their stops:
+      // Castelrosso on Torino – Milano, Vignale on Novara – Domodossola, Orsa near Palermo)
+      ((share.get(x.s.stop_id) ?? 1) >= 0.5 &&
+        (x.w.bold || (lines.get(x.s.stop_id) ?? 0) > 1 || ends.has(x.s.stop_id))),
   );
   const nr = r.title
     .replace(/^Ferrovia\s+/i, "")
