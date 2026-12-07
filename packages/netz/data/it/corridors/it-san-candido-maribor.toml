@@ -1,0 +1,36 @@
+id = "it-san-candido-maribor"
+name = "San Candido – Maribor"
+day = "2026-12-15"
+begin = "2026-11-28"
+end = "2027-06-12"
+source = "Trenitalia, Italo (NAP CCISS) 2026 (free reuse, source named (Reg. (EU) 2017/1926))"
+stations = [
+  { id = "810003873", name = "Lienz in Osttirol Bahnhof", km = 0, major = true, hafasId = "8100141" },
+  { id = "810003875", name = "Thal/Drau Bahnhof", km = 9.1, major = false, hafasId = "8100324" },
+  { id = "810003876", name = "Mittewald/Drau Bahnhof", km = 15.2, major = false, hafasId = "8100417" },
+  { id = "810003877", name = "Abfaltersbach", km = 21.8, major = false },
+  { id = "810003878", name = "Tassenbach Bahnhof", km = 25.5, major = false, hafasId = "8101646" },
+  { id = "810003879", name = "Sillian Bahnhof", km = 28.2, major = false, hafasId = "8100142" },
+  { id = "830002115", name = "Versciaco-Elmo/Vierschach-Helm", km = 36.3, major = true, hafasId = "8300499" },
+  { id = "830002114", name = "San Candido/Innichen", km = 40.4, major = true, hafasId = "8300114" },
+]
+blocks = { up = [], down = [], known = [[36.3, 40.4]] }
+minRun = { R = [["", ""], ["", ""], ["", ""], ["", ""], ["", ""], ["", ""], [3.2, 3.2]] }
+format = 2
+texts = ["Lienz", "Fortezza", "Bolzano"]
+calendars = ["AAH//////7///////9/////////f////+A==", "//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==", "AAH//////7///////9///wAAAAAAAAAAAA==", "AAAAAAAAAAAAAAAAAAAAAP/////f////+A==", "AAAAAAAAAAAAAAAAAAAAAP//////////+A==", "AAH//////////////////wAAAAAAAAAAAA==", "QKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==", "PlwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==", "AAECHCkQIECBAgQIECBAwQIECDAgQIEiAA==", "AAD548bPnz58+fPnz58+PPnz58+fPnzZ8A=="]
+trains = [
+  ["R", "1840", 1, 0, 1, 0, "0,,393 1,9,1 1,5,1 1,5,1 1,9,1 1,6,4 1,7,1 1,5,"],
+  ["R", "1840", 1, 0, 1, 1, "0,,393 1,9,1 1,5,1 1,5,1 1,6,4 1,6,4 1,7,1 1,5,"],
+  ["R", "1863", -1, 1, 0, 2, "7,,856 -1,4,1 -1,8,20 -1,5,1 -1,6,1 -1,5,1 -1,6,1 -1,9,"],
+  ["R", "1863", -1, 1, 0, 3, "7,,873 -1,4,1 -1,8,3 -1,5,1 -1,6,1 -1,5,1 -1,6,1 -1,9,"],
+  ["R", "1863", -1, 1, 0, 1, "7,,873 -1,4,"],
+  ["R", "1863", -1, 1, 0, 1, "5,,889 -1,5,1 -1,6,1 -1,5,1 -1,6,1 -1,9,"],
+  ["R", "1876", 1, 0, 1, 4, "0,,933 1,9,1 1,5,1 1,5,1 1,9,1 1,6,4 1,7,1 1,5,"],
+  ["R", "1876", 1, 0, 1, 5, "0,,933 1,9,1 1,5,1 1,5,1 1,9,1 1,6,20 1,7,1 1,5,"],
+  ["R", "1876", 1, 0, 1, 1, "0,,933 1,9,1 1,5,1 1,5,1 1,6,4 1,6,4 2,13,"],
+  ["R", "16225", -1, 1, 0, 6, "7,,1150 -1,27,1 -1,8,3 -1,5,1 -1,6,1 -1,5,1 -1,6,1 -1,9,"],
+  ["R", "16308", -1, 2, 0, 7, "7,,1150 -2,36,3 -1,5,1 -1,6,1 -1,5,1 -1,6,1 -1,9,"],
+  ["R", "16307", -1, 1, 0, 8, "7,,1173 -1,4,1 -1,8,3 -1,5,1 -1,6,1 -1,5,1 -1,6,1 -1,9,"],
+  ["R", "16308", -1, 2, 0, 9, "7,,1173 -1,4,1 -1,8,3 -1,5,1 -1,6,1 -1,5,1 -1,6,1 -1,9,"],
+]
