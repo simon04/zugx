@@ -87,10 +87,11 @@ export function plannedPieces(r: LiveRun, bypass?: [number, number][]): Corridor
 }
 
 /**
- * the times of a run's events (arrival, departure per station in running order): realtime where
- * known; in between the delay interpolated between the reported events before and after (e.g.
- * only the departure reported at a station: its arrival with about that delay), after the last
- * report its delay, before the first planned; never earlier than the event before
+ * the times of a run's events (arrival, departure per station in running order: `[arr0, dep0,
+ * arr1, dep1, …]`): realtime where known; in between from the reported events before and after —
+ * a growing delay as a wait at the station before the later report, a shrinking one interpolated
+ * (e.g. only the departure reported at a station: its arrival with about that delay); after the
+ * last report its delay, before the first planned; never earlier than the event before
  */
 export function eventTimes(
   evs: ({ plan: number; rt?: number } | undefined)[],
@@ -109,9 +110,17 @@ export function eventTimes(
       if (da === undefined) t = e.plan;
       else if (db === undefined) t = e.plan + da;
       else {
-        const [pa, pb] = [evs[a!]!.plan, evs[b!]!.plan];
-        const f = pb > pa ? Math.min(1, Math.max(0, (e.plan - pa) / (pb - pa))) : 1;
-        t = e.plan + da + f * (db - da);
+        // a growing delay is a wait at a station (crossing, connection, closed line ahead), not
+        // a slow run: the delay before up to the station before the report, the new one from
+        // its departure — no "overtaking" on the open line. A shrinking one (recovery margins)
+        // and a growth between neighbouring stations: spread over the stretch
+        const cut = 2 * Math.floor(b! / 2) - 1;
+        if (db > da && cut > a!) t = e.plan + (k < cut ? da : db);
+        else {
+          const [pa, pb] = [evs[a!]!.plan, evs[b!]!.plan];
+          const f = pb > pa ? Math.min(1, Math.max(0, (e.plan - pa) / (pb - pa))) : 1;
+          t = e.plan + da + f * (db - da);
+        }
       }
     }
     prev = Math.max(prev, t);

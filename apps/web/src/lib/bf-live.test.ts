@@ -230,6 +230,31 @@ describe("Bildfahrplan live overlay", () => {
     expect(t[4]).toBe(1084 + 8); // after the last report: its delay
   });
 
+  it("a growing delay is a wait at the station before the report, not a slow run", () => {
+    // 4129: Schladming dep 600 +0, Öblarn 620/620, Niederöblarn 625/625, Liezen arr 640 +4
+    const t = eventTimes([
+      undefined,
+      { plan: 600, rt: 600 },
+      { plan: 620 },
+      { plan: 620 },
+      { plan: 625 },
+      { plan: 625 },
+      { plan: 640, rt: 644 },
+      { plan: 642 },
+    ]);
+    // on time up to Niederöblarn's arrival, waits there, then runs at planned speed
+    expect(t).toEqual([undefined, 600, 620, 620, 625, 629, 644, 646]);
+    // shrinking delay: spread over the stretch
+    const u = eventTimes([
+      undefined,
+      { plan: 600, rt: 610 },
+      { plan: 620 },
+      { plan: 620 },
+      { plan: 640, rt: 646 },
+    ]);
+    expect(u[2]).toBe(628);
+  });
+
   it("trains known only from realtime aren't drawn across a parallel-line stretch", () => {
     // stations 0..4; the timetable's trains take a parallel line between 1 and 4
     const bypass: [number, number][] = [[1, 4]];

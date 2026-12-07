@@ -1225,14 +1225,14 @@ Solutions:
 
 1. **Match HAFAS trains against the whole GTFS train index**: a known train whose stops are not on the sheet is ignored; only trains unknown to the GTFS (WESTbahn, extra trains, renumbered) stay HAFAS-only. No extra requests. Fixes RJ 658.
 2. **Arrival boards at the major stations too** (≈ twice the board requests, once per window), and the last point of a run on the sheet is an arrival only. Fixes RJ 19966 (long dwell at the station) and the Salzburg end of WB 907.
-3. **Delay grows at stops, not on the open line**: after a reported time keep that delay until the next station's arrival; spread only a _decreasing_ delay (recovery margins) over the stretch. Client-only. Removes most fake overtakings.
+3. **Delay grows at stops, not on the open line**: keep the earlier delay up to the station before the later report and wait there; spread only a _decreasing_ delay (recovery margins) over the stretch. Client-only. Removes most fake overtakings.
 4. **Conflict-aware placement on single track**: a delay gained between two reports on single track (`Corridor.tracks`) goes to the crossing place (`blocks.places` / stations) where the opposing train's live path meets it — e.g. St. Martin am Grimming. Client-only, moderate.
 5. **Per-train trip details on demand** (HAFAS JourneyDetails, `client.trip`) for HAFAS-only trains and trains whose delay jumps between two majors: all stops with arrival/departure and cancellation, plus the polyline (proves the route taken, also diversions). Cache finished trains; ~20–100 requests per window.
 6. **Draw partial cancellations**: cancelled stretches thin dotted with ✕, no live line; the live path starts at the first running departure (no fake wait bar). Needs per-event cancellation (5, or the board entries).
 7. **WESTbahn planned data** from data.mobilitaetsverbuende.at #66/#70 (see above, licence terms): WESTbahn then a normal GTFS train with a planned path.
 8. **Server-side recorder** (see "Historical realtime"): radar polled continuously, every stop time of every train kept; complete past even when nobody had the page open.
 
-**Plan**: 1–3 first, then 5 + 6, then 4.
+**Plan**: 1–3 first (done 2026-12-07), then 5 + 6, then 4.
 
 ## Sources
 
