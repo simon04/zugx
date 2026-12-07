@@ -1,7 +1,7 @@
 export default {
   app: {
     tagline:
-      "Trains in Austria, Germany, Switzerland, Estonia, Latvia, Lithuania, Romania, Slovenia and Spain, fast. Departures, connections, train runs – live.",
+      "Trains in Austria, Germany, Switzerland, Italy, Estonia, Latvia, Lithuania, Romania, Slovenia and Spain, fast. Departures, connections, train runs – live.",
   },
   stations: {
     title: "Stations",
@@ -627,6 +627,8 @@ export default {
     coast: "Coastline of the network map",
     publicDomain: "public domain",
     chFields: "Switzerland: timetable field numbers (Bildfahrplan sheets)",
+    itLines:
+      "Italy: lines and the order of their stations (Bildfahrplan sheets), from the articles' route diagrams",
     roCorridors:
       "Romania: Bildfahrplan sheets defined by zugx; station positions also from ÖBB HAFAS and OpenStreetMap",
     basemap: "Base map (radar, train run)",

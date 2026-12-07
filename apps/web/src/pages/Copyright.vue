@@ -38,6 +38,12 @@ const GEOFABRIK: Record<string, string> = {
       </li>
       <li>{{ t("copyright.roCorridors") }}</li>
       <li>
+        {{ t("copyright.itLines") }}:
+        <a href="https://it.wikipedia.org/wiki/Categoria:Linee_ferroviarie_in_Italia"
+          >Wikipedia (it)</a
+        >, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
+      </li>
+      <li>
         {{ t("copyright.realtime") }}: <a href="https://fahrplan.oebb.at/">ÖBB HAFAS</a> ({{
           t("copyright.unofficial")
         }})

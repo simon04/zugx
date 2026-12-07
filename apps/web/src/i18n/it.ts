@@ -3,7 +3,7 @@ import type en from "./en.ts";
 export default {
   app: {
     tagline:
-      "Treni in Austria, Germania, Svizzera, Estonia, Lettonia, Lituania, Romania, Slovenia e Spagna, veloci. Partenze, collegamenti, percorsi dei treni – in tempo reale.",
+      "Treni in Austria, Germania, Svizzera, Italia, Estonia, Lettonia, Lituania, Romania, Slovenia e Spagna, veloci. Partenze, collegamenti, percorsi dei treni – in tempo reale.",
   },
   stations: {
     title: "Stazioni",
@@ -634,6 +634,8 @@ export default {
     coast: "Linea di costa della mappa della rete",
     publicDomain: "pubblico dominio",
     chFields: "Svizzera: numeri dei campi d'orario (fogli del grafico orario)",
+    itLines:
+      "Italia: linee e ordine delle stazioni (fogli del grafico orario), dai diagrammi di percorso delle voci",
     roCorridors:
       "Romania: fogli del grafico orario definiti da zugx; posizioni delle stazioni anche da ÖBB HAFAS e OpenStreetMap",
     basemap: "Mappa di base (radar, percorso del treno)",

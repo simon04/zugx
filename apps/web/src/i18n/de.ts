@@ -3,7 +3,7 @@ import type en from "./en.ts";
 export default {
   app: {
     tagline:
-      "Züge in Österreich, Deutschland, der Schweiz, Estland, Lettland, Litauen, Rumänien, Slowenien und Spanien, schnell. Abfahrten, Verbindungen, Zugläufe – live.",
+      "Züge in Österreich, Deutschland, der Schweiz, Italien, Estland, Lettland, Litauen, Rumänien, Slowenien und Spanien, schnell. Abfahrten, Verbindungen, Zugläufe – live.",
   },
   stations: {
     title: "Bahnhöfe",
@@ -633,6 +633,8 @@ export default {
     coast: "Küstenlinie der Infrastrukturnetzkarte",
     publicDomain: "gemeinfrei",
     chFields: "Schweiz: Fahrplanfeldnummern (Bildfahrplan-Blätter)",
+    itLines:
+      "Italien: Strecken und Reihenfolge ihrer Bahnhöfe (Bildfahrplan-Blätter), aus den Streckenbändern der Artikel",
     roCorridors:
       "Rumänien: Bildfahrplan-Blätter von zugx festgelegt; Bahnhofspositionen auch aus ÖBB HAFAS und OpenStreetMap",
     basemap: "Grundkarte (Radar, Zuglauf)",

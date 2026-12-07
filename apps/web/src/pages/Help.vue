@@ -11,9 +11,9 @@ const { locale } = useI18n();
       <h1>Hilfe</h1>
       <p>
         zugx zeigt Fahrplan- und Echtzeitdaten der Züge in Österreich, Deutschland, der Schweiz,
-        Estland, Lettland, Litauen, Rumänien, Slowenien und Spanien – schnell, kompakt und am Handy
-        wie am Desktop. Diese Seite erklärt alle Ansichten, die Bedienung und woher die Daten
-        stammen.
+        Italien, Estland, Lettland, Litauen, Rumänien, Slowenien und Spanien – schnell, kompakt und
+        am Handy wie am Desktop. Diese Seite erklärt alle Ansichten, die Bedienung und woher die
+        Daten stammen.
       </p>
       <nav aria-label="Inhalt" class="toc">
         <a href="#suche">Suche &amp; Verbindungen</a> · <a href="#abfahrten">Abfahrtstafel</a> ·
@@ -33,13 +33,13 @@ const { locale } = useI18n();
         Abfahrtstafel oder Abfahrtsplan, im Bildfahrplan die Echtzeit-Überlagerung, und in der
         Suche: mit Live aus werden Verbindungen ohne Server direkt im Browser aus dem ÖBB-Fahrplan
         berechnet (Bahn, die nächsten Tage, ohne Verspätungen). Die Wahl wird gemerkt. Die
-        <strong>Länderauswahl</strong> (AT/DE/CH/EE/LV/LT/RO/SI/ES) bestimmt, welches Landes Züge,
-        Bildfahrpläne, Strecken, Netzkarte und Bahnhöfe gezeigt werden; Suche und Verbindungen
+        <strong>Länderauswahl</strong> (AT/DE/CH/IT/EE/LV/LT/RO/SI/ES) bestimmt, welches Landes
+        Züge, Bildfahrpläne, Strecken, Netzkarte und Bahnhöfe gezeigt werden; Suche und Verbindungen
         umfassen alle Länder. Für Deutschland gibt es Echtzeit nur teilweise (vor allem Fernverkehr
         und Bayern), ebenso für die Schweiz (aus der ÖBB-Auskunft, nicht für alle Schweizer Züge);
-        für Estland, Lettland, Litauen, Rumänien, Slowenien und Spanien gibt es keine Echtzeit, dort
-        ist der Live-Schalter aus. Schnellzugriff (<kbd>⌘K</kbd>) und Roh-JSON (<kbd>d</kbd>) stehen
-        in der Fußzeile.
+        für Italien, Estland, Lettland, Litauen, Rumänien, Slowenien und Spanien gibt es keine
+        Echtzeit, dort ist der Live-Schalter aus. Schnellzugriff (<kbd>⌘K</kbd>) und Roh-JSON
+        (<kbd>d</kbd>) stehen in der Fußzeile.
       </p>
 
       <h2 id="suche">Suche &amp; Verbindungen</h2>
@@ -331,7 +331,14 @@ const { locale } = useI18n();
           <a href="https://data.gov.ro/pages/licence">OGL-ROU-1.0</a> (Ferotrafic: CC BY 4.0); von
           zugx nach GTFS umgewandelt, Bahnhofspositionen aus der ÖBB-Auskunft und OpenStreetMap;
           Bildfahrpläne nur für einige Hauptstrecken, von zugx festgelegt (eine offene Liste der
-          Fahrplantabellen gibt es nicht). Estland – Regionaal- ja Põllumajandusministeerium (<a
+          Fahrplantabellen gibt es nicht). Italien – Trenitalia und Italo über den nationalen
+          Zugangspunkt (<a href="https://www.cciss.it/nap/mmtis/public/catalog/Dataset">NAP CCISS</a
+          >), NeTEx, frei nutzbar mit Quellenangabe; von zugx nach GTFS umgewandelt; Bildfahrpläne
+          für die Strecken mit Streckenband in der italienischen Wikipedia (<a
+            href="https://it.wikipedia.org/wiki/Categoria:Linee_ferroviarie_in_Italia"
+            >Linee ferroviarie in Italia</a
+          >, CC BY-SA 4.0: Reihenfolge der Bahnhöfe). Estland – Regionaal- ja
+          Põllumajandusministeerium (<a
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
             >peatus.ee</a
           >), Elron, frei nutzbar; Zugnummern aus der ÖBB-Auskunft, die die Linien östlich von
@@ -384,8 +391,9 @@ const { locale } = useI18n();
       <h1>Pomoč</h1>
       <p>
         zugx prikazuje vozni red in podatke v realnem času za vlake v Avstriji, Nemčiji, Švici,
-        Estoniji, Latviji, Litvi, Romuniji, Sloveniji in Španiji – hitro, pregledno, na telefonu in
-        računalniku. Ta stran pojasnjuje vse poglede, kako jih uporabljati in od kod so podatki.
+        Italiji, Estoniji, Latviji, Litvi, Romuniji, Sloveniji in Španiji – hitro, pregledno, na
+        telefonu in računalniku. Ta stran pojasnjuje vse poglede, kako jih uporabljati in od kod so
+        podatki.
       </p>
       <nav aria-label="Vsebina" class="toc">
         <a href="#suche">Iskanje in povezave</a> · <a href="#abfahrten">Tabla odhodov</a> ·
@@ -405,13 +413,13 @@ const { locale } = useI18n();
         tabla odhodov ali plakat odhodov za postajo, prikaz v realnem času v grafikonu voznega reda
         in iskanje: pri izklopljenem načinu V živo se povezave izračunajo v brskalniku iz voznega
         reda (železnica, naslednji dnevi, brez zamud). Nastavitev se zapomni. Izbirnik
-        <strong>države</strong> (AT/DE/CH/EE/LV/LT/RO/SI/ES) določa, katere države vlaki, grafikoni
-        voznega reda, proge, zemljevid omrežja in postaje so prikazani; iskanje in povezave zajemajo
-        vse države. Za Nemčijo so podatki v realnem času le delni (predvsem daljinski vlaki in
-        Bavarska), prav tako za Švico (iz načrtovalnika ÖBB, ne za vse švicarske vlake); za
-        Estonijo, Latvijo, Litvo, Romunijo, Slovenijo in Španijo ni podatkov v realnem času, zato je
-        stikalo V živo tam izklopljeno. Hitri skok (<kbd>⌘K</kbd>) in surovi JSON (<kbd>d</kbd>) sta
-        v nogi strani.
+        <strong>države</strong> (AT/DE/CH/IT/EE/LV/LT/RO/SI/ES) določa, katere države vlaki,
+        grafikoni voznega reda, proge, zemljevid omrežja in postaje so prikazani; iskanje in
+        povezave zajemajo vse države. Za Nemčijo so podatki v realnem času le delni (predvsem
+        daljinski vlaki in Bavarska), prav tako za Švico (iz načrtovalnika ÖBB, ne za vse švicarske
+        vlake); za Italijo, Estonijo, Latvijo, Litvo, Romunijo, Slovenijo in Španijo ni podatkov v
+        realnem času, zato je stikalo V živo tam izklopljeno. Hitri skok (<kbd>⌘K</kbd>) in surovi
+        JSON (<kbd>d</kbd>) sta v nogi strani.
       </p>
 
       <h2 id="suche">Iskanje in povezave</h2>
@@ -690,7 +698,15 @@ const { locale } = useI18n();
           Softrans), <a href="https://data.gov.ro/pages/licence">OGL-ROU-1.0</a> (Ferotrafic: CC BY
           4.0); zugx ga pretvori v GTFS, položaji postaj iz načrtovalnika ÖBB in OpenStreetMap;
           grafikoni voznega reda le za nekaj glavnih prog, ki jih določi zugx (odprtega seznama
-          voznorednih tabel ni). Estonija – Regionaal- ja Põllumajandusministeerium (<a
+          voznorednih tabel ni). Italija – Trenitalia in Italo prek nacionalne dostopne točke (<a
+            href="https://www.cciss.it/nap/mmtis/public/catalog/Dataset"
+            >NAP CCISS</a
+          >), NeTEx, prosta uporaba z navedbo vira; zugx ga pretvori v GTFS; grafikoni voznega reda
+          za proge z diagramom v italijanski Wikipediji (<a
+            href="https://it.wikipedia.org/wiki/Categoria:Linee_ferroviarie_in_Italia"
+            >Linee ferroviarie in Italia</a
+          >, CC BY-SA 4.0: vrstni red postaj). Estonija – Regionaal- ja Põllumajandusministeerium
+          (<a
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
             >peatus.ee</a
           >), Elron, prosta uporaba; številke vlakov iz iskalnika ÖBB, ki ne pozna prog vzhodno od
@@ -738,9 +754,9 @@ const { locale } = useI18n();
       <h1>Ayuda</h1>
       <p>
         zugx muestra horarios y datos en tiempo real de los trenes en Austria, Alemania, Suiza,
-        Estonia, Letonia, Lituania, Rumanía, Eslovenia y España – rápido, compacto, en el móvil y en
-        el ordenador. Esta página explica todas las vistas, cómo usarlas y de dónde proceden los
-        datos.
+        Italia, Estonia, Letonia, Lituania, Rumanía, Eslovenia y España – rápido, compacto, en el
+        móvil y en el ordenador. Esta página explica todas las vistas, cómo usarlas y de dónde
+        proceden los datos.
       </p>
       <nav aria-label="Índice" class="toc">
         <a href="#suche">Búsqueda y conexiones</a> · <a href="#abfahrten">Panel de salidas</a> ·
@@ -761,13 +777,13 @@ const { locale } = useI18n();
         estación, la superposición en tiempo real en el gráfico de circulación y la búsqueda: con En
         directo desactivado, las conexiones se calculan en el navegador a partir del horario de ÖBB
         (tren, los próximos días, sin retrasos). La elección se recuerda. El selector de
-        <strong>país</strong> (AT/DE/CH/EE/LV/LT/RO/SI/ES) determina de qué país se muestran los
+        <strong>país</strong> (AT/DE/CH/IT/EE/LV/LT/RO/SI/ES) determina de qué país se muestran los
         trenes, gráficos de circulación, líneas, mapa de la red y estaciones; la búsqueda y las
         conexiones abarcan todos los países. Para Alemania, el tiempo real es solo parcial (sobre
         todo larga distancia y Baviera), igual que para Suiza (del planificador de ÖBB, no para
-        todos los trenes suizos); para Estonia, Letonia, Lituania, Rumanía, Eslovenia y España no
-        hay datos en tiempo real, por lo que allí En directo está desactivado. El salto rápido
-        (<kbd>⌘K</kbd>) y el JSON en bruto (<kbd>d</kbd>) están en el pie de página.
+        todos los trenes suizos); para Italia, Estonia, Letonia, Lituania, Rumanía, Eslovenia y
+        España no hay datos en tiempo real, por lo que allí En directo está desactivado. El salto
+        rápido (<kbd>⌘K</kbd>) y el JSON en bruto (<kbd>d</kbd>) están en el pie de página.
       </p>
 
       <h2 id="suche">Búsqueda y conexiones</h2>
@@ -1067,7 +1083,15 @@ const { locale } = useI18n();
           TFI, Softrans), <a href="https://data.gov.ro/pages/licence">OGL-ROU-1.0</a> (Ferotrafic:
           CC BY 4.0); convertido a GTFS por zugx, posiciones de las estaciones del planificador de
           ÖBB y de OpenStreetMap; gráficos de circulación solo para algunos corredores principales
-          definidos por zugx (no hay una lista abierta de cuadros horarios). Estonia – Regionaal- ja
+          definidos por zugx (no hay una lista abierta de cuadros horarios). Italia – Trenitalia e
+          Italo a través del punto de acceso nacional (<a
+            href="https://www.cciss.it/nap/mmtis/public/catalog/Dataset"
+            >NAP CCISS</a
+          >), NeTEx, uso libre citando la fuente; convertido a GTFS por zugx; gráficos de
+          circulación para las líneas con diagrama en la Wikipedia italiana (<a
+            href="https://it.wikipedia.org/wiki/Categoria:Linee_ferroviarie_in_Italia"
+            >Linee ferroviarie in Italia</a
+          >, CC BY-SA 4.0: orden de las estaciones). Estonia – Regionaal- ja
           Põllumajandusministeerium (<a
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
             >peatus.ee</a
@@ -1118,9 +1142,9 @@ const { locale } = useI18n();
     <template v-else>
       <h1>Help</h1>
       <p>
-        zugx shows timetable and realtime data of trains in Austria, Germany, Switzerland, Estonia,
-        Latvia, Lithuania, Romania, Slovenia and Spain – fast, compact, on phone and desktop. This
-        page explains all views, how to use them, and where the data comes from.
+        zugx shows timetable and realtime data of trains in Austria, Germany, Switzerland, Italy,
+        Estonia, Latvia, Lithuania, Romania, Slovenia and Spain – fast, compact, on phone and
+        desktop. This page explains all views, how to use them, and where the data comes from.
       </p>
       <nav aria-label="Contents" class="toc">
         <a href="#suche">Search &amp; journeys</a> · <a href="#abfahrten">Station board</a> ·
@@ -1140,10 +1164,10 @@ const { locale } = useI18n();
         where a page has both: live board or departure plan for a station, the realtime overlay in
         the graphic timetable, and the search: with Live off, journeys are computed in the browser
         from the ÖBB timetable (rail, the next days, no delays). It is remembered. The
-        <strong>country</strong> selector (AT/DE/CH/EE/LV/LT/RO/SI/ES) chooses whose trains, graphic
-        timetables, lines, network map and stations are shown; search and journeys cover all
+        <strong>country</strong> selector (AT/DE/CH/IT/EE/LV/LT/RO/SI/ES) chooses whose trains,
+        graphic timetables, lines, network map and stations are shown; search and journeys cover all
         countries. Germany has realtime only in part (mainly long-distance trains and Bavaria), and
-        so has Switzerland (from the ÖBB journey planner, not for all Swiss trains); Estonia,
+        so has Switzerland (from the ÖBB journey planner, not for all Swiss trains); Italy, Estonia,
         Latvia, Lithuania, Romania, Slovenia and Spain have no realtime data, so Live is off there.
         Quick jump (<kbd>⌘K</kbd>) and raw JSON (<kbd>d</kbd>) are in the footer.
       </p>
@@ -1416,7 +1440,14 @@ const { locale } = useI18n();
           TFI, Softrans), <a href="https://data.gov.ro/pages/licence">OGL-ROU-1.0</a> (Ferotrafic:
           CC BY 4.0); converted to GTFS by zugx, station positions from the ÖBB journey planner and
           OpenStreetMap; graphic timetables only for a few main corridors defined by zugx (no open
-          list of timetable tables exists). Estonia – Regionaal- ja Põllumajandusministeerium (<a
+          list of timetable tables exists). Italy – Trenitalia and Italo via the national access
+          point (<a href="https://www.cciss.it/nap/mmtis/public/catalog/Dataset">NAP CCISS</a>),
+          NeTEx, free reuse naming the source; converted to GTFS by zugx; graphic timetables for the
+          lines with a route diagram on Italian Wikipedia (<a
+            href="https://it.wikipedia.org/wiki/Categoria:Linee_ferroviarie_in_Italia"
+            >Linee ferroviarie in Italia</a
+          >, CC BY-SA 4.0: the order of the stations). Estonia – Regionaal- ja
+          Põllumajandusministeerium (<a
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
             >peatus.ee</a
           >), Elron, free to use; train numbers from the ÖBB journey planner, which lacks the lines

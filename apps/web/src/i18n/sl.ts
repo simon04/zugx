@@ -1,7 +1,7 @@
 export default {
   app: {
     tagline:
-      "Vlaki v Avstriji, Nemčiji, Švici, Estoniji, Latviji, Litvi, Romuniji, Sloveniji in Španiji, hitro. Odhodi, povezave, poteki vlakov – v živo.",
+      "Vlaki v Avstriji, Nemčiji, Švici, Italiji, Estoniji, Latviji, Litvi, Romuniji, Sloveniji in Španiji, hitro. Odhodi, povezave, poteki vlakov – v živo.",
   },
   stations: {
     title: "Postaje",
@@ -632,6 +632,7 @@ export default {
     coast: "Obala na zemljevidu omrežja",
     publicDomain: "javna domena",
     chFields: "Švica: številke voznorednih polj (listi grafikona)",
+    itLines: "Italija: proge in vrstni red postaj (listi grafikona), iz diagramov prog v člankih",
     roCorridors:
       "Romunija: liste grafikona je določil zugx; položaji postaj tudi iz ÖBB HAFAS in OpenStreetMap",
     basemap: "Osnovni zemljevid (radar, potek vlaka)",

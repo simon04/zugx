@@ -100,6 +100,7 @@ const CAT_COLORS: Record<string, string> = {
   ICN: "#26296b",
   EXP: "#26296b",
   RV: "#8448b8",
+  ITA: PRIVATE_LD,
   SFM: "#1659c9",
   MET: "#1659c9",
 };
