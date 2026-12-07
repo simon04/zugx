@@ -264,25 +264,12 @@ tables = [
     "830011251",
     "830011252",
   ] },
-  { nr = "bari-matera", name = "Bari – Matera", route = "Bari Centrale - Modugno (new) - Bitetto Palo del Colle - Grumo Appula - Marinella - Ferrandina-Scalo Matera - Pisticci", nonstop = [
-    "Modugno (new)",
-    "Ferrandina-Scalo Matera",
-  ], stations = [
-    "830011119",
-    "830011156",
-    "830011516",
-    "830011501",
-    "830011502",
-    "830012854",
-    "830011458",
-    "830011459",
-  ] },
   { nr = "bari-san-paolo", name = "Bari – San Paolo", route = "Cittadella - Bari Zona Industriale - Bari Centrale", stations = [
     "830002535",
     "830011156",
     "830011119",
   ] },
-  { nr = "bari-taranto", name = "Bari – Taranto", route = "Bari Centrale - Modugno (new) - Bitetto Palo del Colle - Grumo Appula - Gioia del Colle - Taranto", stations = [
+  { nr = "bari-taranto", name = "Bari – Taranto", route = "Bari Centrale - Gioia del Colle - Taranto", stations = [
     "830011119",
     "830011156",
     "830011516",
@@ -300,9 +287,8 @@ tables = [
     "830012059",
     "830011465",
   ] },
-  { nr = "battipaglia-potenza-metaponto", name = "Battipaglia – Potenza – Metaponto", route = "Battipaglia - Eboli - Buccino S.Gregorio Magno - Bella Muro - Potenza Centrale - Ferrandina-Scalo Matera - Pisticci - Metaponto", nonstop = [
+  { nr = "battipaglia-potenza-metaponto", name = "Battipaglia – Potenza – Metaponto", route = "Battipaglia - Eboli - Buccino S.Gregorio Magno - Bella Muro - Potenza Centrale - Ferrandina-Scalo Matera - Metaponto", nonstop = [
     "Battipaglia",
-    "Ferrandina-Scalo Matera",
   ], stations = [
     "830009823",
     "830009824",
@@ -410,7 +396,7 @@ tables = [
     "830001717",
     "830005014",
   ] },
-  { nr = "cagliari-golfo-aranci", name = "Cagliari – Golfo Aranci", route = "Cagliari - Decimomannu - S.Gavino - Oristano - Macomer - Ozieri Chilivani - Olbia Terranova - Marinella - Golfo Aranci", stations = [
+  { nr = "cagliari-golfo-aranci", name = "Cagliari – Golfo Aranci", route = "Cagliari - Decimomannu - S.Gavino - Oristano - Macomer - Ozieri Chilivani - Olbia Terranova - Golfo Aranci", stations = [
     "830012891",
     "830012810",
     "830012819",
@@ -643,11 +629,6 @@ tables = [
     "830009709",
     "830009814",
   ] },
-  { nr = "cosenza-catanzaro-lido", name = "Cosenza – Catanzaro Lido", route = "Catanzaro - Catanzaro Lido", stations = [
-    "830011956",
-    "830006414",
-    "830011833",
-  ] },
   { nr = "cosenza-sibari", name = "Cosenza – Sibari", route = "Sibari - Cosenza", stations = [
     "830011811",
     "830011904",
@@ -703,9 +684,8 @@ tables = [
     "830002055",
     "830002430",
   ] },
-  { nr = "del-frejus", name = "Ferrovia del Frejus", route = "Torino Porta Nuova - Bussoleno - Salbertrand - Oulx Cesana Claviere Sestriere - Bardonecchia - Modane", nonstop = [
+  { nr = "del-frejus", name = "Ferrovia del Frejus", route = "Torino Porta Nuova - Bussoleno - Salbertrand - Oulx Cesana Claviere Sestriere - Modane", nonstop = [
     "Salbertrand",
-    "Bardonecchia",
   ], stations = [
     "830000219",
     "830000059",
@@ -743,7 +723,8 @@ tables = [
     "830002114",
     "830002115",
   ] },
-  { nr = "domodossola-milano", name = "Domodossola – Milano", route = "Milano Centrale - Gallarate - Sesto Calende - Arona - CUZZAGO (Domo-Novara) - Premosello Chiovenda - Vogogna Ossola - Domodossola", nonstop = [
+  { nr = "domodossola-milano", name = "Domodossola – Milano", route = "Milano Centrale - Milano Porta Garibaldi - Gallarate - Sesto Calende - Arona - CUZZAGO (Domo-Novara) - Premosello Chiovenda - Vogogna Ossola - Domodossola", nonstop = [
+    "Milano Centrale",
     "CUZZAGO (Domo-Novara)",
     "Premosello Chiovenda",
     "Vogogna Ossola",
@@ -880,7 +861,7 @@ tables = [
     "830006405",
     "830006404",
   ] },
-  { nr = "firenze-roma", name = "Firenze – Roma", route = "Firenze Castello - Firenze Rifredi - Firenze Campo Marte - Firenze Rovezzano - Pontassieve - Montevarchi Terranuova - Arezzo - Terontola Cortona - Chiusi-Chianciano Terme - Orvieto - Attigliano - Orte - Gallese in Teverina - Civita Castellana - Collevecchio - Stimigliano - Gavignano - Poggio Mirteto - Fara Sabina - Piana Bella Montelibretti - Monterotondo - Sette Bagni - Fidene - Nuovo Salario - Roma Tiburtina - Roma Tuscolana - Roma Termini", nonstop = [
+  { nr = "firenze-roma", name = "Firenze – Roma", route = "Firenze Castello - Firenze Rifredi - Firenze Campo Marte - Firenze Rovezzano - Pontassieve - Montevarchi Terranuova - Arezzo - Terontola Cortona - Chiusi-Chianciano Terme - Orvieto - Attigliano - Orte - Gallese in Teverina - Civita Castellana - Collevecchio - Stimigliano - Gavignano - Poggio Mirteto - Fara Sabina - Piana Bella Montelibretti - Monterotondo - Sette Bagni - Fidene - Nuovo Salario - Roma Nomentana Ll - Roma Tiburtina - Roma Tuscolana - Roma Termini", nonstop = [
     "Firenze Castello",
     "Firenze Campo Marte",
     "Attigliano",
@@ -895,6 +876,7 @@ tables = [
     "Piana Bella Montelibretti",
     "Monterotondo",
     "Sette Bagni",
+    "Roma Nomentana Ll",
     "Roma Tuscolana",
   ], stations = [
     "830006419",
@@ -945,7 +927,7 @@ tables = [
     "830008408",
     "830008409",
   ] },
-  { nr = "foggia-potenza", name = "Foggia – Potenza", route = "Foggia - Melfi - Pietragalla - Avigliano Lucania - Potenza Macchia Romana - Potenza Superiore - Potenza Centrale", nonstop = [
+  { nr = "foggia-potenza", name = "Foggia – Potenza", route = "Foggia - Pietragalla - Avigliano Lucania - Potenza Macchia Romana - Potenza Superiore - Potenza Centrale", nonstop = [
     "Pietragalla",
     "Potenza Macchia Romana",
   ], stations = [
@@ -1116,7 +1098,7 @@ tables = [
     "830011868",
     "830011781",
   ] },
-  { nr = "lamezia-terme-catanzaro-lido", name = "Lamezia Terme – Catanzaro Lido", route = "Lamezia Terme Centrale - Catanzaro - Catanzaro Lido", stations = [
+  { nr = "lamezia-terme-catanzaro-lido", name = "Lamezia Terme – Catanzaro Lido", route = "Lamezia Terme Centrale - Catanzaro Lido", stations = [
     "830011749",
     "830011950",
     "830011951",
@@ -1327,10 +1309,9 @@ tables = [
   { nr = "montebelluna-camposampiero", name = "Montebelluna – Camposampiero", route = "Montebelluna - Castelfranco Veneto - Camposampiero", nonstop = [
     "Castelfranco Veneto",
   ], stations = ["830002570", "830002575", "830002537", "830002525"] },
-  { nr = "napoli-battipaglia", name = "Napoli – Battipaglia", route = "Napoli Piazza Garibaldi - Napoli S.Giovanni Barra - Pietrarsa - Portici-Ercolano - Torre del Greco - Torre Annunziata Citta' - Torre Annunziata Centrale - Scafati - Nocera Inferiore - Salerno - Battipaglia", nonstop = [
+  { nr = "napoli-battipaglia", name = "Napoli – Battipaglia", route = "Napoli Piazza Garibaldi - Napoli S.Giovanni Barra - Pietrarsa - Portici-Ercolano - Torre Annunziata Citta' - Torre Annunziata Centrale - Nocera Inferiore - Salerno - Battipaglia", nonstop = [
     "Napoli S.Giovanni Barra",
     "Pietrarsa",
-    "Portici-Ercolano",
     "Torre Annunziata Citta'",
   ], stations = [
     "830009109",
@@ -1368,15 +1349,6 @@ tables = [
     "830009311",
     "830009316",
     "830011100",
-  ] },
-  { nr = "napoli-nola-baiano", name = "Napoli – Nola – Baiano", route = "Napoli Centrale - Casalnuovo(new) - Nola", stations = [
-    "830009218",
-    "830009043",
-    "830009700",
-  ] },
-  { nr = "napoli-ottaviano-sarno", name = "Napoli – Ottaviano – Sarno", route = "Napoli Centrale - Sarno", stations = [
-    "830009218",
-    "830009702",
   ] },
   { nr = "novara-alessandria", name = "Novara – Alessandria", route = "Novara - Mortara - Torreberetti - Valenza - Alessandria", stations = [
     "830000248",
@@ -1511,7 +1483,7 @@ tables = [
     "830012338",
     "830012332",
   ] },
-  { nr = "palermo-messina", name = "Palermo – Messina", route = "Palermo Centrale - Palermo Brancaccio - Palermo Roccella - Ficarazzi - Bagheria - S.Flavia - Casteldaccia - Altavilla Milicia - S.Nicola Tonnara - Trabia - Termini Imerese - Cefalu' - S.Agata di Militello - S.Giorgio - Patti-S.Piero Patti - Messina Centrale", nonstop = [
+  { nr = "palermo-messina", name = "Palermo – Messina", route = "Palermo Centrale - Palermo Brancaccio - Palermo Roccella - Ficarazzi - Bagheria - S.Flavia - Casteldaccia - Altavilla Milicia - S.Nicola Tonnara - Trabia - Termini Imerese - Cefalu' - S.Agata di Militello - Patti-S.Piero Patti - Messina Centrale", nonstop = [
     "Palermo Brancaccio",
     "Palermo Roccella",
     "Ficarazzi",
@@ -1521,7 +1493,6 @@ tables = [
     "Altavilla Milicia",
     "S.Nicola Tonnara",
     "Trabia",
-    "S.Giorgio",
   ], stations = [
     "830012002",
     "830012055",
@@ -1563,7 +1534,7 @@ tables = [
     "830012050",
     "830012301",
   ] },
-  { nr = "palermo-trapani", name = "Palermo – Trapani", route = "Palermo Centrale - Palermo Guadagna - Palermo Vespri - Palermo Palazzo Reale-Orleans - Palermo Notarbartolo - Palermo Francia - Palermo La Malfa - Palermo Cardillo-Zen - Palermo Tommaso Natale - Palermo Sferracavallo - Isola delle Femmine - Capaci - Carini Torre Ciachea - Carini - Piraineto - Orsa - Palermo Aeroporto - Alcamo Diramazione", nonstop = [
+  { nr = "palermo-trapani", name = "Palermo – Trapani", route = "Palermo Centrale - Palermo Guadagna - Palermo Vespri - Palermo Palazzo Reale-Orleans - Palermo Notarbartolo - Palermo Francia - Palermo La Malfa - Palermo Cardillo-Zen - Palermo Tommaso Natale - Palermo Sferracavallo - Isola delle Femmine - Capaci - Carini Torre Ciachea - Carini - Piraineto - Alcamo Diramazione", nonstop = [
     "Palermo Guadagna",
     "Palermo Vespri",
     "Palermo La Malfa",
@@ -1574,8 +1545,6 @@ tables = [
     "Capaci",
     "Carini Torre Ciachea",
     "Carini",
-    "Piraineto",
-    "Orsa",
   ], stations = [
     "830012002",
     "830012055",
@@ -1658,36 +1627,15 @@ tables = [
     "830009109",
     "830009110",
   ] },
-  { nr = "passante-ferroviario-di-palermo", name = "Passante ferroviario di Palermo", route = "Palermo Roccella - Palermo Brancaccio - Palermo Centrale - Palermo Vespri - Palermo Palazzo Reale-Orleans - Palermo Politeama PES - Palermo Porto - Palermo Giachery - Palermo Fiera - Palermo Francia - Palermo La Malfa - Palermo Cardillo-Zen - Palermo Tommaso Natale - Palermo Sferracavallo - Isola delle Femmine - Capaci - Carini Torre Ciachea - Carini - Piraineto - Orsa - Palermo Aeroporto", nonstop = [
-    "Palermo Roccella",
-    "Palermo Centrale",
-    "Palermo Vespri",
-    "Palermo Palazzo Reale-Orleans",
-    "Palermo Politeama PES",
-    "Palermo Porto",
-    "Palermo La Malfa",
-    "Palermo Cardillo-Zen",
-    "Palermo Tommaso Natale",
-    "Palermo Sferracavallo",
-    "Isola delle Femmine",
-    "Capaci",
-    "Carini Torre Ciachea",
-    "Carini",
-    "Piraineto",
-    "Orsa",
-  ], stations = [
-    "830012032",
-    "830012055",
-    "830012144",
+  { nr = "passante-ferroviario-di-palermo", name = "Passante ferroviario di Palermo", route = "Palermo Centrale - Palermo Guadagna - Palermo Vespri - Palermo Palazzo Reale-Orleans - Palermo Lolli - Palermo Notarbartolo - Palermo Francia - Palermo S.Lorenzo - Palermo La Malfa - Palermo Cardillo-Zen - Palermo Tommaso Natale - Palermo Sferracavallo - Isola delle Femmine - Capaci - Carini Torre Ciachea - Carini - Piraineto - Orsa - Palermo Aeroporto", stations = [
     "830012002",
+    "830012144",
     "830012135",
     "830012130",
-    "830012077",
-    "830012076",
-    "830012138",
-    "830012137",
+    "830012143",
+    "830012134",
     "830012140",
-    "830002016",
+    "830012132",
     "830012069",
     "830012139",
     "830012131",
@@ -1746,7 +1694,7 @@ tables = [
     "830006004",
     "830006000",
   ] },
-  { nr = "porrettana", name = "Porrettana", route = "Bologna C.Le - Porretta Terme - Pistoia", stations = [
+  { nr = "porrettana", name = "Porrettana", route = "Bologna C.Le - Pistoia", stations = [
     "830005043",
     "830005110",
     "830005111",
@@ -1875,13 +1823,12 @@ tables = [
     "830008306",
     "830008304",
   ] },
-  { nr = "roma-cassino-napoli", name = "Roma – Cassino – Napoli", route = "Roma Termini - Capannelle - Ciampino - Colleferro-Segni-Paliano - Sgurgola - Morolo - Frosinone - Roccasecca - Cassino - Rocca d'Evandro - Vairano - Pignataro Maggiore - Capua - Caserta - Maddaloni Inferiore - Cancello - NA Afragola PES - Casalnuovo(new) - Napoli Gianturco - Napoli Piazza Garibaldi", nonstop = [
+  { nr = "roma-cassino-napoli", name = "Roma – Cassino – Napoli", route = "Roma Termini - Capannelle - Ciampino - Colleferro-Segni-Paliano - Sgurgola - Morolo - Frosinone - Roccasecca - Cassino - Rocca d'Evandro - Vairano - Pignataro Maggiore - Capua - Caserta - Maddaloni Inferiore - Cancello - NA Afragola PES - Napoli Gianturco - Napoli Piazza Garibaldi", nonstop = [
     "Capannelle",
     "Sgurgola",
     "Pignataro Maggiore",
     "Caserta",
     "Maddaloni Inferiore",
-    "NA Afragola PES",
   ], stations = [
     "830008409",
     "830008672",
@@ -2002,7 +1949,8 @@ tables = [
     "830009988",
     "830009218",
   ] },
-  { nr = "roma-sulmona-pescara", name = "Roma – Sulmona – Pescara", route = "Roma Termini - Roma Prenestina - Serenissima - Tivoli Terme - Guidonia Montecelio - Tivoli - Valle dell'Aniene-Mandela-Sambuci - Carsoli - Avezzano - Sulmona - Pescara Porta Nuova - Pescara", nonstop = [
+  { nr = "roma-sulmona-pescara", name = "Roma – Sulmona – Pescara", route = "Roma Termini - Roma Tiburtina - Roma Prenestina - Serenissima - Tivoli Terme - Guidonia Montecelio - Tivoli - Valle dell'Aniene-Mandela-Sambuci - Carsoli - Avezzano - Sulmona - Pescara Porta Nuova - Pescara", nonstop = [
+    "Roma Tiburtina",
     "Roma Prenestina",
     "Tivoli Terme",
     "Pescara Porta Nuova",
@@ -2144,10 +2092,6 @@ tables = [
   { nr = "santo-stefano-di-magra-sarzana", name = "Santo Stefano di Magra – Sarzana", route = "S.Stefano di Magra - Sarzana", stations = [
     "830006170",
     "830006007",
-  ] },
-  { nr = "sassari-alghero", name = "Sassari – Alghero", route = "Sassari - S.Giorgio", stations = [
-    "830012807",
-    "830012034",
   ] },
   { nr = "savigliano-saluzzo-cuneo", name = "Savigliano – Saluzzo – Cuneo", route = "Savigliano - Cuneo", stations = [
     "830000604",
@@ -2450,7 +2394,7 @@ tables = [
     "830004700",
     "830004702",
   ] },
-  { nr = "torino-milano", name = "Torino – Milano", route = "Torino Lingotto - Torino Porta Susa - Torino Reb.Foss. - Torino Stura - Settimo - Chivasso - Bianze' - Santhia' - Vercelli - Novara - Milano Centrale", nonstop = [
+  { nr = "torino-milano", name = "Torino – Milano", route = "Torino Lingotto - Torino Porta Susa - Torino Reb.Foss. - Torino Stura - Settimo - Chivasso - Bianze' - Santhia' - Vercelli - Novara - Milano Porta Garibaldi - Milano Centrale", nonstop = [
     "Torino Porta Susa",
     "Torino Reb.Foss.",
     "Torino Stura",
