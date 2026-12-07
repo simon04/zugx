@@ -62,6 +62,21 @@ COUNTRY=ro vp run stations:abbr && COUNTRY=ro vp run netz:build && COUNTRY=ro vp
 vp run route:build
 ```
 
+Estonia, Latvia, Lithuania: rail GTFS without train categories (Latvia, Lithuania) or numbers (Estonia; Lithuania's are the route's, shared by several trains). `gtfs:hafas-numbers` matches each trip to the HAFAS train leaving its first stop at the same minute (±5 with the same destination) on a day it runs, and writes "CAT NR" into the feed directory's `trips.txt` (cached in `.cache/<cc>-hafas-numbers.json`). It rewrites the feed, so start from a fresh copy each time. Unmatched trips that still run keep a per-country fallback (`hafasNumbers.fallback`: Latvia the trip id, Lithuania the route number if no matched train has it, Estonia a made-up "R 31-0934" from line and first departure, as HAFAS lacks Elron's lines east of Tallinn). The sheets are hand-made (`packages/netz/countries/{ee,lv,lt}.toml`):
+
+```sh
+rm -rf .cache/ee-rail && unzip <elron.zip> -d .cache/ee-rail -x route_attributes.txt calendar_attributes.txt directions.txt
+rm -rf .cache/lv-rail && unzip <vivi GTFS.zip> -d .cache/lv-rail
+rm -rf .cache/lt-rail && vp run gtfs:rail -- <gtfs_all.zip> .cache/lt-rail
+for c in ee lv lt; do
+  COUNTRY=$c vp run gtfs:hafas-numbers && COUNTRY=$c vp run db:build && COUNTRY=$c vp run stations:build
+  COUNTRY=$c vp run trains:build && COUNTRY=$c vp run departures:build && COUNTRY=$c vp run lines:build
+  COUNTRY=$c vp run vzg:extract && COUNTRY=$c vp run vzg:build && COUNTRY=$c vp run vzg:boundaries && COUNTRY=$c vp run vzg:platforms
+  COUNTRY=$c vp run stations:abbr && COUNTRY=$c vp run netz:build && COUNTRY=$c vp run route:export
+done
+vp run route:build
+```
+
 The diagram shows the Austrian pipeline; the others are the same.
 
 ```mermaid
