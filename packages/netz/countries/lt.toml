@@ -1,0 +1,126 @@
+# Bildfahrplan sheets (corridors) of Lithuania (LTG Link) along the main lines. No open list of
+# the timetable tables exists, so these are hand-made. Anchors: the feed's stop ids ("90_<name>")
+# in corridor order; the stations between them come from the trains (see CorridorDef in
+# src/corridors.ts).
+
+[[corridors]]
+id = "lt-kaunas"
+name = "Vilnius – Kaišiadorys – Kaunas"
+anchors = [
+  "90_Vilnius", # Vilnius
+  "90_Lentvaris", # Lentvaris
+  "90_Kaišiadorys", # Kaišiadorys
+  "90_Palemonas", # Palemonas
+  "90_Kaunas", # Kaunas
+]
+
+[[corridors]]
+id = "lt-klaipeda"
+name = "Kaišiadorys – Radviliškis – Šiauliai – Telšiai – Klaipėda"
+anchors = [
+  "90_Kaišiadorys", # Kaišiadorys
+  "90_Radviliškis", # Radviliškis
+  "90_Šiauliai", # Šiauliai
+  "90_Telšiai", # Telšiai
+  "90_Plungė", # Plungė
+  "90_Kretinga", # Kretinga
+  "90_Klaipėda", # Klaipėda
+]
+
+[[corridors]]
+id = "lt-kedainiai"
+name = "Kaunas – Jonava – Kėdainiai – Radviliškis"
+anchors = [
+  "90_Kaunas", # Kaunas
+  "90_Jonava", # Jonava
+  "90_Kėdainiai", # Kėdainiai
+  "90_Radviliškis", # Radviliškis
+]
+
+[[corridors]]
+id = "lt-kybartai"
+name = "Kaunas – Kazlų Rūda – Kybartai"
+anchors = [
+  "90_Kaunas", # Kaunas
+  "90_Kazlų_Rūda", # Kazlų Rūda
+  "90_Kybartai", # Kybartai
+]
+
+[[corridors]]
+id = "lt-mockava"
+name = "Kazlų Rūda – Marijampolė – Mockava"
+anchors = [
+  "90_Kazlų_Rūda", # Kazlų Rūda
+  "90_Marijampolė", # Marijampolė
+  "90_Mockava", # Mockava
+]
+
+[[corridors]]
+id = "lt-marcinkonys"
+name = "Vilnius – Varėna – Marcinkonys"
+anchors = [
+  "90_Vilnius", # Vilnius
+  "90_Varėna", # Varėna
+  "90_Marcinkonys", # Marcinkonys
+]
+
+[[corridors]]
+id = "lt-turmantas"
+name = "Vilnius – Švenčionėliai – Ignalina – Turmantas"
+anchors = [
+  "90_Vilnius", # Vilnius
+  "90_Naujoji_Vilnia", # Naujoji Vilnia
+  "90_Švenčionėliai", # Švenčionėliai
+  "90_Ignalina", # Ignalina
+  "90_Turmantas", # Turmantas
+]
+
+[[corridors]]
+id = "lt-trakai"
+name = "Vilnius – Lentvaris – Trakai"
+anchors = [
+  "90_Vilnius", # Vilnius
+  "90_Lentvaris", # Lentvaris
+  "90_Trakai", # Trakai
+]
+
+[[corridors]]
+id = "lt-oro-uostas"
+name = "Vilnius – Oro uostas"
+anchors = [
+  "90_Vilnius", # Vilnius
+  "90_Oro_uostas", # Oro uostas
+]
+
+[[corridors]]
+id = "lt-mazeikiai"
+name = "Šiauliai – Mažeikiai"
+anchors = [
+  "90_Šiauliai", # Šiauliai
+  "90_Mažeikiai", # Mažeikiai
+]
+
+[[corridors]]
+id = "lt-panevezys"
+name = "Radviliškis – Panevėžys"
+anchors = [
+  "90_Radviliškis", # Radviliškis
+  "90_Panevėžys", # Panevėžys
+]
+
+[[corridors]]
+id = "lt-riga"
+name = "Šiauliai – Joniškis – Rīga"
+anchors = [
+  "90_Šiauliai", # Šiauliai
+  "90_Joniškis", # Joniškis
+  "90_Ryga", # Rīgas Centrālā stacija
+]
+
+[[corridors]]
+id = "lt-silute"
+name = "Kretinga – Šilutė"
+anchors = [
+  "90_Kretinga", # Kretinga
+  "90_Šilutė", # Šilutė
+]

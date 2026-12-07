@@ -1,0 +1,76 @@
+# Bildfahrplan sheets (corridors) of Estonia (Elron) along the main lines. No open list of the
+# timetable tables exists, so these are hand-made. Anchors: station groups in corridor order —
+# "P<stop id>", the parent the ee fixups (packages/gtfs/countries.toml) give the stops of a name;
+# the stations between them come from the trains (see CorridorDef in src/corridors.ts).
+
+[[corridors]]
+id = "ee-tartu"
+name = "Tallinn – Tapa – Tartu"
+anchors = [
+  "P10137", # Tallinn
+  "P10832", # Aegviidu
+  "P34046", # Tapa
+  "P34043", # Jõgeva
+  "P34112", # Tartu
+]
+
+[[corridors]]
+id = "ee-narva"
+name = "Tapa – Rakvere – Jõhvi – Narva"
+anchors = [
+  "P34046", # Tapa
+  "P34045", # Rakvere
+  "P34044", # Jõhvi
+  "P34048", # Narva
+]
+
+[[corridors]]
+id = "ee-valga"
+name = "Tartu – Elva – Valga"
+anchors = [
+  "P34112", # Tartu
+  "P34111", # Elva
+  "P34120", # Valga
+]
+
+[[corridors]]
+id = "ee-koidula"
+name = "Tartu – Põlva – Koidula"
+anchors = [
+  "P34112", # Tartu
+  "P34066", # Põlva
+  "P34062", # Orava
+  "P34117", # Koidula
+]
+
+[[corridors]]
+id = "ee-paldiski"
+name = "Tallinn – Keila – Paldiski / Kloogaranna"
+anchors = [
+  "P10137", # Tallinn
+  "P10741", # Pääsküla
+  "P10756", # Keila
+  "P10767", # Klooga
+  "P10789", # Paldiski
+]
+
+[[corridors]]
+id = "ee-turba"
+name = "Keila – Riisipere – Turba"
+anchors = [
+  "P10756", # Keila
+  "P12305", # Riisipere
+  "P147372", # Turba
+]
+
+[[corridors]]
+id = "ee-viljandi"
+name = "Tallinn – Rapla – Türi – Viljandi"
+anchors = [
+  "P10137", # Tallinn
+  "P10877", # Ülemiste
+  "P34051", # Rapla
+  "P34030", # Lelle
+  "P34050", # Türi
+  "P34082", # Viljandi
+]

@@ -1,0 +1,78 @@
+# Bildfahrplan sheets (corridors) of Latvia (Vivi) along the main lines. No open list of the
+# timetable tables exists, so these are hand-made. Anchors: the feed's stop ids in corridor order;
+# the stations between them come from the trains (see CorridorDef in src/corridors.ts).
+
+[[corridors]]
+id = "lv-daugavpils"
+name = "Rīga – Ogre – Aizkraukle – Krustpils – Daugavpils"
+anchors = [
+  "1", # Rīga
+  "339", # Ogre
+  "298", # Lielvārde
+  "203", # Aizkraukle
+  "273", # Krustpils
+  "243", # Daugavpils
+]
+
+[[corridors]]
+id = "lv-zilupe"
+name = "Krustpils – Rēzekne II – Zilupe"
+anchors = [
+  "273", # Krustpils
+  "372", # Rēzekne II
+  "446", # Zilupe
+]
+
+[[corridors]]
+id = "lv-valga"
+name = "Rīga – Sigulda – Cēsis – Valmiera – Valga"
+anchors = [
+  "1", # Rīga
+  "408", # Sigulda
+  "233", # Cēsis
+  "432", # Valmiera
+  "312", # Lugaži
+  "460", # Valga
+]
+
+[[corridors]]
+id = "lv-tukums"
+name = "Rīga – Torņakalns – Dubulti – Sloka – Tukums"
+anchors = [
+  "1", # Rīga
+  "386", # Torņakalns
+  "252", # Dubulti
+  "394", # Sloka
+  "286", # Ķemeri
+  "397", # Tukums II
+]
+
+[[corridors]]
+id = "lv-jelgava"
+name = "Rīga – Jelgava – Liepāja"
+anchors = [
+  "1", # Rīga
+  "386", # Torņakalns
+  "349", # Jelgava
+  "300", # Liepāja
+]
+
+[[corridors]]
+id = "lv-skulte"
+name = "Rīga – Zemitāni – Saulkrasti – Skulte"
+anchors = [
+  "1", # Rīga
+  "400", # Zemitāni
+  "230", # Carnikava
+  "398", # Saulkrasti
+  "399", # Skulte
+]
+
+[[corridors]]
+id = "lv-gulbene"
+name = "Rīga – Madona – Gulbene"
+anchors = [
+  "1", # Rīga
+  "315", # Madona
+  "291", # Gulbene
+]
