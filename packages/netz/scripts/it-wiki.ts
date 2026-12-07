@@ -1,0 +1,290 @@
+/**
+ * Italy's Bildfahrplan sheets from the route diagrams of Italian Wikipedia's railway line articles
+ * ("Linee ferroviarie in Italia": a local folder of wikitext, one `<Article>.mw` per article, not
+ * committed) → packages/netz/kbs/it-index.toml (one table per line: its stations as the route),
+ * which packages/netz/scripts/kbs.ts turns into sheets like the German and Swiss tables.
+ *
+ *   COUNTRY=it vpx packages/netz/scripts/it-wiki.ts <wiki folder> [.cache/italy-YYMMDD.osm.pbf]
+ *
+ * A diagram ({{Diagramma_fer|percorso = …}}) is a list of {{Percorso_fer<N>|icon1|…|iconN|km|
+ * name|notes}} rows (BS icons, as on Commons). A row is an open station where an icon is a
+ * station or halt (BHF, HST, KBHF…) that is not closed ("ex…", "e…") or a tramway's ("u…"); its
+ * name is the link "[[Stazione di Verona Porta Nuova|Verona Porta Nuova]]". Each station is
+ * resolved to a stop of the timetable (.cache/zugx-it.sqlite) by name, else via the OSM station
+ * node whose `wikipedia` tag is that article (its position → the nearest stop within 400 m).
+ * The route lists the line's ends, its stations in bold (main stations) and the junctions (in
+ * several articles), by the stops' own names, so kbs.ts finds them exactly; the stations between
+ * them come from the trains (netz build). Lines with fewer than two served stations (closed,
+ * tramways, freight) are left out. Facts only (station order); source: it.wikipedia.org (CC BY-SA
+ * 4.0), named in the index.
+ */
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { openZugxDb, rows } from "@zugx/db/query";
+import { currentCountry, osmPbf } from "@zugx/gtfs/country";
+import { writeToml } from "@zugx/toml";
+import { readPbf } from "../../vzg/src/pbf.ts";
+
+const [wikiDir, pbfArg] = process.argv.slice(2).filter((a) => a !== "--");
+if (!wikiDir) {
+  console.error("usage: COUNTRY=it vpx packages/netz/scripts/it-wiki.ts <wiki folder> [pbf]");
+  process.exit(1);
+}
+const OUT = join(import.meta.dirname, "..", "kbs", "it-index.toml");
+
+// ---- wikitext: the diagram rows
+/** the parameters of a template call starting at `i` ("{{"), split at top-level "|"; end index */
+function templateAt(s: string, i: number): { parts: string[]; end: number } {
+  const parts: string[] = [];
+  let cur = "";
+  let depth = 0;
+  let j = i + 2;
+  for (; j < s.length; j++) {
+    const two = s.slice(j, j + 2);
+    if (two === "{{" || two === "[[") {
+      depth++;
+      cur += two;
+      j++;
+    } else if ((two === "}}" || two === "]]") && depth > 0) {
+      depth--;
+      cur += two;
+      j++;
+    } else if (two === "}}") {
+      parts.push(cur);
+      return { parts, end: j + 2 };
+    } else if (s[j] === "|" && depth === 0) {
+      parts.push(cur);
+      cur = "";
+    } else cur += s[j];
+  }
+  parts.push(cur);
+  return { parts, end: j };
+}
+
+/** an open station or halt among the icons (not closed, not a tramway's) */
+const STATION = /^(?:[vdthlSk]|\(?)*(?:K?BHF|HST|SBHF|SHST|LBHF|LHST|BHFSPL)/;
+/** an icon (or its parts: "vSTR-HST" two tracks, one with a halt; "BHF!~…" stacked) */
+const isStation = (icon: string) =>
+  icon
+    .split(/\s*!~\s*|-/)
+    .some((x) => STATION.test(x.trim()) && !/^(u|ex|e(?!x)|x)/.test(x.trim()));
+
+interface WikiStation {
+  /** the link target: the station's article ("Stazione di Verona Porta Nuova"), if linked */
+  article?: string;
+  name: string;
+  bold: boolean;
+}
+
+/** a closed station or halt (to tell closed lines: most of their stations are) */
+const CLOSED = /^(?:[vdthlSk])*(?:ex|e)(?:K?BHF|HST|LHST|LBHF)/;
+const isClosed = (icon: string) => icon.split(/\s*!~\s*|-/).some((x) => CLOSED.test(x.trim()));
+
+function diagram(text: string): WikiStation[] & { closed?: number } {
+  const out: WikiStation[] & { closed?: number } = [];
+  out.closed = 0;
+  const re = /\{\{\s*Percorso[_ ]fer(\d*)\s*\|/g;
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    const { parts, end } = templateAt(text, m.index);
+    re.lastIndex = end;
+    const n = Number(m[1] || 1);
+    const pos = parts.slice(1).filter((p) => !/^\s*[A-Za-z]\d*=/.test(p));
+    // the icons and their overlays ("O2=BHF")
+    const icons = [
+      ...pos.slice(0, n),
+      ...parts.flatMap((p) => /^\s*O\d+=(.*)$/s.exec(p)?.[1] ?? []),
+    ];
+    if (!icons.some(isStation)) {
+      if (icons.some(isClosed)) out.closed!++;
+      continue;
+    }
+    const label = pos[n + 1] ?? "";
+    if (/^\s*''(?!')/.test(label)) continue; // italics: closed or former
+    const link = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/.exec(label);
+    const name = (link?.[2] ?? link?.[1] ?? label)
+      .replace(/'''?|<[^>]+>|\{\{[^}]*\}\}/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!name || /^(per|bivio|pm|posto)\b/i.test(name)) continue;
+    out.push({
+      article: link?.[1]
+        ?.trim()
+        .replace(/_/g, " ")
+        .replace(/^\p{Ll}/u, (c) => c.toUpperCase()),
+      name,
+      bold: label.includes("'''"),
+    });
+  }
+  return out;
+}
+
+const articles = readdirSync(wikiDir)
+  .filter((f) => f.endsWith(".mw") && !f.startsWith("Categoria:"))
+  .map((f) => ({
+    // file names on macOS are decomposed (NFD): "velocità" as "velocita" + accent
+    title: f.slice(0, -3).replace(/_/g, " ").normalize("NFC"),
+    stations: diagram(readFileSync(join(wikiDir, f), "utf8")),
+  }))
+  // closed lines (most stations closed): their open stations are other lines' junctions
+  .filter((a) => a.stations.length >= 2 && a.stations.length >= (a.stations.closed ?? 0));
+console.log(`${articles.length} articles with a route diagram`);
+// DEBUG=<article title>: its diagram's stations
+const debug = process.env.DEBUG;
+if (debug) console.log(articles.find((a) => a.title === debug)?.stations);
+
+// ---- OSM: station nodes by their Wikipedia article
+const osm = new Map<string, [number, number]>();
+let pbf: string | undefined;
+try {
+  pbf = pbfArg ?? osmPbf();
+} catch {
+  console.warn("no OSM extract: stations by name only");
+}
+if (pbf)
+  readPbf(pbf, {
+    node: (n) => {
+      const t = n.tags;
+      if (!t || !/^(station|halt)$/.test(t.railway ?? t.public_transport ?? "")) return;
+      const w = t.wikipedia;
+      if (w?.startsWith("it:")) osm.set(w.slice(3).replace(/_/g, " "), [n.lat, n.lon]);
+    },
+  });
+console.log(`${osm.size} OSM stations with an Italian Wikipedia article`);
+
+// ---- the timetable's stops served on the sheets' reference day (lines without trains that day —
+// suspended, or run by an operator not in the data, as Trenord and Trenitalia Tper — are left out)
+const db = openZugxDb();
+const day = (currentCountry().day ?? "2026-12-15").replaceAll("-", "");
+const RUNNING = `trip_id in (select trip_id from trips join calendar_dates using(service_id)
+  where date = '${day}' and exception_type = 1)`;
+const stops = rows<{ stop_id: string; stop_name: string; lat: number; lon: number; n: number }>(
+  db,
+  `select s.stop_id, s.stop_name, s.stop_lat lat, s.stop_lon lon, count(*) n
+     from stops s join stop_times st using(stop_id) where st.${RUNNING} group by s.stop_id`,
+);
+const norm = (s: string | null) =>
+  (s ?? "")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/\bstazione di\b|\(.*?\)/g, " ")
+    .replace(/\bs\.?\s*m\.?\s*n\.?\b|\bsanta maria novella\b/g, "smn")
+    .replace(/\bcentrale\b|\bc\.le\b/g, "c")
+    .replace(/\b(santa|santo|san|sant)\b/g, "s")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+const byName = new Map<string, (typeof stops)[number]>();
+for (const s of stops.sort((a, b) => a.n - b.n)) byName.set(norm(s.stop_name), s);
+const dist = (a: [number, number], b: [number, number]) => {
+  const k = Math.PI / 180;
+  const x = (b[1] - a[1]) * k * Math.cos(((a[0] + b[0]) / 2) * k);
+  const y = (b[0] - a[0]) * k;
+  return Math.hypot(x, y) * 6371000;
+};
+/** the stop of a diagram station: by name, else by the OSM node of its article */
+function stopOf(w: WikiStation): (typeof stops)[number] | undefined {
+  const named = byName.get(norm(w.name)) ?? (w.article ? byName.get(norm(w.article)) : undefined);
+  if (named) return named;
+  const at = w.article ? osm.get(w.article) : undefined;
+  if (at) {
+    let best: [(typeof stops)[number], number] | undefined;
+    for (const s of stops) {
+      const d = dist(at, [s.lat, s.lon]);
+      if (d < 400 && (!best || d < best[1])) best = [s, d];
+    }
+    if (best) return best[0];
+  }
+  return undefined;
+}
+
+// ---- per line: the route
+const resolved = articles.map((a) => {
+  const ss = a.stations.flatMap((w) => {
+    const s = stopOf(w);
+    return s ? [{ w, s }] : [];
+  });
+  // the same stop twice in a row (two diagram rows of one station) once
+  // each stop once (two diagram rows of one station; a branch back to the main line)
+  const seen = new Set<string>();
+  return {
+    title: a.title,
+    all: a.stations.length,
+    ss: ss.filter((x) => !seen.has(x.s.stop_id) && seen.add(x.s.stop_id)),
+  };
+});
+// junctions: stops on several lines
+const lines = new Map<string, number>();
+for (const r of resolved)
+  for (const id of new Set(r.ss.map((x) => x.s.stop_id))) lines.set(id, (lines.get(id) ?? 0) + 1);
+
+// each trip's stops in order (to find where the trains start, end, join or leave a line)
+const tripStops = new Map<string, string[]>();
+for (const r of rows<{ trip_id: string; stop_id: string }>(
+  db,
+  `select trip_id, stop_id from stop_times where ${RUNNING} order by trip_id, stop_sequence`,
+)) {
+  const a = tripStops.get(r.trip_id);
+  if (a) a.push(r.stop_id);
+  else tripStops.set(r.trip_id, [r.stop_id]);
+}
+/**
+ * a line's stations where at least 3 trains begin or end their run on the line: the sheet must
+ * break there, as its stations between two anchors are those of the trains stopping at both
+ * (Torino – Bardonecchia locals, Torino – Modane TGVs)
+ */
+function termini(ids: string[]): Set<string> {
+  const at = new Map(ids.map((id, i) => [id, i]));
+  const n = new Map<string, number>();
+  for (const st of tripStops.values()) {
+    const on = st.filter((id) => at.has(id));
+    if (on.length < 2) continue;
+    for (const id of [on[0]!, on.at(-1)!]) n.set(id, (n.get(id) ?? 0) + 1);
+  }
+  return new Set([...n].filter(([, k]) => k >= 3).map(([id]) => id));
+}
+
+const tables: { nr: string; name: string; route: string }[] = [];
+const skipped: string[] = [];
+// a line whose stations all lie on another, longer line (a planned high-speed line along the
+// existing one, "Venezia-Trieste (alta velocità)"): the longer one's sheet has them already
+const sets = resolved.map((r) => new Set(r.ss.map((x) => x.s.stop_id)));
+const inOther = (i: number) =>
+  sets.some((o, j) => j !== i && o.size > sets[i]!.size && [...sets[i]!].every((id) => o.has(id)));
+for (const [i, r] of resolved.entries()) {
+  if (r.ss.length >= 2 && inOther(i)) {
+    skipped.push(`${r.title} (on another line)`);
+    continue;
+  }
+  if (r.ss.length < 2) {
+    skipped.push(`${r.title} (${r.ss.length}/${r.all} stations)`);
+    continue;
+  }
+  const ends = termini(r.ss.map((x) => x.s.stop_id));
+  const keep = r.ss.filter(
+    (x, i) =>
+      i === 0 ||
+      i === r.ss.length - 1 ||
+      x.w.bold ||
+      (lines.get(x.s.stop_id) ?? 0) > 1 ||
+      ends.has(x.s.stop_id),
+  );
+  const nr = r.title
+    .replace(/^Ferrovia\s+/i, "")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  // "Ferrovia Milano-Venezia" → "Milano – Venezia"; "Ferrovia del Brennero" stays
+  const name = /^Ferrovia\s+\p{Lu}/u.test(r.title)
+    ? r.title.replace(/^Ferrovia\s+/, "").replace(/-/g, " – ")
+    : r.title;
+  tables.push({ nr, name, route: keep.map((x) => x.s.stop_name).join(" - ") });
+}
+tables.sort((a, b) => a.nr.localeCompare(b.nr));
+writeToml(OUT, {
+  source:
+    "Italian Wikipedia, route diagrams of the railway line articles (https://it.wikipedia.org/wiki/Categoria:Linee_ferroviarie_in_Italia, CC BY-SA 4.0): station order; stations: Trenitalia, Italo (NAP CCISS)",
+  tables,
+});
+console.log(`${tables.length} lines → ${OUT}; ${skipped.length} without two served stations`);

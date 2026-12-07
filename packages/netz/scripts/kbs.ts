@@ -20,6 +20,8 @@ import { readToml, writeToml } from "@zugx/toml";
 
 interface Table {
   nr: string;
+  /** the sheet's name, if not the route (Italy: the line's, "Milano-Venezia") */
+  name?: string;
   lines?: string;
   route: string;
 }
@@ -202,7 +204,8 @@ for (const tb of tables) {
   }
   corridors.push({
     id: `${CC}-${tb.nr}`,
-    name: `${tb.route.replace(/\s+-\s+/g, " – ").trim()}${tb.lines ? ` (${tb.lines})` : ""}`,
+    name:
+      tb.name ?? `${tb.route.replace(/\s+-\s+/g, " – ").trim()}${tb.lines ? ` (${tb.lines})` : ""}`,
     anchors,
   });
 }
