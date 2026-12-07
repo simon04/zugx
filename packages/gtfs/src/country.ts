@@ -81,6 +81,8 @@ export interface Country {
    * measured separately; Melito – Reggio 24.2 km nonstop, 28.1 km with all stops)
    */
   sheetDetour?: number;
+  /** the sheets' detour test against stopping trains only (CorridorDef.detourStopping) */
+  sheetDetourStopping?: boolean;
   /** reference day of the timetable sheets (a regular Tuesday; default: netz DEFAULT_DAY) */
   day?: string;
   /** licence of the timetable data, for the data files and the attribution */

@@ -423,9 +423,11 @@ hafasNames = true
 # Trenitalia's shapes are coarse (the NeTEx service links: a few points between two stops):
 # no passing times at stations a train skips (a station may project onto the wrong stretch)
 shapeTolerance = { line = 8, passing = 0 }
-# its distances grow with the number of stops (up to ~20 %), so a stopping train isn't on
-# another line until 25 % longer
+# its distances grow with the number of stops (+16 % Melito – Reggio, +39 % Gorizia –
+# Monfalcone for the stopping trains against a nonstop one): the sheets' detour test compares
+# with stopping trains only, and allows 25 %
 sheetDetour = 0.25
+sheetDetourStopping = true
 # reference day of the Bildfahrplan sheets: a regular Tuesday of the 2027 timetable
 day = "2026-12-15"
 licence = { name = "free reuse, source named (Reg. (EU) 2017/1926)", url = "https://www.cciss.it/nap/mmtis/public/catalog/Dataset", source = "Trenitalia, Italo (NAP CCISS)", page = "https://www.cciss.it/nap/mmtis/public/catalog/Dataset/1077621" }

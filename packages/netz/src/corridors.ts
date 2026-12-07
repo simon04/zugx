@@ -45,6 +45,13 @@ export interface CorridorDef {
    * its stops would be lost.
    */
   detourByPath?: string[];
+  /**
+   * compare a hop's length only with those of trains stopping between the two anchors, where any
+   * do (Italy: Trenitalia's track distances grow with the number of stops — Gorizia – Monfalcone
+   * 14.8 km for an ICN running through, 20.2–20.5 km for the stopping trains — so the stopping
+   * trains looked like detours against the nonstop one)
+   */
+  detourStopping?: boolean;
 }
 
 /** Corridors spanning several Fahrplanbilder (or none), defined by zugx. */
@@ -922,7 +929,10 @@ export function corridorStations(
   // distances).
   const segDist: number[][] = def.anchors.slice(1).map(() => []);
   const minSpan = def.anchors.slice(1).map((_, k) => {
-    const spans = hops.filter((h) => h.k === k && h.len > 0).map((h) => h.len);
+    const all = hops.filter((h) => h.k === k && h.len > 0);
+    // detourStopping: the trains stopping between the anchors, where there are any
+    const stopping = def.detourStopping ? all.filter((h) => Math.abs(h.j - h.i) > 1) : [];
+    const spans = (stopping.length ? stopping : all).map((h) => h.len);
     return spans.length ? Math.min(...spans) : NaN;
   });
   const detour = def.detour ?? 0.12;
