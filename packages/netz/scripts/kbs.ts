@@ -24,6 +24,12 @@ interface Table {
   name?: string;
   lines?: string;
   route: string;
+  /**
+   * route stations whose stretch to the next one has no stations (Italy: neighbours in the line's
+   * route diagram, as the Succursale dei Giovi's Arquata – Ronco tunnel beside the old line's
+   * Isola del Cantone)
+   */
+  nonstop?: string[];
 }
 const ROOT = join(import.meta.dirname, "..");
 const CC = currentCountry().id;
@@ -164,7 +170,7 @@ function waypointCandidates(w: string): { s: Station; score: number }[] {
 }
 
 // ---- per table: the best chain of stations (dynamic programming over the candidates)
-const corridors: { id: string; name: string; anchors: string[] }[] = [];
+const corridors: { id: string; name: string; anchors: string[]; nonstop?: string[] }[] = [];
 const missing: string[] = [];
 for (const tb of tables) {
   const wanted = new Set(
@@ -202,11 +208,21 @@ for (const tb of tables) {
     missing.push(`${tb.nr} ${tb.route}`);
     continue;
   }
+  // the chain has a station per step: a nonstop waypoint's, if the next waypoint is the next anchor
+  // (not where it resolved to the same station and was merged: "Sulmona" – "Sulmona S.Rufina")
+  const nonstop = (tb.nonstop ?? []).flatMap((w) => {
+    const i = steps.findIndex((x) => x.w === w);
+    const id = chain[i]?.id;
+    const next = chain[i + 1]?.id;
+    if (i < 0 || !id || !next || next === id) return [];
+    return anchors.indexOf(next) === anchors.indexOf(id) + 1 ? [id] : [];
+  });
   corridors.push({
     id: `${CC}-${tb.nr}`,
     name:
       tb.name ?? `${tb.route.replace(/\s+-\s+/g, " – ").trim()}${tb.lines ? ` (${tb.lines})` : ""}`,
     anchors,
+    ...(nonstop.length ? { nonstop } : {}),
   });
 }
 writeToml(out, {

@@ -74,6 +74,13 @@ interface WikiStation {
   article?: string;
   name: string;
   bold: boolean;
+  /**
+   * its place among the diagram's station-like rows (any not closed station, halt or service
+   * point icon, or a link to a "Stazione di …" article; also those not taken as open stations,
+   * as "BST" Villapiana Lido, "pBHF"): two stations next to each other here have no station
+   * between them
+   */
+  row: number;
 }
 
 /** a closed station or halt (to tell closed lines: most of their stations are) */
@@ -83,6 +90,7 @@ const isClosed = (icon: string) => icon.split(/\s*!~\s*|-/).some((x) => CLOSED.t
 function diagram(text: string): WikiStation[] & { closed?: number } {
   const out: WikiStation[] & { closed?: number } = [];
   out.closed = 0;
+  let row = 0;
   const re = /\{\{\s*Percorso[_ ]fer(\d*)\s*\|/g;
   for (let m = re.exec(text); m; m = re.exec(text)) {
     const { parts, end } = templateAt(text, m.index);
@@ -94,12 +102,24 @@ function diagram(text: string): WikiStation[] & { closed?: number } {
       ...pos.slice(0, n),
       ...parts.flatMap((p) => /^\s*O\d+=(.*)$/s.exec(p)?.[1] ?? []),
     ];
+    // italics mark closed or former stations; a row may have both ("''Sturla'' / [[Stazione di
+    // Genova Sturla|Genova Sturla]]": the old station closed, the new one open)
+    const label = (pos[n + 1] ?? "").replace(/(?<!')''(?!')(.*?)(?<!')''(?!')/g, "").trim();
+    const italic = !label || /^[/\s,]*$/.test(label.replace(/\[\[[^\]]*\]\]/g, "x"));
+    const stationLike =
+      !italic &&
+      (/\[\[\s*[Ss]tazione di/.test(label) ||
+        icons.some((i) =>
+          i
+            .split(/\s*!~\s*|-/)
+            .some((x) => /(BHF|HST|BST)/.test(x) && !/^(u|ex|e(?!x)|x)/.test(x.trim())),
+        ));
+    if (stationLike) row++;
     if (!icons.some(isStation)) {
       if (icons.some(isClosed)) out.closed!++;
       continue;
     }
-    const label = pos[n + 1] ?? "";
-    if (/^\s*''(?!')/.test(label)) continue; // italics: closed or former
+    if (italic) continue; // italics: closed or former
     const link = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/.exec(label);
     const name = (link?.[2] ?? link?.[1] ?? label)
       .replace(/'''?|<[^>]+>|\{\{[^}]*\}\}/g, "")
@@ -113,6 +133,7 @@ function diagram(text: string): WikiStation[] & { closed?: number } {
         .replace(/^\p{Ll}/u, (c) => c.toUpperCase()),
       name,
       bold: label.includes("'''"),
+      row: stationLike ? row : row + 0.5,
     });
   }
   return out;
@@ -243,7 +264,7 @@ function termini(ids: string[]): Set<string> {
   return new Set([...n].filter(([, k]) => k >= 3).map(([id]) => id));
 }
 
-const tables: { nr: string; name: string; route: string }[] = [];
+const tables: { nr: string; name: string; route: string; nonstop?: string[] }[] = [];
 const skipped: string[] = [];
 // a line whose stations all lie on another, longer line (a planned high-speed line along the
 // existing one, "Venezia-Trieste (alta velocità)"): the longer one's sheet has them already
@@ -279,7 +300,20 @@ for (const [i, r] of resolved.entries()) {
   const name = /^Ferrovia\s+\p{Lu}/u.test(r.title)
     ? r.title.replace(/^Ferrovia\s+/, "").replace(/-/g, " – ")
     : r.title;
-  tables.push({ nr, name, route: keep.map((x) => x.s.stop_name).join(" - ") });
+  // stretches without stations: two route stations next to each other in the diagram, and all of a
+  // high-speed line or the Direttissima (their diagrams also show the old line's junctions, and
+  // the regional trains on the old line beside them would put its stations on the sheet)
+  const fast = /alta velocità|direttissima/i.test(r.title);
+  const nonstop = keep.flatMap((x, k) => {
+    const next = keep[k + 1];
+    return next && (fast || Math.abs(next.w.row - x.w.row) === 1) ? [x.s.stop_name] : [];
+  });
+  tables.push({
+    nr,
+    name,
+    route: keep.map((x) => x.s.stop_name).join(" - "),
+    ...(nonstop.length ? { nonstop } : {}),
+  });
 }
 tables.sort((a, b) => a.nr.localeCompare(b.nr));
 writeToml(OUT, {
