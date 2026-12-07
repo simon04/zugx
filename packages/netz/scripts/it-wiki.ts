@@ -300,6 +300,42 @@ function termini(ids: string[]): Set<string> {
   return new Set([...n].filter(([, k]) => k >= 3).map(([id]) => id));
 }
 
+/** each trip's stops in order, on any day of the timetable */
+const allTrips = new Map<string, string[]>();
+for (const r of rows<{ trip_id: string; stop_id: string }>(
+  db,
+  "select trip_id, stop_id from stop_times order by trip_id, stop_sequence",
+))
+  (allTrips.get(r.trip_id) ?? allTrips.set(r.trip_id, []).get(r.trip_id)!).push(r.stop_id);
+const position = new Map(stops.map((s) => [s.stop_id, [s.lat, s.lon] as [number, number]]));
+/**
+ * trains run between a and b only along another line: each of them (on any day) takes a way more
+ * than 1.6 times the straight distance (its stops' great circles; for 10 km and more). Alcamo
+ * Diramazione → Trapani:
+ * the direct line via Milo is closed, the trains go via Castelvetrano and Marsala
+ */
+function otherWayOnly(a: (typeof stops)[number], b: (typeof stops)[number]): boolean {
+  const straight = dist([a.lat, a.lon], [b.lat, b.lon]);
+  // short stretches curve a lot (Palermo's city line around the centre)
+  if (straight < 10000) return false;
+  let any = false;
+  for (const st of allTrips.values()) {
+    let i = st.indexOf(a.stop_id);
+    let j = st.indexOf(b.stop_id);
+    if (i < 0 || j < 0) continue;
+    if (i > j) [i, j] = [j, i];
+    let way = 0;
+    for (let k = i; k < j; k++) {
+      const p = position.get(st[k]!);
+      const q = position.get(st[k + 1]!);
+      if (p && q) way += dist(p, q);
+    }
+    if (way <= straight * 1.6) return false;
+    any = true;
+  }
+  return any;
+}
+
 const tables: {
   nr: string;
   name: string;
@@ -322,11 +358,25 @@ for (const [i, r] of resolved.entries()) {
     skipped.push(`${r.title} (${r.ss.length}/${r.all} stations)`);
     continue;
   }
-  const ends = termini(r.ss.map((x) => x.s.stop_id));
-  const keep = r.ss.filter(
+  // a stretch the trains run only along another line (otherWayOnly): the line ends there; the part
+  // with the most stations becomes the sheet (Palermo-Trapani: Palermo – Alcamo Diramazione, the
+  // trains on to Trapani are on the sheet of the line via Castelvetrano)
+  const parts: (typeof r.ss)[] = [[]];
+  r.ss.forEach((x, i) => {
+    const prev = r.ss[i - 1];
+    if (prev && otherWayOnly(prev.s, x.s)) parts.push([]);
+    parts.at(-1)!.push(x);
+  });
+  const served = parts.sort((a, b) => b.length - a.length)[0]!;
+  if (served.length < 2) {
+    skipped.push(`${r.title} (trains only along other lines)`);
+    continue;
+  }
+  const ends = termini(served.map((x) => x.s.stop_id));
+  const keep = served.filter(
     (x, i) =>
       i === 0 ||
-      i === r.ss.length - 1 ||
+      i === served.length - 1 ||
       x.w.bold ||
       (lines.get(x.s.stop_id) ?? 0) > 1 ||
       ends.has(x.s.stop_id),
