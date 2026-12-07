@@ -1234,6 +1234,35 @@ Solutions:
 
 **Plan**: 1–3 first (done 2026-12-07), then 5 + 6, then 4.
 
+### Italian Bildfahrplan sheets: why so much went wrong, and how to catch it (analysed 2026-12-07)
+
+Italy's sheets (Trenitalia/Italo NeTEx, lines from Italian Wikipedia's route diagrams) showed one error after another in review: trains cut at Gorizia, Pescia, Borgo Valsugana or Catania, missing stations (Sagrado, Levico, Altopascio), stations of other lines (Nicotera, Isola del Cantone), Palermo – Trapani mixing three routes, stations twice (Palermo Francia, Mestre Ospedale). Each was fixed, but the pattern matters more than the single cases.
+
+**Causes**
+
+1. **Distances that are not track kilometres.** Trenitalia's `Distance` per service link is measured per stretch between two stops, so a trip's distance grows with its number of stops: Melito – Reggio +16 %, Gorizia – Monfalcone +39 %, Trento – Borgo Valsugana +40 % for the all-stops train against one running through. The sheet builder tells "same line" from "parallel line" by distance (`detour`), so stopping trains looked like detours → their stations dropped, their runs cut where they stopped at a station the sheet lacked. One cause, most of the symptoms. ÖBB's GTFS has real kilometres, so the logic was never tested against this.
+2. **Coarse shapes** (a few points per stretch): passing points projected onto the wrong stretch → runs reversing and fragmenting (Brenner).
+3. **Wikipedia's route diagrams are written for readers**: titled sections for loops and branches (via Tropea), several diagrams per article (Napoli – Foggia), italics for closed stations mixed with open ones in a row ("''Sturla'' / Genova Sturla"), icons outside the expected set (BST, pBHF). A simple parser misread each.
+4. **The data doesn't say which line a train takes**; it is inferred from distances and stop patterns, and Italy has many parallel lines and loops (Direttissima, Succursale dei Giovi, Tropea, Milo vs. Castelvetrano).
+5. **Station matching by distance**, with wrong coordinates in the feed (Contesse 190 m from Fiumara Gazzi instead of 2.5 km) → two stations onto one HAFAS station.
+6. **No measurement of the output**: a handful of sheets checked visually out of 165; every fix shifted other sheets, seen only in per-sheet diffs.
+
+**Fixes made** (country options in `countries.toml`, see `docs/data-flow.md`): `sheetDetour = 0.25` and `sheetDetourStopping` (detour reference = trains with the most stops), `lineStations` (the diagram's stations: a trip stopping only elsewhere between two anchors is on another line), `nonstop` stretches (neighbours in the diagram; high-speed lines), `shapeTolerance` (no passing points on coarse shapes), diagram sections as lines of their own, a line ends where all trains run along another way (> 1.6 × the straight distance), stops at the same place merged, shared HAFAS stations unmatched where the names differ.
+
+**How to catch such errors: a sheet check after `netz:build`** (planned) — a report per sheet, ranked, with the change against the previous build:
+
+| Check                                                                                                | Catches                                    |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| cut runs: a timetable trip continues, its run on the sheet ends at a station that is not a sheet end | Gorizia, Pescia, Borgo, Catania            |
+| dropped stops: a trip stops between two sheet stations at a station not on the sheet                 | Sagrado, Levico, Altopascio                |
+| sheet vs. route diagram: diagram stations missing, sheet stations not in the diagram                 | Nicotera, Isola del Cantone, the Milo line |
+| empty stretches: sheet stations between which no train runs on the reference day                     | Trento – Castelnuovo                       |
+| duplicates: two sheet stations with the same HAFAS id or name                                        | Palermo Francia, Mestre Ospedale           |
+| distance spread: trips between the same two stations differing by > 20 %                             | the root cause (Melito – Reggio)           |
+| reversals: a run going backwards along the sheet                                                     | Brenner fragments                          |
+
+**Wikidata as a source?** Probably not instead of the route diagrams, but useful beside them (coverage for Italy not measured yet): stations have "adjacent station" (P197) qualified by line (P81), lines their termini, many stations their RFI code. Weaker: adjacency chains are often incomplete, keep closed stations, don't tell branch directions. Useful as a second opinion (flag lines where diagram and Wikidata order disagree) and for matching stations by RFI code instead of by name or position. CC0.
+
 ## Sources
 
 - public-transport-enabler `OebbProvider`: https://github.com/schildbach/public-transport-enabler/blob/master/src/de/schildbach/pte/OebbProvider.java
