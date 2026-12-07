@@ -300,7 +300,13 @@ function termini(ids: string[]): Set<string> {
   return new Set([...n].filter(([, k]) => k >= 3).map(([id]) => id));
 }
 
-const tables: { nr: string; name: string; route: string; nonstop?: string[] }[] = [];
+const tables: {
+  nr: string;
+  name: string;
+  route: string;
+  nonstop?: string[];
+  stations?: string[];
+}[] = [];
 const skipped: string[] = [];
 // a line whose stations all lie on another, longer line (a planned high-speed line along the
 // existing one, "Venezia-Trieste (alta velocità)"): the longer one's sheet has them already
@@ -349,6 +355,8 @@ for (const [i, r] of resolved.entries()) {
     name,
     route: keep.map((x) => x.s.stop_name).join(" - "),
     ...(nonstop.length ? { nonstop } : {}),
+    // all the line's stations in the timetable: trains stopping mostly elsewhere are on another
+    stations: r.ss.map((x) => x.s.stop_id),
   });
 }
 tables.sort((a, b) => a.nr.localeCompare(b.nr));

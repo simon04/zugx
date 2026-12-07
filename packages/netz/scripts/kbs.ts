@@ -30,6 +30,8 @@ interface Table {
    * Isola del Cantone)
    */
   nonstop?: string[];
+  /** the line's stations (stop ids), where known: CorridorDef.lineStations */
+  stations?: string[];
 }
 const ROOT = join(import.meta.dirname, "..");
 const CC = currentCountry().id;
@@ -170,7 +172,13 @@ function waypointCandidates(w: string): { s: Station; score: number }[] {
 }
 
 // ---- per table: the best chain of stations (dynamic programming over the candidates)
-const corridors: { id: string; name: string; anchors: string[]; nonstop?: string[] }[] = [];
+const corridors: {
+  id: string;
+  name: string;
+  anchors: string[];
+  nonstop?: string[];
+  lineStations?: string[];
+}[] = [];
 const missing: string[] = [];
 for (const tb of tables) {
   const wanted = new Set(
@@ -223,6 +231,7 @@ for (const tb of tables) {
       tb.name ?? `${tb.route.replace(/\s+-\s+/g, " – ").trim()}${tb.lines ? ` (${tb.lines})` : ""}`,
     anchors,
     ...(nonstop.length ? { nonstop } : {}),
+    ...(tb.stations?.length ? { lineStations: tb.stations } : {}),
   });
 }
 writeToml(out, {
