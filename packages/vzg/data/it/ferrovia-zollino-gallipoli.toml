@@ -1,0 +1,75 @@
+id = "ferrovia-zollino-gallipoli"
+ref = "5"
+name = "Ferrovia Zollino – Gallipoli"
+operator = "FSE"
+gauge = "1435"
+wikidata = "Q57084144"
+from = "Zollino"
+to = "Gallipoli"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 34.389
+length = 34.389
+speeds = [[0, 3.088, 90, 90], [3.088, 7.024, 80, 80], [7.024, 34.389, 90, 90]]
+curves = [[0.35, 1.225, 530], [1.7, 1.8, 1810], [16.825, 17.05, 710], [17.45, 17.9, 440], [22.55, 23.05, 1060], [26.1, 26.375, 590], [27.625, 28.05, 560], [28.4, 28.85, 460], [30.1, 30.325, 1020], [30.775, 31.175, 410], [31.25, 31.5, 690], [32.575, 32.925, 630], [33.275, 33.725, 370], [33.775, 34.125, 330]]
+points = [
+  { km = 0.055, kind = "station", label = "Zollino", pos = [40.199, 18.23703] },
+  { km = 3.233, kind = "station", label = "Soleto", pos = [40.18574, 18.21111] },
+  { km = 7.246, kind = "station", label = "Galatina", pos = [40.17906, 18.16466] },
+  { km = 17.253, kind = "station", label = "Nardò Centrale", pos = [40.16165, 18.04945] },
+  { km = 25.642, kind = "station", label = "Sannicola", pos = [40.09012, 18.05592] },
+  { km = 28.258, kind = "station", label = "Alezio", pos = [40.06864, 18.05248] },
+  { km = 32.981, kind = "halt", label = "Gallipoli via Agrigento", pos = [40.06138, 18.0015] },
+  { km = 34.295, kind = "station", label = "Gallipoli", pos = [40.05749, 17.98822] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 4.867, kmTo = 4.896, length = 29 },
+  { kind = "bridge", kmFrom = 5.094, kmTo = 5.128, length = 34 },
+  { kind = "bridge", kmFrom = 14.266, kmTo = 14.281, length = 14 },
+  { kind = "tunnel", kmFrom = 15.995, kmTo = 16.065, length = 70 },
+  { kind = "bridge", kmFrom = 19.299, kmTo = 19.308, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mmjtFe{hnBjXcIzF?|EfAbFbD|DfG~AfFzBlN", v = 90 },
+  { line = "iqhtF__hnBRnA", tunnel = true, v = 90 },
+  { line = "uphtFo|gnBnElZhOj{A", v = 90 },
+  { line = "{ygtFuddnBlFfi@da@bqF", v = 80 },
+  { line = "gpftFih{mBzzAxgS", v = 90 },
+  { line = "ktctFo_gmBT`D", tunnel = true, v = 90 },
+  { line = "usctFmzfmBtHh_AbPpb@nClDxDnB`\\bBjkFvPjOW", v = 90 },
+  { line = "wtysFoybmB\\E", tunnel = true, v = 90 },
+  { line = "ysysFuybmBhK}CjaDmbBvFMvgAtJtCh@nDtBpDfFbOzZpArEf@bGUvGiRbcBLvp@dCrJnInKjCdFd`@|mA~@xLq@`e@`AjGfChF", v = 90 },
+  { line = "oiosFooylBPR", tunnel = true, v = 90 },
+  { line = "}hosF{nylBl@n@", v = 90 },
+  { line = "ogosFkmylBh@d@", tunnel = true, v = 90 },
+  { line = "efosFelylB~E`D", v = 90 },
+  { line = "e_osFcgylBNP", tunnel = true, v = 90 },
+  { line = "u~nsFqfylBlBbDx@dDdBhY", v = 90 },
+]
+posts = [[0, 40.19943, 18.23683], [1, 40.19113, 18.23632], [2, 40.18826, 18.22523], [3, 40.18623, 18.21376], [4, 40.18434, 18.20226], [5, 40.18272, 18.19068], [6, 40.18109, 18.1791], [7, 40.17944, 18.16753], [8, 40.17781, 18.15596], [9, 40.17617, 18.14438], [10, 40.17454, 18.13281], [11, 40.1729, 18.12124], [12, 40.17126, 18.10966], [13, 40.16962, 18.09809], [14, 40.16798, 18.08652], [15, 40.16634, 18.07495], [16, 40.16469, 18.06338], [17, 40.16286, 18.05189], [18, 40.15643, 18.04493], [19, 40.14746, 18.04424], [20, 40.13848, 18.04358], [21, 40.1295, 18.0429], [22, 40.12052, 18.04222], [23, 40.11163, 18.04272], [24, 40.10348, 18.04771], [25, 40.09535, 18.05273], [26, 40.08722, 18.05774], [27, 40.07843, 18.05788], [28, 40.07001, 18.0549], [29, 40.06741, 18.0445], [30, 40.06965, 18.03311], [31, 40.06964, 18.02153], [32, 40.06451, 18.01202], [33, 40.06139, 18.00128], [34, 40.05807, 17.99152]]
+
+[[connections]]
+km = 0.055
+station = "Zollino"
+lines = [
+  { id = "ferrovia-lecce-otranto", ref = "5;6;7", name = "Ferrovia Lecce – Otranto", km = 18.741 },
+]
+
+[[connections]]
+km = 17.253
+station = "Nardò Centrale"
+lines = [
+  { id = "ferrovia-novoli-gagliano", ref = "3", name = "Ferrovia Novoli – Gagliano", km = 25.74 },
+]
+
+[[connections]]
+km = 34.295
+station = "Gallipoli"
+lines = [
+  { id = "ferrovia-gallipoli-casarano", ref = "4", name = "Ferrovia Gallipoli – Casarano", km = 0.105 },
+]

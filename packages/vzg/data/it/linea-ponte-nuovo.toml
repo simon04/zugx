@@ -1,0 +1,53 @@
+id = "linea-ponte-nuovo"
+name = "linea ponte nuovo"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 257.956
+kmTo = 262.295
+length = 4.338
+speeds = [[257.956, 260, 140, 120], [260, 262.295, 140, 140]]
+curves = [[259.007, 259.712, 1460], [259.895, 260.76, 1490], [261.048, 261.781, 2330]]
+points = [
+  { km = 257.956, kind = "station", label = "Venezia Mestre", pos = [45.48246, 12.2317] },
+  { km = 258.177, kind = "signal", signal = "main", dir = 1 },
+  { km = 258.798, kind = "signal", signal = "main", dir = -1 },
+  { km = 259.209, kind = "signal", signal = "main", dir = 1 },
+  { km = 259.845, kind = "signal", label = "485", signal = "main", dir = 1 },
+  { km = 259.892, kind = "signal", signal = "main", dir = -1 },
+  { km = 260.184, kind = "stop", label = "Venezia Porto Marghera", pos = [45.4724, 12.2559] },
+  { km = 260.757, kind = "signal", signal = "main", dir = -1 },
+  { km = 260.805, kind = "signal", label = "487", signal = "main", dir = 1 },
+  { km = 261.659, kind = "signal", label = "487d", signal = "main", dir = -1 },
+  { km = 261.757, kind = "signal", label = "489", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 260.805, kmTo = 260.888, length = 87 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cgrtGwatiA`VuyA|I}TlT}[fImR|EuTlFwg@jEkVrHoW~N_^", v = 140 },
+]
+posts = [[258, 45.48213, 12.23264], [259, 45.47914, 12.24474], [260, 45.47381, 12.25417], [261, 45.46978, 12.26612], [262, 45.46594, 12.27747]]
+
+[[connections]]
+km = 257.956
+station = "Venezia Mestre"
+lines = [
+  { id = "ferrovia-milano-venezia", ref = "46;53", name = "Ferrovia Milano-Venezia", km = 257.96 },
+  { id = "ferrovia-padova-venezia-linea-storica", ref = "53", name = "Ferrovia Padova - Venezia (Linea Storica)", km = 257.96 },
+  { id = "tav-milano-verona-venezia", name = "TAV Milano-Verona-Venezia", km = 257.96 },
+]
+
+[[connections]]
+km = 260.184
+station = "Venezia Porto Marghera"
+lines = [
+  { id = "ferrovia-milano-venezia", ref = "46;53", name = "Ferrovia Milano-Venezia", km = 260.183 },
+  { id = "ferrovia-padova-venezia-linea-storica", ref = "53", name = "Ferrovia Padova - Venezia (Linea Storica)", km = 260.183 },
+  { id = "tav-milano-verona-venezia", name = "TAV Milano-Verona-Venezia", km = 260.183 },
+]

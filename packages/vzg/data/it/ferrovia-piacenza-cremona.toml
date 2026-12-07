@@ -1,0 +1,40 @@
+id = "ferrovia-piacenza-cremona"
+name = "Ferrovia Piacenza-Cremona"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 22.323
+length = 22.323
+speeds = [[0, 17.128, 130, 130], [17.128, 21.198, 120, 120], [21.198, 22.323, 85, 85]]
+curves = [[2.225, 2.675, 2110], [6.375, 6.825, 2140], [15.55, 16.45, 1050], [18.725, 19.175, 1330], [22.15, 22.2, 1180]]
+points = [
+  { km = 5.722, kind = "station", label = "Caorso", pos = [45.04212, 9.86819] },
+  { km = 13.118, kind = "halt", label = "Monticelli d’Ongina", pos = [45.07568, 9.94907] },
+  { km = 17.129, kind = "station", label = "Castelvetro", uic = "8301960", pos = [45.10005, 9.9824] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 6.326, kmTo = 6.39, length = 65 },
+  { kind = "bridge", kmFrom = 6.708, kmTo = 6.72, length = 12 },
+  { kind = "bridge", kmFrom = 6.981, kmTo = 6.993, length = 12 },
+  { kind = "tunnel", kmFrom = 9.374, kmTo = 9.457, length = 83 },
+  { kind = "bridge", kmFrom = 9.54, kmTo = 9.551, length = 11 },
+  { kind = "bridge", kmFrom = 11.825, kmTo = 11.839, length = 13 },
+  { kind = "bridge", kmFrom = 19.716, kmTo = 20.672, length = 956 },
+  { kind = "bridge", kmFrom = 21.083, kmTo = 21.103, length = 20 },
+  { kind = "bridge", kmFrom = 21.28, kmTo = 21.305, length = 25 },
+  { kind = "bridge", kmFrom = 21.882, kmTo = 21.922, length = 41 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_rzqGmnxz@iAsrDg@kPyA}P_w@knGgEoWmEePikAqiD", v = 130 },
+  { line = "ki_rG_in{@oAqD", tunnel = true, v = 130 },
+  { line = "{k_rGqnn{@atDetKyEwLwC{EsGeHmLqG_QmC{\\uC", v = 130 },
+  { line = "mrgrGgs|{@myAgK}LaDcViPyqAggA", v = 120 },
+  { line = "wdnrGc~_|@}n@mh@kDqE", v = 85 },
+]
+posts = [[0, 45.03344, 9.79703], [1, 45.03361, 9.80975], [2, 45.03376, 9.82248], [3, 45.0352, 9.83497], [4, 45.03772, 9.84718], [5, 45.04024, 9.8594], [6, 45.04279, 9.8716], [7, 45.04623, 9.88327], [8, 45.05104, 9.89403], [9, 45.05586, 9.90478], [10, 45.06067, 9.91553], [11, 45.06549, 9.92629], [12, 45.0703, 9.93704], [13, 45.07511, 9.9478], [14, 45.07991, 9.95857], [15, 45.08471, 9.96934], [16, 45.09022, 9.97925], [17, 45.09892, 9.98196], [18, 45.10787, 9.98313], [19, 45.11675, 9.98488], [20, 45.12457, 9.99116], [21, 45.13221, 9.99788], [22, 45.13989, 10.00453]]

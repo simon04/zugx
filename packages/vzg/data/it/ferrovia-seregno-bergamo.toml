@@ -1,0 +1,177 @@
+id = "ferrovia-seregno-bergamo"
+ref = "28"
+name = "Ferrovia Seregno-Bergamo"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q769983"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 71.064
+length = 71.064
+speeds = [[0, 2.011, 140, 140], [2.011, 2.135, "", ""], [2.135, 8.987, 140, 140], [8.987, 11.15, 100, 100], [11.15, 15.959, 150, 150], [15.959, 17.993, 110, 110], [17.993, 20.449, 90, 90], [20.449, 20.763, 30, 30], [20.763, 20.872, "", ""], [20.872, 21.192, 30, 30], [21.192, 21.379, "", ""], [21.379, 21.912, 60, 60], [21.912, 22.193, 85, 85], [22.193, 23.357, 60, 60], [23.357, 25.464, 90, 90], [25.464, 27.511, 105, 105], [27.511, 32.336, 150, 150], [32.336, 35.811, 95, 95], [35.811, 45.332, 130, 130], [45.332, 45.521, "", ""], [45.521, 51.876, 120, 120], [51.876, 52.676, 85, 85], [52.676, 52.993, 15, 15], [52.993, 53.826, 85, 85], [53.826, 62.048, 120, 120], [62.048, 63.478, 95, 95], [63.478, 63.659, "", ""], [63.659, 63.697, 90, 90], [63.697, 71.064, 105, 105]]
+curves = [[0.25, 0.85, 1160], [3.35, 4, 1320], [9, 9.7, 560], [15.95, 16.175, 1590], [16.9, 16.975, 2210], [17.25, 17.4, 1700], [17.775, 17.875, 1840], [18.05, 18.15, 2430], [18.625, 19.2, 600], [19.525, 20.025, 550], [20.175, 20.4, 1050], [20.7, 20.875, 310], [21.2, 21.375, 1180], [21.45, 22.275, 560], [22.325, 22.475, 880], [22.55, 23.425, 720], [25.35, 25.425, 2560], [25.6, 25.675, 2190], [26.075, 26.2, 1750], [26.5, 26.575, 2440], [27.275, 27.525, 1660], [31.45, 31.6, 2010], [31.75, 31.975, 1810], [33.85, 34.425, 700], [34.725, 35.175, 530], [40.375, 40.725, 1060], [45, 45.25, 1170], [46.35, 46.55, 1310], [47.175, 48.05, 1030], [52.275, 52.65, 680], [52.95, 53.3, 400], [55, 55.125, 2030], [55.2, 55.275, 2110], [59.65, 60.175, 1740], [62.45, 62.925, 590], [62.975, 63.425, 620], [63.875, 64.025, 1240], [64.4, 65.075, 540], [65.425, 65.975, 550], [69.7, 70.125, 690]]
+points = [
+  { km = 0, kind = "station", label = "Seregno", pos = [45.64609, 9.20296] },
+  { km = 3.163, kind = "station", label = "Desio", pos = [45.6201, 9.21832] },
+  { km = 5.245, kind = "station", label = "Lissone-Muggiò", pos = [45.60608, 9.23546] },
+  { km = 9.69, kind = "station", label = "Monza", pos = [45.57778, 9.27282] },
+  { km = 14.554, kind = "station", label = "Sesto San Giovanni", pos = [45.5411, 9.23919] },
+  { km = 18.217, kind = "station", label = "Milano Greco Pirelli", pos = [45.51289, 9.21419] },
+  { km = 21.936, kind = "station", label = "Turro", pos = [45.50044, 9.221] },
+  { km = 25.24, kind = "stop", label = "Milano Greco Pirelli", pos = [45.51303, 9.21458] },
+  { km = 27.955, kind = "station", label = "Sesto Rondò", pos = [45.53434, 9.23155] },
+  { km = 28.906, kind = "stop", label = "Sesto San Giovanni", pos = [45.54106, 9.2391] },
+  { km = 28.926, kind = "station", label = "Sesto 1º Maggio FS", pos = [45.54168, 9.23833] },
+  { km = 33.776, kind = "stop", label = "Monza", pos = [45.57759, 9.27325] },
+  { km = 34.835, kind = "station", label = "Monza Sobborghi", pos = [45.58188, 9.28449] },
+  { km = 37.714, kind = "station", label = "Villasanta Parco", pos = [45.60336, 9.30513] },
+  { km = 40.373, kind = "station", label = "Arcore", pos = [45.62378, 9.32291] },
+  { km = 45.615, kind = "station", label = "Carnate-Usmate", pos = [45.65318, 9.37491] },
+  { km = 51.659, kind = "station", label = "Paderno-Robbiate", pos = [45.67837, 9.43919] },
+  { km = 54.319, kind = "station", label = "Calusco", pos = [45.6842, 9.47079] },
+  { km = 59.418, kind = "station", label = "Terno", pos = [45.6886, 9.53618] },
+  { km = 63.478, kind = "station", label = "Ponte San Pietro", pos = [45.69912, 9.58438] },
+  { km = 68.241, kind = "halt", label = "Bergamo Ospedale", pos = [45.68818, 9.63868] },
+  { km = 70.913, kind = "signal", label = "224", signal = "main,route", dir = -1 },
+  { km = 71.064, kind = "station", label = "Bergamo", pos = [45.69038, 9.675], uic = "8301529" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.549, kmTo = 0.58, length = 31 },
+  { kind = "bridge", kmFrom = 1.997, kmTo = 2.011, length = 13 },
+  { kind = "bridge", kmFrom = 3.347, kmTo = 3.358, length = 11 },
+  { kind = "bridge", kmFrom = 4.006, kmTo = 4.052, length = 46 },
+  { kind = "bridge", kmFrom = 4.856, kmTo = 4.868, length = 12 },
+  { kind = "bridge", kmFrom = 5.846, kmTo = 5.864, length = 18 },
+  { kind = "tunnel", kmFrom = 7.643, kmTo = 7.722, length = 79 },
+  { kind = "tunnel", kmFrom = 8.987, kmTo = 9.431, length = 443, name = "Galleria di Monza" },
+  { kind = "tunnel", kmFrom = 11.727, kmTo = 11.819, length = 91 },
+  { kind = "bridge", kmFrom = 19.831, kmTo = 19.865, length = 35 },
+  { kind = "bridge", kmFrom = 22.15, kmTo = 22.764, length = 614 },
+  { kind = "bridge", kmFrom = 34.105, kmTo = 34.123, length = 18 },
+  { kind = "bridge", kmFrom = 34.381, kmTo = 34.398, length = 17 },
+  { kind = "bridge", kmFrom = 35.778, kmTo = 35.811, length = 32 },
+  { kind = "bridge", kmFrom = 38.396, kmTo = 38.406, length = 10 },
+  { kind = "bridge", kmFrom = 38.536, kmTo = 38.552, length = 16 },
+  { kind = "bridge", kmFrom = 43.109, kmTo = 43.126, length = 18 },
+  { kind = "bridge", kmFrom = 44.03, kmTo = 44.043, length = 13 },
+  { kind = "bridge", kmFrom = 44.787, kmTo = 44.805, length = 18 },
+  { kind = "bridge", kmFrom = 45.818, kmTo = 45.833, length = 15 },
+  { kind = "bridge", kmFrom = 52.691, kmTo = 52.974, length = 284 },
+  { kind = "bridge", kmFrom = 56.205, kmTo = 56.219, length = 14 },
+  { kind = "bridge", kmFrom = 58.763, kmTo = 58.791, length = 29 },
+  { kind = "bridge", kmFrom = 58.848, kmTo = 58.873, length = 25 },
+  { kind = "bridge", kmFrom = 58.932, kmTo = 58.947, length = 15 },
+  { kind = "bridge", kmFrom = 62.491, kmTo = 62.526, length = 35 },
+  { kind = "bridge", kmFrom = 63.697, kmTo = 63.867, length = 170 },
+  { kind = "bridge", kmFrom = 64.126, kmTo = 64.154, length = 28 },
+  { kind = "bridge", kmFrom = 64.181, kmTo = 64.303, length = 122 },
+  { kind = "bridge", kmFrom = 64.662, kmTo = 64.676, length = 14 },
+  { kind = "bridge", kmFrom = 65.674, kmTo = 65.692, length = 19 },
+  { kind = "bridge", kmFrom = 69.946, kmTo = 69.974, length = 28 },
+  { kind = "bridge", kmFrom = 70.143, kmTo = 70.169, length = 26 },
+  { kind = "bridge", kmFrom = 70.537, kmTo = 70.582, length = 45 },
+  { kind = "bridge", kmFrom = 70.778, kmTo = 70.818, length = 40 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kfruGamdw@dNyUrLuKzeAs`@", v = 140 },
+  { line = "ubouGerfw@rEaB" },
+  { line = "a|nuGgufw@xcA{^bJqFbH_HxJsOldCqnE", v = 140 },
+  { line = "wqguG{eow@~AwC", tunnel = true, v = 140 },
+  { line = "wnguGsjow@do@wiA", v = 140 },
+  { line = "q~euGkuqw@pBgD|EyEtIcD", tunnel = true, v = 100 },
+  { line = "kieuGqfrw@xE?xDjAfm@p]p[bV", v = 100 },
+  { line = "}qbuGonpw@`ZlX", v = 150 },
+  { line = "{vauGauow@hC~B", tunnel = true, v = 150 },
+  { line = "qrauGaqow@l{Bz_Cnh@jh@rUjW", v = 150 },
+  { line = "_v{tGmniw@zGfGjd@|[tTjSp^fU", v = 110 },
+  { line = "orxtGs~fw@j`@rVvGvBvD@bGmAfYwRfHiBpEHpElAnLpFxGzF", v = 90 },
+  { line = "qsttGojfw@lMjM", v = 30 },
+  { line = "cettGc|ew@wCmD" },
+  { line = "{ittGqafw@uMyM", v = 30 },
+  { line = "qxttGkpfw@eHgF" },
+  { line = "wautGswfw@_G}CsEoFg@mC?iCxA}F", v = 60 },
+  { line = "ynutGwtgw@{D|HgBlG", v = 85 },
+  { line = "}wutGkbgw@gCtRc@zM\\bJhAvH`CfI`DlGhFbG", v = 60 },
+  { line = "siutGcpdw@}|@gn@ej@q]", v = 90 },
+  { line = "wrxtG}}fw@m^gUwTkS{e@c]cGoF", v = 105 },
+  { line = "}v{tGeniw@_tDmyD}PkT{SsQ", v = 150 },
+  { line = "wrbuGsppw@uW{Rqt@ic@yDgDyCuFgB}GsF{g@yCkKaE}Fu_@k\\", v = 95 },
+  { line = "abguGgyuw@eoE{yDyOkOgIaPyjCijGcEiIyFsH", v = 130 },
+  { line = "agsuGytex@cGyH" },
+  { line = "eosuGs~ex@ah@ak@cf@}ZqFwEuIoMyD{KgDkS}u@wdH", v = 120 },
+  { line = "ssxuG{bsx@sFag@oBcHyDcH", v = 85 },
+  { line = "qdyuGe}tx@S[", tunnel = true, v = 15 },
+  { line = "eeyuGa~tx@kJ}N", v = 15 },
+  { line = "qpyuG_nux@QU", tunnel = true, v = 15 },
+  { line = "cqyuGunux@GI", v = 15 },
+  { line = "kqyuG_oux@wB_Fq@oGb@ip@", v = 85 },
+  { line = "quyuGyowx@|@y|AQsSe^aeJuCeVeB}Hin@afC", v = 120 },
+  { line = "qj|uGopky@}Jma@e@sEBiNjDmRj@_H?eKy@wJ", v = 95 },
+  { line = "sr|uGg}ny@wA_M" },
+  { line = "ku|uGgkoy@O_B", v = 90 },
+  { line = "{u|uGgnoy@qBkT}A}d@DmGdAsHlCcInFuG`XeO|DyDtCsF~BaMlf@mlHLcKaAaMoVigA", v = 105 },
+]
+posts = [[0, 45.64598, 9.20289], [1, 45.63868, 9.20996], [2, 45.63012, 9.21391], [3, 45.62156, 9.21785], [4, 45.61365, 9.22359], [5, 45.60755, 9.23304], [6, 45.60147, 9.24251], [7, 45.59539, 9.25198], [8, 45.5893, 9.26144], [9, 45.58321, 9.2709], [10, 45.5751, 9.27132], [11, 45.56707, 9.26557], [12, 45.55955, 9.25853], [13, 45.55229, 9.25095], [14, 45.545, 9.24342], [15, 45.53767, 9.23599], [16, 45.53042, 9.2284], [17, 45.5226, 9.22208], [18, 45.51474, 9.2159], [19, 45.50644, 9.2117], [20, 45.49811, 9.21522], [21, 45.49387, 9.21225], [22, 45.49937, 9.21861], [23, 45.50026, 9.2066], [24, 45.50312, 9.20727], [25, 45.5111, 9.21319], [26, 45.51916, 9.21885], [27, 45.52686, 9.22547], [28, 45.53438, 9.23244], [29, 45.54175, 9.23981], [30, 45.549, 9.2474], [31, 45.5563, 9.2549], [32, 45.56346, 9.26264], [33, 45.57128, 9.26898], [34, 45.57936, 9.27459], [35, 45.5829, 9.28614], [36, 45.59041, 9.29317], [37, 45.59803, 9.30001], [38, 45.60564, 9.30685], [39, 45.61326, 9.31368], [40, 45.62088, 9.32052], [41, 45.62754, 9.32892], [42, 45.63292, 9.33921], [43, 45.63832, 9.34951], [44, 45.64371, 9.3598], [45, 45.64909, 9.3701], [46, 45.65594, 9.37839], [47, 45.66362, 9.38498], [48, 45.66979, 9.39372], [49, 45.67214, 9.40614], [50, 45.67447, 9.41858], [51, 45.67677, 9.43102], [52, 45.67911, 9.44345], [53, 45.68362, 9.45415], [54, 45.68421, 9.46669], [55, 45.68394, 9.47955], [56, 45.68488, 9.49234], [57, 45.686, 9.50512], [58, 45.68712, 9.51789], [59, 45.6882, 9.53067], [60, 45.68967, 9.54334], [61, 45.69363, 9.55489], [62, 45.69766, 9.56641], [63, 45.69927, 9.57835], [64, 45.70027, 9.59088], [65, 45.69839, 9.60249], [66, 45.69194, 9.61034], [67, 45.69029, 9.623], [68, 45.68863, 9.63565], [69, 45.68699, 9.6483], [70, 45.68582, 9.66099], [71, 45.68952, 9.67271]]
+
+[[connections]]
+km = 0
+station = "Seregno"
+lines = [
+  { id = "ferrovia-milano-chiasso", name = "Ferrovia Milano-Chiasso", km = 29.129 },
+  { id = "ferrovia-olimpino-ii", name = "Ferrovia Olimpino II", km = 26.899 },
+  { id = "ferrovia-saronno-seregno", name = "Ferrovia Saronno-Seregno", km = 0.198 },
+]
+
+[[connections]]
+km = 9.69
+station = "Monza"
+lines = [
+  { id = "ferrovia-monza-molteno-lecco", ref = "27", name = "Ferrovia Monza-Molteno-Lecco", km = 0.185 },
+  { id = "ferrovia-lecco-brescia", ref = "28", name = "Ferrovia Lecco-Brescia", km = 44.764 },
+  { id = "ferrovia-milano-lecco", name = "Ferrovia Milano-Lecco", km = 10.468 },
+]
+
+[[connections]]
+km = 18.217
+station = "Milano Greco Pirelli"
+lines = [
+  { id = "ferrovia-cintura-di-milano", name = "Ferrovia Cintura di Milano", km = 10.919 },
+]
+
+[[connections]]
+km = 21.936
+station = "Turro"
+lines = [
+  { id = "ferrovia-milano-venezia", ref = "46;53", name = "Ferrovia Milano-Venezia", km = 1.871 },
+  { id = "ferrovia-cintura-di-milano", name = "Ferrovia Cintura di Milano", km = 15.493 },
+  { id = "ferrovia-milano-verona-av-ac", name = "Ferrovia Milano-Verona AV/AC", km = 0.375 },
+  { id = "tav-milano-verona-venezia", name = "TAV Milano-Verona-Venezia", km = 0.375 },
+]
+
+[[connections]]
+km = 28.926
+station = "Sesto 1º Maggio FS"
+lines = [
+  { id = "ferrovia-milano-chiasso", name = "Ferrovia Milano-Chiasso", km = 43.661 },
+  { id = "ferrovia-olimpino-ii", name = "Ferrovia Olimpino II", km = 41.426 },
+]
+
+[[connections]]
+km = 37.714
+station = "Villasanta Parco"
+lines = [
+  { id = "ferrovia-monza-molteno-lecco", ref = "27", name = "Ferrovia Monza-Molteno-Lecco", km = 4.073 },
+  { id = "ferrovia-lecco-brescia", ref = "28", name = "Ferrovia Lecco-Brescia", km = 40.875 },
+]
+
+[[connections]]
+km = 45.615
+station = "Carnate-Usmate"
+lines = [
+  { id = "ferrovia-milano-lecco", name = "Ferrovia Milano-Lecco", km = 22.306 },
+]

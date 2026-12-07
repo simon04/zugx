@@ -1,0 +1,31 @@
+id = "ferrovia-bussoleno-susa"
+name = "Ferrovia Bussoleno-Susa"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.455
+length = 6.455
+speeds = [[0, 0.63, 50, 50], [0.63, 6.455, 80, 80]]
+curves = [[0.1, 0.15, 780], [0.2, 0.325, 1620], [1.05, 1.35, 860], [2.475, 2.8, 1130], [3.75, 4.15, 1610], [5.05, 5.475, 500]]
+points = [
+  { km = 0.009, kind = "station", label = "Susa", pos = [45.13838, 7.05214] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.419, kmTo = 0.445, length = 26 },
+  { kind = "bridge", kmFrom = 1.686, kmTo = 1.75, length = 63 },
+  { kind = "bridge", kmFrom = 2.202, kmTo = 2.212, length = 10 },
+  { kind = "bridge", kmFrom = 5.398, kmTo = 5.41, length = 12 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yaorGaj`j@dCwp@", v = 50 },
+  { line = "s}nrGy{aj@hBm_@", v = 80 },
+  { line = "iznrGg|bj@@Y", tunnel = true, v = 80 },
+  { line = "gznrGa}bj@HqQwLy~ASuTvF}yAfBeNrRgeAv@wLq@uK_UekA", v = 80 },
+]
+posts = [[0, 45.13837, 7.05201], [1, 45.13722, 7.06464], [2, 45.13839, 7.07718], [3, 45.1392, 7.08977], [4, 45.13803, 7.1024], [5, 45.13479, 7.11429], [6, 45.13644, 7.12633]]

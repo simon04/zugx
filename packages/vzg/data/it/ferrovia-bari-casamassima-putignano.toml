@@ -1,0 +1,68 @@
+id = "ferrovia-bari-casamassima-putignano"
+ref = "1bis"
+name = "Ferrovia Bari – Casamassima – Putignano"
+operator = "Ferrovie del Sud Est"
+gauge = "1435"
+wikidata = "Q3743305"
+from = "Bari Mungivacca"
+to = "Putignano"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 43.151
+length = 43.151
+speeds = [[0, 0.046, 80, 80], [0.046, 1.246, 30, 30], [1.246, 4.763, 65, 65], [4.763, 40.794, 85, 85], [40.794, 43.151, 60, 60]]
+curves = [[0.1, 0.625, 370], [2.35, 2.725, 600], [3.2, 3.3, 2930], [3.75, 4.125, 480], [5.75, 5.825, 2310], [6.25, 6.45, 740], [7.4, 7.65, 700], [8, 8.2, 2710], [10.425, 10.625, 890], [11.4, 11.625, 570], [11.875, 12.175, 660], [13.65, 13.925, 950], [14.575, 14.775, 950], [15.1, 15.425, 640], [18.2, 18.375, 1360], [19.775, 19.975, 1040], [22.75, 22.85, 1660], [24.75, 25.475, 510], [25.825, 26.225, 1080], [30.975, 31.35, 630], [32.2, 32.7, 690], [34.025, 34.275, 810], [34.5, 34.775, 780], [35.9, 36.15, 740], [37.575, 37.7, 1540], [38.25, 38.45, 870], [38.625, 38.75, 1200], [39.125, 39.275, 1170], [39.6, 39.775, 750], [39.9, 40.175, 680], [40.425, 40.675, 840], [41.675, 41.825, 1390], [42.1, 42.5, 420], [42.6, 43.05, 420]]
+points = [
+  { km = 0, kind = "station", label = "Mungivacca", pos = [41.09022, 16.90013] },
+  { km = 3.684, kind = "halt", label = "Bari Ceglie-Carbonara", pos = [41.06839, 16.87113] },
+  { km = 4.514, kind = "halt", label = "Bari La Fitta", pos = [41.06126, 16.87178] },
+  { km = 6.64, kind = "station", label = "Valenzano", pos = [41.04297, 16.87899] },
+  { km = 7.872, kind = "halt", label = "Valenzano Lamie", pos = [41.03206, 16.87842] },
+  { km = 10.777, kind = "station", label = "Adelfia", pos = [41.00649, 16.87198] },
+  { km = 17.88, kind = "station", label = "Casamassima", pos = [40.95442, 16.91467] },
+  { km = 25.566, kind = "station", label = "Sammichele", pos = [40.89311, 16.94981] },
+  { km = 31.843, kind = "station", label = "Turi", pos = [40.91434, 17.01744] },
+  { km = 39.703, kind = "halt", label = "Putignano San Pietro Piturno", pos = [40.87019, 17.08766] },
+  { km = 43.151, kind = "station", label = "Putignano", pos = [40.85675, 17.12336] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.246, kmTo = 1.279, length = 32 },
+  { kind = "bridge", kmFrom = 4.86, kmTo = 4.873, length = 13 },
+  { kind = "tunnel", kmFrom = 10.95, kmTo = 11.08, length = 131 },
+  { kind = "bridge", kmFrom = 11.649, kmTo = 11.681, length = 33 },
+  { kind = "bridge", kmFrom = 26.041, kmTo = 26.058, length = 17 },
+  { kind = "bridge", kmFrom = 42.518, kmTo = 42.531, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "shxyFk{cfBhAm@", v = 80 },
+  { line = "ifxyFy|cfBnEy@xDN|D`BrC~ClB|EnNrj@", v = 30 },
+  { line = "o|vyFocbfBtZzlAtCvGrDzDlY~Rz\\jR", v = 65 },
+  { line = "e~syFs_~eBJD", tunnel = true, v = 65 },
+  { line = "y}syFm_~eB|EjAnEQxd@oN", v = 65 },
+  { line = "qjryFcm~eBbt@wTt^uNp}@eEzD^f`@~K|}Bt`@nXB", v = 85 },
+  { line = "swgyF}h~eBhFC", tunnel = true, v = 85 },
+  { line = "ipgyFai~eBlWo@jS_LdDqCbCuDlu@_aBzCoDxa@a_@zRo]hFaF|wCinAdhAoy@tEkCfwCobA~nBsa@|EsCfEmFlC}Hn@wHu@kd@sBaR}`C_cIa@gE?gH`FmiAnBmJnD}Gd_AgbAtCmFjIyTzByDd|@_y@jr@u`BbS{o@dKoQbOs]zQoYpHqT~TsTxHwN", v = 85 },
+  { line = "qdlxFegjgBx^yv@zKy]h@sFC{DiDwSUoERuE~BwLBeE", v = 60 },
+]
+posts = [[0, 41.08954, 16.90054], [1, 41.08343, 16.89426], [2, 41.07959, 16.88347], [3, 41.07385, 16.87487], [4, 41.0657, 16.87009], [5, 41.05709, 16.87349], [6, 41.04854, 16.87719], [7, 41.03977, 16.87928], [8, 41.03097, 16.87797], [9, 41.02216, 16.87554], [10, 41.01334, 16.87327], [11, 41.00445, 16.872], [12, 40.99594, 16.87484], [13, 40.99048, 16.88428], [14, 40.98472, 16.89332], [15, 40.97788, 16.90091], [16, 40.97015, 16.90653], [17, 40.96177, 16.91084], [18, 40.95339, 16.91517], [19, 40.94552, 16.92086], [20, 40.93772, 16.92674], [21, 40.92919, 16.93052], [22, 40.92066, 16.9343], [23, 40.91209, 16.93786], [24, 40.90332, 16.94053], [25, 40.89473, 16.94378], [26, 40.89349, 16.95494], [27, 40.89743, 16.96559], [28, 40.90166, 16.97609], [29, 40.90589, 16.98659], [30, 40.91011, 16.9971], [31, 40.91435, 17.0076], [32, 40.91415, 17.01931], [33, 40.9098, 17.02899], [34, 40.90273, 17.03636], [35, 40.89669, 17.04495], [36, 40.88936, 17.05184], [37, 40.88417, 17.06154], [38, 40.87939, 17.0716], [39, 40.87431, 17.08135], [40, 40.86887, 17.09073], [41, 40.86249, 17.09894], [42, 40.85733, 17.10865], [43, 40.85668, 17.11989]]
+
+[[connections]]
+km = 0
+station = "Mungivacca"
+lines = [
+  { id = "ferrovia-bari-martina-franca-taranto", ref = "1", name = "Ferrovia Bari – Martina Franca – Taranto", km = 4.302 },
+  { id = "ferrovia-bari-taranto", name = "Ferrovia Bari – Taranto", km = 0 },
+]
+
+[[connections]]
+km = 43.151
+station = "Putignano"
+lines = [
+  { id = "ferrovia-bari-martina-franca-taranto", ref = "1", name = "Ferrovia Bari – Martina Franca – Taranto", km = 43.584 },
+  { id = "ferrovia-bari-taranto", name = "Ferrovia Bari – Taranto", km = 43.227 },
+]

@@ -1,0 +1,34 @@
+id = "modena-mantova"
+name = "Modena - Mantova"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 17.218
+length = 17.218
+speeds = [[0, 17.218, 140, 140]]
+curves = [[9.3, 9.375, 2410], [9.45, 9.55, 1750], [9.65, 9.9, 1950], [10.025, 10.15, 1390], [10.225, 10.275, 2060]]
+points = [
+  { km = 8.665, kind = "station", label = "Rolo-Novi-Fabbrico", pos = [44.88582, 10.86792] },
+  { km = 12.662, kind = "stop", label = "Villanova di Reggiolo", pos = [44.91598, 10.84247] },
+  { km = 16.003, kind = "station", label = "Gonzaga-Reggiolo", pos = [44.9393, 10.81572] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.829, kmTo = 3.841, length = 12 },
+  { kind = "bridge", kmFrom = 6.401, kmTo = 6.426, length = 25 },
+  { kind = "bridge", kmFrom = 6.481, kmTo = 6.499, length = 18 },
+  { kind = "bridge", kmFrom = 10.213, kmTo = 10.228, length = 16 },
+  { kind = "bridge", kmFrom = 10.777, kmTo = 10.828, length = 51 },
+  { kind = "bridge", kmFrom = 10.917, kmTo = 10.994, length = 76 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}vnpGedmaAmzGp`A", v = 140 },
+  { line = "krwpGsbkaAMB", tunnel = true, v = 140 },
+  { line = "yrwpGobkaAyhFvu@iQvFgJjF}G`FmRjTmbH|oI", v = 140 },
+]
+posts = [[0, 44.80895, 10.88595], [1, 44.81782, 10.88392], [2, 44.8267, 10.88187], [3, 44.83557, 10.87982], [4, 44.84444, 10.87772], [5, 44.85332, 10.87568], [6, 44.86219, 10.87362], [7, 44.87106, 10.87155], [8, 44.87994, 10.86947], [9, 44.88881, 10.86742], [10, 44.89732, 10.86362], [11, 44.9044, 10.85582], [12, 44.91136, 10.84777], [13, 44.91833, 10.83974], [14, 44.92526, 10.83165], [15, 44.93223, 10.82363], [16, 44.9392, 10.81559], [17, 44.94617, 10.80756]]

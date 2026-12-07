@@ -1,0 +1,153 @@
+id = "ferrovia-venezia-santa-lucia-sacile"
+name = "Ferrovia Venezia Santa Lucia - Sacile"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 1
+kmTo = 64
+length = 63.002
+speeds = [[1, 2, 80, 80], [2, 3.891, 140, 140], [3.891, 17, 150, 150], [17, 19, 135, 150], [19, 21, 75, 75], [21, 24, 90, 90], [24, 34, 150, 150], [34, 41, 115, 115], [41, 45, 150, 150], [45, 47.849, 115, 115], [47.849, 49.647, 115, 150], [49.647, 64, 150, 150]]
+curves = [[1.101, 1.302, 1110], [2.442, 2.515, 2090], [7.733, 7.882, 1730], [9.61, 9.71, 2300], [11.508, 11.733, 1700], [15.756, 15.831, 2230], [19.478, 19.93, 820], [20.055, 20.422, 450], [21.059, 21.259, 940], [21.384, 21.658, 530], [21.833, 22.109, 490], [28.362, 28.487, 1800], [34.383, 34.909, 800], [35.811, 36.136, 850], [38.511, 39.089, 770], [40.232, 40.458, 1370], [47.057, 47.673, 970], [50.492, 50.644, 1920], [58.314, 58.513, 1760], [62.946, 63.322, 1300]]
+points = [
+  { km = 1.165, kind = "signal", signal = "main", dir = -1 },
+  { km = 1.283, kind = "stop", label = "Venezia Mestre Gazzera", pos = [45.49034, 12.2227] },
+  { km = 2.132, kind = "signal", signal = "main", dir = -1 },
+  { km = 3.453, kind = "signal", signal = "distant", dir = 1 },
+  { km = 3.503, kind = "signal", label = "P101", signal = "main", dir = -1 },
+  { km = 3.837, kind = "stop", label = "Venezia Mestre Ospedale", pos = [45.51331, 12.22562] },
+  { km = 4.971, kind = "signal", label = "103d", signal = "main", dir = 1 },
+  { km = 5.019, kind = "signal", label = "P103", signal = "main", dir = -1 },
+  { km = 6.353, kind = "signal", signal = "distant", dir = 1 },
+  { km = 6.398, kind = "signal", label = "105;501", signal = "main", dir = -1 },
+  { km = 7.869, kind = "signal", label = "P107", signal = "main", dir = -1 },
+  { km = 8.086, kind = "signal", signal = "main", dir = 1 },
+  { km = 8.955, kind = "signal", label = "109", signal = "main", dir = -1 },
+  { km = 9.274, kind = "station", label = "Mogliano Veneto", pos = [45.56199, 12.23301] },
+  { km = 9.495, kind = "signal", label = "111d", signal = "main", dir = 1 },
+  { km = 10.523, kind = "signal", signal = "main", dir = -1 },
+  { km = 12.036, kind = "signal", label = "P111", signal = "main", dir = -1 },
+  { km = 12.316, kind = "signal", signal = "distant", dir = 1 },
+  { km = 13.708, kind = "signal", label = "P113d", signal = "main", dir = 1 },
+  { km = 13.75, kind = "signal", label = "P113", signal = "main", dir = -1 },
+  { km = 13.91, kind = "stop", label = "Preganziol", pos = [45.60358, 12.23161] },
+  { km = 15.188, kind = "signal", label = "P115", signal = "main", dir = -1 },
+  { km = 16.329, kind = "stop", label = "San Trovaso", pos = [45.62524, 12.23273] },
+  { km = 16.692, kind = "signal", label = "P117", signal = "main", dir = -1 },
+  { km = 18.141, kind = "signal", signal = "distant", dir = 1 },
+  { km = 18.188, kind = "signal", label = "P119", signal = "main", dir = -1 },
+  { km = 19.54, kind = "signal", label = "P121", signal = "main", dir = -1 },
+  { km = 19.748, kind = "signal", signal = "main", dir = 1 },
+  { km = 20.583, kind = "signal", signal = "shunting", dir = -1 },
+  { km = 20.612, kind = "signal", label = "123", signal = "main,route", dir = -1 },
+  { km = 20.732, kind = "signal", signal = "departure", dir = -1 },
+  { km = 20.9, kind = "station", label = "Treviso Centrale", pos = [45.66006, 12.24522] },
+  { km = 21.103, kind = "signal", signal = "main,route", dir = 1 },
+  { km = 21.129, kind = "signal", signal = "shunting", dir = 1 },
+  { km = 22.433, kind = "signal", signal = "main", dir = -1 },
+  { km = 23.076, kind = "signal", label = "11d", signal = "main", dir = 1 },
+  { km = 23.647, kind = "signal", signal = "main", dir = -1, measured = true },
+  { km = 24.852, kind = "signal", signal = "distant", dir = -1 },
+  { km = 25.707, kind = "signal", signal = "distant", dir = 1 },
+  { km = 26.926, kind = "signal", label = "13d", signal = "main", dir = 1 },
+  { km = 27.216, kind = "stop", label = "Lancenigo", pos = [45.71015, 12.26556] },
+  { km = 27.415, kind = "signal", label = "13", signal = "main", dir = -1 },
+  { km = 28.62, kind = "signal", signal = "distant", dir = -1 },
+  { km = 32.559, kind = "signal", signal = "distant", dir = 1 },
+  { km = 33.779, kind = "signal", signal = "main", dir = 1 },
+  { km = 34.708, kind = "signal", label = "15", signal = "main", dir = -1 },
+  { km = 34.752, kind = "station", label = "Spresiano", pos = [45.77761, 12.26682] },
+  { km = 34.962, kind = "signal", signal = "departure", dir = 1 },
+  { km = 35.385, kind = "signal", label = "15d", signal = "main", dir = 1 },
+  { km = 36.092, kind = "signal", signal = "main", dir = -1 },
+  { km = 37.303, kind = "signal", signal = "distant", dir = -1 },
+  { km = 38.518, kind = "signal", signal = "distant", dir = 1 },
+  { km = 40.058, kind = "stop", label = "Susegana", pos = [45.82114, 12.2582] },
+  { km = 40.317, kind = "signal", label = "17d", signal = "main", dir = 1 },
+  { km = 41.011, kind = "signal", label = "17", signal = "main", dir = -1 },
+  { km = 42.292, kind = "signal", signal = "distant", dir = -1 },
+  { km = 45.301, kind = "signal", signal = "distant", dir = 1 },
+  { km = 46.514, kind = "signal", signal = "main", dir = 1 },
+  { km = 47.647, kind = "signal", label = "19", signal = "main", dir = -1 },
+  { km = 47.849, kind = "station", label = "Conegliano", pos = [45.8847, 12.299] },
+  { km = 48.018, kind = "signal", signal = "main", dir = 1 },
+  { km = 48.546, kind = "signal", signal = "main", dir = -1 },
+  { km = 49.451, kind = "signal", label = "1;19d", signal = "main", dir = 1 },
+  { km = 50.053, kind = "signal", label = "EST", signal = "combined", dir = -1 },
+  { km = 51.27, kind = "signal", signal = "distant", dir = -1 },
+  { km = 54.037, kind = "signal", signal = "distant", dir = 1 },
+  { km = 55.238, kind = "signal", label = "21d", signal = "main", dir = 1 },
+  { km = 55.491, kind = "stop", label = "Pianzano", pos = [45.9135, 12.38809] },
+  { km = 55.745, kind = "signal", label = "21", signal = "main", dir = -1 },
+  { km = 56.951, kind = "signal", signal = "distant", dir = -1 },
+  { km = 59.429, kind = "stop", label = "Orsago", pos = [45.92822, 12.43432] },
+  { km = 61.981, kind = "signal", signal = "distant", dir = 1 },
+  { km = 63.214, kind = "signal", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.227, kmTo = 2.249, length = 23 },
+  { kind = "bridge", kmFrom = 6.682, kmTo = 6.701, length = 19 },
+  { kind = "bridge", kmFrom = 9.968, kmTo = 9.985, length = 17 },
+  { kind = "bridge", kmFrom = 10.09, kmTo = 10.105, length = 15 },
+  { kind = "bridge", kmFrom = 11.16, kmTo = 11.17, length = 10 },
+  { kind = "bridge", kmFrom = 22.072, kmTo = 22.101, length = 29 },
+  { kind = "bridge", kmFrom = 22.211, kmTo = 22.227, length = 16 },
+  { kind = "bridge", kmFrom = 22.266, kmTo = 22.289, length = 23 },
+  { kind = "bridge", kmFrom = 23.487, kmTo = 23.505, length = 18 },
+  { kind = "bridge", kmFrom = 23.773, kmTo = 23.788, length = 15 },
+  { kind = "bridge", kmFrom = 31.541, kmTo = 31.606, length = 64 },
+  { kind = "bridge", kmFrom = 37.008, kmTo = 37.024, length = 16 },
+  { kind = "bridge", kmFrom = 37.457, kmTo = 37.47, length = 14 },
+  { kind = "bridge", kmFrom = 39.057, kmTo = 39.539, length = 486 },
+  { kind = "bridge", kmFrom = 40.008, kmTo = 40.02, length = 12 },
+  { kind = "bridge", kmFrom = 40.881, kmTo = 40.891, length = 10 },
+  { kind = "bridge", kmFrom = 41.209, kmTo = 41.22, length = 11 },
+  { kind = "bridge", kmFrom = 41.879, kmTo = 41.902, length = 22 },
+  { kind = "bridge", kmFrom = 43.093, kmTo = 43.107, length = 14 },
+  { kind = "bridge", kmFrom = 44.232, kmTo = 44.25, length = 18 },
+  { kind = "bridge", kmFrom = 45.099, kmTo = 45.123, length = 24 },
+  { kind = "bridge", kmFrom = 45.86, kmTo = 45.87, length = 10 },
+  { kind = "bridge", kmFrom = 46.009, kmTo = 46.031, length = 22 },
+  { kind = "bridge", kmFrom = 46.398, kmTo = 46.423, length = 26 },
+  { kind = "bridge", kmFrom = 46.589, kmTo = 46.617, length = 28 },
+  { kind = "bridge", kmFrom = 46.655, kmTo = 46.667, length = 12 },
+  { kind = "bridge", kmFrom = 47.259, kmTo = 47.271, length = 13 },
+  { kind = "bridge", kmFrom = 48.087, kmTo = 48.117, length = 30 },
+  { kind = "bridge", kmFrom = 48.304, kmTo = 48.316, length = 12 },
+  { kind = "bridge", kmFrom = 48.963, kmTo = 48.976, length = 14 },
+  { kind = "bridge", kmFrom = 50.412, kmTo = 50.425, length = 13 },
+  { kind = "bridge", kmFrom = 50.609, kmTo = 50.625, length = 15 },
+  { kind = "bridge", kmFrom = 51.508, kmTo = 51.521, length = 13 },
+  { kind = "bridge", kmFrom = 62.185, kmTo = 62.207, length = 22 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{istGairiAqLbAgi@wA", v = 80 },
+  { line = "uautGuiriA{[eAqlA{M", v = 140 },
+  { line = "clxtGwzriA_}Eei@geBe@olBvQ}eF}QcuDdC", v = 150 },
+  { line = "}zruGcbtiA}[RaJmA_FeCaJ_LiCgGy@{GGqt@", v = 75 },
+  { line = "k{tuGy{viAS_NgDoXqBoEwJgNwBiByCiAamAqPq[yC", v = 90 },
+  { line = "wcyuGavyiA{uF}g@eyHiA", v = 150 },
+  { line = "ytjvGia{iAm[JcLnDmEnDuk@fn@cIxEajC|l@cJi@mIqEs|@yw@ob@oS", v = 115 },
+  { line = "k}uvGcgziAsoEqwB", v = 150 },
+  { line = "_n|vGu_~iAc]iPysA_j@_GkFeGyIeHyT", v = 115 },
+  { line = "iz`wG_dajAuiAsaEkeD_`QkbCw`IiDeR_Hoy@", v = 150 },
+]
+posts = [[1, 45.48782, 12.22305], [2, 45.49675, 12.22315], [3, 45.50596, 12.22437], [4, 45.51474, 12.22607], [5, 45.52371, 12.22779], [6, 45.5325, 12.22948], [7, 45.54153, 12.23122], [8, 45.55048, 12.23266], [9, 45.55943, 12.23282], [10, 45.56842, 12.23239], [11, 45.57736, 12.23076], [12, 45.58631, 12.23004], [13, 45.59529, 12.23079], [14, 45.60441, 12.23155], [15, 45.61329, 12.23229], [16, 45.62224, 12.23283], [17, 45.63127, 12.23261], [18, 45.64024, 12.2324], [19, 45.64927, 12.23218], [20, 45.6578, 12.23431], [21, 45.65958, 12.24653], [22, 45.66372, 12.25713], [23, 45.67251, 12.25924], [24, 45.6814, 12.26097], [25, 45.69038, 12.26247], [26, 45.6993, 12.26395], [27, 45.7082, 12.26543], [28, 45.71719, 12.26693], [29, 45.72616, 12.2676], [30, 45.73516, 12.26766], [31, 45.74417, 12.26772], [32, 45.75316, 12.26778], [33, 45.76216, 12.26783], [34, 45.77117, 12.26789], [35, 45.77968, 12.26521], [36, 45.78698, 12.25775], [37, 45.79573, 12.2547], [38, 45.80452, 12.25177], [39, 45.81315, 12.25121], [40, 45.82078, 12.25824], [41, 45.82886, 12.2637], [42, 45.83717, 12.2685], [43, 45.84554, 12.27334], [44, 45.85385, 12.27814], [45, 45.86224, 12.28299], [46, 45.87061, 12.28755], [47, 45.87914, 12.29182], [48, 45.88537, 12.30077], [49, 45.8897, 12.31198], [50, 45.89401, 12.32315], [51, 45.89792, 12.33462], [52, 45.90136, 12.34654], [53, 45.9048, 12.35847], [54, 45.90822, 12.37035], [55, 45.91167, 12.38231], [56, 45.91512, 12.39426], [57, 45.91853, 12.40613], [58, 45.92195, 12.418], [59, 45.92607, 12.42951], [60, 45.93062, 12.44061], [61, 45.93518, 12.45173], [62, 45.93973, 12.46282], [63, 45.94428, 12.47398], [64, 45.94657, 12.48641]]
+
+[[connections]]
+km = 20.9
+station = "Treviso Centrale"
+lines = [
+  { id = "ferrovia-vicenza-treviso", ref = "55", name = "Ferrovia Vicenza - Treviso", km = 60.061 },
+]
+
+[[connections]]
+km = 47.849
+station = "Conegliano"
+lines = [
+  { id = "ferrovia-ponte-nelle-alpi-conegliano", ref = "54", name = "Ferrovia Ponte nelle Alpi - Conegliano", km = -0.082 },
+]

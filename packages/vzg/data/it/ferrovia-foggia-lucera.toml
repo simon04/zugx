@@ -1,0 +1,48 @@
+id = "ferrovia-foggia-lucera"
+name = "Ferrovia Foggia – Lucera"
+operator = "Ferrovie del Gargano"
+gauge = "1435"
+wikidata = "Q3743421"
+from = "Foggia"
+to = "Lucera"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 19.431
+length = 19.431
+speeds = [[0, 19.431, 145, 145]]
+curves = [[0.15, 0.225, 1420], [0.3, 0.375, 1270], [1.4, 1.8, 1050], [5.475, 5.65, 2140], [5.975, 6.05, 2500], [6.95, 7.125, 1950], [7.825, 7.925, 2360], [15, 15.6, 1050], [16.075, 16.725, 1080], [17.55, 17.725, 1550]]
+points = [
+  { km = 0, kind = "station", label = "Foggia", uic = "8311100", pos = [41.46592, 15.55583] },
+  { km = 2.011, kind = "stop", label = "Foggia Candelaro", pos = [41.47322, 15.53214] },
+  { km = 7.343, kind = "halt", label = "Don Bosco", pos = [41.47527, 15.46827] },
+  { km = 18.311, kind = "station", label = "Lucera 2", pos = [41.49739, 15.34157] },
+  { km = 19.174, kind = "station", label = "Lucera", pos = [41.49944, 15.33157] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.584, kmTo = 1.615, length = 31 },
+  { kind = "bridge", kmFrom = 5.413, kmTo = 5.464, length = 51 },
+  { kind = "bridge", kmFrom = 7.045, kmTo = 7.057, length = 12 },
+  { kind = "bridge", kmFrom = 9.397, kmTo = 9.425, length = 28 },
+  { kind = "tunnel", kmFrom = 17.772, kmTo = 17.855, length = 84 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "m{a|Fm||}Akd@d_BkCnQkNr}Gx@td@\\hhAoCr{@chAfsOsApJ}CvKqDtHgUh_@oC~GiCxKqArMcDnaAgAfN", v = 145 },
+  { line = "qug|Fwrt|Ag@`E", tunnel = true, v = 145 },
+  { line = "yvg|Fult|A{VzpB", v = 145 },
+]
+posts = [[0, 41.46631, 15.55415], [1, 41.47048, 15.54352], [2, 41.47321, 15.53226], [3, 41.47383, 15.52029], [4, 41.47446, 15.50832], [5, 41.4751, 15.49634], [6, 41.47518, 15.48437], [7, 41.475, 15.47237], [8, 41.47597, 15.46044], [9, 41.47759, 15.44864], [10, 41.47923, 15.43683], [11, 41.48086, 15.42503], [12, 41.48248, 15.41322], [13, 41.48411, 15.40141], [14, 41.48573, 15.38961], [15, 41.48736, 15.3778], [16, 41.49227, 15.36801], [17, 41.49521, 15.35698], [18, 41.49664, 15.34516], [19, 41.49906, 15.3336]]
+
+[[connections]]
+km = 0
+station = "Foggia"
+lines = [
+  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", km = 0.464 },
+  { id = "ferrovia-foggia-manfredonia", ref = "134", name = "Ferrovia Foggia – Manfredonia", km = 0.37 },
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 524.329 },
+  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 122.393 },
+]

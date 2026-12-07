@@ -1,0 +1,54 @@
+id = "ferrovia-mortara-asti"
+name = "Ferrovia Mortara-Asti"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q802080"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 64.419
+kmTo = 93.584
+length = 29.119
+speeds = [[64.419, 65.428, "", ""], [65.428, 68, 60, 60], [68, 73, 105, 105], [73, 93.392, 80, 80], [93.392, 93.584, "", ""]]
+curves = [[64.544, 65.044, 460], [65.344, 65.894, 470], [66.044, 66.369, 760], [66.594, 67.469, 520], [69.292, 69.717, 900], [72.318, 72.693, 1120], [72.818, 73.169, 890], [73.945, 74.396, 1030], [74.771, 75.172, 620], [75.222, 75.622, 740], [76.724, 77.244, 820], [79.915, 80.44, 600], [80.49, 80.69, 1250], [87.39, 87.64, 850], [89.74, 89.84, 1600], [92.215, 92.665, 610], [93.015, 93.415, 1260]]
+points = [
+  { km = 65.117, kind = "station", label = "Casale Monferrato", pos = [45.134, 8.46005] },
+  { km = 79.666, kind = "station", label = "Candia Lomellina", pos = [45.17983, 8.59315] },
+  { km = 93.584, kind = "station", label = "Mortara", pos = [45.25211, 8.73213] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 65.962, kmTo = 65.99, length = 28 },
+  { kind = "bridge", kmFrom = 66.068, kmTo = 66.079, length = 11 },
+  { kind = "bridge", kmFrom = 66.365, kmTo = 66.611, length = 246 },
+  { kind = "bridge", kmFrom = 73.975, kmTo = 74.007, length = 31 },
+  { kind = "bridge", kmFrom = 75.687, kmTo = 75.723, length = 36 },
+  { kind = "bridge", kmFrom = 76.095, kmTo = 76.433, length = 338 },
+  { kind = "bridge", kmFrom = 79.542, kmTo = 79.553, length = 11 },
+  { kind = "bridge", kmFrom = 88.677, kmTo = 88.716, length = 39 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mfmrGebtr@mGdOwClCoClAgFh@kWmC" },
+  { line = "wwnrGgnsr@oFfBoFnG_BvDsFnSaE|HoQxQwHlCuDJ{Di@aEmBoCeCwD_H{Ni`@", v = 60 },
+  { line = "m_rrG}yrr@gi@awA{CgMy@qHkJayEdAcRfCwP`@gH", v = 105 },
+  { line = "gtsrG_r~r@HcH_CgcAgAwMoBuIeNa`@_DaGsHaG{LsFcEuEsh@wjAoEePeA_N_Cg{Ee@kI{A}HqDaI}GmImDmG_tFq{KmGuXyh@eoCoaAyoDyDwG{EaEkYeMwNcC", v = 80 },
+  { line = "k~dsGcjht@wIU" },
+]
+posts = [[65, 45.13295, 8.45998], [66, 45.14035, 8.45596], [67, 45.14748, 8.44925], [68, 45.15335, 8.45743], [69, 45.15841, 8.46798], [70, 45.16146, 8.47965], [71, 45.16212, 8.49237], [72, 45.16277, 8.50509], [73, 45.1618, 8.5176], [74, 45.16242, 8.53029], [75, 45.16694, 8.54105], [76, 45.1738, 8.54873], [77, 45.17898, 8.55908], [78, 45.17953, 8.57189], [79, 45.17975, 8.58465], [80, 45.18002, 8.5974], [81, 45.18541, 8.60729], [82, 45.19122, 8.61704], [83, 45.19702, 8.62679], [84, 45.20282, 8.63654], [85, 45.20862, 8.6463], [86, 45.21442, 8.65605], [87, 45.22022, 8.6658], [88, 45.22489, 8.67657], [89, 45.22832, 8.68838], [90, 45.2319, 8.70007], [91, 45.23614, 8.71134], [92, 45.24035, 8.72263], [93, 45.24704, 8.73027]]
+
+[[connections]]
+km = 65.117
+station = "Casale Monferrato"
+lines = [
+  { id = "ferrovia-chivasso-alessandria", name = "Ferrovia Chivasso-Alessandria", km = 17.169 },
+]
+
+[[connections]]
+km = 93.584
+station = "Mortara"
+lines = [
+  { id = "ferrovia-milano-mortara", ref = "31", name = "Ferrovia Milano-Mortara", km = 0.121 },
+  { id = "ferrovia-novara-alessandria", name = "Ferrovia Novara-Alessandria", km = 42.354 },
+]

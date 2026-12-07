@@ -1,0 +1,60 @@
+id = "ferrovia-pavia-alessandria"
+name = "Ferrovia Pavia - Alessandria"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 35.349
+length = 35.349
+speeds = [[0, 1.831, 100, 100], [1.831, 25.87, 130, 130], [25.87, 29.186, 100, 100], [29.186, 35.349, 130, 130]]
+curves = [[0.4, 0.975, 1020], [2.275, 2.4, 1680], [2.5, 2.625, 2070], [2.675, 2.775, 2090], [9.8, 10.25, 2020], [14.1, 14.85, 1010], [20.1, 20.825, 1020], [24.875, 25, 2250], [27.4, 27.8, 730], [27.875, 28.2, 1140], [28.3, 28.6, 1120], [28.8, 29.125, 1100], [34.775, 35.125, 2240]]
+points = [
+  { km = 0, kind = "station", label = "Torreberetti", pos = [45.0605, 8.66059] },
+  { km = 7.407, kind = "stop", label = "Mede", pos = [45.09509, 8.74251] },
+  { km = 12.533, kind = "station", label = "Lomello", pos = [45.11728, 8.79913] },
+  { km = 17.887, kind = "stop", label = "Ferrera Lomellina", pos = [45.11188, 8.86281] },
+  { km = 21.421, kind = "stop", label = "Sannazzaro", pos = [45.10557, 8.90515] },
+  { km = 21.422, kind = "station", label = "Sannazzaro de' Burgondi", pos = [45.10556, 8.90517] },
+  { km = 25.87, kind = "stop", label = "Pieve Albignola", pos = [45.11621, 8.95976] },
+  { km = 29.186, kind = "stop", label = "Zinasco Nuovo", pos = [45.12452, 8.99976] },
+  { km = 31.807, kind = "stop", label = "Sairano-Zinasco", pos = [45.1337, 9.03016] },
+  { km = 33.268, kind = "stop", label = "Sairano", pos = [45.13881, 9.04696] },
+  { km = 35.346, kind = "station", label = "Cava-Carbonara", pos = [45.14708, 9.07139] },
+  { km = 35.349, kind = "stop", label = "Cava Carbonara", pos = [45.14705, 9.07147] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.033, kmTo = 1.043, length = 10 },
+  { kind = "bridge", kmFrom = 8.133, kmTo = 8.147, length = 14 },
+  { kind = "bridge", kmFrom = 9.789, kmTo = 9.799, length = 10 },
+  { kind = "bridge", kmFrom = 10.353, kmTo = 10.364, length = 11 },
+  { kind = "bridge", kmFrom = 11.717, kmTo = 11.729, length = 12 },
+  { kind = "bridge", kmFrom = 13.348, kmTo = 13.363, length = 15 },
+  { kind = "bridge", kmFrom = 13.384, kmTo = 13.445, length = 62 },
+  { kind = "bridge", kmFrom = 15.141, kmTo = 15.159, length = 18 },
+  { kind = "bridge", kmFrom = 17.35, kmTo = 17.36, length = 11 },
+  { kind = "bridge", kmFrom = 17.603, kmTo = 17.624, length = 21 },
+  { kind = "bridge", kmFrom = 20.868, kmTo = 20.894, length = 26 },
+  { kind = "bridge", kmFrom = 27.204, kmTo = 27.257, length = 53 },
+  { kind = "bridge", kmFrom = 28.216, kmTo = 28.273, length = 57 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_b`rGuxzs@uQqXsGwO_D}PoLaaA", v = 100 },
+  { line = "yoarG_w~s@cG{e@qCgN{D}MgeCm_Hgm@kwA", v = 130 },
+  { line = "{vgrG{tlt@Qc@", tunnel = true, v = 130 },
+  { line = "mwgrG_vlt@mj@}qAiImW{pAsfHqAgQPyQvBeQ~pB{dK~A_S?}MyA_Qm`AsrHcJsmA", v = 130 },
+  { line = "uwjrGi}tu@sPk}BeCaMwKmVgFwTsAeLsAk]_DyS", v = 100 },
+  { line = "wklrGiw|u@q{Ba{KgEeOoHcS", v = 130 },
+]
+posts = [[0, 45.0616, 8.66203], [1, 45.06685, 8.67208], [2, 45.06936, 8.68431], [3, 45.07306, 8.69582], [4, 45.07801, 8.70645], [5, 45.08296, 8.71708], [6, 45.08791, 8.72772], [7, 45.09287, 8.73835], [8, 45.09818, 8.74863], [9, 45.10354, 8.75886], [10, 45.10881, 8.76917], [11, 45.11227, 8.78092], [12, 45.11556, 8.79278], [13, 45.11883, 8.80466], [14, 45.1221, 8.81653], [15, 45.12178, 8.82881], [16, 45.11835, 8.84058], [17, 45.11489, 8.85235], [18, 45.11146, 8.86413], [19, 45.10801, 8.8759], [20, 45.10457, 8.88767], [21, 45.10448, 8.90001], [22, 45.10708, 8.91221], [23, 45.10967, 8.92441], [24, 45.11226, 8.93661], [25, 45.11478, 8.94885], [26, 45.11649, 8.96136], [27, 45.11822, 8.97386], [28, 45.12155, 8.9854], [29, 45.124, 8.99751], [30, 45.12748, 9.00926], [31, 45.13103, 9.02097], [32, 45.13457, 9.03269], [33, 45.13811, 9.04441], [34, 45.14165, 9.05613], [35, 45.14532, 9.06776]]
+
+[[connections]]
+km = 0
+station = "Torreberetti"
+lines = [
+  { id = "ferrovia-novara-alessandria", name = "Ferrovia Novara-Alessandria", km = 20.154 },
+]

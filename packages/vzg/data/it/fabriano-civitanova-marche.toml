@@ -1,0 +1,33 @@
+id = "fabriano-civitanova-marche"
+name = "Fabriano - Civitanova Marche"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.662
+length = 2.662
+speeds = [[0, 2.662, 65, 65]]
+curves = [[0.1, 0.3, 600], [1.275, 1.525, 590], [1.775, 2.15, 320], [2.25, 2.55, 880]]
+points = [
+  { km = 2.318, kind = "station", label = "Matelica", pos = [43.25401, 13.01514], uic = "8307301" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.83, kmTo = 0.85, length = 20 },
+  { kind = "bridge", kmFrom = 1.135, kmTo = 1.206, length = 71 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gg{fGe`nnAiIdGyAX_~@vJ{RdRaDzAyESoKyGiGaCaFs@kC\\", v = 65 },
+]
+posts = [[0, 43.2346, 13.02035], [1, 43.24327, 13.01774], [2, 43.25143, 13.01348]]
+
+[[connections]]
+km = 2.318
+station = "Matelica"
+lines = [
+  { id = "ferrovia-civitanova-marche-fabriano", ref = "105", name = "Ferrovia Civitanova Marche – Fabriano", km = 74.14 },
+]

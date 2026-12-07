@@ -1,0 +1,118 @@
+id = "passante-ferroviario-di-milano"
+name = "Passante ferroviario di Milano"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3897224"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 21.463
+length = 21.463
+speeds = [[0, 2.783, 170, 180], [2.783, 4.669, 150, 150], [4.669, 5.508, 90, 90], [5.508, 5.589, 60, 60], [5.589, 8.133, 65, 65], [8.133, 8.585, 60, 60], [8.585, 8.996, 50, 50], [8.996, 9.039, 30, 30], [9.039, 9.903, 50, 50], [9.903, 21.117, 60, 60], [21.117, 21.463, 130, 130]]
+curves = [[5.375, 5.425, 1800], [5.475, 5.55, 2690], [5.9, 6.025, 1570], [6.1, 6.175, 2010], [6.425, 7.225, 540], [7.35, 8.05, 470], [8.8, 9.475, 410], [10.075, 10.675, 490], [12.4, 12.7, 640], [12.775, 13.1, 710], [13.3, 13.725, 490], [13.95, 14.4, 570], [14.6, 14.85, 770], [14.925, 15.075, 1020], [15.175, 15.575, 710], [15.675, 16.35, 950], [16.4, 16.55, 970], [16.625, 16.875, 830], [17.075, 17.4, 440], [17.625, 17.875, 880], [17.925, 18.1, 1140], [18.175, 18.775, 1160], [20.075, 20.55, 2020]]
+points = [
+  { km = 1.793, kind = "station", label = "Segrate", pos = [45.48081, 9.29855] },
+  { km = 7.222, kind = "station", label = "Stazione Forlanini", pos = [45.46449, 9.23633] },
+  { km = 7.24, kind = "station", label = "Milano Forlanini", pos = [45.46456, 9.23685] },
+  { km = 7.496, kind = "station", label = "Repetti", pos = [45.46201, 9.24039] },
+  { km = 8.679, kind = "station", label = "Milano Porta Vittoria", pos = [45.4595, 9.22388] },
+  { km = 9.778, kind = "station", label = "Milano Dateo", pos = [45.46727, 9.21737] },
+  { km = 9.965, kind = "station", label = "Dateo", pos = [45.468, 9.21845] },
+  { km = 11.063, kind = "station", label = "Milano Porta Venezia", pos = [45.47579, 9.20874] },
+  { km = 11.324, kind = "station", label = "Porta Venezia", pos = [45.47533, 9.20589] },
+  { km = 12.034, kind = "station", label = "Milano Repubblica", pos = [45.48037, 9.19885] },
+  { km = 12.094, kind = "station", label = "Repubblica", pos = [45.47944, 9.19794] },
+  { km = 13.042, kind = "station", label = "Garibaldi FS", pos = [45.48356, 9.18671] },
+  { km = 13.13, kind = "station", label = "Milano Porta Garibaldi (superficie)", uic = "8301645", pos = [45.48456, 9.18734] },
+  { km = 13.132, kind = "station", label = "Milano Porta Garibaldi (passante)", pos = [45.48404, 9.18664] },
+  { km = 13.519, kind = "station", label = "Monumentale", pos = [45.48512, 9.18049] },
+  { km = 14.455, kind = "station", label = "Milano Lancetti", pos = [45.4936, 9.17709] },
+  { km = 16.889, kind = "stop", label = "Milano Lancetti", pos = [45.49386, 9.17639] },
+  { km = 17.604, kind = "stop", label = "Milano Lancetti", pos = [45.49377, 9.17631] },
+  { km = 19.83, kind = "station", label = "Milano Villapizzone", pos = [45.50201, 9.15098] },
+  { km = 21.162, kind = "station", label = "Milano Certosa", pos = [45.50678, 9.13626], uic = "8301640" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 5.279, kmTo = 5.327, length = 48 },
+  { kind = "tunnel", kmFrom = 5.938, kmTo = 6.038, length = 101 },
+  { kind = "tunnel", kmFrom = 6.524, kmTo = 6.58, length = 56 },
+  { kind = "tunnel", kmFrom = 6.725, kmTo = 6.795, length = 71 },
+  { kind = "bridge", kmFrom = 7.485, kmTo = 7.531, length = 45 },
+  { kind = "bridge", kmFrom = 7.618, kmTo = 7.628, length = 10 },
+  { kind = "tunnel", kmFrom = 8.26, kmTo = 19.186, length = 10926 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "murtGqp{w@bd@twE", v = 180 },
+  { line = "ipqtG{wtw@vQn`BzFxo@", v = 150 },
+  { line = "uuptGqepw@xIj`A", v = 90 },
+  { line = "{jptGednw@f@hE", v = 60 },
+  { line = "siptG{}mw@bD|Y", v = 65 },
+  { line = "odptG}bmw@|@rF", tunnel = true, v = 65 },
+  { line = "qbptGi{lw@dHrc@", v = 65 },
+  { line = "kyotGuvkw@r@zB", tunnel = true, v = 65 },
+  { line = "wwotGyrkw@BJ", v = 65 },
+  { line = "swotGmrkw@f@lA", tunnel = true, v = 65 },
+  { line = "kvotG_pkw@zB|D", v = 65 },
+  { line = "orotGajkw@bBlB", tunnel = true, v = 65 },
+  { line = "kootGsfkw@nErClFhAnUyB|CNjBx@lC`DbBhGr@hI@bL", v = 65 },
+  { line = "kymtGk|iw@?dI", v = 60 },
+  { line = "kymtGeriw@K~X", tunnel = true, v = 60 },
+  { line = "wymtGexhw@CpUgAxH", tunnel = true, v = 50 },
+  { line = "c|mtGywgw@g@|A", tunnel = true, v = 30 },
+  { line = "k}mtG{tgw@qEnHaErBq_@A", tunnel = true, v = 50 },
+  { line = "qjotGyggw@{LEyFl@qF`DiDbFoKn\\kl@raBaBvIu@zQoApIqLv[}GhGkYpGcEjDgBjCuH|UcBtIiAvOGbR_@jHoAhHmFnPhAoCvFwS|@aNPaOrB{TzHwWxCoEcCvEsI`Z_BdRc@hZoAbK{DrOiMx]", tunnel = true, v = 60 },
+  { line = "omutGsr{v@eYxu@yGxT{BjLoHzm@", v = 60 },
+  { line = "{}vtGwiwv@iDtY", v = 130 },
+]
+posts = [[0, 45.48455, 9.32121], [1, 45.48236, 9.30877], [2, 45.4803, 9.29629], [3, 45.47809, 9.28385], [4, 45.47571, 9.27149], [5, 45.47369, 9.25899], [6, 45.47142, 9.24659], [7, 45.46653, 9.2367], [8, 45.45957, 9.23265], [9, 45.46004, 9.21993], [10, 45.46832, 9.21741], [11, 45.47498, 9.21055], [12, 45.47994, 9.19985], [13, 45.48342, 9.18826], [14, 45.49036, 9.18142], [15, 45.49514, 9.17141], [16, 45.49567, 9.16541], [17, 45.49335, 9.17761], [18, 45.49484, 9.17151], [19, 45.49771, 9.15969], [20, 45.50276, 9.14907], [21, 45.50609, 9.13724]]
+
+[[connections]]
+km = 1.793
+station = "Segrate"
+lines = [
+  { id = "ferrovia-lecco-brescia", ref = "28", name = "Ferrovia Lecco-Brescia", km = 73.133 },
+  { id = "ferrovia-milano-venezia", ref = "46;53", name = "Ferrovia Milano-Venezia", km = 10.064 },
+  { id = "ferrovia-cintura-di-milano", name = "Ferrovia Cintura di Milano", km = 23.728 },
+  { id = "ferrovia-milano-verona-av-ac", name = "Ferrovia Milano-Verona AV/AC", km = 8.603 },
+  { id = "tav-milano-verona-venezia", name = "TAV Milano-Verona-Venezia", km = 8.603 },
+]
+
+[[connections]]
+km = 7.222
+station = "Stazione Forlanini"
+lines = [
+  { id = "ferrovia-ad-alta-velocita-milano-bologna", name = "Ferrovia ad alta velocità Milano – Bologna", km = 208.412 },
+  { id = "ferrovia-milano-genova", name = "Ferrovia Milano-Genova", km = 6.07 },
+  { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", km = 142.095 },
+]
+
+[[connections]]
+km = 7.496
+station = "Repetti"
+lines = [
+  { id = "ferrovia-ad-alta-velocita-milano-bologna", name = "Ferrovia ad alta velocità Milano – Bologna", km = 208.145 },
+  { id = "ferrovia-milano-genova", name = "Ferrovia Milano-Genova", km = 6.338 },
+  { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", km = 141.828 },
+]
+
+[[connections]]
+km = 13.042
+station = "Garibaldi FS"
+lines = [
+  { id = "ferrovia-domodossola-milano", name = "Ferrovia Domodossola-Milano", km = 0 },
+  { id = "ferrovia-torino-milano", name = "Ferrovia Torino-Milano", km = 149.477 },
+]
+
+[[connections]]
+km = 21.162
+station = "Milano Certosa"
+lines = [
+  { id = "ferrovia-cintura-di-milano", name = "Ferrovia Cintura di Milano", km = 0.3 },
+  { id = "ferrovia-domodossola-milano", name = "Ferrovia Domodossola-Milano", km = 10.603 },
+  { id = "ferrovia-torino-milano", name = "Ferrovia Torino-Milano", km = 144.68 },
+  { id = "torino-milano-alta-velocita", name = "Torino-Milano (Alta Velocità)", km = 126.52 },
+]

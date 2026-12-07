@@ -1,0 +1,31 @@
+id = "interconnessione-av-ac-vercellese-ovest"
+name = "Interconnessione AV/AC Vercellese Ovest"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.715
+length = 6.715
+speeds = [[0, 5.329, 160, 160], [5.329, 5.44, 100, 100], [5.44, 6.258, 160, 160], [6.258, 6.348, "", ""], [6.348, 6.445, 160, 160], [6.445, 6.526, 100, 100], [6.526, 6.715, 160, 160]]
+curves = [[0.9, 2.85, 1310], [3.575, 5.15, 1270], [6.2, 6.35, 30]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 1.969, kmTo = 2.019, length = 51 },
+  { kind = "bridge", kmFrom = 2.318, kmTo = 2.329, length = 11 },
+  { kind = "bridge", kmFrom = 2.988, kmTo = 3.031, length = 43 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ynmsGoabp@qh@cj@oHwKuEuKwCiKeCaO{@kKWqLHqKp@cLzAeLtDqOj[q~@dCoNfA{MFoV_BqSaFuTcJuT", v = 160 },
+  { line = "y{nsGeimp@{B_F", v = 100 },
+  { line = "u_osGepmp@o\\eq@", v = 160 },
+  { line = "e}osGkbop@jBhD" },
+  { line = "yyosGa}np@nB|D", v = 160 },
+  { line = "ivosGcwnp@bBxC", v = 100 },
+  { line = "esosGirnp@`FdJ", v = 160 },
+]
+posts = [[0, 45.29405, 8.04392], [1, 45.30128, 8.05152], [2, 45.30512, 8.06274], [3, 45.30247, 8.07467], [4, 45.29813, 8.08579], [5, 45.2995, 8.09808], [6, 45.3051, 8.10808]]

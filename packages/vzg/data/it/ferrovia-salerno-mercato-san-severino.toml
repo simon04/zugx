@@ -1,0 +1,70 @@
+id = "ferrovia-salerno-mercato-san-severino"
+ref = "128"
+name = "Ferrovia Salerno – Mercato San Severino"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743609"
+from = "Salerno"
+to = "Mercato San Severino"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 17.423
+length = 17.423
+speeds = [[0, 0.786, 30, 30], [0.786, 2.67, 60, 60], [2.67, 7.664, 85, 85], [7.664, 9.895, 80, 80], [9.895, 17.423, 85, 85]]
+curves = [[0.1, 0.75, 340], [0.8, 1.625, 420], [1.825, 2.875, 450], [3.475, 5.925, 510], [6.025, 6.45, 370], [6.525, 6.95, 400], [7, 7.35, 630], [7.4, 8.2, 480], [8.25, 8.525, 480], [8.65, 8.925, 570], [8.975, 9.225, 510], [9.325, 9.425, 1260], [9.475, 9.75, 510], [10.8, 11.3, 650], [11.45, 11.9, 440], [11.95, 12.275, 560], [12.375, 12.7, 1280], [12.8, 13.025, 1310], [13.925, 14.3, 390], [14.35, 15.025, 360], [15.075, 15.3, 510], [15.725, 16, 750], [16.05, 16.9, 340]]
+points = [
+  { km = 1.008, kind = "station", label = "Salerno Irno", pos = [40.68284, 14.77589] },
+  { km = 2.598, kind = "stop", label = "Fratte-Villa Comunale", pos = [40.69613, 14.77817] },
+  { km = 3.028, kind = "station", label = "Fratte", pos = [40.69931, 14.77551], uic = "8309522" },
+  { km = 9.024, kind = "station", label = "Pellezzano", pos = [40.72224, 14.77031], uic = "8309521" },
+  { km = 10.315, kind = "stop", label = "Acquamela", pos = [40.73337, 14.77225] },
+  { km = 11.779, kind = "station", label = "Baronissi", pos = [40.74586, 14.77259], uic = "8309520" },
+  { km = 13.524, kind = "station", label = "Fisciano", pos = [40.7611, 14.77554], uic = "8309519" },
+  { km = 17.198, kind = "station", label = "Mercato San Severino", pos = [40.78314, 14.75976], uic = "8309706" },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 0.786, length = 786 },
+  { kind = "bridge", kmFrom = 0.817, kmTo = 0.899, length = 83 },
+  { kind = "bridge", kmFrom = 0.944, kmTo = 0.979, length = 35 },
+  { kind = "tunnel", kmFrom = 1.485, kmTo = 1.56, length = 75 },
+  { kind = "bridge", kmFrom = 2.304, kmTo = 2.357, length = 54 },
+  { kind = "tunnel", kmFrom = 2.722, kmTo = 2.832, length = 111 },
+  { kind = "bridge", kmFrom = 2.859, kmTo = 2.909, length = 50 },
+  { kind = "bridge", kmFrom = 3.126, kmTo = 3.178, length = 51 },
+  { kind = "tunnel", kmFrom = 3.24, kmTo = 5.617, length = 2377 },
+  { kind = "bridge", kmFrom = 8.299, kmTo = 8.387, length = 88 },
+  { kind = "bridge", kmFrom = 8.796, kmTo = 8.839, length = 43 },
+  { kind = "bridge", kmFrom = 10.591, kmTo = 10.603, length = 11 },
+  { kind = "bridge", kmFrom = 14.179, kmTo = 14.19, length = 10 },
+  { kind = "bridge", kmFrom = 14.744, kmTo = 14.757, length = 12 },
+  { kind = "tunnel", kmFrom = 15.4, kmTo = 15.554, length = 154 },
+  { kind = "bridge", kmFrom = 16.855, kmTo = 16.871, length = 16 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{|gwFercyAyBvAmEn@uF{@sCsBuAwCm@eDUyM", tunnel = true, v = 30 },
+  { line = "gxhwFeldyAe@sKaEwHmCcBmMqC", v = 60 },
+  { line = "kriwFgjeyAeCT", tunnel = true, v = 60 },
+  { line = "qviwFqieyAaTpEkDc@_IsF}EiAoDLgI~C", v = 60 },
+  { line = "uqkwFsheyAsAr@", v = 85 },
+  { line = "itkwF_geyAkD|B", tunnel = true, v = 85 },
+  { line = "uykwFaceyAoPpR", v = 85 },
+  { line = "eklwFoodyA}MnQgClIa@vDK|Dj@tJdClIhE`GfGdDxFh@vGWrGsC~EeGnCwId@{D@yK", tunnel = true, v = 85 },
+  { line = "wekwFemcyAe@gEiBmEcKwIsD_BuGJoKtGeFdAoFuAaI}GiFeCeSg@{CX", v = 85 },
+  { line = "ijnwFsldyAaEp@yH]qCb@iCrAeFpHiDxCmP|C_EEuImCyCUmYbEmC[cJqD", v = 80 },
+  { line = "o`rwFqzcyAqi@uTcLcDaLb@cQfJoHz@cEu@eIaEqEgAiT`C}Ri@gx@yRyEk@qFrAgHvGoCrA{GzAkEtDqA~Cs@dEa@`PoDjL", v = 85 },
+  { line = "kpzwFkccyAiCzH", tunnel = true, v = 85 },
+  { line = "utzwFoybyAeGbSgAdQy@tFcCzE{E`DgGX}EmB}Zi_@", v = 85 },
+]
+posts = [[0, 40.67806, 14.76915], [1, 40.6828, 14.77577], [2, 40.69114, 14.77702], [3, 40.69918, 14.77568], [4, 40.70408, 14.76646], [5, 40.69711, 14.76218], [6, 40.69697, 14.77165], [7, 40.7052, 14.77215], [8, 40.71392, 14.77322], [9, 40.72202, 14.77019], [10, 40.73072, 14.77093], [11, 40.73919, 14.77481], [12, 40.74767, 14.77363], [13, 40.75653, 14.77394], [14, 40.76522, 14.77699], [15, 40.77232, 14.77121], [16, 40.77559, 14.76038], [17, 40.78182, 14.75819]]
+
+[[connections]]
+km = 17.198
+station = "Mercato San Severino"
+lines = [
+  { id = "ferrovia-cancello-avellino", name = "Ferrovia Cancello-Avellino", km = 30.142 },
+]

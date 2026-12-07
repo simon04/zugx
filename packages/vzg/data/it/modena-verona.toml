@@ -1,0 +1,39 @@
+id = "modena-verona"
+name = "Modena - Verona"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 21.796
+length = 21.796
+speeds = [[0, 14.868, 135, 135], [14.868, 18.301, 120, 120], [18.301, 21.796, 140, 140]]
+curves = [[6.875, 7.025, 1130], [8.7, 8.875, 2000], [10.125, 10.35, 1620], [15.325, 15.975, 1070]]
+points = [
+  { km = 0.815, kind = "halt", label = "Levata", pos = [45.12364, 10.76067] },
+  { km = 7.518, kind = "station", label = "Romanore", pos = [45.06387, 10.75123] },
+  { km = 15.26, kind = "station", label = "Suzzara", pos = [44.99446, 10.7559] },
+  { km = 18.357, kind = "stop", label = "Palidano", pos = [44.97178, 10.77793] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 7.832, kmTo = 7.844, length = 12 },
+  { kind = "bridge", kmFrom = 8.697, kmTo = 8.731, length = 35 },
+  { kind = "bridge", kmFrom = 9.321, kmTo = 9.806, length = 485 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gsmrGw|t`A~oGjq@fpBlRngBcG~jAsRfGe@`_GgC", v = 135 },
+  { line = "etsqGcxs`A``@g@dHuBnI}ElkBgyB", v = 120 },
+  { line = "_snqGg~w`A|vCynD", v = 140 },
+]
+posts = [[0, 45.13092, 10.76188], [1, 45.122, 10.76025], [2, 45.11308, 10.75863], [3, 45.10416, 10.75701], [4, 45.09524, 10.75536], [5, 45.08633, 10.75366], [6, 45.0774, 10.75213], [7, 45.06847, 10.7507], [8, 45.05949, 10.7514], [9, 45.05053, 10.75241], [10, 45.04169, 10.75473], [11, 45.03274, 10.75546], [12, 45.02375, 10.75563], [13, 45.01475, 10.75577], [14, 45.00576, 10.75589], [15, 44.99677, 10.75602], [16, 44.98831, 10.75918], [17, 44.98129, 10.76712], [18, 44.97427, 10.77507], [19, 44.96733, 10.78315], [20, 44.96034, 10.79114], [21, 44.95337, 10.79917]]
+
+[[connections]]
+km = 15.26
+station = "Suzzara"
+lines = [
+  { id = "parma-suzarra-railway", name = "Parma - Suzarra railway", km = 39.216 },
+]

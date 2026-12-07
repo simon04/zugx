@@ -1,0 +1,52 @@
+id = "ferrovia-roma-civita-castellana-viterbo"
+name = "Ferrovia Roma-Civita Castellana-Viterbo"
+operator = "ASTRAL"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.573
+length = 10.573
+speeds = [[0, 10.573, "", ""]]
+curves = [[0.1, 0.225, 640], [0.45, 0.725, 710], [0.925, 1.325, 620], [1.475, 1.65, 1160], [2.05, 2.325, 350], [2.425, 2.575, 870], [2.625, 2.8, 630], [3, 3.25, 410], [3.625, 3.875, 580], [4.125, 4.3, 690], [4.5, 4.675, 890], [5.25, 5.325, 1960], [6.15, 6.375, 780], [6.425, 6.675, 1800], [6.875, 7, 1700], [7.05, 7.125, 1680], [7.225, 7.35, 1230], [7.4, 7.525, 1190], [7.75, 7.975, 840], [8.275, 9.175, 350], [9.475, 10.275, 360]]
+points = [
+  { km = 0.268, kind = "station", label = "Acqua Acetosa", pos = [41.9316, 12.48724] },
+  { km = 0.773, kind = "station", label = "Campi Sportivi", pos = [41.9338, 12.4925] },
+  { km = 1.464, kind = "station", label = "Monte Antenne", pos = [41.93906, 12.49637] },
+  { km = 2.95, kind = "station", label = "Tor di Quinto", pos = [41.95037, 12.49004] },
+  { km = 3.92, kind = "stop", label = "Due Ponti", pos = [41.9582, 12.48673] },
+  { km = 4.823, kind = "station", label = "Grottarossa", pos = [41.96576, 12.49052] },
+  { km = 5.793, kind = "station", label = "Saxa Rubra", pos = [41.97428, 12.49305] },
+  { km = 6.513, kind = "station", label = "Centro RAI", pos = [41.98066, 12.49367] },
+  { km = 7.351, kind = "stop", label = "Labaro", pos = [41.98815, 12.49448] },
+  { km = 8.31, kind = "station", label = "La Celsa", pos = [41.99649, 12.49691] },
+  { km = 8.704, kind = "stop", label = "Prima Porta", pos = [41.99933, 12.49496] },
+  { km = 9.271, kind = "station", label = "La Giustiniana", pos = [42.00133, 12.48948] },
+  { km = 10.481, kind = "station", label = "Montebello", pos = [42.01107, 12.48897] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.408, kmTo = 0.488, length = 80 },
+  { kind = "bridge", kmFrom = 1.735, kmTo = 1.867, length = 132 },
+  { kind = "tunnel", kmFrom = 3.112, kmTo = 3.212, length = 99 },
+  { kind = "bridge", kmFrom = 3.281, kmTo = 3.305, length = 24 },
+  { kind = "bridge", kmFrom = 3.428, kmTo = 3.467, length = 39 },
+  { kind = "bridge", kmFrom = 7.226, kmTo = 7.259, length = 33 },
+  { kind = "bridge", kmFrom = 8.696, kmTo = 8.758, length = 63 },
+  { kind = "tunnel", kmFrom = 9.971, kmTo = 10.244, length = 272 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ap|~F}jekAmCqF}DsR" },
+  { line = "mz|~FcffkAo@sD", tunnel = true },
+  { line = "}{|~FwkfkAuCsIsOkU{GiDsQiC" },
+  { line = "wl~~FkvgkAq@A", tunnel = true },
+  { line = "in~~FmvgkAk[QwD~@uIpMqHbIiLpW" },
+  { line = "_r`_GwcfkA_DhB", tunnel = true },
+  { line = "_w`_Gm`fkA}XdHoE@mUyEmSuMgd@gLiq@cKqUbAib@iDeK@_QcAyEcA}WwK_Ch@}DpEyDrJs@jDp@|Ho@nDwSrQeC`A_CWkKwL" },
+  { line = "ilk_GukfkA}Dy@aHt@", tunnel = true },
+  { line = "i{k_GykfkAwPfF" },
+]
+posts = [[0, 41.93041, 12.48447], [1, 41.93523, 12.49446], [2, 41.94388, 12.49659], [3, 41.95058, 12.48951], [4, 41.9589, 12.48693], [5, 41.96729, 12.49105], [6, 41.97609, 12.49347], [7, 41.98502, 12.49402], [8, 41.9939, 12.49545], [9, 41.99976, 12.49167], [10, 42.00686, 12.48983]]

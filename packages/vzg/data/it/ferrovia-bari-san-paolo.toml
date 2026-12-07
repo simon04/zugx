@@ -1,0 +1,49 @@
+id = "ferrovia-bari-san-paolo"
+name = "Ferrovia Bari – San Paolo"
+operator = "FT"
+gauge = "1435"
+wikidata = "Q16555754"
+from = "Fesca-San Girolamo"
+to = "Cecilia"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.841
+length = 5.841
+speeds = [[0, 5.218, 50, 50], [5.218, 5.841, 20, 20]]
+curves = [[0.1, 0.15, 940], [0.75, 1.025, 1390], [1.25, 1.95, 290], [2.025, 2.425, 360], [2.9, 3.025, 1120], [3.075, 3.2, 1130], [3.825, 4.025, 540], [4.075, 4.35, 490], [4.4, 5.15, 310], [5.225, 5.675, 430]]
+points = [
+  { km = 0.15, kind = "halt", label = "Bari Zona Industriale", pos = [41.12928, 16.82339] },
+  { km = 0.151, kind = "station", label = "Fesca-San Girolamo", pos = [41.12971, 16.82363] },
+  { km = 2.519, kind = "station", label = "Tesoro", pos = [41.12975, 16.80219] },
+  { km = 3.379, kind = "station", label = "Cittadella", pos = [41.12682, 16.79298] },
+  { km = 4.078, kind = "station", label = "San Gabriele", pos = [41.12403, 16.78535] },
+  { km = 5.22, kind = "station", label = "Ospedale San Paolo", pos = [41.11764, 16.78] },
+  { km = 5.804, kind = "station", label = "Cecilia", pos = [41.11668, 16.7863] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.146, kmTo = 3.078, length = 1932 },
+  { kind = "tunnel", kmFrom = 3.331, kmTo = 5.841, length = 2510 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "k``zFeeueBkAtGqN|i@", v = 50 },
+  { line = "ir`zFqqseBc@tA", tunnel = true, v = 50 },
+  { line = "ms`zF{nseBYdA", v = 50 },
+  { line = "gt`zFulseBc@tA", tunnel = true, v = 50 },
+  { line = "ku`zF_jseBwPrZeAfGRfHzA|EpCbD|OzDzBzAjBnCjLpj@jDdL`CzL", v = 50 },
+  { line = "gr_zF}|neBnJtf@xJvQlAfRlAnFx@zA|AjBfDnAzCFfD{@rHeH", tunnel = true, v = 50 },
+  { line = "ix}yFyileB|CuDtAgGTgJoAcP", tunnel = true, v = 20 },
+]
+posts = [[0, 41.12918, 16.82531], [1, 41.13321, 16.81468], [2, 41.13291, 16.80611], [3, 41.12815, 16.79686], [4, 41.12455, 16.78597], [5, 41.11924, 16.77847]]
+
+[[connections]]
+km = 0.151
+station = "Fesca-San Girolamo"
+lines = [
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 644.25 },
+  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 4.256 },
+]

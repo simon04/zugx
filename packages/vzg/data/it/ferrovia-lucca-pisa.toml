@@ -1,0 +1,107 @@
+id = "ferrovia-lucca-pisa"
+name = "Ferrovia Lucca - Pisa"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q638753"
+from = "Lucca"
+to = "Pisa Centrale"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 43.362
+kmTo = 67.21
+length = 23.845
+speeds = [[43.362, 43.754, "", ""], [43.754, 49.664, 140, 140], [49.664, 51.214, 100, 100], [51.214, 58.003, 140, 140], [58.003, 60.014, 100, 100], [60.014, 61.994, 140, 140], [61.994, 63.976, 120, 120], [63.976, 67.21, 60, 60]]
+curves = [[46.881, 46.95, 2570], [47.088, 47.158, 2070], [47.366, 47.435, 2590], [47.527, 47.596, 2090], [48.128, 48.197, 2130], [48.335, 48.428, 1330], [48.543, 48.797, 1700], [50.275, 50.644, 510], [51.176, 51.245, 2880], [52.076, 52.63, 1060], [55.367, 55.77, 1470], [58.21, 58.81, 430], [64.41, 64.81, 700], [64.885, 64.96, 1770], [65.01, 65.085, 2090], [65.235, 65.535, 720], [65.935, 66.385, 490], [67.01, 67.11, 610]]
+points = [
+  { km = 43.754, kind = "station", label = "Lucca", pos = [43.83728, 10.50618], uic = "8306404" },
+  { km = 44.404, kind = "signal", signal = "main,shape", dir = -1 },
+  { km = 45.67, kind = "signal", signal = "main,route,shape", dir = -1 },
+  { km = 46.815, kind = "signal", signal = "main,shape", dir = -1 },
+  { km = 48.402, kind = "signal", signal = "main,shape", dir = 1 },
+  { km = 48.639, kind = "signal", signal = "speed_limit_distant", dir = 1 },
+  { km = 49.529, kind = "signal", signal = "main", dir = 1 },
+  { km = 49.985, kind = "signal", signal = "main", dir = -1 },
+  { km = 51.214, kind = "station", label = "Ripafratta", pos = [43.82171, 10.41595], uic = "8306402" },
+  { km = 51.422, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 51.521, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 51.943, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 52.17, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+  { km = 52.293, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+  { km = 52.519, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 54.061, kind = "signal", signal = "main", dir = 1 },
+  { km = 54.913, kind = "station", label = "Rigoli", pos = [43.78974, 10.41987], uic = "8306401" },
+  { km = 56.08, kind = "signal", signal = "main", dir = -1 },
+  { km = 56.912, kind = "signal", signal = "speed_limit_distant", dir = 1 },
+  { km = 57.528, kind = "signal", signal = "main", dir = -1 },
+  { km = 58.56, kind = "station", label = "San Giuliano Terme", pos = [43.76493, 10.43689], uic = "8306400" },
+  { km = 58.576, kind = "signal", signal = "main", dir = -1 },
+  { km = 58.958, kind = "signal", signal = "main", dir = 1 },
+  { km = 59.115, kind = "signal", signal = "main", dir = -1 },
+  { km = 60.014, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 60.241, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+  { km = 60.415, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+  { km = 60.581, kind = "signal", signal = "main", dir = -1 },
+  { km = 61.782, kind = "signal", signal = "main", dir = 1 },
+  { km = 62.985, kind = "signal", signal = "main", dir = 1 },
+  { km = 63.976, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 64.651, kind = "station", label = "Pisa San Rossore", pos = [43.72337, 10.38792], uic = "8306501" },
+  { km = 66.667, kind = "signal", signal = "main,route,speed_limit", dir = -1 },
+  { km = 66.689, kind = "station", label = "Stazione Centrale", pos = [43.7077, 10.39637] },
+  { km = 66.823, kind = "station", label = "Pisa Centrale", pos = [43.70786, 10.39839], uic = "8306500" },
+  { km = 67.028, kind = "signal", signal = "main,route,speed_limit", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 48.345, kmTo = 48.388, length = 47 },
+  { kind = "bridge", kmFrom = 52.279, kmTo = 52.293, length = 15 },
+  { kind = "bridge", kmFrom = 53.177, kmTo = 53.19, length = 14 },
+  { kind = "bridge", kmFrom = 58.497, kmTo = 58.509, length = 12 },
+  { kind = "bridge", kmFrom = 60.743, kmTo = 60.76, length = 17 },
+  { kind = "bridge", kmFrom = 60.968, kmTo = 60.978, length = 10 },
+  { kind = "bridge", kmFrom = 62.391, kmTo = 62.424, length = 33 },
+  { kind = "bridge", kmFrom = 62.743, kmTo = 62.761, length = 18 },
+  { kind = "bridge", kmFrom = 65.834, kmTo = 65.953, length = 120 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yowiGixn~@sBnI{Ihu@sBhHsGrG_X`KiEhAcFLyb@cEsGkEeTmX", v = 60 },
+  { line = "sr{iGu|l~@asAidB", v = 120 },
+  { line = "uf~iG_bp~@yrAidB", v = 140 },
+  { line = "oz`jGigs~@ws@o~@gDqCyFyAqFX{ClAuLlJ", v = 100 },
+  { line = "mvcjGo_u~@srAjeA{NbKgnC`x@_L|AeLg@mx@eV", v = 140 },
+  { line = "y|mjGmiq~@kc@wQgEwDcDgImO_p@", v = 100 },
+  { line = "_}ojGe}s~@kS_|@eDwPaOwvAeAmUYu_@rKebG", v = 140 },
+  { line = "_}pjG_~b_A\\o]" },
+]
+posts = [[67, 43.70773, 10.40037], [66, 43.71136, 10.3895], [65, 43.72006, 10.38751], [64, 43.72778, 10.39303], [63, 43.73456, 10.40121], [62, 43.74134, 10.40939], [61, 43.74812, 10.41756], [60, 43.7549, 10.42576], [59, 43.76168, 10.43393], [58, 43.76953, 10.43462], [57, 43.77722, 10.42816], [56, 43.78294, 10.42335], [55, 43.78911, 10.41991], [54, 43.79554, 10.41736], [53, 43.80491, 10.41366], [52, 43.8144, 10.41274], [51, 43.82369, 10.41673], [50, 43.83061, 10.42503], [49, 43.83471, 10.43727], [48, 43.83767, 10.45009], [47, 43.83914, 10.46339], [46, 43.83857, 10.47686], [45, 43.83794, 10.49033], [44, 43.83731, 10.50303]]
+
+[[connections]]
+km = 43.754
+station = "Lucca"
+lines = [
+  { id = "ferrovia-firenze-lucca", name = "Ferrovia Firenze-Lucca", km = 0 },
+  { id = "ferrovia-lucca-aulla", name = "Ferrovia Lucca - Aulla", km = 0 },
+]
+
+[[connections]]
+km = 64.651
+station = "Pisa San Rossore"
+lines = [
+  { id = "ferrovia-genova-pisa", name = "Ferrovia Genova-Pisa", km = 1.468 },
+]
+
+[[connections]]
+km = 66.689
+station = "Stazione Centrale"
+lines = [
+  { id = "firenze-pisa", ref = "FIPI", name = "Firenze-Pisa", km = 77.349 },
+]
+
+[[connections]]
+km = 66.823
+station = "Pisa Centrale"
+lines = [
+  { id = "firenze-pisa", ref = "FIPI", name = "Firenze-Pisa", km = 77.212 },
+]

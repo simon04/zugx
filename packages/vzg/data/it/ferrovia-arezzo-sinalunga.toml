@@ -1,0 +1,82 @@
+id = "ferrovia-arezzo-sinalunga"
+ref = "ARSIN"
+name = "Ferrovia Arezzo-Sinalunga"
+operator = "La Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q1114944"
+from = "Arezzo"
+to = "Sinalunga"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 39.014
+length = 39.014
+speeds = [[0, 1.427, 60, 60], [1.427, 4.439, 90, 90], [4.439, 7.33, 80, 80], [7.33, 8.217, 110, 110], [8.217, 8.232, "", ""], [8.232, 12.398, 110, 110], [12.398, 13.062, 100, 100], [13.062, 21.583, 90, 90], [21.583, 24.573, 110, 110], [24.573, 24.588, "", ""], [24.588, 27.503, 110, 110], [27.503, 27.628, 95, 95], [27.628, 29.279, 105, 105], [29.279, 33.314, 100, 100], [33.314, 36.338, 95, 95], [36.338, 36.352, "", ""], [36.352, 39.014, 95, 95]]
+curves = [[0.15, 0.85, 510], [1, 1.375, 560], [1.425, 1.475, 1670], [3.9, 4.175, 680], [4.45, 5.1, 560], [6.6, 6.9, 540], [7.275, 7.425, 1060], [7.85, 8.1, 760], [8.35, 8.6, 1740], [10.75, 10.875, 1860], [11.025, 11.3, 1430], [11.725, 11.775, 2640], [11.925, 12.3, 510], [12.4, 12.7, 1060], [12.95, 13.775, 520], [13.825, 13.95, 1600], [14.1, 14.35, 1330], [14.55, 14.925, 540], [15.375, 15.675, 620], [16.025, 16.55, 480], [16.6, 16.85, 620], [17.2, 17.45, 600], [17.5, 17.65, 720], [17.725, 18, 540], [18.35, 18.65, 640], [19.35, 19.7, 1020], [20.625, 21.15, 480], [24.775, 24.95, 1440], [25.325, 25.875, 980], [26.8, 27.05, 1540], [27.375, 27.75, 1240], [27.925, 28.125, 1170], [28.65, 29.075, 560], [29.75, 30.125, 990], [30.925, 31.3, 1220], [32.075, 32.125, 2490], [32.225, 32.325, 1510], [32.625, 33.675, 500], [34.275, 34.625, 590], [34.675, 35.05, 440], [35.625, 35.725, 2020], [36.55, 36.7, 1210], [37.55, 38.3, 540], [38.775, 38.85, 1600]]
+points = [
+  { km = 0.473, kind = "signal", signal = "main", dir = -1 },
+  { km = 0.901, kind = "signal", signal = "shunting", dir = 1 },
+  { km = 1.077, kind = "station", label = "Arezzo Pescaiola", pos = [43.46317, 11.85837] },
+  { km = 3.71, kind = "stop", label = "Arezzo Via Chiari", pos = [43.45705, 11.82695] },
+  { km = 12.062, kind = "station", label = "Civitella Badia Al Pino", pos = [43.40135, 11.76932] },
+  { km = 14.76, kind = "stop", label = "Albergo", pos = [43.38616, 11.75215] },
+  { km = 21.35, kind = "station", label = "Monte San Savino", pos = [43.33201, 11.73157] },
+  { km = 27.252, kind = "station", label = "Lucignano-Marciano-Pozzo", pos = [43.28848, 11.77188] },
+  { km = 33.288, kind = "stop", label = "Foiano", pos = [43.24038, 11.79684] },
+  { km = 38.788, kind = "station", label = "Sinalunga", pos = [43.21617, 11.74477], uic = "8306852" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.604, kmTo = 1.648, length = 43 },
+  { kind = "bridge", kmFrom = 4.377, kmTo = 4.439, length = 62 },
+  { kind = "bridge", kmFrom = 4.48, kmTo = 4.489, length = 10 },
+  { kind = "bridge", kmFrom = 8.217, kmTo = 8.232, length = 16 },
+  { kind = "bridge", kmFrom = 12.1, kmTo = 12.111, length = 10 },
+  { kind = "bridge", kmFrom = 15.038, kmTo = 15.048, length = 10 },
+  { kind = "bridge", kmFrom = 17.916, kmTo = 17.928, length = 12 },
+  { kind = "bridge", kmFrom = 18.373, kmTo = 18.389, length = 16 },
+  { kind = "bridge", kmFrom = 20.295, kmTo = 20.327, length = 32 },
+  { kind = "bridge", kmFrom = 24.573, kmTo = 24.588, length = 15 },
+  { kind = "bridge", kmFrom = 28.67, kmTo = 28.69, length = 20 },
+  { kind = "bridge", kmFrom = 31.527, kmTo = 31.536, length = 10 },
+  { kind = "bridge", kmFrom = 32.367, kmTo = 32.387, length = 20 },
+  { kind = "bridge", kmFrom = 33.943, kmTo = 33.978, length = 34 },
+  { kind = "tunnel", kmFrom = 35.201, kmTo = 35.545, length = 344 },
+  { kind = "bridge", kmFrom = 36.338, kmTo = 36.352, length = 13 },
+  { kind = "bridge", kmFrom = 36.788, kmTo = 36.817, length = 29 },
+  { kind = "bridge", kmFrom = 37.345, kmTo = 37.36, length = 15 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ochhGyhmgA_EnLwAdHg@~GLzHzBhJhLfQfBjEnArFp@vI", v = 60 },
+  { line = "qtghG}hjgA~`@t|D@`MiBdV", v = 90 },
+  { line = "yufhG_fcgAa@|HVzHtA|HtBfFbfApsAhCfCtEnBdZvC", v = 80 },
+  { line = "mbchG}__gA|^hMzC~BbGfH", v = 110 },
+  { line = "ouahGkd~fATV" },
+  { line = "ytahGsc~fAxHzIjEdDflApy@x_@dTjP|Fd^hXvIvH|BlDvBpG~AhK", v = 110 },
+  { line = "qp{gGo~xfApA`OB|a@", v = 100 },
+  { line = "{m{gGokwfAr@xFpBdHfD|EtFtDvD|@`[`BpUsAtEV`EtA`ZvThFbC`c@`AvCv@xBzArCxDjExL~AzBfXfVzCnA`KtAtKa@vDh@fYdQxIl@tk@iB~BZ`GdClt@~`@lFz@~Eo@bEyB~V}R", v = 90 },
+  { line = "e}mgGisrfAznCmvB", v = 110 },
+  { line = "imigGwjvfATS" },
+  { line = "sligGkkvfAlMwIz]eNhHqF~DeFdh@c`AtXm[", v = 110 },
+  { line = "cmegGsqzfA`EyC", v = 95 },
+  { line = "agegGmvzfA~TwJv]_YdGaDnFUdOrC", v = 105 },
+  { line = "mrbgGi}{fAb\\pGnF\\nGaApk@kRfNgI|j@_p@lPoUtDwDrEsBxEe@vE`@|FjC", v = 100 },
+  { line = "ij|fGc`_gAxDjEpCrGhMxo@", v = 95 },
+  { line = "sq{fGi`}fAP~@", tunnel = true, v = 95 },
+  { line = "aq{fGi~|fAjAhL?vDuAjOL`IbA|FzDpK", v = 95 },
+  { line = "}h{fGi|zfArIdU", tunnel = true, v = 95 },
+  { line = "i~zfGcfzfAnTrt@", v = 95 },
+  { line = "yhzfGopxfAH\\" },
+  { line = "ohzfGqoxfAxFjTxOzcAdA~EdDpHdHjGlElA`n@}B", v = 95 },
+]
+posts = [[0, 43.4644, 11.86973], [1, 43.46367, 11.85902], [2, 43.46076, 11.84751], [3, 43.4586, 11.83548], [4, 43.45652, 11.82344], [5, 43.4558, 11.8117], [6, 43.44897, 11.80364], [7, 43.44157, 11.79715], [8, 43.43295, 11.7939], [9, 43.42549, 11.78708], [10, 43.41762, 11.78109], [11, 43.40943, 11.77602], [12, 43.40165, 11.7699], [13, 43.39955, 11.7583], [14, 43.39294, 11.75223], [15, 43.38423, 11.75082], [16, 43.37584, 11.74747], [17, 43.36869, 11.74104], [18, 43.36027, 11.73786], [19, 43.35174, 11.7354], [20, 43.34313, 11.73309], [21, 43.3348, 11.72954], [22, 43.32706, 11.73583], [23, 43.31936, 11.74221], [24, 43.31166, 11.74861], [25, 43.30383, 11.75464], [26, 43.29624, 11.76076], [27, 43.29029, 11.77], [28, 43.28265, 11.77628], [29, 43.27469, 11.78156], [30, 43.26586, 11.77941], [31, 43.25728, 11.78308], [32, 43.25007, 11.79037], [33, 43.24292, 11.79751], [34, 43.23714, 11.78952], [35, 43.23584, 11.77766], [36, 43.23118, 11.76712], [37, 43.22745, 11.75592], [38, 43.22352, 11.74519], [39, 43.21466, 11.74509]]
+
+[[connections]]
+km = 38.788
+station = "Sinalunga"
+lines = [
+  { id = "ferrovia-centrale-toscana", name = "Ferrovia Centrale Toscana", km = 196.728 },
+]

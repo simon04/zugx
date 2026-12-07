@@ -1,0 +1,76 @@
+id = "ferrovia-sassari-alghero"
+name = "Ferrovia Sassari-Alghero"
+operator = "ARST"
+gauge = "950"
+wikidata = "Q803163"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 30.08
+length = 30.08
+speeds = [[0, 2.003, 50, 50], [2.003, 2.015, 59, 59], [2.015, 15.455, 50, 50], [15.455, 15.481, "", ""], [15.481, 21.043, 50, 50], [21.043, 21.131, "", ""], [21.131, 23.399, 50, 50], [23.399, 23.431, "", ""], [23.431, 24.853, 50, 50], [24.853, 27.002, 30, 30], [27.002, 27.013, "", ""], [27.013, 29.81, 50, 50], [29.81, 30.08, "", ""]]
+curves = [[0.175, 0.325, 1180], [0.425, 0.6, 860], [1.075, 1.625, 510], [1.975, 2.3, 350], [5.05, 5.1, 1960], [6.925, 7.075, 1160], [11.175, 11.45, 760], [12.1, 12.275, 1430], [12.45, 12.725, 1270], [14.25, 14.475, 520], [15.075, 15.425, 640], [16.025, 16.275, 850], [16.35, 16.775, 660], [16.85, 17.225, 730], [17.8, 18.3, 610], [18.425, 18.875, 380], [19.25, 19.375, 1170], [19.425, 19.8, 270], [19.975, 20.175, 450], [20.35, 21.25, 400], [21.425, 21.675, 370], [21.725, 21.975, 330], [22.025, 22.25, 420], [22.3, 22.375, 940], [22.425, 22.95, 360], [23.025, 23.25, 460], [23.325, 23.425, 1950], [23.525, 23.675, 740], [23.725, 23.9, 530], [23.95, 24.175, 520], [24.25, 25, 210], [25.05, 25.2, 440], [25.25, 27.125, 330], [27.225, 27.5, 330], [28.075, 28.35, 670], [28.75, 28.95, 540], [29.225, 29.475, 550], [29.675, 29.8, 940], [29.925, 29.975, 1550]]
+points = [
+  { km = 0.036, kind = "station", label = "Alghero", pos = [40.57496, 8.3222] },
+  { km = 2.801, kind = "halt", label = "Punta Moro", pos = [40.5913, 8.34339] },
+  { km = 4.815, kind = "stop", label = "Mamuntanas", pos = [40.60707, 8.35512] },
+  { km = 9.942, kind = "station", label = "Olmedo", pos = [40.64996, 8.37693] },
+  { km = 17.87, kind = "stop", label = "Arcone", pos = [40.68694, 8.44945] },
+  { km = 19.89, kind = "stop", label = "San Giorgio", pos = [40.69018, 8.47059] },
+  { km = 24.679, kind = "stop", label = "Molafà", pos = [40.69791, 8.51975] },
+  { km = 29.573, kind = "station", label = "Sassari Santa Maria", pos = [40.7257, 8.55095] },
+  { km = 30.08, kind = "station", label = "Sassari", pos = [40.72956, 8.55414], uic = "8312807" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.003, kmTo = 2.015, length = 12 },
+  { kind = "bridge", kmFrom = 4.292, kmTo = 4.332, length = 40 },
+  { kind = "tunnel", kmFrom = 6.424, kmTo = 6.545, length = 121 },
+  { kind = "bridge", kmFrom = 6.812, kmTo = 6.827, length = 15 },
+  { kind = "bridge", kmFrom = 15.455, kmTo = 15.481, length = 26 },
+  { kind = "bridge", kmFrom = 19.396, kmTo = 19.599, length = 203 },
+  { kind = "bridge", kmFrom = 20.775, kmTo = 20.845, length = 70 },
+  { kind = "bridge", kmFrom = 21.043, kmTo = 21.131, length = 88 },
+  { kind = "bridge", kmFrom = 22.565, kmTo = 22.639, length = 74 },
+  { kind = "bridge", kmFrom = 22.881, kmTo = 22.964, length = 83 },
+  { kind = "bridge", kmFrom = 23.399, kmTo = 23.431, length = 31 },
+  { kind = "bridge", kmFrom = 27.002, kmTo = 27.013, length = 11 },
+  { kind = "bridge", kmFrom = 29.81, kmTo = 29.831, length = 21 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}usvFsjxq@iK}HeJiKk]cRqFyFyBuE}AwHwA{`@", v = 50 },
+  { line = "{|uvFcn{q@A[", v = 59 },
+  { line = "}|uvF_o{q@W{C{@qCgFeFmeCacB_dAsj@", v = 50 },
+  { line = "gr|vFio`r@eEwB", tunnel = true, v = 50 },
+  { line = "mx|vFas`r@qXqNe_Fa|AcFiDm_@qe@gKyRiEiMkd@elBQkE|@qu@_A{JgBoG", v = 50 },
+  { line = "qugwFellr@Wu@" },
+  { line = "ivgwF{mlr@uPih@eDuV}AoFuCsFuJ}LyBkFmNwq@s@}GEoHj@qHrEcV?aFi@cEsAyD}NkXeGwHcBeGH}HtF{VKyXXqD~AgHxHaLrAgI", v = 50 },
+  { line = "{tiwFgywr@KoE" },
+  { line = "guiwFw_xr@sHeZQoD|@sKI}DcE}Me@qDCcVvA}JBiGsAkF_HaMcCeR", v = 50 },
+  { line = "crjwFo{|r@MgA" },
+  { line = "qrjwFw}|r@wAwJuD{LuAgQ{G{MeC{AiFXgHeEcF`A", v = 50 },
+  { line = "mblwFu~~r@eBo@sGuKiGuDwCgFeBiAgDw@wFHaEcA{F\\cEwAuDaD_Ca@eAJoCpCgDnA_F}AgEaEiE~@sB[", v = 30 },
+  { line = "klowFah`s@OM" },
+  { line = "{lowFoh`s@iAe@mLc@uCiB{Osp@", v = 50 },
+  { line = "erpwFw_bs@Ie@", tunnel = true, v = 50 },
+  { line = "orpwF}`bs@g@iIXqe@YwDaGiZkAiDiMoO_DkC", v = 50 },
+  { line = "oqqwFames@eL_I" },
+]
+posts = [[0, 40.57455, 8.32186], [1, 40.58223, 8.3279], [2, 40.5859, 8.33774], [3, 40.59285, 8.34456], [4, 40.60068, 8.3504], [5, 40.60851, 8.35623], [6, 40.6166, 8.36139], [7, 40.62473, 8.36646], [8, 40.6333, 8.37005], [9, 40.64188, 8.37359], [10, 40.65046, 8.37716], [11, 40.65903, 8.38073], [12, 40.66631, 8.38735], [13, 40.67133, 8.39705], [14, 40.67504, 8.40784], [15, 40.67608, 8.41934], [16, 40.67933, 8.43012], [17, 40.68386, 8.44], [18, 40.68713, 8.45098], [19, 40.68743, 8.46191], [20, 40.68981, 8.47174], [21, 40.68708, 8.48241], [22, 40.68899, 8.49356], [23, 40.69032, 8.50462], [24, 40.69342, 8.51556], [25, 40.70045, 8.52063], [26, 40.70828, 8.52478], [27, 40.71636, 8.52624], [28, 40.72199, 8.53376], [29, 40.72307, 8.54535], [30, 40.72892, 8.55379]]
+
+[[connections]]
+km = 24.679
+station = "Molafà"
+lines = [
+  { id = "ferrovia-chilivani-porto-torres", ref = "162", name = "Ferrovia Chilivani – Porto Torres", km = 41.065 },
+]
+
+[[connections]]
+km = 30.08
+station = "Sassari"
+lines = [
+  { id = "ferrovia-chilivani-porto-torres", ref = "162", name = "Ferrovia Chilivani – Porto Torres", km = 47.073 },
+]

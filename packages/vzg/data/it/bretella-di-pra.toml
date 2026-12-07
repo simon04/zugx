@@ -1,0 +1,58 @@
+id = "bretella-di-pra"
+name = "Bretella di Pra'"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.408
+length = 10.408
+speeds = [[0, 0.041, 60, 60], [0.041, 0.464, 105, 105], [0.464, 7.511, 160, 160], [7.511, 10.164, 110, 110], [10.164, 10.408, 60, 60]]
+curves = [[0.1, 0.175, 1540], [0.725, 1.825, 1570], [1.9, 1.975, 2450], [2.075, 2.425, 1570], [2.85, 3.25, 2060], [3.35, 3.65, 2410], [7.775, 9.15, 740], [9.35, 9.95, 730], [10.075, 10.275, 1220]]
+points = [
+  { km = 0.784, kind = "station", label = "Genova Pra", pos = [44.42533, 8.78905] },
+  { km = 10.408, kind = "station", label = "Genova Rivarolo", pos = [44.43614, 8.89104] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.464, kmTo = 1.569, length = 1105 },
+  { kind = "tunnel", kmFrom = 1.569, kmTo = 3.584, length = 2015, name = "Galleria Doria" },
+  { kind = "tunnel", kmFrom = 3.584, kmTo = 7.175, length = 3591, name = "Galleria Monte Gazzo" },
+  { kind = "tunnel", kmFrom = 7.175, kmTo = 9.931, length = 2755, name = "Galleria Polcevera" },
+  { kind = "bridge", kmFrom = 10.164, kmTo = 10.188, length = 23 },
+  { kind = "bridge", kmFrom = 10.375, kmTo = 10.408, length = 32 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "iadnG}uqt@@gB", v = 60 },
+  { line = "gadnGeyqt@zCq_@", v = 105 },
+  { line = "k|cnGwyrt@bC}X`@sP[yRwBeU", v = 160 },
+  { line = "y{cnGiout@iCmMqIqXmEaJ_[mf@gIwS}E}PmmAs}G", tunnel = true, v = 160 },
+  { line = "wlhnGcobu@cFkYiAuPFyGr@mHxEgPjF_IfGkEtFyA|QkB~GyBfGqEzEyH", tunnel = true, v = 110 },
+  { line = "ckfnGmifu@|FuM", v = 110 },
+  { line = "ecfnGcxfu@|HeL", v = 60 },
+]
+posts = [[0, 44.42661, 8.77935], [1, 44.425, 8.79171], [2, 44.42742, 8.80364], [3, 44.43343, 8.81294], [4, 44.43769, 8.82396], [5, 44.44088, 8.83574], [6, 44.44408, 8.84751], [7, 44.44728, 8.85928], [8, 44.45035, 8.87111], [9, 44.446, 8.88089], [10, 44.43805, 8.88558]]
+
+[[connections]]
+km = 0.784
+station = "Genova Pra"
+lines = [
+  { id = "ferrovia-asti-genova", name = "Ferrovia Asti-Genova", km = 8.675 },
+  { id = "ferrovia-genova-ventimiglia", name = "Ferrovia Genova-Ventimiglia", km = 8.626 },
+]
+
+[[connections]]
+km = 10.408
+station = "Genova Rivarolo"
+lines = [
+  { id = "ferrovia-asti-genova", name = "Ferrovia Asti-Genova", km = -0.89 },
+  { id = "ferrovia-milano-genova", name = "Ferrovia Milano-Genova", km = 141.628 },
+  { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", km = 6.175 },
+  { id = "ferrovia-succursale-dei-giovi", name = "Ferrovia succursale dei Giovi", km = 61.283 },
+  { id = "ferrovia-torino-genova", name = "Ferrovia Torino-Genova", km = 154.997 },
+  { id = "ferrovia-torino-genova-alta-velocita", name = "Ferrovia Torino-Genova (alta velocità)", km = 6.18 },
+  { id = "linea-storica-dei-giovi", name = "Linea Storica dei Giovi", km = 8.272 },
+]

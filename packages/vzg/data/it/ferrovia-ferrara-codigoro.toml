@@ -1,0 +1,31 @@
+id = "ferrovia-ferrara-codigoro"
+name = "Ferrovia Ferrara-Codigoro"
+operator = "Ferrovie Emilia Romagna"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 15.828
+length = 15.828
+speeds = [[0, 15.828, 70, 70]]
+curves = [[0.475, 0.775, 1210], [0.95, 1.275, 2130], [2.125, 2.45, 2070], [3.75, 3.9, 2410], [6.425, 6.85, 820], [7.625, 8.25, 1230], [8.375, 8.875, 630], [9.025, 9.475, 620], [9.775, 10.15, 720], [10.35, 10.55, 870], [12.875, 13.225, 1260], [13.975, 14.05, 2430], [14.7, 15.225, 1560]]
+points = [
+  { km = 1.572, kind = "station", label = "Masi Torello", pos = [44.79276, 11.79702] },
+  { km = 6.216, kind = "station", label = "Quartesana", pos = [44.80444, 11.73995] },
+  { km = 8.54, kind = "stop", label = "Cona", pos = [44.80372, 11.71122] },
+  { km = 9.782, kind = "stop", label = "Cona Ospedale", pos = [44.80214, 11.69601] },
+  { km = 12.986, kind = "station", label = "Ferrara Città del Ragazzo", pos = [44.81561, 11.66057] },
+  { km = 15.175, kind = "station", label = "Ferrara Via Boschetto", pos = [44.81911, 11.63302] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 10.09, kmTo = 10.125, length = 35 },
+  { kind = "bridge", kmFrom = 15.672, kmTo = 15.69, length = 18 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "c`kpGqwbgAiBzk@yIno@cIfoAaCfQyZzeB_e@ljELxRlKhaAv@xLCfSkC~ZUxIr@dLlG~WfAfKClK_Cl[}@tHoBhHqLhUqB~Fuy@xeDuB|KqHzgA{I|cAAxUvChr@", v = 70 },
+]
+posts = [[0, 44.78994, 11.81577], [1, 44.79168, 11.80341], [2, 44.79341, 11.79099], [3, 44.79614, 11.77896], [4, 44.79922, 11.76706], [5, 44.80153, 11.75481], [6, 44.80384, 11.74256], [7, 44.80444, 11.73019], [8, 44.80262, 11.71783], [9, 44.80227, 11.70563], [10, 44.80285, 11.69343], [11, 44.80766, 11.68282], [12, 44.81165, 11.67146], [13, 44.8156, 11.66007], [14, 44.81731, 11.64764], [15, 44.8191, 11.63524]]

@@ -1,0 +1,138 @@
+id = "ferrovia-napoli-salerno-alta-velocita"
+name = "Ferrovia Napoli-Salerno (alta velocità)"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q938061"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 54.874
+length = 54.874
+speeds = [[0, 1.623, 60, 60], [1.623, 5.359, 80, 80], [5.359, 7.868, 145, 145], [7.868, 11.811, 150, 150], [11.811, 13.799, 220, 220], [13.799, 31.985, 250, 250], [31.985, 43.235, 200, 200], [43.235, 53.834, 150, 150], [53.834, 54.874, 110, 110]]
+curves = [[1.225, 1.5, 670], [1.75, 2.325, 260], [2.775, 2.9, 1670], [2.95, 3.15, 670], [3.225, 3.975, 480], [4.35, 4.725, 1440], [5.025, 6.325, 1110], [7.5, 9.35, 1040], [9.85, 10.325, 1400], [10.9, 10.95, 2720], [11.075, 11.275, 2900], [17.95, 18.1, 2730], [35.15, 35.475, 2290], [35.825, 36.7, 2270], [37.25, 37.575, 2310], [43.3, 43.975, 1320], [44.15, 45.15, 1280], [53.2, 53.275, 2140], [53.375, 53.75, 940], [53.975, 54.3, 850]]
+points = [
+  { km = 0, kind = "station", label = "Napoli Piazza Garibaldi", uic = "8309109", pos = [40.85245, 14.27047] },
+  { km = 0.004, kind = "station", label = "Napoli Garibaldi", pos = [40.85104, 14.27328] },
+  { km = 0.033, kind = "station", label = "Napoli Centrale", pos = [40.85302, 14.27314], uic = "8309218" },
+  { km = 1.256, kind = "station", label = "Napoli Gianturco", uic = "8309110", pos = [40.85389, 14.2878] },
+  { km = 2.647, kind = "halt", label = "Traccia", uic = "8309122", pos = [40.85833, 14.29738] },
+  { km = 3.524, kind = "station", label = "Poggioreale", pos = [40.86653, 14.29319] },
+  { km = 5.402, kind = "station", label = "Botteghelle", pos = [40.87219, 14.3156] },
+  { km = 53.874, kind = "station", label = "Duomo-Via Vernieri", pos = [40.6814, 14.76235] },
+  { km = 54.874, kind = "station", label = "Salerno", pos = [40.6755, 14.77262], uic = "8309818" },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 1.849, kmTo = 2.412, length = 563 },
+  { kind = "bridge", kmFrom = 2.885, kmTo = 3, length = 115 },
+  { kind = "bridge", kmFrom = 8.217, kmTo = 13.954, length = 5737 },
+  { kind = "tunnel", kmFrom = 16.372, kmTo = 19.679, length = 3306 },
+  { kind = "tunnel", kmFrom = 21.081, kmTo = 21.323, length = 241 },
+  { kind = "bridge", kmFrom = 22.439, kmTo = 22.915, length = 476 },
+  { kind = "bridge", kmFrom = 24.42, kmTo = 24.747, length = 327 },
+  { kind = "bridge", kmFrom = 25.501, kmTo = 25.524, length = 23 },
+  { kind = "bridge", kmFrom = 26.917, kmTo = 26.959, length = 42 },
+  { kind = "bridge", kmFrom = 28.992, kmTo = 29.045, length = 52 },
+  { kind = "bridge", kmFrom = 31.662, kmTo = 31.679, length = 17 },
+  { kind = "bridge", kmFrom = 31.848, kmTo = 33.956, length = 2108 },
+  { kind = "bridge", kmFrom = 34.268, kmTo = 34.57, length = 302 },
+  { kind = "bridge", kmFrom = 34.845, kmTo = 34.856, length = 11 },
+  { kind = "bridge", kmFrom = 35.407, kmTo = 39.132, length = 3725 },
+  { kind = "tunnel", kmFrom = 39.251, kmTo = 40.682, length = 1432 },
+  { kind = "bridge", kmFrom = 40.682, kmTo = 41.586, length = 904 },
+  { kind = "tunnel", kmFrom = 43.235, kmTo = 43.785, length = 550 },
+  { kind = "tunnel", kmFrom = 44.159, kmTo = 54.495, length = 10336, name = "Galleria Santa Lucia" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "u_jxF_ubvAqHe~ATgIlBoL", v = 60 },
+  { line = "cejxF}kfvA~B}N", v = 80 },
+  { line = "cajxF{{fvAH{C[qDaDgFaEyAqHn@", tunnel = true, v = 80 },
+  { line = "kvjxF{ngvAmUlC{J^sLzDoDf@{Hq@iG{D}EsIuKsb@eBmMiCg`@wCwP", v = 80 },
+  { line = "{}mxFmyjvAaEcL}D}GcHyHcHwEaK}Dm`AkWiFwBaGiE", v = 145 },
+  { line = "_yqxFmhmvAuI}LuG_RyDuUk@kQlAeQvKwh@|BmPj@sMRek@`@uPhAiQlDs]", v = 150 },
+  { line = "suqxFg}uvAhWeoC", v = 220 },
+  { line = "i}pxFmmzvA`M}|Bz@_^B}_@", v = 250 },
+  { line = "gmpxFik`wACi{@d@}XlBqa@rHkr@hQobA", tunnel = true, v = 250 },
+  { line = "yloxF_{gwA`Z{`B", v = 250 },
+  { line = "wqnxF{|jwAlDoO", tunnel = true, v = 250 },
+  { line = "ilnxFkmkwA|K_`@dOc`@lPc\\`SwZfdBewB|fG}jH", v = 250 },
+  { line = "o|`xFol|wAfy@saAdOmTbL}RdNyYpR{d@nE{NbKad@hIaU~IkPnWs]|HiMnx@ciB", v = 200 },
+  { line = "i~xwFslixArm@quA", tunnel = true, v = 200 },
+  { line = "uowwFeclxAdfAecC|IaV", v = 200 },
+  { line = "q}twFm~pxAzEyQdBiR", tunnel = true, v = 150 },
+  { line = "ostwFqdrxADwZ", v = 150 },
+  { line = "istwFi`sxA\\qOxA_NhDsNdGmNtmDouEv~CufEjFuIbJmIdGoC", tunnel = true, v = 150 },
+  { line = "}xhwFwvbyAtI{DfCwBfMiR", tunnel = true, v = 110 },
+  { line = "w{gwFuscyA~M}R", v = 110 },
+]
+posts = [[0, 40.85259, 14.27296], [1, 40.85379, 14.28475], [2, 40.85294, 14.2963], [3, 40.86146, 14.29674], [4, 40.86911, 14.29932], [5, 40.87185, 14.31056], [6, 40.87664, 14.32013], [7, 40.88515, 14.32388], [8, 40.89338, 14.32828], [9, 40.89673, 14.33903], [10, 40.8939, 14.35026], [11, 40.8933, 14.36209], [12, 40.89154, 14.37374], [13, 40.88955, 14.38535], [14, 40.88773, 14.39699], [15, 40.88643, 14.40876], [16, 40.88548, 14.42058], [17, 40.88554, 14.43248], [18, 40.88477, 14.44432], [19, 40.8824, 14.45578], [20, 40.87931, 14.46695], [21, 40.87623, 14.47812], [22, 40.8722, 14.48874], [23, 40.86677, 14.4982], [24, 40.86024, 14.50637], [25, 40.85356, 14.51432], [26, 40.84682, 14.5222], [27, 40.84, 14.52995], [28, 40.83318, 14.5377], [29, 40.82636, 14.54545], [30, 40.81954, 14.55319], [31, 40.81272, 14.56094], [32, 40.8059, 14.56868], [33, 40.79908, 14.57642], [34, 40.79268, 14.58475], [35, 40.78736, 14.59432], [36, 40.78334, 14.60491], [37, 40.77763, 14.61399], [38, 40.77185, 14.62303], [39, 40.76664, 14.63271], [40, 40.76143, 14.64239], [41, 40.75621, 14.65206], [42, 40.751, 14.66174], [43, 40.74582, 14.67144], [44, 40.74305, 14.68249], [45, 40.74076, 14.69367], [46, 40.73423, 14.70182], [47, 40.72766, 14.70991], [48, 40.72108, 14.71801], [49, 40.7145, 14.7261], [50, 40.70796, 14.73424], [51, 40.70143, 14.7424], [52, 40.6949, 14.75056], [53, 40.68837, 14.75872], [54, 40.68118, 14.76552]]
+
+[[connections]]
+km = 0
+station = "Napoli Piazza Garibaldi"
+lines = [
+  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", km = 0 },
+  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", km = 196.517 },
+  { id = "passante-ferroviario-di-napoli", ref = "129", name = "Passante Ferroviario di Napoli", km = 3.013 },
+  { id = "ferrovia-napoli-nola-baiano", name = "Ferrovia Napoli – Nola – Baiano", km = 0.304 },
+  { id = "ferrovia-napoli-ottaviano-sarno", name = "Ferrovia Napoli – Ottaviano – Sarno", km = 0.303 },
+  { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", km = 0 },
+]
+
+[[connections]]
+km = 0.033
+station = "Napoli Centrale"
+lines = [
+  { id = "ferrovia-napoli-ottaviano-sarno", name = "Ferrovia Napoli – Ottaviano – Sarno", km = 0.373 },
+  { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", km = 25.433 },
+  { id = "ferrovia-roma-cassino-napoli-partenza", name = "Ferrovia Roma – Cassino – Napoli (partenza)", km = 25.439 },
+  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 304.08 },
+]
+
+[[connections]]
+km = 1.256
+station = "Napoli Gianturco"
+lines = [
+  { id = "passante-ferroviario-di-napoli", ref = "129", name = "Passante Ferroviario di Napoli", km = 1.54 },
+]
+
+[[connections]]
+km = 3.524
+station = "Poggioreale"
+lines = [
+  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", km = 2.942 },
+  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", km = 193.575 },
+]
+
+[[connections]]
+km = 5.402
+station = "Botteghelle"
+lines = [
+  { id = "ferrovia-napoli-nola-baiano", name = "Ferrovia Napoli – Nola – Baiano", km = 5.416 },
+  { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", km = 20.777 },
+  { id = "ferrovia-roma-cassino-napoli-partenza", name = "Ferrovia Roma – Cassino – Napoli (partenza)", km = 20.782 },
+  { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", km = 5.403 },
+  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 299.423 },
+]
+
+[[connections]]
+km = 53.874
+station = "Duomo-Via Vernieri"
+lines = [
+  { id = "ferrovia-napoli-salerno-via-galleria-santa-lucia", name = "Ferrovia Napoli–Salerno (via Galleria Santa Lucia)", km = 14.776 },
+  { id = "ferrovia-salerno-napoli", name = "Ferrovia Salerno-Napoli", km = 0 },
+  { id = "tratto-comune-lmv-salerno-caserta", name = "Tratto comune LMV / Salerno-Caserta", km = 15.146 },
+]
+
+[[connections]]
+km = 54.874
+station = "Salerno"
+lines = [
+  { id = "ferrovia-tirrenica-meridionale", ref = "123;142", name = "Ferrovia Tirrenica Meridionale", km = 0 },
+  { id = "ferrovia-napoli-salerno", name = "Ferrovia Napoli – Salerno", km = 0.576 },
+  { id = "ferrovia-napoli-salerno-via-galleria-santa-lucia", name = "Ferrovia Napoli–Salerno (via Galleria Santa Lucia)", km = 15.778 },
+  { id = "tratto-comune-lmv-salerno-caserta", name = "Tratto comune LMV / Salerno-Caserta", km = 16.146 },
+]

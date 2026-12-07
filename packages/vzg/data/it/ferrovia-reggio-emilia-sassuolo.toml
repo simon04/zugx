@@ -1,0 +1,71 @@
+id = "ferrovia-reggio-emilia-sassuolo"
+name = "Ferrovia Reggio Emilia - Sassuolo"
+operator = "Ferrovie Emilia Romagna"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 22.52
+length = 22.52
+speeds = [[0, 22.52, 70, 70]]
+curves = [[0.275, 0.375, 2090], [0.8, 0.9, 1520], [1.075, 1.15, 2310], [1.35, 1.475, 1660], [1.6, 1.975, 390], [2.4, 2.55, 1150], [2.625, 2.775, 820], [3, 3.05, 2080], [3.7, 4, 2170], [5.8, 5.925, 2460], [6.05, 6.15, 2910], [6.425, 6.525, 1790], [6.725, 6.775, 2650], [8.675, 9.05, 1280], [9.25, 9.3, 2230], [9.575, 9.9, 860], [11.2, 11.675, 520], [12.5, 13.175, 1540], [14.45, 14.625, 880], [15.5, 15.775, 800], [16.725, 17.075, 1630], [19, 19.275, 1330], [20.775, 20.85, 2050], [20.925, 21.05, 1520], [21.175, 21.35, 1770], [21.575, 21.9, 400], [21.975, 22.025, 2710]]
+points = [
+  { km = 0, kind = "station", label = "Sassuolo Terminal", uic = "650", pos = [44.54424, 10.78677] },
+  { km = 0.073, kind = "station", label = "Sassuolo Radici", pos = [44.54463, 10.78434] },
+  { km = 1.579, kind = "stop", label = "Veggia", pos = [44.55022, 10.76647] },
+  { km = 2.5, kind = "stop", label = "Villalunga", pos = [44.55759, 10.76322] },
+  { km = 4.714, kind = "stop", label = "Dinazzano", pos = [44.57456, 10.74879] },
+  { km = 6.132, kind = "station", label = "Casalgrande", pos = [44.58505, 10.73645] },
+  { km = 8.918, kind = "stop", label = "Chiozza", pos = [44.59742, 10.7078] },
+  { km = 10.056, kind = "station", label = "Scandiano", pos = [44.60042, 10.69391] },
+  { km = 11.553, kind = "stop", label = "Pratissolo", pos = [44.60882, 10.67943] },
+  { km = 17.834, kind = "halt", label = "Due Maestà", pos = [44.65976, 10.65089] },
+  { km = 21.271, kind = "stop", label = "Reggio Ospizio", pos = [44.69051, 10.65335] },
+  { km = 22.52, kind = "station", label = "Reggio Emilia", pos = [44.69762, 10.64327], uic = "8305023" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.105, kmTo = 1.426, length = 321 },
+  { kind = "bridge", kmFrom = 1.637, kmTo = 1.663, length = 26 },
+  { kind = "bridge", kmFrom = 1.753, kmTo = 1.767, length = 14 },
+  { kind = "bridge", kmFrom = 2.911, kmTo = 2.946, length = 35 },
+  { kind = "bridge", kmFrom = 3.182, kmTo = 3.196, length = 14 },
+  { kind = "bridge", kmFrom = 5.902, kmTo = 5.913, length = 11 },
+  { kind = "bridge", kmFrom = 7.528, kmTo = 7.544, length = 16 },
+  { kind = "bridge", kmFrom = 8.829, kmTo = 8.844, length = 15 },
+  { kind = "bridge", kmFrom = 10.643, kmTo = 10.723, length = 79 },
+  { kind = "bridge", kmFrom = 15.557, kmTo = 15.57, length = 13 },
+  { kind = "bridge", kmFrom = 16.918, kmTo = 16.928, length = 10 },
+  { kind = "bridge", kmFrom = 18.93, kmTo = 18.946, length = 15 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{b{nGyky`AaElU_Lpf@oIbf@iFfR}B~D}EbC}[zB_MzCes@fe@wJtIooAfxA_IxK_IjN}Mf\\gx@ziCqBfMeFjs@aAvFwn@`~AsFlIcEhCkEx@gs@nDcK|B_JxDghAt|@u]ri@kLpOe_Ax_@aJ~AarBdKw}AoUsH_@yN`@qS~CyD|B_BpD_Ofo@", v = 70 },
+]
+posts = [[0, 44.54462, 10.78477], [1, 44.5481, 10.77314], [2, 44.55313, 10.76376], [3, 44.56172, 10.76066], [4, 44.56954, 10.75446], [5, 44.57659, 10.74662], [6, 44.58358, 10.73868], [7, 44.58893, 10.72859], [8, 44.59344, 10.71767], [9, 44.59759, 10.70651], [10, 44.60021, 10.69462], [11, 44.60543, 10.68433], [12, 44.61287, 10.67892], [13, 44.62169, 10.67693], [14, 44.62945, 10.67055], [15, 44.63655, 10.66293], [16, 44.64377, 10.65578], [17, 44.65229, 10.65178], [18, 44.66125, 10.65077], [19, 44.67022, 10.6498], [20, 44.6791, 10.65161], [21, 44.68798, 10.6535], [22, 44.6957, 10.64927]]
+
+[[connections]]
+km = 0
+station = "Sassuolo Terminal"
+lines = [
+  { id = "modena-sassuolo", name = "Modena - Sassuolo", km = 18.266 },
+]
+
+[[connections]]
+km = 0.073
+station = "Sassuolo Radici"
+lines = [
+  { id = "modena-sassuolo", name = "Modena - Sassuolo", km = 18.296 },
+]
+
+[[connections]]
+km = 22.52
+station = "Reggio Emilia"
+lines = [
+  { id = "ferrovia-ad-alta-velocita-milano-bologna-biforcazione", name = "Ferrovia ad alta velocità Milano – Bologna (biforcazione)", km = 217.729 },
+  { id = "ferrovia-milano-bologna", name = "Ferrovia Milano-Bologna", km = 61.903 },
+  { id = "ferrovia-reggio-emilia-ciano-d-enza", name = "Ferrovia Reggio Emilia-Ciano d'Enza", km = 26.14 },
+  { id = "ferrovia-reggio-emilia-guastalla", name = "Ferrovia Reggio Emilia-Guastalla", km = 29.328 },
+]

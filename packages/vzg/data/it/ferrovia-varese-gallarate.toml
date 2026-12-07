@@ -1,0 +1,80 @@
+id = "ferrovia-varese-gallarate"
+name = "Ferrovia Varese-Gallarate"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 19.117
+length = 19.117
+speeds = [[0, 0.41, "", ""], [0.41, 2.517, 100, 100], [2.517, 8.497, 105, 105], [8.497, 14.574, 115, 115], [14.574, 18.478, 105, 105], [18.478, 19.117, 60, 60]]
+curves = [[0.125, 0.225, 1240], [0.375, 0.675, 2230], [0.925, 1.15, 1050], [1.2, 1.9, 510], [4.525, 4.85, 2020], [5.175, 5.5, 580], [5.725, 6.225, 910], [6.825, 7.125, 1420], [7.525, 7.9, 1090], [9.3, 9.625, 760], [10.175, 10.55, 700], [11.1, 11.625, 840], [12.775, 13.2, 940], [13.575, 14.05, 860], [14.775, 15.25, 710], [15.325, 15.725, 830], [16.55, 17.2, 1280], [17.325, 17.55, 1230], [17.65, 18.275, 1240], [18.575, 18.85, 1100]]
+points = [
+  { km = 0.41, kind = "station", label = "Gallarate", pos = [45.65962, 8.79826] },
+  { km = 5.182, kind = "station", label = "Cavaria-Oggiona-Jerago", pos = [45.69815, 8.80369] },
+  { km = 8.053, kind = "station", label = "Albizzate-Solbiate Arno", pos = [45.72321, 8.80628] },
+  { km = 10.618, kind = "station", label = "Castronno", pos = [45.74527, 8.81051] },
+  { km = 14.574, kind = "stop", label = "Gazzada-Schianno-Morazzone", pos = [45.77861, 8.82485] },
+  { km = 18.988, kind = "station", label = "Varese", pos = [45.8162, 8.83295], uic = "8301205" },
+  { km = 19.117, kind = "station", label = "Varese Nord", pos = [45.81829, 8.83352] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.96, kmTo = 1.015, length = 55 },
+  { kind = "bridge", kmFrom = 1.111, kmTo = 1.136, length = 25 },
+  { kind = "bridge", kmFrom = 2.267, kmTo = 2.302, length = 35 },
+  { kind = "bridge", kmFrom = 3.046, kmTo = 3.098, length = 51 },
+  { kind = "bridge", kmFrom = 3.477, kmTo = 3.501, length = 24 },
+  { kind = "bridge", kmFrom = 3.635, kmTo = 3.658, length = 23 },
+  { kind = "bridge", kmFrom = 4.138, kmTo = 4.151, length = 13 },
+  { kind = "bridge", kmFrom = 5.049, kmTo = 5.062, length = 14 },
+  { kind = "bridge", kmFrom = 6.449, kmTo = 6.465, length = 16 },
+  { kind = "bridge", kmFrom = 6.796, kmTo = 6.81, length = 13 },
+  { kind = "bridge", kmFrom = 7.838, kmTo = 7.849, length = 11 },
+  { kind = "bridge", kmFrom = 9.73, kmTo = 9.751, length = 21 },
+  { kind = "bridge", kmFrom = 9.96, kmTo = 10.013, length = 52 },
+  { kind = "bridge", kmFrom = 10.492, kmTo = 10.503, length = 12 },
+  { kind = "bridge", kmFrom = 13.953, kmTo = 13.964, length = 11 },
+  { kind = "bridge", kmFrom = 16.692, kmTo = 16.702, length = 10 },
+  { kind = "bridge", kmFrom = 17.439, kmTo = 17.487, length = 48 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "imtuGievt@cOpV" },
+  { line = "m}tuGwmut@{F`JuP|SyIlRuDrDkEhBeG^}Dm@ic@mS", v = 100 },
+  { line = "i`xuGgftt@ggBez@uO{EgZsDqGrA}QxIoIrAcGEum@kJy^mPwHcBqf@L", v = 105 },
+  { line = "mbbvGq}vt@{n@b@uDYsGoBc`@uSsFkA}E?ob@vDkFGuFaAeHoDo~@ip@iJcCk^e@wIaB{FaDuYuX", v = 115 },
+  { line = "qclvGirzt@oJeJqHsEmF}@eOH}E}@_s@se@oO_GaIs@mRLkScCgIj@sQ~F", v = 105 },
+  { line = "mjrvGgr|t@q@Z", tunnel = true, v = 105 },
+  { line = "_lrvGkq|t@oAj@", v = 105 },
+  { line = "onrvG_p|t@m@V", tunnel = true, v = 105 },
+  { line = "}orvGgo|t@_A`@", v = 105 },
+  { line = "}qrvGen|t@eOzE_Rl@", v = 60 },
+]
+posts = [[0, 45.65733, 8.80229], [1, 45.6639, 8.79354], [2, 45.67141, 8.78973], [3, 45.67976, 8.79449], [4, 45.68812, 8.79925], [5, 45.69666, 8.80314], [6, 45.70533, 8.80113], [7, 45.71421, 8.80292], [8, 45.7228, 8.80627], [9, 45.73179, 8.80606], [10, 45.74042, 8.80869], [11, 45.74917, 8.80966], [12, 45.75756, 8.81318], [13, 45.76555, 8.81902], [14, 45.77436, 8.82073], [15, 45.78193, 8.82766], [16, 45.79045, 8.8308], [17, 45.79865, 8.83589], [18, 45.80759, 8.83633], [19, 45.81624, 8.83316]]
+
+[[connections]]
+km = 0.41
+station = "Gallarate"
+lines = [
+  { id = "ferrovia-domodossola-milano", name = "Ferrovia Domodossola-Milano", km = 44.484 },
+  { id = "ferrovia-gallarate-laveno", name = "Ferrovia Gallarate-Laveno", km = 31.43 },
+]
+
+[[connections]]
+km = 18.988
+station = "Varese"
+lines = [
+  { id = "ferrovia-porto-ceresio-varese", name = "Ferrovia Porto Ceresio-Varese", km = 0.17 },
+  { id = "ferrovia-saronno-laveno", name = "Ferrovia Saronno-Laveno", km = 29.135 },
+]
+
+[[connections]]
+km = 19.117
+station = "Varese Nord"
+lines = [
+  { id = "ferrovia-porto-ceresio-varese", name = "Ferrovia Porto Ceresio-Varese", km = 0.32 },
+  { id = "ferrovia-saronno-laveno", name = "Ferrovia Saronno-Laveno", km = 28.817 },
+]

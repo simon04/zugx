@@ -1,0 +1,44 @@
+id = "ferrovia-pavia-alessandria-vercelli-pavia"
+name = "Ferrovia Pavia-Alessandria/Vercelli-Pavia"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 7.321
+length = 7.321
+speeds = [[0, 3.935, 130, 130], [3.935, 5.654, 95, 95], [5.654, 5.883, 30, 30], [5.883, 6.708, 100, 100], [6.708, 7.321, "", ""]]
+curves = [[1.825, 1.925, 2370], [2, 2.05, 2440], [4.45, 4.775, 990], [5.6, 5.925, 790], [6.175, 6.575, 790], [6.65, 6.85, 810], [6.9, 6.95, 1550], [7.075, 7.175, 820]]
+points = [
+  { km = 5.27, kind = "signal", signal = "main", dir = 1 },
+  { km = 6.178, kind = "signal", signal = "main", dir = 1 },
+  { km = 6.975, kind = "station", label = "Pavia", pos = [45.1888, 9.1449] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 4.978, kmTo = 5.007, length = 29 },
+  { kind = "bridge", kmFrom = 5.523, kmTo = 5.534, length = 11 },
+  { kind = "bridge", kmFrom = 5.899, kmTo = 6.157, length = 259 },
+  { kind = "bridge", kmFrom = 6.723, kmTo = 6.751, length = 29 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ahqrGsxkv@k|BkaG", v = 130 },
+  { line = "meurG_{sv@aP{a@mDeHao@qm@", v = 95 },
+  { line = "_lwrGsuvv@iHoK", v = 30 },
+  { line = "iuwrGcbwv@kSkS_EeIqDcN", v = 100 },
+  { line = "guxrGyoxv@mMaXiGmJ" },
+]
+posts = [[0, 45.14961, 9.07674], [1, 45.15471, 9.08724], [2, 45.15984, 9.09771], [3, 45.16489, 9.10827], [4, 45.17, 9.11877], [5, 45.17609, 9.12791], [6, 45.18333, 9.1354], [7, 45.18922, 9.14477]]
+
+[[connections]]
+km = 6.975
+station = "Pavia"
+lines = [
+  { id = "ferrovia-milano-genova", name = "Ferrovia Milano-Genova", km = 38.693 },
+  { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", km = 109.472 },
+  { id = "ferrovia-pavia-cremona", name = "Ferrovia Pavia-Cremona", km = 0.008 },
+  { id = "ferrovia-pavia-stradella", name = "Ferrovia Pavia-Stradella", km = 52.887 },
+]

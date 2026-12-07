@@ -1,0 +1,48 @@
+id = "torviscosa-cervignano-a-g"
+ref = "63"
+name = "Torviscosa - Cervignano A.G."
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Torviscosa"
+to = "Cervignano A.G."
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.555
+length = 5.555
+speeds = [[0, 3.983, 60, 60], [3.983, 4.955, 95, 95], [4.955, 5.555, 60, 60]]
+curves = [[0.1, 0.15, 1910], [2.325, 2.825, 1560], [3.15, 3.825, 1180], [5.225, 5.3, 2230]]
+points = [
+  { km = 0.165, kind = "station", label = "Torviscosa", pos = [45.82583, 13.28241] },
+  { km = 4.955, kind = "station", label = "Cervignano - Aquileia - Grado", pos = [45.82371, 13.34282] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.888, kmTo = 1.937, length = 49 },
+  { kind = "bridge", kmFrom = 3.034, kmTo = 3.053, length = 19 },
+  { kind = "bridge", kmFrom = 3.582, kmTo = 4.708, length = 1127 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wkuvGyx`pApCmaEaA}WoFib@gAyNRoVnC_W", v = 60 },
+  { line = "{muvGyvjpAbNijA", v = 95 },
+  { line = "w~tvGcbmpA|Iwl@", v = 60 },
+]
+posts = [[0, 45.82604, 13.28029], [1, 45.82578, 13.29319], [2, 45.82543, 13.30609], [3, 45.82635, 13.3188], [4, 45.82634, 13.33138], [5, 45.82384, 13.34378]]
+
+[[connections]]
+km = 0.165
+station = "Torviscosa"
+lines = [
+  { id = "portgruaro-c-trieste-c-le-tratto-latisana-trieste-c-le", ref = "63", name = "Portgruaro C. - Trieste C.le (tratto Latisana - Trieste C.le)", km = 23.264 },
+]
+
+[[connections]]
+km = 4.955
+station = "Cervignano - Aquileia - Grado"
+lines = [
+  { id = "portgruaro-c-trieste-c-le-tratto-latisana-trieste-c-le", ref = "63", name = "Portgruaro C. - Trieste C.le (tratto Latisana - Trieste C.le)", km = 28.054 },
+  { id = "udine-cervignano-a-g", ref = "65", name = "Udine - Cervignano A.G.", km = 30.663 },
+]

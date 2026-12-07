@@ -1,0 +1,66 @@
+id = "ferrovia-canavesana"
+name = "Ferrovia Canavesana"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 38.214
+length = 38.214
+speeds = [[0, 16.244, "", ""], [16.244, 22.96, 105, 105], [22.96, 31.97, 65, 65], [31.97, 37.908, 90, 90], [37.908, 38.214, "", ""]]
+curves = [[0.3, 0.45, 1030], [0.625, 1.05, 420], [1.125, 1.325, 520], [1.725, 1.925, 890], [2.175, 2.3, 1610], [2.375, 2.625, 710], [3.075, 3.675, 380], [3.8, 3.95, 510], [4.325, 4.825, 310], [4.875, 5.575, 490], [5.95, 6.1, 570], [6.375, 6.725, 290], [6.85, 6.925, 2390], [7.5, 7.7, 580], [8.175, 8.7, 350], [9.825, 9.9, 2160], [12.45, 12.75, 670], [15.625, 16.25, 200], [16.975, 17.125, 1200], [18, 18.325, 680], [18.775, 18.9, 2320], [19.1, 19.375, 2010], [19.7, 19.85, 1450], [24.975, 25.2, 2090], [26.2, 26.35, 1120], [28.1, 28.425, 640], [28.525, 28.85, 520], [29.4, 29.575, 1000], [30, 30.125, 1440], [30.975, 31.15, 910], [32.125, 32.325, 880], [37.525, 37.975, 560], [38.025, 38.1, 1970]]
+points = [
+  { km = 0.129, kind = "station", label = "Pont Canavese", pos = [45.42024, 7.60497] },
+  { km = 2.313, kind = "stop", label = "Campore", pos = [45.40519, 7.62] },
+  { km = 5.935, kind = "station", label = "Cuorgnè", pos = [45.38893, 7.65493] },
+  { km = 8.327, kind = "station", label = "Valperga", pos = [45.36944, 7.66105] },
+  { km = 10.844, kind = "station", label = "Salassa - San Ponso", pos = [45.35093, 7.67896] },
+  { km = 10.848, kind = "stop", label = "Salassa-San Ponso", pos = [45.35088, 7.67895] },
+  { km = 12.645, kind = "station", label = "Favria-Oglianico", pos = [45.33682, 7.6903] },
+  { km = 19.027, kind = "station", label = "Feletto", pos = [45.30369, 7.7437] },
+  { km = 23.304, kind = "station", label = "Bosconero", pos = [45.2675, 7.76192] },
+  { km = 29.021, kind = "station", label = "S. Benigno Canavese", pos = [45.21846, 7.78213] },
+  { km = 31.022, kind = "station", label = "Volpiano", pos = [45.20047, 7.77973] },
+  { km = 37.908, kind = "station", label = "Settimo Torinese", pos = [45.13993, 7.76949] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.015, kmTo = 1.16, length = 145 },
+  { kind = "tunnel", kmFrom = 5.429, kmTo = 5.566, length = 137 },
+  { kind = "bridge", kmFrom = 6.85, kmTo = 6.874, length = 25 },
+  { kind = "bridge", kmFrom = 14.458, kmTo = 14.468, length = 10 },
+  { kind = "bridge", kmFrom = 15.96, kmTo = 15.981, length = 21 },
+  { kind = "bridge", kmFrom = 16.315, kmTo = 16.332, length = 17 },
+  { kind = "bridge", kmFrom = 19.36, kmTo = 19.377, length = 17 },
+  { kind = "bridge", kmFrom = 28.835, kmTo = 28.924, length = 89 },
+  { kind = "bridge", kmFrom = 29.054, kmTo = 29.081, length = 27 },
+  { kind = "bridge", kmFrom = 31.169, kmTo = 31.182, length = 13 },
+  { kind = "bridge", kmFrom = 31.636, kmTo = 31.658, length = 22 },
+  { kind = "bridge", kmFrom = 33.161, kmTo = 33.185, length = 24 },
+  { kind = "bridge", kmFrom = 33.983, kmTo = 33.994, length = 11 },
+  { kind = "bridge", kmFrom = 34.477, kmTo = 34.487, length = 10 },
+  { kind = "tunnel", kmFrom = 36.274, kmTo = 36.358, length = 84 },
+  { kind = "bridge", kmFrom = 36.637, kmTo = 36.652, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_gftGm_lm@pGo\\xF_Q|C{FzF}DzLm@xBq@pZ{OjRoSrHiG|CmE|Twe@r@uEMwNRiDbA_EpFgMhBkCzUaTbB}Bz@iCf@}EG}DkE{RUiHrAcJtEaJ" },
+  { line = "wv`tGqlum@fEiE", tunnel = true },
+  { line = "op`tG{rum@~SgRpNuYfBaCnBu@tCAjM|Cfd@vGrc@cMpCqDtBsIzAyCly@au@`{Bo`BpIsH`C_FfmAkpE^cEaAmH{A_CgBeAqBMiCt@tBcB" },
+  { line = "cussGgmdn@jg@a^fi@mm@hFaExDiAv]gEdQiEv_@aUhgDqoA", v = 105 },
+  { line = "k{hsGivjn@`ViId~Ai`@v{@ib@nhBa_@fCaBbLsNxFqCpg@_@z]fHvv@nDpp@~U", v = 65 },
+  { line = "}tyrGywmn@dL~DbD`@r}EbM", v = 90 },
+  { line = "_drrGsbmn@vCF", tunnel = true, v = 90 },
+  { line = "g_rrGkbmn@reArCxDrBlEvI", v = 90 },
+  { line = "klorGkoln@jGfT" },
+]
+posts = [[0, 45.4208, 7.60327], [1, 45.41573, 7.61318], [2, 45.40748, 7.61768], [3, 45.40092, 7.62628], [4, 45.39698, 7.63703], [5, 45.39402, 7.64665], [6, 45.38831, 7.65545], [7, 45.38104, 7.6598], [8, 45.37223, 7.65978], [9, 45.36515, 7.66684], [10, 45.35756, 7.67371], [11, 45.34969, 7.6799], [12, 45.34182, 7.68608], [13, 45.33528, 7.69426], [14, 45.33107, 7.70556], [15, 45.32684, 7.71685], [16, 45.3249, 7.72795], [17, 45.31979, 7.73293], [18, 45.31264, 7.74068], [19, 45.30398, 7.74361], [20, 45.2957, 7.74847], [21, 45.28717, 7.75252], [22, 45.27864, 7.75659], [23, 45.27012, 7.76069], [24, 45.26145, 7.76405], [25, 45.25271, 7.76703], [26, 45.24436, 7.77177], [27, 45.23569, 7.77498], [28, 45.22689, 7.77765], [29, 45.21879, 7.7821], [30, 45.2099, 7.78082], [31, 45.20094, 7.77987], [32, 45.19238, 7.77601], [33, 45.18349, 7.77461], [34, 45.17451, 7.77404], [35, 45.16552, 7.77348], [36, 45.15654, 7.77291], [37, 45.14756, 7.77234], [38, 45.13963, 7.76866]]
+
+[[connections]]
+km = 37.908
+station = "Settimo Torinese"
+lines = [
+  { id = "ferrovia-torino-milano", name = "Ferrovia Torino-Milano", km = 18.317 },
+]

@@ -1,0 +1,67 @@
+id = "ferrovia-gallipoli-casarano"
+ref = "4"
+name = "Ferrovia Gallipoli – Casarano"
+operator = "FSE"
+gauge = "1435"
+wikidata = "Q3743428"
+from = "Gallipoli"
+to = "Casarano"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 22.342
+length = 22.342
+speeds = [[0, 22.342, 80, 80]]
+curves = [[0.325, 0.875, 360], [0.975, 1.35, 360], [2.2, 2.65, 810], [11.625, 11.925, 460], [13.55, 14.125, 300], [14.65, 15.025, 1100], [17.825, 18.3, 1070], [21.325, 21.9, 410]]
+points = [
+  { km = 0.105, kind = "station", label = "Gallipoli", pos = [40.05749, 17.98822] },
+  { km = 1.402, kind = "signal", signal = "stop", dir = -1 },
+  { km = 1.432, kind = "stop", label = "Gallipoli Via Salento", pos = [40.0521, 17.99969] },
+  { km = 1.452, kind = "signal", signal = "stop", dir = 1 },
+  { km = 3.478, kind = "halt", label = "Gallipoli Baia Verde", pos = [40.04189, 18.01877] },
+  { km = 12.136, kind = "station", label = "Taviano", pos = [39.98095, 18.08081] },
+  { km = 14.333, kind = "station", label = "Racale-Alliste", pos = [39.96549, 18.08763] },
+  { km = 17.428, kind = "station", label = "Melissano", pos = [39.9762, 18.12083] },
+  { km = 22.142, kind = "station", label = "Casarano", pos = [40.00307, 18.15864] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.505, kmTo = 0.594, length = 89 },
+  { kind = "tunnel", kmFrom = 3.562, kmTo = 3.63, length = 68 },
+  { kind = "tunnel", kmFrom = 9.303, kmTo = 9.371, length = 68 },
+  { kind = "bridge", kmFrom = 18.022, kmTo = 18.033, length = 11 },
+  { kind = "bridge", kmFrom = 18.287, kmTo = 18.298, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}unsFabxlBkBk[TiG", v = 80 },
+  { line = "sxnsFwfylBv@aE", tunnel = true, v = 80 },
+  { line = "{vnsFylylB`AyB", v = 80 },
+  { line = "ytnsFspylBJO", tunnel = true, v = 80 },
+  { line = "mtnsFcqylBfCkC`Bs@", v = 80 },
+  { line = "cmnsFcwylBb@K", tunnel = true, v = 80 },
+  { line = "_lnsFowylBfLeDhB}AhBgD~PybAdEuMxEkH|f@mj@", v = 80 },
+  { line = "eqksFel~lBzAgB", tunnel = true, v = 80 },
+  { line = "inksFmo~lBdtFeiG", v = 80 },
+  { line = "cycsFsyfmB~AcB", tunnel = true, v = 80 },
+  { line = "cvcsFw|fmBncBshBrCwBxEu@z_BO~Be@fC{A|BkDbAkDVkIaB{k@oAuLseAkzD_E}L}EwI{]_^", v = 80 },
+  { line = "gn`sFcstmBeAeA", tunnel = true, v = 80 },
+  { line = "mp`sFiutmBamB}jBoCwD}BkISyI|Hsf@", v = 80 },
+]
+posts = [[0, 40.05743, 17.98705], [1, 40.05448, 17.99607], [2, 40.05045, 18.00601], [3, 40.0452, 18.01517], [4, 40.03829, 18.02269], [5, 40.03138, 18.03021], [6, 40.02447, 18.03773], [7, 40.01756, 18.04524], [8, 40.01064, 18.05274], [9, 40.00372, 18.06023], [10, 39.99674, 18.06763], [11, 39.98973, 18.07499], [12, 39.98223, 18.08078], [13, 39.97323, 18.08081], [14, 39.96535, 18.08373], [15, 39.96655, 18.09528], [16, 39.97054, 18.1058], [17, 39.97452, 18.11632], [18, 39.97863, 18.12675], [19, 39.98556, 18.13416], [20, 39.99275, 18.14121], [21, 39.99994, 18.14827], [22, 40.00332, 18.15761]]
+
+[[connections]]
+km = 0.105
+station = "Gallipoli"
+lines = [
+  { id = "ferrovia-zollino-gallipoli", ref = "5", name = "Ferrovia Zollino – Gallipoli", km = 34.295 },
+]
+
+[[connections]]
+km = 22.142
+station = "Casarano"
+lines = [
+  { id = "ferrovia-novoli-gagliano", ref = "3", name = "Ferrovia Novoli – Gagliano", km = 49.045 },
+]

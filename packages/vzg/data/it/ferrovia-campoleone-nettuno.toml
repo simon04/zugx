@@ -1,0 +1,74 @@
+id = "ferrovia-campoleone-nettuno"
+ref = "117"
+name = "Ferrovia Campoleone – Nettuno"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q1110948"
+from = "Campoleone"
+to = "Nettuno"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 26.361
+length = 26.361
+speeds = [[0, 2.169, 80, 80], [2.169, 6.8, 105, 105], [6.8, 6.867, 60, 60], [6.867, 21.171, 110, 110], [21.171, 23.305, 70, 70], [23.305, 25.932, 90, 90], [25.932, 26.206, 60, 90], [26.206, 26.361, "", ""]]
+curves = [[0.875, 1.375, 450], [1.725, 2.1, 1050], [2.2, 2.525, 850], [4.725, 4.9, 1140], [5.2, 5.55, 550], [5.85, 6.275, 610], [7.375, 7.55, 1510], [14.25, 14.425, 1010], [15.175, 15.3, 2070], [16.85, 17.05, 1100], [18.675, 18.825, 1610], [20.625, 21.1, 570], [22.55, 23.25, 580], [23.875, 23.975, 1510], [24.4, 24.475, 1930], [24.725, 24.875, 970], [25.1, 25.4, 680], [25.475, 25.9, 860]]
+points = [
+  { km = 0.666, kind = "station", label = "Campoleone", pos = [41.6424, 12.64828], uic = "8308602" },
+  { km = 6.488, kind = "signal", signal = "main", dir = -1 },
+  { km = 6.699, kind = "station", label = "Aprilia", pos = [41.59231, 12.63919], uic = "8308705" },
+  { km = 6.76, kind = "signal", signal = "main,speed_limit", dir = 1 },
+  { km = 6.896, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 11.121, kind = "signal", signal = "main", dir = -1 },
+  { km = 11.196, kind = "station", label = "Campo di Carne", pos = [41.55208, 12.63515], uic = "8308706" },
+  { km = 11.424, kind = "signal", signal = "main", dir = 1 },
+  { km = 15.436, kind = "signal", signal = "main", dir = -1 },
+  { km = 15.551, kind = "station", label = "Padiglione", pos = [41.51338, 12.62944], uic = "8308707" },
+  { km = 15.662, kind = "signal", signal = "main", dir = 1 },
+  { km = 16.788, kind = "signal", signal = "stop", dir = -1 },
+  { km = 17.004, kind = "stop", label = "Lido di Lavinio", pos = [41.50059, 12.62592] },
+  { km = 17.027, kind = "signal", signal = "stop", dir = 1 },
+  { km = 18.717, kind = "signal", signal = "stop", dir = -1 },
+  { km = 18.937, kind = "stop", label = "Villa Claudia", pos = [41.48438, 12.61716] },
+  { km = 18.967, kind = "signal", signal = "stop", dir = 1 },
+  { km = 20.221, kind = "signal", signal = "main,speed_limit", dir = -1 },
+  { km = 20.299, kind = "station", label = "Marechiaro", pos = [41.47267, 12.61296] },
+  { km = 20.436, kind = "signal", signal = "main", dir = 1 },
+  { km = 21.508, kind = "signal", signal = "stop", dir = -1 },
+  { km = 21.625, kind = "stop", label = "Anzio Colonia", pos = [41.46167, 12.61599] },
+  { km = 21.756, kind = "signal", signal = "stop", dir = 1 },
+  { km = 23.305, kind = "stop", label = "Anzio", pos = [41.4522, 12.62922], uic = "8308709" },
+  { km = 26.058, kind = "signal", signal = "main", dir = -1 },
+  { km = 26.206, kind = "station", label = "Nettuno", pos = [41.45944, 12.66208], uic = "8308710" },
+  { km = 26.359, kind = "signal", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.948, kmTo = 2.993, length = 45 },
+  { kind = "bridge", kmFrom = 3.75, kmTo = 3.788, length = 38 },
+  { kind = "bridge", kmFrom = 5.643, kmTo = 5.664, length = 21 },
+  { kind = "bridge", kmFrom = 21.328, kmTo = 21.364, length = 36 },
+  { kind = "tunnel", kmFrom = 23.986, kmTo = 25.087, length = 1101 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "szd}FkadlAxZay@dGyHdC}@zDC``@hGvM}C", v = 80 },
+  { line = "w|a}F}cflArG_B`IJfkAfMbt@`F~UlHrEzCzDvFdLlUpFbG|GbCv\\hG", v = 105 },
+  { line = "wiz|FepclAtBf@", v = 60 },
+  { line = "afz|F}nclAbc@tHj_HlPn|AzExq@xR`zA`Wz|Als@xoAh\\vXnGnETrGkAdIaF", v = 110 },
+  { line = "mta|Fqo~kAjbAyt@fFeFxBsD`D_MBqHkA}H", v = 70 },
+  { line = "ec_|FusalAsKco@", v = 90 },
+  { line = "yo_|FycclAgIo]cFgYmA_T", tunnel = true, v = 90 },
+  { line = "sc`|FqqelAkAqKqGkP_A_Fo@_PTkX", v = 90 },
+  { line = "kq`|F{`hlAJuJ" },
+]
+posts = [[0, 41.64538, 12.64166], [1, 41.64043, 12.65169], [2, 41.63181, 12.65171], [3, 41.62298, 12.6519], [4, 41.61407, 12.65029], [5, 41.60518, 12.64873], [6, 41.59834, 12.64151], [7, 41.58972, 12.6384], [8, 41.58083, 12.63693], [9, 41.57184, 12.63641], [10, 41.56286, 12.63585], [11, 41.55388, 12.63529], [12, 41.5449, 12.63468], [13, 41.53591, 12.63416], [14, 41.52693, 12.63353], [15, 41.51819, 12.63099], [16, 41.50942, 12.62841], [17, 41.50062, 12.62595], [18, 41.49234, 12.62127], [19, 41.48396, 12.61696], [20, 41.47527, 12.61385], [21, 41.46653, 12.61222], [22, 41.45879, 12.61832], [23, 41.45193, 12.62567], [24, 41.45426, 12.63709], [25, 41.45726, 12.64834], [26, 41.45964, 12.6596]]
+
+[[connections]]
+km = 0.666
+station = "Campoleone"
+lines = [
+  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", km = 180.214 },
+]

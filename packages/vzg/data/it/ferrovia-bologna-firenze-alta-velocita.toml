@@ -1,0 +1,122 @@
+id = "ferrovia-bologna-firenze-alta-velocita"
+name = "Ferrovia Bologna-Firenze (alta velocità)"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q834135"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 94.479
+length = 94.479
+speeds = [[0, 0.925, 115, 115], [0.925, 2.124, 110, 110], [2.124, 74.105, 300, 300], [74.105, 74.357, 100, 100], [74.357, 77.635, 140, 140], [77.635, 78.429, 110, 110], [78.429, 79.202, 100, 100], [79.202, 79.37, 140, 140], [79.37, 80.344, 100, 100], [80.344, 81.136, 110, 110], [81.136, 84.162, 140, 140], [84.162, 84.324, 100, 100], [84.324, 86.361, 300, 300], [86.361, 87.553, 260, 260], [87.553, 88.582, 220, 220], [88.582, 89.613, 200, 200], [89.613, 93.424, 180, 180], [93.424, 94.479, 135, 135]]
+curves = [[0.85, 0.95, 1660], [1.05, 1.175, 2480], [1.375, 2.325, 480], [4.95, 5.025, 2380], [5.325, 5.375, 2680], [5.625, 5.75, 2270], [5.95, 6.05, 1640], [6.3, 6.35, 2570], [6.825, 6.9, 2370], [11.075, 11.15, 2280], [11.5, 11.575, 2010], [11.9, 11.975, 2020], [15.525, 15.6, 2060], [15.85, 15.9, 2370], [16.5, 16.55, 2320], [21.1, 21.15, 2600], [22.075, 22.15, 2350], [30.35, 30.425, 2230], [41.65, 41.7, 2570], [42.15, 42.2, 2340], [42.625, 42.675, 2450], [44.35, 44.45, 1900], [47.575, 47.65, 2180], [52.125, 52.225, 1840], [52.675, 52.775, 1810], [52.95, 53, 2170], [53.15, 53.2, 2290], [54.45, 54.5, 2710], [74.075, 74.375, 1120], [74.525, 74.8, 1030], [74.85, 75.025, 1160], [76.3, 76.5, 840], [76.55, 77.2, 510], [77.25, 77.675, 640], [77.85, 78.275, 660], [78.325, 78.625, 540], [78.675, 79.225, 610], [79.3, 79.975, 540], [80.45, 81.175, 700], [81.25, 81.725, 640], [83.525, 84.025, 900], [84.15, 84.375, 720], [86.7, 86.775, 2590], [86.825, 86.95, 2120], [87.925, 88.075, 2700], [88.275, 88.35, 2270], [88.5, 88.725, 2250], [88.875, 89.05, 2320], [89.925, 90.15, 2540], [90.25, 90.3, 2150], [90.45, 90.8, 1950], [91.5, 91.625, 2240], [93.5, 94.375, 930]]
+points = [
+  { km = 0.844, kind = "station", label = "Firenze Castello", pos = [43.81985, 11.21872], uic = "8306419" },
+  { km = 90.386, kind = "station", label = "Bologna San Ruffillo", uic = "8305130", pos = [44.46267, 11.37308] },
+  { km = 92.619, kind = "station", label = "Bologna Mazzini", uic = "8305140", pos = [44.48262, 11.37626] },
+  { km = 93.945, kind = "halt", label = "Bologna Rimesse", pos = [44.49396, 11.37361] },
+  { km = 94.163, kind = "station", label = "Bologna San Vitale", uic = "8305081", pos = [44.49445, 11.37448] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 1.429, kmTo = 2.124, length = 696 },
+  { kind = "tunnel", kmFrom = 2.124, kmTo = 19.598, length = 17474, name = "Galleria Vaglia" },
+  { kind = "bridge", kmFrom = 20.175, kmTo = 20.873, length = 698 },
+  { kind = "tunnel", kmFrom = 21.389, kmTo = 21.553, length = 164, name = "Galleria Crocioni Sud" },
+  { kind = "tunnel", kmFrom = 21.786, kmTo = 21.948, length = 163, name = "Galleria Crocioni Nord" },
+  { kind = "tunnel", kmFrom = 22.107, kmTo = 22.761, length = 653, name = "Galleria Morticine" },
+  { kind = "tunnel", kmFrom = 23.708, kmTo = 24.385, length = 677, name = "Galleria Borgo Rinzelli" },
+  { kind = "tunnel", kmFrom = 24.643, kmTo = 39.904, length = 15261 },
+  { kind = "bridge", kmFrom = 40.079, kmTo = 40.141, length = 62 },
+  { kind = "tunnel", kmFrom = 40.17, kmTo = 43.727, length = 3557 },
+  { kind = "bridge", kmFrom = 43.727, kmTo = 43.839, length = 112 },
+  { kind = "tunnel", kmFrom = 43.839, kmTo = 54.25, length = 10411 },
+  { kind = "bridge", kmFrom = 54.288, kmTo = 54.437, length = 150 },
+  { kind = "tunnel", kmFrom = 54.502, kmTo = 63.708, length = 9206 },
+  { kind = "bridge", kmFrom = 63.708, kmTo = 63.812, length = 103 },
+  { kind = "tunnel", kmFrom = 63.812, kmTo = 67.649, length = 3837 },
+  { kind = "tunnel", kmFrom = 68.005, kmTo = 68.114, length = 110 },
+  { kind = "bridge", kmFrom = 68.114, kmTo = 68.288, length = 174 },
+  { kind = "tunnel", kmFrom = 68.381, kmTo = 78.986, length = 10604 },
+  { kind = "bridge", kmFrom = 79.167, kmTo = 79.211, length = 44 },
+  { kind = "bridge", kmFrom = 79.525, kmTo = 79.546, length = 21 },
+  { kind = "tunnel", kmFrom = 79.6, kmTo = 89.086, length = 9485 },
+  { kind = "bridge", kmFrom = 89.197, kmTo = 89.28, length = 83 },
+  { kind = "tunnel", kmFrom = 89.376, kmTo = 94.479, length = 5102 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ylljGaqocAud@rp@", v = 115 },
+  { line = "ormjGm_ncAaPh^", v = 110 },
+  { line = "qcnjGc`mcAiBrDqCbDqGrCmHEgCi@iCcB", tunnel = true, v = 110 },
+  { line = "_fojGkulcAsG_IyjBsoCw[q^uOqMiOeJm[yN{kBsm@awBso@uTyImTaL}PcLgU_Qqr@il@g~@o{@uNwOqYua@sYyi@aNoZid@miAaZao@_IyN", tunnel = true, v = 300 },
+  { line = "_~gkGg}cdAey@_wAmIkM", v = 300 },
+  { line = "sbjkGscgdAwEuG", tunnel = true, v = 300 },
+  { line = "kijkGilgdAwHcK", v = 300 },
+  { line = "csjkGmxgdAaF_G", tunnel = true, v = 300 },
+  { line = "ezjkGm`hdAcFqF", v = 300 },
+  { line = "iakkG_hhdAo]k[", tunnel = true, v = 300 },
+  { line = "y_lkGkdidA}k@wf@", v = 300 },
+  { line = "wlmkGcljdAa_@i[", tunnel = true, v = 300 },
+  { line = "ylnkGmhkdAgKyI", v = 300 },
+  { line = "aynkGgskdA_cA}x@qyDidDeR_N{KoG}\\gOe_@_M}TqFc~FqnAw\\qF}iCc[", tunnel = true, v = 300 },
+  { line = "qsglGacxdAyMaB", v = 300 },
+  { line = "kbhlGcfxdA{[yC_^iBgWYa[fAiYnDkStEsd@fQ", tunnel = true, v = 300 },
+  { line = "{fnlGknwdA{DbB", v = 300 },
+  { line = "wlnlGgkwdA_\\tPy}C|wBeKtIqL|KaT`VaeClaDkNdQqKpKuLhKyTlNk^tOeY`J", tunnel = true, v = 300 },
+  { line = "mv}lGgyidA{LjC", v = 300 },
+  { line = "id~lG{tidAksEhq@{h@fFmUz@a`@_AyiE}_@", tunnel = true, v = 300 },
+  { line = "{dnmGk|hdAyDa@", v = 300 },
+  { line = "ujnmGm}hdAqb@aDsUQkQd@iXhBmoB~S", tunnel = true, v = 300 },
+  { line = "_aumGqihdAyRxB", v = 300 },
+  { line = "ytumGwehdAcEd@", tunnel = true, v = 300 },
+  { line = "}zumGqdhdA{MvA", v = 300 },
+  { line = "yivmGyahdAiwAhK{XTue@{@mZeC{w@eKaj@cMcd@qO", tunnel = true, v = 300 },
+  { line = "eg`nGweidA}LoB", tunnel = true, v = 100 },
+  { line = "cu`nGgiidAwOi@}QwEm^sB}i@nA{Ep@qInCeG@mI_DkEoF}DcHeDeD_KeC", tunnel = true, v = 140 },
+  { line = "wdfnGikjdAgN_@oMz@kMgC", tunnel = true, v = 110 },
+  { line = "{pgnGunjdAeFHoLrB}H_B", tunnel = true, v = 100 },
+  { line = "oohnGwmjdAkIyG", v = 100 },
+  { line = "{yhnGqvjdAkFiG", v = 140 },
+  { line = "gainG{~jdA`DvChEvB", v = 100 },
+  { line = "{uhnGkvjdA|Dd@xEQhZgL", tunnel = true, v = 100 },
+  { line = "ymgnG_ckdA|JoDdGS~I~AzIjG", tunnel = true, v = 110 },
+  { line = "ycfnGw}jdAtIlKdJbEbrBhF|JbCbMzJ", tunnel = true, v = 140 },
+  { line = "w`anG{sidAbGvD", tunnel = true, v = 100 },
+  { line = "sx`nGcnidAwW}GaQaCeQcAis@_@", tunnel = true, v = 300 },
+  { line = "}idnGg~idAeRcB_JeBya@aN", tunnel = true, v = 260 },
+  { line = "}jfnGssjdA}ZaLmXwP", tunnel = true, v = 220 },
+  { line = "i`hnGmrkdAsMkG}JaD", tunnel = true, v = 200 },
+  { line = "{zhnG{_ldA{NoD", v = 200 },
+  { line = "wjinGkeldA}KeC", tunnel = true, v = 200 },
+  { line = "uwinGqildAqTiDeg@oAka@wHyO_BoKQmvA~A", tunnel = true, v = 180 },
+  { line = "qlpnGu{ldAyNlAuKlFiD~C{E~GwFzN", tunnel = true, v = 135 },
+]
+posts = [[0, 43.81405, 11.22593], [1, 43.82052, 11.21728], [2, 43.82731, 11.21064], [3, 43.83404, 11.21875], [4, 43.84051, 11.22741], [5, 43.847, 11.23605], [6, 43.85425, 11.2434], [7, 43.86253, 11.2482], [8, 43.87112, 11.25189], [9, 43.87972, 11.25554], [10, 43.88835, 11.25906], [11, 43.89699, 11.26252], [12, 43.90535, 11.26708], [13, 43.91313, 11.27332], [14, 43.92071, 11.28004], [15, 43.92813, 11.28709], [16, 43.93508, 11.29499], [17, 43.94104, 11.30433], [18, 43.94627, 11.31448], [19, 43.95159, 11.32456], [20, 43.95748, 11.33398], [21, 43.96357, 11.34318], [22, 43.97016, 11.35166], [23, 43.97763, 11.35863], [24, 43.98521, 11.36534], [25, 43.99284, 11.37196], [26, 44.0005, 11.3785], [27, 44.00809, 11.38521], [28, 44.01566, 11.39196], [29, 44.02324, 11.3987], [30, 44.03084, 11.40537], [31, 44.03893, 11.4108], [32, 44.04751, 11.41452], [33, 44.05628, 11.41731], [34, 44.06505, 11.42005], [35, 44.07383, 11.42279], [36, 44.0826, 11.42552], [37, 44.09139, 11.4282], [38, 44.10027, 11.43018], [39, 44.10917, 11.43198], [40, 44.11807, 11.43378], [41, 44.127, 11.43522], [42, 44.13598, 11.43533], [43, 44.14484, 11.43328], [44, 44.15329, 11.42903], [45, 44.16131, 11.42338], [46, 44.16921, 11.41737], [47, 44.1771, 11.41136], [48, 44.18486, 11.40505], [49, 44.19191, 11.39728], [50, 44.1987, 11.38904], [51, 44.20548, 11.38081], [52, 44.21228, 11.37259], [53, 44.21975, 11.36568], [54, 44.22815, 11.36124], [55, 44.23694, 11.35861], [56, 44.2458, 11.3565], [57, 44.25467, 11.3544], [58, 44.26354, 11.3523], [59, 44.27244, 11.35057], [60, 44.28142, 11.35038], [61, 44.29035, 11.35181], [62, 44.29928, 11.35326], [63, 44.30822, 11.35471], [64, 44.31715, 11.35618], [65, 44.32612, 11.35675], [66, 44.33506, 11.35546], [67, 44.34398, 11.3538], [68, 44.35289, 11.35213], [69, 44.36182, 11.35066], [70, 44.37077, 11.3495], [71, 44.37976, 11.34964], [72, 44.38869, 11.35108], [73, 44.39754, 11.35333], [74, 44.40617, 11.35682], [75, 44.41497, 11.35908], [76, 44.42394, 11.3595], [77, 44.43271, 11.35913], [78, 44.44067, 11.36328], [79, 44.44948, 11.36371], [80, 44.44687, 11.36556], [81, 44.43827, 11.36712], [82, 44.43014, 11.36293], [83, 44.42115, 11.36244], [84, 44.41237, 11.36061], [85, 44.41578, 11.36048], [86, 44.42475, 11.361], [87, 44.43365, 11.3625], [88, 44.44222, 11.36632], [89, 44.45043, 11.37138], [90, 44.45922, 11.37406], [91, 44.46815, 11.37512], [92, 44.47705, 11.37655], [93, 44.48604, 11.37626], [94, 44.49477, 11.37422]]
+
+[[connections]]
+km = 0.844
+station = "Firenze Castello"
+lines = [
+  { id = "linea-bologna-firenze", ref = "82", name = "Linea Bologna-Firenze", km = 5.053 },
+  { id = "ferrovia-firenze-lucca", name = "Ferrovia Firenze-Lucca", km = 71.83 },
+]
+
+[[connections]]
+km = 93.945
+station = "Bologna Rimesse"
+lines = [
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 2.814 },
+  { id = "linea-di-cintura-di-bologna", name = "Linea di cintura di Bologna", km = 0.607 },
+]
+
+[[connections]]
+km = 94.163
+station = "Bologna San Vitale"
+lines = [
+  { id = "linea-bologna-firenze", ref = "82", name = "Linea Bologna-Firenze", km = 93.931 },
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 2.659 },
+  { id = "linea-di-cintura-di-bologna", name = "Linea di cintura di Bologna", km = 0.807 },
+]

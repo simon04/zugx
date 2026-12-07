@@ -1,0 +1,40 @@
+id = "ferrovia-fidenza-salsomaggiore-terme"
+name = "Ferrovia Fidenza - Salsomaggiore Terme"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 9
+length = 9
+speeds = [[0, 9, 110, 110]]
+curves = [[0.1, 0.525, 1130], [0.625, 0.9, 1310], [1.025, 1.625, 1260], [1.75, 2.475, 1000], [2.825, 3.175, 2270], [3.25, 3.35, 2280], [3.4, 3.675, 2060], [3.75, 3.975, 2240], [4.05, 4.1, 2290], [5.175, 5.325, 1620], [5.45, 5.725, 1940], [5.875, 6.025, 1590], [6.075, 6.125, 2080], [6.225, 6.3, 2640], [7.625, 8.5, 520]]
+points = [
+  { km = 0.041, kind = "station", label = "Salsomaggiore Terme", pos = [44.81861, 9.988], uic = "8305090" },
+  { km = 5.499, kind = "signal", signal = "stop", dir = -1 },
+  { km = 5.578, kind = "station", label = "Vaio Ospedale", pos = [44.84977, 10.03803], uic = "8305011" },
+  { km = 5.65, kind = "signal", signal = "stop", dir = 1 },
+  { km = 9, kind = "station", label = "Fidenza", pos = [44.86762, 10.06342], uic = "8305009" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.859, kmTo = 0.941, length = 82 },
+  { kind = "bridge", kmFrom = 6.446, kmTo = 6.474, length = 28 },
+  { kind = "bridge", kmFrom = 7.505, kmTo = 7.517, length = 12 },
+  { kind = "bridge", kmFrom = 7.99, kmTo = 8.013, length = 23 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "usppG}x}{@{FmMkDqPaCuZQkZqBsQcCsJcFwNcHyK}EuEsFaD}\\uJsJeE{LgIyJiJcIeKuE_Imi@skAuMeRwLcLcOmIkjAgg@mDsC{B_DuDeMe@sNnAwLxHie@", v = 110 },
+]
+posts = [[0, 44.81867, 9.98815], [1, 44.82145, 9.99987], [2, 44.82503, 10.01108], [3, 44.83332, 10.01565], [4, 44.84074, 10.02262], [5, 44.84628, 10.0326], [6, 44.85293, 10.04097], [7, 44.86129, 10.04563], [8, 44.86912, 10.05134], [9, 44.86775, 10.0634]]
+
+[[connections]]
+km = 9
+station = "Fidenza"
+lines = [
+  { id = "ferrovia-ad-alta-velocita-milano-bologna-biforcazione", name = "Ferrovia ad alta velocità Milano – Bologna (biforcazione)", km = 267.937 },
+  { id = "ferrovia-milano-bologna", name = "Ferrovia Milano-Bologna", km = 112.107 },
+]

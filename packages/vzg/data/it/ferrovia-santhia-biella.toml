@@ -1,0 +1,50 @@
+id = "ferrovia-santhia-biella"
+name = "Ferrovia Santhià-Biella"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743618"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 26.459
+length = 26.459
+speeds = [[0, 0.387, 60, 60], [0.387, 3.367, 105, 105], [3.367, 14.376, 130, 130], [14.376, 16.318, 125, 125], [16.318, 24.388, 130, 130], [24.388, 26.396, 105, 105], [26.396, 26.459, "", ""]]
+curves = [[0.1, 0.275, 550], [1.025, 1.4, 910], [1.525, 3.35, 850], [4.675, 5.425, 1480], [5.675, 6.95, 1070], [9.45, 9.7, 1180], [10.65, 11.275, 1110], [13.4, 14.65, 1300], [14.75, 16.2, 1010], [16.35, 16.5, 1500], [17.05, 17.675, 1080], [20.25, 20.35, 1670], [25.2, 26.2, 550], [26.25, 26.35, 1180]]
+points = [
+  { km = 2.597, kind = "station", label = "Candelo", pos = [45.54738, 8.10014] },
+  { km = 6.218, kind = "halt", label = "Sandigliano", pos = [45.51941, 8.08133] },
+  { km = 9.575, kind = "halt", label = "Vergnasco", pos = [45.49052, 8.09146] },
+  { km = 15.224, kind = "station", label = "Salussola", pos = [45.44516, 8.11478] },
+  { km = 26.396, kind = "station", label = "Santhià", pos = [45.36387, 8.18002], ele = 181 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.239, kmTo = 0.266, length = 28 },
+  { kind = "bridge", kmFrom = 3.27, kmTo = 3.281, length = 11 },
+  { kind = "bridge", kmFrom = 5.067, kmTo = 5.101, length = 34 },
+  { kind = "bridge", kmFrom = 12.076, kmTo = 12.091, length = 15 },
+  { kind = "bridge", kmFrom = 14.159, kmTo = 14.169, length = 10 },
+  { kind = "bridge", kmFrom = 14.668, kmTo = 14.755, length = 87 },
+  { kind = "bridge", kmFrom = 19.926, kmTo = 19.938, length = 13 },
+  { kind = "bridge", kmFrom = 22.14, kmTo = 22.215, length = 75 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "um`uG_fgp@lDoI~B_P", v = 60 },
+  { line = "gd`uGoahp@bKsz@LeK}@_XVmL`B_MlCgJrDmHhE_GhFmEtGwCfGiAbHCvI~A`DzA", v = 105 },
+  { line = "gt}tGebmp@vcAvf@dKhHtKpMvRjb@pJ`MbFjDlG|BzIpApIUdHyAvjCc`AtEw@d{@uDnJsCrGeEhEeEt`B_nBjFwErG{DzKkD|Hw@lHB", v = 130 },
+  { line = "cnltG}dpp@~Gt@dMpDpHbArJQfJ{B~LmIpHeKdFkMtCuM", v = 125 },
+  { line = "asitGusqp@xBgJbQ{i@lGkMvGuHrlC{{AtzBekB|dAabA", v = 130 },
+  { line = "u|}sG_n|p@fg@if@zHaErDc@hCFtFtAhH|FfEnIjExQ", v = 105 },
+  { line = "_c{sGit|p@~@fC" },
+]
+posts = [[0, 45.55499, 8.07024], [1, 45.55189, 8.08217], [2, 45.55109, 8.09478], [3, 45.54389, 8.10133], [4, 45.5354, 8.09733], [5, 45.52723, 8.09202], [6, 45.52111, 8.08271], [7, 45.51254, 8.08127], [8, 45.50399, 8.08523], [9, 45.49545, 8.08926], [10, 45.48671, 8.0919], [11, 45.47786, 8.09363], [12, 45.47068, 8.1013], [13, 45.46365, 8.10931], [14, 45.45602, 8.11581], [15, 45.44717, 8.11463], [16, 45.43941, 8.12003], [17, 45.43504, 8.13121], [18, 45.42803, 8.13874], [19, 45.41984, 8.14403], [20, 45.41164, 8.1493], [21, 45.40385, 8.15566], [22, 45.39618, 8.16235], [23, 45.38853, 8.16909], [24, 45.38108, 8.17626], [25, 45.37365, 8.18348], [26, 45.36561, 8.1844]]
+
+[[connections]]
+km = 26.396
+station = "Santhià"
+lines = [
+  { id = "ferrovia-torino-milano", name = "Ferrovia Torino-Milano", km = 60.398 },
+]

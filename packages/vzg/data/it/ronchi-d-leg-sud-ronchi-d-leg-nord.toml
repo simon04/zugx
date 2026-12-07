@@ -1,0 +1,37 @@
+id = "ronchi-d-leg-sud-ronchi-d-leg-nord"
+ref = "64"
+name = "Ronchi D.Leg Sud - Ronchi D. Leg Nord"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Ronchi dei Leg. Sud"
+to = "Ronchi dei Leg. Nord"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.1
+length = 2.1
+speeds = [[0, 0.299, 125, 110], [0.299, 1.338, 30, 30], [1.338, 2.1, 110, 110]]
+curves = [[0.25, 0.3, 1990], [0.45, 1.4, 420]]
+points = [
+  { km = 2.1, kind = "station", label = "Ronchi dei Legionari Nord", pos = [45.83016, 13.50575] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.169, kmTo = 1.182, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "g{svGc~kqAm@aW", v = 125 },
+  { line = "u|svGevlqAoA{UuBwGuCaE}EsCkHuAcDd@oDbC", v = 30 },
+  { line = "obuvG{}mqAkb@va@", v = 110 },
+]
+posts = [[0, 45.81828, 13.5013], [1, 45.82168, 13.51203], [2, 45.82947, 13.50667]]
+
+[[connections]]
+km = 2.1
+station = "Ronchi dei Legionari Nord"
+lines = [
+  { id = "udine-trieste-c-le", ref = "64", name = "Udine - Trieste C.le", km = 51.104 },
+]

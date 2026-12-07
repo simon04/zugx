@@ -1,0 +1,68 @@
+id = "udine-cervignano-a-g"
+ref = "65"
+name = "Udine - Cervignano A.G."
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Udine"
+to = "Cervignano A.G."
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 30.663
+length = 30.663
+speeds = [[0, 1.038, "", ""], [1.038, 2.081, 95, 95], [2.081, 2.465, 80, 80], [2.465, 2.608, "", ""], [2.608, 3.712, 80, 80], [3.712, 26.327, 130, 130], [26.327, 26.395, "", ""], [26.395, 29.248, 130, 130], [29.248, 30.663, 95, 95]]
+curves = [[0.25, 1.85, 550], [2.4, 2.475, 110], [2.525, 2.575, 40], [2.625, 2.725, 560], [2.775, 2.9, 670], [3, 3.6, 390], [11.5, 11.7, 2320], [17.2, 17.325, 1550], [18.9, 19.05, 1640], [20.625, 20.8, 1310], [22, 22.075, 2240], [22.125, 22.2, 2610], [23.6, 23.8, 1530], [24.3, 24.4, 1580], [24.475, 24.575, 1470], [25.775, 26.1, 900], [26.275, 26.325, 2720], [26.55, 26.825, 1080], [28.425, 28.525, 2430], [29.175, 29.725, 440]]
+points = [
+  { km = 0, kind = "station", label = "Udine", pos = [46.05593, 13.24193] },
+  { km = 2.081, kind = "stop", label = "Udine", pos = [46.05593, 13.24265] },
+  { km = 20.249, kind = "station", label = "Palmanova", pos = [45.90685, 13.29667] },
+  { km = 30.663, kind = "station", label = "Cervignano - Aquileia - Grado", pos = [45.82371, 13.34282] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 9.197, kmTo = 9.207, length = 10 },
+  { kind = "bridge", kmFrom = 18.735, kmTo = 18.749, length = 14 },
+  { kind = "bridge", kmFrom = 24.802, kmTo = 24.812, length = 10 },
+  { kind = "bridge", kmFrom = 29.32, kmTo = 30.416, length = 1097 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_ibxGkmyoAsEcXsGsNmCkCuDcBqDa@sGN" },
+  { line = "qpcxGe~zoAtF[pEb@tDbBnClC`HpOnEfW", v = 95 },
+  { line = "qhbxGqmyoAbFj\\", v = 80 },
+  { line = "mabxGepxoAWqCt@lE" },
+  { line = "o`bxGinxoA|DjN|CfRxDzGnDhB`E\\nMuC", v = 80 },
+  { line = "wu`xGgcwoAfgLcnDjhHkvDzwA}c@z_BaTdu@o[", v = 130 },
+  { line = "etbwGg`epAr@[", tunnel = true, v = 130 },
+  { line = "qrbwGcaepAlS_I`qA_[rc@gTbHwBdhA{PtFaChOsL", v = 130 },
+  { line = "c}zvGuchpAjBoA" },
+  { line = "wyzvGefhpAdK_I`FwB|xAa_@ll@gJ", v = 130 },
+  { line = "c_vvGg_jpA|CqA~CyChB_DzA}EfOqnA", v = 95 },
+]
+posts = [[0, 46.056, 13.24262], [1, 46.06199, 13.25045], [2, 46.05618, 13.24364], [3, 46.05316, 13.23307], [4, 46.04531, 13.23179], [5, 46.03667, 13.23539], [6, 46.02803, 13.23896], [7, 46.01938, 13.24253], [8, 46.01073, 13.24609], [9, 46.00209, 13.24965], [10, 45.99344, 13.25322], [11, 45.98479, 13.25676], [12, 45.9763, 13.26093], [13, 45.96804, 13.26605], [14, 45.95978, 13.27118], [15, 45.95152, 13.27631], [16, 45.94327, 13.28143], [17, 45.93501, 13.28656], [18, 45.92647, 13.29057], [19, 45.91783, 13.29411], [20, 45.90893, 13.29601], [21, 45.90016, 13.29863], [22, 45.89173, 13.30313], [23, 45.883, 13.30623], [24, 45.87438, 13.30982], [25, 45.86576, 13.31325], [26, 45.85696, 13.31574], [27, 45.84887, 13.32116], [28, 45.84014, 13.32426], [29, 45.83134, 13.32685], [30, 45.82558, 13.33499]]
+
+[[connections]]
+km = 0
+station = "Udine"
+lines = [
+  { id = "pontebbana", ref = "62", name = "Pontebbana", km = 126.548 },
+  { id = "udine-trieste-c-le", ref = "64", name = "Udine - Trieste C.le", km = 0 },
+  { id = "ferrovia-udine-cividale", name = "Ferrovia Udine-Cividale", km = 0 },
+]
+
+[[connections]]
+km = 20.249
+station = "Palmanova"
+lines = [
+  { id = "p-m-vat-cervignano-smistamento", ref = "65", name = "P.M. Vat - Cervignano Smistamento", km = 22.901 },
+]
+
+[[connections]]
+km = 30.663
+station = "Cervignano - Aquileia - Grado"
+lines = [
+  { id = "portgruaro-c-trieste-c-le-tratto-latisana-trieste-c-le", ref = "63", name = "Portgruaro C. - Trieste C.le (tratto Latisana - Trieste C.le)", km = 28.054 },
+  { id = "torviscosa-cervignano-a-g", ref = "63", name = "Torviscosa - Cervignano A.G.", km = 4.955 },
+]

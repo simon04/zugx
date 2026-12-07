@@ -1,0 +1,24 @@
+id = "interconnessione-venezia"
+name = "Interconnessione Venezia"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.274
+length = 4.274
+speeds = [[0, 4.274, 100, 100]]
+curves = [[0.7, 1.75, 1400], [1.925, 2.125, 1810], [2.35, 2.95, 1050], [3.5, 4.15, 590]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0.95, kmTo = 1.032, length = 82 },
+  { kind = "bridge", kmFrom = 2.503, kmTo = 2.515, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "m~ynGkhfdAjc@pg@bFrIhElKxCpKpBlLdDvd@tD`ZvD|NnElJn]jb@fGxE|EjA~ECrGuAfGiD", v = 100 },
+]
+posts = [[0, 44.53879, 11.3423], [1, 44.5319, 11.33422], [2, 44.52876, 11.32261], [3, 44.52461, 11.31177], [4, 44.51695, 11.30619]]

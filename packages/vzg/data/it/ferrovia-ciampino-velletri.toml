@@ -1,0 +1,61 @@
+id = "ferrovia-ciampino-velletri"
+ref = "116"
+name = "Ferrovia Ciampino – Velletri"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743599"
+from = "Ciampino"
+to = "Velletri"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 27.369
+length = 27.369
+speeds = [[0, 2.302, 75, 75], [2.302, 17.379, 105, 105], [17.379, 20.38, 65, 65], [20.38, 25.37, 105, 105], [25.37, 27.369, 70, 70]]
+curves = [[0.1, 0.15, 1140], [0.375, 0.65, 590], [0.8, 1.2, 330], [1.25, 1.6, 660], [2.025, 2.4, 690], [2.55, 3.025, 730], [4.175, 4.45, 980], [4.6, 5.025, 560], [5.575, 6.1, 1080], [7.375, 7.65, 1300], [8.4, 8.55, 1500], [9.325, 9.375, 1980], [9.45, 9.75, 1360], [10.875, 11.35, 1160], [11.55, 12.1, 670], [13.125, 13.425, 850], [13.5, 13.85, 1160], [14.9, 15.225, 850], [15.6, 16, 870], [17.35, 17.875, 740], [18.175, 18.85, 530], [19.05, 19.775, 420], [20, 20.475, 830], [20.9, 21.45, 830], [21.675, 22.175, 860], [22.8, 23.2, 780], [23.325, 24, 560], [24.225, 24.525, 1200], [24.825, 25, 1990], [25.325, 26.025, 1060], [26.4, 27.15, 420]]
+points = [
+  { km = 0.214, kind = "station", label = "Ciampino", pos = [41.80425, 12.59951], uic = "8308650" },
+  { km = 2.246, kind = "station", label = "Casabianca", pos = [41.7884, 12.60429], uic = "8308730" },
+  { km = 3.892, kind = "station", label = "Santa Maria delle Mole", pos = [41.77428, 12.60623], uic = "8308738" },
+  { km = 9.574, kind = "station", label = "Pavona", pos = [41.72513, 12.61002], uic = "8308731" },
+  { km = 11.474, kind = "station", label = "Cancelliera", pos = [41.711, 12.62165], uic = "8308735" },
+  { km = 14.628, kind = "station", label = "Cecchina", pos = [41.69276, 12.64962], uic = "8308732" },
+  { km = 18.805, kind = "station", label = "Lanuvio", uic = "8308733", pos = [41.67392, 12.6897] },
+  { km = 22.229, kind = "station", label = "San Gennaro", pos = [41.67458, 12.72653] },
+  { km = 24.466, kind = "station", label = "Sant'Eurosia", pos = [41.67509, 12.7516], uic = "8308739" },
+  { km = 27.308, kind = "station", label = "Velletri", pos = [41.68234, 12.7808], uic = "8308734" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 15.13, kmTo = 15.148, length = 18 },
+  { kind = "bridge", kmFrom = 22.146, kmTo = 22.17, length = 24 },
+  { kind = "bridge", kmFrom = 26.081, kmTo = 26.228, length = 147 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "a`d~F{j{kAzAsE`FsVdBeE~NqMzD}@|CN", v = 75 },
+  { line = "cxb~Fi_}kAND", tunnel = true, v = 75 },
+  { line = "swb~Fc_}kApKnGnEnA~b@SrIkC", v = 75 },
+  { line = "}u`~Fcy|kAtNuK~IgDvEKha@~C", v = 105 },
+  { line = "er~}Fmf}kAd@D", tunnel = true, v = 105 },
+  { line = "_q~}Fgf}kAre@pDxDQnN{C|EKlDf@jc@rY~GxCtHvAfqASlIyA~j@iP~q@a]fLqHv{@}y@rHsDtVgFlDkB`DeDvEkIfb@_iAbE_FnJkIrCmEvg@ukAnE_G~U{PxEqEhDiF|LyY", v = 105 },
+  { line = "q_l}FgkhlADI", tunnel = true, v = 105 },
+  { line = "k_l}FqkhlAv_@g_A", v = 105 },
+  { line = "s~j}FykjlArBwIv@aJAaJ}Au^PiFdAaH`CaGrCoDpVcQbCkFfAaGNaF[yEiJ_`@q@eGSkJ", v = 65 },
+  { line = "w`j}FinplAzB_k@[gN}BeNoK}[oAsJSoJd@_z@`BkKlImXl@}GEgHgBgKoLw\\eIef@}Ie]", v = 105 },
+  { line = "ggk}Feo{lAsCwRYmQXuF`Fma@HmG[eE_AuDaFcI", v = 70 },
+  { line = "mnk}F}}~lAo@e@", tunnel = true, v = 70 },
+  { line = "}ok}Fc__mA{FiCqLgD", v = 70 },
+]
+posts = [[0, 41.80497, 12.5971], [1, 41.7993, 12.60558], [2, 41.79062, 12.60375], [3, 41.78225, 12.60738], [4, 41.77331, 12.60605], [5, 41.76451, 12.60589], [6, 41.75638, 12.60095], [7, 41.74739, 12.60099], [8, 41.73857, 12.60277], [9, 41.73016, 12.60696], [10, 41.7223, 12.6127], [11, 41.71503, 12.61981], [12, 41.70697, 12.62452], [13, 41.70212, 12.63466], [14, 41.69605, 12.64333], [15, 41.69085, 12.65316], [16, 41.68374, 12.66034], [17, 41.67866, 12.67027], [18, 41.6761, 12.68128], [19, 41.67235, 12.69076], [20, 41.67119, 12.70077], [21, 41.67133, 12.71259], [22, 41.67452, 12.72366], [23, 41.67427, 12.73566], [24, 41.67301, 12.7467], [25, 41.67665, 12.75764], [26, 41.67885, 12.76904], [27, 41.67978, 12.77972]]
+
+[[connections]]
+km = 0.214
+station = "Ciampino"
+lines = [
+  { id = "ferrovia-ciampino-albano", ref = "116", name = "Ferrovia Ciampino – Albano", km = 0.449 },
+  { id = "ferrovia-ciampino-frascati", ref = "116", name = "Ferrovia Ciampino – Frascati", km = 0.317 },
+  { id = "ferrovia-roma-cassino-napoli", ref = "116;125", name = "Ferrovia Roma – Cassino – Napoli", km = 13.911 },
+]

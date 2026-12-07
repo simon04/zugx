@@ -1,0 +1,86 @@
+id = "ferrovia-brescia-cremona"
+name = "Ferrovia Brescia-Cremona"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q220085"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -10.821
+kmTo = 39.449
+length = 50.266
+speeds = [[-10.821, -8.861, 60, 60], [-8.861, -0.435, 120, 120], [-0.435, -0.019, "", ""], [-0.019, 12.078, 100, 100], [12.078, 35.957, 120, 120], [35.957, 39.232, 65, 65], [39.232, 39.449, "", ""]]
+curves = [[-10.53, -10.455, 2580], [-10.405, -10.355, 1890], [-10.18, -9.055, 690], [-0.48, -0.43, 1530], [0.045, 0.095, 2190], [0.195, 1.42, 1320], [4.995, 6.02, 1250], [11.845, 12.52, 1610], [12.645, 12.995, 1200], [17.645, 17.695, 2150], [17.895, 17.945, 2240], [18.845, 18.92, 2430], [36.774, 37.199, 560], [37.449, 38.474, 400], [38.524, 38.699, 550], [38.749, 38.874, 1130], [38.924, 39.074, 890], [39.274, 39.349, 1050]]
+points = [
+  { km = -10.821, kind = "station", label = "Cremona", pos = [45.14325, 10.01824] },
+  { km = -0.019, kind = "station", label = "Olmeneta", pos = [45.23119, 10.03201] },
+  { km = 5.543, kind = "station", label = "Robecco-Pontevico", pos = [45.26621, 10.07874] },
+  { km = 12.117, kind = "station", label = "Verolanuova", pos = [45.32511, 10.08384] },
+  { km = 17.365, kind = "station", label = "Manerbio", pos = [45.35714, 10.13237] },
+  { km = 26.296, kind = "station", label = "Bagnolo Mella", pos = [45.42837, 10.18366] },
+  { km = 33.677, kind = "station", label = "San Zeno-Folzano", pos = [45.49155, 10.21173], ele = 111 },
+  { km = 39.169, kind = "station", label = "Stazione FS", pos = [45.53203, 10.21533] },
+  { km = 39.232, kind = "station", label = "Brescia", pos = [45.53217, 10.21282], uic = "8301717", ele = 139 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.524, kmTo = 0.547, length = 24 },
+  { kind = "bridge", kmFrom = 0.962, kmTo = 0.975, length = 13 },
+  { kind = "bridge", kmFrom = 4.961, kmTo = 4.974, length = 13 },
+  { kind = "bridge", kmFrom = 6.073, kmTo = 6.295, length = 222 },
+  { kind = "bridge", kmFrom = 11.126, kmTo = 11.157, length = 31 },
+  { kind = "bridge", kmFrom = 17.497, kmTo = 17.516, length = 19 },
+  { kind = "bridge", kmFrom = 17.65, kmTo = 17.671, length = 21 },
+  { kind = "bridge", kmFrom = 17.817, kmTo = 17.828, length = 11 },
+  { kind = "bridge", kmFrom = 18.285, kmTo = 18.355, length = 71 },
+  { kind = "bridge", kmFrom = 25.461, kmTo = 25.477, length = 16 },
+  { kind = "bridge", kmFrom = 29.67, kmTo = 29.685, length = 15 },
+  { kind = "bridge", kmFrom = 36.801, kmTo = 36.824, length = 23 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "c~{tGcmi}@~A_FdAuG" },
+  { line = "}x{tGy|i}@fCiPt@uMhB}MIwNl@cHhBgF|BcD|GiDvG@pGhDnCfE`MfXhG`Gds@zP", v = 65 },
+  { line = "_~wtGowj}@|yHvgBxZnJdm@zT|f@pUr_MnwGxU`QlJzIpNfOlNvQ~IfNzOhZxyCdcGrGxIdKbJrFfD~KhD", v = 120 },
+  { line = "cossGcop|@zIlAdOf@`uHvQrJv@~IlCfMpIhLxOl~BxeFdGrKtJnKfOjHbNbB`Re@", v = 100 },
+  { line = "afasG{kf|@jV?" },
+  { line = "un`sG{kf|@lxMqR", v = 120 },
+  { line = "guqrGm_g|@lQAzHrB~HtG`FtI`C`ItA|L@by@", v = 60 },
+]
+posts = [[39, 45.5305, 10.21686], [38, 45.52754, 10.22813], [37, 45.52054, 10.22174], [36, 45.51189, 10.21844], [35, 45.50317, 10.21555], [34, 45.49441, 10.21265], [33, 45.48565, 10.20975], [32, 45.47689, 10.20685], [31, 45.46813, 10.20395], [30, 45.4594, 10.20086], [29, 45.45083, 10.19697], [28, 45.44245, 10.19233], [27, 45.43421, 10.1872], [26, 45.42598, 10.18205], [25, 45.41774, 10.17691], [24, 45.40951, 10.17176], [23, 45.40126, 10.16663], [22, 45.39304, 10.16146], [21, 45.38479, 10.15634], [20, 45.37656, 10.1512], [19, 45.36846, 10.14565], [18, 45.3612, 10.13814], [17, 45.35508, 10.12878], [16, 45.34927, 10.11902], [15, 45.34347, 10.10924], [14, 45.33766, 10.09948], [13, 45.33185, 10.0897], [12, 45.32413, 10.08367], [11, 45.31515, 10.08297], [10, 45.30617, 10.08241], [9, 45.29718, 10.08185], [7, 45.27921, 10.08074], [8, 45.2882, 10.08128], [6, 45.27023, 10.08021], [5, 45.26253, 10.07434], [4, 45.25699, 10.06428], [3, 45.25144, 10.05422], [2, 45.24587, 10.0442], [1, 45.23998, 10.0346], [0, 45.23137, 10.03214], [-1, 45.22239, 10.03232], [-2, 45.2134, 10.03267], [-3, 45.20441, 10.03303], [-4, 45.19542, 10.03342], [-5, 45.18643, 10.0338], [-6, 45.17744, 10.03415], [-7, 45.16845, 10.03457], [-8, 45.15946, 10.03493], [-9, 45.15047, 10.03532], [-10, 45.14354, 10.02891]]
+
+[[connections]]
+km = -10.821
+station = "Cremona"
+lines = [
+  { id = "ferrovia-pavia-cremona", name = "Ferrovia Pavia-Cremona", km = 73.598 },
+]
+
+[[connections]]
+km = -0.019
+station = "Olmeneta"
+lines = [
+  { id = "ferrovia-treviglio-cremona", ref = "30", name = "Ferrovia Treviglio-Cremona", km = 10.204 },
+]
+
+[[connections]]
+km = 39.169
+station = "Stazione FS"
+lines = [
+  { id = "ferrovia-lecco-brescia", ref = "28", name = "Ferrovia Lecco-Brescia", km = 145.787 },
+  { id = "ferrovia-milano-venezia", ref = "46;53", name = "Ferrovia Milano-Venezia", km = 83.045 },
+  { id = "ferrovia-milano-verona-av-ac", name = "Ferrovia Milano-Verona AV/AC", km = 83.041 },
+  { id = "tav-milano-verona-venezia", name = "TAV Milano-Verona-Venezia", km = 83.041 },
+]
+
+[[connections]]
+km = 39.232
+station = "Brescia"
+lines = [
+  { id = "ferrovia-lecco-brescia", ref = "28", name = "Ferrovia Lecco-Brescia", km = 145.787 },
+  { id = "ferrovia-milano-venezia", ref = "46;53", name = "Ferrovia Milano-Venezia", km = 82.85 },
+  { id = "ferrovia-brescia-iseo-edolo", name = "Ferrovia Brescia-Iseo-Edolo", km = 102.432 },
+  { id = "ferrovia-milano-verona-av-ac", name = "Ferrovia Milano-Verona AV/AC", km = 82.979 },
+  { id = "tav-milano-verona-venezia", name = "TAV Milano-Verona-Venezia", km = 82.979 },
+]

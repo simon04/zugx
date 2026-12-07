@@ -1,0 +1,75 @@
+id = "ferrovia-milano-mortara"
+ref = "31"
+name = "Ferrovia Milano-Mortara"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Milano"
+to = "Mortara"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 41.789
+length = 41.789
+speeds = [[0, 0.745, 95, 95], [0.745, 22.819, 140, 140], [22.819, 24.815, 105, 105], [24.815, 40.551, 140, 140], [40.551, 40.606, 60, 60], [40.606, 41.789, 90, 90]]
+curves = [[0.275, 0.35, 2410], [0.425, 0.5, 2250], [0.825, 1.8, 1010], [11.95, 12.625, 1120], [13.325, 13.4, 2250], [13.45, 13.675, 2130], [15.325, 15.775, 1850], [20.775, 21.2, 1740], [23, 23.3, 1040], [23.425, 24.35, 570], [31.575, 31.9, 1450], [33.95, 34.275, 1670], [37.15, 37.325, 2080], [40.5, 40.55, 2200], [40.6, 40.675, 2350]]
+points = [
+  { km = 0.121, kind = "station", label = "Mortara", pos = [45.25211, 8.73213] },
+  { km = 5.177, kind = "station", label = "Parona Lomellina", pos = [45.27926, 8.77791] },
+  { km = 12.803, kind = "station", label = "Vigevano", pos = [45.31279, 8.86184] },
+  { km = 23.398, kind = "station", label = "Abbiategrasso", pos = [45.39759, 8.92044] },
+  { km = 26.739, kind = "station", label = "Albairate-Vermezzo", pos = [45.40444, 8.95796] },
+  { km = 32.471, kind = "station", label = "Gaggiano", pos = [45.40873, 9.03113] },
+  { km = 35.567, kind = "station", label = "Trezzano sul Naviglio", pos = [45.42025, 9.06689] },
+  { km = 37.785, kind = "station", label = "Cesano Boscone", pos = [45.43044, 9.09157] },
+  { km = 39.291, kind = "station", label = "Corsico", pos = [45.43588, 9.10924] },
+  { km = 41.05, kind = "station", label = "San Cristoforo", pos = [45.4418, 9.12998] },
+  { km = 41.083, kind = "station", label = "Milano San Cristoforo", pos = [45.44257, 9.13012] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 8.572, kmTo = 8.587, length = 14 },
+  { kind = "bridge", kmFrom = 9.982, kmTo = 9.995, length = 13 },
+  { kind = "bridge", kmFrom = 10.282, kmTo = 10.296, length = 13 },
+  { kind = "bridge", kmFrom = 12.242, kmTo = 12.252, length = 10 },
+  { kind = "bridge", kmFrom = 13.832, kmTo = 13.846, length = 13 },
+  { kind = "bridge", kmFrom = 15.745, kmTo = 15.776, length = 31 },
+  { kind = "bridge", kmFrom = 16.185, kmTo = 16.458, length = 273 },
+  { kind = "bridge", kmFrom = 17.183, kmTo = 17.193, length = 10 },
+  { kind = "bridge", kmFrom = 24.622, kmTo = 24.652, length = 31 },
+  { kind = "bridge", kmFrom = 24.768, kmTo = 24.815, length = 48 },
+  { kind = "bridge", kmFrom = 27.96, kmTo = 27.974, length = 15 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "abesGqlht@uh@qD", v = 95 },
+  { line = "wkfsGcrht@{KwAqEcBqFmDmIqJiGmNsdG{qUkEgN_EqHmEuFuGwFuk@w`@q_Bqk@}OwI_yFmeF_JqEiwAyf@", v = 140 },
+  { line = "cv`tGmamu@yQoFsRPyDa@qEoBqDoDqEqJmB{KgA_n@", v = 105 },
+  { line = "wzbtG{you@yF{~DY_e@kJerH{AcYeg@uiDg{AavEodAovEaFkW", v = 140 },
+  { line = "sbjtGu~tv@k@{B", v = 60 },
+  { line = "_djtGqbuv@wW_wA", v = 90 },
+]
+posts = [[0, 45.25105, 8.73177], [1, 45.25997, 8.73319], [2, 45.26617, 8.74183], [3, 45.27028, 8.75319], [4, 45.2744, 8.76455], [5, 45.27851, 8.77592], [6, 45.28263, 8.78728], [7, 45.28674, 8.79865], [8, 45.29085, 8.81002], [9, 45.29496, 8.82138], [10, 45.29907, 8.83276], [11, 45.30318, 8.84413], [12, 45.3073, 8.8555], [13, 45.31429, 8.8632], [14, 45.32252, 8.86824], [15, 45.33109, 8.87214], [16, 45.3392, 8.87749], [17, 45.34674, 8.88446], [18, 45.35428, 8.89144], [19, 45.36182, 8.89841], [20, 45.36934, 8.90542], [21, 45.37695, 8.91224], [22, 45.38548, 8.91627], [23, 45.39406, 8.92012], [24, 45.40232, 8.92342], [25, 45.40357, 8.93595], [26, 45.40405, 8.94874], [27, 45.40463, 8.96152], [28, 45.405, 8.97432], [29, 45.40549, 8.98711], [30, 45.40596, 8.9999], [31, 45.40644, 9.01269], [32, 45.40751, 9.02535], [33, 45.41034, 9.03751], [34, 45.41318, 9.04967], [35, 45.41772, 9.0607], [36, 45.42244, 9.0716], [37, 45.42714, 9.08253], [38, 45.43113, 9.094], [39, 45.43487, 9.10565], [40, 45.43862, 9.11731], [41, 45.4421, 9.12912]]
+
+[[connections]]
+km = 0.121
+station = "Mortara"
+lines = [
+  { id = "ferrovia-mortara-asti", name = "Ferrovia Mortara-Asti", km = 93.584 },
+  { id = "ferrovia-novara-alessandria", name = "Ferrovia Novara-Alessandria", km = 42.354 },
+]
+
+[[connections]]
+km = 41.05
+station = "San Cristoforo"
+lines = [
+  { id = "ferrovia-cintura-sud-di-milano", name = "Ferrovia Cintura sud di Milano", km = 0.082 },
+]
+
+[[connections]]
+km = 41.083
+station = "Milano San Cristoforo"
+lines = [
+  { id = "ferrovia-cintura-sud-di-milano", name = "Ferrovia Cintura sud di Milano", km = 0.114 },
+]

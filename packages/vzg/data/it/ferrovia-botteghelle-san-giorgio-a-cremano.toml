@@ -1,0 +1,70 @@
+id = "ferrovia-botteghelle-san-giorgio-a-cremano"
+name = "Ferrovia Botteghelle – San Giorgio a Cremano"
+operator = "EAV"
+gauge = "950"
+from = "Botteghelle"
+to = "San Giorgio a Cremano"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 7.171
+length = 7.171
+speeds = [[0, 7.171, "", ""]]
+curves = [[0.175, 0.3, 1660], [0.575, 1, 400], [1.175, 1.575, 560], [1.925, 2.075, 1190], [2.15, 2.65, 580], [3, 3.05, 2740], [3.175, 3.25, 2270], [4.3, 4.7, 370], [4.8, 4.85, 1970], [5.05, 5.225, 860], [5.65, 6.1, 450]]
+points = [
+  { km = 0.084, kind = "station", label = "San Giorgio a Cremano", pos = [40.833, 14.33766] },
+  { km = 1.024, kind = "station", label = "Santa Maria del Pozzo", pos = [40.84022, 14.32769] },
+  { km = 2.036, kind = "station", label = "Bartolo Longo", pos = [40.84718, 14.33655] },
+  { km = 2.668, kind = "station", label = "Vesuvio de Meis", pos = [40.85188, 14.33909] },
+  { km = 3.027, kind = "station", label = "Villa Visconti", pos = [40.85549, 14.33845] },
+  { km = 3.796, kind = "station", label = "Argine Palasport", pos = [40.8624, 14.33829] },
+  { km = 4.893, kind = "station", label = "Madonnelle", pos = [40.87108, 14.33485] },
+  { km = 7.036, kind = "station", label = "Casoria Arpino-Volla", pos = [40.88788, 14.32981] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.248, kmTo = 0.278, length = 29 },
+  { kind = "bridge", kmFrom = 0.525, kmTo = 0.541, length = 16 },
+  { kind = "bridge", kmFrom = 0.728, kmTo = 0.744, length = 15 },
+  { kind = "tunnel", kmFrom = 1.007, kmTo = 5.163, length = 4157 },
+  { kind = "bridge", kmFrom = 5.678, kmTo = 6.078, length = 399 },
+  { kind = "bridge", kmFrom = 6.192, kmTo = 6.204, length = 12 },
+  { kind = "bridge", kmFrom = 6.354, kmTo = 6.383, length = 29 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "chfxFqhovAoGnL_K`VsBfDuFnCgGE" },
+  { line = "epgxFmzmvAyKy@kHyBoCwCoPuZmGwHeHiE_Gy@wd@jDkcAq@sBh@sDnCsQh`@", tunnel = true },
+  { line = "_|mxFmgnvAsWbYgDlBoDn@cFSc|@yP" },
+]
+posts = [[0, 40.83346, 14.33753], [1, 40.83981, 14.33014], [2, 40.84694, 14.33625], [3, 40.85525, 14.33847], [4, 40.86423, 14.33836], [5, 40.8716, 14.33378], [6, 40.87877, 14.32726], [7, 40.88756, 14.32977]]
+
+[[connections]]
+km = 0.084
+station = "San Giorgio a Cremano"
+lines = [
+  { id = "ferrovia-barra-poggiomarino", name = "Ferrovia Barra – Poggiomarino", km = 2.713 },
+]
+
+[[connections]]
+km = 1.024
+station = "Santa Maria del Pozzo"
+lines = [
+  { id = "ferrovia-barra-poggiomarino", name = "Ferrovia Barra – Poggiomarino", km = 1.537 },
+]
+
+[[connections]]
+km = 2.668
+station = "Vesuvio de Meis"
+lines = [
+  { id = "ferrovia-napoli-ottaviano-sarno", name = "Ferrovia Napoli – Ottaviano – Sarno", km = 6.777 },
+]
+
+[[connections]]
+km = 7.036
+station = "Casoria Arpino-Volla"
+lines = [
+  { id = "ferrovia-napoli-nola-baiano", name = "Ferrovia Napoli – Nola – Baiano", km = 7.624 },
+]

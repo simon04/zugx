@@ -1,0 +1,50 @@
+id = "ferrovia-tortona-novi-ligure"
+name = "Ferrovia Tortona-Novi Ligure"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 16.616
+length = 16.616
+speeds = [[0, 1.709, 80, 80], [1.709, 7.318, 160, 160], [7.318, 8.297, 60, 60], [8.297, 11.064, 140, 140], [11.064, 11.135, 60, 60], [11.135, 13.213, 140, 140], [13.213, 15.424, 90, 90], [15.424, 16.213, 30, 30], [16.213, 16.616, "", ""]]
+curves = [[0.1, 0.85, 610], [7.45, 7.55, 1970], [7.65, 7.825, 1660], [7.9, 8, 1820], [13.45, 15.025, 1980], [15.4, 15.5, 1570], [15.6, 15.675, 1560], [16.025, 16.15, 1550], [16.2, 16.325, 1790], [16.425, 16.5, 1210]]
+points = [
+  { km = 5.263, kind = "station", label = "Rivalta Scrivia", pos = [44.85411, 8.81009] },
+  { km = 11.914, kind = "station", label = "Pozzolo Formigaro", pos = [44.79755, 8.78267] },
+  { km = 16.208, kind = "station", label = "Novi Ligure", pos = [44.76249, 8.78745] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}t_qGuy|t@XfNpAxIvBtGvEdH|FbEto@nV", v = 80 },
+  { line = "mn}pGcpzt@fiH~nC", v = 160 },
+  { line = "edtpGc`vt@zVrKd[lK", v = 60 },
+  { line = "cprpGagut@`MvE", v = 140 },
+  { line = "abrpGi`ut@nAd@", tunnel = true, v = 140 },
+  { line = "q_rpGc_ut@raC~}@", v = 140 },
+  { line = "}|mpGc`st@xBn@", v = 60 },
+  { line = "cympGs~rt@nmBft@", v = 140 },
+  { line = "sjjpGkiqt@zOxFfMdCvOn@vMm@hLyB|LuEdZuV", v = 90 },
+  { line = "qufpGo_rt@bI{InPuUdDiG", v = 30 },
+  { line = "wtepGkist@|LaX" },
+]
+posts = [[0, 44.89567, 8.83627], [1, 44.89043, 8.8274], [2, 44.88192, 8.82329], [3, 44.87341, 8.8192], [4, 44.8649, 8.81509], [5, 44.8564, 8.81094], [6, 44.84788, 8.80688], [7, 44.83937, 8.80276], [8, 44.83087, 8.79867], [9, 44.82236, 8.79457], [10, 44.81385, 8.79047], [11, 44.80534, 8.78637], [12, 44.79682, 8.78231], [13, 44.78831, 8.77822], [14, 44.77962, 8.77519], [15, 44.77097, 8.77797], [16, 44.76383, 8.78562]]
+
+[[connections]]
+km = 5.263
+station = "Rivalta Scrivia"
+lines = [
+  { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", km = 60.693 },
+]
+
+[[connections]]
+km = 16.208
+station = "Novi Ligure"
+lines = [
+  { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", km = 49.748 },
+  { id = "ferrovia-torino-genova", name = "Ferrovia Torino-Genova", km = 111.429 },
+  { id = "ferrovia-torino-genova-alta-velocita", name = "Ferrovia Torino-Genova (alta velocità)", km = 49.744 },
+]

@@ -1,0 +1,34 @@
+id = "ferrovia-dogato-portomaggiore"
+name = "Ferrovia Dogato - Portomaggiore"
+operator = "Ferrovie Emilia Romagna"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 11.399
+length = 11.399
+speeds = [[0, 11.399, 60, 60]]
+curves = [[0.1, 0.15, 1060], [0.225, 0.5, 1040], [0.925, 1.25, 890], [1.7, 1.875, 1690], [2.6, 2.75, 1890], [5.5, 5.875, 1920], [5.95, 6.025, 2840], [7.25, 7.775, 1310], [10.275, 10.6, 990], [10.65, 11.275, 400]]
+points = [
+  { km = 0.128, kind = "station", label = "Dogato", pos = [44.75035, 11.89517] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.903, kmTo = 2.936, length = 33 },
+  { kind = "bridge", kmFrom = 3.537, kmTo = 3.553, length = 16 },
+  { kind = "bridge", kmFrom = 10.643, kmTo = 10.656, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{ecpGcqrgAgFtUiAlIeDzg@HxOtE~h@fNzy@pBtPv]|vEbDrTbG`Vj^hpAfFxLfF`HhyBfqBbEnFdIhPbCjCfFpB~F?jFyBpDoE", v = 60 },
+]
+posts = [[0, 44.7499, 11.89666], [1, 44.75228, 11.88454], [2, 44.75035, 11.87224], [3, 44.7477, 11.86017], [4, 44.74594, 11.84776], [5, 44.74418, 11.83534], [6, 44.74175, 11.8232], [7, 44.73748, 11.81206], [8, 44.73162, 11.8028], [9, 44.72414, 11.79578], [10, 44.71663, 11.7888], [11, 44.70963, 11.78124]]
+
+[[connections]]
+km = 0.128
+station = "Dogato"
+lines = [
+  { id = "ferrovia-ferrara-codigoro", name = "Ferrovia Ferrara - Codigoro", km = 8.173 },
+]

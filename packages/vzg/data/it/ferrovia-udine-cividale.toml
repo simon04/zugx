@@ -1,0 +1,63 @@
+id = "ferrovia-udine-cividale"
+name = "Ferrovia Udine-Cividale"
+operator = "FUC Ferrovia Udine Cividale"
+gauge = "1435"
+wikidata = "Q803363"
+from = "Udine"
+to = "Cividale"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 14.957
+length = 14.957
+speeds = [[0, 0.297, 60, 60], [0.297, 4.34, 100, 100], [4.34, 4.556, 30, 30], [4.556, 8.225, 100, 100], [8.225, 8.272, 30, 30], [8.272, 14.957, 100, 100]]
+curves = [[0.225, 0.375, 940], [0.475, 0.575, 1420], [3.8, 4.175, 1100], [4.675, 4.825, 1480], [5.375, 5.625, 1200], [7.775, 7.9, 1760], [8.925, 9.15, 1330], [11.575, 11.775, 1410], [14.425, 14.475, 2580]]
+points = [
+  { km = 0, kind = "station", label = "Udine", pos = [46.05593, 13.24193] },
+  { km = 3.946, kind = "stop", label = "San Gottardo", pos = [46.07562, 13.28455] },
+  { km = 6.784, kind = "station", label = "Remanzacco", pos = [46.08235, 13.32026] },
+  { km = 10.956, kind = "stop", label = "Moimacco", pos = [46.08864, 13.37311] },
+  { km = 10.982, kind = "halt", label = "Moimacco / Muimans", pos = [46.08867, 13.37344] },
+  { km = 12.167, kind = "signal", signal = "stop_distant", dir = -1 },
+  { km = 12.27, kind = "signal", signal = "stop", dir = -1 },
+  { km = 12.327, kind = "stop", label = "Bottenicco Zona Industriale", pos = [46.09004, 13.39072] },
+  { km = 12.332, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 12.363, kind = "signal", signal = "stop", dir = 1 },
+  { km = 13.375, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 13.401, kind = "signal", signal = "distant", dir = 1 },
+  { km = 14.363, kind = "signal", signal = "main", dir = 1 },
+  { km = 14.536, kind = "signal", signal = "shunting" },
+  { km = 14.63, kind = "signal", signal = "shunting", dir = 1 },
+  { km = 14.778, kind = "signal", signal = "shunting", dir = -1 },
+  { km = 14.799, kind = "signal", signal = "main", dir = -1 },
+  { km = 14.938, kind = "station", label = "Cividale del Friuli", pos = [46.09514, 13.42373] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.38, kmTo = 2.396, length = 16 },
+  { kind = "bridge", kmFrom = 4.34, kmTo = 4.556, length = 216 },
+  { kind = "bridge", kmFrom = 8.225, kmTo = 8.272, length = 48 },
+  { kind = "bridge", kmFrom = 8.532, kmTo = 8.543, length = 12 },
+  { kind = "bridge", kmFrom = 9.315, kmTo = 9.341, length = 26 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "chbxG}myoA}DoU", v = 60 },
+  { line = "anbxGmdzoAmFaP{n@{xAgz@q|BwD{NoCkV", v = 100 },
+  { line = "{jfxGetbpA}A_P", v = 30 },
+  { line = "ymfxGeecpAqAiO{Bcr@s@uJyi@eiDiE}a@", v = 100 },
+  { line = "_ghxGmalpASwB", v = 30 },
+  { line = "sghxGeelpA_Hqs@k@gLmC}oE{]axEeG_i@", v = 100 },
+]
+posts = [[0, 46.05586, 13.24271], [1, 46.06049, 13.2537], [2, 46.06594, 13.26401], [3, 46.071, 13.27473], [4, 46.07592, 13.28556], [5, 46.0779, 13.29818], [6, 46.07992, 13.31073], [7, 46.083, 13.32291], [8, 46.08592, 13.33516], [9, 46.08804, 13.34776], [10, 46.0884, 13.36071], [11, 46.08865, 13.37367], [12, 46.08942, 13.38656], [13, 46.09123, 13.39926], [14, 46.09304, 13.41196]]
+
+[[connections]]
+km = 0
+station = "Udine"
+lines = [
+  { id = "pontebbana", ref = "62", name = "Pontebbana", km = 126.548 },
+  { id = "udine-trieste-c-le", ref = "64", name = "Udine - Trieste C.le", km = 0 },
+  { id = "udine-cervignano-a-g", ref = "65", name = "Udine - Cervignano A.G.", km = 0 },
+]

@@ -1,0 +1,88 @@
+id = "ferrovia-cintura-sud-di-milano"
+name = "Ferrovia Cintura sud di Milano"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Milano San Cristoforo"
+to = "Milano Rogoredo"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 9.902
+length = 9.902
+speeds = [[0, 4.943, 80, 80], [4.943, 9.902, 60, 60]]
+curves = [[0.825, 0.925, 2220], [1.9, 2.55, 450], [2.6, 3.175, 610], [4.2, 4.525, 690], [4.825, 5.225, 1060], [5.9, 6.025, 990], [6.075, 6.225, 970], [6.55, 6.7, 1030], [6.775, 6.925, 1240], [7.975, 8.1, 1320], [8.175, 8.3, 1360], [8.4, 8.8, 400]]
+points = [
+  { km = 0.082, kind = "station", label = "San Cristoforo", pos = [45.4418, 9.12998] },
+  { km = 0.114, kind = "station", label = "Milano San Cristoforo", pos = [45.44257, 9.13012] },
+  { km = 3.348, kind = "station", label = "Romolo", pos = [45.44373, 9.1677] },
+  { km = 3.363, kind = "station", label = "Milano Romolo", pos = [45.44327, 9.16785] },
+  { km = 4.631, kind = "signal", signal = "stop", dir = -1 },
+  { km = 4.776, kind = "station", label = "Milano Tibaldi", pos = [45.44416, 9.18557] },
+  { km = 4.892, kind = "signal", signal = "stop", dir = 1 },
+  { km = 6.786, kind = "station", label = "Lodi T.I.B.B.", pos = [45.4468, 9.21073] },
+  { km = 7.107, kind = "station", label = "Milano Scalo Romana", pos = [45.44588, 9.21316] },
+  { km = 9.831, kind = "station", label = "Milano Rogoredo", pos = [45.43359, 9.2386] },
+  { km = 9.902, kind = "station", label = "Rogoredo FS", pos = [45.43358, 9.23806] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.237, kmTo = 2.3, length = 64 },
+  { kind = "bridge", kmFrom = 2.331, kmTo = 2.365, length = 35 },
+  { kind = "bridge", kmFrom = 2.566, kmTo = 2.582, length = 17 },
+  { kind = "bridge", kmFrom = 2.854, kmTo = 2.885, length = 31 },
+  { kind = "bridge", kmFrom = 3.277, kmTo = 3.288, length = 11 },
+  { kind = "bridge", kmFrom = 3.727, kmTo = 3.753, length = 25 },
+  { kind = "bridge", kmFrom = 3.976, kmTo = 4.012, length = 36 },
+  { kind = "bridge", kmFrom = 4.055, kmTo = 4.068, length = 13 },
+  { kind = "bridge", kmFrom = 4.22, kmTo = 4.238, length = 17 },
+  { kind = "bridge", kmFrom = 4.409, kmTo = 4.423, length = 14 },
+  { kind = "bridge", kmFrom = 4.539, kmTo = 4.57, length = 31 },
+  { kind = "bridge", kmFrom = 4.943, kmTo = 4.977, length = 35 },
+  { kind = "bridge", kmFrom = 4.992, kmTo = 5.007, length = 15 },
+  { kind = "bridge", kmFrom = 5.215, kmTo = 5.26, length = 45 },
+  { kind = "bridge", kmFrom = 5.487, kmTo = 5.511, length = 24 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gkjtGw}uv@uQmaAyQwoAc@sGV}IdBqIzBwEjHsHpDcG~BsHnAaKjCe_B}@qKkIcb@", v = 80 },
+  { line = "q|jtGcmaw@oAoTg@ox@d@sRm@{_@gB}Z", v = 60 },
+  { line = "ycktGqlfw@Ak@", tunnel = true, v = 60 },
+  { line = "{cktG}mfw@_CmuAPiO`AsOp@eDlBeDvEmCt}@eV", v = 60 },
+]
+posts = [[0, 45.44196, 9.12876], [1, 45.44524, 9.14069], [2, 45.44806, 9.15286], [3, 45.44368, 9.16325], [4, 45.44289, 9.176], [5, 45.44486, 9.18825], [6, 45.44529, 9.20104], [7, 45.44592, 9.21376], [8, 45.44651, 9.22655], [9, 45.44208, 9.23559]]
+
+[[connections]]
+km = 0.082
+station = "San Cristoforo"
+lines = [
+  { id = "ferrovia-milano-mortara", ref = "31", name = "Ferrovia Milano-Mortara", km = 41.05 },
+]
+
+[[connections]]
+km = 0.114
+station = "Milano San Cristoforo"
+lines = [
+  { id = "ferrovia-milano-mortara", ref = "31", name = "Ferrovia Milano-Mortara", km = 41.083 },
+]
+
+[[connections]]
+km = 9.831
+station = "Milano Rogoredo"
+lines = [
+  { id = "ferrovia-ad-alta-velocita-milano-bologna", name = "Ferrovia ad alta velocità Milano – Bologna", km = 204.906 },
+  { id = "ferrovia-milano-bologna", name = "Ferrovia Milano-Bologna", km = 208.994 },
+  { id = "ferrovia-milano-genova", name = "Ferrovia Milano-Genova", km = 9.58 },
+  { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", km = 138.586 },
+]
+
+[[connections]]
+km = 9.902
+station = "Rogoredo FS"
+lines = [
+  { id = "ferrovia-ad-alta-velocita-milano-bologna", name = "Ferrovia ad alta velocità Milano – Bologna", km = 204.927 },
+  { id = "ferrovia-milano-bologna", name = "Ferrovia Milano-Bologna", km = 209.016 },
+  { id = "ferrovia-milano-genova", name = "Ferrovia Milano-Genova", km = 9.558 },
+  { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", km = 138.608 },
+]

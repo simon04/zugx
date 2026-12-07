@@ -1,0 +1,54 @@
+id = "ferrovia-pomigliano-d-arco-acerra"
+name = "Ferrovia Pomigliano d'Arco – Acerra"
+operator = "EAV"
+gauge = "950"
+from = "Pomigliano d'Arco"
+to = "Acerra"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.758
+length = 5.758
+speeds = [[0, 5.758, "", ""]]
+curves = [[0.1, 0.8, 320], [0.85, 1.225, 520], [1.5, 2.025, 880], [2.125, 2.725, 550], [2.775, 2.9, 2170], [3.45, 3.9, 780], [3.95, 4.625, 300], [4.75, 4.95, 1470]]
+points = [
+  { km = 0.021, kind = "station", label = "Acerra", pos = [40.94067, 14.39191] },
+  { km = 2.897, kind = "station", label = "Alfa Lancia 4", pos = [40.93025, 14.39999] },
+  { km = 3.399, kind = "station", label = "Alfa Lancia 2", pos = [40.92582, 14.40117] },
+  { km = 5.597, kind = "station", label = "Pomigliano d’Arco", pos = [40.91467, 14.39286] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 1.612, length = 1612 },
+  { kind = "bridge", kmFrom = 2.1, kmTo = 2.177, length = 77 },
+  { kind = "tunnel", kmFrom = 2.556, kmTo = 3.976, length = 1421 },
+  { kind = "bridge", kmFrom = 4.66, kmTo = 5.758, length = 1097 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cq|xF}bxvAbKnKjC?xFmEhAoC|@}Fg@aPt@_LzNw]", tunnel = true },
+  { line = "gd{xFcfzvAtGmI" },
+  { line = "q{zxFqpzvAd@e@", tunnel = true },
+  { line = "kzzxFwqzvAtCiB`NqExMqM" },
+  { line = "ywyxFej{vAdEmArKeA|`@aHjFqBbCoBrGkL", tunnel = true },
+  { line = "}nwxFil|vA`EqFfE_BdFj@vDzD`GpWvK`_A" },
+]
+posts = [[0, 40.94754, 14.38271], [1, 40.94313, 14.38725], [2, 40.93755, 14.39607], [3, 40.92933, 14.40021], [4, 40.92146, 14.40491], [5, 40.91596, 14.39976]]
+
+[[connections]]
+km = 0.021
+station = "Acerra"
+lines = [
+  { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", km = 7.585 },
+  { id = "ferrovia-roma-cassino-napoli-partenza", name = "Ferrovia Roma – Cassino – Napoli (partenza)", km = 7.59 },
+  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 286.231 },
+]
+
+[[connections]]
+km = 5.597
+station = "Pomigliano d’Arco"
+lines = [
+  { id = "ferrovia-napoli-nola-baiano", name = "Ferrovia Napoli – Nola – Baiano", km = 14.308 },
+]

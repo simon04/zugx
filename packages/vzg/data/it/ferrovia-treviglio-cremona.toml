@@ -1,0 +1,71 @@
+id = "ferrovia-treviglio-cremona"
+ref = "30"
+name = "Ferrovia Treviglio-Cremona"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 69.614
+length = 69.614
+speeds = [[0, 1.362, 60, 60], [1.362, 10.072, 120, 120], [10.072, 12.352, 105, 105], [12.352, 58.874, 120, 120], [58.874, 62.382, 110, 110], [62.382, 63.398, 65, 65], [63.398, 63.482, "", ""], [63.482, 63.681, 160, 160], [63.681, 63.723, 60, 60], [63.723, 64.014, 160, 160], [64.014, 66.787, 110, 110], [66.787, 66.908, 100, 100], [66.908, 69.614, 110, 110]]
+curves = [[0.1, 1.175, 680], [10.275, 11.25, 820], [24.9, 25.125, 1590], [31.35, 32.225, 1090], [38.925, 39.075, 780], [41.425, 41.775, 1080], [42.05, 42.15, 1850], [43.375, 43.925, 1120], [48.45, 49.375, 1000], [57.225, 58.525, 1060], [61.375, 61.8, 540], [62.8, 63.55, 550], [63.625, 63.675, 410], [63.725, 63.775, 430], [65, 65.125, 2120], [65.25, 65.35, 1670], [66.85, 66.975, 30], [68.325, 69.35, 880]]
+points = [
+  { km = 10.204, kind = "station", label = "Olmeneta", pos = [45.23119, 10.03201] },
+  { km = 16.561, kind = "station", label = "Casalbuttano", pos = [45.25544, 9.9622] },
+  { km = 25.338, kind = "station", label = "Soresina", pos = [45.28312, 9.85664] },
+  { km = 32.844, kind = "station", label = "Castelleone", pos = [45.30182, 9.7678] },
+  { km = 38.328, kind = "stop", label = "Madignano", pos = [45.34358, 9.73048] },
+  { km = 42.223, kind = "station", label = "Crema", pos = [45.36685, 9.69419] },
+  { km = 49.178, kind = "station", label = "Casaletto Vaprio", pos = [45.40865, 9.63175] },
+  { km = 53.106, kind = "station", label = "Capralba", pos = [45.44352, 9.63999] },
+  { km = 58.874, kind = "station", label = "Caravaggio", pos = [45.49118, 9.63775] },
+  { km = 64.014, kind = "station", label = "Treviglio", pos = [45.51507, 9.58867], uic = "8301708" },
+  { km = 69.614, kind = "station", label = "Treviglio Ovest", pos = [45.52175, 9.58028], uic = "8301601" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 15.267, kmTo = 15.289, length = 21 },
+  { kind = "bridge", kmFrom = 39.68, kmTo = 39.691, length = 11 },
+  { kind = "bridge", kmFrom = 41.157, kmTo = 41.181, length = 24 },
+  { kind = "bridge", kmFrom = 41.603, kmTo = 41.619, length = 16 },
+  { kind = "bridge", kmFrom = 41.88, kmTo = 41.98, length = 100 },
+  { kind = "bridge", kmFrom = 43.356, kmTo = 43.372, length = 16 },
+  { kind = "bridge", kmFrom = 60.588, kmTo = 60.602, length = 14 },
+  { kind = "bridge", kmFrom = 66.58, kmTo = 66.612, length = 32 },
+  { kind = "bridge", kmFrom = 67.203, kmTo = 67.235, length = 32 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{`prGafe|@OuKmAuJaCaIaFuI_IuGwDoAiFm@gNJ", v = 60 },
+  { line = "guqrGm_g|@khNdS", v = 120 },
+  { line = "s~`sGgkf|@sN\\qItB{JnH_GfJaEdN}UhtA", v = 105 },
+  { line = "uicsGkmb|@o~CfmQ}{Ah~I}`AtvNoAbLqBpJ{HdQuJpKu_It~GywArcC}HzOcCrI_Hx\\cVnbBeBtH}DlKkaEh~FiE`FoF`EyMnE{G`@kG[ygKg~Aqs@uJgJh@gHnBuGrDkFdFeFzHoCtGeK~`@", v = 120 },
+  { line = "q~stGakyy@{z@hjDyEdP}BnDuDfDia@~Q", v = 110 },
+  { line = "emwtGypry@mVvK}F~EaCbEiB`G}@dM", v = 65 },
+  { line = "{uxtGu`qy@CtE" },
+  { line = "_vxtG_zpy@\\|N", v = 160 },
+  { line = "auxtGajpy@KiB", v = 60 },
+  { line = "muxtGkmpy@f@fV", v = 160 },
+  { line = "etxtGcvoy@vBrmArAhXr@`]xBvvA", v = 110 },
+  { line = "khxtGkxhy@FrH", v = 100 },
+  { line = "chxtGwnhy@eE}rBqBcSoEoNcHmKqH}FqQcH", v = 110 },
+]
+posts = [[0, 45.14334, 10.02609], [1, 45.14847, 10.0352], [2, 45.15746, 10.03498], [3, 45.16645, 10.03464], [4, 45.17543, 10.03425], [5, 45.18442, 10.03387], [6, 45.19341, 10.0335], [7, 45.2024, 10.03312], [8, 45.21139, 10.03275], [9, 45.22038, 10.03239], [10, 45.22937, 10.03207], [11, 45.23745, 10.02786], [12, 45.24089, 10.01609], [13, 45.24413, 10.00417], [14, 45.24733, 9.99224], [15, 45.25056, 9.98032], [16, 45.25378, 9.96839], [17, 45.25701, 9.95647], [18, 45.26023, 9.94454], [19, 45.26343, 9.9326], [20, 45.26666, 9.92068], [21, 45.26986, 9.90873], [22, 45.27303, 9.89678], [23, 45.27619, 9.88481], [24, 45.27936, 9.87285], [25, 45.2825, 9.86088], [26, 45.28415, 9.84831], [27, 45.28581, 9.83575], [28, 45.28743, 9.82318], [29, 45.2891, 9.81062], [30, 45.29072, 9.79804], [31, 45.29236, 9.78547], [32, 45.29552, 9.77379], [33, 45.30303, 9.76677], [34, 45.31063, 9.75995], [35, 45.31824, 9.75312], [36, 45.32585, 9.74631], [37, 45.33346, 9.73949], [38, 45.34106, 9.73266], [39, 45.34865, 9.72581], [40, 45.35486, 9.71655], [41, 45.36106, 9.70728], [42, 45.36616, 9.69691], [43, 45.36905, 9.68479], [44, 45.37328, 9.67377], [45, 45.37991, 9.66512], [46, 45.38653, 9.65645], [47, 45.39315, 9.64779], [48, 45.39978, 9.63912], [49, 45.40708, 9.63201], [50, 45.41598, 9.63324], [51, 45.42484, 9.63542], [52, 45.43371, 9.63758], [53, 45.44257, 9.63973], [54, 45.45144, 9.64189], [55, 45.46031, 9.64403], [56, 45.46917, 9.64618], [57, 45.47804, 9.64831], [58, 45.48669, 9.64681], [59, 45.49164, 9.63633], [60, 45.49566, 9.62485], [61, 45.49967, 9.61337], [62, 45.50562, 9.60461], [63, 45.51388, 9.59965], [64, 45.51508, 9.58851], [65, 45.51446, 9.57571], [66, 45.51358, 9.56295], [67, 45.5132, 9.5525], [68, 45.51388, 9.5653], [69, 45.51672, 9.57702]]
+
+[[connections]]
+km = 10.204
+station = "Olmeneta"
+lines = [
+  { id = "ferrovia-brescia-cremona", name = "Ferrovia Brescia-Cremona", km = -0.019 },
+]
+
+[[connections]]
+km = 64.014
+station = "Treviglio"
+lines = [
+  { id = "ferrovia-lecco-brescia", ref = "28", name = "Ferrovia Lecco-Brescia", km = 96.179 },
+  { id = "ferrovia-milano-venezia", ref = "46;53", name = "Ferrovia Milano-Venezia", km = 33.243 },
+]

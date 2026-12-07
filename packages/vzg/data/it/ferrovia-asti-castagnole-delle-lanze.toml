@@ -1,0 +1,58 @@
+id = "ferrovia-asti-castagnole-delle-lanze"
+name = "Ferrovia Asti-Castagnole delle Lanze"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q14544132"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 20.136
+length = 20.136
+speeds = [[0, 1.009, 60, 60], [1.009, 11.279, 105, 105], [11.279, 16.21, 110, 110], [16.21, 18.065, 85, 85], [18.065, 19.918, 30, 30], [19.918, 20.136, "", ""]]
+curves = [[0.45, 1.45, 480], [1.5, 1.55, 2560], [1.95, 2.05, 1520], [2.175, 2.75, 640], [2.85, 3.125, 670], [3.375, 4.1, 720], [5.175, 5.325, 2010], [5.375, 5.625, 1250], [5.7, 5.85, 1440], [6.825, 7.6, 790], [9.5, 9.575, 2170], [10.725, 11.075, 780], [11.125, 11.225, 1080], [11.35, 11.725, 1390], [13, 13.175, 1440], [15.85, 16.25, 680], [16.35, 16.675, 820], [17.325, 17.75, 690], [18.25, 18.875, 430], [18.925, 19.875, 310], [19.925, 20.025, 1430]]
+points = [
+  { km = 0.05, kind = "station", label = "Castagnole delle Lanze", pos = [44.7489, 8.15223] },
+  { km = 7.982, kind = "stop", label = "Motta di Costigliole", pos = [44.80869, 8.14765] },
+  { km = 11.279, kind = "stop", label = "Isola d'Asti", pos = [44.83055, 8.17525] },
+  { km = 20.027, kind = "signal", label = "166", signal = "main,speed_limit", dir = -1 },
+  { km = 20.136, kind = "station", label = "Asti", pos = [44.89474, 8.2076] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 1.009, kmTo = 1.79, length = 781 },
+  { kind = "bridge", kmFrom = 2.265, kmTo = 2.325, length = 60 },
+  { kind = "bridge", kmFrom = 3.031, kmTo = 6.865, length = 3833 },
+  { kind = "tunnel", kmFrom = 16.707, kmTo = 16.804, length = 98 },
+  { kind = "bridge", kmFrom = 18.107, kmTo = 18.29, length = 183 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{}bpGicwp@eS_[_DgDcDcBkDi@gCBmEvA", v = 60 },
+  { line = "gldpGcfxp@cGpFgBjDoMpb@", tunnel = true, v = 105 },
+  { line = "cfepGsuvp@qN~e@eEnGcHxEsKtCkDlBcUzUsGpCqJTkFsAaw@i`@qFaC}KwC_Nk@{|@bHeIPmEo@{F{B{FmF_mAwvBwp@i~@qHuHgQ{G", v = 105 },
+  { line = "a~rpG}u{p@qFmCcKkJu}@yhA_eCgmBeHeDqFg@", v = 110 },
+  { line = "egzpGgdbq@}LLeLgE", v = 85 },
+  { line = "ib{pGajbq@_DeB", tunnel = true, v = 85 },
+  { line = "ig{pGgmbq@u\\oR{C_AaFe@sXpD", v = 85 },
+  { line = "qj}pGk~bq@mNdC{EpDgB`DgCjKe@xXyBzGuCdDkC~@gDLaFsBsBcCy@{B_AyJ", v = 30 },
+  { line = "ej_qGipaq@mBqO" },
+]
+posts = [[0, 44.74862, 8.15173], [1, 44.75597, 8.15734], [2, 44.76117, 8.14727], [3, 44.76775, 8.13972], [4, 44.77572, 8.13539], [5, 44.78403, 8.14025], [6, 44.79277, 8.14215], [7, 44.80171, 8.14088], [8, 44.80885, 8.14777], [9, 44.8149, 8.15715], [10, 44.82128, 8.16606], [11, 44.82819, 8.17408], [12, 44.83589, 8.1803], [13, 44.84276, 8.18849], [14, 44.85044, 8.19507], [15, 44.85821, 8.20145], [16, 44.86602, 8.20772], [17, 44.8746, 8.2107], [18, 44.88319, 8.21252], [19, 44.88861, 8.20483], [20, 44.89413, 8.20601]]
+
+[[connections]]
+km = 0.05
+station = "Castagnole delle Lanze"
+lines = [
+  { id = "ferrovia-asti-genova", name = "Ferrovia Asti-Genova", km = 50.667 },
+]
+
+[[connections]]
+km = 20.136
+station = "Asti"
+lines = [
+  { id = "ferrovia-asti-genova", name = "Ferrovia Asti-Genova", km = 70.753 },
+  { id = "ferrovia-torino-genova", name = "Ferrovia Torino-Genova", km = 55.557 },
+  { id = "ferrovia-torino-genova-alta-velocita", name = "Ferrovia Torino-Genova (alta velocità)", km = 105.616 },
+]

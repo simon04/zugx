@@ -1,0 +1,54 @@
+id = "ferrovia-foggia-manfredonia"
+ref = "134"
+name = "Ferrovia Foggia – Manfredonia"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743422"
+from = "Foggia"
+to = "Manfredonia"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 36.386
+length = 36.386
+speeds = [[0, 0.734, "", ""], [0.734, 2.376, 65, 65], [2.376, 7.347, 125, 125], [7.347, 12.332, 80, 80], [12.332, 16.316, 120, 120], [16.316, 24.324, 115, 115], [24.324, 32.334, 80, 80], [32.334, 34.322, 130, 130], [34.322, 36.005, 120, 120], [36.005, 36.386, "", ""]]
+curves = [[0.1, 0.175, 1200], [1.025, 1.45, 420], [6.375, 6.425, 2450], [14.625, 15.25, 830], [15.5, 15.7, 1520], [16.125, 16.525, 1000], [17.9, 18.55, 750], [19.2, 19.825, 650], [23.85, 23.9, 2060], [24.875, 25.05, 980], [29.225, 29.425, 1180], [32.65, 32.95, 1510], [33.875, 34.075, 990], [34.7, 34.775, 2330], [34.85, 34.9, 2040]]
+points = [
+  { km = 0.37, kind = "station", label = "Foggia", pos = [41.46592, 15.55583], uic = "8311100" },
+  { km = 16.682, kind = "halt", label = "Amendola", pos = [41.51805, 15.73259] },
+  { km = 30.138, kind = "halt", label = "Frattarolo", pos = [41.58364, 15.86171] },
+  { km = 33.005, kind = "stop", label = "Manfredonia Ovest", pos = [41.60394, 15.88287] },
+  { km = 34.497, kind = "stop", label = "Siponto", pos = [41.61316, 15.89577] },
+  { km = 36.005, kind = "station", label = "Manfredonia", pos = [41.62308, 15.90819] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 14.62, kmTo = 14.634, length = 14 },
+  { kind = "bridge", kmFrom = 23.651, kmTo = 23.77, length = 119 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qbb|Fwn|}AxAyHhNof@" },
+  { line = "mpa|Fa`~}AtIqXj@}ECuEw@wEyW{_A", v = 65 },
+  { line = "a_b|F{na~Ac~BakI", v = 125 },
+  { line = "e~e|F}zk~Am~BelI", v = 80 },
+  { line = "s}i|Fchv~Amy@}wCcCgLo@wKF}F|Dgh@b@cg@c@yH", v = 120 },
+  { line = "owk|Fe~~~Aq@_H{AyG}X_iAeJgZqGcIqDaCcr@{PyHgG}EmJy|Ag`I", v = 115 },
+  { line = "{pr|Fgjn_BkLul@kIkRmiC}jFgKeMi{Bc{B", v = 80 },
+  { line = "s{{|Fqa|_BgT{Uqf@g`AaPsP", v = 130 },
+  { line = "oi~|Fik_`B{WaZyk@ky@", v = 120 },
+  { line = "eo`}Fw`b`ByMqS" },
+]
+posts = [[0, 41.46745, 15.55196], [1, 41.46336, 15.56262], [2, 41.46535, 15.57356], [3, 41.46943, 15.58425], [4, 41.47355, 15.59493], [5, 41.47764, 15.60561], [6, 41.48173, 15.6163], [7, 41.48579, 15.62701], [8, 41.4899, 15.63769], [9, 41.49398, 15.64839], [10, 41.49809, 15.65907], [11, 41.50217, 15.66977], [12, 41.50627, 15.68046], [13, 41.51033, 15.69117], [14, 41.51443, 15.70187], [15, 41.51786, 15.71285], [16, 41.51672, 15.72473], [17, 41.51926, 15.73605], [18, 41.52317, 15.74686], [19, 41.53112, 15.75169], [20, 41.53753, 15.75884], [21, 41.54082, 15.77002], [22, 41.54405, 15.78124], [23, 41.54736, 15.79241], [24, 41.55059, 15.80362], [25, 41.55392, 15.81477], [26, 41.55937, 15.82434], [27, 41.56492, 15.83379], [28, 41.57046, 15.84326], [29, 41.57598, 15.85274], [30, 41.58263, 15.86074], [31, 41.58985, 15.86792], [32, 41.59705, 15.87512], [33, 41.60391, 15.88283], [34, 41.60962, 15.89211], [35, 41.61658, 15.8997], [36, 41.62303, 15.90808]]
+
+[[connections]]
+km = 0.37
+station = "Foggia"
+lines = [
+  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", km = 0.464 },
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 524.329 },
+  { id = "ferrovia-foggia-lucera", name = "Ferrovia Foggia – Lucera", km = 0 },
+  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 122.393 },
+]

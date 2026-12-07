@@ -1,0 +1,52 @@
+id = "fossano-cuneo"
+name = "Fossano-Cuneo"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 25.146
+length = 25.146
+speeds = [[0, 0.829, 75, 75], [0.829, 23.264, 135, 135], [23.264, 25.146, 75, 75]]
+curves = [[0.35, 1.225, 1160], [10.875, 10.95, 1990], [11.2, 11.3, 1550], [11.525, 11.65, 1840], [11.75, 11.85, 2740], [12.125, 12.175, 2370], [12.475, 12.575, 2040], [12.8, 12.85, 2540], [12.975, 13.025, 2650], [13.325, 13.375, 2500], [19.85, 20.225, 1680], [20.4, 20.5, 1820], [22.025, 22.425, 1630], [23.325, 23.775, 530], [24.275, 24.675, 320]]
+points = [
+  { km = 0, kind = "station", label = "Fossano", pos = [44.55025, 7.71811] },
+  { km = 11.924, kind = "station", label = "Centallo", pos = [44.49632, 7.591] },
+  { km = 25.146, kind = "station", label = "Cuneo", pos = [44.38795, 7.53589], uic = "8300610" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.649, kmTo = 2.663, length = 14 },
+  { kind = "bridge", kmFrom = 7.951, kmTo = 7.968, length = 17 },
+  { kind = "bridge", kmFrom = 11.589, kmTo = 11.609, length = 19 },
+  { kind = "tunnel", kmFrom = 23.808, kmTo = 23.858, length = 51 },
+  { kind = "bridge", kmFrom = 23.858, kmTo = 24.659, length = 801 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mf|nGmjbn@fZfG`FlDjGdH", v = 75 },
+  { line = "w{znGqsan@~FnKzCxI`wF|gTtH|UvItSvOpWxM`PvP|NfM|HnQxHjhJdiC`G`DfLdKdmA`sA`JnFnj@tW", v = 135 },
+  { line = "{l_nGuj_m@zErBlGx@hEe@tFgC", v = 75 },
+  { line = "qo~mGuj_m@pAs@", tunnel = true, v = 75 },
+  { line = "_m~mGil_m@jWaNlGIxErChUfZ", v = 75 },
+]
+posts = [[0, 44.55031, 7.71767], [1, 44.54243, 7.71244], [2, 44.53816, 7.70136], [3, 44.53407, 7.69012], [4, 44.52998, 7.67888], [5, 44.52589, 7.66765], [6, 44.5218, 7.65641], [7, 44.51771, 7.64518], [8, 44.51362, 7.63395], [9, 44.50952, 7.62272], [10, 44.50543, 7.61149], [11, 44.5013, 7.6003], [12, 44.49578, 7.59042], [13, 44.48828, 7.58355], [14, 44.47971, 7.57979], [15, 44.47103, 7.5765], [16, 44.46235, 7.57321], [17, 44.45367, 7.56992], [18, 44.44499, 7.56662], [19, 44.43631, 7.56332], [20, 44.42765, 7.55994], [21, 44.42023, 7.55292], [22, 44.41313, 7.54517], [23, 44.40505, 7.53977], [24, 44.39659, 7.53949], [25, 44.38884, 7.53734]]
+
+[[connections]]
+km = 0
+station = "Fossano"
+lines = [
+  { id = "ferrovia-fossano-san-giuseppe-di-cairo", ref = "110", name = "Ferrovia Fossano-San Giuseppe di Cairo", km = 0.553 },
+  { id = "ferrovia-alessandria-cavallermaggiore", name = "Ferrovia Alessandria-Cavallermaggiore", km = 131.489 },
+  { id = "ferrovia-asti-genova", name = "Ferrovia Asti-Genova", km = 41.516 },
+  { id = "ferrovia-torino-savona", name = "Ferrovia Torino-Savona", km = 58.563 },
+]
+
+[[connections]]
+km = 25.146
+station = "Cuneo"
+lines = [
+  { id = "rfi-l-6-savigliano-cuneo", ref = "RFI L.6 Savigliano - Saluzzo - Cuneo", name = "RFI L.6 - Savigliano - Cuneo", km = 0.359 },
+]

@@ -1,0 +1,106 @@
+id = "ferrovia-torino-ceres"
+name = "Ferrovia Torino-Ceres"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 4.736
+kmTo = 42.628
+length = 38.032
+speeds = [[4.736, 8, 65, 65], [8, 10, 90, 90], [10, 19.282, 120, 120], [19.282, 19.293, "", ""], [19.293, 20.326, 120, 120], [20.326, 20.407, 30, 30], [20.407, 22, 120, 120], [22, 24, 85, 85], [24, 30, 120, 120], [30, 32.505, 60, 60], [32.505, 34.951, 50, 50], [34.951, 41.926, 55, 55], [41.926, 42.628, 30, 30]]
+curves = [[6.761, 8.058, 610], [8.369, 9.156, 500], [16.585, 17.234, 720], [20.407, 20.457, 2670], [20.856, 21.056, 1440], [23.002, 23.177, 1600], [28.279, 28.404, 1410], [28.802, 29.026, 960], [30.071, 30.296, 580], [30.346, 31.846, 440], [31.946, 32.121, 1610], [32.696, 32.996, 250], [33.046, 33.521, 540], [33.621, 33.896, 330], [33.946, 34.471, 280], [34.521, 34.846, 220], [34.896, 35.446, 240], [35.496, 35.746, 210], [35.796, 35.996, 680], [36.046, 36.221, 370], [36.271, 36.421, 500], [36.521, 36.746, 630], [36.846, 37.421, 350], [37.471, 37.596, 770], [37.646, 37.746, 1280], [37.946, 38.246, 510], [38.296, 38.421, 410], [38.496, 38.546, 1740], [38.621, 38.796, 490], [38.846, 39.071, 420], [39.121, 39.396, 290], [39.446, 39.621, 560], [39.721, 40.371, 330], [40.696, 41.021, 310], [41.071, 41.221, 680], [41.421, 41.646, 590], [41.696, 41.946, 800], [42.096, 42.221, 530], [42.271, 42.321, 710], [42.371, 42.521, 250]]
+points = [
+  { km = 5.24, kind = "signal", signal = "stop", dir = -1 },
+  { km = 5.341, kind = "stop", label = "Venaria Reale Rigola Stadio", pos = [45.11796, 7.64783] },
+  { km = 5.442, kind = "signal", signal = "stop", dir = 1 },
+  { km = 6.985, kind = "signal", signal = "main", dir = -1 },
+  { km = 7.138, kind = "signal", signal = "departure", dir = -1 },
+  { km = 7.243, kind = "station", label = "Venaria Reale Reggia", pos = [45.13204, 7.63481] },
+  { km = 7.992, kind = "signal", signal = "main", dir = -1 },
+  { km = 9.075, kind = "signal", signal = "distant", dir = -1 },
+  { km = 10.254, kind = "station", label = "Borgaro", pos = [45.1533, 7.64875] },
+  { km = 12.808, kind = "station", label = "Caselle Torinese", pos = [45.17609, 7.64452] },
+  { km = 14.543, kind = "station", label = "Torino Aeroporto di Caselle", pos = [45.19158, 7.64158] },
+  { km = 17.597, kind = "station", label = "San Maurizio Canavese", pos = [45.21651, 7.63036] },
+  { km = 20.264, kind = "station", label = "Ciriè", pos = [45.23016, 7.60236] },
+  { km = 22.981, kind = "station", label = "Nole", pos = [45.24137, 7.57156] },
+  { km = 24.415, kind = "station", label = "Villanova - Grosso", pos = [45.24846, 7.5562] },
+  { km = 25.84, kind = "station", label = "Mathi", pos = [45.25561, 7.541] },
+  { km = 27.854, kind = "station", label = "Balangero", pos = [45.26572, 7.51949] },
+  { km = 31.018, kind = "signal", signal = "stop", dir = -1 },
+  { km = 31.086, kind = "stop", label = "Lanzo Torinese", pos = [45.27294, 7.4807] },
+  { km = 31.193, kind = "signal", signal = "stop", dir = 1 },
+  { km = 32.402, kind = "signal", signal = "main", dir = -1 },
+  { km = 32.505, kind = "station", label = "Germagnano", pos = [45.26232, 7.46981] },
+  { km = 32.583, kind = "signal", signal = "main", dir = 1 },
+  { km = 34.746, kind = "station", label = "Funghera", pos = [45.27078, 7.45191] },
+  { km = 36.03, kind = "station", label = "Traves", pos = [45.27158, 7.43679] },
+  { km = 38.074, kind = "station", label = "Losa", pos = [45.28326, 7.41868] },
+  { km = 39.578, kind = "station", label = "Pessinetto", pos = [45.28945, 7.40283] },
+  { km = 40.498, kind = "station", label = "Mezzenile", pos = [45.29579, 7.39905] },
+  { km = 42.519, kind = "station", label = "Ceres", pos = [45.31125, 7.38996] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 5.831, kmTo = 5.874, length = 42 },
+  { kind = "tunnel", kmFrom = 7.268, kmTo = 7.322, length = 54 },
+  { kind = "bridge", kmFrom = 7.471, kmTo = 7.532, length = 61 },
+  { kind = "bridge", kmFrom = 8.017, kmTo = 8.181, length = 172 },
+  { kind = "bridge", kmFrom = 8.367, kmTo = 8.404, length = 39 },
+  { kind = "bridge", kmFrom = 8.635, kmTo = 8.65, length = 16 },
+  { kind = "bridge", kmFrom = 9.408, kmTo = 9.432, length = 26 },
+  { kind = "bridge", kmFrom = 9.453, kmTo = 9.487, length = 35 },
+  { kind = "bridge", kmFrom = 11.918, kmTo = 11.933, length = 14 },
+  { kind = "tunnel", kmFrom = 12.617, kmTo = 13.234, length = 618 },
+  { kind = "bridge", kmFrom = 19.282, kmTo = 19.293, length = 12 },
+  { kind = "bridge", kmFrom = 22.579, kmTo = 22.59, length = 11 },
+  { kind = "bridge", kmFrom = 30.967, kmTo = 31.016, length = 50 },
+  { kind = "tunnel", kmFrom = 31.194, kmTo = 31.494, length = 300 },
+  { kind = "bridge", kmFrom = 32.939, kmTo = 33.037, length = 98 },
+  { kind = "tunnel", kmFrom = 33.328, kmTo = 33.463, length = 135 },
+  { kind = "tunnel", kmFrom = 33.759, kmTo = 33.827, length = 68 },
+  { kind = "bridge", kmFrom = 34.556, kmTo = 34.584, length = 28 },
+  { kind = "tunnel", kmFrom = 35.056, kmTo = 35.174, length = 118 },
+  { kind = "tunnel", kmFrom = 35.622, kmTo = 35.862, length = 240 },
+  { kind = "bridge", kmFrom = 38.596, kmTo = 38.709, length = 112 },
+  { kind = "bridge", kmFrom = 39.052, kmTo = 39.117, length = 64 },
+  { kind = "bridge", kmFrom = 39.379, kmTo = 39.415, length = 36 },
+  { kind = "bridge", kmFrom = 39.432, kmTo = 39.454, length = 22 },
+  { kind = "bridge", kmFrom = 39.856, kmTo = 40.015, length = 158 },
+  { kind = "bridge", kmFrom = 40.673, kmTo = 40.917, length = 244 },
+  { kind = "bridge", kmFrom = 41.144, kmTo = 41.165, length = 21 },
+  { kind = "bridge", kmFrom = 41.959, kmTo = 42.202, length = 243 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mgjrGctum@s{AveBkD`CoEzAsJt@", v = 65 },
+  { line = "q{mrGwdrm@_BO", tunnel = true, v = 65 },
+  { line = "q~mrGgerm@eF}AsI}F_EcH{BsK", v = 65 },
+  { line = "gznrG{esm@yCwa@}@aGyDsJaGyF}EaBsEMos@jH", v = 90 },
+  { line = "}pqrGg~tm@_qC|Y", v = 120 },
+  { line = "}bvrGictm@ma@bE", tunnel = true, v = 120 },
+  { line = "kewrGe}sm@}zDxa@qFfAyDhBqFxEaFnIyaAdhC", v = 120 },
+  { line = "c``sGizmm@KV" },
+  { line = "o``sGqymm@c`@xbA", v = 120 },
+  { line = "saasGwukm@kAlD", v = 30 },
+  { line = "_dasGipkm@cRlg@iVffA", v = 120 },
+  { line = "mnbsGs`hm@eXblAa\\t}@", v = 85 },
+  { line = "uddsGytcm@{fCb`HaK`b@uAvI{HbqA", v = 120 },
+  { line = "eeisGwsvl@c@hObAnLHrJm@nG}DxKq@pGz@fIlCdF", v = 60 },
+  { line = "ofisG_{sl@bHtHzCjB", tunnel = true, v = 60 },
+  { line = "oxhsG}msl@fKpC~JzOfTbW", v = 60 },
+  { line = "_kgsGk`rl@tJrLhA~DJdEuAbLk@fP", v = 50 },
+  { line = "u`gsGehpl@_@vBaBbD", tunnel = true, v = 50 },
+  { line = "wdgsGi_pl@_InJkBhA", v = 50 },
+  { line = "crgsGoqol@wB\\", tunnel = true, v = 50 },
+  { line = "{ugsGqpol@yH{@}Cz@_C|C_BdGoAvBwJpGiAjCe@hDfA|N", v = 50 },
+  { line = "c{hsGo}ml@_@fG", v = 55 },
+  { line = "c|hsGguml@wBtF", tunnel = true, v = 55 },
+  { line = "{_isGqmml@gAzE?lDv@hEjChGXdD", v = 55 },
+  { line = "e{hsGmmll@[vDoCrJ", tunnel = true, v = 55 },
+  { line = "q`isGa|kl@eB|U_EtJ{DxUiKhQoC`AaILeCnA_HnNoEfGcJbP_BjGw@tSaFxVoHdNyBdTcCzD_G~CoBrBoGxKsB|ImAvBmFjCeDFsXgQgCm@aBL_KzH{RxI}KtOmCrB", v = 55 },
+  { line = "m_psGydcl@}JpFkJrKmB`Eo@vG", v = 30 },
+]
+posts = [[5, 45.11553, 7.65058], [6, 45.12261, 7.64271], [7, 45.12988, 7.63532], [8, 45.13716, 7.64014], [9, 45.14168, 7.65061], [10, 45.15103, 7.64916], [11, 45.15996, 7.64754], [12, 45.16889, 7.64589], [13, 45.17781, 7.64424], [14, 45.18674, 7.6426], [15, 45.19566, 7.64095], [16, 45.20459, 7.6393], [17, 45.21324, 7.63641], [18, 45.21857, 7.62616], [19, 45.2237, 7.61565], [20, 45.22882, 7.60515], [21, 45.23387, 7.59457], [22, 45.23767, 7.58298], [23, 45.24146, 7.57136], [24, 45.24635, 7.56061], [25, 45.25135, 7.54992], [26, 45.25638, 7.53926], [27, 45.2614, 7.52858], [28, 45.26642, 7.51791], [29, 45.27051, 7.50654], [30, 45.27203, 7.49388], [31, 45.27319, 7.48171], [32, 45.26625, 7.47436], [33, 45.26056, 7.46541], [34, 45.266, 7.45782], [35, 45.27043, 7.44873], [36, 45.27154, 7.43717], [37, 45.276, 7.42657], [38, 45.2829, 7.41947], [39, 45.28645, 7.40812], [40, 45.29168, 7.39855], [41, 45.2999, 7.40018], [42, 45.30756, 7.39383]]

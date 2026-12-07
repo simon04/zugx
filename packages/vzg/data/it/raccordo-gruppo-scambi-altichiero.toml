@@ -1,0 +1,31 @@
+id = "raccordo-gruppo-scambi-altichiero"
+name = "raccordo gruppo scambi Altichiero"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.062
+kmTo = 2.689
+length = 2.755
+speeds = [[-0.062, -0.015, 60, 60], [-0.015, 0.022, 80, 80], [0.022, 2.689, 60, 60]]
+curves = [[0.038, 0.188, 1280], [0.334, 0.422, 2630], [0.651, 0.949, 570], [1.019, 1.489, 750], [2.159, 2.284, 1350], [2.484, 2.584, 1470]]
+points = [
+  { km = 0.891, kind = "signal", label = "452", signal = "main,speed_limit", dir = -1 },
+  { km = 1.306, kind = "signal", signal = "main", dir = 1 },
+  { km = 2.528, kind = "signal", label = "123;410", signal = "main", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.681, kmTo = 0.793, length = 123 },
+  { kind = "bridge", kmFrom = 1.225, kmTo = 1.241, length = 16 },
+  { kind = "bridge", kmFrom = 1.306, kmTo = 1.325, length = 20 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ymgtGixmgA`AhA", v = 60 },
+  { line = "wkgtG_vmgAw@s@", v = 80 },
+  { line = "omgtGswmgAnL|LrShQhBpDlGvTjHhLpf@h_@zW~O", v = 60 },
+]
+posts = [[0, 45.4268, 11.87195], [1, 45.42034, 11.86435], [2, 45.41333, 11.85654]]

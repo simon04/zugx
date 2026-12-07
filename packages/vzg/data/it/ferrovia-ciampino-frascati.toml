@@ -1,0 +1,48 @@
+id = "ferrovia-ciampino-frascati"
+ref = "116"
+name = "Ferrovia Ciampino – Frascati"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q1108693"
+from = "Ciampino"
+to = "Frascati"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.012
+length = 10.012
+speeds = [[0, 6.367, 70, 70], [6.367, 10.012, 60, 60]]
+curves = [[0.1, 0.2, 1240], [0.625, 0.8, 1270], [0.875, 1.075, 440], [1.125, 2.525, 1270], [4.075, 4.4, 640], [4.775, 5.625, 590], [5.7, 6.2, 460], [6.325, 6.625, 390], [6.675, 7.125, 260], [7.175, 9.4, 270], [9.45, 9.85, 260]]
+points = [
+  { km = 0.317, kind = "station", label = "Ciampino", pos = [41.80425, 12.59951], uic = "8308650" },
+  { km = 9.976, kind = "stop", label = "Frascati", pos = [41.80699, 12.6779], uic = "8308751" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.56, kmTo = 2.578, length = 19 },
+  { kind = "tunnel", kmFrom = 3.487, kmTo = 3.771, length = 284, name = "Galleria di Ciampino" },
+  { kind = "bridge", kmFrom = 6.82, kmTo = 6.857, length = 37 },
+  { kind = "bridge", kmFrom = 7.514, kmTo = 7.532, length = 18 },
+  { kind = "bridge", kmFrom = 8.076, kmTo = 8.106, length = 31 },
+  { kind = "bridge", kmFrom = 8.278, kmTo = 8.297, length = 20 },
+  { kind = "bridge", kmFrom = 9.735, kmTo = 9.769, length = 34 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mcd~Fid{kAbDyKzGg^dCwW~HiSxCuLjBcOd@mNa@uQeCySsXedA", v = 70 },
+  { line = "w|c~FkwblAgFaR", tunnel = true, v = 70 },
+  { line = "_dd~FmjclAuG_VmCiGg\\eZaCsDyCeIqAuJBqIl@_FvEqR`@uIcAcJwEoN", v = 70 },
+  { line = "iye~F{jhlAiAgI`A{P]yF{@mC{B{CkK{CkBwAwAeCy@{Dk@iLc@{BsFyIwAsEGmGhAyEjBeChB}@`CUxB\\lDzCjEnKbCrCxDfAzF_@`CVnChBrExG`EhBtFo@lJcI", v = 60 },
+]
+posts = [[0, 41.80551, 12.59605], [1, 41.8025, 12.60734], [2, 41.7995, 12.61843], [3, 41.80249, 12.62968], [4, 41.80652, 12.64046], [5, 41.8131, 12.64838], [6, 41.81274, 12.65969], [7, 41.8151, 12.67076], [8, 41.82051, 12.67912], [9, 41.81475, 12.67884], [10, 41.80678, 12.67812]]
+
+[[connections]]
+km = 0.317
+station = "Ciampino"
+lines = [
+  { id = "ferrovia-ciampino-albano", ref = "116", name = "Ferrovia Ciampino – Albano", km = 0.449 },
+  { id = "ferrovia-ciampino-velletri", ref = "116", name = "Ferrovia Ciampino – Velletri", km = 0.214 },
+  { id = "ferrovia-roma-cassino-napoli", ref = "116;125", name = "Ferrovia Roma – Cassino – Napoli", km = 13.911 },
+]

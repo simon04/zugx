@@ -1,0 +1,58 @@
+id = "ventimiglia-marsiglia-confine"
+name = "Ventimiglia-Marsiglia (confine)"
+operator = "Juliana 20tab"
+gauge = "1435"
+wikidata = "Q802754"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 7.301
+length = 7.301
+speeds = [[0, 7.301, 80, 80]]
+curves = [[0.1, 0.175, 1050], [0.325, 0.85, 600], [0.9, 1.4, 390], [1.45, 1.85, 370], [1.9, 1.975, 1010], [2.025, 2.625, 500], [2.725, 3.35, 600], [3.85, 4.35, 1120], [5.575, 5.85, 590], [6.25, 6.55, 1180], [6.65, 7.1, 830]]
+points = [
+  { km = 6.567, kind = "signal", signal = "main,speed_limit", dir = 1 },
+  { km = 7.301, kind = "station", label = "Ventimiglia", pos = [43.79269, 7.60988], uic = "8304501" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.18, kmTo = 0.275, length = 94 },
+  { kind = "tunnel", kmFrom = 0.461, kmTo = 0.559, length = 97, name = "Tunnel de Balzi-Rossi" },
+  { kind = "tunnel", kmFrom = 1.063, kmTo = 1.422, length = 359, name = "Tunnel della Dogana" },
+  { kind = "tunnel", kmFrom = 2.042, kmTo = 2.395, length = 353, name = "Tunnel della Batteria" },
+  { kind = "bridge", kmFrom = 2.573, kmTo = 2.636, length = 63 },
+  { kind = "tunnel", kmFrom = 2.69, kmTo = 2.791, length = 101, name = "Tunnel di Mortola" },
+  { kind = "bridge", kmFrom = 3.602, kmTo = 3.631, length = 29 },
+  { kind = "tunnel", kmFrom = 4.641, kmTo = 4.922, length = 281, name = "Tunnel Mari" },
+  { kind = "tunnel", kmFrom = 5.307, kmTo = 5.361, length = 53, name = "Tunnel di Calandre" },
+  { kind = "tunnel", kmFrom = 5.681, kmTo = 6.27, length = 589, name = "galleria Ventimiglia" },
+  { kind = "bridge", kmFrom = 6.567, kmTo = 6.73, length = 163 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "syfjGks}l@`@_F|FoY", v = 80 },
+  { line = "spfjG{t~l@RoF", tunnel = true, v = 80 },
+  { line = "_pfjGk|~l@QgMkDuNe@iF", v = 80 },
+  { line = "cwfjGsa`m@F}Dp@_EfB_FvBaD", tunnel = true, v = 80 },
+  { line = "infjGsy`m@nDsFbBgHRmFc@qR", v = 80 },
+  { line = "effjGoebm@y@aKkAoCeDeE", tunnel = true, v = 80 },
+  { line = "qofjGg|bm@aEcDcHgB", v = 80 },
+  { line = "w~fjGsdcm@qDw@", tunnel = true, v = 80 },
+  { line = "idgjGkfcm@aHaFiIqMiNcn@yAcUz@wa@", v = 80 },
+  { line = "}ghjG_dgm@n@wT", tunnel = true, v = 80 },
+  { line = "mfhjGwygm@`A{\\", v = 80 },
+  { line = "kdhjGswhm@HcC", tunnel = true, v = 80 },
+  { line = "adhjGw{hm@f@{W", v = 80 },
+  { line = "ybhjGstim@iAmJ}H_^", tunnel = true, v = 80 },
+  { line = "aohjGa_km@oB}Ny@mPBqEfCqNrGiR", v = 80 },
+]
+posts = [[0, 43.78538, 7.52966], [1, 43.78489, 7.54141], [2, 43.78226, 7.55252], [3, 43.78869, 7.55962], [4, 43.79286, 7.57046], [5, 43.79248, 7.58285], [6, 43.79294, 7.59502], [7, 43.79412, 7.60686]]
+
+[[connections]]
+km = 7.301
+station = "Ventimiglia"
+lines = [
+  { id = "ferrovia-genova-ventimiglia", name = "Ferrovia Genova-Ventimiglia", km = 142.969 },
+]

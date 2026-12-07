@@ -1,0 +1,94 @@
+id = "ferrovia-adria-mestre"
+name = "Ferrovia Adria-Mestre"
+operator = "Infrastrutture Venete"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 1
+kmTo = 29
+length = 28.019
+speeds = [[1, 7, 80, 80], [7, 9, 60, 60], [9, 29, 80, 80]]
+curves = [[1.1, 1.274, 920], [1.848, 2.147, 630], [3.045, 3.222, 1420], [5.474, 5.921, 520], [6.67, 6.944, 1110], [7.145, 7.421, 530], [7.898, 8.099, 870], [8.374, 8.85, 330], [11.721, 12.121, 630], [17.925, 18.08, 1440], [19.26, 19.378, 1090], [19.426, 19.592, 800], [19.806, 20.12, 720], [21.144, 21.368, 1000], [25.137, 25.314, 1630], [28.405, 28.881, 410]]
+points = [
+  { km = 1.386, kind = "signal", signal = "main", dir = -1 },
+  { km = 2.275, kind = "stop", label = "Arzergrande", pos = [45.27476, 12.03974] },
+  { km = 2.891, kind = "signal", signal = "main", dir = -1 },
+  { km = 3.9, kind = "signal", signal = "distant", dir = -1 },
+  { km = 4.742, kind = "station", label = "Pontelongo", pos = [45.25407, 12.02858] },
+  { km = 4.977, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 5.357, kind = "stop", label = "Pontelongo Fermata", pos = [45.24868, 12.02662] },
+  { km = 5.967, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 6.387, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 7.134, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 7.316, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 8.131, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 8.519, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 9.13, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 10.567, kind = "signal", signal = "distant", dir = 1 },
+  { km = 11.567, kind = "signal", signal = "main", dir = 1 },
+  { km = 12.364, kind = "signal", label = "6", signal = "main", dir = -1 },
+  { km = 12.446, kind = "station", label = "Cona Veneta", pos = [45.19667, 12.05035] },
+  { km = 12.487, kind = "signal", signal = "departure", dir = 1 },
+  { km = 12.565, kind = "signal", label = "6", signal = "main", dir = 1 },
+  { km = 13.363, kind = "signal", signal = "main", dir = -1 },
+  { km = 14.365, kind = "signal", signal = "distant", dir = -1 },
+  { km = 16.594, kind = "signal", signal = "distant", dir = 1 },
+  { km = 17.596, kind = "signal", signal = "main", dir = 1 },
+  { km = 18.259, kind = "signal", label = "7", signal = "main", dir = -1 },
+  { km = 18.502, kind = "signal", signal = "departure", dir = -1 },
+  { km = 18.54, kind = "station", label = "Cavarzere", pos = [45.14785, 12.08516] },
+  { km = 18.627, kind = "signal", label = "7", signal = "main", dir = 1 },
+  { km = 19.762, kind = "signal", signal = "main", dir = -1 },
+  { km = 19.913, kind = "stop", label = "Cavarzere centro", pos = [45.13611, 12.09146] },
+  { km = 20.278, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 20.736, kind = "signal", signal = "distant", dir = -1 },
+  { km = 21.261, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 22.3, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 23.298, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 27.603, kind = "signal", signal = "distant", dir = 1 },
+  { km = 28.605, kind = "signal", signal = "main", dir = 1 },
+  { km = 29, kind = "station", label = "Adria", pos = [45.06045, 12.05433] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.79, kmTo = 3.811, length = 20 },
+  { kind = "bridge", kmFrom = 4.649, kmTo = 4.666, length = 17 },
+  { kind = "bridge", kmFrom = 5.416, kmTo = 5.489, length = 74 },
+  { kind = "bridge", kmFrom = 6.409, kmTo = 6.426, length = 18 },
+  { kind = "bridge", kmFrom = 6.434, kmTo = 6.453, length = 19 },
+  { kind = "bridge", kmFrom = 9.192, kmTo = 9.216, length = 24 },
+  { kind = "bridge", kmFrom = 9.579, kmTo = 9.59, length = 10 },
+  { kind = "bridge", kmFrom = 10.147, kmTo = 10.159, length = 12 },
+  { kind = "bridge", kmFrom = 12.263, kmTo = 12.289, length = 27 },
+  { kind = "bridge", kmFrom = 16.664, kmTo = 16.703, length = 39 },
+  { kind = "bridge", kmFrom = 17.198, kmTo = 17.22, length = 21 },
+  { kind = "bridge", kmFrom = 17.621, kmTo = 17.636, length = 15 },
+  { kind = "bridge", kmFrom = 19.17, kmTo = 19.227, length = 60 },
+  { kind = "bridge", kmFrom = 19.598, kmTo = 19.705, length = 113 },
+  { kind = "bridge", kmFrom = 19.712, kmTo = 19.725, length = 14 },
+  { kind = "bridge", kmFrom = 20.051, kmTo = 20.061, length = 10 },
+  { kind = "bridge", kmFrom = 21.411, kmTo = 21.434, length = 23 },
+  { kind = "bridge", kmFrom = 22.826, kmTo = 22.84, length = 14 },
+  { kind = "bridge", kmFrom = 23.129, kmTo = 23.149, length = 20 },
+  { kind = "bridge", kmFrom = 24.65, kmTo = 24.668, length = 18 },
+  { kind = "bridge", kmFrom = 25.593, kmTo = 25.64, length = 47 },
+  { kind = "bridge", kmFrom = 25.774, kmTo = 25.792, length = 18 },
+  { kind = "bridge", kmFrom = 26.965, kmTo = 26.99, length = 25 },
+  { kind = "bridge", kmFrom = 28.328, kmTo = 28.351, length = 23 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "o|ksG{xnhAnJvAve@q@fFd@dz@vf@p{A`g@zc@bLzFQlFsBng@e`@nFwFnDqF", v = 80 },
+  { line = "qabsGgnmhAjGoKrA{EzDut@jIma@`C}DxDwBvCWnKlA", v = 60 },
+  { line = "ek`sGwaqhAxwCp^~FBfE{@lLyGd{GooElcAab@fLkC~SkMxHkAfz@W`HZftEznA~gD`dBxDfEzBvFbA`H?dK", v = 80 },
+]
+posts = [[1, 45.286, 12.04126], [2, 45.27702, 12.04095], [3, 45.26888, 12.03547], [4, 45.26043, 12.03152], [5, 45.2518, 12.02782], [6, 45.24314, 12.02751], [7, 45.23561, 12.03444], [8, 45.23291, 12.04613], [9, 45.22691, 12.05292], [10, 45.21802, 12.05108], [11, 45.20907, 12.04923], [12, 45.20018, 12.04815], [13, 45.19211, 12.05391], [14, 45.18412, 12.05978], [15, 45.17614, 12.06562], [16, 45.16814, 12.07149], [17, 45.16018, 12.07733], [18, 45.15224, 12.08313], [19, 45.14418, 12.08723], [20, 45.13532, 12.09181], [21, 45.12632, 12.09202], [22, 45.1175, 12.08962], [23, 45.10878, 12.08635], [24, 45.10009, 12.0831], [25, 45.09139, 12.07984], [26, 45.08307, 12.07529], [27, 45.07467, 12.07026], [28, 45.06639, 12.06531], [29, 45.06058, 12.0573]]
+
+[[connections]]
+km = 29
+station = "Adria"
+lines = [
+  { id = "ferrovia-rovigo-chioggia", name = "Ferrovia Rovigo-Chioggia", km = 24.561 },
+]

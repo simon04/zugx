@@ -1,0 +1,27 @@
+id = "via-sommergibile"
+name = "Via Sommergibile"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q137856170"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.102
+length = 2.102
+speeds = [[0, 0.624, 30, 30], [0.624, 2.102, 60, 60]]
+curves = [[0.1, 0.225, 1120], [0.95, 1.2, 1080], [1.25, 1.575, 550]]
+points = []
+structures = [
+  { kind = "tunnel", kmFrom = 0.194, kmTo = 0.624, length = 430 },
+  { kind = "bridge", kmFrom = 1.868, kmTo = 1.89, length = 22 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gganGiceu@eCAcEwB", v = 30 },
+  { line = "qqanGcgeu@_TqO", tunnel = true, v = 30 },
+  { line = "qfbnGuweu@eVcToJmFeF_G}]aQ", v = 60 },
+]
+posts = [[0, 44.4122, 8.87877], [1, 44.42008, 8.88454], [2, 44.428, 8.89032]]

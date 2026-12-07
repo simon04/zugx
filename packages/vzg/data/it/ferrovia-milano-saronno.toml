@@ -1,0 +1,93 @@
+id = "ferrovia-milano-saronno"
+name = "Ferrovia Milano-Saronno"
+operator = "Ferrovienord"
+gauge = "1435"
+wikidata = "Q802775"
+from = "Milano Cadorna"
+to = "Saronno"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 22.018
+length = 22.018
+speeds = [[0, 0.39, 90, 90], [0.39, 0.472, "", ""], [0.472, 1.811, 90, 90], [1.811, 16.786, 140, 140], [16.786, 21.344, 90, 90], [21.344, 22.018, 30, 30]]
+curves = [[0.325, 0.525, 360], [1.025, 1.075, 1570], [1.15, 1.225, 1850], [1.55, 1.7, 1230], [4.675, 4.85, 1870], [6.925, 7.05, 1990], [7.4, 7.55, 2030], [14.025, 14.075, 2780], [17.25, 17.325, 2320], [17.5, 17.775, 710], [17.95, 18.05, 1470], [19.075, 19.325, 1100], [19.4, 19.475, 2410], [19.875, 20.375, 680], [20.45, 20.525, 2020], [20.7, 20.9, 1550], [21, 21.15, 1030], [21.2, 21.325, 1020], [21.375, 21.525, 730], [21.575, 21.825, 850]]
+points = [
+  { km = 0.872, kind = "station", label = "Saronno", pos = [45.62535, 9.03076] },
+  { km = 2.759, kind = "station", label = "Saronno Sud", pos = [45.61236, 9.04554] },
+  { km = 4.305, kind = "signal", label = "15C", signal = "main,route,speed_limit", dir = -1, measured = true },
+  { km = 4.577, kind = "station", label = "Caronno Pertusella", pos = [45.59811, 9.05795] },
+  { km = 5.617, kind = "station", label = "Cesate", pos = [45.5908, 9.06633] },
+  { km = 7.235, kind = "station", label = "Garbagnate Milanese", pos = [45.58021, 9.08038] },
+  { km = 8.635, kind = "station", label = "Garbagnate Parco delle Groane", pos = [45.57111, 9.09092] },
+  { km = 11.164, kind = "station", label = "Bollate Nord", pos = [45.55262, 9.11207] },
+  { km = 12.56, kind = "station", label = "Bollate Centro", pos = [45.54274, 9.12308] },
+  { km = 13.868, kind = "station", label = "Novate Milanese", pos = [45.53295, 9.13245] },
+  { km = 15.709, kind = "station", label = "Milano Quarto Oggiaro", pos = [45.5192, 9.14564] },
+  { km = 17.852, kind = "station", label = "Milano Bovisa Politecnico", pos = [45.50218, 9.1593] },
+  { km = 20.241, kind = "station", label = "Domodossola FN", pos = [45.4814, 9.16194] },
+  { km = 20.306, kind = "station", label = "Milano Domodossola", pos = [45.48086, 9.16224] },
+  { km = 22, kind = "station", label = "Milano Cadorna", pos = [45.4684, 9.17552] },
+  { km = 22.018, kind = "station", label = "Cadorna FN", pos = [45.46815, 9.17713] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.355, kmTo = 1.379, length = 24 },
+  { kind = "bridge", kmFrom = 9.71, kmTo = 9.721, length = 11 },
+  { kind = "bridge", kmFrom = 10.803, kmTo = 10.816, length = 13 },
+  { kind = "bridge", kmFrom = 18.342, kmTo = 18.408, length = 66 },
+  { kind = "tunnel", kmFrom = 19.026, kmTo = 19.178, length = 152 },
+  { kind = "tunnel", kmFrom = 19.425, kmTo = 20.396, length = 971 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "shnuGksbv@kNhU", v = 90 },
+  { line = "_xnuGa}av@pBeC" },
+  { line = "mtnuGgabv@ni@m|@tJ_L", v = 90 },
+  { line = "g~luGukdv@jlCobCzxAykB`Wea@lo@yx@ljAwvAxnA{vAtuA{vAraCwrB", v = 140 },
+  { line = "}ywtGgszv@lVmStLqLlDqBpQeDpw@yF", v = 90 },
+  { line = "gdttGye|v@nGm@", tunnel = true, v = 90 },
+  { line = "w{stGgg|v@~K`@", v = 90 },
+  { line = "wnstGef|v@N@", tunnel = true, v = 90 },
+  { line = "gnstGcf|v@H@", v = 90 },
+  { line = "}mstGaf|v@|Yr@xESjHeDpG_H", tunnel = true, v = 90 },
+  { line = "gzqtGgs|v@hNuOfJiH", v = 90 },
+  { line = "u_qtGgm}v@f@]", tunnel = true, v = 90 },
+  { line = "m~ptGen}v@jOkN", v = 90 },
+  { line = "anptGq}}v@rDuCtFyH~DsDbIgL", v = 30 },
+]
+posts = [[0, 45.62586, 9.02982], [1, 45.62438, 9.03171], [2, 45.61768, 9.04021], [3, 45.61014, 9.04721], [4, 45.60257, 9.05414], [5, 45.59517, 9.06142], [6, 45.58831, 9.06973], [7, 45.58146, 9.07807], [8, 45.57486, 9.08676], [9, 45.56794, 9.09497], [10, 45.56095, 9.10304], [11, 45.55389, 9.11099], [12, 45.54678, 9.11887], [13, 45.53948, 9.12636], [14, 45.53214, 9.13379], [15, 45.5245, 9.14055], [16, 45.51686, 9.14732], [17, 45.50923, 9.15411], [18, 45.50122, 9.15949], [19, 45.49227, 9.16073], [20, 45.4833, 9.1606], [21, 45.47571, 9.16726], [22, 45.46854, 9.17488]]
+
+[[connections]]
+km = 0.872
+station = "Saronno"
+lines = [
+  { id = "ferrovia-saronno-como", name = "Ferrovia Saronno-Como", km = 24.952 },
+  { id = "ferrovia-saronno-laveno", name = "Ferrovia Saronno-Laveno", km = 0.181 },
+  { id = "ferrovia-saronno-novara", name = "Ferrovia Saronno-Novara", km = 0.172 },
+  { id = "ferrovia-saronno-seregno", name = "Ferrovia Saronno-Seregno", km = 15.412 },
+]
+
+[[connections]]
+km = 2.759
+station = "Saronno Sud"
+lines = [
+  { id = "ferrovia-saronno-seregno", name = "Ferrovia Saronno-Seregno", km = 13.506 },
+]
+
+[[connections]]
+km = 17.852
+station = "Milano Bovisa Politecnico"
+lines = [
+  { id = "ferrovia-domodossola-milano", name = "Ferrovia Domodossola-Milano", km = 4.726 },
+  { id = "ferrovia-milano-asso", name = "Ferrovia Milano-Asso", km = 4.219 },
+]
+
+[[connections]]
+km = 22.018
+station = "Cadorna FN"
+lines = [
+  { id = "ferrovia-milano-asso", name = "Ferrovia Milano-Asso", km = 0 },
+]

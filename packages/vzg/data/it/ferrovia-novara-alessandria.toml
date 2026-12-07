@@ -1,0 +1,120 @@
+id = "ferrovia-novara-alessandria"
+name = "Ferrovia Novara-Alessandria"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q98424906"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 66.591
+length = 66.591
+speeds = [[0, 2.539, 80, 80], [2.539, 40.56, 135, 135], [40.56, 41.349, 135, 80], [41.349, 42.945, 85, 80], [42.945, 65.302, 135, 90], [65.302, 65.806, 80, 90], [65.806, 65.861, 30, 30], [65.861, 66.591, 80, 80]]
+curves = [[0.1, 0.15, 1670], [0.45, 0.525, 2700], [1.1, 1.475, 1430], [1.6, 2.9, 1000], [7.275, 8.075, 1510], [8.425, 8.75, 1150], [11.25, 11.45, 1560], [11.65, 11.85, 1140], [12.125, 12.55, 1250], [12.725, 13.1, 1650], [13.325, 13.875, 2080], [13.925, 14.25, 1920], [14.35, 14.5, 2350], [15.65, 17.25, 1040], [19.2, 19.325, 1770], [19.45, 20.125, 1980], [20.275, 20.55, 1860], [20.625, 20.925, 1880], [21, 21.55, 2070], [25.675, 25.725, 2610], [26.15, 26.2, 2400], [38.125, 38.2, 2570], [41.8, 42.15, 1350], [43.075, 43.9, 1920], [50.025, 50.075, 2790], [54.175, 54.525, 1990], [54.575, 55.1, 2050], [60.95, 61.05, 1710], [61.15, 61.25, 1820], [61.325, 61.725, 1940], [61.825, 61.9, 2530], [65.75, 65.85, 1330]]
+points = [
+  { km = 0, kind = "station", label = "Alessandria", pos = [44.90878, 8.60744] },
+  { km = 8.113, kind = "stop", label = "Valmadonna", pos = [44.97261, 8.61086] },
+  { km = 13.936, kind = "station", label = "Valenza", pos = [45.02351, 8.62604] },
+  { km = 20.154, kind = "station", label = "Torreberetti", pos = [45.0605, 8.66059] },
+  { km = 25.992, kind = "stop", label = "Sartirana", pos = [45.11173, 8.66999] },
+  { km = 30.546, kind = "stop", label = "Valle Lomellina", pos = [45.15062, 8.68577] },
+  { km = 37.624, kind = "stop", label = "Olevano", pos = [45.21212, 8.71201] },
+  { km = 42.354, kind = "station", label = "Mortara", pos = [45.25211, 8.73213] },
+  { km = 47.689, kind = "stop", label = "Albonese", pos = [45.29797, 8.71462] },
+  { km = 50.177, kind = "stop", label = "Borgo Lavezzaro", pos = [45.31873, 8.70318] },
+  { km = 54.572, kind = "stop", label = "Vespolate", pos = [45.35153, 8.67195] },
+  { km = 58.388, kind = "stop", label = "Garbagna", pos = [45.38558, 8.66638] },
+  { km = 66.582, kind = "station", label = "Novara Nord", pos = [45.45233, 8.62697] },
+  { km = 66.591, kind = "station", label = "Novara", pos = [45.45115, 8.62464] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.64, kmTo = 0.87, length = 230 },
+  { kind = "bridge", kmFrom = 3.842, kmTo = 3.862, length = 20 },
+  { kind = "bridge", kmFrom = 5.304, kmTo = 5.323, length = 19 },
+  { kind = "bridge", kmFrom = 6.489, kmTo = 6.511, length = 21 },
+  { kind = "tunnel", kmFrom = 8.915, kmTo = 11.25, length = 2334, name = "Galleria di Valenza" },
+  { kind = "bridge", kmFrom = 12.847, kmTo = 12.876, length = 30 },
+  { kind = "bridge", kmFrom = 16.235, kmTo = 16.269, length = 34 },
+  { kind = "bridge", kmFrom = 16.413, kmTo = 16.434, length = 21 },
+  { kind = "bridge", kmFrom = 17.478, kmTo = 17.966, length = 487 },
+  { kind = "bridge", kmFrom = 20.91, kmTo = 20.922, length = 12 },
+  { kind = "bridge", kmFrom = 29.669, kmTo = 29.679, length = 11 },
+  { kind = "bridge", kmFrom = 32.025, kmTo = 32.036, length = 11 },
+  { kind = "bridge", kmFrom = 32.874, kmTo = 32.891, length = 17 },
+  { kind = "bridge", kmFrom = 33.099, kmTo = 33.137, length = 37 },
+  { kind = "bridge", kmFrom = 33.937, kmTo = 33.95, length = 13 },
+  { kind = "bridge", kmFrom = 36.622, kmTo = 36.651, length = 30 },
+  { kind = "bridge", kmFrom = 44.762, kmTo = 44.775, length = 13 },
+  { kind = "bridge", kmFrom = 46.138, kmTo = 46.149, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mfbqGq`ps@sp@z{@yE|I}K|Y}FhIyEhE", v = 80 },
+  { line = "qzdqGemls@y@j@", tunnel = true, v = 80 },
+  { line = "k|dqGykls@yG`DwKjB", v = 80 },
+  { line = "}qeqGkcls@{IMqH{AkyBur@iM}EyXyOq`A{u@oM}GuPiD_d@SsQ{E", v = 135 },
+  { line = "gbpqGw~ps@m|Bmu@", tunnel = true, v = 135 },
+  { line = "u_tqGeurs@u[}Eq]wKm_@y@}]{H_J{@gJEeNt@cNhDseAfc@oMhAiFYmGyA{HqDmHwGmFgImEaL_CoKed@grCeE_R{DuL_K}SoMwQiLaK{J}FuMsEqO_CkfFsMu]mDgQuDisRqgG_hD_{A", v = 135 },
+  { line = "wrcsGkwgt@c_@sOcv@eH", v = 85 },
+  { line = "_jfsGeqht@uMw@sILwI~@cM`D}dHdyCq_@bQeO|J{QxO{}Cz}CcJvGqMbG{JjCgN|AacI|j@}HtAcPzFsP`Ly_DrwC", v = 135 },
+  { line = "_kjtGcous@kGzF", v = 90 },
+  { line = "ksjtGggus@SP", tunnel = true, v = 90 },
+  { line = "_tjtGufus@yMnL", v = 90 },
+  { line = "ybktGeyts@mAtA", v = 30 },
+  { line = "gektGovts@wJdLkRzW", v = 80 },
+]
+posts = [[0, 44.90871, 8.60697], [1, 44.9155, 8.59864], [2, 44.9214, 8.58919], [3, 44.92999, 8.5878], [4, 44.93861, 8.59144], [5, 44.94722, 8.59508], [6, 44.95554, 8.59982], [7, 44.96328, 8.60631], [8, 44.97159, 8.61066], [9, 44.98045, 8.61212], [10, 44.98904, 8.61585], [11, 44.99764, 8.61958], [12, 45.00636, 8.62251], [13, 45.01522, 8.62412], [14, 45.02408, 8.62579], [15, 45.03267, 8.62223], [16, 45.04124, 8.61858], [17, 45.04888, 8.62427], [18, 45.05216, 8.63609], [19, 45.05519, 8.64808], [20, 45.05956, 8.65908], [21, 45.06699, 8.66598], [22, 45.07588, 8.66754], [23, 45.08486, 8.66809], [24, 45.09385, 8.66864], [25, 45.10283, 8.66921], [26, 45.11179, 8.67015], [27, 45.12051, 8.67321], [28, 45.12913, 8.67684], [29, 45.13775, 8.68048], [30, 45.14638, 8.6841], [31, 45.155, 8.68774], [32, 45.16362, 8.69137], [33, 45.17224, 8.69501], [34, 45.18086, 8.69864], [35, 45.18948, 8.70228], [36, 45.1981, 8.70592], [37, 45.20672, 8.70955], [38, 45.21534, 8.71319], [39, 45.22377, 8.71761], [40, 45.23216, 8.7222], [41, 45.24056, 8.72679], [42, 45.249, 8.73115], [43, 45.25793, 8.73259], [44, 45.26675, 8.73093], [45, 45.27518, 8.7265], [46, 45.28362, 8.72208], [47, 45.29206, 8.71765], [48, 45.30049, 8.71322], [49, 45.30893, 8.70878], [50, 45.31734, 8.70425], [51, 45.32504, 8.6977], [52, 45.3324, 8.69034], [53, 45.33975, 8.68297], [54, 45.3471, 8.6756], [55, 45.35524, 8.67047], [56, 45.36419, 8.66919], [57, 45.37314, 8.66798], [58, 45.3821, 8.66677], [59, 45.39105, 8.66556], [60, 45.4, 8.66436], [61, 45.40895, 8.66311], [62, 45.41721, 8.65836], [63, 45.42469, 8.65125], [64, 45.43218, 8.64416], [65, 45.43967, 8.63705], [66, 45.44711, 8.62988]]
+
+[[connections]]
+km = 0
+station = "Alessandria"
+lines = [
+  { id = "ferrovia-alessandria-piacenza", ref = "33", name = "Ferrovia Alessandria-Piacenza", km = 0 },
+  { id = "ferrovia-alessandria-san-giuseppe-di-cairo", name = "Ferrovia Alessandria-San Giuseppe di Cairo", km = 81.579 },
+  { id = "ferrovia-torino-genova", name = "Ferrovia Torino-Genova", km = 89.796 },
+  { id = "ferrovia-torino-genova-alta-velocita", name = "Ferrovia Torino-Genova (alta velocità)", km = 71.378 },
+]
+
+[[connections]]
+km = 13.936
+station = "Valenza"
+lines = [
+  { id = "ferrovia-chivasso-alessandria", name = "Ferrovia Chivasso-Alessandria", km = -1.6 },
+]
+
+[[connections]]
+km = 20.154
+station = "Torreberetti"
+lines = [
+  { id = "ferrovia-pavia-alessandria", name = "Ferrovia Pavia - Alessandria", km = 0 },
+]
+
+[[connections]]
+km = 42.354
+station = "Mortara"
+lines = [
+  { id = "ferrovia-milano-mortara", ref = "31", name = "Ferrovia Milano-Mortara", km = 0.121 },
+  { id = "ferrovia-mortara-asti", name = "Ferrovia Mortara-Asti", km = 93.584 },
+]
+
+[[connections]]
+km = 66.582
+station = "Novara Nord"
+lines = [
+  { id = "ferrovia-arona-novara", name = "Ferrovia Arona-Novara", km = 35.801 },
+  { id = "ferrovia-saronno-novara", name = "Ferrovia Saronno-Novara", km = 39.993 },
+  { id = "ferrovia-torino-milano", name = "Ferrovia Torino-Milano", km = 101.384 },
+]
+
+[[connections]]
+km = 66.591
+station = "Novara"
+lines = [
+  { id = "ferrovia-arona-novara", name = "Ferrovia Arona-Novara", km = 35.801 },
+  { id = "ferrovia-biella-novara", name = "Ferrovia Biella-Novara", km = 50.449 },
+  { id = "ferrovia-domodossola-novara", name = "Ferrovia Domodossola-Novara", km = 88.219 },
+  { id = "ferrovia-torino-milano", name = "Ferrovia Torino-Milano", km = 101.377 },
+  { id = "ferrovia-varallo-novara", name = "Ferrovia Varallo-Novara", km = 53.992 },
+]

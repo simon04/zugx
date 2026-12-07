@@ -1,0 +1,100 @@
+id = "linea-di-cintura-di-bologna"
+name = "Linea di cintura di Bologna"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Bologna San Ruffillo"
+to = "Bivio Lavino"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 19.392
+length = 19.392
+speeds = [[0, 0.075, 60, 60], [0.075, 0.101, 125, 125], [0.101, 0.151, 60, 60], [0.151, 4.539, 100, 100], [4.539, 10.337, 65, 65], [10.337, 10.377, 60, 60], [10.377, 15.342, 65, 65], [15.342, 17.005, 110, 110], [17.005, 19.392, 160, 160]]
+curves = [[0.15, 0.425, 1020], [0.575, 0.875, 860], [1.575, 2.425, 990], [3.3, 3.375, 2900], [3.725, 3.825, 2520], [3.925, 4.025, 2630], [4.175, 4.225, 2590], [6.05, 6.175, 1400], [6.25, 6.575, 770], [7.325, 7.85, 1040], [9.5, 9.85, 1090], [10.3, 10.4, 1950], [10.525, 11, 880], [13.475, 14.475, 1080]]
+points = [
+  { km = 0.607, kind = "halt", label = "Bologna Rimesse", pos = [44.49396, 11.37361] },
+  { km = 0.807, kind = "station", label = "Bologna San Vitale", uic = "8305081", pos = [44.49445, 11.37448] },
+  { km = 2.862, kind = "station", label = "Bologna Fiere", pos = [44.51281, 11.36867] },
+  { km = 18.541, kind = "station", label = "Anzola dell’Emilia", pos = [44.55099, 11.1966], uic = "8305040" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.491, kmTo = 0.517, length = 26 },
+  { kind = "bridge", kmFrom = 0.595, kmTo = 0.636, length = 41 },
+  { kind = "bridge", kmFrom = 0.754, kmTo = 0.791, length = 37 },
+  { kind = "bridge", kmFrom = 1.133, kmTo = 1.152, length = 18 },
+  { kind = "bridge", kmFrom = 1.541, kmTo = 1.57, length = 28 },
+  { kind = "bridge", kmFrom = 1.991, kmTo = 2.026, length = 35 },
+  { kind = "bridge", kmFrom = 2.551, kmTo = 2.583, length = 32 },
+  { kind = "bridge", kmFrom = 3.694, kmTo = 3.713, length = 19 },
+  { kind = "bridge", kmFrom = 3.734, kmTo = 3.752, length = 18 },
+  { kind = "bridge", kmFrom = 4.056, kmTo = 4.074, length = 19 },
+  { kind = "bridge", kmFrom = 4.525, kmTo = 4.539, length = 14 },
+  { kind = "bridge", kmFrom = 4.825, kmTo = 4.851, length = 26 },
+  { kind = "bridge", kmFrom = 5.132, kmTo = 5.144, length = 12 },
+  { kind = "bridge", kmFrom = 5.714, kmTo = 5.808, length = 93 },
+  { kind = "bridge", kmFrom = 6.171, kmTo = 6.2, length = 29 },
+  { kind = "bridge", kmFrom = 6.324, kmTo = 6.335, length = 11 },
+  { kind = "bridge", kmFrom = 6.533, kmTo = 6.545, length = 11 },
+  { kind = "bridge", kmFrom = 6.6, kmTo = 6.62, length = 20 },
+  { kind = "bridge", kmFrom = 6.833, kmTo = 6.892, length = 59 },
+  { kind = "bridge", kmFrom = 7.099, kmTo = 7.11, length = 11 },
+  { kind = "bridge", kmFrom = 7.498, kmTo = 7.51, length = 12 },
+  { kind = "bridge", kmFrom = 7.951, kmTo = 7.966, length = 15 },
+  { kind = "bridge", kmFrom = 8.165, kmTo = 8.69, length = 526 },
+  { kind = "bridge", kmFrom = 9.059, kmTo = 9.069, length = 10 },
+  { kind = "bridge", kmFrom = 9.39, kmTo = 9.41, length = 20 },
+  { kind = "bridge", kmFrom = 10.479, kmTo = 10.533, length = 53 },
+  { kind = "tunnel", kmFrom = 11.642, kmTo = 12.638, length = 996 },
+  { kind = "tunnel", kmFrom = 14.184, kmTo = 14.274, length = 90 },
+  { kind = "bridge", kmFrom = 15.193, kmTo = 15.253, length = 60 },
+  { kind = "bridge", kmFrom = 18.614, kmTo = 18.639, length = 25 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "efpnG}zldAgCG", v = 60 },
+  { line = "mjpnGe{ldAm@@", v = 125 },
+  { line = "{kpnGc{ldAyAE", v = 60 },
+  { line = "unpnGi{ldAqId@cOzDmFf@}m@uDiGA_LhBgIbEaFlE{G|IwZfc@sJtPcN|\\qLfe@", v = 100 },
+  { line = "isvnGychdA_c@~mBgFzO{FzIai@vg@yEpHaEbKcl@x|BkB~PaBbg@", v = 65 },
+  { line = "}p{nGub|cAAbB", v = 60 },
+  { line = "_q{nGq_|cA?lQlAxN|AlHjRrn@", v = 65 },
+  { line = "gxznGgdycAxY|cA", tunnel = true, v = 65 },
+  { line = "m}ynGi_wcAbQ~k@", v = 65 },
+  { line = "ikynGirucAHV", tunnel = true, v = 65 },
+  { line = "_kynGqqucAvDrNdCrPh@zM]`Q", v = 65 },
+  { line = "u`ynGkoscAc@zE", tunnel = true, v = 65 },
+  { line = "yaynGohscA{B`MiUr|@", v = 65 },
+  { line = "_|ynGy|pcAci@`tB", v = 110 },
+  { line = "cf{nGwgmcAeYdhAk^|_B", v = 160 },
+]
+posts = [[0, 44.48883, 11.37599], [1, 44.49771, 11.37494], [2, 44.50664, 11.37508], [3, 44.51372, 11.36749], [4, 44.5195, 11.35789], [5, 44.52337, 11.34651], [6, 44.52709, 11.33503], [7, 44.53329, 11.32628], [8, 44.53943, 11.31741], [9, 44.54349, 11.30615], [10, 44.54657, 11.29442], [11, 44.54579, 11.28211], [12, 44.54143, 11.27108], [13, 44.53699, 11.26011], [14, 44.53388, 11.24845], [15, 44.537, 11.23677], [16, 44.54106, 11.22551], [17, 44.54512, 11.21425], [18, 44.54916, 11.20298], [19, 44.55287, 11.19148]]
+
+[[connections]]
+km = 0.607
+station = "Bologna Rimesse"
+lines = [
+  { id = "linea-bologna-firenze", ref = "82", name = "Linea Bologna-Firenze", km = 93.725 },
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 2.814 },
+  { id = "ferrovia-bologna-firenze-alta-velocita", name = "Ferrovia Bologna-Firenze (alta velocità)", km = 93.945 },
+]
+
+[[connections]]
+km = 0.807
+station = "Bologna San Vitale"
+lines = [
+  { id = "linea-bologna-firenze", ref = "82", name = "Linea Bologna-Firenze", km = 93.931 },
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 2.659 },
+  { id = "ferrovia-bologna-firenze-alta-velocita", name = "Ferrovia Bologna-Firenze (alta velocità)", km = 94.163 },
+]
+
+[[connections]]
+km = 18.541
+station = "Anzola dell’Emilia"
+lines = [
+  { id = "ferrovia-ad-alta-velocita-milano-bologna", name = "Ferrovia ad alta velocità Milano – Bologna", km = 12.891 },
+  { id = "ferrovia-ad-alta-velocita-milano-bologna-biforcazione", name = "Ferrovia ad alta velocità Milano – Bologna (biforcazione)", km = 168.475 },
+  { id = "ferrovia-milano-bologna", name = "Ferrovia Milano-Bologna", km = 12.65 },
+]

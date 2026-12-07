@@ -1,0 +1,48 @@
+id = "ferrovia-casalecchio-vignola"
+name = "Ferrovia Casalecchio - Vignola"
+operator = "Ferrovie Emilia Romagna"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 16.016
+length = 16.016
+speeds = [[0, 8.861, 100, 100], [8.861, 12.02, 75, 75], [12.02, 16.016, 100, 100]]
+curves = [[0.1, 0.225, 700], [0.375, 0.575, 700], [1.3, 1.45, 1900], [1.5, 1.55, 2720], [2.95, 3.225, 710], [4.175, 4.45, 480], [4.6, 4.875, 720], [5.225, 5.45, 750], [6, 6.2, 1100], [6.3, 6.35, 2140], [9.05, 9.5, 1140], [11.6, 11.8, 820], [12.225, 12.55, 330], [12.625, 12.875, 570], [13.15, 13.2, 2500], [13.3, 13.5, 1060], [15.275, 15.55, 810], [15.625, 15.9, 1270]]
+points = [
+  { km = 0, kind = "station", label = "Casalecchio Garibaldi", uic = "8305099", pos = [44.48273, 11.27271] },
+  { km = 0.658, kind = "halt", label = "Casalecchio Ceretolo", pos = [44.48149, 11.26295] },
+  { km = 1.916, kind = "stop", label = "Casalecchio Palasport", pos = [44.48469, 11.24758] },
+  { km = 2.455, kind = "stop", label = "Riale", pos = [44.48548, 11.24107] },
+  { km = 3.439, kind = "stop", label = "Pilastrino", pos = [44.48823, 11.22947] },
+  { km = 3.442, kind = "station", label = "Pilastrino Stazione", pos = [44.48826, 11.22922] },
+  { km = 4.467, kind = "station", label = "Zola Centro", pos = [44.49252, 11.21811] },
+  { km = 5.204, kind = "station", label = "Zola Chiesa", pos = [44.49414, 11.20943] },
+  { km = 6.883, kind = "stop", label = "Ponte Ronca", pos = [44.50213, 11.19194] },
+  { km = 8.861, kind = "station", label = "Via Lunga", pos = [44.50987, 11.16921] },
+  { km = 12.02, kind = "station", label = "Crespellano", pos = [44.51226, 11.12988] },
+  { km = 13.726, kind = "stop", label = "Muffa", pos = [44.51045, 11.1094] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.717, kmTo = 0.805, length = 88 },
+  { kind = "bridge", kmFrom = 4.145, kmTo = 4.19, length = 45 },
+  { kind = "bridge", kmFrom = 15.289, kmTo = 15.301, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wwnnG{jxcArA`JKtZqPnfAsMboBqA`Mab@xjA{@dICdY_@tEaJbc@qApDoXdi@aFpOa|@psD", v = 100 },
+  { line = "qitnGqndcAkF~VkA|RUflDYbHuBnR", v = 75 },
+  { line = "oxtnGwx|bAuBdSF~Gj@zCfFjLfBtHjCdl@}Jv}CtCbZfF|N", v = 100 },
+]
+posts = [[0, 44.4814, 11.27102], [1, 44.48254, 11.2589], [2, 44.48475, 11.24672], [3, 44.48636, 11.23432], [4, 44.49102, 11.2236], [5, 44.49343, 11.2118], [6, 44.4985, 11.20153], [7, 44.50268, 11.19041], [8, 44.50653, 11.17901], [9, 44.51038, 11.16761], [10, 44.51144, 11.15523], [11, 44.5115, 11.14262], [12, 44.51219, 11.13013], [13, 44.51062, 11.11845], [14, 44.51074, 11.10592], [15, 44.51176, 11.09339], [16, 44.51027, 11.08139]]
+
+[[connections]]
+km = 0
+station = "Casalecchio Garibaldi"
+lines = [
+  { id = "bologna-pistoia-bologna-porretta", name = "Bologna-Pistoia;Bologna Porretta", km = 38.941 },
+  { id = "ferrovia-porrettana", name = "Ferrovia Porrettana", km = 8.712 },
+]

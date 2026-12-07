@@ -1,0 +1,85 @@
+id = "ferrovia-porto-ceresio-varese"
+name = "Ferrovia Porto Ceresio-Varese"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q803383"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 14.446
+length = 14.446
+speeds = [[0, 1.156, 60, 60], [1.156, 7.684, 110, 110], [7.684, 8.142, 60, 60], [8.142, 14.099, 80, 80], [14.099, 14.446, 30, 30]]
+curves = [[0.1, 0.45, 320], [0.5, 1, 330], [1.575, 1.85, 1000], [3.275, 3.55, 800], [4.225, 4.775, 600], [4.85, 5.15, 750], [5.75, 6.25, 570], [6.725, 7.15, 620], [7.2, 8, 540], [8.3, 8.65, 410], [8.7, 8.9, 400], [8.95, 9.225, 420], [9.975, 10.275, 1110], [10.575, 10.775, 730], [10.85, 11.075, 1240], [11.175, 11.375, 560], [11.8, 12.25, 320], [12.45, 12.575, 770], [12.7, 12.975, 540], [13.025, 13.275, 470], [13.875, 14.325, 300]]
+points = [
+  { km = 0.17, kind = "station", label = "Varese", pos = [45.8162, 8.83295], uic = "8301205" },
+  { km = 0.32, kind = "station", label = "Varese Nord", pos = [45.81829, 8.83352] },
+  { km = 3.818, kind = "stop", label = "Induno Olona", pos = [45.84687, 8.83844], uic = "8301204" },
+  { km = 6.302, kind = "stop", label = "Arcisate", pos = [45.85856, 8.86312], uic = "8301203" },
+  { km = 9.902, kind = "stop", label = "Bisuschio–Viggiù", pos = [45.87068, 8.88776], uic = "8301269" },
+  { km = 14.396, kind = "station", label = "Porto Ceresio", pos = [45.90372, 8.90048] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.265, kmTo = 0.276, length = 11 },
+  { kind = "bridge", kmFrom = 0.519, kmTo = 0.537, length = 18 },
+  { kind = "bridge", kmFrom = 0.641, kmTo = 0.656, length = 14 },
+  { kind = "bridge", kmFrom = 0.736, kmTo = 0.79, length = 55 },
+  { kind = "bridge", kmFrom = 0.925, kmTo = 0.951, length = 26 },
+  { kind = "bridge", kmFrom = 1.141, kmTo = 1.156, length = 15 },
+  { kind = "bridge", kmFrom = 1.55, kmTo = 1.562, length = 12 },
+  { kind = "bridge", kmFrom = 2.585, kmTo = 2.792, length = 207 },
+  { kind = "tunnel", kmFrom = 3.271, kmTo = 3.343, length = 71 },
+  { kind = "tunnel", kmFrom = 3.79, kmTo = 4.051, length = 262 },
+  { kind = "tunnel", kmFrom = 4.207, kmTo = 5.162, length = 955 },
+  { kind = "tunnel", kmFrom = 5.279, kmTo = 5.337, length = 58 },
+  { kind = "tunnel", kmFrom = 6.025, kmTo = 6.133, length = 108 },
+  { kind = "tunnel", kmFrom = 6.271, kmTo = 6.344, length = 72 },
+  { kind = "bridge", kmFrom = 7.578, kmTo = 7.607, length = 29 },
+  { kind = "bridge", kmFrom = 8.163, kmTo = 8.177, length = 14 },
+  { kind = "bridge", kmFrom = 8.684, kmTo = 8.695, length = 11 },
+  { kind = "bridge", kmFrom = 8.852, kmTo = 8.862, length = 10 },
+  { kind = "bridge", kmFrom = 13.382, kmTo = 13.391, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mesvGeg|t@{GUiDwBgAgBmFyQ{DuEaD_AoC?yLtD", v = 60 },
+  { line = "qztvGud}t@aYjJeEn@ktAoA", v = 110 },
+  { line = "epxvGiz|t@_CI", tunnel = true, v = 110 },
+  { line = "etxvGsz|t@eFeAuJwE", v = 110 },
+  { line = "agyvGqc}t@k@[", tunnel = true, v = 110 },
+  { line = "mhyvGmd}t@kBaA", v = 110 },
+  { line = "ykyvGof}t@oLiG", tunnel = true, v = 110 },
+  { line = "iyyvGyn}t@aGyC", v = 110 },
+  { line = "kazvGss}t@}FuDiEsH_BgH{CaXqDkK", tunnel = true, v = 110 },
+  { line = "a}zvGsq_u@}BmF", v = 110 },
+  { line = "_a{vGay_u@_AwB", tunnel = true, v = 110 },
+  { line = "_c{vGy|_u@mO_^kCgN", v = 110 },
+  { line = "yw{vGakau@OuG", tunnel = true, v = 110 },
+  { line = "ix{vGwsau@\\aJ", v = 110 },
+  { line = "kw{vGy~au@RwD", tunnel = true, v = 110 },
+  { line = "wv{vGqdbu@l@sL", v = 110 },
+  { line = "iu{vGerbu@HsA", tunnel = true, v = 110 },
+  { line = "_u{vGytbu@vB{YfCkI`H{KzBoF|AaId@oL", v = 110 },
+  { line = "}{zvG_feu@QcHm@gEgHmO", v = 60 },
+  { line = "eg{vGyefu@wGsLwCcDqDeAwJCaJqFsF{@as@pK{DpAwWnO{LpAqPiAg`@xL_GGgEuCgLcWaKiNwAqFcBoN{AmE{\\ei@mBsBaC{@", v = 80 },
+  { line = "wadwGepiu@aDUiCd@}BzA}BrD", v = 30 },
+]
+posts = [[0, 45.81479, 8.83331], [1, 45.82195, 8.83863], [2, 45.83068, 8.83598], [3, 45.83967, 8.83626], [4, 45.84826, 8.83939], [5, 45.8536, 8.8486], [6, 45.85864, 8.85922], [7, 45.85715, 8.87178], [8, 45.8552, 8.88289], [9, 45.86265, 8.88881], [10, 45.8715, 8.88739], [11, 45.88001, 8.88376], [12, 45.88875, 8.88189], [13, 45.89453, 8.89134], [14, 45.90041, 8.90087]]
+
+[[connections]]
+km = 0.17
+station = "Varese"
+lines = [
+  { id = "ferrovia-saronno-laveno", name = "Ferrovia Saronno-Laveno", km = 29.135 },
+  { id = "ferrovia-varese-gallarate", name = "Ferrovia Varese-Gallarate", km = 18.988 },
+]
+
+[[connections]]
+km = 0.32
+station = "Varese Nord"
+lines = [
+  { id = "ferrovia-saronno-laveno", name = "Ferrovia Saronno-Laveno", km = 28.817 },
+  { id = "ferrovia-varese-gallarate", name = "Ferrovia Varese-Gallarate", km = 19.117 },
+]

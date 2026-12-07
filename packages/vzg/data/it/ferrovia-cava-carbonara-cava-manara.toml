@@ -1,0 +1,31 @@
+id = "ferrovia-cava-carbonara-cava-manara"
+name = "Ferrovia Cava Carbonara-Cava Manara"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743370"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.502
+length = 0.502
+speeds = [[0, 0.502, 130, 130]]
+curves = []
+points = [
+  { km = 0.502, kind = "stop", label = "Cava Carbonara", pos = [45.14705, 9.07147] },
+  { km = 0.502, kind = "station", label = "Cava-Carbonara", pos = [45.14708, 9.07139] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ahqrGsxkv@~N|_@", v = 130 },
+]
+posts = [[0, 45.14961, 9.07674]]
+
+[[connections]]
+km = 0.502
+station = "Cava Carbonara"
+lines = [
+  { id = "ferrovia-pavia-alessandria", name = "Ferrovia Pavia - Alessandria", km = 35.346 },
+]

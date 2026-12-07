@@ -1,0 +1,25 @@
+id = "ferrovia-dismessa-alcamo-diramazione-trapani"
+name = "Ferrovia Dismessa Alcamo Diramazione-Trapani"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Alcamo Diramazione"
+to = "Trapani"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.207
+length = 0.207
+speeds = [[0, 0.096, 60, 60], [0.096, 0.207, 30, 30]]
+curves = []
+points = [
+  { km = 0.207, kind = "station", label = "Trapani", uic = "8312100", pos = [38.01732, 12.52003] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{l`gF_gmkAd@tE", v = 60 },
+  { line = "uk`gFi`mkAl@vF", v = 30 },
+]
+posts = [[0, 38.01822, 12.5248]]

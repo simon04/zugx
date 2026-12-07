@@ -1,0 +1,74 @@
+id = "ferrovia-colico-chiavenna"
+ref = "26"
+name = "Ferrovia Colico-Chiavenna"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q802115"
+from = "Colico"
+to = "Chiavenna"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 26.36
+length = 26.36
+speeds = [[0, 9.145, 80, 80], [9.145, 14.706, 75, 75], [14.706, 18.7, 90, 90], [18.7, 18.708, "", ""], [18.708, 21.157, 90, 90], [21.157, 26.309, 60, 60], [26.309, 26.36, 30, 30]]
+curves = [[0.525, 0.825, 1270], [2.6, 3.275, 510], [3.425, 3.75, 640], [7.75, 8.025, 1030], [8.125, 8.35, 580], [8.425, 8.6, 930], [8.65, 8.7, 2610], [8.825, 8.925, 1530], [9.25, 9.45, 550], [9.525, 10.1, 490], [10.2, 11.35, 420], [11.525, 11.75, 700], [11.85, 12.35, 460], [12.975, 13.325, 760], [13.4, 14, 330], [14.15, 14.375, 470], [14.675, 14.775, 1410], [14.85, 14.925, 2830], [15.75, 15.85, 1930], [19.3, 19.5, 940], [19.625, 20.05, 770], [20.3, 20.575, 730], [21.225, 21.35, 940], [21.4, 21.575, 490], [21.625, 21.975, 570], [22.925, 23.575, 600], [24.05, 25.075, 420], [25.325, 25.5, 650], [25.55, 25.8, 960], [25.85, 26.2, 620]]
+points = [
+  { km = 0, kind = "station", label = "Colico", pos = [46.13799, 9.37524] },
+  { km = 6.254, kind = "signal", signal = "main,speed_limit", dir = -1 },
+  { km = 6.33, kind = "station", label = "Dubino", pos = [46.17276, 9.43215] },
+  { km = 6.477, kind = "signal", signal = "main,speed_limit", dir = 1 },
+  { km = 10.376, kind = "stop", label = "Verceia", pos = [46.20279, 9.45856] },
+  { km = 12.616, kind = "station", label = "Novate Mezzola", pos = [46.2167, 9.44657] },
+  { km = 16.618, kind = "stop", label = "Samolaco", pos = [46.24642, 9.42365] },
+  { km = 20.288, kind = "station", label = "San Cassiano Valchiavenna", pos = [46.27396, 9.39792] },
+  { km = 24.781, kind = "stop", label = "Prata Camportaccio", pos = [46.30778, 9.39772] },
+  { km = 26.242, kind = "station", label = "Chiavenna", pos = [46.31953, 9.40505], uic = "8301400" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.298, kmTo = 0.342, length = 43 },
+  { kind = "bridge", kmFrom = 3.276, kmTo = 3.426, length = 150 },
+  { kind = "bridge", kmFrom = 4.123, kmTo = 4.135, length = 12 },
+  { kind = "bridge", kmFrom = 8.644, kmTo = 8.697, length = 53 },
+  { kind = "tunnel", kmFrom = 8.89, kmTo = 9.145, length = 255 },
+  { kind = "bridge", kmFrom = 9.954, kmTo = 9.997, length = 42 },
+  { kind = "tunnel", kmFrom = 10.442, kmTo = 10.868, length = 426 },
+  { kind = "bridge", kmFrom = 10.884, kmTo = 10.9, length = 16 },
+  { kind = "bridge", kmFrom = 11.624, kmTo = 11.693, length = 69 },
+  { kind = "bridge", kmFrom = 12.992, kmTo = 13.007, length = 15 },
+  { kind = "bridge", kmFrom = 19.763, kmTo = 19.782, length = 19 },
+  { kind = "bridge", kmFrom = 20.004, kmTo = 20.016, length = 12 },
+  { kind = "tunnel", kmFrom = 21.761, kmTo = 22.957, length = 1196 },
+  { kind = "bridge", kmFrom = 23.371, kmTo = 23.407, length = 37 },
+  { kind = "bridge", kmFrom = 24.219, kmTo = 24.251, length = 32 },
+  { kind = "tunnel", kmFrom = 24.916, kmTo = 25.571, length = 656 },
+  { kind = "bridge", kmFrom = 25.74, kmTo = 25.898, length = 159 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "uirxG_bfx@}Mge@iCwLkXwwCgAcFmC}FiE}EkDgBqS_BaIkD{|DatDkHaFuNoFsLoNyPiL", v = 80 },
+  { line = "u}|xGyptx@mLiF", tunnel = true, v = 80 },
+  { line = "ck}xGcxtx@yJ{D}MKkImEoB{CcAcDcEgVeDiG", v = 75 },
+  { line = "ea_yGknvx@sIyEaEu@cEA", tunnel = true, v = 75 },
+  { line = "_x_yG}vvx@}FzAuBtBwArCgAvFkAxW{@nGcFbQ}ExGuHzCih@jEcJo@iNsF}FZcDpByBdDsFbWaBrEkQ~S", v = 75 },
+  { line = "ivdyGghrx@sp@|r@_iC||B", v = 90 },
+  { line = "}qjyGkvlx@MJ" },
+  { line = "krjyG_vlx@s\\n[wNxViJzHiRhH{Er@me@aC", v = 90 },
+  { line = "uknyG}pjx@iFYaJuBcNbA", v = 60 },
+  { line = "emoyGisjx@wC\\yA`Aim@rt@", tunnel = true, v = 60 },
+  { line = "acqyGuzhx@{JtHkCv@aFN_Dc@qJoDoUoKsDiE{BiG_AqIi@qPyCsJ", v = 60 },
+  { line = "assyGgxjx@wCeDeRaJcIw@", tunnel = true, v = 60 },
+  { line = "cutyGgjkx@kHw@cGiD{HoBgIgJ", v = 60 },
+  { line = "wzuyGa`lx@gAsA", v = 30 },
+]
+posts = [[0, 46.13803, 9.3752], [1, 46.14172, 9.38695], [2, 46.14382, 9.39957], [3, 46.14703, 9.41129], [4, 46.15532, 9.41552], [5, 46.16282, 9.42269], [6, 46.17033, 9.42985], [7, 46.17783, 9.43701], [8, 46.18549, 9.44373], [9, 46.19336, 9.44976], [10, 46.20144, 9.45409], [11, 46.20802, 9.46009], [12, 46.21165, 9.44872], [13, 46.22029, 9.44603], [14, 46.22812, 9.44435], [15, 46.23438, 9.43546], [16, 46.2417, 9.42793], [17, 46.24931, 9.421], [18, 46.25691, 9.41405], [19, 46.26451, 9.40708], [20, 46.2715, 9.3991], [21, 46.28031, 9.3979], [22, 46.28897, 9.39718], [23, 46.296, 9.38907], [24, 46.30448, 9.38983], [25, 46.30908, 9.39993], [26, 46.31763, 9.40357]]
+
+[[connections]]
+km = 0
+station = "Colico"
+lines = [
+  { id = "ferrovia-tirano-lecco", ref = "26", name = "Ferrovia Tirano-Lecco", km = 39.034 },
+]

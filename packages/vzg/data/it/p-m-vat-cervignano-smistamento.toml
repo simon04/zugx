@@ -1,0 +1,51 @@
+id = "p-m-vat-cervignano-smistamento"
+ref = "65"
+name = "P.M. Vat - Cervignano Smistamento"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Posto Movimento Vat"
+to = "Cervignano Smistamento"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 32.034
+length = 32.034
+speeds = [[0, 0.222, 120, 120], [0.222, 0.275, 60, 60], [0.275, 9.149, 120, 120], [9.149, 11.149, 60, 60], [11.149, 28.979, 130, 130], [28.979, 29.047, "", ""], [29.047, 30.91, 130, 130], [30.91, 32.017, 60, 60], [32.017, 32.034, 30, 30]]
+curves = [[0.45, 1.1, 700], [1.525, 1.85, 2240], [2.175, 2.25, 2060], [3.15, 3.65, 1020], [4.225, 4.325, 2400], [6.625, 7.075, 960], [8.1, 8.725, 780], [9.85, 10.825, 710], [10.925, 10.975, 1850], [14.15, 14.35, 2280], [19.85, 19.975, 1570], [21.55, 21.7, 1670], [23.275, 23.45, 1270], [24.65, 24.725, 2220], [24.775, 24.85, 2540], [26.25, 26.45, 1580], [26.95, 27.05, 1630], [27.125, 27.225, 1490], [28.425, 28.75, 910], [28.925, 28.975, 2690], [29.2, 29.475, 1100], [31.125, 31.175, 2060], [31.775, 31.925, 280]]
+points = [
+  { km = 22.901, kind = "station", label = "Palmanova", pos = [45.90685, 13.29667] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.423, kmTo = 0.449, length = 26 },
+  { kind = "bridge", kmFrom = 11.849, kmTo = 11.859, length = 10 },
+  { kind = "bridge", kmFrom = 21.387, kmTo = 21.401, length = 14 },
+  { kind = "bridge", kmFrom = 27.454, kmTo = 27.464, length = 10 },
+  { kind = "bridge", kmFrom = 31.999, kmTo = 32.017, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{|hxGemzoAnK[", v = 120 },
+  { line = "kphxGanzoA|AM", v = 60 },
+  { line = "mmhxGonzoAxS_BvD{AjFeEjEwGlP{]dGoKbKcNfNmO", v = 120 },
+  { line = "cpexGgn}oAr@q@", tunnel = true, v = 120 },
+  { line = "onexGyo}oA~b@gf@rG_F`GeCff@gJtd@kElhAoO|YeBbGj@`GtBpv@x_@bGlEpEbGtDzIfKng@", v = 120 },
+  { line = "c`{wGw_}oAhPpy@zClI~DfGjHvFjK`ClEOnS}E", v = 60 },
+  { line = "gsxwGcnzoA|iD_fAv`HorDhzAae@z_BaTdu@o[", v = 130 },
+  { line = "etbwGg`epAr@[", tunnel = true, v = 130 },
+  { line = "qrbwGcaepAlS_I`qA_[rc@gTbHwBdhA{PtFaChOsL", v = 130 },
+  { line = "c}zvGuchpAjBoA" },
+  { line = "wyzvGefhpAdK_I`FwBtoAy[", v = 130 },
+  { line = "yuwvGwpipA|q@yKxCNvCfC", v = 60 },
+  { line = "iyuvGyxipAVX", v = 30 },
+]
+posts = [[0, 46.0899, 13.24771], [1, 46.08138, 13.25063], [2, 46.07531, 13.26016], [3, 46.06812, 13.26794], [4, 46.05993, 13.2727], [5, 46.05103, 13.27448], [6, 46.04214, 13.27649], [7, 46.03324, 13.27694], [8, 46.02492, 13.27204], [9, 46.01926, 13.2627], [10, 46.01568, 13.25083], [11, 46.00773, 13.24738], [12, 45.99908, 13.25089], [13, 45.99043, 13.25444], [14, 45.98178, 13.25799], [15, 45.97342, 13.26271], [16, 45.96516, 13.26784], [17, 45.95691, 13.27296], [18, 45.94865, 13.27809], [19, 45.94039, 13.28322], [20, 45.93211, 13.28822], [21, 45.92347, 13.29183], [22, 45.91473, 13.29479], [23, 45.90584, 13.29667], [24, 45.89723, 13.30022], [25, 45.8887, 13.30428], [26, 45.87995, 13.30727], [27, 45.87149, 13.31154], [28, 45.86267, 13.31396], [29, 45.85425, 13.31799], [30, 45.84583, 13.32225], [31, 45.8371, 13.32529], [32, 45.82833, 13.32651]]
+
+[[connections]]
+km = 22.901
+station = "Palmanova"
+lines = [
+  { id = "udine-cervignano-a-g", ref = "65", name = "Udine - Cervignano A.G.", km = 20.249 },
+]

@@ -1,0 +1,27 @@
+id = "interconnessione-direttissima-arezzo-nord"
+name = "Interconnessione Direttissima Arezzo Nord"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.819
+length = 2.819
+speeds = [[0, 2.659, 100, 100], [2.659, 2.734, 150, 150], [2.734, 2.819, 100, 100]]
+curves = [[0.675, 1.675, 640], [1.85, 2.7, 620]]
+points = []
+structures = [
+  { kind = "tunnel", kmFrom = 0.911, kmTo = 0.976, length = 65 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gkjhGir~fAta@gY|GeI", v = 100 },
+  { line = "s_ihGwv_gAdA_C", tunnel = true, v = 100 },
+  { line = "m}hhGwz_gAzCuM`@aJSqHy@{GmJy\\y@uObAqMrE}N", v = 100 },
+  { line = "m~hhG}scgAuAjC", v = 150 },
+  { line = "caihGqocgApAqD", v = 100 },
+]
+posts = [[0, 43.47588, 11.79445], [1, 43.46844, 11.80117], [2, 43.46979, 11.81266]]

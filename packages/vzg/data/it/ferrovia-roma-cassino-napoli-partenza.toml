@@ -1,0 +1,110 @@
+id = "ferrovia-roma-cassino-napoli-partenza"
+name = "Ferrovia Roma – Cassino – Napoli (partenza)"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 25.464
+length = 25.464
+speeds = [[0, 3.485, 130, 130], [3.485, 10.427, 145, 145], [10.427, 17.424, 110, 110], [17.424, 20.021, 120, 120], [20.021, 23.731, 60, 60], [23.731, 25.464, 30, 30]]
+curves = [[0.15, 0.525, 1230], [2.45, 2.925, 1860], [3.275, 3.85, 930], [4.625, 5.7, 1080], [6.125, 6.55, 1320], [7.875, 8, 2200], [8.4, 9.175, 880], [10.4, 10.65, 1320], [11.025, 11.775, 1140], [11.975, 12.525, 480], [12.6, 13.15, 750], [13.3, 13.55, 760], [13.825, 13.875, 2360], [14.275, 14.55, 1210], [15.375, 15.725, 1880], [16.175, 16.375, 940], [16.8, 18, 970], [18.1, 18.675, 1130], [19.85, 21.2, 1200], [21.45, 21.825, 1380], [21.95, 22.075, 1590], [22.175, 22.9, 460], [23.275, 23.825, 440], [24.125, 24.45, 700], [24.95, 25.15, 610], [25.2, 25.35, 490]]
+points = [
+  { km = 0.894, kind = "station", label = "Cancello", pos = [40.99432, 14.41921], uic = "8309213" },
+  { km = 7.59, kind = "station", label = "Acerra", pos = [40.94067, 14.39191] },
+  { km = 11.368, kind = "station", label = "Afragola Zona Commerciale", pos = [40.93304, 14.35255] },
+  { km = 13.724, kind = "station", label = "Napoli Afragola", pos = [40.93182, 14.33157], uic = "8309988" },
+  { km = 15.901, kind = "stop", label = "Casalnuovo", pos = [40.91215, 14.32809] },
+  { km = 15.901, kind = "station", label = "Casalnuovo (RFI)", pos = [40.91215, 14.32807] },
+  { km = 20.782, kind = "station", label = "Botteghelle", pos = [40.87219, 14.3156] },
+  { km = 22.703, kind = "station", label = "Poggioreale", pos = [40.86653, 14.29319] },
+  { km = 23.538, kind = "halt", label = "Traccia", uic = "8309122", pos = [40.85833, 14.29738] },
+  { km = 24.39, kind = "station", label = "Napoli Gianturco", uic = "8309110", pos = [40.85389, 14.2878] },
+  { km = 25.439, kind = "station", label = "Napoli Centrale", pos = [40.85302, 14.27314], uic = "8309218" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 4.98, kmTo = 5.367, length = 387 },
+  { kind = "bridge", kmFrom = 6.011, kmTo = 6.592, length = 581 },
+  { kind = "bridge", kmFrom = 7.506, kmTo = 7.555, length = 49 },
+  { kind = "bridge", kmFrom = 8.03, kmTo = 9.03, length = 1000 },
+  { kind = "bridge", kmFrom = 10.072, kmTo = 11.955, length = 1883 },
+  { kind = "bridge", kmFrom = 12.19, kmTo = 12.213, length = 24 },
+  { kind = "bridge", kmFrom = 12.474, kmTo = 12.545, length = 71 },
+  { kind = "tunnel", kmFrom = 15.048, kmTo = 18.01, length = 2962 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gggyFqo_wAdM]`If@dw@xPnw@tNnNfFfZrR|F`C", v = 130 },
+  { line = "skayFyn}vAxF~@hI@bi@yErK]zKxA`IfDvHfGjE|FvS|b@fHdKvdAtz@`VpVjFrHtCjHlBlIp@dH~BxfB", v = 145 },
+  { line = "ykyxFmjtvAIbKaCj^aApJgBrIcF|M}RhX}AzCuAfFi@xGFdFnCpW~A`F`D|FlK|LnEbDxm@nVfEx@`^|B", v = 110 },
+  { line = "scwxFolmvAzP`AfM@|_@iFrGcCj\\wPtMwBlJB", tunnel = true, v = 110 },
+  { line = "mbsxFeknvAbGjAhGrCnDrCrEbG", tunnel = true, v = 120 },
+  { line = "{erxFmwmvAbJnMlJjGxoAp^", v = 120 },
+  { line = "o~nxF_alvAjJ~FzE`FtF~IdDvIvDtSdCp_@fA`JxKlh@xDpJrFnE|FdAb]cEhF?xFlBbE`E", v = 60 },
+  { line = "s}jxFyzfvAbMpYdCxK`Dto@iAnRd@fL", v = 30 },
+]
+posts = [[0, 41.00228, 14.42057], [1, 40.99345, 14.41891], [2, 40.98466, 14.41638], [3, 40.97614, 14.4128], [4, 40.96766, 14.41015], [5, 40.95874, 14.41074], [6, 40.95204, 14.40325], [7, 40.94518, 14.39574], [8, 40.93763, 14.38927], [9, 40.93202, 14.38039], [10, 40.9315, 14.36851], [11, 40.932, 14.35669], [12, 40.93681, 14.347], [13, 40.93666, 14.33619], [14, 40.92894, 14.3304], [15, 40.92021, 14.32797], [16, 40.91127, 14.3283], [17, 40.90289, 14.3324], [18, 40.8946, 14.32976], [19, 40.88682, 14.32437], [20, 40.87818, 14.32105], [21, 40.87228, 14.31264], [22, 40.86989, 14.30125], [23, 40.86359, 14.29526], [24, 40.85597, 14.29178], [25, 40.85366, 14.2805]]
+
+[[connections]]
+km = 0.894
+station = "Cancello"
+lines = [
+  { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", km = 0.905 },
+  { id = "ferrovia-salerno-cancello", name = "Ferrovia Salerno - Cancello", km = 34.391 },
+  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 279.535 },
+]
+
+[[connections]]
+km = 7.59
+station = "Acerra"
+lines = [
+  { id = "ferrovia-pomigliano-d-arco-acerra", name = "Ferrovia Pomigliano d'Arco – Acerra", km = 0.021 },
+]
+
+[[connections]]
+km = 13.724
+station = "Napoli Afragola"
+lines = [
+  { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", km = 209.985 },
+]
+
+[[connections]]
+km = 20.782
+station = "Botteghelle"
+lines = [
+  { id = "ferrovia-napoli-nola-baiano", name = "Ferrovia Napoli – Nola – Baiano", km = 5.416 },
+  { id = "ferrovia-napoli-salerno-alta-velocita", name = "Ferrovia Napoli-Salerno (alta velocità)", km = 5.402 },
+]
+
+[[connections]]
+km = 22.703
+station = "Poggioreale"
+lines = [
+  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", km = 2.942 },
+  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", km = 193.575 },
+]
+
+[[connections]]
+km = 24.39
+station = "Napoli Gianturco"
+lines = [
+  { id = "passante-ferroviario-di-napoli", ref = "129", name = "Passante Ferroviario di Napoli", km = 1.54 },
+]
+
+[[connections]]
+km = 25.439
+station = "Napoli Centrale"
+lines = [
+  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", km = 0.033 },
+  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", km = 196.485 },
+  { id = "passante-ferroviario-di-napoli", ref = "129", name = "Passante Ferroviario di Napoli", km = 2.787 },
+  { id = "ferrovia-napoli-nola-baiano", name = "Ferrovia Napoli – Nola – Baiano", km = 0.391 },
+  { id = "ferrovia-napoli-ottaviano-sarno", name = "Ferrovia Napoli – Ottaviano – Sarno", km = 0.373 },
+  { id = "ferrovia-napoli-salerno-alta-velocita", name = "Ferrovia Napoli-Salerno (alta velocità)", km = 0.033 },
+  { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", km = 25.433 },
+  { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", km = 0.033 },
+  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 304.08 },
+]

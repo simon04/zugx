@@ -1,0 +1,25 @@
+id = "ferrovia-modena-verona"
+name = "Ferrovia Modena - Verona"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.9
+length = 6.9
+speeds = [[0, 6.9, 140, 140]]
+curves = []
+points = [
+  { km = 2.607, kind = "station", label = "Soliera Modenese", pos = [44.72269, 10.90605] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 6.154, kmTo = 6.17, length = 17 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ckyoG{braAu}J`xA", v = 140 },
+]
+posts = [[0, 44.69954, 10.91134], [1, 44.70842, 10.90933], [2, 44.71729, 10.90725], [3, 44.72616, 10.90517], [4, 44.73503, 10.90307], [5, 44.74391, 10.90101], [6, 44.75278, 10.89894]]

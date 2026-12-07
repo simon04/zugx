@@ -1,0 +1,49 @@
+id = "ferrovia-carmagnola-bra"
+name = "Ferrovia Carmagnola-Bra"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Carmagnola"
+to = "Bra"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 20.591
+length = 20.591
+speeds = [[0, 0.298, "", ""], [0.298, 16.333, 135, 135], [16.333, 18.961, 120, 135], [18.961, 20.591, 60, 60]]
+curves = [[0.1, 0.15, 1170], [1.3, 2.175, 980], [4.35, 4.425, 2330], [4.575, 4.625, 2450], [4.75, 4.825, 2510], [7.925, 8, 2500], [8.075, 8.4, 1300], [8.525, 8.625, 1480], [8.75, 8.9, 1160], [8.95, 9.25, 1240], [10.125, 10.175, 2220], [10.25, 10.35, 1960], [17.725, 17.775, 2200], [18.15, 18.225, 1800], [19.6, 20.15, 420], [20.325, 20.475, 720]]
+points = [
+  { km = 0.299, kind = "station", label = "Carmagnola", pos = [44.84705, 7.72781] },
+  { km = 10.086, kind = "station", label = "Sommariva del Bosco", pos = [44.77021, 7.77771] },
+  { km = 12.981, kind = "station", label = "Sanfré", pos = [44.74805, 7.79693] },
+  { km = 16.333, kind = "stop", label = "Bandito", pos = [44.72208, 7.81945] },
+  { km = 20.591, kind = "station", label = "Bra", pos = [44.69367, 7.84863] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 6.688, kmTo = 6.72, length = 32 },
+  { kind = "bridge", kmFrom = 10.877, kmTo = 10.887, length = 10 },
+  { kind = "bridge", kmFrom = 13.394, kmTo = 13.406, length = 12 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "euvpGgpdn@jOrC" },
+  { line = "ydvpGskdn@v}@fTzGCtGeApK{EpDqCfFgGfyA{hBdR}Qt_CafBnb@}Y`KoDnJwAdMo@~I{BdG{Chx@ul@v_JusHlUgO`g@eU", v = 135 },
+  { line = "_xyoGofyn@~a@eR~CqBzBuCdCeHf@qDOa[p@yN", v = 60 },
+]
+posts = [[0, 44.84963, 7.72884], [1, 44.84088, 7.72591], [2, 44.83216, 7.72616], [3, 44.82513, 7.73404], [4, 44.81822, 7.74215], [5, 44.81093, 7.74952], [6, 44.80313, 7.75583], [7, 44.79529, 7.76205], [8, 44.78744, 7.76824], [9, 44.77875, 7.77109], [10, 44.77086, 7.77709], [11, 44.76313, 7.78357], [12, 44.75549, 7.79025], [13, 44.74785, 7.79693], [14, 44.74022, 7.80362], [15, 44.73258, 7.8103], [16, 44.72494, 7.81699], [17, 44.7173, 7.82367], [18, 44.70959, 7.83018], [19, 44.70128, 7.83497], [20, 44.69379, 7.84115]]
+
+[[connections]]
+km = 0.299
+station = "Carmagnola"
+lines = [
+  { id = "ferrovia-torino-savona", name = "Ferrovia Torino-Savona", km = 23.492 },
+]
+
+[[connections]]
+km = 20.591
+station = "Bra"
+lines = [
+  { id = "ferrovia-asti-genova", name = "Ferrovia Asti-Genova", km = 44.995 },
+]

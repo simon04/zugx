@@ -1,0 +1,47 @@
+id = "cintura-nord-di-roma"
+name = "Cintura Nord di Roma"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Valle Aurelia"
+to = "Vigna Clara"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 7.425
+length = 7.425
+speeds = [[0, 5.422, 90, 90], [5.422, 7.425, 60, 60]]
+curves = [[1.3, 1.55, 1050], [3.95, 4.675, 980], [4.825, 5.075, 1180], [5.15, 5.3, 1420], [5.7, 5.875, 1180], [6.1, 6.175, 1610], [6.225, 6.325, 990], [6.375, 6.425, 2540], [6.475, 6.925, 510], [6.975, 7.15, 490], [7.225, 7.325, 1000]]
+points = [
+  { km = 0.387, kind = "station", label = "Vigna Clara", pos = [41.94935, 12.47142] },
+  { km = 7.425, kind = "station", label = "Valle Aurelia", uic = "8308332", pos = [41.9029, 12.44137] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.239, kmTo = 0.366, length = 127 },
+  { kind = "tunnel", kmFrom = 0.407, kmTo = 4.842, length = 4435, name = "Galleria Cassia Monte Mario" },
+  { kind = "bridge", kmFrom = 6.431, kmTo = 6.458, length = 26 },
+  { kind = "bridge", kmFrom = 6.702, kmTo = 7.014, length = 311 },
+  { kind = "tunnel", kmFrom = 7.059, kmTo = 7.399, length = 340 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{n`_GqtckAfDtO", v = 90 },
+  { line = "si`_G{cckAvAxG", tunnel = true, v = 90 },
+  { line = "{f`_Ga{bkAZzA", v = 90 },
+  { line = "_f`_GexbkAjSf~@dCpI|M|W|k@heAr]ls@hEfH`HtGlDvApEr@tLt@", tunnel = true, v = 90 },
+  { line = "{i{~Fub{jAl_@mA", v = 90 },
+  { line = "miz~Fce{jA`U]`i@_KbEcCxBeC~FeP", v = 60 },
+  { line = "kww~Fqk|jAzHuIjCgE", tunnel = true, v = 60 },
+  { line = "ciw~Fo||jA^k@", v = 60 },
+]
+posts = [[0, 41.9507, 12.47577], [1, 41.94715, 12.46466], [2, 41.94238, 12.45453], [3, 41.93651, 12.44537], [4, 41.93093, 12.43589], [5, 41.92288, 12.43196], [6, 41.91395, 12.43295], [7, 41.90629, 12.4379]]
+
+[[connections]]
+km = 7.425
+station = "Valle Aurelia"
+lines = [
+  { id = "ferrovia-roma-capranica-viterbo", name = "Ferrovia Roma-Capranica-Viterbo", km = 4.801 },
+  { id = "roma-capranica-viterbo", name = "Roma-Capranica-Viterbo", km = 6.566 },
+]

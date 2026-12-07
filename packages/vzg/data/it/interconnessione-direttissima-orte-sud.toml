@@ -1,0 +1,24 @@
+id = "interconnessione-direttissima-orte-sud"
+name = "Interconnessione Direttissima Orte Sud"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.773
+length = 2.773
+speeds = [[0, 2.773, 100, 100]]
+curves = [[0.225, 0.65, 830], [1.2, 2.025, 630], [2.125, 2.625, 1940]]
+points = []
+structures = [
+  { kind = "tunnel", kmFrom = 0.269, kmTo = 2.773, length = 2504 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "oq}aGebwjAvMqC", v = 100 },
+  { line = "wb}aGwfwjAdIWdFn@`g@rNbHd@jFo@hEuB`DuCtQ}]|OuR", tunnel = true, v = 100 },
+]
+posts = [[0, 42.42728, 12.41139], [1, 42.41852, 12.41057], [2, 42.41038, 12.41226]]

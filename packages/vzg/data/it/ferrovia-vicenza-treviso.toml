@@ -1,0 +1,143 @@
+id = "ferrovia-vicenza-treviso"
+ref = "55"
+name = "Ferrovia Vicenza - Treviso"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743697"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.476
+kmTo = 60.061
+length = 59.476
+speeds = [[0.476, 1.446, 60, 60], [1.446, 4, 90, 90], [4, 9, 110, 110], [9, 14, 140, 110], [14, 19, 140, 140], [19, 22, 90, 90], [22, 25, 60, 60], [25, 27, 150, 120], [27, 34, 150, 140], [34, 36, 110, 110], [36, 48, 150, 150], [48, 50, 110, 110], [50, 58.131, 140, 140], [58.131, 60.061, 90, 90]]
+curves = [[0.777, 0.952, 1460], [1.479, 2.459, 800], [3.014, 3.644, 680], [6.688, 6.865, 2300], [7.684, 7.858, 1180], [8.237, 8.441, 980], [8.518, 8.799, 1000], [19.908, 20.245, 670], [21.308, 21.508, 1960], [22.727, 23.289, 420], [23.999, 24.561, 400], [30.02, 30.095, 2500], [34.405, 34.53, 2350], [36.36, 36.435, 2540], [44.929, 45.004, 2520], [48.379, 48.705, 1190], [58.46, 58.786, 580], [58.936, 59.361, 530]]
+points = [
+  { km = 0.7, kind = "signal", signal = "main,speed_limit", dir = -1 },
+  { km = 1.167, kind = "signal", signal = "main,route,speed_limit", dir = 1 },
+  { km = 2.166, kind = "signal", signal = "combined,speed_limit", dir = -1 },
+  { km = 2.332, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 2.507, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+  { km = 2.748, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+  { km = 3.615, kind = "signal", signal = "distant", dir = -1 },
+  { km = 6.115, kind = "signal", signal = "distant", dir = 1 },
+  { km = 7.327, kind = "signal", label = "13", signal = "main", dir = 1 },
+  { km = 7.851, kind = "signal", label = "13d", signal = "main", dir = -1 },
+  { km = 9.082, kind = "signal", signal = "distant", dir = -1 },
+  { km = 10.675, kind = "signal", signal = "distant", dir = 1 },
+  { km = 11.875, kind = "signal", signal = "main", dir = 1 },
+  { km = 12.886, kind = "signal", label = "15d", signal = "main", dir = -1 },
+  { km = 13.196, kind = "station", label = "San Pietro in Gu", pos = [45.6052, 11.67306] },
+  { km = 13.372, kind = "signal", label = "15", signal = "main", dir = 1 },
+  { km = 14.091, kind = "signal", signal = "main", dir = -1 },
+  { km = 15.296, kind = "signal", signal = "distant", dir = -1 },
+  { km = 16.917, kind = "stop", label = "Carmignano di Brenta", pos = [45.6215, 11.71482] },
+  { km = 18.68, kind = "signal", signal = "distant", dir = 1 },
+  { km = 19.935, kind = "stop", label = "Fontaniva", pos = [45.63484, 11.74889] },
+  { km = 20.078, kind = "signal", label = "PL", signal = "main", dir = 1 },
+  { km = 22.025, kind = "signal", signal = "main", dir = 1 },
+  { km = 23.432, kind = "signal", label = "5;17d", signal = "main,route", dir = -1 },
+  { km = 23.677, kind = "station", label = "Cittadella", pos = [45.64392, 11.78956] },
+  { km = 23.826, kind = "signal", label = "5;17", signal = "main,route", dir = 1 },
+  { km = 24.864, kind = "signal", signal = "main", dir = -1 },
+  { km = 26.074, kind = "signal", signal = "distant", dir = -1 },
+  { km = 27.115, kind = "stop", label = "Galliera Veneta - Tombolo", pos = [45.65296, 11.82807] },
+  { km = 27.369, kind = "signal", signal = "distant", dir = 1 },
+  { km = 28.571, kind = "signal", label = "19", signal = "main", dir = 1 },
+  { km = 29.342, kind = "signal", label = "19d", signal = "main", dir = -1 },
+  { km = 29.434, kind = "stop", label = "San Martino di Lupari", pos = [45.65581, 11.85735] },
+  { km = 30.555, kind = "signal", signal = "distant", dir = -1 },
+  { km = 32.81, kind = "signal", signal = "distant", dir = 1, measured = true },
+  { km = 34.009, kind = "signal", signal = "main", dir = 1 },
+  { km = 34.932, kind = "signal", signal = "shunting", dir = 1 },
+  { km = 35.45, kind = "signal", label = "6;11;21d", signal = "main,route", dir = -1 },
+  { km = 35.452, kind = "signal", signal = "shunting", dir = -1 },
+  { km = 35.529, kind = "station", label = "Castelfranco Veneto", pos = [45.66666, 11.93403] },
+  { km = 35.657, kind = "signal", signal = "departure", dir = 1 },
+  { km = 35.746, kind = "signal", label = "5;6;21", signal = "main,route", dir = 1 },
+  { km = 35.792, kind = "signal", signal = "shunting", dir = 1 },
+  { km = 35.933, kind = "signal", signal = "shunting", dir = -1 },
+  { km = 36.082, kind = "signal", signal = "shunting", dir = 1 },
+  { km = 36.195, kind = "signal", signal = "shunting", dir = -1 },
+  { km = 37.959, kind = "signal", signal = "main", dir = -1 },
+  { km = 39.406, kind = "signal", signal = "distant", dir = -1 },
+  { km = 40.327, kind = "signal", signal = "distant", dir = 1 },
+  { km = 41.525, kind = "signal", label = "23", signal = "main", dir = 1 },
+  { km = 41.807, kind = "stop", label = "Stazine ferroviaria RFI Albaredo", pos = [45.67023, 12.01443] },
+  { km = 41.807, kind = "halt", label = "Albaredo", pos = [45.67026, 12.01443] },
+  { km = 41.98, kind = "signal", label = "23d", signal = "main", dir = -1 },
+  { km = 43.181, kind = "signal", signal = "distant", dir = -1 },
+  { km = 46.523, kind = "signal", signal = "distant", dir = 1 },
+  { km = 47.725, kind = "signal", signal = "main", dir = 1 },
+  { km = 48.43, kind = "signal", label = "25d", signal = "main", dir = -1 },
+  { km = 48.724, kind = "station", label = "Istrana", pos = [45.67662, 12.10282] },
+  { km = 48.96, kind = "signal", label = "25", signal = "main", dir = 1 },
+  { km = 49.661, kind = "signal", signal = "main", dir = -1 },
+  { km = 50.862, kind = "signal", signal = "distant", dir = -1 },
+  { km = 51.737, kind = "signal", signal = "distant", dir = 1 },
+  { km = 53.01, kind = "signal", label = "27", signal = "main", dir = 1 },
+  { km = 53.386, kind = "stop", label = "Paese", pos = [45.66924, 12.16167] },
+  { km = 53.674, kind = "signal", label = "27d", signal = "main", dir = -1 },
+  { km = 54.873, kind = "signal", signal = "distant", dir = -1 },
+  { km = 56.124, kind = "signal", signal = "distant", dir = 1 },
+  { km = 57.329, kind = "signal", signal = "main", dir = 1 },
+  { km = 58.07, kind = "signal", label = "29d", signal = "main", dir = -1 },
+  { km = 58.54, kind = "signal", signal = "main", dir = 1 },
+  { km = 59.81, kind = "signal", signal = "shunting", dir = -1 },
+  { km = 59.851, kind = "signal", signal = "main,route,speed_limit", dir = -1 },
+  { km = 60.061, kind = "station", label = "Treviso Centrale", pos = [45.66006, 12.24522] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.487, kmTo = 0.987, length = 500 },
+  { kind = "bridge", kmFrom = 1.112, kmTo = 1.145, length = 33 },
+  { kind = "bridge", kmFrom = 1.235, kmTo = 1.315, length = 80 },
+  { kind = "bridge", kmFrom = 7.82, kmTo = 7.844, length = 25 },
+  { kind = "bridge", kmFrom = 8.108, kmTo = 8.21, length = 100 },
+  { kind = "bridge", kmFrom = 18.686, kmTo = 19.021, length = 342 },
+  { kind = "bridge", kmFrom = 34.597, kmTo = 34.619, length = 22 },
+  { kind = "bridge", kmFrom = 36.307, kmTo = 36.321, length = 14 },
+  { kind = "bridge", kmFrom = 44.752, kmTo = 44.766, length = 13 },
+  { kind = "bridge", kmFrom = 53.504, kmTo = 53.517, length = 13 },
+  { kind = "bridge", kmFrom = 59.204, kmTo = 59.234, length = 30 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "w|tuGssviATnx@Q|GaCfLyK|SaBfFo@lF{Ap\\", v = 90 },
+  { line = "}tuuGwbriAs^taJac@v`H", v = 140 },
+  { line = "sxwuGi~}hAwLjmBFjOdBv^", v = 110 },
+  { line = "}bxuGy_yhApWbqFvT`uLxF~nFbBhf@", v = 150 },
+  { line = "uivuGi`{gAdIzsBbExh@", v = 110 },
+  { line = "kyuuGsavgAxn@juHv`@lcIzD`jA", v = 150 },
+  { line = "}asuGw{_gAxBdk@`BhH`CjErGhEzl@|H|DfCxCrEpAzDx@zFvEt{@", v = 60 },
+  { line = "sjpuGizzfAdD|q@~@rcBtA|IpYjbA", v = 90 },
+  { line = "efouGmtsfA|qGv}T", v = 140 },
+  { line = "gsfuGuu}eAzGnTrLbTbOrb@rg@~`AvuAzpD", v = 110 },
+  { line = "gmauGqsseAbN`]dErFtEfDbIvB~f@xBjHbCdHpEfDzCtEjItA|Gh@zH", v = 90 },
+  { line = "s|}tGitpeAfCdc@", v = 60 },
+  { line = "kx}tGcpoeAb@tMCjX", tunnel = true, v = 60 },
+  { line = "kw}tGahneA?X", v = 60 },
+]
+posts = [[60, 45.65979, 12.24444], [59, 45.66072, 12.23193], [58, 45.66384, 12.22038], [57, 45.66501, 12.20763], [56, 45.66614, 12.19486], [55, 45.66725, 12.1821], [54, 45.66837, 12.16946], [53, 45.66975, 12.15675], [52, 45.6713, 12.14431], [51, 45.6729, 12.13162], [50, 45.6745, 12.11893], [49, 45.67609, 12.10629], [48, 45.67615, 12.09357], [47, 45.67489, 12.08076], [46, 45.67355, 12.06802], [45, 45.67226, 12.05536], [44, 45.6716, 12.0426], [43, 45.67096, 12.02974], [42, 45.67036, 12.0169], [41, 45.66969, 12.0041], [40, 45.66905, 11.99131], [39, 45.66853, 11.97848], [38, 45.6681, 11.96565], [37, 45.66769, 11.95285], [36, 45.66699, 11.94005], [35, 45.6659, 11.92734], [34, 45.66438, 11.91466], [33, 45.66244, 11.9021], [32, 45.66051, 11.88959], [31, 45.65857, 11.87705], [30, 45.65668, 11.86453], [29, 45.65536, 11.85181], [28, 45.65404, 11.83912], [27, 45.65272, 11.82642], [26, 45.6514, 11.81372], [25, 45.65039, 11.80108], [24, 45.64673, 11.79036], [23, 45.63831, 11.78734], [22, 45.63642, 11.77525], [21, 45.6355, 11.76246], [20, 45.63498, 11.74969], [19, 45.63059, 11.73847], [18, 45.62613, 11.727], [17, 45.62175, 11.71581], [16, 45.61737, 11.70458], [15, 45.61299, 11.6934], [14, 45.60862, 11.68222], [13, 45.60422, 11.67096], [12, 45.59984, 11.6598], [11, 45.59545, 11.6486], [10, 45.59105, 11.63739], [9, 45.5866, 11.62603], [8, 45.58151, 11.61587], [7, 45.57569, 11.60596], [6, 45.57039, 11.59571], [5, 45.56524, 11.58515], [4, 45.56004, 11.57449], [3, 45.55338, 11.56696], [2, 45.54471, 11.5648], [1, 45.54136, 11.55362]]
+
+[[connections]]
+km = 13.196
+station = "San Pietro in Gu"
+lines = [
+  { id = "ferrovia-primolano-venezia-santa-lucia", ref = "56", name = "Ferrovia Primolano - Venezia Santa Lucia", km = 90.192 },
+]
+
+[[connections]]
+km = 35.529
+station = "Castelfranco Veneto"
+lines = [
+  { id = "ferrovia-primolano-venezia-santa-lucia", ref = "56", name = "Ferrovia Primolano - Venezia Santa Lucia", km = 32.009 },
+]
+
+[[connections]]
+km = 60.061
+station = "Treviso Centrale"
+lines = [
+  { id = "ferrovia-venezia-santa-lucia-sacile", name = "Ferrovia Venezia Santa Lucia - Sacile", km = 20.9 },
+]

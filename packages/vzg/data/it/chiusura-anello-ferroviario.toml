@@ -1,0 +1,28 @@
+id = "chiusura-anello-ferroviario"
+name = "Chiusura Anello Ferroviario"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.639
+length = 1.639
+speeds = [[0, 1.639, 60, 60]]
+curves = [[0.1, 0.175, 1520], [0.65, 1.025, 210], [1.125, 1.25, 1790]]
+points = [
+  { km = 0.053, kind = "station", label = "Palermo Politeama", pos = [38.12403, 13.35504] },
+  { km = 1.011, kind = "station", label = "Palermo Porto", pos = [38.12906, 13.36192] },
+  { km = 1.639, kind = "station", label = "Palermo Giachery", uic = "8312138", pos = [38.13531, 13.35807] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 1.446, length = 1446, name = "Galleria Crispi-Amari" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "i`ugFaiopAiCuGoMcc@aBwBkCg@iBN_YjO", tunnel = true, v = 60 },
+  { line = "{wvgF_jppAyH|D", v = 60 },
+]
+posts = [[0, 38.12373, 13.35457], [1, 38.12903, 13.36209]]

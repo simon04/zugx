@@ -1,0 +1,39 @@
+id = "ferrovia-villamassargia-carbonia"
+ref = "163"
+name = "Ferrovia Villamassargia – Carbonia"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q803400"
+from = "Villamassargia-Domusnovas"
+to = "Carbonia Serbariu"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.543
+length = 4.543
+speeds = [[0, 4.543, 140, 140]]
+curves = [[0.725, 1.825, 1320], [1.925, 2, 2110], [3.75, 4, 1910], [4.1, 4.2, 1610]]
+points = [
+  { km = 0.248, kind = "signal", signal = "main", dir = -1 },
+  { km = 0.309, kind = "station", label = "Villamassargia-Domusnovas", pos = [39.29476, 8.64237], uic = "8312952" },
+  { km = 0.641, kind = "signal", signal = "main", dir = 1 },
+  { km = 1.11, kind = "signal", signal = "main", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.716, kmTo = 0.741, length = 26 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "esynFetws@_Jd_ALnTpCjUhE|NhEtI|cAzcB|IfSjIlX", v = 140 },
+]
+posts = [[0, 39.29411, 8.64595], [1, 39.29591, 8.63459], [2, 39.29277, 8.624], [3, 39.28685, 8.61526], [4, 39.28099, 8.60645]]
+
+[[connections]]
+km = 0.309
+station = "Villamassargia-Domusnovas"
+lines = [
+  { id = "ferrovia-decimomannu-iglesias", ref = "163", name = "Ferrovia Decimomannu – Iglesias", km = 28.5 },
+]

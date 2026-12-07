@@ -1,0 +1,120 @@
+id = "ferrovia-treviso-portogruaro"
+name = "Ferrovia Treviso-Portogruaro"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743667"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 1.186
+kmTo = 52.423
+length = 51.124
+speeds = [[1.186, 2, 55, 55], [2, 4, 125, 115], [4, 16, 125, 125], [16, 18, 85, 85], [18, 23.732, 125, 125], [23.732, 26.126, 80, 80], [26.126, 48, 125, 125], [48, 50, 115, 125], [50, 52.423, 60, 60]]
+curves = [[1.31, 1.685, 310], [11.126, 11.274, 1730], [14.445, 14.599, 1760], [16.305, 16.576, 960], [16.748, 16.945, 870], [17.196, 17.449, 520], [18.254, 18.428, 1740], [19.103, 19.279, 2110], [24.578, 25.232, 600], [29.493, 29.999, 1570], [32.103, 32.205, 2000], [35.914, 36.187, 1220], [37.671, 38.222, 1180], [38.729, 39.205, 1240], [50.248, 50.372, 2900], [50.496, 50.545, 2870], [50.644, 50.719, 2920], [50.843, 50.917, 2520], [51.344, 51.419, 2330]]
+points = [
+  { km = 2.076, kind = "signal", signal = "distant", dir = -1 },
+  { km = 7.171, kind = "stop", label = "Olmi - Spercenigo", pos = [45.67784, 12.32966] },
+  { km = 9.204, kind = "signal", signal = "distant", dir = 1 },
+  { km = 10.405, kind = "signal", signal = "main", dir = 1 },
+  { km = 10.907, kind = "signal", label = "2", signal = "main", dir = -1 },
+  { km = 11.012, kind = "station", label = "San Biagio di Callalta", pos = [45.68661, 12.37746] },
+  { km = 11.16, kind = "signal", signal = "departure", dir = 1 },
+  { km = 11.38, kind = "signal", label = "2", signal = "main", dir = 1 },
+  { km = 11.898, kind = "signal", signal = "main", dir = -1 },
+  { km = 13.099, kind = "signal", signal = "distant", dir = -1 },
+  { km = 16.261, kind = "stop", label = "Fagarè", pos = [45.70585, 12.439] },
+  { km = 16.781, kind = "signal", signal = "distant", dir = 1 },
+  { km = 18.191, kind = "signal", signal = "main", dir = 1 },
+  { km = 18.687, kind = "signal", label = "3", signal = "main", dir = -1 },
+  { km = 18.722, kind = "station", label = "Ponte di Piave", pos = [45.71929, 12.46059] },
+  { km = 18.871, kind = "signal", signal = "departure", dir = 1 },
+  { km = 19.278, kind = "signal", label = "3", signal = "main", dir = 1 },
+  { km = 19.775, kind = "signal", signal = "main", dir = -1 },
+  { km = 20.975, kind = "signal", signal = "distant", dir = -1 },
+  { km = 23.463, kind = "signal", signal = "distant", dir = 1 },
+  { km = 24.661, kind = "signal", signal = "main", dir = 1 },
+  { km = 25.405, kind = "signal", label = "4", signal = "main", dir = -1 },
+  { km = 25.492, kind = "station", label = "Oderzo", pos = [45.77502, 12.491] },
+  { km = 25.678, kind = "signal", signal = "departure", dir = 1 },
+  { km = 25.973, kind = "signal", label = "4", signal = "main", dir = 1 },
+  { km = 26.61, kind = "signal", signal = "main", dir = -1 },
+  { km = 27.964, kind = "signal", signal = "distant", dir = -1 },
+  { km = 30.551, kind = "stop", label = "Gorgo al Monticano", pos = [45.78445, 12.55443] },
+  { km = 32.342, kind = "signal", signal = "distant", dir = 1 },
+  { km = 33.552, kind = "signal", signal = "main", dir = 1 },
+  { km = 34.157, kind = "signal", label = "5", signal = "main", dir = -1 },
+  { km = 34.55, kind = "signal", signal = "departure", dir = -1 },
+  { km = 34.681, kind = "station", label = "Motta di Livenza", pos = [45.7789, 12.60758] },
+  { km = 34.765, kind = "signal", label = "5", signal = "main", dir = 1 },
+  { km = 35.367, kind = "signal", signal = "main", dir = -1 },
+  { km = 36.571, kind = "signal", signal = "distant", dir = -1 },
+  { km = 40.438, kind = "stop", label = "Annone Veneto", pos = [45.7749, 12.68014] },
+  { km = 41.524, kind = "signal", signal = "distant", dir = 1 },
+  { km = 42.723, kind = "signal", signal = "main", dir = 1 },
+  { km = 43.232, kind = "signal", label = "6", signal = "main", dir = -1 },
+  { km = 43.712, kind = "signal", label = "6", signal = "main", dir = 1 },
+  { km = 44.204, kind = "signal", signal = "main", dir = -1 },
+  { km = 45.408, kind = "signal", signal = "distant", dir = -1 },
+  { km = 49.889, kind = "signal", signal = "distant", dir = 1 },
+  { km = 51.08, kind = "signal", signal = "main", dir = 1 },
+  { km = 51.906, kind = "signal", label = "7;24", signal = "main", dir = -1 },
+  { km = 52.423, kind = "station", label = "Portogruaro - Caorle", pos = [45.78122, 12.83222] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.186, kmTo = 1.215, length = 29 },
+  { kind = "bridge", kmFrom = 1.326, kmTo = 1.34, length = 14 },
+  { kind = "bridge", kmFrom = 1.819, kmTo = 1.832, length = 13 },
+  { kind = "bridge", kmFrom = 2.128, kmTo = 2.142, length = 13 },
+  { kind = "bridge", kmFrom = 2.753, kmTo = 2.77, length = 16 },
+  { kind = "bridge", kmFrom = 3.503, kmTo = 3.513, length = 10 },
+  { kind = "bridge", kmFrom = 4.164, kmTo = 4.181, length = 17 },
+  { kind = "bridge", kmFrom = 6.185, kmTo = 6.198, length = 13 },
+  { kind = "bridge", kmFrom = 8.123, kmTo = 8.137, length = 14 },
+  { kind = "bridge", kmFrom = 9.751, kmTo = 9.77, length = 19 },
+  { kind = "bridge", kmFrom = 11.421, kmTo = 11.434, length = 13 },
+  { kind = "bridge", kmFrom = 11.572, kmTo = 11.585, length = 14 },
+  { kind = "bridge", kmFrom = 15.45, kmTo = 15.463, length = 13 },
+  { kind = "bridge", kmFrom = 16.301, kmTo = 16.314, length = 14 },
+  { kind = "bridge", kmFrom = 17.424, kmTo = 17.701, length = 275 },
+  { kind = "bridge", kmFrom = 18.308, kmTo = 18.328, length = 21 },
+  { kind = "bridge", kmFrom = 19.076, kmTo = 19.094, length = 18 },
+  { kind = "bridge", kmFrom = 20.244, kmTo = 20.259, length = 15 },
+  { kind = "bridge", kmFrom = 23.44, kmTo = 23.463, length = 23 },
+  { kind = "bridge", kmFrom = 26.221, kmTo = 26.238, length = 17 },
+  { kind = "bridge", kmFrom = 30.272, kmTo = 30.331, length = 59 },
+  { kind = "bridge", kmFrom = 30.401, kmTo = 30.418, length = 17 },
+  { kind = "bridge", kmFrom = 34.937, kmTo = 35, length = 62 },
+  { kind = "bridge", kmFrom = 35.178, kmTo = 35.192, length = 14 },
+  { kind = "bridge", kmFrom = 35.732, kmTo = 35.844, length = 111 },
+  { kind = "bridge", kmFrom = 35.946, kmTo = 35.962, length = 15 },
+  { kind = "bridge", kmFrom = 37.102, kmTo = 37.15, length = 48 },
+  { kind = "bridge", kmFrom = 39.132, kmTo = 39.158, length = 26 },
+  { kind = "bridge", kmFrom = 39.865, kmTo = 39.889, length = 24 },
+  { kind = "bridge", kmFrom = 44.052, kmTo = 44.072, length = 20 },
+  { kind = "bridge", kmFrom = 44.465, kmTo = 44.48, length = 16 },
+  { kind = "bridge", kmFrom = 46.592, kmTo = 46.609, length = 17 },
+  { kind = "bridge", kmFrom = 48.706, kmTo = 48.724, length = 18 },
+  { kind = "bridge", kmFrom = 50.395, kmTo = 50.418, length = 23 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "sslvGsdimAb[ldAvGh[bDrVtAjQz@xSPpR", v = 60 },
+  { line = "odkvGopcmAeGfiZ}AlUeMnq@iBvSGbPvF|yBAxLsd@bmH_JjtDV`O|@hMvp@zeG", v = 125 },
+  { line = "{ukvG}ehkAvLhgAfBzH|CzGbExExEnCto@bS", v = 80 },
+  { line = "ibivGmkdkAlsF`dB~h@jX|QlO", v = 125 },
+  { line = "}p_vGq|_kAzZ|XxCzEbIz]rDnb@~Ij\\", v = 85 },
+  { line = "ou}uG_|{jAtg@|gB|cA|tFdaAtdJlNrfB", v = 125 },
+  { line = "gvwuGyobjALvA", tunnel = true, v = 125 },
+  { line = "yuwuGambjAjd@~{F", v = 125 },
+  { line = "mpvuGapziAnC|\\bAvEpDfFdJxB", v = 55 },
+]
+posts = [[52, 45.77928, 12.82693], [51, 45.77521, 12.81555], [50, 45.77368, 12.8028], [49, 45.77381, 12.7899], [48, 45.77393, 12.77687], [47, 45.77405, 12.76416], [46, 45.77418, 12.75137], [45, 45.77429, 12.73855], [44, 45.77441, 12.72569], [43, 45.77453, 12.71284], [42, 45.77465, 12.69997], [41, 45.77476, 12.68706], [40, 45.77487, 12.67424], [39, 45.77514, 12.66121], [38, 45.77811, 12.64927], [37, 45.77775, 12.63635], [36, 45.77707, 12.62331], [35, 45.77863, 12.61072], [34, 45.7802, 12.59819], [33, 45.78179, 12.58549], [32, 45.78323, 12.57301], [31, 45.78402, 12.5602], [30, 45.78482, 12.54735], [29, 45.78324, 12.53486], [28, 45.78088, 12.52239], [27, 45.77853, 12.50994], [26, 45.77616, 12.49745], [25, 45.77352, 12.4854], [24, 45.76542, 12.48039], [23, 45.75672, 12.4768], [22, 45.74802, 12.47321], [21, 45.73947, 12.46968], [20, 45.73081, 12.4661], [19, 45.72229, 12.46228], [18, 45.71423, 12.45657], [17, 45.70791, 12.44812], [16, 45.70472, 12.436], [15, 45.70033, 12.42477], [14, 45.69657, 12.41342], [13, 45.69321, 12.40143], [12, 45.68985, 12.38947], [11, 45.68667, 12.37727], [10, 45.68434, 12.36462], [9, 45.68205, 12.35222], [8, 45.67976, 12.33982], [7, 45.67749, 12.3275], [6, 45.67543, 12.31496], [5, 45.67357, 12.30235], [4, 45.67174, 12.28998], [3, 45.6699, 12.27751], [2, 45.66807, 12.26513]]
+
+[[connections]]
+km = 52.423
+station = "Portogruaro - Caorle"
+lines = [
+  { id = "casarsa-portogruaro-c", ref = "66", name = "Casarsa - Portogruaro C.", km = -0.022 },
+]

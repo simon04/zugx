@@ -1,0 +1,57 @@
+id = "ferrovia-bassano-camposampiero"
+ref = "55"
+name = "Ferrovia Bassano - Camposampiero"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 16
+kmTo = 29
+length = 12.991
+speeds = [[16, 17, 70, 130], [17, 27, 130, 130], [27, 29, 80, 80]]
+curves = [[27.989, 28.76, 540]]
+points = [
+  { km = 16.734, kind = "signal", signal = "distant", dir = -1 },
+  { km = 17.746, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 18.937, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 20.267, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 21.332, kind = "stop", label = "Villa del Conte", pos = [45.6078, 11.85263] },
+  { km = 21.464, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 22.742, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 23.132, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 23.941, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 24.333, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 24.594, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 24.966, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 25.793, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 26.152, kind = "stop", label = "Fratte Centro", pos = [45.58576, 11.90663] },
+  { km = 26.164, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 26.884, kind = "signal", signal = "distant", dir = 1 },
+  { km = 28.079, kind = "signal", signal = "main", dir = 1 },
+  { km = 28.863, kind = "signal", label = "4;14", signal = "main,route", dir = -1 },
+  { km = 29, kind = "station", label = "Camposampiero", pos = [45.56889, 11.92859] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 17.971, kmTo = 18, length = 29 },
+  { kind = "bridge", kmFrom = 21.957, kmTo = 21.969, length = 12 },
+  { kind = "bridge", kmFrom = 25.669, kmTo = 25.685, length = 16 },
+  { kind = "bridge", kmFrom = 26.924, kmTo = 26.936, length = 13 },
+  { kind = "bridge", kmFrom = 28.296, kmTo = 28.315, length = 20 },
+  { kind = "bridge", kmFrom = 28.62, kmTo = 28.631, length = 12 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "msouGoo~fAnxE{{N|_B{yF", v = 130 },
+  { line = "_yeuGggvgAf[ahAlEoIxFsDjGk@xHz@hOdF", v = 80 },
+]
+posts = [[16, 45.63271, 11.794], [17, 45.628, 11.80501], [18, 45.62336, 11.81585], [19, 45.61864, 11.82691], [20, 45.61396, 11.83787], [21, 45.60927, 11.84884], [22, 45.6046, 11.85979], [23, 45.59991, 11.87073], [24, 45.59542, 11.88185], [25, 45.59108, 11.89309], [26, 45.58675, 11.90431], [27, 45.5824, 11.91556], [28, 45.57807, 11.92678], [29, 45.57008, 11.9286]]
+
+[[connections]]
+km = 29
+station = "Camposampiero"
+lines = [
+  { id = "ferrovia-primolano-venezia-santa-lucia", ref = "56", name = "Ferrovia Primolano - Venezia Santa Lucia", km = 32.758 },
+]

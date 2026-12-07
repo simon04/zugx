@@ -1,0 +1,33 @@
+id = "ferrovia-priverno-terracina"
+ref = "117"
+name = "Ferrovia Priverno – Terracina"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q1531226"
+from = "Priverno-Fossanova"
+to = "Terracina"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.787
+length = 0.787
+speeds = [[0, 0.787, 50, 50]]
+curves = [[0.1, 0.175, 930]]
+points = [
+  { km = 0.465, kind = "station", label = "Priverno-Fossanova", pos = [41.42184, 13.18634], uic = "8308604" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "opy{F{qmoA`BkIvOii@", v = 50 },
+]
+posts = [[0, 41.4236, 13.1819]]
+
+[[connections]]
+km = 0.465
+station = "Priverno-Fossanova"
+lines = [
+  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", km = 128.376 },
+]

@@ -1,0 +1,68 @@
+id = "ferrovia-lecce-otranto"
+ref = "5;6;7"
+name = "Ferrovia Lecce – Otranto"
+operator = "Ferrovie del Sud Est"
+gauge = "1435"
+wikidata = "Q3743458"
+from = "Lecce"
+to = "Otranto"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 46.773
+length = 46.773
+speeds = [[0, 46.773, 90, 90]]
+curves = [[0.15, 0.225, 1810], [0.3, 1.4, 850], [3.875, 4.75, 1510], [8.4, 9.2, 1030], [10.35, 10.875, 820], [11.575, 12.325, 1220], [13.225, 14, 1030], [28.225, 28.3, 1530], [28.375, 28.425, 1420], [28.7, 29.75, 710], [36.675, 37.75, 600], [39.25, 40.475, 1020], [43.625, 44, 1040], [45.275, 45.95, 1050]]
+points = [
+  { km = 0, kind = "station", label = "Lecce", uic = "8313555", pos = [40.34568, 18.16572] },
+  { km = 5.055, kind = "station", label = "San Cesario di Lecce", pos = [40.30409, 18.16661] },
+  { km = 9.187, kind = "halt", label = "San Donato di Lecce", pos = [40.26991, 18.18529] },
+  { km = 11.591, kind = "station", label = "Galugnano", pos = [40.25666, 18.2063] },
+  { km = 16.371, kind = "halt", label = "Sternatia", pos = [40.21824, 18.22537] },
+  { km = 18.282, kind = "station", label = "Otranto", pos = [40.14957, 18.48105], measured = true },
+  { km = 18.741, kind = "station", label = "Zollino", pos = [40.199, 18.23703] },
+  { km = 23.427, kind = "station", label = "Corigliano d'Otranto", pos = [40.16187, 18.26246] },
+  { km = 25.365, kind = "signal", signal = "stop", dir = -1 },
+  { km = 25.42, kind = "stop", label = "Melpignano", pos = [40.14785, 18.27708] },
+  { km = 25.489, kind = "signal", signal = "stop", dir = 1 },
+  { km = 28.539, kind = "station", label = "Maglie", pos = [40.12594, 18.30006] },
+  { km = 34.12, kind = "station", label = "Bagnolo del Salento", pos = [40.14609, 18.35444] },
+  { km = 36.042, kind = "halt", label = "Cannole", pos = [40.15594, 18.37297] },
+  { km = 40.848, kind = "halt", label = "Giurdignano", pos = [40.14062, 18.41408] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 15.654, kmTo = 15.669, length = 15 },
+  { kind = "tunnel", kmFrom = 21.621, kmTo = 21.738, length = 117 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}|fuFe_{mBdL}XvImLrJiGrD}@vFYjJdAdjCrr@`MrAfO[hIuAdIgCx|DgrAxL}HdFgGbE_Iv_@kvA`F_M~GeIxd@q[`MoFxMiBxF@vx@rFjKs@xHaChKgHfj@ql@nTyRl~A}fArQyJ~TuJxtAic@bToIxZ{Pvi@ab@", v = 90 },
+  { line = "ywetFesknBnDuC", tunnel = true, v = 90 },
+  { line = "iretF{wknB|oAqcAxrEo|EzViY~DmK`BmLEyNu@uGiBkHk}E{_LoDmJoAqHWqJt@qJlBsHtD_HbE}DdnA_t@zGsFpEiGjEaJrC}KxAoNEaS}SokFaC{Mic@wxA}AoIs@{H?kS|Fs}@", v = 90 },
+]
+posts = [[0, 40.34527, 18.16579], [1, 40.33893, 18.17366], [2, 40.33018, 18.17149], [3, 40.32153, 18.16827], [4, 40.31287, 18.16512], [5, 40.30407, 18.16659], [6, 40.29554, 18.17033], [7, 40.28702, 18.17408], [8, 40.27849, 18.17783], [9, 40.27078, 18.18342], [10, 40.26673, 18.19392], [11, 40.26126, 18.20286], [12, 40.25319, 18.20789], [13, 40.24424, 18.20712], [14, 40.23574, 18.20952], [15, 40.22872, 18.21688], [16, 40.22114, 18.22319], [17, 40.21333, 18.22905], [18, 40.20528, 18.23425], [19, 40.19676, 18.23801], [20, 40.18821, 18.24168], [21, 40.1802, 18.24697], [22, 40.17262, 18.25331], [23, 40.16504, 18.25964], [24, 40.15781, 18.26662], [25, 40.15079, 18.27398], [26, 40.14377, 18.28133], [27, 40.13675, 18.28869], [28, 40.12973, 18.29604], [29, 40.12312, 18.3039], [30, 40.12485, 18.31468], [31, 40.13, 18.32433], [32, 40.13515, 18.33397], [33, 40.1403, 18.34362], [34, 40.14544, 18.35327], [35, 40.15059, 18.36292], [36, 40.15573, 18.37257], [37, 40.16028, 18.38259], [38, 40.15518, 18.39112], [39, 40.14718, 18.3965], [40, 40.14075, 18.40422], [41, 40.14078, 18.41585], [42, 40.1418, 18.42754], [43, 40.14281, 18.43923], [44, 40.14444, 18.45072], [45, 40.14866, 18.46111], [46, 40.15068, 18.47224]]
+
+[[connections]]
+km = 0
+station = "Lecce"
+lines = [
+  { id = "ferrovia-martina-franca-lecce", ref = "2", name = "Ferrovia Martina Franca – Lecce", km = 101.376 },
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 797.731 },
+]
+
+[[connections]]
+km = 18.741
+station = "Zollino"
+lines = [
+  { id = "ferrovia-zollino-gallipoli", ref = "5", name = "Ferrovia Zollino – Gallipoli", km = 0.055 },
+]
+
+[[connections]]
+km = 28.539
+station = "Maglie"
+lines = [
+  { id = "ferrovia-maglie-gagliano", ref = "6", name = "Ferrovia Maglie – Gagliano", km = 0.26 },
+]

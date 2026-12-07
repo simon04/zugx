@@ -1,0 +1,47 @@
+id = "ferrovia-torre-annunziata-castellammare-di-stabia"
+ref = "123"
+name = "Ferrovia Torre Annunziata – Castellammare di Stabia"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743658"
+from = "Torre Annunziata Centrale"
+to = "Castellammare di Stabia"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.204
+length = 6.204
+speeds = [[0, 0.961, 60, 60], [0.961, 5.954, 80, 80], [5.954, 6.204, 30, 30]]
+curves = [[0.1, 0.175, 1090], [0.7, 0.775, 2440], [0.825, 1.65, 510], [2.5, 2.95, 1010], [5.625, 6, 1330]]
+points = [
+  { km = 0.495, kind = "station", label = "Torre Annunziata Centrale", pos = [40.74707, 14.46387], uic = "8309806" },
+  { km = 2.409, kind = "station", label = "Rovigliano", pos = [40.73406, 14.47195], uic = "8300146" },
+  { km = 6.173, kind = "station", label = "Castellammare di Stabia", pos = [40.7014, 14.48376], uic = "8309756" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.998, kmTo = 3.047, length = 49 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}uuwF_|fwAhB_GtBgLtI{l@", v = 60 },
+  { line = "gduwFc_iwA~A}FvCgF~CoCfEiB|Ha@ls@jF|Mq@fsCicAnF{A~IgA", v = 80 },
+  { line = "e}lwFyzkwAbME", v = 30 },
+]
+posts = [[0, 40.74863, 14.4584], [1, 40.74567, 14.46957], [2, 40.73774, 14.4725], [3, 40.72886, 14.47267], [4, 40.72038, 14.47661], [5, 40.7119, 14.48055], [6, 40.70329, 14.48381]]
+
+[[connections]]
+km = 0.495
+station = "Torre Annunziata Centrale"
+lines = [
+  { id = "ferrovia-napoli-salerno", name = "Ferrovia Napoli – Salerno", km = 32.186 },
+]
+
+[[connections]]
+km = 6.173
+station = "Castellammare di Stabia"
+lines = [
+  { id = "ferrovia-torre-annunziata-sorrento", name = "Ferrovia Torre Annunziata – Sorrento", km = 6.356 },
+]

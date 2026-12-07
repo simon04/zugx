@@ -1,0 +1,81 @@
+id = "ravenna-port-access"
+name = "Ravenna Port access"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 41.22
+length = 41.22
+speeds = [[0, 0.928, 60, 60], [0.928, 1.744, 120, 120], [1.744, 1.816, "", ""], [1.816, 3.903, 120, 120], [3.903, 3.943, "", ""], [3.943, 20.289, 120, 120], [20.289, 20.296, "", ""], [20.296, 20.349, 120, 120], [20.349, 20.42, "", ""], [20.42, 24.022, 120, 120], [24.022, 24.03, "", ""], [24.03, 24.404, 120, 120], [24.404, 24.475, "", ""], [24.475, 24.758, 120, 120], [24.758, 24.83, "", ""], [24.83, 29.896, 120, 120], [29.896, 29.903, "", ""], [29.903, 39.878, 120, 120], [39.878, 41.22, 60, 60]]
+curves = [[0.1, 1.625, 800], [1.7, 1.875, 30], [14.625, 15.7, 2020], [15.9, 16.15, 1320], [16.3, 16.95, 2110], [20.925, 21.625, 1100], [25.725, 26.075, 1020], [27.35, 28.025, 1060], [38.975, 40.4, 920]]
+points = [
+  { km = 12.215, kind = "signal", signal = "stop", dir = -1 },
+  { km = 12.398, kind = "stop", label = "Godo", pos = [44.38942, 12.0712], uic = "8305904" },
+  { km = 12.471, kind = "signal", signal = "stop", dir = 1 },
+  { km = 15.582, kind = "signal", signal = "main,route", dir = -1 },
+  { km = 15.746, kind = "signal", signal = "departure", dir = -1 },
+  { km = 15.804, kind = "station", label = "Russi", pos = [44.37901, 12.03174], uic = "8305903" },
+  { km = 15.878, kind = "signal", signal = "departure", dir = 1 },
+  { km = 16.005, kind = "signal", signal = "main,route", dir = 1 },
+  { km = 22.17, kind = "stop", label = "Binario Sud", pos = [44.41214, 11.96936] },
+  { km = 22.17, kind = "station", label = "Bagnacavallo", uic = "8305902", pos = [44.41222, 11.96937] },
+  { km = 26.567, kind = "station", label = "Lugo", pos = [44.41414, 11.9145], uic = "8305901" },
+  { km = 30.903, kind = "stop", label = "Barbiano", pos = [44.38729, 11.87811], uic = "8305905" },
+  { km = 35.031, kind = "station", label = "Solarolo", pos = [44.35644, 11.84919], uic = "8305900" },
+  { km = 40.556, kind = "station", label = "Castel Bolognese-Riolo Terme", pos = [44.3254, 11.80397], uic = "8305056" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.903, kmTo = 3.943, length = 40 },
+  { kind = "bridge", kmFrom = 17.727, kmTo = 17.985, length = 258 },
+  { kind = "tunnel", kmFrom = 20.349, kmTo = 20.42, length = 72 },
+  { kind = "bridge", kmFrom = 24.404, kmTo = 24.475, length = 71 },
+  { kind = "bridge", kmFrom = 24.758, kmTo = 24.83, length = 71 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gwcnGiboiAkKjBgJtFsHpKyCtHgAzE", v = 60 },
+  { line = "q_enGczmiAqAxNNrPdArJlDpO", v = 120 },
+  { line = "_zdnGo|kiA_A_D" },
+  { line = "_|dnGoaliAfq@lsC", v = 120 },
+  { line = "wicnGamgiA\\xA" },
+  { line = "yhcnGgjgiApoAzlFxuDz`ObEjTxBbUd@vMFdRgBn[kFx[cJ`Y_EhIkOhVgvBhaD", v = 120 },
+  { line = "my_nGwudhAGJ" },
+  { line = "uy_nGkudhAeA|A", v = 120 },
+  { line = "{{_nGmrdhA{AzB", tunnel = true },
+  { line = "w~_nGqndhAaWj`@gEzKwCfOwA~UmLnqD", v = 120 },
+  { line = "_ranGqf|gA?R" },
+  { line = "_ranG}e|gAgAf\\", v = 120 },
+  { line = "gtanGuh{gAMpD" },
+  { line = "utanGcc{gAu@dU", v = 120 },
+  { line = "kvanG}lzgAKpD" },
+  { line = "wvanGkgzgAoD|hAJ~NnOtvAbDvVtApFvFjNhFhHxxArsA", v = 120 },
+  { line = "uz}mGcipgAJH" },
+  { line = "iz}mGyhpgAniLnnKnFdIzE|MbCpO`@`O", v = 120 },
+  { line = "g|omGq_bgAo@tN}ApJ{YpbA", v = 60 },
+]
+posts = [[0, 44.425, 12.20661], [1, 44.43165, 12.19932], [2, 44.43017, 12.18903], [3, 44.42632, 12.17764], [4, 44.42247, 12.16627], [5, 44.41861, 12.15489], [6, 44.41476, 12.14351], [7, 44.4109, 12.13214], [8, 44.40695, 12.12084], [9, 44.40294, 12.10957], [10, 44.39894, 12.0983], [11, 44.39492, 12.08704], [12, 44.39092, 12.07576], [13, 44.38691, 12.0645], [14, 44.3829, 12.05324], [15, 44.37927, 12.04175], [16, 44.37931, 12.0293], [17, 44.3837, 12.01847], [18, 44.39012, 12.00965], [19, 44.39658, 12.00089], [20, 44.40301, 11.9921], [21, 44.40943, 11.98328], [22, 44.41199, 11.97149], [23, 44.41296, 11.95897], [24, 44.41389, 11.94645], [25, 44.41484, 11.93393], [26, 44.41546, 11.9214], [27, 44.41316, 11.90923], [28, 44.40897, 11.89846], [29, 44.40151, 11.89143], [30, 44.39404, 11.88443], [31, 44.38656, 11.87744], [32, 44.37908, 11.87046], [33, 44.3716, 11.86348], [34, 44.36413, 11.85646], [35, 44.35667, 11.84944], [36, 44.3492, 11.84243], [37, 44.34173, 11.83544], [38, 44.33426, 11.82843], [39, 44.3268, 11.82142], [40, 44.3235, 11.8104], [41, 44.32748, 11.7992]]
+
+[[connections]]
+km = 12.398
+station = "Godo"
+lines = [
+  { id = "faenza-lavezzola", name = "Faenza-Lavezzola", km = 11.79 },
+]
+
+[[connections]]
+km = 15.804
+station = "Russi"
+lines = [
+  { id = "faenza-lavezzola", name = "Faenza-Lavezzola", km = 8.381 },
+]
+
+[[connections]]
+km = 40.556
+station = "Castel Bolognese-Riolo Terme"
+lines = [
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 41.796 },
+]

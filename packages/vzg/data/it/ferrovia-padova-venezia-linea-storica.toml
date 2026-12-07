@@ -1,0 +1,110 @@
+id = "ferrovia-padova-venezia-linea-storica"
+ref = "53"
+name = "Ferrovia Padova - Venezia (Linea Storica)"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 229.411
+kmTo = 262.295
+length = 32.927
+speeds = [[229.411, 230, 80, 80], [230, 230.665, 150, 135], [230.665, 230.706, 30, 30], [230.706, 232, 150, 135], [232, 236, 150, 140], [236, 254, 180, 180], [254, 256, 140, 180], [256, 258.549, 85, 110], [258.549, 262.295, 140, 140]]
+curves = [[229.513, 229.643, 890], [229.802, 230.012, 710], [230.605, 230.755, 370], [256.293, 256.492, 1650], [256.667, 256.742, 2300], [257.04, 257.454, 960], [258.315, 258.39, 2860], [258.814, 258.864, 2480], [259.093, 259.726, 1260], [259.884, 260.746, 1500], [261.057, 261.285, 2400], [261.336, 261.412, 2960], [261.463, 261.843, 2440]]
+points = [
+  { km = 229.411, kind = "station", label = "Padova", pos = [45.41774, 11.8805], uic = "8302581" },
+  { km = 229.551, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 230.21, kind = "signal", signal = "main,speed_limit", dir = -1, measured = true },
+  { km = 230.451, kind = "signal", signal = "main,route,speed_limit", dir = 1, measured = true },
+  { km = 231.598, kind = "signal", signal = "main,speed_limit", dir = -1, measured = true },
+  { km = 231.874, kind = "signal", signal = "main,speed_limit", dir = 1, measured = true },
+  { km = 232.805, kind = "signal", signal = "shunting", measured = true },
+  { km = 233.053, kind = "signal", signal = "main,speed_limit", dir = -1, measured = true },
+  { km = 234.699, kind = "signal", label = "359d", signal = "main", dir = 1 },
+  { km = 234.754, kind = "signal", label = "357d", signal = "main", dir = -1 },
+  { km = 235.16, kind = "stop", label = "Busa di Vigonza", pos = [45.42989, 11.95174] },
+  { km = 236.077, kind = "signal", label = "361d", signal = "main", dir = 1 },
+  { km = 236.123, kind = "signal", label = "359d", signal = "main", dir = -1 },
+  { km = 237.596, kind = "signal", label = "P363", signal = "main", dir = 1 },
+  { km = 237.65, kind = "signal", label = "P361d", signal = "main", dir = -1 },
+  { km = 239.16, kind = "signal", label = "365", signal = "main", dir = 1 },
+  { km = 239.213, kind = "signal", label = "363d", signal = "main", dir = -1 },
+  { km = 240.795, kind = "stop", label = "Vigonza-Pianiga", pos = [45.44336, 12.0214] },
+  { km = 240.9, kind = "signal", label = "367", signal = "main", dir = 1 },
+  { km = 240.944, kind = "signal", label = "363d", signal = "main", dir = -1 },
+  { km = 242.312, kind = "signal", label = "369", signal = "main", dir = 1 },
+  { km = 242.363, kind = "signal", label = "367d", signal = "main", dir = -1 },
+  { km = 243.725, kind = "signal", label = "369d", signal = "main", dir = -1 },
+  { km = 243.833, kind = "signal", signal = "main", dir = 1 },
+  { km = 244.752, kind = "signal", label = "371d", signal = "main", dir = -1 },
+  { km = 244.917, kind = "station", label = "Dolo", pos = [45.45331, 12.07172] },
+  { km = 245.344, kind = "signal", label = "371", signal = "main", dir = 1 },
+  { km = 246.39, kind = "signal", signal = "main", dir = -1 },
+  { km = 246.931, kind = "signal", label = "373", signal = "main", dir = 1 },
+  { km = 248.332, kind = "signal", label = "375", signal = "main", dir = 1 },
+  { km = 248.377, kind = "signal", label = "373d", signal = "main", dir = -1 },
+  { km = 248.773, kind = "stop", label = "Mira-Mirano", pos = [45.46279, 12.11887] },
+  { km = 249.991, kind = "signal", label = "377", signal = "main", dir = 1 },
+  { km = 250.033, kind = "signal", label = "375d", signal = "main", dir = -1 },
+  { km = 251.737, kind = "signal", label = "379", signal = "main", dir = 1 },
+  { km = 251.781, kind = "signal", label = "377d", signal = "main", dir = -1 },
+  { km = 253.311, kind = "signal", label = "379d", signal = "main", dir = -1 },
+  { km = 253.511, kind = "signal", label = "381", signal = "main", dir = 1 },
+  { km = 254.756, kind = "signal", label = "381d", signal = "main", dir = -1 },
+  { km = 254.947, kind = "signal", signal = "main", dir = 1 },
+  { km = 255.953, kind = "signal", signal = "main", dir = 1 },
+  { km = 256.695, kind = "signal", label = "383d", signal = "main", dir = -1 },
+  { km = 257.125, kind = "signal", signal = "main", dir = 1 },
+  { km = 257.856, kind = "signal", signal = "main", dir = -1 },
+  { km = 257.96, kind = "station", label = "Venezia Mestre", pos = [45.48246, 12.2317] },
+  { km = 258.1, kind = "signal", signal = "main", dir = 1 },
+  { km = 258.815, kind = "signal", signal = "main", dir = -1 },
+  { km = 259.207, kind = "signal", signal = "main", dir = 1 },
+  { km = 259.842, kind = "signal", label = "385", signal = "main", dir = 1 },
+  { km = 259.89, kind = "signal", signal = "main", dir = -1 },
+  { km = 260.183, kind = "stop", label = "Venezia Porto Marghera", pos = [45.4724, 12.2559] },
+  { km = 260.759, kind = "signal", signal = "main", dir = -1 },
+  { km = 260.807, kind = "signal", label = "387", signal = "main", dir = 1 },
+  { km = 261.659, kind = "signal", label = "387d", signal = "main", dir = -1 },
+  { km = 261.757, kind = "signal", label = "389", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 231.781, kmTo = 231.794, length = 13 },
+  { kind = "bridge", kmFrom = 234.901, kmTo = 235.017, length = 114 },
+  { kind = "bridge", kmFrom = 236.481, kmTo = 236.493, length = 12 },
+  { kind = "bridge", kmFrom = 238.277, kmTo = 238.398, length = 121 },
+  { kind = "bridge", kmFrom = 240.403, kmTo = 240.418, length = 15 },
+  { kind = "bridge", kmFrom = 242.165, kmTo = 242.189, length = 23 },
+  { kind = "bridge", kmFrom = 248.717, kmTo = 248.739, length = 22 },
+  { kind = "bridge", kmFrom = 260.807, kmTo = 260.889, length = 87 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qvntGoo}iAaOx]qHlWmEfVkFvg@{DpR{HxRgTd[_GrMsDtOyGbg@", v = 140 },
+  { line = "myqtGgmuiAiI~k@{J|j@iAfNZrY|A~\\t@|IfE~Y", v = 110 },
+  { line = "efrtGofoiA~NlbAhsBt_PxxB`cRhz@nsH", v = 180 },
+  { line = "wlhtGyi_hAxnA~zK", v = 150 },
+  { line = "}|etGymrgAO{B", v = 30 },
+  { line = "m}etGuqrgA~Irw@", v = 150 },
+  { line = "mretGaypgAd@dIIjS{@`M", v = 80 },
+]
+posts = [[262, 45.46587, 12.2774], [261, 45.46972, 12.2661], [260, 45.47373, 12.25405], [259, 45.47888, 12.24461], [258, 45.4816, 12.23237], [257, 45.48395, 12.21982], [256, 45.48211, 12.20728], [255, 45.47926, 12.1951], [254, 45.47667, 12.18278], [253, 45.474, 12.17067], [252, 45.47148, 12.15842], [251, 45.46884, 12.14616], [250, 45.46633, 12.13449], [249, 45.46356, 12.12162], [248, 45.46094, 12.10934], [247, 45.45861, 12.09757], [246, 45.45605, 12.08465], [245, 45.45367, 12.07266], [244, 45.45118, 12.06013], [243, 45.44873, 12.04781], [242, 45.44632, 12.03566], [241, 45.44393, 12.02388], [240, 45.44145, 12.01141], [239, 45.4391, 11.99905], [238, 45.43672, 11.98671], [237, 45.43438, 11.97459], [236, 45.43196, 11.96205], [235, 45.42959, 11.94973], [234, 45.42721, 11.93753], [233, 45.42479, 11.92503], [232, 45.42239, 11.91279], [231, 45.41995, 11.90038], [230, 45.41751, 11.88769]]
+
+[[connections]]
+km = 229.411
+station = "Padova"
+lines = [
+  { id = "ferrovia-milano-venezia", ref = "46;53", name = "Ferrovia Milano-Venezia", km = 229.511 },
+  { id = "ferrovia-padova-bologna", ref = "58;86", name = "Ferrovia Padova – Bologna", km = 122.88 },
+  { id = "tav-milano-verona-venezia", name = "TAV Milano-Verona-Venezia", km = 229.511 },
+]
+
+[[connections]]
+km = 260.183
+station = "Venezia Porto Marghera"
+lines = [
+  { id = "ferrovia-milano-venezia", ref = "46;53", name = "Ferrovia Milano-Venezia", km = 260.183 },
+  { id = "tav-milano-verona-venezia", name = "TAV Milano-Verona-Venezia", km = 260.183 },
+]

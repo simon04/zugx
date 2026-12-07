@@ -1,0 +1,67 @@
+id = "rfi-l-6-savigliano-cuneo"
+ref = "RFI L.6 Savigliano - Saluzzo - Cuneo"
+name = "RFI L.6 - Savigliano - Cuneo"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 48.841
+length = 48.841
+speeds = [[0, 0.359, 90, 95], [0.359, 2.242, 75, 75], [2.242, 3.743, 135, 135], [3.743, 15.383, 80, 80], [15.383, 17.171, 60, 60], [17.171, 33.977, 80, 80], [33.977, 36.085, 65, 65], [36.085, 48.841, 80, 80]]
+curves = [[0.125, 0.225, 1680], [0.5, 0.6, 1190], [0.675, 1.225, 390], [1.725, 2.2, 570], [3.15, 3.475, 1370], [3.975, 4.425, 380], [14.05, 14.25, 2370], [15.45, 15.725, 920], [16.1, 16.525, 710], [16.925, 17.45, 470], [18.15, 18.4, 1350], [19.7, 19.925, 980], [20.775, 21.35, 420], [21.775, 22.15, 620], [23.85, 24.125, 810], [24.85, 25.075, 700], [25.2, 25.8, 430], [28.075, 28.25, 1210], [29.4, 29.7, 1040], [31.4, 31.6, 890], [32.025, 32.3, 1120], [32.925, 33.275, 530], [34.025, 34.625, 290], [34.675, 34.85, 1270], [46.625, 48.05, 740], [48.1, 48.65, 1300]]
+points = [
+  { km = 0.359, kind = "station", label = "Cuneo", pos = [44.38795, 7.53589], uic = "8300610" },
+  { km = 16.908, kind = "station", label = "Busca", pos = [44.5206, 7.48159] },
+  { km = 25.453, kind = "station", label = "Costigliole Saluzzo", pos = [44.56939, 7.48259] },
+  { km = 28.763, kind = "station", label = "Verzuolo", pos = [44.59873, 7.48714] },
+  { km = 30.529, kind = "halt", label = "Manta", uic = "8300700", pos = [44.61421, 7.49102] },
+  { km = 33.977, kind = "station", label = "Saluzzo", pos = [44.64306, 7.49856] },
+  { km = 48.841, kind = "station", label = "Savigliano", pos = [44.65147, 7.66354] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.854, kmTo = 1.642, length = 789 },
+  { kind = "tunnel", kmFrom = 1.642, kmTo = 1.693, length = 51 },
+  { kind = "bridge", kmFrom = 8.796, kmTo = 8.843, length = 47 },
+  { kind = "bridge", kmFrom = 16.374, kmTo = 16.413, length = 38 },
+  { kind = "bridge", kmFrom = 16.453, kmTo = 16.465, length = 12 },
+  { kind = "bridge", kmFrom = 25.156, kmTo = 25.219, length = 62 },
+  { kind = "bridge", kmFrom = 29.071, kmTo = 29.082, length = 11 },
+  { kind = "bridge", kmFrom = 31.642, kmTo = 31.66, length = 18 },
+  { kind = "bridge", kmFrom = 41.29, kmTo = 41.365, length = 74 },
+  { kind = "bridge", kmFrom = 46.192, kmTo = 46.246, length = 54 },
+  { kind = "bridge", kmFrom = 46.265, kmTo = 46.282, length = 17 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "g`|mGwh~l@uNuP", v = 95 },
+  { line = "}o|mGmz~l@cSyYwByBmCiAeGHmW`N", v = 75 },
+  { line = "{l~mG_l_m@qAt@", tunnel = true, v = 75 },
+  { line = "mo~mGij_m@{FhCuDf@cHy@{E{B", v = 75 },
+  { line = "_m_nGmj_m@er@u\\eHyFiMuN", v = 135 },
+  { line = "uwanGs_am@mLkMmC}AqEi@iFdAeoNryHwLtI}o@fj@", v = 80 },
+  { line = "iftnGo_vl@sJ~JqQf^oDzD}HbCmZzBeECuD_A", v = 60 },
+  { line = "g{vnGohtl@qDeC{CiEi\\{t@mb@agB}BiHkd@}x@oCwCyGsBwDFmDfA_YfMyEzCqAfBwAzCws@v}BkCrEcd@~h@cBtDaFzQiBpDuDpDqDnAgGAmdC}_@kgA@oI_Aq`Bcl@gb@s\\wk@qPqDGoCj@qg@nU", v = 80 },
+  { line = "cjnoG{pwl@aHfCeEy@sEoE_B_Hc@eTjFwcB", v = 65 },
+  { line = "w|noG{w{l@n|@ofYqAyOiCyJ}FmKyG_GmFyBmHy@sEJwKjBiKDuH}@uKqC", v = 80 },
+]
+posts = [[0, 44.38548, 7.53308], [1, 44.39234, 7.54111], [2, 44.4008, 7.53761], [3, 44.40919, 7.54207], [4, 44.41666, 7.54896], [5, 44.42496, 7.54643], [6, 44.43316, 7.54124], [7, 44.44135, 7.53605], [8, 44.44954, 7.53085], [9, 44.45774, 7.52566], [10, 44.46593, 7.52045], [11, 44.47412, 7.51525], [12, 44.48231, 7.51005], [13, 44.4905, 7.50485], [14, 44.4987, 7.49965], [15, 44.50642, 7.49322], [16, 44.51327, 7.48524], [17, 44.52142, 7.48147], [18, 44.52788, 7.4895], [19, 44.53217, 7.50053], [20, 44.5364, 7.5116], [21, 44.54267, 7.52055], [22, 44.55103, 7.51704], [23, 44.55566, 7.50624], [24, 44.56028, 7.49542], [25, 44.56711, 7.48726], [26, 44.57418, 7.48249], [27, 44.58305, 7.48464], [28, 44.59189, 7.48693], [29, 44.60086, 7.48723], [30, 44.60968, 7.48896], [31, 44.61822, 7.49292], [32, 44.62628, 7.49832], [33, 44.63478, 7.50228], [34, 44.64325, 7.49843], [35, 44.64704, 7.5065], [36, 44.64612, 7.51907], [37, 44.6452, 7.53165], [38, 44.64428, 7.54422], [39, 44.64335, 7.55679], [40, 44.64242, 7.56937], [41, 44.64149, 7.58194], [42, 44.64057, 7.59451], [43, 44.63964, 7.60708], [44, 44.6387, 7.61965], [45, 44.63777, 7.63222], [46, 44.63684, 7.64479], [47, 44.63666, 7.6573], [48, 44.64389, 7.66312]]
+
+[[connections]]
+km = 0.359
+station = "Cuneo"
+lines = [
+  { id = "fossano-cuneo", name = "Fossano-Cuneo", km = 25.146 },
+]
+
+[[connections]]
+km = 48.841
+station = "Savigliano"
+lines = [
+  { id = "ferrovia-alessandria-cavallermaggiore", name = "Ferrovia Alessandria-Cavallermaggiore", km = 143.653 },
+  { id = "ferrovia-asti-genova", name = "Ferrovia Asti-Genova", km = 42.809 },
+  { id = "ferrovia-torino-savona", name = "Ferrovia Torino-Savona", km = 46.399 },
+]

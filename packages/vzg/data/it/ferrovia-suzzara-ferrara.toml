@@ -1,0 +1,116 @@
+id = "ferrovia-suzzara-ferrara"
+name = "Ferrovia Suzzara - Ferrara"
+operator = "Ferrovie Emilia Romagna"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 35
+kmTo = 81
+length = 45.878
+speeds = [[35, 62, 90, 90], [62, 67.192, 70, 70], [67.192, 80, 90, 90], [80, 81, 60, 60]]
+curves = [[35.101, 35.553, 630], [37.354, 38.107, 1120], [39.639, 40.04, 1310], [41.293, 41.594, 2060], [44.13, 44.356, 1420], [46.716, 47.042, 1310], [47.369, 48.222, 1050], [49.925, 50.227, 1910], [53.265, 53.44, 1430], [54.818, 55.069, 1500], [55.797, 56.298, 2050], [60.393, 60.668, 2480], [64.046, 64.417, 1300], [66.963, 67.013, 2810], [67.137, 67.385, 1360], [67.806, 68.128, 1310], [69.623, 69.673, 2930], [70.747, 70.946, 1650], [72.258, 72.532, 1230], [73.524, 73.705, 2030], [75.526, 75.703, 2100], [76.155, 76.355, 1810], [79.933, 80.502, 390]]
+points = [
+  { km = 35.894, kind = "signal", signal = "distant", dir = -1 },
+  { km = 36.052, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 37.236, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 37.345, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 38.525, kind = "signal", signal = "distant", dir = 1 },
+  { km = 38.55, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 39.796, kind = "signal", signal = "main", dir = 1 },
+  { km = 40.169, kind = "signal", label = "7", signal = "main", dir = -1 },
+  { km = 40.207, kind = "station", label = "Magnacavallo", pos = [45.0024, 11.18231] },
+  { km = 40.385, kind = "signal", label = "7", signal = "main", dir = 1 },
+  { km = 40.995, kind = "signal", signal = "main", dir = -1 },
+  { km = 41.99, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 42.198, kind = "signal", label = "PL", signal = "main", dir = -1 },
+  { km = 43.188, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 43.296, kind = "stop", label = "Vallazza-Carbonara Po", pos = [44.9987, 11.221] },
+  { km = 43.396, kind = "signal", signal = "distant", dir = -1 },
+  { km = 44.705, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 45.472, kind = "signal", signal = "distant", dir = 1 },
+  { km = 45.905, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 46.667, kind = "signal", label = "PL", signal = "main", dir = 1 },
+  { km = 47.994, kind = "signal", signal = "main", dir = 1 },
+  { km = 48.616, kind = "signal", label = "8", signal = "main", dir = -1 },
+  { km = 48.734, kind = "signal", signal = "departure", dir = -1 },
+  { km = 48.852, kind = "station", label = "Sermide", pos = [44.99619, 11.28967] },
+  { km = 48.953, kind = "signal", signal = "departure", dir = 1 },
+  { km = 49.303, kind = "signal", label = "8", signal = "main", dir = 1 },
+  { km = 50.273, kind = "signal", signal = "main", dir = -1 },
+  { km = 51.481, kind = "signal", signal = "distant", dir = -1 },
+  { km = 51.938, kind = "signal", signal = "distant", dir = 1 },
+  { km = 53.137, kind = "signal", signal = "main", dir = 1 },
+  { km = 53.561, kind = "signal", label = "9", signal = "main", dir = -1 },
+  { km = 53.569, kind = "station", label = "Felonica Po", pos = [44.97184, 11.33845] },
+  { km = 53.762, kind = "signal", label = "9", signal = "main", dir = 1 },
+  { km = 54.163, kind = "signal", signal = "main", dir = -1 },
+  { km = 55.358, kind = "signal", label = "PL", signal = "main", dir = -1 },
+  { km = 55.604, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 56.561, kind = "signal", signal = "distant", dir = -1 },
+  { km = 56.816, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 56.895, kind = "stop", label = "Zerbinate", pos = [44.95101, 11.36838] },
+  { km = 56.926, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 58.131, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 58.918, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 60.083, kind = "stop", label = "Stellata Ficarolo", pos = [44.9283, 11.39216] },
+  { km = 60.158, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 60.985, kind = "signal", signal = "distant", dir = 1 },
+  { km = 62.165, kind = "signal", signal = "main", dir = 1 },
+  { km = 62.993, kind = "signal", label = "10", signal = "main", dir = -1 },
+  { km = 63.261, kind = "signal", signal = "departure", dir = -1 },
+  { km = 63.371, kind = "station", label = "Bondeno", pos = [44.90176, 11.41112] },
+  { km = 63.475, kind = "signal", signal = "departure", dir = 1 },
+  { km = 63.608, kind = "signal", label = "10", signal = "main", dir = 1 },
+  { km = 64.284, kind = "signal", signal = "main", dir = -1 },
+  { km = 65.612, kind = "signal", signal = "distant", dir = -1 },
+  { km = 67.192, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 68.113, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 69.303, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 69.42, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 69.814, kind = "signal", signal = "distant", dir = 1 },
+  { km = 70.612, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 71.015, kind = "signal", label = "PL", signal = "main", dir = 1 },
+  { km = 72.217, kind = "signal", signal = "main", dir = 1 },
+  { km = 72.636, kind = "signal", label = "11", signal = "main", dir = -1 },
+  { km = 72.655, kind = "station", label = "Vigarano Pieve", pos = [44.85817, 11.50658] },
+  { km = 72.813, kind = "signal", label = "11", signal = "main", dir = 1 },
+  { km = 73.311, kind = "signal", signal = "main", dir = -1 },
+  { km = 74.131, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 74.536, kind = "signal", label = "PL", signal = "main", dir = -1 },
+  { km = 75.334, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 75.744, kind = "signal", signal = "distant", dir = -1 },
+  { km = 76.339, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 77.29, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 77.533, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 78.494, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 78.654, kind = "signal", signal = "speed_limit_distant", dir = 1 },
+  { km = 78.888, kind = "signal", signal = "speed_limit_distant", dir = 1 },
+  { km = 79.013, kind = "signal", signal = "distant", dir = 1 },
+  { km = 80.211, kind = "signal", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 44.454, kmTo = 44.486, length = 32 },
+  { kind = "bridge", kmFrom = 56.274, kmTo = 56.298, length = 24 },
+  { kind = "bridge", kmFrom = 60.232, kmTo = 60.277, length = 46 },
+  { kind = "bridge", kmFrom = 64.75, kmTo = 64.761, length = 10 },
+  { kind = "bridge", kmFrom = 65.02, kmTo = 65.371, length = 350 },
+  { kind = "bridge", kmFrom = 65.49, kmTo = 66.179, length = 689 },
+  { kind = "bridge", kmFrom = 66.403, kmTo = 66.546, length = 143 },
+  { kind = "bridge", kmFrom = 66.579, kmTo = 66.594, length = 15 },
+  { kind = "bridge", kmFrom = 67, kmTo = 67.047, length = 48 },
+  { kind = "bridge", kmFrom = 71.205, kmTo = 71.231, length = 25 },
+  { kind = "bridge", kmFrom = 71.25, kmTo = 71.265, length = 15 },
+  { kind = "bridge", kmFrom = 78.556, kmTo = 78.567, length = 11 },
+  { kind = "bridge", kmFrom = 80.559, kmTo = 80.602, length = 43 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}toqGy~|bAi@qGyAeH}ByF{CqE{xAgtAsE{FyEaJuCiIeCmL_[u~Be@{Sj@ibB\\_Nt\\mnE^cLU_iA_BmtB{@qOqF_`@kAsNA}QnAsOtBqKvh@{tBdHqT`iBgaEr_AcwAt]yy@vHyN|HsKxVeYzlBarBvn@gn@bL_JtcAao@", v = 90 },
+  { line = "k`cqGugrdAtcBieAlJsHhGcIf`AgzAjn@i{@", v = 70 },
+  { line = "iw{pGiyydApEcJfMw[zEsQr[mvBlYaxAvFyf@vKkjAn^mvA~P}`AxP{lAnNcq@|Gwg@z^o{BjYkpB", v = 90 },
+  { line = "azspGogweAToFSqF}@cF_BcEoG_G}TgP", v = 60 },
+]
+posts = [[35, 44.97759, 11.13085], [36, 44.98351, 11.13967], [37, 44.99102, 11.14676], [38, 44.99732, 11.15543], [39, 45.00007, 11.16745], [40, 45.00229, 11.17969], [41, 45.0021, 11.1924], [42, 45.00103, 11.20492], [43, 44.99924, 11.21733], [44, 44.99744, 11.22974], [45, 44.99705, 11.24235], [46, 44.99733, 11.25501], [47, 44.998, 11.2676], [48, 44.99922, 11.27991], [49, 44.99538, 11.29136], [50, 44.99134, 11.3027], [51, 44.98601, 11.31281], [52, 44.98055, 11.32282], [53, 44.97506, 11.33289], [54, 44.96895, 11.34211], [55, 44.96251, 11.35095], [56, 44.95717, 11.36111], [57, 44.95025, 11.36917], [58, 44.94304, 11.37673], [59, 44.93583, 11.38428], [60, 44.92881, 11.39136], [61, 44.9211, 11.39787], [62, 44.91286, 11.40363], [63, 44.9048, 11.40926], [64, 44.89675, 11.41488], [65, 44.88991, 11.42319], [66, 44.88352, 11.43212], [67, 44.87683, 11.44058], [68, 44.8714, 11.45076], [69, 44.86844, 11.46282], [70, 44.86543, 11.47478], [71, 44.86201, 11.48652], [72, 44.85989, 11.49868], [73, 44.8566, 11.51046], [74, 44.85291, 11.52152], [75, 44.84988, 11.53336], [76, 44.84681, 11.54516], [77, 44.84383, 11.55712], [78, 44.84075, 11.56899], [79, 44.83784, 11.58102], [80, 44.83505, 11.59304], [81, 44.8407, 11.60161]]

@@ -1,0 +1,100 @@
+id = "ferrovia-roma-capranica-viterbo"
+name = "Ferrovia Roma-Capranica-Viterbo"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 42.159
+length = 42.159
+speeds = [[0, 1.223, 65, 65], [1.223, 3.499, 75, 75], [3.499, 5.067, 70, 70], [5.067, 19.224, 85, 85], [19.224, 21.225, 95, 95], [21.225, 24.223, 105, 105], [24.223, 35.084, 90, 90], [35.084, 37.165, 85, 85], [37.165, 42.159, 95, 95]]
+curves = [[0.1, 0.275, 1000], [0.325, 1.075, 350], [1.275, 1.4, 1770], [1.6, 1.775, 740], [1.825, 1.975, 1490], [2.275, 2.4, 1920], [2.675, 3.325, 1110], [3.625, 4, 690], [4.05, 4.4, 780], [4.625, 4.675, 2820], [4.95, 5.4, 1040], [5.525, 5.775, 940], [5.875, 6.25, 660], [6.375, 6.75, 720], [6.95, 7.225, 470], [7.275, 7.45, 650], [7.5, 8.025, 320], [8.175, 8.8, 310], [9.1, 9.475, 550], [9.975, 10.15, 1160], [10.325, 10.725, 1120], [11.05, 11.375, 560], [11.525, 11.675, 1310], [11.85, 12.325, 530], [12.45, 12.825, 440], [13.1, 13.3, 560], [13.75, 13.95, 990], [14.625, 15, 400], [15.05, 15.35, 740], [15.425, 15.65, 1020], [15.975, 16.275, 540], [16.475, 16.9, 400], [16.975, 17.425, 340], [17.475, 17.9, 360], [18.75, 19.25, 350], [19.35, 19.85, 440], [20.475, 20.775, 730], [20.825, 21.075, 560], [22.5, 22.9, 540], [23.65, 24.025, 680], [25.4, 25.75, 480], [26.15, 26.4, 810], [27.125, 27.25, 1720], [27.775, 28.075, 510], [29.275, 29.575, 880], [29.925, 30.35, 730], [30.4, 30.475, 2430], [31, 31.375, 560], [32.65, 32.875, 1030], [33.75, 34, 710], [34.15, 34.65, 500], [34.975, 35.175, 1070], [35.475, 35.675, 800], [35.75, 36.225, 440], [36.55, 36.95, 350], [37.175, 37.425, 640], [38.225, 38.5, 1090], [39.3, 39.575, 1260], [39.675, 39.925, 1310], [40.525, 40.675, 1220], [41.375, 41.625, 620], [41.675, 41.925, 610]]
+points = [
+  { km = 0.09, kind = "stop", label = "Roma Trastevere", pos = [41.87211, 12.46609] },
+  { km = 1.551, kind = "station", label = "Quattro Venti", pos = [41.87867, 12.45859], uic = "8308005" },
+  { km = 3.499, kind = "station", label = "Roma San Pietro", pos = [41.89605, 12.45445], uic = "8308323" },
+  { km = 4.801, kind = "station", label = "Valle Aurelia", pos = [41.9029, 12.44137], uic = "8308332" },
+  { km = 6.026, kind = "station", label = "Appiano", pos = [41.91191, 12.43888] },
+  { km = 6.846, kind = "station", label = "Roma Balduina", pos = [41.91976, 12.4366], uic = "8308325" },
+  { km = 8.222, kind = "station", label = "Gemelli", pos = [41.92781, 12.42737], uic = "8308329" },
+  { km = 9.718, kind = "station", label = "Roma Monte Mario", pos = [41.93906, 12.42174], uic = "8308322" },
+  { km = 10.685, kind = "station", label = "Roma San Filippo Neri", pos = [41.9467, 12.4163], uic = "8308328" },
+  { km = 12.37, kind = "station", label = "Ottavia", pos = [41.96036, 12.41014], uic = "8308321" },
+  { km = 13.361, kind = "station", label = "Ipogeo degli Ottavi", pos = [41.96877, 12.40885], uic = "8308331" },
+  { km = 15.349, kind = "stop", label = "La Giustiniana", pos = [41.98523, 12.40334], uic = "8308330" },
+  { km = 18.246, kind = "station", label = "La Storta", pos = [42.00285, 12.38069], uic = "8308320" },
+  { km = 20.369, kind = "station", label = "Olgiata", pos = [42.01461, 12.36367], uic = "8308333" },
+  { km = 26.872, kind = "station", label = "Cesano di Roma", pos = [42.06189, 12.3265], uic = "8308319" },
+  { km = 29.855, kind = "stop", label = "Anguillara", pos = [42.0671, 12.29333] },
+  { km = 38.53, kind = "station", label = "Vigna di Valle", pos = [42.07688, 12.21074], uic = "8308316" },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.414, kmTo = 3.091, length = 2677 },
+  { kind = "bridge", kmFrom = 3.807, kmTo = 4.009, length = 202 },
+  { kind = "tunnel", kmFrom = 4.139, kmTo = 4.585, length = 446 },
+  { kind = "bridge", kmFrom = 4.607, kmTo = 4.884, length = 277 },
+  { kind = "tunnel", kmFrom = 4.913, kmTo = 5.209, length = 296 },
+  { kind = "tunnel", kmFrom = 5.466, kmTo = 7.537, length = 2071 },
+  { kind = "bridge", kmFrom = 7.777, kmTo = 7.911, length = 134 },
+  { kind = "tunnel", kmFrom = 8.025, kmTo = 9.439, length = 1413 },
+  { kind = "tunnel", kmFrom = 9.936, kmTo = 10.037, length = 101 },
+  { kind = "bridge", kmFrom = 10.524, kmTo = 10.552, length = 29 },
+  { kind = "bridge", kmFrom = 12.965, kmTo = 12.987, length = 22 },
+  { kind = "bridge", kmFrom = 16.474, kmTo = 16.486, length = 13 },
+  { kind = "bridge", kmFrom = 19.106, kmTo = 19.124, length = 18 },
+  { kind = "bridge", kmFrom = 20.505, kmTo = 20.525, length = 20 },
+  { kind = "bridge", kmFrom = 22.32, kmTo = 22.332, length = 12 },
+  { kind = "bridge", kmFrom = 30.714, kmTo = 30.728, length = 14 },
+  { kind = "bridge", kmFrom = 31.872, kmTo = 31.883, length = 11 },
+  { kind = "bridge", kmFrom = 41.227, kmTo = 41.24, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "edq~Fy~akAf@pMjB|N", v = 65 },
+  { line = "q_q~Fi`akA@fDu@xG{ApEiBzBsCdBwCn@iM_B", tunnel = true, v = 65 },
+  { line = "a_r~Fcf`kAwXsBmMhBcT~@oTs@yHNsJlB", tunnel = true, v = 75 },
+  { line = "igu~Fcb`kAsFvEoI|J", v = 75 },
+  { line = "myu~Fmo_kAwGlIsCjFyAbG}AlL", v = 70 },
+  { line = "qlv~Fah~jAeEbLcHfL", tunnel = true, v = 70 },
+  { line = "{{v~Fum}jAkL`P", v = 70 },
+  { line = "giw~Fs||jAmExF", tunnel = true, v = 70 },
+  { line = "uow~Fyt|jAoE~D", tunnel = true, v = 85 },
+  { line = "evw~Fyn|jA}DdAgG`@", v = 85 },
+  { line = "kdx~Fqk|jAeJPkOqBqFFqVlL_Fn@gQYuC\\eDxAqHrFeGbB", tunnel = true, v = 85 },
+  { line = "}s{~Fuq{jAkEbCqC~EaA`GBhH", v = 85 },
+  { line = "y`|~FeuzjAb@xMM`F}AtFmDbEsCfAmCJo[aCyCj@yDvB", tunnel = true, v = 85 },
+  { line = "ux}~FymyjAwVvR", v = 85 },
+  { line = "mp~~FazxjAyC`C", tunnel = true, v = 85 },
+  { line = "gu~~F_vxjA{XvMwEjEqQlTsCpBqDp@}M`@mQgAqF^kGrCyLtM}DrBmELoWgDyb@lHkm@]{FfAuClC_H|LaRxNaTdX{B~FaEtXkClGaEtCkNjDmD~C}B|GmA`QmCvGaEzC}r@tYuB`C_BzDm@xE@rF", v = 85 },
+  { line = "q|k_GkyojAJxTcAbG}AvDae@he@yCbF_GjOiK|J", v = 95 },
+  { line = "m`n_G}kljAy|@pu@uE|BkHh@sr@kGuHhAoMxG", v = 105 },
+  { line = "czr_GkmjjAe}@bf@aEvD}B|F}Knf@oc@ht@yR`d@aBtJiBdhBj@tG`Gv^`B`HjCrEpg@j`@hEfGbBnH|UvbBZhKDrfAb@lFhEdWV~I_@hDqBfG_PxY", v = 90 },
+  { line = "m`u_G{kuiAgTrT{L|FmErEkCbIkEbc@kArEiDnE{OpG", v = 85 },
+  { line = "imw_GwcriAiDzAsCjCmd@~q@oCnGoXrz@gOjXqWlu@_]|n@cPlL_K~Q", v = 95 },
+]
+posts = [[0, 41.87219, 12.46717], [1, 41.87452, 12.45762], [2, 41.88342, 12.45811], [3, 41.89239, 12.45777], [4, 41.89878, 12.44979], [5, 41.90428, 12.44048], [6, 41.91282, 12.439], [7, 41.92146, 12.43666], [8, 41.92799, 12.43009], [9, 41.9331, 12.42406], [10, 41.9412, 12.41992], [11, 41.94885, 12.4138], [12, 41.95743, 12.41219], [13, 41.96555, 12.40885], [14, 41.97441, 12.40765], [15, 41.98293, 12.406], [16, 41.98991, 12.3985], [17, 41.99524, 12.38993], [18, 42.00078, 12.38171], [19, 42.00886, 12.37677], [20, 42.01193, 12.36634], [21, 42.01839, 12.35815], [22, 42.02589, 12.35148], [23, 42.03397, 12.34728], [24, 42.04284, 12.34776], [25, 42.05099, 12.34264], [26, 42.05726, 12.33487], [27, 42.06272, 12.32541], [28, 42.06778, 12.31554], [29, 42.06821, 12.30344], [30, 42.06664, 12.29169], [31, 42.05949, 12.28467], [32, 42.05583, 12.27395], [33, 42.0538, 12.26222], [34, 42.05338, 12.25019], [35, 42.05538, 12.23959], [36, 42.06272, 12.2328], [37, 42.06681, 12.22287], [38, 42.07381, 12.21561], [39, 42.07897, 12.20578], [40, 42.08411, 12.19591], [41, 42.08915, 12.18591], [42, 42.09567, 12.17784]]
+
+[[connections]]
+km = 0.09
+station = "Roma Trastevere"
+lines = [
+  { id = "ferrovia-roma-fiumicino", name = "Ferrovia Roma-Fiumicino", km = 23.11 },
+  { id = "roma-capranica-viterbo", name = "Roma-Capranica-Viterbo", km = 1.856 },
+]
+
+[[connections]]
+km = 4.801
+station = "Valle Aurelia"
+lines = [
+  { id = "cintura-nord-di-roma", name = "Cintura Nord di Roma", km = 7.425 },
+]
+
+[[connections]]
+km = 38.53
+station = "Vigna di Valle"
+lines = [
+  { id = "roma-capranica-viterbo", name = "Roma-Capranica-Viterbo", km = 40.296 },
+]

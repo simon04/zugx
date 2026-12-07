@@ -1,0 +1,54 @@
+id = "ferrovia-treviso-montebelluna"
+ref = "54"
+name = "Ferrovia Treviso - Montebelluna"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 1
+kmTo = 19
+length = 18.027
+speeds = [[1, 3, 80, 80], [3, 18, 140, 140], [18, 19, 115, 115]]
+curves = [[1.099, 1.149, 1570], [1.273, 1.62, 530], [1.942, 2.382, 490], [2.43, 2.625, 880], [14.759, 14.876, 1870]]
+points = [
+  { km = 1.518, kind = "signal", signal = "main", dir = -1 },
+  { km = 1.763, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 2.74, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 2.765, kind = "signal", signal = "distant", dir = -1 },
+  { km = 4.116, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 4.23, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 5.305, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 5.418, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 6.253, kind = "stop", label = "Paese - Castagnole", pos = [45.69112, 12.18256] },
+  { km = 6.5, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 7.797, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 8.002, kind = "signal", signal = "distant", dir = 1 },
+  { km = 9.194, kind = "signal", signal = "main", dir = 1 },
+  { km = 10.037, kind = "signal", label = "2", signal = "main", dir = -1 },
+  { km = 10.082, kind = "station", label = "Postioma", pos = [45.71591, 12.14839] },
+  { km = 10.395, kind = "signal", label = "2", signal = "main", dir = 1 },
+  { km = 11.245, kind = "signal", signal = "main", dir = -1 },
+  { km = 12.448, kind = "signal", signal = "distant", dir = -1 },
+  { km = 13.172, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 13.32, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 14.391, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 14.528, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 15.049, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 15.088, kind = "stop", label = "Trevignano-Signoressa", pos = [45.74786, 12.10303] },
+  { km = 16.242, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 17.324, kind = "signal", signal = "distant", dir = 1 },
+  { km = 18.527, kind = "signal", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 11.26, kmTo = 11.319, length = 59 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "y`uuG}dtiAsKtSqBtGs@bGoBlb@sBvK{CjFkLxKkP`W", v = 80 },
+  { line = "k}vuG_cpiAayMtrSksBtfE", v = 140 },
+  { line = "ykivGsguhA_c@b}@", v = 115 },
+]
+posts = [[1, 45.66045, 12.23263], [2, 45.66385, 12.22108], [3, 45.67014, 12.21184], [4, 45.6766, 12.20289], [5, 45.68307, 12.19392], [6, 45.68955, 12.18492], [7, 45.69598, 12.17598], [8, 45.7024, 12.16704], [9, 45.70889, 12.15801], [10, 45.71534, 12.14902], [11, 45.72171, 12.14014], [12, 45.72817, 12.13114], [13, 45.73462, 12.12216], [14, 45.74065, 12.11375], [15, 45.74741, 12.10399], [16, 45.75319, 12.09403], [17, 45.75887, 12.08423], [18, 45.76461, 12.07434], [19, 45.77037, 12.0644]]

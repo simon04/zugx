@@ -1,0 +1,78 @@
+id = "ferrovia-sesto-calende-laveno"
+name = "Ferrovia Sesto Calende - Laveno"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Sesto Calende"
+to = "Laveno Mombello Lago"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 21.986
+length = 21.986
+speeds = [[0, 0.319, 30, 30], [0.319, 1.229, "", ""], [1.229, 16.964, 130, 130], [16.964, 21.113, 110, 110], [21.113, 21.925, 65, 65], [21.925, 21.986, 30, 30]]
+curves = [[0.325, 0.725, 400], [5.825, 5.95, 1560], [8.125, 8.425, 1360], [8.825, 9.025, 1160], [9.675, 10.05, 1350], [12.025, 12.175, 1660], [17.75, 18.075, 720], [18.575, 18.8, 1170], [19.375, 19.65, 1790], [19.75, 20.25, 1540], [21.475, 21.875, 420]]
+points = [
+  { km = 0, kind = "station", label = "Laveno Mombello Lago", pos = [45.90835, 8.61871] },
+  { km = 0.813, kind = "station", label = "Laveno-Mombello", pos = [45.90326, 8.62443] },
+  { km = 4.039, kind = "halt", label = "Sangiano", pos = [45.87449, 8.63088] },
+  { km = 4.816, kind = "halt", label = "Leggiuno-Monvalle", pos = [45.86738, 8.6295] },
+  { km = 21.811, kind = "station", label = "Sesto Calende", pos = [45.72606, 8.62858], uic = "8301026" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.603, kmTo = 0.638, length = 35 },
+  { kind = "tunnel", kmFrom = 1.458, kmTo = 2.616, length = 1158 },
+  { kind = "tunnel", kmFrom = 5.611, kmTo = 5.889, length = 278 },
+  { kind = "bridge", kmFrom = 6.812, kmTo = 6.839, length = 27 },
+  { kind = "bridge", kmFrom = 7.722, kmTo = 7.762, length = 40 },
+  { kind = "bridge", kmFrom = 9.946, kmTo = 9.957, length = 11 },
+  { kind = "bridge", kmFrom = 10.168, kmTo = 10.187, length = 19 },
+  { kind = "bridge", kmFrom = 17.818, kmTo = 17.853, length = 35 },
+  { kind = "bridge", kmFrom = 20.961, kmTo = 20.974, length = 13 },
+  { kind = "bridge", kmFrom = 21.486, kmTo = 21.514, length = 28 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "unewGmgrs@hHaU", v = 30 },
+  { line = "keewGo}rs@lC{GvEqDhb@aE" },
+  { line = "{vcwG_rss@xKw@", v = 130 },
+  { line = "ajcwGwsss@x_AiH", tunnel = true, v = 130 },
+  { line = "giawGa}ss@rfDkU", v = 130 },
+  { line = "sa|vGmsts@pNw@", tunnel = true, v = 130 },
+  { line = "ar{vGeuts@jdAnCt{@TrE^f_@rJ|l@nBnEj@lH`CrjBty@jgCxm@~`C|p@", v = 130 },
+  { line = "guhvG__os@pj@|OtFt@vKoAnXeGbG{B|c@sXbRaSbIuNrCiHvVwu@", v = 110 },
+  { line = "aubvGkxrs@zM_`@vBkCfD{BhFq@", v = 65 },
+  { line = "{uavGects@jBL", v = 30 },
+]
+posts = [[0, 45.90843, 8.61831], [1, 45.90154, 8.62477], [2, 45.89259, 8.62606], [3, 45.88364, 8.62733], [4, 45.87469, 8.6285], [5, 45.86573, 8.62972], [6, 45.85677, 8.6307], [7, 45.84779, 8.6301], [8, 45.8388, 8.62996], [9, 45.82998, 8.62779], [10, 45.82106, 8.62657], [11, 45.81266, 8.62197], [12, 45.80425, 8.6174], [13, 45.79553, 8.61425], [14, 45.78678, 8.61129], [15, 45.77805, 8.6082], [16, 45.76936, 8.60486], [17, 45.76069, 8.60147], [18, 45.75195, 8.59868], [19, 45.74337, 8.60232], [20, 45.73581, 8.60913], [21, 45.73078, 8.61977]]
+
+[[connections]]
+km = 0
+station = "Laveno Mombello Lago"
+lines = [
+  { id = "ferrovia-saronno-laveno", name = "Ferrovia Saronno-Laveno", km = 51.154 },
+]
+
+[[connections]]
+km = 0.813
+station = "Laveno-Mombello"
+lines = [
+  { id = "ferrovia-gallarate-laveno", name = "Ferrovia Gallarate-Laveno", km = 0.073 },
+  { id = "ferrovia-saronno-laveno", name = "Ferrovia Saronno-Laveno", km = 50.416 },
+]
+
+[[connections]]
+km = 4.039
+station = "Sangiano"
+lines = [
+  { id = "ferrovia-gallarate-laveno", name = "Ferrovia Gallarate-Laveno", km = 3.332 },
+]
+
+[[connections]]
+km = 21.811
+station = "Sesto Calende"
+lines = [
+  { id = "ferrovia-domodossola-milano", name = "Ferrovia Domodossola-Milano", km = 61.447 },
+]

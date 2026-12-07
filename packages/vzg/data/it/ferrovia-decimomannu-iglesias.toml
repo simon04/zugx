@@ -1,0 +1,59 @@
+id = "ferrovia-decimomannu-iglesias"
+ref = "163"
+name = "Ferrovia Decimomannu – Iglesias"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q802152"
+from = "Decimomannu"
+to = "Iglesias"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 37.716
+length = 37.716
+speeds = [[0, 37.716, 140, 140]]
+curves = [[0.45, 0.9, 550], [3.225, 3.475, 1220], [9.275, 9.625, 690], [10.25, 10.3, 2550], [10.35, 10.675, 920], [10.825, 11.075, 1450], [14.25, 14.7, 1150], [20.575, 20.725, 1000], [21.925, 22.05, 1240], [22.25, 22.3, 2360], [22.8, 22.875, 2070], [25.275, 25.325, 2130], [25.475, 25.525, 2200], [29.7, 29.9, 1080], [33.225, 33.5, 1280], [36.225, 36.5, 1170]]
+points = [
+  { km = 0, kind = "station", label = "Decimomannu", pos = [39.30465, 8.96579], uic = "8312888" },
+  { km = 0.183, kind = "signal", signal = "main", dir = 1 },
+  { km = 2.226, kind = "signal", signal = "stop", dir = -1 },
+  { km = 2.298, kind = "stop", label = "Villaspeciosa-Uta", pos = [39.30419, 8.94054], uic = "8312956", ele = 10 },
+  { km = 2.303, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 2.325, kind = "signal", signal = "stop", dir = 1 },
+  { km = 13.474, kind = "station", label = "Siliqua", pos = [39.297, 8.81316], uic = "8312954" },
+  { km = 28.439, kind = "signal", signal = "main", dir = -1 },
+  { km = 28.5, kind = "station", label = "Villamassargia-Domusnovas", pos = [39.29476, 8.64237], uic = "8312952" },
+  { km = 28.831, kind = "signal", signal = "main", dir = 1 },
+  { km = 29.318, kind = "signal", signal = "main", dir = -1 },
+  { km = 36.13, kind = "signal", signal = "distant,electricity", dir = 1 },
+  { km = 36.937, kind = "signal", signal = "electricity,main", dir = 1 },
+  { km = 37.435, kind = "signal", signal = "electricity,main", dir = -1 },
+  { km = 37.644, kind = "station", label = "Iglesias", uic = "8312950", pos = [39.31054, 8.53974] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.104, kmTo = 1.325, length = 221 },
+  { kind = "bridge", kmFrom = 2.133, kmTo = 2.176, length = 43 },
+  { kind = "bridge", kmFrom = 13.08, kmTo = 13.1, length = 21 },
+  { kind = "bridge", kmFrom = 13.743, kmTo = 13.791, length = 48 },
+  { kind = "bridge", kmFrom = 16.457, kmTo = 16.467, length = 10 },
+  { kind = "bridge", kmFrom = 17.352, kmTo = 17.362, length = 10 },
+  { kind = "bridge", kmFrom = 17.674, kmTo = 17.684, length = 10 },
+  { kind = "bridge", kmFrom = 23.458, kmTo = 23.468, length = 10 },
+  { kind = "bridge", kmFrom = 28.126, kmTo = 28.149, length = 23 },
+  { kind = "bridge", kmFrom = 28.907, kmTo = 28.932, length = 25 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kt{nFmbvu@aOv`@iAzHGhGdIbz@dZdwBrQzqLdBtK|Wlv@bAdFXbFRfQg@rQa[~`FE`QnY~~BpXz`Cx\\dlCnD~\\Pj`BeAdSaExf@kK`fCoE`y@yv@xkHgBlyF[jLuh@tlE}AdG{b@zmA", v = 140 },
+]
+posts = [[0, 39.30454, 8.96567], [1, 39.30719, 8.95511], [2, 39.30495, 8.94386], [3, 39.30238, 8.93273], [4, 39.30118, 8.92127], [5, 39.30069, 8.90966], [6, 39.30021, 8.89806], [7, 39.29975, 8.88645], [8, 39.29924, 8.87485], [9, 39.29876, 8.86325], [10, 39.29594, 8.85249], [11, 39.29353, 8.84161], [12, 39.29493, 8.83013], [13, 39.29636, 8.81866], [14, 39.29777, 8.80718], [15, 39.29722, 8.79577], [16, 39.29484, 8.78456], [17, 39.29257, 8.77332], [18, 39.29035, 8.76206], [19, 39.28802, 8.75083], [20, 39.28567, 8.73962], [21, 39.28415, 8.72824], [22, 39.28416, 8.71662], [23, 39.28565, 8.70517], [24, 39.28672, 8.69363], [25, 39.28777, 8.68209], [26, 39.28951, 8.6707], [27, 39.29161, 8.6594], [28, 39.29371, 8.64811], [29, 39.29581, 8.63681], [30, 39.29751, 8.62543], [31, 39.29764, 8.61381], [32, 39.29777, 8.60219], [33, 39.2979, 8.59057], [34, 39.29939, 8.57918], [35, 39.30167, 8.56793], [36, 39.30394, 8.55669], [37, 39.30769, 8.54621]]
+
+[[connections]]
+km = 0
+station = "Decimomannu"
+lines = [
+  { id = "ferrovia-cagliari-golfo-aranci", ref = "162;163", name = "Ferrovia Cagliari – Golfo Aranci", km = 16.23 },
+]

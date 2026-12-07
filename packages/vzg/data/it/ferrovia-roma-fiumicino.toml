@@ -1,0 +1,133 @@
+id = "ferrovia-roma-fiumicino"
+name = "Ferrovia Roma-Fiumicino"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q803107"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 32.825
+length = 32.825
+speeds = [[0, 0.508, 60, 60], [0.508, 1.494, 70, 70], [1.494, 9.126, 125, 125], [9.126, 21.346, 110, 110], [21.346, 28.266, 70, 70], [28.266, 32.414, 65, 65], [32.414, 32.825, 60, 60]]
+curves = [[0.2, 0.25, 1690], [0.325, 0.4, 2650], [0.875, 1.425, 560], [1.5, 1.55, 2170], [1.8, 1.875, 1540], [1.925, 2, 1760], [8.075, 8.2, 1820], [8.6, 9.05, 950], [10.15, 10.525, 690], [11.575, 12.025, 1740], [12.55, 12.975, 1090], [13.425, 13.875, 580], [14.9, 15.625, 2180], [16.125, 16.7, 620], [17.825, 18.475, 510], [19.45, 19.8, 1070], [20.65, 21.175, 730], [21.275, 22.15, 550], [22.225, 22.975, 350], [24.175, 24.425, 530], [24.5, 24.65, 830], [25.05, 25.15, 1710], [25.575, 25.775, 1050], [26.05, 26.1, 1970], [26.2, 26.75, 460], [26.825, 27.35, 450], [27.675, 28.1, 850], [28.3, 28.825, 700], [29.55, 29.625, 1900], [29.675, 29.75, 1930], [30.075, 30.15, 2600], [30.225, 30.5, 620], [30.55, 30.625, 2810], [30.8, 30.9, 1970], [31.1, 31.675, 680], [31.725, 31.775, 1830], [31.85, 31.975, 1580], [32.4, 32.725, 1010]]
+points = [
+  { km = 0.004, kind = "stop", label = "Fiumicino Aeroporto", pos = [41.79335, 12.25186] },
+  { km = 4.431, kind = "signal", signal = "stop", dir = -1 },
+  { km = 4.564, kind = "station", label = "Parco Leonardo", pos = [41.79979, 12.29615] },
+  { km = 4.678, kind = "signal", signal = "stop", dir = 1 },
+  { km = 6.642, kind = "signal", signal = "stop", dir = -1 },
+  { km = 6.778, kind = "stop", label = "Fiera di Roma", pos = [41.80986, 12.31881] },
+  { km = 6.905, kind = "signal", signal = "stop", dir = 1 },
+  { km = 9.126, kind = "station", label = "Ponte Galeria", pos = [41.81834, 12.34477], uic = "8308403" },
+  { km = 14.195, kind = "signal", signal = "main,shape", dir = -1 },
+  { km = 14.514, kind = "signal", signal = "stop", dir = -1 },
+  { km = 14.688, kind = "stop", label = "Muratella", pos = [41.82476, 12.40863] },
+  { km = 14.753, kind = "signal", signal = "stop", dir = 1 },
+  { km = 14.759, kind = "signal", signal = "main,shape", dir = 1 },
+  { km = 14.828, kind = "signal", signal = "main,shape", dir = -1 },
+  { km = 16.781, kind = "signal", signal = "stop", dir = -1 },
+  { km = 16.924, kind = "stop", label = "Magliana", pos = [41.83431, 12.43103], uic = "8308404" },
+  { km = 17.028, kind = "signal", signal = "stop", dir = 1 },
+  { km = 19.759, kind = "signal", signal = "main,shape", dir = -1 },
+  { km = 19.764, kind = "signal", signal = "stop", dir = -1 },
+  { km = 19.895, kind = "stop", label = "Villa Bonelli", pos = [41.84791, 12.45512] },
+  { km = 20.014, kind = "signal", signal = "stop", dir = 1 },
+  { km = 23.11, kind = "stop", label = "Roma Trastevere", pos = [41.87215, 12.46608] },
+  { km = 24.385, kind = "station", label = "Piramide", pos = [41.87486, 12.48248] },
+  { km = 24.688, kind = "stop", label = "Roma Ostiense", pos = [41.87194, 12.48481] },
+  { km = 27.838, kind = "station", label = "Ponte Lungo", pos = [41.87786, 12.51894] },
+  { km = 28.266, kind = "station", label = "Roma Tuscolana", pos = [41.87926, 12.52364], uic = "8308408" },
+  { km = 29.405, kind = "halt", label = "Pigneto", pos = [41.88854, 12.52821] },
+  { km = 32, kind = "station", label = "Roma Tiburtina", pos = [41.91119, 12.53156], uic = "8308217" },
+  { km = 32.036, kind = "station", label = "Tiburtina FS", pos = [41.91076, 12.53006] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 1.494, length = 1494 },
+  { kind = "tunnel", kmFrom = 7.168, kmTo = 7.362, length = 194 },
+  { kind = "tunnel", kmFrom = 7.427, kmTo = 7.479, length = 52 },
+  { kind = "bridge", kmFrom = 8.384, kmTo = 8.397, length = 12 },
+  { kind = "bridge", kmFrom = 8.832, kmTo = 8.884, length = 53 },
+  { kind = "tunnel", kmFrom = 12.937, kmTo = 13.011, length = 74 },
+  { kind = "bridge", kmFrom = 15.697, kmTo = 15.728, length = 31 },
+  { kind = "bridge", kmFrom = 17.366, kmTo = 17.388, length = 22 },
+  { kind = "bridge", kmFrom = 20.242, kmTo = 20.258, length = 16 },
+  { kind = "bridge", kmFrom = 20.769, kmTo = 20.787, length = 18 },
+  { kind = "bridge", kmFrom = 22.127, kmTo = 22.152, length = 24 },
+  { kind = "bridge", kmFrom = 23.201, kmTo = 23.248, length = 48 },
+  { kind = "bridge", kmFrom = 23.495, kmTo = 23.655, length = 160 },
+  { kind = "bridge", kmFrom = 24.125, kmTo = 24.152, length = 27 },
+  { kind = "bridge", kmFrom = 24.271, kmTo = 24.311, length = 40 },
+  { kind = "tunnel", kmFrom = 25.246, kmTo = 25.437, length = 191 },
+  { kind = "tunnel", kmFrom = 30.221, kmTo = 30.33, length = 109 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "swa~F}|wiAzU{U", v = 60 },
+  { line = "w`a~FysxiA~RqRhEuHfAwDTaE[cDmBcH", v = 70 },
+  { line = "yg`~FckziA{Kw]}tC_pI", v = 125 },
+  { line = "sje~F{zejAsDsK", tunnel = true, v = 125 },
+  { line = "gpe~FogfjA{@eC", v = 125 },
+  { line = "cre~FukfjAo@iB", tunnel = true, v = 125 },
+  { line = "sse~F_ofjAwQki@sKyc@y@_Ml@aS", v = 125 },
+  { line = "ksf~Fg`jjA`GqlAJwKq@yGiX{lAmCePeAgMeCcl@FyJx@}J", v = 110 },
+  { line = "qng~FqurjAd@kD", tunnel = true, v = 110 },
+  { line = "kmg~F}zrjAlGue@GaKsAmIoWceAuFsQoKmTs[}c@uBuFmAkG_@wKzC{}Ak@aJuBuHaCeEsDiDux@qf@sIwB{p@sHuH{BaHqFqJoO", v = 110 },
+  { line = "svn~Fax`kAwCeDcDqBgGsBeFc@mIxAmOrJyD`@gDc@", v = 70 },
+  { line = "{up~Few`kAmAa@", tunnel = true, v = 70 },
+  { line = "ixp~Fgx`kAuBuAiBeCkBwHcFs`BVcIpD{QjE_n@", v = 70 },
+  { line = "c}p~FovfkAf@iM", tunnel = true, v = 70 },
+  { line = "{{p~FydgkAt@wTs@}f@m@{GsAeF_CiEcOcLoEoHiBgKiB{f@oDeLiHuM", v = 70 },
+  { line = "}or~Fo_mkAmHoKoFwDwDy@_Uu@", v = 65 },
+  { line = "s|s~FgumkAmAG", tunnel = true, v = 65 },
+  { line = "a_t~FoumkA{k@oD", v = 65 },
+  { line = "}ku~F_{mkAiAG", tunnel = true, v = 65 },
+  { line = "gnu~Fg{mkAcIW", v = 65 },
+  { line = "kxu~F_|mkAcEQ", tunnel = true, v = 65 },
+  { line = "o~u~Fq|mkA_DcAsSiNqNqHuK}BgMpAgNnGgWlO", v = 65 },
+  { line = "cjy~F_`nkAgJjD_J`A", v = 60 },
+]
+posts = [[0, 41.79338, 12.25183], [1, 41.78618, 12.25905], [2, 41.78796, 12.26966], [3, 41.79258, 12.28001], [4, 41.79719, 12.29037], [5, 41.8018, 12.30072], [6, 41.80642, 12.31107], [7, 41.81101, 12.32144], [8, 41.81562, 12.33181], [9, 41.81846, 12.34301], [10, 41.81723, 12.35496], [11, 41.81916, 12.36641], [12, 41.82229, 12.37768], [13, 41.82249, 12.38962], [14, 41.82213, 12.40114], [15, 41.82598, 12.41205], [16, 41.83182, 12.42114], [17, 41.8342, 12.432], [18, 41.83376, 12.44403], [19, 41.84058, 12.45121], [20, 41.84893, 12.45533], [21, 41.85761, 12.458], [22, 41.86523, 12.46281], [23, 41.87205, 12.46476], [24, 41.87296, 12.47678], [25, 41.87138, 12.4885], [26, 41.87075, 12.5005], [27, 41.87519, 12.50983], [28, 41.87765, 12.52115], [29, 41.88496, 12.52697], [30, 41.89392, 12.528], [31, 41.90226, 12.53183], [32, 41.91077, 12.53106]]
+
+[[connections]]
+km = 23.11
+station = "Roma Trastevere"
+lines = [
+  { id = "ferrovia-roma-capranica-viterbo", name = "Ferrovia Roma-Capranica-Viterbo", km = 0.09 },
+  { id = "roma-capranica-viterbo", name = "Roma-Capranica-Viterbo", km = 1.856 },
+]
+
+[[connections]]
+km = 24.688
+station = "Roma Ostiense"
+lines = [
+  { id = "roma-capranica-viterbo", name = "Roma-Capranica-Viterbo", km = 0.278 },
+]
+
+[[connections]]
+km = 29.405
+station = "Pigneto"
+lines = [
+  { id = "ferrovia-roma-cassino-napoli", ref = "116;125", name = "Ferrovia Roma – Cassino – Napoli", km = 2.759 },
+  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", km = 210.993 },
+]
+
+[[connections]]
+km = 32
+station = "Roma Tiburtina"
+lines = [
+  { id = "ferrovia-roma-sulmona-pescara", ref = "115;104", name = "Ferrovia Roma – Sulmona – Pescara", km = 1.189 },
+  { id = "direttissima-firenze-s-m-n-roma-termini", name = "Direttissima Firenze S.M.N. - Roma Termini", km = 4.466 },
+  { id = "ferrovia-roma-firenze", name = "Ferrovia Roma Firenze", km = 309.387 },
+]
+
+[[connections]]
+km = 32.036
+station = "Tiburtina FS"
+lines = [
+  { id = "ferrovia-roma-sulmona-pescara", ref = "115;104", name = "Ferrovia Roma – Sulmona – Pescara", km = 1.203 },
+  { id = "direttissima-firenze-s-m-n-roma-termini", name = "Direttissima Firenze S.M.N. - Roma Termini", km = 4.48 },
+  { id = "ferrovia-roma-firenze", name = "Ferrovia Roma Firenze", km = 309.363 },
+]

@@ -1,0 +1,190 @@
+id = "ferrovia-bari-taranto"
+name = "Ferrovia Bari-Taranto"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Bari Centrale"
+to = "Taranto"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 103.979
+length = 103.979
+speeds = [[0, 2.126, 65, 65], [2.126, 4.129, 100, 100], [4.129, 5.824, 140, 140], [5.824, 35.598, 150, 150], [35.598, 37.697, 140, 140], [37.697, 98.378, 150, 150], [98.378, 102.456, 125, 125], [102.456, 103.979, 65, 65]]
+curves = [[0.225, 0.35, 1600], [0.425, 0.525, 1070], [0.775, 0.85, 1870], [0.95, 1.4, 920], [1.45, 1.775, 510], [2, 2.45, 450], [2.95, 3.6, 560], [4.35, 5.175, 770], [6.775, 7.3, 2200], [7.35, 7.475, 1600], [7.575, 7.675, 1830], [8.7, 8.85, 1790], [9.075, 9.7, 2290], [10.775, 12.4, 2200], [14.975, 15.475, 1120], [15.875, 16.275, 1140], [17.475, 18.025, 1190], [19.225, 20.075, 1130], [26.425, 27.1, 1550], [31.175, 31.225, 2820], [31.425, 31.625, 2680], [31.75, 31.825, 2800], [32.15, 32.2, 2740], [32.325, 32.375, 2970], [32.475, 32.55, 2770], [32.675, 32.75, 2740], [34.05, 35.8, 1060], [36.175, 36.775, 610], [40.975, 41.05, 2760], [44.05, 44.35, 1410], [48, 48.65, 1600], [52.175, 52.5, 1780], [54.4, 54.45, 2680], [54.55, 54.625, 2740], [55.925, 56.05, 1800], [57.575, 57.65, 2090], [63, 63.775, 2060], [67.625, 67.825, 2190], [68.15, 69.05, 1110], [69.175, 69.25, 2140], [69.425, 69.475, 2360], [70.85, 71.25, 1320], [71.875, 71.95, 2490], [72.15, 72.8, 1510], [72.95, 73.875, 1380], [74.125, 74.35, 1500], [76.475, 76.75, 1800], [79.1, 79.2, 2410], [79.325, 79.4, 2660], [79.45, 79.525, 2840], [79.6, 79.675, 2890], [79.975, 80.7, 1630], [82.025, 82.5, 1990], [85.975, 86.425, 1200], [93.2, 93.525, 2440], [97.35, 98.675, 1060], [99.125, 99.35, 800], [99.425, 99.825, 570], [100.025, 101.125, 550], [102, 102.3, 1510], [102.45, 102.675, 1770], [103.1, 103.65, 490], [103.725, 103.875, 500]]
+points = [
+  { km = 0, kind = "station", label = "Bari Centrale", pos = [41.11767, 16.87007], uic = "8311119" },
+  { km = 0, kind = "station", label = "Bari Centrale (FSE)", pos = [41.11723, 16.87063] },
+  { km = 0.161, kind = "station", label = "Bari Centrale (FAL)", pos = [41.11846, 16.86813] },
+  { km = 0.161, kind = "station", label = "Bari Centrale (FT)", pos = [41.11831, 16.86815] },
+  { km = 0.66, kind = "halt", label = "Quintino Sella", pos = [41.11807, 16.86221] },
+  { km = 1.297, kind = "station", label = "Bari Scalo", pos = [41.11495, 16.8543] },
+  { km = 1.545, kind = "halt", label = "Brigata Bari", pos = [41.11805, 16.85202] },
+  { km = 4.695, kind = "station", label = "Bari Villaggio del Lavoratore", pos = [41.10415, 16.82273], uic = "8311003" },
+  { km = 9.69, kind = "station", label = "Modugno", pos = [41.07176, 16.78517] },
+  { km = 14.533, kind = "station", label = "Bitetto-Palo del Colle", pos = [41.0457, 16.7436], uic = "8311501" },
+  { km = 18.654, kind = "station", label = "Grumo Appula", pos = [41.01518, 16.71917] },
+  { km = 37.002, kind = "station", label = "Acquaviva delle Fonti", pos = [40.89278, 16.83978], uic = "8311504" },
+  { km = 49.708, kind = "station", label = "Gioia del Colle", pos = [40.79687, 16.91663], uic = "8311505" },
+  { km = 70.22, kind = "station", label = "Castellaneta", pos = [40.6195, 16.92866] },
+  { km = 75.405, kind = "station", label = "Palagianello", pos = [40.6067, 16.98463], uic = "8311508" },
+  { km = 86.513, kind = "station", label = "Massafra", pos = [40.58297, 17.10789], uic = "8311510" },
+  { km = 103.979, kind = "station", label = "Taranto", uic = "8311465", pos = [40.48369, 17.22421] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 3.434, kmTo = 3.494, length = 59 },
+  { kind = "bridge", kmFrom = 4.389, kmTo = 4.497, length = 108 },
+  { kind = "tunnel", kmFrom = 5.358, kmTo = 6.012, length = 654 },
+  { kind = "tunnel", kmFrom = 6.32, kmTo = 6.503, length = 183 },
+  { kind = "tunnel", kmFrom = 6.98, kmTo = 7.059, length = 79 },
+  { kind = "tunnel", kmFrom = 7.169, kmTo = 7.243, length = 75 },
+  { kind = "tunnel", kmFrom = 7.642, kmTo = 7.742, length = 100 },
+  { kind = "tunnel", kmFrom = 8.788, kmTo = 9.252, length = 464 },
+  { kind = "tunnel", kmFrom = 9.463, kmTo = 9.525, length = 63 },
+  { kind = "tunnel", kmFrom = 9.956, kmTo = 10.007, length = 51 },
+  { kind = "bridge", kmFrom = 10.597, kmTo = 10.923, length = 326 },
+  { kind = "tunnel", kmFrom = 11.013, kmTo = 11.101, length = 88 },
+  { kind = "tunnel", kmFrom = 11.205, kmTo = 11.269, length = 64 },
+  { kind = "bridge", kmFrom = 12.941, kmTo = 13.365, length = 424 },
+  { kind = "bridge", kmFrom = 15.027, kmTo = 15.043, length = 16 },
+  { kind = "tunnel", kmFrom = 15.6, kmTo = 15.655, length = 55 },
+  { kind = "bridge", kmFrom = 15.805, kmTo = 15.822, length = 17 },
+  { kind = "bridge", kmFrom = 15.857, kmTo = 15.879, length = 22 },
+  { kind = "tunnel", kmFrom = 16.334, kmTo = 16.395, length = 61 },
+  { kind = "bridge", kmFrom = 17.702, kmTo = 17.72, length = 18 },
+  { kind = "bridge", kmFrom = 31.242, kmTo = 31.368, length = 126 },
+  { kind = "tunnel", kmFrom = 42.069, kmTo = 42.134, length = 65 },
+  { kind = "tunnel", kmFrom = 55.227, kmTo = 56.042, length = 815 },
+  { kind = "tunnel", kmFrom = 56.751, kmTo = 60.19, length = 3438 },
+  { kind = "bridge", kmFrom = 62.12, kmTo = 63.692, length = 1572 },
+  { kind = "tunnel", kmFrom = 63.955, kmTo = 67.968, length = 4013 },
+  { kind = "bridge", kmFrom = 68.146, kmTo = 68.646, length = 500 },
+  { kind = "tunnel", kmFrom = 68.757, kmTo = 69.821, length = 1064 },
+  { kind = "bridge", kmFrom = 71.208, kmTo = 71.451, length = 244 },
+  { kind = "bridge", kmFrom = 71.667, kmTo = 71.707, length = 40 },
+  { kind = "bridge", kmFrom = 71.752, kmTo = 72.103, length = 351, name = "Ponte Santa Lucia" },
+  { kind = "bridge", kmFrom = 72.687, kmTo = 75.064, length = 2377 },
+  { kind = "bridge", kmFrom = 75.205, kmTo = 75.229, length = 24 },
+  { kind = "bridge", kmFrom = 75.548, kmTo = 75.596, length = 48 },
+  { kind = "bridge", kmFrom = 76.049, kmTo = 76.149, length = 100 },
+  { kind = "bridge", kmFrom = 80.31, kmTo = 80.408, length = 98 },
+  { kind = "bridge", kmFrom = 85.458, kmTo = 85.483, length = 26 },
+  { kind = "bridge", kmFrom = 85.981, kmTo = 86.006, length = 25 },
+  { kind = "bridge", kmFrom = 86.763, kmTo = 86.78, length = 17 },
+  { kind = "bridge", kmFrom = 94.695, kmTo = 94.728, length = 33 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "iw}yFq}}eBh@zSGtMtBhs@_@`IuBpNInEz@hI`F~W", v = 65 },
+  { line = "sn}yFgbyeBpB|DrClCfNpF", v = 100 },
+  { line = "ew|yFipxeBbA^", tunnel = true, v = 100 },
+  { line = "au|yFioxeBtUtJjE`FhC`G", v = 100 },
+  { line = "us{yFotweBHV", tunnel = true, v = 100 },
+  { line = "ks{yFwsweBb@hB", v = 100 },
+  { line = "gr{yFmpweB`@bC", tunnel = true, v = 100 },
+  { line = "eq{yFilweBtC~m@", v = 100 },
+  { line = "ol{yFi}ueBdAdRhAlIbCnIdDjG", v = 140 },
+  { line = "u~zyFylteB~@nA", tunnel = true, v = 140 },
+  { line = "u|zyFijteB~AbB", v = 140 },
+  { line = "uyzyFegteBn@l@", tunnel = true, v = 140 },
+  { line = "exzyFweteBvQnJ", v = 140 },
+  { line = "mezyFgzseBfWdL", tunnel = true, v = 140 },
+  { line = "emyyFamseBvHnD", tunnel = true, v = 150 },
+  { line = "mcyyFqgseBzN|G", v = 150 },
+  { line = "qsxyFs~reBlHjD", tunnel = true, v = 150 },
+  { line = "cjxyFgyreBdOhH`G~D", v = 150 },
+  { line = "{qwyF}ireBvB`B", tunnel = true, v = 150 },
+  { line = "cnwyF{freB`DrC", v = 150 },
+  { line = "aiwyFgbreBjBhB", tunnel = true, v = 150 },
+  { line = "uewyF}~qeBlOdS", v = 150 },
+  { line = "guvyFwjqeBrBvD", tunnel = true, v = 150 },
+  { line = "sqvyF_eqeB`KdS", v = 150 },
+  { line = "qevyFyppeB^t@", tunnel = true, v = 150 },
+  { line = "qdvyFcopeBdVlf@", v = 150 },
+  { line = "kmuyFugoeBvKb]", tunnel = true, v = 150 },
+  { line = "s`uyFqineB~BxM", v = 150 },
+  { line = "s|tyFwzmeB^lC", tunnel = true, v = 150 },
+  { line = "s{tyFivmeBxCl^", v = 150 },
+  { line = "yvtyF{vleBNxB", tunnel = true, v = 150 },
+  { line = "ivtyFasleBlCpb@", v = 150 },
+  { line = "{qtyFookeBDl@", tunnel = true, v = 150 },
+  { line = "uqtyFankeBFjA", v = 150 },
+  { line = "mqtyFukkeBFv@", tunnel = true, v = 150 },
+  { line = "eqtyF}ikeBjDn_@", v = 150 },
+  { line = "yktyFmijeBp@fE", tunnel = true, v = 150 },
+  { line = "gjtyFecjeBbAdF", v = 150 },
+  { line = "chtyF_|ieBj@jC", tunnel = true, v = 150 },
+  { line = "wftyFswieBdF`Q~HtQbInM`JjKrc@d_@t{A|`ApEfEtElGxG|N", v = 150 },
+  { line = "_inyFgwceBt@lB", tunnel = true, v = 150 },
+  { line = "ignyFysceBnJzSzDlFpG`G", v = 150 },
+  { line = "kmmyFmobeBzApA", tunnel = true, v = 150 },
+  { line = "ojmyF{lbeBjr@dl@hGzDbHjCbInAtdApH~IGpHiAxIiDnHmF|iBmlBrLcKxQmM|]uQdmCyaApOwI", v = 150 },
+  { line = "}c}xF}`heBv@m@", tunnel = true, v = 150 },
+  { line = "eb}xFkbheB~LgNb}AqcC", v = 150 },
+  { line = "avyxFevleB^m@", tunnel = true, v = 150 },
+  { line = "auyxFswleBh_AczAbJkRlH_TtEcRlEgXnOyqBfByKfCuIfH}MxEiF~EqDtM}ExGq@~F@", v = 150 },
+  { line = "odtxFavweBtGt@|ZbHrFFpEu@jH}Dpk@ek@", v = 140 },
+  { line = "w{pxFy~xeBnsCyrCdl@{r@", v = 150 },
+  { line = "azjxFof_fBvAeB", tunnel = true, v = 150 },
+  { line = "iwjxFui_fBdnAizAvJqJlyDu~B`KyEhKgCvKw@|iEoI~LyB~aBcc@nP{Bn\\wB", v = 150 },
+  { line = "{quwFcwhfBtl@qC", tunnel = true, v = 150 },
+  { line = "edtwFu{hfBvf@bB", v = 150 },
+  { line = "m|rwFqxhfBxn@hChpCI", tunnel = true, v = 150 },
+  { line = "i{lwFqthfBdUg@zjCmMjKL~Iz@pIfB`MdE", v = 150 },
+  { line = "gifwFoxhfBrr@tUho@jQfm@tNpp@rLhUdB", tunnel = true, v = 150 },
+  { line = "eo_wF}nffBxLJ~Ga@nHiBpIoE", v = 150 },
+  { line = "id~vFmyffBbJuJ|FcJtSmb@", tunnel = true, v = 150 },
+  { line = "q||vFushfB~`@ez@hE{KxCsMrRcnAnG{QtMoTjF{LlCmJtB{Oh@wYMaRsLccBcD}|@HuNdKopDWoYeD}n@JwPlA_PnV_eBfCkMncBqqFdEmJ`GeIjjE_rExSyQdlAq|@tNeNlhCetDpX}^zGeFrIuDfLsAhLt@", v = 150 },
+  { line = "_aevFk||gBfL`EvZxRvLtOhFhDnHvAdOrAtHeArFaDpEeGxBgGdA{GRoFiHwnADyZ", v = 125 },
+  { line = "{savFwz_hBh@eLlEyd@NeL_BsJ_JmNwCeK", v = 65 },
+]
+posts = [[0, 41.11749, 16.87017], [1, 41.11683, 16.85828], [2, 41.11655, 16.8467], [3, 41.10913, 16.84092], [4, 41.10566, 16.8307], [5, 41.10219, 16.82021], [6, 41.09394, 16.81551], [7, 41.08575, 16.81059], [8, 41.0793, 16.8024], [9, 41.07396, 16.79282], [10, 41.07127, 16.78154], [11, 41.06961, 16.76982], [12, 41.06512, 16.7596], [13, 41.05795, 16.75245], [14, 41.05007, 16.74672], [15, 41.04214, 16.74109], [16, 41.03631, 16.73217], [17, 41.02899, 16.72527], [18, 41.02104, 16.72001], [19, 41.01209, 16.71877], [20, 41.00345, 16.72068], [21, 40.99633, 16.72795], [22, 40.98922, 16.73525], [23, 40.98182, 16.742], [24, 40.9736, 16.74678], [25, 40.96512, 16.75075], [26, 40.95665, 16.75474], [27, 40.94865, 16.75996], [28, 40.94245, 16.76859], [29, 40.9363, 16.77726], [30, 40.93014, 16.78594], [31, 40.92398, 16.79461], [32, 40.91882, 16.8043], [33, 40.91629, 16.81567], [34, 40.91469, 16.82738], [35, 40.90975, 16.8368], [36, 40.90102, 16.83726], [37, 40.89282, 16.83979], [38, 40.88563, 16.84694], [39, 40.87844, 16.85408], [40, 40.87125, 16.86123], [41, 40.86407, 16.86839], [42, 40.85728, 16.87619], [43, 40.8505, 16.884], [44, 40.84373, 16.89182], [45, 40.83596, 16.89774], [46, 40.82797, 16.9032], [47, 40.81998, 16.90865], [48, 40.81199, 16.91412], [49, 40.80325, 16.91632], [50, 40.79427, 16.91679], [51, 40.78528, 16.91718], [52, 40.77629, 16.91764], [53, 40.7675, 16.91987], [54, 40.75884, 16.92306], [55, 40.75001, 16.92521], [56, 40.74105, 16.92619], [57, 40.73208, 16.92549], [58, 40.7231, 16.92499], [59, 40.7141, 16.92501], [60, 40.70511, 16.92505], [61, 40.69613, 16.92564], [62, 40.68717, 16.92658], [63, 40.6782, 16.92751], [64, 40.66942, 16.9255], [65, 40.66088, 16.9218], [66, 40.65222, 16.91857], [67, 40.64348, 16.9158], [68, 40.63462, 16.9139], [69, 40.62635, 16.91737], [70, 40.62072, 16.92659], [71, 40.61538, 16.93612], [72, 40.61239, 16.94727], [73, 40.60797, 16.95737], [74, 40.60495, 16.9682], [75, 40.60607, 16.97992], [76, 40.60753, 16.9916], [77, 40.60774, 17.0034], [78, 40.60691, 17.01519], [79, 40.60608, 17.02699], [80, 40.6068, 17.03875], [81, 40.60555, 17.05035], [82, 40.60295, 17.06168], [83, 40.59896, 17.07226], [84, 40.59467, 17.08267], [85, 40.59038, 17.09308], [86, 40.58609, 17.10348], [87, 40.57954, 17.11147], [88, 40.57248, 17.11881], [89, 40.56542, 17.12614], [90, 40.55836, 17.13347], [91, 40.55129, 17.14079], [92, 40.54374, 17.1472], [93, 40.53605, 17.15333], [94, 40.52923, 17.16099], [95, 40.52289, 17.16938], [96, 40.51654, 17.17775], [97, 40.51023, 17.18619], [98, 40.5029, 17.19264], [99, 40.49446, 17.18949], [100, 40.48671, 17.18417], [101, 40.4806, 17.19059], [102, 40.482, 17.20227], [103, 40.48113, 17.21395]]
+
+[[connections]]
+km = 0
+station = "Bari Centrale"
+lines = [
+  { id = "ferrovia-bari-martina-franca-taranto", ref = "1", name = "Ferrovia Bari – Martina Franca – Taranto", km = 0 },
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 648.407 },
+  { id = "ferrovia-taranto-bari", name = "Ferrovia Taranto-Bari", km = 103.83 },
+  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 0 },
+]
+
+[[connections]]
+km = 1.297
+station = "Bari Scalo"
+lines = [
+  { id = "ferrovia-bari-matera", name = "Ferrovia Bari – Matera", km = 72.766 },
+]
+
+[[connections]]
+km = 1.545
+station = "Brigata Bari"
+lines = [
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 646.999 },
+  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 1.548 },
+]
+
+[[connections]]
+km = 18.654
+station = "Grumo Appula"
+lines = [
+  { id = "ferrovia-bari-matera", name = "Ferrovia Bari – Matera", km = 52.865 },
+]
+
+[[connections]]
+km = 49.708
+station = "Gioia del Colle"
+lines = [
+  { id = "ferrovia-rocchetta-sant-antonio-gioia", name = "Ferrovia Rocchetta Sant'Antonio – Gioia", km = 0.502 },
+]
+
+[[connections]]
+km = 103.979
+station = "Taranto"
+lines = [
+  { id = "ferrovia-bari-taranto", name = "Ferrovia Bari – Taranto", km = 148.904 },
+  { id = "ferrovia-taranto-bari", name = "Ferrovia Taranto-Bari", km = 0 },
+]

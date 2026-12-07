@@ -1,0 +1,53 @@
+id = "bornato-rovato"
+ref = "R3"
+name = "Bornato-Rovato"
+operator = "Ferrovienord"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.908
+length = 5.908
+speeds = [[0, 0.714, 30, 30], [0.714, 5.62, 70, 70], [5.62, 5.803, 30, 30], [5.803, 5.908, "", ""]]
+curves = [[0.1, 0.15, 980], [0.35, 0.625, 410], [0.975, 1.7, 510], [3.85, 4.45, 1020], [5.225, 5.725, 660]]
+points = [
+  { km = 0.229, kind = "station", label = "Bornato-Calino", pos = [45.59035, 10.03299] },
+  { km = 2.341, kind = "stop", label = "Cazzago San Martino", pos = [45.57642, 10.02754] },
+  { km = 4.416, kind = "station", label = "Rovato Centro", pos = [45.56581, 10.00595] },
+  { km = 5.901, kind = "station", label = "Rovato FN", pos = [45.55305, 10.00178] },
+  { km = 5.908, kind = "station", label = "Rovato", uic = "8301714", pos = [45.55207, 10.00129] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ksguG{cf|@lBoC`K{VlCmC|G_C", v = 30 },
+  { line = "ovfuGuhg|@bVoG|IpAzGnFbChEn_Az{ChFtKnKdLtl@b^bHnBvHC", v = 70 },
+  { line = "qr`uGqg`|@zHsB", v = 30 },
+  { line = "uh`uGek`|@pD{A" },
+]
+posts = [[0, 45.59174, 10.03086], [1, 45.58465, 10.03779], [2, 45.57791, 10.03137], [3, 45.57335, 10.0203], [4, 45.5687, 10.00931], [5, 45.56104, 10.0028]]
+
+[[connections]]
+km = 0.229
+station = "Bornato-Calino"
+lines = [
+  { id = "ferrovia-brescia-iseo-edolo", name = "Ferrovia Brescia-Iseo-Edolo", km = 85.794 },
+]
+
+[[connections]]
+km = 5.901
+station = "Rovato FN"
+lines = [
+  { id = "ferrovia-lecco-brescia", ref = "28", name = "Ferrovia Lecco-Brescia", km = 128.852 },
+  { id = "ferrovia-milano-venezia", ref = "46;53", name = "Ferrovia Milano-Venezia", km = 65.916 },
+]
+
+[[connections]]
+km = 5.908
+station = "Rovato"
+lines = [
+  { id = "ferrovia-lecco-brescia", ref = "28", name = "Ferrovia Lecco-Brescia", km = 128.858 },
+  { id = "ferrovia-milano-venezia", ref = "46;53", name = "Ferrovia Milano-Venezia", km = 65.922 },
+]

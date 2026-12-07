@@ -1,0 +1,105 @@
+id = "ferrovia-ascoli-piceno-san-benedetto-del-tronto"
+ref = "103"
+name = "Ferrovia Ascoli Piceno – San Benedetto del Tronto"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743296"
+from = "Ascoli Piceno"
+to = "San Benedetto del Tronto"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 32.573
+length = 32.573
+speeds = [[0, 4.151, 180, 180], [4.151, 7.015, 100, 100], [7.015, 19.99, 115, 115], [19.99, 23.984, 105, 105], [23.984, 30.998, 85, 85], [30.998, 32.541, 75, 75], [32.541, 32.573, "", ""]]
+curves = [[3.5, 3.55, 2450], [3.6, 3.825, 1520], [4.1, 4.15, 1720], [4.225, 4.275, 2800], [4.875, 5.825, 710], [13.525, 13.675, 1100], [13.85, 14.125, 920], [14.75, 14.875, 1790], [17.65, 17.825, 1580], [19.025, 19.075, 2680], [20.15, 20.375, 1000], [21.075, 21.35, 990], [21.525, 21.625, 2460], [21.675, 21.85, 2360], [21.95, 22.05, 2640], [22.1, 22.15, 2450], [22.725, 23, 1330], [24.225, 24.85, 650], [25.125, 25.55, 390], [25.7, 26.05, 580], [26.275, 26.775, 510], [27.925, 28.15, 770], [28.775, 29.275, 1870], [29.55, 29.75, 760], [30.025, 30.175, 2260], [30.225, 30.375, 2280], [30.5, 30.55, 2840], [31.025, 31.625, 620], [31.725, 32.275, 420]]
+points = [
+  { km = 0, kind = "station", label = "San Benedetto del Tronto", pos = [42.95438, 13.88222], uic = "8307513" },
+  { km = 4.801, kind = "station", label = "Porto d'Ascoli", pos = [42.91271, 13.89678], uic = "8307514" },
+  { km = 9.393, kind = "stop", label = "Monteprandone", pos = [42.8942, 13.84994], uic = "8307554" },
+  { km = 12.094, kind = "stop", label = "Monsampolo del Tronto", pos = [42.88569, 13.81887] },
+  { km = 14.369, kind = "stop", label = "Spinetoli Villa San Pio X", pos = [42.87818, 13.79291], uic = "8307022" },
+  { km = 16.942, kind = "signal", signal = "stop", dir = -1 },
+  { km = 16.98, kind = "stop", label = "Spinetoli-Colli", pos = [42.87036, 13.76281], uic = "8307552" },
+  { km = 17.07, kind = "signal", signal = "stop", dir = 1 },
+  { km = 17.095, kind = "signal", signal = "stop_distant", dir = 1 },
+  { km = 17.197, kind = "signal", signal = "stop_distant", dir = 1 },
+  { km = 18.212, kind = "stop", label = "Colli del Tronto", pos = [42.86708, 13.74841], uic = "8307024" },
+  { km = 20.58, kind = "station", label = "Offida-Castel di Lama", pos = [42.86209, 13.72024], uic = "8307551" },
+  { km = 25.704, kind = "stop", label = "Maltignano", pos = [42.84488, 13.66472], uic = "8307555" },
+  { km = 28.424, kind = "stop", label = "Marino del Tronto-Folignano", pos = [42.84429, 13.63297], uic = "8307556" },
+  { km = 31.378, kind = "stop", label = "San Filippo", pos = [42.85047, 13.59863], uic = "8307557" },
+  { km = 32.541, kind = "station", label = "Ascoli Piceno", pos = [42.85548, 13.58792], uic = "8307550" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.181, kmTo = 0.202, length = 20 },
+  { kind = "bridge", kmFrom = 0.273, kmTo = 0.296, length = 22 },
+  { kind = "bridge", kmFrom = 0.312, kmTo = 0.329, length = 17 },
+  { kind = "bridge", kmFrom = 0.577, kmTo = 0.631, length = 54 },
+  { kind = "bridge", kmFrom = 0.968, kmTo = 0.983, length = 15 },
+  { kind = "bridge", kmFrom = 1.372, kmTo = 1.383, length = 11 },
+  { kind = "bridge", kmFrom = 1.499, kmTo = 1.513, length = 14 },
+  { kind = "bridge", kmFrom = 2.14, kmTo = 2.157, length = 18 },
+  { kind = "bridge", kmFrom = 2.267, kmTo = 2.279, length = 12 },
+  { kind = "bridge", kmFrom = 3.327, kmTo = 3.34, length = 13 },
+  { kind = "bridge", kmFrom = 3.583, kmTo = 3.6, length = 17 },
+  { kind = "tunnel", kmFrom = 3.674, kmTo = 3.774, length = 100 },
+  { kind = "bridge", kmFrom = 8.809, kmTo = 8.82, length = 11 },
+  { kind = "bridge", kmFrom = 10.765, kmTo = 10.776, length = 11 },
+  { kind = "bridge", kmFrom = 12.159, kmTo = 12.17, length = 11 },
+  { kind = "bridge", kmFrom = 12.546, kmTo = 12.567, length = 21 },
+  { kind = "bridge", kmFrom = 13.124, kmTo = 13.137, length = 13 },
+  { kind = "bridge", kmFrom = 13.762, kmTo = 13.833, length = 70 },
+  { kind = "bridge", kmFrom = 16.755, kmTo = 16.768, length = 14 },
+  { kind = "bridge", kmFrom = 17.255, kmTo = 17.277, length = 21 },
+  { kind = "bridge", kmFrom = 18.025, kmTo = 18.044, length = 20 },
+  { kind = "bridge", kmFrom = 18.51, kmTo = 18.525, length = 15 },
+  { kind = "bridge", kmFrom = 20.104, kmTo = 20.156, length = 51 },
+  { kind = "bridge", kmFrom = 20.177, kmTo = 20.202, length = 24 },
+  { kind = "bridge", kmFrom = 21.072, kmTo = 21.103, length = 31 },
+  { kind = "bridge", kmFrom = 22.24, kmTo = 22.278, length = 38 },
+  { kind = "bridge", kmFrom = 22.33, kmTo = 22.343, length = 14 },
+  { kind = "bridge", kmFrom = 24.793, kmTo = 24.827, length = 34 },
+  { kind = "bridge", kmFrom = 25.008, kmTo = 25.207, length = 199 },
+  { kind = "bridge", kmFrom = 27.591, kmTo = 27.66, length = 69 },
+  { kind = "bridge", kmFrom = 28.222, kmTo = 28.265, length = 43 },
+  { kind = "bridge", kmFrom = 28.339, kmTo = 28.376, length = 37 },
+  { kind = "bridge", kmFrom = 28.902, kmTo = 28.947, length = 45 },
+  { kind = "bridge", kmFrom = 30.337, kmTo = 30.364, length = 26 },
+  { kind = "bridge", kmFrom = 31.077, kmTo = 31.099, length = 23 },
+  { kind = "bridge", kmFrom = 31.127, kmTo = 31.15, length = 23 },
+  { kind = "bridge", kmFrom = 31.781, kmTo = 31.816, length = 35 },
+  { kind = "bridge", kmFrom = 32.199, kmTo = 32.216, length = 16 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yodeGujvsAr`@iNrbDwbA", v = 180 },
+  { line = "qj~dGw}xsApDg@", tunnel = true, v = 180 },
+  { line = "_e~dG__ysAbTmA", v = 180 },
+  { line = "{o}dGmaysAfp@cCpJ`CtHbGlElH|BjHzWpyA", v = 100 },
+  { line = "cfzdG_lusAz|BflMjCvLzI`XrJdz@jx@fpEnXpiD", v = 115 },
+  { line = "ozrdG}`xrAvBlU`V||@vDzg@fClQzR~}@rJrqA", v = 105 },
+  { line = "evpdGs_orAbCzY|DlMzGvIrVzN`DlF|@`Fj@vVn@~F~AbGlJbUvAfHXhGUpH{OnyA[rGjD`_ASzX", v = 85 },
+  { line = "m}ndG_wcrACf@", tunnel = true, v = 85 },
+  { line = "q}ndGwucrAkCl\\_Jb[iDpOwIhr@", v = 85 },
+  { line = "_}odGix_rAoBbMyElK{EvEuLzGsBxBoBzDiBnKVd[", v = 75 },
+  { line = "qeqdGw{|qABnA" },
+]
+posts = [[0, 42.95437, 13.88219], [1, 42.94582, 13.88597], [2, 42.93721, 13.88954], [3, 42.92862, 13.89315], [4, 42.91989, 13.8959], [5, 42.91092, 13.89676], [6, 42.9048, 13.88896], [7, 42.90166, 13.87746], [8, 42.89853, 13.86595], [9, 42.89538, 13.85445], [10, 42.89226, 13.84294], [11, 42.88913, 13.83143], [12, 42.88598, 13.81994], [13, 42.88283, 13.80844], [14, 42.87907, 13.79735], [15, 42.87657, 13.78557], [16, 42.87345, 13.77406], [17, 42.87028, 13.76258], [18, 42.86743, 13.75096], [19, 42.86568, 13.73893], [20, 42.86391, 13.7269], [21, 42.86039, 13.7157], [22, 42.858, 13.70394], [23, 42.85461, 13.69261], [24, 42.85297, 13.68055], [25, 42.84811, 13.67118], [26, 42.84416, 13.66127], [27, 42.84243, 13.65007], [28, 42.84462, 13.63817], [29, 42.84378, 13.62598], [30, 42.84611, 13.61434], [31, 42.84896, 13.60274], [32, 42.85505, 13.59444]]
+
+[[connections]]
+km = 0
+station = "San Benedetto del Tronto"
+lines = [
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 288.681 },
+]
+
+[[connections]]
+km = 4.801
+station = "Porto d'Ascoli"
+lines = [
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 293.49 },
+]

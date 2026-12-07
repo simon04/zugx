@@ -1,0 +1,55 @@
+id = "ferrovia-rocca-d-evandro-venafro"
+ref = "125"
+name = "Ferrovia Rocca d'Evandro – Venafro"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743586"
+from = "Rocca d'Evandro-San Vittore"
+to = "Venafro"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 17.081
+length = 17.081
+speeds = [[0, 1.93, 100, 100], [1.93, 14.71, 140, 140], [14.71, 16.693, 100, 100], [16.693, 17.081, 120, 120]]
+curves = [[0.5, 0.7, 1780], [1, 1.7, 1180], [2.3, 3.15, 1150], [3.4, 4.05, 1290], [4.375, 5.35, 1140], [5.95, 6.1, 830], [6.475, 6.525, 2210], [7.375, 7.5, 1240], [7.7, 7.85, 1330], [8.35, 8.475, 1240], [8.775, 8.825, 2770], [9.125, 9.25, 1030], [9.4, 9.55, 1010], [9.7, 9.85, 680], [10.05, 10.2, 610], [10.375, 10.45, 2130], [11.1, 11.2, 1490], [11.325, 11.425, 1210], [11.725, 11.875, 1220], [12.1, 12.2, 1270], [12.3, 12.45, 940], [12.5, 12.625, 1570], [12.725, 12.825, 1710], [13.375, 13.5, 990], [13.775, 14.225, 1010], [14.35, 14.475, 1480], [15.5, 15.95, 1800]]
+points = [
+  { km = 0.377, kind = "station", label = "Rocca d'Evandro-San Vittore", pos = [41.43891, 13.91073], uic = "8309200" },
+  { km = 4.215, kind = "stop", label = "San Pietro Infine", pos = [41.44133, 13.95513] },
+  { km = 16.693, kind = "station", label = "Venafro", pos = [41.48302, 14.04879], uic = "8309060" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.744, kmTo = 1.762, length = 18 },
+  { kind = "bridge", kmFrom = 3.622, kmTo = 3.925, length = 303 },
+  { kind = "tunnel", kmFrom = 5.999, kmTo = 14.439, length = 8440, name = "Galleria Annunziata Lunga" },
+  { kind = "bridge", kmFrom = 15.739, kmTo = 16.307, length = 568 },
+  { kind = "bridge", kmFrom = 16.389, kmTo = 16.404, length = 15 },
+  { kind = "bridge", kmFrom = 16.635, kmTo = 16.65, length = 15 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}o|{Fy`{sAMug@tBmf@?wNsB{SuGiW", v = 100 },
+  { line = "_y|{F{m_tA}Jw`@kBaT@mKd@_JnFi]~AeQ?oOqDyj@RwPrBsPdFyPlYyh@", v = 140 },
+  { line = "g|{{F}ghtAdLo`@vMik@bEyR|CqWfC{n@iAux@yB{SeF{SyJmRmLmKiXaSoIoF_KqEwUyGqRkBoKIyy@dPeTZqHScHwBgLkJ", tunnel = true, v = 140 },
+  { line = "cnb|FsastAwJ}K", v = 140 },
+  { line = "{yb|FqnstAob@kf@kGyIuDsHoWmp@", v = 100 },
+  { line = "}ce|Fy{vtAeKeW", v = 120 },
+]
+posts = [[0, 41.43887, 13.90621], [1, 41.43843, 13.91815], [2, 41.4406, 13.92954], [3, 41.44262, 13.94095], [4, 41.44097, 13.95259], [5, 41.4411, 13.96437], [6, 41.43572, 13.97391], [7, 41.4318, 13.9847], [8, 41.42924, 13.99612], [9, 41.42904, 14.00807], [10, 41.43215, 14.01905], [11, 41.43956, 14.02572], [12, 41.44808, 14.02931], [13, 41.45691, 14.02791], [14, 41.46581, 14.02684], [15, 41.4732, 14.03349], [16, 41.47959, 14.04184], [17, 41.48458, 14.05182]]
+
+[[connections]]
+km = 0.377
+station = "Rocca d'Evandro-San Vittore"
+lines = [
+  { id = "ferrovia-roma-cassino-napoli", ref = "116;125", name = "Ferrovia Roma – Cassino – Napoli", km = 147.329 },
+]
+
+[[connections]]
+km = 16.693
+station = "Venafro"
+lines = [
+  { id = "ferrovia-vairano-isernia", ref = "125;127", name = "Ferrovia Vairano – Isernia", km = 20.256 },
+]

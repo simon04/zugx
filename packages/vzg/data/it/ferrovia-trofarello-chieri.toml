@@ -1,0 +1,41 @@
+id = "ferrovia-trofarello-chieri"
+name = "Ferrovia Trofarello - Chieri"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 8.626
+length = 8.626
+speeds = [[0, 2.903, 50, 50], [2.903, 8.012, 105, 105], [8.012, 8.626, 75, 75]]
+curves = [[0.425, 0.625, 1090], [1.35, 2.15, 510], [3.8, 4.375, 700], [7.3, 7.725, 650], [8.075, 8.525, 740]]
+points = [
+  { km = 0, kind = "station", label = "Trofarello", pos = [44.9805, 7.73521] },
+  { km = 8.575, kind = "station", label = "Chieri", pos = [45.00615, 7.82335] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 4.952, kmTo = 4.965, length = 13 },
+  { kind = "bridge", kmFrom = 7.536, kmTo = 7.546, length = 10 },
+  { kind = "bridge", kmFrom = 7.998, kmTo = 8.012, length = 15 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "igpqGgxen@zMg[dC}HdRe{@r@yHAeHqBuMaEeImi@cb@", v = 50 },
+  { line = "qspqGsikn@so@wf@cEiGaD}IwAcI}g@exE", v = 105 },
+  { line = "a{sqG}gtn@Gk@", tunnel = true, v = 105 },
+  { line = "i{sqGiitn@oBqOgCiIoCwEgMkO", v = 105 },
+  { line = "yutqGi{un@aFmGiDkHgBwGcB_L", v = 75 },
+]
+posts = [[0, 44.98053, 7.73524], [1, 44.97595, 7.74611], [2, 44.97552, 7.75776], [3, 44.98325, 7.76423], [4, 44.99092, 7.77081], [5, 44.99399, 7.7826], [6, 44.99631, 7.79489], [7, 44.99863, 7.80718], [8, 45.00324, 7.81755]]
+
+[[connections]]
+km = 0
+station = "Trofarello"
+lines = [
+  { id = "ferrovia-torino-genova", name = "Ferrovia Torino-Genova", km = 12.877 },
+  { id = "ferrovia-torino-genova-alta-velocita", name = "Ferrovia Torino-Genova (alta velocità)", km = 148.297 },
+  { id = "ferrovia-torino-savona", name = "Ferrovia Torino-Savona", km = 8.078 },
+]

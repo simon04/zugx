@@ -1,0 +1,90 @@
+id = "ferrovia-cumana"
+name = "Ferrovia Cumana"
+operator = "Ente Autonomo Volturno"
+gauge = "1435"
+from = "Napoli Montesanto"
+to = "Torregaveta"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 19.394
+length = 19.394
+speeds = [[0, 19.394, "", ""]]
+curves = [[0.15, 0.2, 2470], [1.375, 1.55, 1590], [1.85, 2.15, 760], [2.2, 2.325, 1570], [2.575, 2.8, 1590], [3.65, 3.725, 2160], [3.775, 3.85, 1660], [3.925, 4.125, 870], [4.8, 5.05, 340], [5.15, 5.525, 410], [5.775, 5.9, 1430], [7.375, 7.6, 510], [7.75, 8, 560], [8.3, 8.35, 2750], [8.4, 8.725, 940], [9.2, 9.45, 2290], [9.975, 10.425, 620], [10.525, 10.65, 830], [10.9, 11.15, 530], [11.225, 11.6, 460], [11.75, 12.225, 560], [12.375, 12.525, 580], [12.625, 12.825, 730], [13.025, 13.8, 660], [13.85, 14.225, 580], [14.775, 15, 940], [15.45, 15.6, 1010], [15.975, 16.225, 730], [16.575, 16.9, 780], [16.95, 17.525, 760], [17.575, 18, 780], [18.425, 18.7, 850], [18.9, 19.175, 850]]
+points = [
+  { km = 0.016, kind = "station", label = "Montesanto", uic = "8305801", pos = [40.84717, 14.24567] },
+  { km = 0.086, kind = "station", label = "Napoli Montesanto", uic = "8309107", pos = [40.84761, 14.24392] },
+  { km = 0.83, kind = "station", label = "Morghen", pos = [40.84428, 14.23618] },
+  { km = 1.108, kind = "station", label = "Piazza Fuga", pos = [40.84249, 14.2337] },
+  { km = 1.241, kind = "station", label = "Cimarosa", pos = [40.84232, 14.23202] },
+  { km = 1.247, kind = "station", label = "Palazzolo", pos = [40.84119, 14.23278] },
+  { km = 2.371, kind = "station", label = "Corso Vittorio Emanuele", pos = [40.83643, 14.22098] },
+  { km = 4.086, kind = "station", label = "Lala", pos = [40.82682, 14.20457] },
+  { km = 4.268, kind = "station", label = "Fuorigrotta", pos = [40.82792, 14.20179] },
+  { km = 4.601, kind = "station", label = "Augusto", pos = [40.82619, 14.19832] },
+  { km = 5.137, kind = "station", label = "Mostra - Stadio Maradona", pos = [40.82456, 14.1932] },
+  { km = 5.146, kind = "station", label = "Mostra", pos = [40.82434, 14.19366] },
+  { km = 5.276, kind = "station", label = "Napoli Campi Flegrei", uic = "8309103", pos = [40.82218, 14.19464] },
+  { km = 5.803, kind = "station", label = "Cavalleggeri Aosta", uic = "8309113", pos = [40.81988, 14.18763] },
+  { km = 6.121, kind = "station", label = "Edenlandia", pos = [40.82031, 14.18349] },
+  { km = 6.789, kind = "station", label = "Agnano", pos = [40.8177, 14.17636] },
+  { km = 7.659, kind = "station", label = "Bagnoli-Città della Scienza", pos = [40.8151, 14.16679] },
+  { km = 8.287, kind = "station", label = "Dazio", pos = [40.81725, 14.16008] },
+  { km = 10.489, kind = "station", label = "Gerolomini", pos = [40.82068, 14.1352] },
+  { km = 12.274, kind = "station", label = "Pozzuoli", pos = [40.82919, 14.11792] },
+  { km = 13.851, kind = "station", label = "Arco Felice", pos = [40.83285, 14.10151] },
+  { km = 15.447, kind = "station", label = "Lucrino", pos = [40.82925, 14.08345] },
+  { km = 16.827, kind = "station", label = "Baia", pos = [40.82115, 14.0713] },
+  { km = 17.76, kind = "station", label = "Fusaro", pos = [40.81857, 14.06173] },
+  { km = 19.363, kind = "station", label = "Torregaveta", pos = [40.8115, 14.04487] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.034, kmTo = 0.183, length = 149, name = "Galleria di Stazione" },
+  { kind = "tunnel", kmFrom = 0.183, kmTo = 2.292, length = 2109, name = "Galleria Sant'Elmo Nuova" },
+  { kind = "tunnel", kmFrom = 2.43, kmTo = 2.497, length = 67, name = "Galleria Farina" },
+  { kind = "tunnel", kmFrom = 2.7, kmTo = 3.761, length = 1061, name = "Galleria Posillipo" },
+  { kind = "tunnel", kmFrom = 4.102, kmTo = 5.323, length = 1221, name = "Galleria Fuorigrotta" },
+  { kind = "tunnel", kmFrom = 8.5, kmTo = 10.407, length = 1908, name = "Galleria Monte Olibano" },
+  { kind = "tunnel", kmFrom = 10.83, kmTo = 12.135, length = 1306, name = "Galleria Nuova Pozzuoli" },
+  { kind = "tunnel", kmFrom = 12.35, kmTo = 12.573, length = 223, name = "Galleria Nuova Cicerone" },
+  { kind = "bridge", kmFrom = 13.13, kmTo = 13.159, length = 29 },
+  { kind = "tunnel", kmFrom = 16.077, kmTo = 17.406, length = 1328, name = "Galleria Nuova Baia/Epitaffio" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "q|hxFgi}uAXfA" },
+  { line = "w{hxF_g}uAjd@~xAtKje@vJ`P", tunnel = true },
+  { line = "}}fxFquxuA~C|F" },
+  { line = "}xfxFsmxuAlAvB", tunnel = true },
+  { line = "ovfxF{ixuAbFvJ" },
+  { line = "kofxFc~wuAr]rbA", tunnel = true },
+  { line = "wpexFozuuA`EpLtAxG" },
+  { line = "_hexFcduuAdKrx@vBrBtKbFzBzB", tunnel = true },
+  { line = "ogdxF{{ruAtBlEfGl^le@bjBFlE{@vUiQrf@" },
+  { line = "aicxFafluA_B~N{A`c@^lcAy@vGmDrG", tunnel = true },
+  { line = "eucxFe|guAuFhH_G~L" },
+  { line = "{ddxF{dguA{EhMgAzQ}AtGmBjDoMnNsB`GqApH", tunnel = true },
+  { line = "aiexFotduAaF|K" },
+  { line = "cpexFqgduAsB|EeApF", tunnel = true },
+  { line = "}uexFaycuAkBvIkK|TgBzFkA~IS|NhA|FvHnOrA~GfBfr@dAxKxJhd@zOx`@" },
+  { line = "c{dxF}l|tA`XpYrExHpHpHtEjLZ|I", tunnel = true },
+  { line = "ijcxFufztAYdYj@fHfC|LbIt\\xBvEzMxSpH`W" },
+]
+posts = [[0, 40.84697, 14.24548], [1, 40.8427, 14.23502], [2, 40.83873, 14.22438], [3, 40.8332, 14.21506], [4, 40.82864, 14.20482], [5, 40.8257, 14.19386], [6, 40.82076, 14.18479], [7, 40.81686, 14.17409], [8, 40.81586, 14.16295], [9, 40.81902, 14.15209], [10, 40.81899, 14.14022], [11, 40.82359, 14.13048], [12, 40.82809, 14.1208], [13, 40.83255, 14.1106], [14, 40.83209, 14.10004], [15, 40.83081, 14.08835], [16, 40.82668, 14.07784], [17, 40.81993, 14.07009], [18, 40.818, 14.05894], [19, 40.81322, 14.04907]]
+
+[[connections]]
+km = 0.016
+station = "Montesanto"
+lines = [
+  { id = "passante-ferroviario-di-napoli", ref = "129", name = "Passante Ferroviario di Napoli", km = 5.812 },
+]
+
+[[connections]]
+km = 8.287
+station = "Dazio"
+lines = [
+  { id = "passante-ferroviario-di-napoli", ref = "129", name = "Passante Ferroviario di Napoli", km = 14.402 },
+]

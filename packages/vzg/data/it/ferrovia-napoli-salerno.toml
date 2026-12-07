@@ -1,0 +1,74 @@
+id = "ferrovia-napoli-salerno"
+name = "Ferrovia Napoli-Salerno"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 11.823
+length = 11.823
+speeds = [[0, 1.84, 90, 90], [1.84, 4.839, 75, 75], [4.839, 7.212, 95, 95], [7.212, 11.823, 140, 140]]
+curves = [[0.1, 0.6, 700], [0.9, 1.275, 730], [1.425, 1.675, 1060], [1.75, 3.175, 460], [3.225, 3.425, 520], [3.5, 4.2, 630], [4.25, 4.35, 980], [4.625, 4.85, 920], [5.1, 5.5, 510], [5.725, 6.3, 1070], [6.875, 7.05, 1080], [8.175, 8.6, 1600], [11.5, 11.7, 1460]]
+points = [
+  { km = 0, kind = "station", label = "Duomo-Via Vernieri", pos = [40.6814, 14.76235] },
+  { km = 3.312, kind = "stop", label = "Vietri sul Mare-Amalfi", pos = [40.67415, 14.72814], uic = "8309817" },
+  { km = 7.212, kind = "station", label = "Cava dei Tirreni", pos = [40.70356, 14.70845], uic = "8309816" },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.084, kmTo = 0.691, length = 607 },
+  { kind = "tunnel", kmFrom = 1.44, kmTo = 1.617, length = 178 },
+  { kind = "tunnel", kmFrom = 1.77, kmTo = 2.057, length = 287 },
+  { kind = "bridge", kmFrom = 2.475, kmTo = 2.492, length = 17 },
+  { kind = "tunnel", kmFrom = 2.923, kmTo = 3.041, length = 119 },
+  { kind = "bridge", kmFrom = 4.464, kmTo = 4.558, length = 95 },
+  { kind = "bridge", kmFrom = 5.139, kmTo = 5.179, length = 40 },
+  { kind = "bridge", kmFrom = 6.125, kmTo = 6.138, length = 13 },
+  { kind = "tunnel", kmFrom = 6.366, kmTo = 7.028, length = 662 },
+  { kind = "tunnel", kmFrom = 8.339, kmTo = 8.431, length = 92 },
+  { kind = "bridge", kmFrom = 9.051, kmTo = 9.061, length = 10 },
+  { kind = "bridge", kmFrom = 10.597, kmTo = 10.638, length = 41 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cvhwFc|ayAm@|D", v = 90 },
+  { line = "qwhwFevayAm@rHb@`Nf@`EtDnJ", tunnel = true, v = 90 },
+  { line = "}phwF}k`yAvGfOpAfFz@|Gl@bQ", v = 90 },
+  { line = "ibhwFky~xA`A|K", tunnel = true, v = 90 },
+  { line = "g`hwFml~xA~ApI", v = 90 },
+  { line = "g}gwF{a~xAp@vC", tunnel = true, v = 90 },
+  { line = "u{gwFc}}xA~D~L", tunnel = true, v = 75 },
+  { line = "uugwFco}xAhFbGvHtCxGzE~BlE", v = 75 },
+  { line = "ywfwF_u|xA^lA", tunnel = true, v = 75 },
+  { line = "yvfwFqr|xAb@nDCjF", v = 75 },
+  { line = "yufwFue|xAoA~F", tunnel = true, v = 75 },
+  { line = "ixfwFu}{xAwAzBeJxH{FbMaCxCgJvFuHdAsKcA_SQeH~@", v = 75 },
+  { line = "}piwFyszxAyO`FcEtCqD|FmHdTsEpJ{HpJ_HzD", v = 95 },
+  { line = "kpkwF}mxxAc[fPyDnA", tunnel = true, v = 95 },
+  { line = "irlwFezwxAaIbB", v = 95 },
+  { line = "k|lwFawwxAa|@dU", v = 140 },
+  { line = "mynwF{`wxAwCxA", tunnel = true, v = 140 },
+  { line = "e~nwFa~vxAkoCfzBgMxN", v = 140 },
+]
+posts = [[0, 40.6821, 14.7605], [1, 40.67971, 14.74977], [2, 40.67718, 14.73851], [3, 40.672, 14.73043], [4, 40.6789, 14.72331], [5, 40.68777, 14.72275], [6, 40.69382, 14.71454], [7, 40.70173, 14.70907], [8, 40.71043, 14.70608], [9, 40.71843, 14.70089], [10, 40.72597, 14.69442], [11, 40.73351, 14.68795]]
+
+[[connections]]
+km = 0
+station = "Duomo-Via Vernieri"
+lines = [
+  { id = "ferrovia-napoli-salerno", name = "Ferrovia Napoli – Salerno", km = 1.671 },
+  { id = "ferrovia-napoli-salerno-alta-velocita", name = "Ferrovia Napoli-Salerno (alta velocità)", km = 53.874 },
+  { id = "ferrovia-napoli-salerno-via-galleria-santa-lucia", name = "Ferrovia Napoli–Salerno (via Galleria Santa Lucia)", km = 14.776 },
+  { id = "ferrovia-salerno-napoli", name = "Ferrovia Salerno-Napoli", km = 0 },
+  { id = "tratto-comune-lmv-salerno-caserta", name = "Tratto comune LMV / Salerno-Caserta", km = 15.146 },
+]
+
+[[connections]]
+km = 7.212
+station = "Cava dei Tirreni"
+lines = [
+  { id = "ferrovia-napoli-salerno", name = "Ferrovia Napoli – Salerno", km = 9.055 },
+  { id = "ferrovia-salerno-napoli", name = "Ferrovia Salerno-Napoli", km = 7.21 },
+]

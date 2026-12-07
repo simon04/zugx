@@ -1,0 +1,43 @@
+id = "ferrovia-vercelli-pavia"
+name = "Ferrovia Vercelli-Pavia"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q803389"
+from = "Vercelli"
+to = "Pavia"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.04
+kmTo = 24.711
+length = 24.745
+speeds = [[0.04, 0.071, 30, 30], [0.071, 1.069, 90, 90], [1.069, 23.938, 120, 120], [23.938, 24.711, 70, 70]]
+curves = [[0.185, 0.585, 510], [7.135, 7.41, 2010], [8.56, 8.96, 1040], [14.224, 14.373, 1750], [17.972, 18.195, 1210], [18.839, 19.012, 1210], [24.261, 24.611, 430]]
+points = [
+  { km = 8.216, kind = "stop", label = "Palestro", pos = [45.30724, 8.53452] },
+  { km = 13.361, kind = "station", label = "Robbio", pos = [45.29357, 8.59706] },
+  { km = 19.473, kind = "stop", label = "Nicorvo", pos = [45.2756, 8.67129] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.04, kmTo = 0.071, length = 32 },
+  { kind = "bridge", kmFrom = 3.423, kmTo = 3.438, length = 16 },
+  { kind = "bridge", kmFrom = 3.991, kmTo = 4.004, length = 12 },
+  { kind = "bridge", kmFrom = 6.227, kmTo = 6.239, length = 12 },
+  { kind = "bridge", kmFrom = 6.309, kmTo = 6.321, length = 12 },
+  { kind = "bridge", kmFrom = 10.738, kmTo = 10.748, length = 10 },
+  { kind = "bridge", kmFrom = 11.657, kmTo = 11.678, length = 21 },
+  { kind = "bridge", kmFrom = 18.005, kmTo = 18.018, length = 14 },
+  { kind = "bridge", kmFrom = 18.5, kmTo = 18.564, length = 65 },
+  { kind = "bridge", kmFrom = 19.671, kmTo = 19.696, length = 21 },
+  { kind = "bridge", kmFrom = 24.36, kmTo = 24.372, length = 12 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}gfsGuoht@aGhCuDnFaBlFqFtZ", v = 70 },
+  { line = "i`gsGw`gt@ecBlrJuGj`AiAvIemAztGwoAheLmD|Myg@|mA}EhOeuChtL", v = 120 },
+  { line = "yyusGoarr@qKbd@aAzG?pIrBzP", v = 90 },
+  { line = "ydvsGawor@LlA", v = 30 },
+]
+posts = [[24, 45.26081, 8.7255], [23, 45.26403, 8.71358], [22, 45.2673, 8.70148], [21, 45.27057, 8.68935], [20, 45.27384, 8.67721], [19, 45.27699, 8.66554], [18, 45.27886, 8.65293], [17, 45.28229, 8.64098], [16, 45.28563, 8.62903], [15, 45.28898, 8.61708], [14, 45.29204, 8.60499], [13, 45.2944, 8.59258], [12, 45.29675, 8.58019], [11, 45.2991, 8.56785], [10, 45.30145, 8.5555], [9, 45.30379, 8.54316], [8, 45.30842, 8.53232], [7, 45.31337, 8.52168], [6, 45.31733, 8.5102], [5, 45.32126, 8.4987], [4, 45.3252, 8.4872], [3, 45.32915, 8.47571], [2, 45.33309, 8.46421], [1, 45.33704, 8.45272]]

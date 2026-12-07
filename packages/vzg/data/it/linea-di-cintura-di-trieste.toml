@@ -1,0 +1,34 @@
+id = "linea-di-cintura-di-trieste"
+ref = "67"
+name = "Linea di cintura di Trieste"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3832816"
+from = "Trieste Centrale"
+to = "Trieste Campo Marzio"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.243
+length = 6.243
+speeds = [[0, 0.343, 30, 30], [0.343, 2.276, 60, 60], [2.276, 5.564, 95, 95], [5.564, 6.156, 75, 75], [6.156, 6.243, 60, 60]]
+curves = [[0.175, 0.375, 620], [0.425, 0.575, 990], [1.275, 1.9, 620], [1.975, 2.125, 1000], [2.775, 2.9, 1210], [3, 3.375, 1470], [3.45, 3.6, 1550], [4.95, 5.475, 830], [5.55, 6.125, 780]]
+points = []
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 0.065, length = 65, name = "Gallerie del Lloyd" },
+  { kind = "tunnel", kmFrom = 0.343, kmTo = 6.071, length = 5728 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yspuGqw`sA_AkC", tunnel = true, v = 30 },
+  { line = "yupuG}{`sAsDsJgAqF", v = 30 },
+  { line = "u}puGcoasA{A_LuRiy@qEaJoHsGgCaAeNSkKhB", tunnel = true, v = 60 },
+  { line = "cdsuGoidsAs]bG{JrDuHrEgLfMyy@hrA{FfQYhIHnK", tunnel = true, v = 95 },
+  { line = "whwuGoj_sAe@~SwE`P", tunnel = true, v = 75 },
+  { line = "upwuGmd~rAqBpC", v = 75 },
+  { line = "gtwuG{_~rA{BdC", v = 60 },
+]
+posts = [[0, 45.63789, 13.77161], [1, 45.64183, 13.7831], [2, 45.64829, 13.79036], [3, 45.6571, 13.78787], [4, 45.66416, 13.78013], [5, 45.67055, 13.77107], [6, 45.67288, 13.75908]]

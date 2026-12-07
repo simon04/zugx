@@ -1,0 +1,31 @@
+id = "linea-dei-bivi"
+name = "Linea dei Bivi"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 3.024
+kmTo = 8.591
+length = 5.104
+speeds = [[3.024, 8.004, 100, 100], [8.004, 8.591, 85, 85]]
+curves = [[3.824, 3.974, 1360], [4.05, 4.203, 1380]]
+points = [
+  { km = 3.327, kind = "signal", label = "P506d", signal = "main", dir = 1 },
+  { km = 3.466, kind = "signal", label = "P504", signal = "main", dir = -1 },
+  { km = 4.657, kind = "signal", label = "P508d", signal = "main", dir = 1 },
+  { km = 4.709, kind = "signal", label = "P506", signal = "main", dir = -1 },
+  { km = 5.952, kind = "signal", label = "P508", signal = "main", dir = -1 },
+  { km = 6.182, kind = "signal", label = "404d", signal = "main", dir = 1 },
+  { km = 7.156, kind = "stop", label = "Spinea", pos = [45.49018, 12.17605] },
+  { km = 7.635, kind = "signal", label = "406;510", signal = "main", dir = -1 },
+  { km = 7.787, kind = "signal", label = "402d", signal = "main", dir = 1 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mmytG{lmiAvb@bi@~LpKzmDnlB", v = 100 },
+  { line = "ylrtGuhhiAf]tQ", v = 85 },
+]
+posts = [[4, 45.51226, 12.19024], [5, 45.50427, 12.18499], [6, 45.49601, 12.17981], [7, 45.49144, 12.17696], [8, 45.4832, 12.17181]]

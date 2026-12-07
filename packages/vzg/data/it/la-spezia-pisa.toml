@@ -1,0 +1,56 @@
+id = "la-spezia-pisa"
+ref = "32"
+name = "La Spezia-Pisa"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 14.417
+length = 14.417
+speeds = [[0, 3.445, 160, 160], [3.445, 6.461, 100, 100], [6.461, 8.48, 150, 150], [8.48, 14.417, 180, 180]]
+curves = [[4.825, 5.375, 470], [5.425, 5.825, 480], [8.25, 8.325, 2650]]
+points = [
+  { km = 4.718, kind = "station", label = "Massa Centro", pos = [44.02369, 10.13611], uic = "8306009" },
+  { km = 11.44, kind = "stop", label = "Carrara-Avenza", pos = [44.0513, 10.06288], uic = "8306005" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.461, kmTo = 0.495, length = 34 },
+  { kind = "tunnel", kmFrom = 1.967, kmTo = 2.017, length = 50 },
+  { kind = "bridge", kmFrom = 3.121, kmTo = 3.176, length = 55 },
+  { kind = "bridge", kmFrom = 6.046, kmTo = 6.092, length = 46 },
+  { kind = "bridge", kmFrom = 6.721, kmTo = 6.736, length = 14 },
+  { kind = "bridge", kmFrom = 9.341, kmTo = 9.36, length = 19 },
+  { kind = "bridge", kmFrom = 11.192, kmTo = 11.222, length = 29 },
+  { kind = "bridge", kmFrom = 11.333, kmTo = 11.369, length = 36 },
+  { kind = "bridge", kmFrom = 11.676, kmTo = 11.709, length = 33 },
+  { kind = "bridge", kmFrom = 12.991, kmTo = 13.023, length = 32 },
+  { kind = "bridge", kmFrom = 13.393, kmTo = 13.405, length = 12 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "aookGeyb}@kmAjkB", v = 160 },
+  { line = "m}qkGyl_}@_AxA", tunnel = true, v = 160 },
+  { line = "m_rkG_j_}@_x@lmA", v = 160 },
+  { line = "mxskGq{||@qw@llAgCnF{A~HWhGNrEdBpOS|Jy@xEwPln@", v = 100 },
+  { line = "kivkG}zv|@ih@vmBaKn[", v = 150 },
+  { line = "w~wkGuor|@_qDtgK", v = 180 },
+]
+posts = [[0, 43.99361, 10.17763], [1, 43.99999, 10.16883], [2, 44.00636, 10.16], [3, 44.01276, 10.15122], [4, 44.01915, 10.14242], [5, 44.0254, 10.13347], [6, 44.02663, 10.12158], [7, 44.03077, 10.11049], [8, 44.03492, 10.09938], [9, 44.03958, 10.08869], [10, 44.04439, 10.07812], [11, 44.04921, 10.06755], [12, 44.05399, 10.05696], [13, 44.05877, 10.04636], [14, 44.06357, 10.03577]]
+
+[[connections]]
+km = 4.718
+station = "Massa Centro"
+lines = [
+  { id = "ferrovia-genova-pisa", name = "Ferrovia Genova-Pisa", km = 41.705 },
+]
+
+[[connections]]
+km = 11.44
+station = "Carrara-Avenza"
+lines = [
+  { id = "ferrovia-genova-pisa", name = "Ferrovia Genova-Pisa", km = 48.427 },
+]

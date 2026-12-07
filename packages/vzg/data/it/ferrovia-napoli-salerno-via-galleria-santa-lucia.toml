@@ -1,0 +1,83 @@
+id = "ferrovia-napoli-salerno-via-galleria-santa-lucia"
+name = "Ferrovia Napoli–Salerno (via Galleria Santa Lucia)"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q802835"
+from = "Napoli Centrale"
+to = "Salerno"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 16.896
+length = 16.896
+speeds = [[0, 3.026, 150, 150], [3.026, 4.643, 60, 60], [4.643, 5.047, 100, 100], [5.047, 15.399, 150, 150], [15.399, 16.281, 110, 110], [16.281, 16.338, 60, 60], [16.338, 16.896, 110, 110]]
+curves = [[4.15, 4.3, 1520], [5, 6.05, 1230], [14.1, 14.2, 1730], [14.275, 14.65, 940], [14.875, 15.1, 630], [15.15, 15.2, 1980], [15.9, 16.775, 670]]
+points = [
+  { km = 0.966, kind = "station", label = "Nocera Inferiore", pos = [40.74531, 14.63589], uic = "8309814" },
+  { km = 2.092, kind = "station", label = "Nocera Inferiore Mercato", uic = "8309709", pos = [40.74588, 14.64937] },
+  { km = 4.06, kind = "station", label = "Nocera Superiore", uic = "8309815", pos = [40.74259, 14.67243] },
+  { km = 14.776, kind = "station", label = "Duomo-Via Vernieri", pos = [40.6814, 14.76235] },
+  { km = 15.778, kind = "station", label = "Salerno", pos = [40.6755, 14.77262], uic = "8309818" },
+  { km = 16.896, kind = "stop", label = "Salerno", pos = [40.67548, 14.77258] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 3.927, kmTo = 4.326, length = 399 },
+  { kind = "tunnel", kmFrom = 5.067, kmTo = 15.399, length = 10332, name = "Galleria Santa Lucia" },
+  { kind = "bridge", kmFrom = 15.963, kmTo = 15.988, length = 25 },
+  { kind = "bridge", kmFrom = 16.08, kmTo = 16.118, length = 38 },
+  { kind = "bridge", kmFrom = 16.311, kmTo = 16.325, length = 14 },
+  { kind = "bridge", kmFrom = 16.35, kmTo = 16.364, length = 14 },
+  { kind = "bridge", kmFrom = 16.557, kmTo = 16.596, length = 39 },
+  { kind = "bridge", kmFrom = 16.687, kmTo = 16.712, length = 25 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_fuwF{igxAtNo~E", v = 150 },
+  { line = "ivtwFkinxApCqaA", v = 60 },
+  { line = "wqtwF}kpxA`@q\\", tunnel = true, v = 60 },
+  { line = "uptwFoiqxA]oV", v = 60 },
+  { line = "sqtwF_arxAk@{\\", v = 100 },
+  { line = "_stwF{~rxA?m@", v = 150 },
+  { line = "_stwFi`sxA\\oOvA}MhDqNdGkNrmDquE|~C}fEbFkI`JoI|QkIfCwBfMiR", tunnel = true, v = 150 },
+  { line = "s{gwFoscyAtVa_@~BkHfAkH", v = 110 },
+  { line = "u}fwFifeyARcC", v = 60 },
+  { line = "a}fwFmjeyAmAfJ{A`GkInN", v = 110 },
+]
+posts = [[0, 40.74608, 14.62446], [1, 40.74532, 14.63628], [2, 40.74445, 14.6481], [3, 40.74359, 14.65991], [4, 40.74279, 14.67174], [5, 40.743, 14.68359], [6, 40.74017, 14.6945], [7, 40.73356, 14.70256], [8, 40.72699, 14.71065], [9, 40.72041, 14.71875], [10, 40.71384, 14.72685], [11, 40.7073, 14.73499], [12, 40.70077, 14.74316], [13, 40.69425, 14.75132], [14, 40.68772, 14.75947], [15, 40.6804, 14.76604], [16, 40.67409, 14.77447]]
+
+[[connections]]
+km = 0.966
+station = "Nocera Inferiore"
+lines = [
+  { id = "ferrovia-codola-nocera-inferiore", name = "Ferrovia Codola-Nocera Inferiore", km = 4.601 },
+  { id = "ferrovia-napoli-salerno", name = "Ferrovia Napoli – Salerno", km = 17.667 },
+]
+
+[[connections]]
+km = 2.092
+station = "Nocera Inferiore Mercato"
+lines = [
+  { id = "ferrovia-codola-nocera-inferiore", name = "Ferrovia Codola-Nocera Inferiore", km = 3.426 },
+]
+
+[[connections]]
+km = 14.776
+station = "Duomo-Via Vernieri"
+lines = [
+  { id = "ferrovia-napoli-salerno-alta-velocita", name = "Ferrovia Napoli-Salerno (alta velocità)", km = 53.874 },
+  { id = "ferrovia-salerno-napoli", name = "Ferrovia Salerno-Napoli", km = 0 },
+  { id = "tratto-comune-lmv-salerno-caserta", name = "Tratto comune LMV / Salerno-Caserta", km = 15.146 },
+]
+
+[[connections]]
+km = 15.778
+station = "Salerno"
+lines = [
+  { id = "ferrovia-tirrenica-meridionale", ref = "123;142", name = "Ferrovia Tirrenica Meridionale", km = 0 },
+  { id = "ferrovia-napoli-salerno", name = "Ferrovia Napoli – Salerno", km = 0.576 },
+  { id = "ferrovia-napoli-salerno-alta-velocita", name = "Ferrovia Napoli-Salerno (alta velocità)", km = 54.874 },
+  { id = "tratto-comune-lmv-salerno-caserta", name = "Tratto comune LMV / Salerno-Caserta", km = 16.146 },
+]

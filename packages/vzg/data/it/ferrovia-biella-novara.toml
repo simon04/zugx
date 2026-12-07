@@ -1,0 +1,79 @@
+id = "ferrovia-biella-novara"
+name = "Ferrovia Biella-Novara"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743327"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 50.449
+length = 50.449
+speeds = [[0, 0.261, "", ""], [0.261, 0.563, 60, 60], [0.563, 21.735, 85, 85], [21.735, 23.788, 60, 60], [23.788, 50.224, 90, 90], [50.224, 50.449, "", ""]]
+curves = [[0.35, 0.475, 1320], [0.575, 0.775, 840], [0.825, 1.325, 360], [1.425, 1.975, 410], [2.025, 2.275, 420], [3.2, 3.475, 610], [4.425, 4.775, 540], [5.25, 5.575, 1720], [6.9, 6.975, 2270], [9.975, 10.65, 570], [11.075, 11.425, 520], [12.1, 12.4, 1050], [13.3, 13.675, 1060], [14, 14.675, 690], [15.625, 16.075, 560], [16.825, 16.925, 1090], [17.05, 17.175, 1150], [17.25, 17.35, 1440], [17.425, 17.525, 1740], [17.625, 17.7, 1970], [17.775, 18.575, 2030], [22.45, 22.675, 660], [22.75, 23.075, 710], [23.125, 23.75, 410], [28.55, 28.85, 670], [31.975, 32.475, 1290], [32.6, 33.225, 2210], [38.325, 38.85, 1010], [44.95, 45.7, 720], [47, 47.375, 640], [49.4, 49.85, 450], [49.9, 50.325, 590]]
+points = [
+  { km = 0, kind = "station", label = "Biella San Paolo", pos = [45.55718, 8.0674] },
+  { km = 10.4, kind = "station", label = "Cossato", pos = [45.56422, 8.17601] },
+  { km = 23.189, kind = "station", label = "Rovasenda", pos = [45.53731, 8.31738] },
+  { km = 31.733, kind = "stop", label = "Carpignano Sesia", pos = [45.52894, 8.42289] },
+  { km = 38.613, kind = "halt", label = "Casaleggio", pos = [45.49131, 8.49033] },
+  { km = 44.009, kind = "station", label = "Nibbia", pos = [45.4814, 8.55806] },
+  { km = 46.129, kind = "stop", label = "Agognate", pos = [45.47224, 8.57951] },
+  { km = 50.449, kind = "station", label = "Novara", pos = [45.45115, 8.62464] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.261, kmTo = 0.563, length = 302 },
+  { kind = "tunnel", kmFrom = 0.868, kmTo = 0.973, length = 104 },
+  { kind = "bridge", kmFrom = 1.031, kmTo = 1.156, length = 126 },
+  { kind = "bridge", kmFrom = 4.636, kmTo = 4.647, length = 10 },
+  { kind = "bridge", kmFrom = 5.142, kmTo = 5.162, length = 19 },
+  { kind = "bridge", kmFrom = 8.936, kmTo = 8.968, length = 31 },
+  { kind = "bridge", kmFrom = 9.875, kmTo = 9.921, length = 45 },
+  { kind = "bridge", kmFrom = 10.623, kmTo = 10.672, length = 49 },
+  { kind = "bridge", kmFrom = 16.003, kmTo = 16.052, length = 49 },
+  { kind = "bridge", kmFrom = 18.01, kmTo = 18.021, length = 11 },
+  { kind = "bridge", kmFrom = 18.71, kmTo = 18.736, length = 26 },
+  { kind = "bridge", kmFrom = 22.373, kmTo = 22.433, length = 60 },
+  { kind = "bridge", kmFrom = 25.292, kmTo = 25.324, length = 31 },
+  { kind = "bridge", kmFrom = 27.829, kmTo = 27.84, length = 11 },
+  { kind = "bridge", kmFrom = 29.6, kmTo = 29.834, length = 234 },
+  { kind = "bridge", kmFrom = 31.368, kmTo = 31.379, length = 11 },
+  { kind = "bridge", kmFrom = 39.038, kmTo = 39.051, length = 13 },
+  { kind = "bridge", kmFrom = 40.143, kmTo = 40.172, length = 29 },
+  { kind = "bridge", kmFrom = 41.422, kmTo = 41.435, length = 13 },
+  { kind = "bridge", kmFrom = 42.655, kmTo = 42.668, length = 13 },
+  { kind = "bridge", kmFrom = 45.784, kmTo = 45.833, length = 49 },
+  { kind = "bridge", kmFrom = 47.244, kmTo = 47.261, length = 17 },
+  { kind = "bridge", kmFrom = 47.313, kmTo = 47.385, length = 71 },
+  { kind = "bridge", kmFrom = 49.853, kmTo = 49.864, length = 11 },
+  { kind = "bridge", kmFrom = 50.128, kmTo = 50.175, length = 47 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "s{`uGytfp@mK~I" },
+  { line = "ahauGyifp@uE`EiGfD", tunnel = true, v = 60 },
+  { line = "awauGo~ep@mF~BaHbA", v = 85 },
+  { line = "qgbuGkxep@yDL", tunnel = true, v = 85 },
+  { line = "kmbuG}wep@cDq@cBoA}D_IcEaROuEXeGvAyGlGqLjA{EnIesAn@oEhBsFtb@u`AbBcJPmKQ_e@k@_ReRaqB{XweFe@iKHkGhBgMrDwIrCiD|X}TxDsF|AkFfOgw@rBsHtc@i_AtIsMvV_ShHiLhCsK`@_I?gvA`A{KzC}HjZob@nHcLrFyKbE_LvG{XbBcLfBySZq`@{V{~F", v = 85 },
+  { line = "ka|tG_itq@}D{|@u@iFkEqN", v = 60 },
+  { line = "ko|tGw}vq@]w@", tunnel = true, v = 60 },
+  { line = "ip|tGo_wq@sCuEaKuIeDiHaAoGMaFrA_O", v = 60 },
+  { line = "af}tGwyxq@nqAwnJ^aGSwKuXkxFEuHj@cGvCsPvDgOxDmLhHgPbfCsgE", v = 90 },
+  { line = "}jvtGurur@HM", tunnel = true, v = 90 },
+  { line = "sjvtGcsur@`bAqbBzDqJnDwPtcAubNzB}P~EiM|F_HhiAmt@vCwCbCeEp_AuyCf@qEDcGaDaW?cP", v = 90 },
+  { line = "qtltG{srs@l@oFdCeG" },
+]
+posts = [[0, 45.55722, 8.06749], [1, 45.56543, 8.06292], [2, 45.56715, 8.07327], [3, 45.56492, 8.0855], [4, 45.56073, 8.09655], [5, 45.5575, 8.10792], [6, 45.55881, 8.12057], [7, 45.56089, 8.13306], [8, 45.56231, 8.14575], [9, 45.56373, 8.15843], [10, 45.56514, 8.17112], [11, 45.55982, 8.18033], [12, 45.55528, 8.19097], [13, 45.55011, 8.20139], [14, 45.54332, 8.20956], [15, 45.54047, 8.22087], [16, 45.5394, 8.2333], [17, 45.53291, 8.24216], [18, 45.52903, 8.25357], [19, 45.52927, 8.26632], [20, 45.53047, 8.27904], [21, 45.53169, 8.29176], [22, 45.53285, 8.30449], [23, 45.53582, 8.31618], [24, 45.53783, 8.32687], [25, 45.53509, 8.3391], [26, 45.53234, 8.35132], [27, 45.5296, 8.36355], [28, 45.52686, 8.37578], [29, 45.52533, 8.38819], [30, 45.52665, 8.40089], [31, 45.52795, 8.4136], [32, 45.52925, 8.4263], [33, 45.52587, 8.43793], [34, 45.51975, 8.44731], [35, 45.51351, 8.45656], [36, 45.50728, 8.4658], [37, 45.50104, 8.47505], [38, 45.49481, 8.4843], [39, 45.49032, 8.49507], [40, 45.48854, 8.50764], [41, 45.48676, 8.52022], [42, 45.48498, 8.53279], [43, 45.4832, 8.54536], [44, 45.48142, 8.55794], [45, 45.47963, 8.57051], [46, 45.47331, 8.57881], [47, 45.46527, 8.58457], [48, 45.46001, 8.59472], [49, 45.4554, 8.60573], [50, 45.45367, 8.61744]]
+
+[[connections]]
+km = 50.449
+station = "Novara"
+lines = [
+  { id = "ferrovia-arona-novara", name = "Ferrovia Arona-Novara", km = 35.801 },
+  { id = "ferrovia-domodossola-novara", name = "Ferrovia Domodossola-Novara", km = 88.219 },
+  { id = "ferrovia-novara-alessandria", name = "Ferrovia Novara-Alessandria", km = 66.591 },
+  { id = "ferrovia-torino-milano", name = "Ferrovia Torino-Milano", km = 101.377 },
+  { id = "ferrovia-varallo-novara", name = "Ferrovia Varallo-Novara", km = 53.992 },
+]

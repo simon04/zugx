@@ -1,0 +1,47 @@
+id = "ferrovia-adriatico-sangritana"
+name = "Ferrovia Adriatico Sangritana"
+operator = "Trasporto Unico Abruzzese"
+gauge = "1435"
+from = "San Vito-Lanciano"
+to = "Lanciano"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 9.821
+length = 9.821
+speeds = [[0, 9.759, 100, 100], [9.759, 9.821, "", ""]]
+curves = [[0.525, 0.725, 580], [0.85, 1.1, 310], [1.15, 1.325, 390], [1.375, 1.525, 1450], [2, 2.075, 2390], [2.15, 2.6, 800], [2.775, 3.55, 780], [3.625, 4.075, 960], [4.15, 4.25, 1870], [4.325, 4.45, 1690], [5.075, 5.275, 2310], [5.45, 5.6, 2020], [5.875, 5.925, 2100], [6.625, 7.2, 1190], [7.35, 7.75, 1330], [7.8, 8.325, 800], [8.475, 8.55, 2280], [9.05, 9.175, 1470]]
+points = [
+  { km = 0.322, kind = "station", label = "San Vito-Lanciano", uic = "8307817", pos = [42.30485, 14.44048] },
+  { km = 0.335, kind = "stop", label = "San Vito - Lanciano", pos = [42.3047, 14.44043] },
+  { km = 9.688, kind = "station", label = "Lanciano", pos = [42.22948, 14.40266] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.707, kmTo = 0.802, length = 95 },
+  { kind = "bridge", kmFrom = 1.099, kmTo = 1.142, length = 43 },
+  { kind = "bridge", kmFrom = 2.281, kmTo = 3.192, length = 911 },
+  { kind = "bridge", kmFrom = 4.378, kmTo = 4.51, length = 132 },
+  { kind = "bridge", kmFrom = 8.229, kmTo = 8.282, length = 53 },
+  { kind = "bridge", kmFrom = 8.508, kmTo = 8.69, length = 181 },
+  { kind = "tunnel", kmFrom = 9.759, kmTo = 9.821, length = 62 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{dfaGcbcwAx]gOrEY", v = 100 },
+  { line = "m_eaGescwAhDR", tunnel = true, v = 100 },
+  { line = "czdaGqrcwAfFXnBt@lHzLrJbFfh@z`@rIjBfUb@~F`B|D~B|E`FjBnD|I|UzC|EnEpD", v = 100 },
+  { line = "sa`aGs}_wAfAr@", tunnel = true, v = 100 },
+  { line = "k_`aG_|_wAlNlHjd@fOzSxKtQhN|JhJ|[v\\fHfD~Hx@~RXrToFdI[fGfAfLpEj_@rK`c@lG", v = 100 },
+  { line = "cyv`Gw_|vAlBX", tunnel = true },
+]
+posts = [[0, 42.3075, 14.4389], [1, 42.29893, 14.44112], [2, 42.29152, 14.4345], [3, 42.28307, 14.43143], [4, 42.27676, 14.4232], [5, 42.26839, 14.41886], [6, 42.26043, 14.4133], [7, 42.25303, 14.40652], [8, 42.24418, 14.40744], [9, 42.23552, 14.40439]]
+
+[[connections]]
+km = 0.322
+station = "San Vito-Lanciano"
+lines = [
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 378.469 },
+]

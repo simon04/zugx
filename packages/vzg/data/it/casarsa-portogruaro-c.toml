@@ -1,0 +1,77 @@
+id = "casarsa-portogruaro-c"
+ref = "66"
+name = "Casarsa - Portogruaro C."
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Casarsa"
+to = "Portogruaro C."
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.702
+kmTo = 21.121
+length = 21.856
+speeds = [[-0.702, -0.022, 60, 60], [-0.022, 1, 70, 70], [1, 15.984, 130, 130], [15.984, 20, 100, 100], [20, 21.121, 90, 90]]
+curves = [[0.554, 0.929, 680], [4.477, 4.702, 1380], [9.12, 9.446, 1120], [10.169, 10.56, 1010], [20.046, 20.821, 420]]
+points = [
+  { km = -0.538, kind = "signal", label = "7;24", signal = "main", dir = -1 },
+  { km = -0.022, kind = "station", label = "Portogruaro - Caorle", pos = [45.78122, 12.83222] },
+  { km = 0.015, kind = "signal", label = "1;25", signal = "main", dir = 1 },
+  { km = 0.803, kind = "signal", signal = "main", dir = -1 },
+  { km = 1.959, kind = "signal", signal = "distant", dir = -1 },
+  { km = 3.833, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 3.879, kind = "stop", label = "Teglio Veneto", pos = [45.80994, 12.85885] },
+  { km = 5.033, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 5.152, kind = "signal", signal = "crossing", dir = -1 },
+  { km = 5.819, kind = "signal", signal = "distant", dir = 1 },
+  { km = 6.356, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 7.018, kind = "signal", signal = "main", dir = 1 },
+  { km = 8.625, kind = "signal", label = "2", signal = "main", dir = -1 },
+  { km = 8.675, kind = "station", label = "Cordovado - Sesto", pos = [45.85061, 12.87797] },
+  { km = 8.974, kind = "signal", label = "2", signal = "main", dir = 1 },
+  { km = 9.841, kind = "signal", signal = "main", dir = -1 },
+  { km = 11.022, kind = "signal", signal = "distant", dir = -1 },
+  { km = 12.687, kind = "signal", signal = "distant", dir = 1 },
+  { km = 13.895, kind = "signal", label = "PL", signal = "main", dir = 1 },
+  { km = 14.508, kind = "signal", signal = "main", dir = 1 },
+  { km = 15.532, kind = "signal", label = "3", signal = "main", dir = -1 },
+  { km = 15.984, kind = "station", label = "San Vito al Tagliamento", pos = [45.91252, 12.85178] },
+  { km = 16.066, kind = "signal", label = "3", signal = "main", dir = 1 },
+  { km = 17.369, kind = "signal", signal = "main", dir = -1 },
+  { km = 18.579, kind = "signal", signal = "distant", dir = -1 },
+  { km = 18.976, kind = "signal", signal = "distant", dir = 1 },
+  { km = 19.44, kind = "stop", label = "San Giovanni di Casarsa", pos = [45.94167, 12.83616] },
+  { km = 20.145, kind = "signal", signal = "main", dir = 1 },
+  { km = 20.996, kind = "signal", label = "4;31", signal = "main", dir = -1 },
+  { km = 21.121, kind = "station", label = "Casarsa", pos = [45.95317, 12.84046] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.501, kmTo = 0.537, length = 36 },
+  { kind = "bridge", kmFrom = 7.608, kmTo = 7.623, length = 14 },
+  { kind = "bridge", kmFrom = 12.02, kmTo = 12.03, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "aenwGm~jmA~En_@xAjEvBhDjEbDdE|@fFWjFuB", v = 90 },
+  { line = "i|lwGsoimAn`@{QznCmiA|a@mS", v = 100 },
+  { line = "_hfwGkammAxV{KdjAyn@`zDsmB~MkCxo@c@`LdB~oFvcBduD|dC", v = 130 },
+  { line = "{umvGidkmA~GbFfExG~Qvn@", v = 70 },
+  { line = "sslvGsdimAjRfn@", v = 60 },
+]
+posts = [[21, 45.95266, 12.83937], [20, 45.94645, 12.83338], [19, 45.93783, 12.83807], [18, 45.92945, 12.84241], [17, 45.92099, 12.84679], [16, 45.91261, 12.85151], [15, 45.90429, 12.8564], [14, 45.89594, 12.86171], [13, 45.88768, 12.8666], [12, 45.87934, 12.87153], [11, 45.87102, 12.87646], [10, 45.86222, 12.87976], [9, 45.85334, 12.87891], [8, 45.84504, 12.87545], [7, 45.83645, 12.87187], [6, 45.82771, 12.86823], [5, 45.81916, 12.86466], [4, 45.81089, 12.85969], [3, 45.80272, 12.85365], [2, 45.79472, 12.84774], [1, 45.7867, 12.84181], [0, 45.78131, 12.83187]]
+
+[[connections]]
+km = -0.022
+station = "Portogruaro - Caorle"
+lines = [
+  { id = "ferrovia-treviso-portogruaro", name = "Ferrovia Treviso-Portogruaro", km = 52.423 },
+]
+
+[[connections]]
+km = 21.121
+station = "Casarsa"
+lines = [
+  { id = "pontebbana", ref = "62", name = "Pontebbana", km = 92.941 },
+]

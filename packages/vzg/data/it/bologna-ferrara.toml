@@ -1,0 +1,78 @@
+id = "bologna-ferrara"
+name = "Bologna-Ferrara"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.799
+length = 10.799
+speeds = [[0, 5.851, 160, 160], [5.851, 5.935, 100, 100], [5.935, 7.091, 160, 160], [7.091, 9.105, 115, 115], [9.105, 10.799, 70, 70]]
+curves = [[0.625, 1.025, 2110], [4.475, 4.775, 1290], [7.8, 8.55, 1520], [8.925, 10.025, 700]]
+points = [
+  { km = 1.011, kind = "station", label = "Castelmaggiore", pos = [44.57753, 11.36765], uic = "8305724" },
+  { km = 4.058, kind = "station", label = "Bologna Corticella", pos = [44.55196, 11.35417], uic = "8305725" },
+  { km = 9.675, kind = "signal", signal = "main", dir = 1 },
+  { km = 10.799, kind = "station", label = "Bologna Centrale", pos = [44.50588, 11.34334], uic = "8305043" },
+  { km = 10.799, kind = "station", label = "Bologna Centrale Alta Velocità", pos = [44.50724, 11.34292] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 5.633, kmTo = 5.658, length = 25 },
+  { kind = "bridge", kmFrom = 6.766, kmTo = 6.823, length = 57 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "uicoGqtkdA~a@nD~SbFjrDh_BnGjDdFhEpp@ps@", v = 160 },
+  { line = "a}ynGkgfdArBhC", v = 100 },
+  { line = "myynGacfdAtr@bv@", v = 160 },
+  { line = "wexnG}kddApG`H", v = 115 },
+  { line = "e}wnG{bddALL", tunnel = true, v = 115 },
+  { line = "w|wnGmbddA`Zl[vNdJdQtEvVdCtFA", v = 115 },
+  { line = "i`unG_pbdAfH{AxGcEjGqIzC{H~A}JdFa`A", v = 70 },
+]
+posts = [[0, 44.58667, 11.36985], [1, 44.57781, 11.36788], [2, 44.5694, 11.36339], [3, 44.561, 11.35889], [4, 44.5526, 11.35439], [5, 44.54467, 11.34861], [6, 44.53753, 11.34095], [7, 44.53037, 11.33332], [8, 44.52312, 11.32587], [9, 44.51444, 11.323], [10, 44.50795, 11.33011]]
+
+[[connections]]
+km = 1.011
+station = "Castelmaggiore"
+lines = [
+  { id = "ferrovia-padova-bologna", ref = "58;86", name = "Ferrovia Padova – Bologna", km = 10.04 },
+]
+
+[[connections]]
+km = 4.058
+station = "Bologna Corticella"
+lines = [
+  { id = "ferrovia-padova-bologna", ref = "58;86", name = "Ferrovia Padova – Bologna", km = 6.993 },
+]
+
+[[connections]]
+km = 10.799
+station = "Bologna Centrale"
+lines = [
+  { id = "ferrovia-verona-bologna", ref = "43", name = "Ferrovia Verona - Bologna", km = 0.067 },
+  { id = "linea-bologna-firenze", ref = "82", name = "Linea Bologna-Firenze", km = 96.627 },
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = -0.03 },
+  { id = "ferrovia-ad-alta-velocita-milano-bologna", name = "Ferrovia ad alta velocità Milano – Bologna", km = 0.256 },
+  { id = "ferrovia-ad-alta-velocita-milano-bologna-biforcazione", name = "Ferrovia ad alta velocità Milano – Bologna (biforcazione)", km = 0.06 },
+  { id = "ferrovia-bologna-verona", name = "Ferrovia Bologna - Verona", km = 0.06 },
+  { id = "ferrovia-milano-bologna", name = "Ferrovia Milano-Bologna", km = 0 },
+  { id = "ferrovia-porrettana", name = "Ferrovia Porrettana", km = 0.096 },
+]
+
+[[connections]]
+km = 10.799
+station = "Bologna Centrale Alta Velocità"
+lines = [
+  { id = "ferrovia-verona-bologna", ref = "43", name = "Ferrovia Verona - Bologna", km = 0.067 },
+  { id = "linea-bologna-firenze", ref = "82", name = "Linea Bologna-Firenze", km = 96.626 },
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = -0.03 },
+  { id = "ferrovia-ad-alta-velocita-milano-bologna", name = "Ferrovia ad alta velocità Milano – Bologna", km = 0.259 },
+  { id = "ferrovia-ad-alta-velocita-milano-bologna-biforcazione", name = "Ferrovia ad alta velocità Milano – Bologna (biforcazione)", km = 0.06 },
+  { id = "ferrovia-bologna-verona", name = "Ferrovia Bologna - Verona", km = 0.06 },
+  { id = "ferrovia-milano-bologna", name = "Ferrovia Milano-Bologna", km = 0 },
+  { id = "ferrovia-porrettana", name = "Ferrovia Porrettana", km = 0 },
+]

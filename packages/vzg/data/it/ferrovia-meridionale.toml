@@ -1,0 +1,53 @@
+id = "ferrovia-meridionale"
+ref = "63"
+name = "Ferrovia Meridionale"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Villa Opicina"
+to = "Confine di Stato"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 18.842
+length = 18.842
+speeds = [[0, 3.982, 50, 50], [3.982, 7.597, 100, 100], [7.597, 18.19, 80, 80], [18.19, 18.842, 30, 30]]
+curves = [[0.1, 0.5, 350], [0.6, 0.975, 370], [1.05, 1.35, 660], [1.425, 1.675, 550], [1.775, 2, 660], [2.1, 2.4, 410], [2.5, 3, 370], [4.425, 5.075, 470], [5.2, 5.65, 500], [5.7, 6.475, 470], [6.525, 7.25, 480], [7.625, 7.9, 480], [7.975, 8.025, 2230], [8.425, 8.575, 1270], [8.825, 9, 970], [9.3, 9.525, 690], [9.8, 10.05, 560], [10.825, 11.525, 420], [11.725, 12.75, 480], [13.2, 13.4, 650], [14, 14.275, 460], [14.375, 14.8, 400], [14.975, 15.325, 360], [15.525, 15.875, 1110], [16.125, 16.2, 1940], [16.275, 17.05, 480], [18.125, 18.725, 510]]
+points = [
+  { km = 1.624, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 2.118, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 2.149, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 2.276, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 2.305, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 2.8, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 3.982, kind = "stop", label = "Villa Opicina", pos = [45.69446, 13.79119] },
+  { km = 3.982, kind = "station", label = "Villa Opicina / Opčine", pos = [45.69444, 13.7912] },
+  { km = 16.093, kind = "station", label = "Aurisina / Nabrežina", ele = 166, pos = [45.75396, 13.68765] },
+  { km = 18.842, kind = "station", label = "Bivio d'Aurisina / Nabrežina bivio", pos = [45.75419, 13.65615] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.281, kmTo = 3.312, length = 31 },
+  { kind = "bridge", kmFrom = 6.477, kmTo = 6.494, length = 16 },
+  { kind = "bridge", kmFrom = 7.148, kmTo = 7.19, length = 42 },
+  { kind = "bridge", kmFrom = 17.294, kmTo = 17.879, length = 585 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ejzuGgzlsAUzI}B~HgEzEcL~DwCdCkB`EmDtS_AvCuMdSiEhV@xVWxDgAhEcG|MuA|HIfFn@|G|\\jiA", v = 50 },
+  { line = "ku{uG}qdsAdLlb@tAdJHzGa@zFiAxFaB`E", v = 100 },
+  { line = "sk{uGudbsAc@z@", tunnel = true, v = 100 },
+  { line = "wl{uGybbsAqGtKoEzDaF|AyOh@qD~A_E`EgCjFsAbGcAdVw@fGyBtGiDzEyHzD}VtB", v = 100 },
+  { line = "{t~uG{z~rA{Db@gClA}HbLyPd[aMz[uQ|YyH``@aBrE{f@jo@yC|GuAxKb@fLnAnF`KtVjBlLFdGa@nG_AzEiB~EmDzEmEpCyb@xJsb@j]sClF{ChRwBvFiEdEeQbFkDhCoBhEoFjWyAhEgGfJ_VhXiDxGqAzFe@vF?dGf@hGt^lxA", v = 80 },
+  { line = "m~fvGgzkrAnA~KQdLsBlKkDlH", v = 30 },
+]
+posts = [[0, 45.68755, 13.83348], [1, 45.69313, 13.8248], [2, 45.69728, 13.81389], [3, 45.69888, 13.80212], [4, 45.69438, 13.79098], [5, 45.69269, 13.7792], [6, 45.7005, 13.77416], [7, 45.7045, 13.76327], [8, 45.71279, 13.75946], [9, 45.71845, 13.7495], [10, 45.72339, 13.739], [11, 45.73014, 13.73053], [12, 45.72764, 13.71901], [13, 45.73342, 13.71133], [14, 45.74147, 13.7059], [15, 45.74771, 13.69795], [16, 45.75329, 13.68836], [17, 45.75711, 13.67817], [18, 45.753, 13.6667]]
+
+[[connections]]
+km = 18.842
+station = "Bivio d'Aurisina / Nabrežina bivio"
+lines = [
+  { id = "portgruaro-c-trieste-c-le-tratto-latisana-trieste-c-le", ref = "63", name = "Portgruaro C. - Trieste C.le (tratto Latisana - Trieste C.le)", km = 57.069 },
+  { id = "udine-trieste-c-le", ref = "64", name = "Udine - Trieste C.le", km = 67.71 },
+]

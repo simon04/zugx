@@ -1,0 +1,67 @@
+id = "metropolitana-di-catanzaro"
+name = "Metropolitana di Catanzaro"
+operator = "Ferrovie della Calabria"
+gauge = "950"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 11.275
+length = 11.275
+speeds = [[0, 11.275, "", ""]]
+curves = [[0.25, 0.6, 650], [1.2, 1.375, 1670], [2.675, 2.825, 1740], [5.875, 6.075, 2520], [6.725, 6.9, 1360], [7.275, 7.425, 1480], [7.6, 8.025, 1250], [8.075, 8.25, 1410], [8.3, 8.525, 150], [8.575, 11.1, 230]]
+points = [
+  { km = 0, kind = "station", label = "Catanzaro Lido", uic = "8311833", pos = [38.82328, 16.61274] },
+  { km = 1.025, kind = "station", label = "Magna Grecia", pos = [38.83187, 16.61149] },
+  { km = 1.834, kind = "station", label = "Aranceto", pos = [38.83919, 16.61144] },
+  { km = 2.659, kind = "station", label = "Corvo", pos = [38.84654, 16.61093] },
+  { km = 3.692, kind = "station", label = "Pistoia", pos = [38.85568, 16.60879] },
+  { km = 5.084, kind = "station", label = "Santa Maria", pos = [38.86798, 16.6058] },
+  { km = 7.098, kind = "station", label = "Dulcino", pos = [38.88585, 16.60233] },
+  { km = 8.249, kind = "station", label = "Catanzaro Sala", pos = [38.8957, 16.5987] },
+  { km = 10.4, kind = "station", label = "Catanzaro Pratica", pos = [38.9091, 16.58719] },
+  { km = 10.72, kind = "station", label = "Catanzaro Piazza Matteotti", pos = [38.91155, 16.58846] },
+  { km = 11.153, kind = "station", label = "Catanzaro Città", pos = [38.91332, 16.58433] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.168, kmTo = 1.22, length = 52 },
+  { kind = "tunnel", kmFrom = 5.061, kmTo = 5.165, length = 104 },
+  { kind = "bridge", kmFrom = 7.512, kmTo = 7.524, length = 12 },
+  { kind = "bridge", kmFrom = 8.011, kmTo = 8.032, length = 21 },
+  { kind = "tunnel", kmFrom = 8.351, kmTo = 8.582, length = 231 },
+  { kind = "tunnel", kmFrom = 8.99, kmTo = 9.117, length = 127 },
+  { kind = "tunnel", kmFrom = 9.331, kmTo = 9.468, length = 136 },
+  { kind = "tunnel", kmFrom = 9.607, kmTo = 9.725, length = 119 },
+  { kind = "bridge", kmFrom = 10.09, kmTo = 10.137, length = 46 },
+  { kind = "tunnel", kmFrom = 10.465, kmTo = 10.644, length = 179 },
+  { kind = "tunnel", kmFrom = 10.813, kmTo = 11.052, length = 239 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "es}kFkukdBaOhJkEv@ep@yD_oAtDw~B~]" },
+  { line = "qjflFmijdBwDl@", tunnel = true },
+  { line = "ipflF_hjdBal@lIam@xCk[fHwSjBcLxCoHfFeJ|D" },
+  { line = "k~klFczhdB{@|@]lCzA|F", tunnel = true },
+  { line = "i~klFykhdB\\bDu@~BmEhEaF@" },
+  { line = "qlllFi|gdBeATyBzB", tunnel = true },
+  { line = "qrllFwwgdB{AdAuDt@aAjA" },
+  { line = "e}llFoqgdBaBzG", tunnel = true },
+  { line = "g`mlFshgdBaEhE" },
+  { line = "ifmlFibgdBqEP", tunnel = true },
+  { line = "{lmlFwagdB{A`@aC`DuAn@wAKcEgCyA@mAv@qCtEkF\\" },
+  { line = "qpnlFiufdBmCiEaBo@", tunnel = true },
+  { line = "axnlFc}fdBcCFgCxB" },
+  { line = "m`olFayfdBsBpD}AdH", tunnel = true },
+  { line = "_golFijfdB[`O" },
+]
+posts = [[0, 38.82307, 16.61286], [1, 38.83165, 16.61138], [2, 38.84062, 16.61133], [3, 38.84956, 16.61026], [4, 38.8584, 16.60809], [5, 38.86724, 16.60596], [6, 38.87608, 16.60391], [7, 38.885, 16.60261], [8, 38.89372, 16.60003], [9, 38.8989, 16.59348], [10, 38.9061, 16.58817], [11, 38.91315, 16.58606]]
+
+[[connections]]
+km = 0
+station = "Catanzaro Lido"
+lines = [
+  { id = "ferrovia-jonica", ref = "135;145", name = "Ferrovia Jonica", km = 290.95 },
+  { id = "ferrovia-lamezia-terme-catanzaro-lido", ref = "144", name = "Ferrovia Lamezia Terme – Catanzaro Lido", km = 43.836 },
+]

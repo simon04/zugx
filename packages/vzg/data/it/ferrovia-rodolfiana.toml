@@ -1,0 +1,44 @@
+id = "ferrovia-rodolfiana"
+ref = "62"
+name = "Ferrovia Rodolfiana"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Tarvisio Boscoverde"
+to = "Confine di Stato"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 88.267
+kmTo = 94.122
+length = 5.408
+speeds = [[88.267, 88.976, 150, 150], [88.976, 94.122, 110, 110]]
+curves = [[89.592, 90.392, 720], [90.642, 92.167, 550], [92.267, 93.377, 610], [93.524, 93.963, 590]]
+points = [
+  { km = 88.267, kind = "station", label = "Tarvisio Boscoverde", pos = [46.50634, 13.60719], ele = 732 },
+  { km = 88.353, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 88.356, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 92.715, kind = "signal", label = "z", signal = "distant", dir = 1, measured = true },
+  { km = 94.122, kind = "signal", label = "Z/h", signal = "distant,main", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 88.778, kmTo = 89.107, length = 329 },
+  { kind = "tunnel", kmFrom = 89.367, kmTo = 92.727, length = 3356, name = "Galleria Leila" },
+  { kind = "bridge", kmFrom = 92.788, kmTo = 93.433, length = 440 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}gzzGut`rAqZwh@", v = 150 },
+  { line = "oc{zGm~arAgNcV", v = 110 },
+  { line = "wr{zGqubrAcMsU{AgG]mF?kMl@iHxJka@rAaMI{Hq@iHoAcFeC{FaEwEiEqBoG}@sDb@iClAqDhD{IjMeEjEyLrF", tunnel = true, v = 110 },
+  { line = "s`~zGemfrAaFVoEw@eDcBmO_MoEoAiG[", v = 110 },
+]
+posts = [[89, 46.51095, 13.61422], [90, 46.51615, 13.6245], [91, 46.51361, 13.63678], [92, 46.5203, 13.64184], [93, 46.52737, 13.63681], [94, 46.53295, 13.64021]]
+
+[[connections]]
+km = 88.267
+station = "Tarvisio Boscoverde"
+lines = [
+  { id = "pontebbana", ref = "62", name = "Pontebbana", km = 219.257 },
+]

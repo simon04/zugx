@@ -1,0 +1,58 @@
+id = "ferrovia-codola-nocera-inferiore"
+name = "Ferrovia Codola-Nocera Inferiore"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Codola"
+to = "Nocera Inferiore"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.459
+length = 5.459
+speeds = [[0, 0.102, 120, 120], [0.102, 0.6, "", ""], [0.6, 3.314, 85, 85], [3.314, 4.789, 30, 30], [4.789, 5.459, "", ""]]
+curves = [[0.15, 0.2, 2320], [0.475, 0.525, 2010], [0.6, 0.65, 2260], [0.75, 1.425, 510], [3.1, 3.85, 480], [4.6, 4.65, 2510], [4.725, 4.8, 2740], [4.975, 5.025, 1970]]
+points = [
+  { km = 0.312, kind = "station", label = "Codola", pos = [40.76763, 14.66573], uic = "8309703" },
+  { km = 3.426, kind = "station", label = "Nocera Inferiore Mercato", pos = [40.74588, 14.64937], uic = "8309709" },
+  { km = 4.601, kind = "station", label = "Nocera Inferiore", pos = [40.74531, 14.63589], uic = "8309814" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.067, kmTo = 1.079, length = 13 },
+  { kind = "bridge", kmFrom = 1.162, kmTo = 1.174, length = 12 },
+  { kind = "bridge", kmFrom = 3.098, kmTo = 3.115, length = 17 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_pywFqbpxAf@lF", v = 120 },
+  { line = "wnywFc{oxApCjc@" },
+  { line = "ejywFwvnxAfAhPtAbHvDjH|FrEdeBz[zFnC", v = 85 },
+  { line = "oiuwF}jlxAzChDlBzDpAxE`@~EoDnmA", v = 30 },
+  { line = "acuwFmcixAoArp@" },
+]
+posts = [[0, 40.76816, 14.66937], [1, 40.76629, 14.65782], [2, 40.75811, 14.65378], [3, 40.7493, 14.65135], [4, 40.74489, 14.64298], [5, 40.74567, 14.63116]]
+
+[[connections]]
+km = 0.312
+station = "Codola"
+lines = [
+  { id = "ferrovia-cancello-avellino", name = "Ferrovia Cancello-Avellino", km = 38.386 },
+]
+
+[[connections]]
+km = 3.426
+station = "Nocera Inferiore Mercato"
+lines = [
+  { id = "ferrovia-napoli-salerno", name = "Ferrovia Napoli – Salerno", km = 16.544 },
+  { id = "ferrovia-napoli-salerno-via-galleria-santa-lucia", name = "Ferrovia Napoli–Salerno (via Galleria Santa Lucia)", km = 2.092 },
+]
+
+[[connections]]
+km = 4.601
+station = "Nocera Inferiore"
+lines = [
+  { id = "ferrovia-napoli-salerno", name = "Ferrovia Napoli – Salerno", km = 17.667 },
+  { id = "ferrovia-napoli-salerno-via-galleria-santa-lucia", name = "Ferrovia Napoli–Salerno (via Galleria Santa Lucia)", km = 0.966 },
+]

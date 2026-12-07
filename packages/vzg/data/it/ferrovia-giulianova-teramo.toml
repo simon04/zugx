@@ -1,0 +1,52 @@
+id = "ferrovia-giulianova-teramo"
+ref = "103"
+name = "Ferrovia Giulianova – Teramo"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743438"
+from = "Giulianova"
+to = "Teramo"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 25.094
+length = 25.094
+speeds = [[0, 1.996, 75, 75], [1.996, 19.975, 115, 115], [19.975, 25.094, 120, 120]]
+curves = [[0.55, 0.9, 1020], [1.2, 1.525, 750], [1.575, 2, 280], [2.3, 2.5, 1070], [2.625, 2.8, 1020], [3.225, 3.45, 960], [3.65, 3.8, 1930], [4.55, 4.725, 1270], [6.275, 6.475, 1150], [6.875, 7.125, 860], [9.325, 9.5, 960], [11.7, 11.75, 2610], [13.225, 13.35, 1590], [13.925, 14.025, 1790], [14.5, 14.725, 790], [16.625, 16.9, 1180], [18.175, 18.375, 1080], [18.525, 18.875, 990], [19.125, 19.4, 810], [21.3, 21.7, 1040], [22.075, 22.125, 2120], [23.275, 23.375, 2480]]
+points = [
+  { km = 0.013, kind = "station", label = "Giulianova", pos = [42.75169, 13.96567], uic = "8307802" },
+  { km = 7.743, kind = "station", label = "Mosciano Sant'Angelo", pos = [42.71036, 13.90867], uic = "8307904" },
+  { km = 10.422, kind = "station", label = "Notaresco", pos = [42.70656, 13.87634], uic = "8307903" },
+  { km = 13.56, kind = "stop", label = "Bellante-Ripattone", pos = [42.70583, 13.83793], uic = "8307902" },
+  { km = 17.488, kind = "station", label = "Castellalto-Canzano", pos = [42.69564, 13.79298], uic = "8307901" },
+  { km = 20.942, kind = "stop", label = "Nepezzano-Piano d’Accio", pos = [42.68203, 13.75554] },
+  { km = 25, kind = "station", label = "Teramo", pos = [42.66054, 13.71583], uic = "8307900" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.022, kmTo = 3.046, length = 24 },
+  { kind = "bridge", kmFrom = 13.608, kmTo = 13.649, length = 41 },
+  { kind = "bridge", kmFrom = 15.493, kmTo = 15.51, length = 17 },
+  { kind = "bridge", kmFrom = 18.939, kmTo = 19.014, length = 75 },
+  { kind = "bridge", kmFrom = 19.843, kmTo = 19.873, length = 30 },
+  { kind = "bridge", kmFrom = 22.993, kmTo = 23.062, length = 68 },
+  { kind = "bridge", kmFrom = 23.468, kmTo = 23.73, length = 262 },
+  { kind = "bridge", kmFrom = 24.393, kmTo = 24.417, length = 24 },
+  { kind = "bridge", kmFrom = 24.713, kmTo = 24.727, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}y|cGauftAxb@mSbG}@r[wArP_IfDFhBt@dElF", v = 75 },
+  { line = "_qycGyngtA~M`WbItUdUt`@bJj[nX~t@dc@|xBnPdd@rB~Hd^jqDhAhaB@ziArCtvBeA`t@\\|m@lf@`vCtApFtk@nxAvH|\\zAhExQb]nL~r@", v = 115 },
+  { line = "a{ocGcy_sAhWjaBlEfPxQb]xg@jgApSv^~j@|hA", v = 120 },
+]
+posts = [[0, 42.75119, 13.96577], [1, 42.7427, 13.96946], [2, 42.73437, 13.96985], [3, 42.72889, 13.96021], [4, 42.72392, 13.95009], [5, 42.7196, 13.93941], [6, 42.71627, 13.92804], [7, 42.71196, 13.91736], [8, 42.70979, 13.90548], [9, 42.70769, 13.89358], [10, 42.70672, 13.88148], [11, 42.70643, 13.86925], [12, 42.7063, 13.85702], [13, 42.70583, 13.8448], [14, 42.70604, 13.83258], [15, 42.70471, 13.82061], [16, 42.70167, 13.8091], [17, 42.69814, 13.7979], [18, 42.69306, 13.7878], [19, 42.68844, 13.77742], [20, 42.68474, 13.76645], [21, 42.68187, 13.75485], [22, 42.67749, 13.74437], [23, 42.67198, 13.73471], [24, 42.66621, 13.72533], [25, 42.66055, 13.71583]]
+
+[[connections]]
+km = 0.013
+station = "Giulianova"
+lines = [
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 312.593 },
+]

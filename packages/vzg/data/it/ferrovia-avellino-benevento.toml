@@ -1,0 +1,113 @@
+id = "ferrovia-avellino-benevento"
+ref = "128"
+name = "Ferrovia Avellino – Benevento"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q108196116"
+from = "Avellino"
+to = "Benevento"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.001
+kmTo = 29.802
+length = 29.805
+speeds = [[-0.001, 3.534, 75, 75], [3.534, 7.426, 90, 90], [7.426, 14.507, 80, 80], [14.507, 19.996, 75, 75], [19.996, 27.325, 90, 90], [27.325, 29.035, 85, 85], [29.035, 29.802, 80, 80]]
+curves = [[0.299, 0.574, 530], [0.699, 0.924, 1120], [2.224, 2.674, 390], [2.724, 3.198, 580], [3.573, 3.698, 1940], [4.348, 4.748, 930], [4.823, 5.323, 660], [5.398, 5.598, 880], [5.998, 6.273, 1310], [6.397, 6.647, 640], [6.872, 6.972, 1320], [7.447, 7.997, 470], [8.222, 8.622, 410], [8.922, 9.147, 1010], [9.222, 10.022, 1190], [10.122, 10.597, 870], [10.722, 10.847, 1210], [10.922, 11.072, 1270], [11.122, 11.797, 1050], [12.122, 12.297, 810], [12.347, 12.622, 1590], [12.747, 12.922, 660], [13.372, 13.447, 2110], [13.622, 13.797, 1010], [13.922, 14.347, 570], [14.472, 15.247, 330], [15.297, 15.647, 270], [15.922, 16.147, 620], [16.322, 16.647, 700], [16.697, 17.022, 1060], [17.072, 17.247, 640], [17.422, 17.522, 1730], [17.697, 17.772, 2480], [17.847, 18.697, 1180], [18.972, 19.272, 480], [19.372, 19.672, 910], [20.497, 20.847, 890], [21.147, 21.372, 1010], [21.547, 21.872, 540], [21.947, 22.097, 1020], [22.597, 22.972, 1600], [23.522, 23.822, 1330], [25.322, 25.597, 1130], [27.322, 27.522, 1100], [27.572, 27.647, 1380], [28.097, 28.447, 770], [29.322, 29.647, 830]]
+points = [
+  { km = -0.001, kind = "station", label = "Avellino", pos = [40.92135, 14.82057], uic = "8309514" },
+  { km = 3.534, kind = "halt", label = "Montefredane", pos = [40.95076, 14.8276] },
+  { km = 7.99, kind = "signal", signal = "main", dir = -1 },
+  { km = 8.001, kind = "station", label = "Prata-Pratola", pos = [40.98856, 14.84268], uic = "8309513" },
+  { km = 8.163, kind = "signal", signal = "main", dir = 1 },
+  { km = 11.844, kind = "stop", label = "Tufo", pos = [41.01391, 14.81598], uic = "8309512" },
+  { km = 14.507, kind = "station", label = "Altavilla Irpina", pos = [41.01509, 14.78491], uic = "8309511" },
+  { km = 18.761, kind = "signal", signal = "main", dir = -1 },
+  { km = 18.811, kind = "station", label = "Chianche-Ceppaloni", pos = [41.05015, 14.77763], uic = "8309510" },
+  { km = 18.935, kind = "signal", signal = "main", dir = 1 },
+  { km = 22.374, kind = "stop", label = "Montorsi", pos = [41.08043, 14.78662] },
+  { km = 27.124, kind = "signal", signal = "main", dir = -1 },
+  { km = 27.325, kind = "station", label = "Benevento Porta Rufina", pos = [41.12355, 14.78418] },
+  { km = 27.397, kind = "signal", signal = "main", dir = 1 },
+  { km = 28.624, kind = "station", label = "Benevento Arco Traiano", pos = [41.13456, 14.77993] },
+  { km = 29.802, kind = "station", label = "Benevento", pos = [41.14178, 14.77014], uic = "8309311" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.516, kmTo = 0.566, length = 49 },
+  { kind = "bridge", kmFrom = 1.694, kmTo = 1.707, length = 14 },
+  { kind = "bridge", kmFrom = 4.582, kmTo = 4.656, length = 73 },
+  { kind = "tunnel", kmFrom = 6.752, kmTo = 7.426, length = 674 },
+  { kind = "tunnel", kmFrom = 7.67, kmTo = 7.841, length = 171 },
+  { kind = "tunnel", kmFrom = 8.986, kmTo = 9.279, length = 292 },
+  { kind = "tunnel", kmFrom = 10.172, kmTo = 10.485, length = 313 },
+  { kind = "bridge", kmFrom = 10.613, kmTo = 10.658, length = 45 },
+  { kind = "tunnel", kmFrom = 10.971, kmTo = 11.709, length = 737 },
+  { kind = "tunnel", kmFrom = 12.197, kmTo = 12.865, length = 669 },
+  { kind = "bridge", kmFrom = 12.984, kmTo = 13.071, length = 87 },
+  { kind = "tunnel", kmFrom = 14.159, kmTo = 14.29, length = 131 },
+  { kind = "bridge", kmFrom = 14.788, kmTo = 14.962, length = 174 },
+  { kind = "tunnel", kmFrom = 15.102, kmTo = 15.217, length = 114 },
+  { kind = "bridge", kmFrom = 16.879, kmTo = 16.936, length = 57 },
+  { kind = "tunnel", kmFrom = 17.222, kmTo = 17.756, length = 534 },
+  { kind = "tunnel", kmFrom = 17.932, kmTo = 18.222, length = 290 },
+  { kind = "bridge", kmFrom = 18.548, kmTo = 18.565, length = 17 },
+  { kind = "bridge", kmFrom = 19.228, kmTo = 19.293, length = 65 },
+  { kind = "bridge", kmFrom = 19.948, kmTo = 19.961, length = 13 },
+  { kind = "bridge", kmFrom = 22.653, kmTo = 22.664, length = 11 },
+  { kind = "bridge", kmFrom = 22.755, kmTo = 22.765, length = 10 },
+  { kind = "tunnel", kmFrom = 27.592, kmTo = 28.436, length = 844 },
+  { kind = "bridge", kmFrom = 28.791, kmTo = 28.963, length = 171 },
+  { kind = "bridge", kmFrom = 29.004, kmTo = 29.035, length = 31 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "imwxFesmyAeSqGkCWgTnEkmAdC", v = 75 },
+  { line = "oi{xFyqmyAw@?", tunnel = true, v = 75 },
+  { line = "gk{xFyqmyAwDg@gEsCoCqEeCqIaCqEqDsD_EmBsTiF", v = 75 },
+  { line = "ee}xFw_oyAyq@aUqJUmLbAsGe@oFsB_NgKkViJyHuB_TwBoIsE", v = 90 },
+  { line = "ypbyFy~pyAiGiD_ZuK", tunnel = true, v = 90 },
+  { line = "ctcyFypqyAaEgBqDyD", v = 80 },
+  { line = "w_dyF{yqyAwGaD", tunnel = true, v = 80 },
+  { line = "ohdyF}~qyAoEN{O`DsG|CeDpGcHrZ", v = 80 },
+  { line = "yveyFgppyA{HhP", tunnel = true, v = 80 },
+  { line = "u`fyF}~oyA_IfJyHnFaHpC}Nj@", v = 80 },
+  { line = "omgyFgfoyAoCVmKhD", tunnel = true, v = 80 },
+  { line = "m~gyFe`oyAwKvJqGtI", v = 80 },
+  { line = "wshyFwinyAcIpIuDpFgDhHmDvL", tunnel = true, v = 80 },
+  { line = "gniyFq`myAeDtb@", v = 80 },
+  { line = "msiyF{|kyAcGnXuBlT", tunnel = true, v = 80 },
+  { line = "g_jyF}mjyAbB|d@^nWhCxX]`F", v = 80 },
+  { line = "wwiyFsngyA_@rH", tunnel = true, v = 80 },
+  { line = "wxiyF_egyAh@`O", v = 80 },
+  { line = "mwiyF}tfyA[tKaA|DkAnBoEhCoALeDq@", v = 75 },
+  { line = "}jjyFs{eyAkDuC", tunnel = true, v = 75 },
+  { line = "ipjyFi`fyAyEuFuDy@{BJwWzLqSRmJpBwGFsIdDcHdEgC`@", v = 75 },
+  { line = "ezmyFujeyAaMnAyNb@", tunnel = true, v = 75 },
+  { line = "axnyFageyAyHh@", v = 75 },
+  { line = "{aoyFweeyAgOW", tunnel = true, v = 75 },
+  { line = "croyFofeyAqKiCgEOaWdGcE`@uW}GuV[", v = 75 },
+  { line = "osryF{keyAsb@o@iFmAsW}LgUgC{FoCcJeKsa@yY}VsGoX{EwaB`CgRvE}qAl`@", v = 90 },
+  { line = "i}~yFwpfyA_GlAyER", v = 85 },
+  { line = "cl_zFumfyAq_@`FyKtG", tunnel = true, v = 85 },
+  { line = "oy`zF}}eyA_ZtY", v = 85 },
+  { line = "otazFgceyA{PrQyBrGyCvN", v = 80 },
+]
+posts = [[0, 40.92134, 14.82052], [1, 40.93007, 14.82088], [2, 40.93905, 14.82039], [3, 40.94618, 14.82578], [4, 40.95473, 14.82937], [5, 40.96348, 14.83096], [6, 40.97171, 14.83553], [7, 40.98024, 14.83891], [8, 40.98854, 14.84267], [9, 40.99459, 14.83526], [10, 41.00174, 14.82875], [11, 41.00959, 14.82388], [12, 41.01412, 14.81412], [13, 41.01621, 14.80272], [14, 41.01509, 14.79093], [15, 41.01734, 14.78066], [16, 41.02542, 14.78098], [17, 41.03419, 14.77914], [18, 41.04299, 14.77739], [19, 41.05178, 14.777], [20, 41.0606, 14.77838], [21, 41.06936, 14.78015], [22, 41.07759, 14.78423], [23, 41.08553, 14.78969], [24, 41.09438, 14.79134], [25, 41.10337, 14.79093], [26, 41.11217, 14.78887], [27, 41.12077, 14.78541], [28, 41.12955, 14.78294], [29, 41.13726, 14.77725]]
+
+[[connections]]
+km = -0.001
+station = "Avellino"
+lines = [
+  { id = "ferrovia-cancello-avellino", name = "Ferrovia Cancello-Avellino", km = 0 },
+]
+
+[[connections]]
+km = 29.802
+station = "Benevento"
+lines = [
+  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", km = 100.814 },
+  { id = "ferrovia-della-valle-caudina", name = "Ferrovia della Valle Caudina", km = 47.94 },
+  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 222.164 },
+]

@@ -1,0 +1,92 @@
+id = "ferrovia-reggio-emilia-guastalla"
+name = "Ferrovia Reggio Emilia-Guastalla"
+operator = "Ferrovie Emilia Romagna"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 31.452
+length = 31.452
+speeds = [[0, 0.944, "", ""], [0.944, 26.05, 70, 70], [26.05, 27.825, 80, 80], [27.825, 31.415, 80, 70], [31.415, 31.452, 70, 70]]
+curves = [[0.575, 0.625, 2170], [0.7, 0.75, 1930], [0.9, 1.2, 420], [1.425, 1.6, 760], [4.275, 4.5, 410], [6.45, 6.6, 1810], [8.4, 8.625, 970], [9.35, 9.65, 830], [10.875, 11.3, 280], [11.55, 11.725, 690], [12.025, 12.225, 980], [12.65, 12.775, 1350], [13.05, 13.3, 1310], [14.725, 14.8, 2050], [15.2, 15.625, 660], [15.7, 15.825, 1210], [15.875, 15.95, 1240], [16.025, 16.15, 1750], [16.45, 16.675, 710], [16.725, 16.975, 520], [17.475, 17.625, 830], [17.75, 17.85, 1970], [18.875, 19.175, 1500], [19.4, 19.625, 2170], [19.675, 19.8, 2020], [21.25, 21.3, 1950], [21.375, 21.45, 2280], [21.55, 21.75, 740], [21.925, 22.4, 1330], [25.375, 25.5, 2150], [27.725, 27.85, 2360], [28.675, 29.3, 430], [29.4, 29.475, 1350], [29.525, 29.625, 950], [29.85, 29.925, 2620], [29.975, 30.15, 1160], [30.3, 30.475, 1200]]
+points = [
+  { km = 0.801, kind = "station", label = "Guastalla", pos = [44.9187, 10.65729] },
+  { km = 3.571, kind = "stop", label = "San Giacomo", pos = [44.89463, 10.65839] },
+  { km = 7.253, kind = "stop", label = "San Bernardino", pos = [44.86977, 10.68665] },
+  { km = 11.283, kind = "station", label = "Novellara", pos = [44.84623, 10.72315] },
+  { km = 15.289, kind = "stop", label = "San Giovanni", pos = [44.81309, 10.70398] },
+  { km = 16.243, kind = "stop", label = "Vezzola", pos = [44.80578, 10.6979] },
+  { km = 17.674, kind = "stop", label = "San Tomaso", pos = [44.794, 10.69137] },
+  { km = 19.429, kind = "stop", label = "Pieve Rossa", pos = [44.77917, 10.68438] },
+  { km = 20.379, kind = "stop", label = "Bagnolo Soave", pos = [44.77105, 10.68042] },
+  { km = 21.549, kind = "station", label = "Bagnolo in Piano", pos = [44.76112, 10.67543] },
+  { km = 23.766, kind = "stop", label = "Pratofontana", pos = [44.74231, 10.66727] },
+  { km = 25.91, kind = "station", label = "Reggio Mediopadana", pos = [44.7248, 10.65595] },
+  { km = 25.998, kind = "station", label = "Reggio Emilia AV Mediopadana", pos = [44.7243, 10.65512], uic = "8305254" },
+  { km = 26.974, kind = "stop", label = "Reggio Stadio", pos = [44.71648, 10.64933] },
+  { km = 28.06, kind = "station", label = "Reggio Santa Croce", pos = [44.70799, 10.64254] },
+  { km = 29.328, kind = "station", label = "Reggio Emilia", pos = [44.69762, 10.64327], uic = "8305023" },
+  { km = 31.332, kind = "signal", signal = "main,route", dir = -1 },
+  { km = 31.415, kind = "station", label = "Reggio San Lazzaro", pos = [44.68999, 10.66707] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 4.434, kmTo = 4.498, length = 64 },
+  { kind = "bridge", kmFrom = 7.972, kmTo = 7.997, length = 25 },
+  { kind = "bridge", kmFrom = 8.477, kmTo = 8.502, length = 25 },
+  { kind = "bridge", kmFrom = 16.863, kmTo = 16.883, length = 21 },
+  { kind = "bridge", kmFrom = 25.421, kmTo = 25.439, length = 17 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "waeqG_`b`A`b@bw@" },
+  { line = "u~cqG{g``A`CzCvCrAnVjCryC{b@vBmAlqAeuBpfA_{Bbm@im@he@a`BhDkEbFmA~VnIlR~QlE~C`ZrMh\\rH~mAfp@nY~KlB~AbI`LnH|FtP`J|TpJhMXdCn@|_@pZxM~Ebw@z^fJnCzRbCbMnDdi@bVdw@nZtZn@lMjDr|Cz}ArY~S", v = 70 },
+  { line = "if~oGyd``AlA~@", tunnel = true, v = 70 },
+  { line = "{c~oGyb``Al@b@", v = 70 },
+  { line = "mb~oGua``AHF", tunnel = true, v = 70 },
+  { line = "cb~oGma``Ah@`@", tunnel = true, v = 80 },
+  { line = "y`~oGk```AxqAxaAlq@r^xC\\vBU~EmDlD{H`Qoy@fKoZrVceA", v = 80 },
+  { line = "spwoGcib`A^sA", v = 70 },
+]
+posts = [[0, 44.92332, 10.66512], [1, 44.91734, 10.65564], [2, 44.90857, 10.65515], [3, 44.89969, 10.65721], [4, 44.89082, 10.65926], [5, 44.88348, 10.66563], [6, 44.87717, 10.67467], [7, 44.87121, 10.68416], [8, 44.86556, 10.69403], [9, 44.85904, 10.70259], [10, 44.85309, 10.71171], [11, 44.84863, 10.72269], [12, 44.84053, 10.71917], [13, 44.83215, 10.71482], [14, 44.8238, 10.71018], [15, 44.81552, 10.70527], [16, 44.80775, 10.69922], [17, 44.79928, 10.69556], [18, 44.79125, 10.68999], [19, 44.78289, 10.68533], [20, 44.77421, 10.68221], [21, 44.76578, 10.67782], [22, 44.7571, 10.67514], [23, 44.74865, 10.67105], [24, 44.74038, 10.66609], [25, 44.73211, 10.66113], [26, 44.72409, 10.65542], [27, 44.71629, 10.64913], [28, 44.70841, 10.64305], [29, 44.70008, 10.6396], [30, 44.696, 10.6507], [31, 44.69181, 10.66186]]
+
+[[connections]]
+km = 0.801
+station = "Guastalla"
+lines = [
+  { id = "parma-suzarra-railway", name = "Parma - Suzarra railway", km = 27.1 },
+]
+
+[[connections]]
+km = 25.91
+station = "Reggio Mediopadana"
+lines = [
+  { id = "ferrovia-ad-alta-velocita-milano-bologna", name = "Ferrovia ad alta velocità Milano – Bologna", km = 63.486 },
+]
+
+[[connections]]
+km = 25.998
+station = "Reggio Emilia AV Mediopadana"
+lines = [
+  { id = "ferrovia-ad-alta-velocita-milano-bologna", name = "Ferrovia ad alta velocità Milano – Bologna", km = 63.539 },
+]
+
+[[connections]]
+km = 29.328
+station = "Reggio Emilia"
+lines = [
+  { id = "ferrovia-ad-alta-velocita-milano-bologna-biforcazione", name = "Ferrovia ad alta velocità Milano – Bologna (biforcazione)", km = 217.729 },
+  { id = "ferrovia-milano-bologna", name = "Ferrovia Milano-Bologna", km = 61.903 },
+  { id = "ferrovia-reggio-emilia-ciano-d-enza", name = "Ferrovia Reggio Emilia-Ciano d'Enza", km = 26.14 },
+  { id = "ferrovia-reggio-emilia-sassuolo", name = "Ferrovia Reggio Emilia - Sassuolo", km = 22.52 },
+]
+
+[[connections]]
+km = 31.415
+station = "Reggio San Lazzaro"
+lines = [
+  { id = "ferrovia-ad-alta-velocita-milano-bologna-biforcazione", name = "Ferrovia ad alta velocità Milano – Bologna (biforcazione)", km = 215.67 },
+  { id = "ferrovia-milano-bologna", name = "Ferrovia Milano-Bologna", km = 59.843 },
+]

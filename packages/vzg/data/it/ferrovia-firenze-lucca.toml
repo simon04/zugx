@@ -1,0 +1,168 @@
+id = "ferrovia-firenze-lucca"
+name = "Ferrovia Firenze-Lucca"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+from = "Firenze"
+to = "Lucca"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 74.593
+length = 74.593
+speeds = [[0, 0.655, "", ""], [0.655, 11.737, 140, 140], [11.737, 13.946, 100, 100], [13.946, 18.252, 110, 110], [18.252, 18.808, "", ""], [18.808, 22.746, 110, 110], [22.746, 23.372, "", ""], [23.372, 24.727, 80, 80], [24.727, 33.855, 140, 140], [33.855, 58.345, 150, 150], [58.345, 62.076, 120, 120], [62.076, 70.171, 170, 170], [70.171, 73.641, 140, 140], [73.641, 74.434, 100, 100], [74.434, 74.593, "", ""]]
+curves = [[8.65, 9.5, 1940], [12, 12.625, 2250], [13.25, 13.7, 470], [14.45, 14.825, 1110], [15.725, 15.825, 1560], [16.95, 17.875, 580], [18.1, 18.35, 1230], [18.725, 19.3, 1130], [21.175, 21.625, 1000], [22.15, 22.65, 810], [22.725, 23.3, 580], [23.35, 23.45, 970], [24.7, 24.75, 2740], [24.85, 25.2, 1390], [27.325, 27.4, 2830], [29.25, 29.725, 1670], [30.35, 30.4, 2330], [31.1, 31.225, 1720], [31.35, 31.475, 1690], [31.625, 31.95, 1130], [32.125, 32.825, 1460], [32.875, 33, 1930], [34.475, 35.15, 990], [35.275, 36.525, 1000], [36.65, 37.125, 1920], [37.8, 38.325, 950], [42.675, 42.75, 2810], [42.975, 43.2, 2170], [45.725, 45.9, 1630], [46.975, 47.15, 2320], [47.425, 47.525, 2280], [50.825, 50.925, 1700], [51.225, 51.275, 2180], [51.4, 51.475, 2120], [52.3, 52.5, 2380], [52.925, 53.075, 1570], [53.25, 53.35, 1300], [53.475, 53.9, 1870], [56.55, 56.625, 2610], [57.675, 57.725, 2770], [57.825, 57.925, 2170], [57.975, 58.125, 2400], [59.175, 59.3, 2340], [59.375, 59.55, 1550], [59.875, 60.3, 770], [61.675, 61.75, 2440], [61.975, 62.125, 2270], [63.075, 63.15, 2530], [63.825, 64.05, 2340], [67.9, 67.95, 2900], [68.175, 68.325, 2830], [69.45, 69.5, 2850], [70, 70.225, 1740], [70.4, 70.45, 2780], [71.175, 71.275, 1930], [71.675, 71.825, 1820], [72.8, 73.3, 2200]]
+points = [
+  { km = 0, kind = "station", label = "Lucca", pos = [43.83728, 10.50618], uic = "8306404" },
+  { km = 1.104, kind = "signal", signal = "main,shape", dir = -1 },
+  { km = 5.204, kind = "station", label = "Tassignano-Capannori", pos = [43.83417, 10.57085], uic = "8306405" },
+  { km = 9.103, kind = "station", label = "Porcari", pos = [43.83126, 10.61926], uic = "8306406" },
+  { km = 13.946, kind = "station", label = "Altopascio", pos = [43.81741, 10.67274], uic = "8306407" },
+  { km = 18.606, kind = "station", label = "Montecarlo-San Salvatore", pos = [43.8508, 10.68538], uic = "8306408" },
+  { km = 23.088, kind = "station", label = "Pescia", pos = [43.88687, 10.68608], uic = "8306409" },
+  { km = 26.73, kind = "station", label = "Borgo a Buggiano", uic = "8306410", pos = [43.88078, 10.7301] },
+  { km = 29.977, kind = "stop", label = "Montecatini Centro", pos = [43.8814, 10.77041], uic = "8306412" },
+  { km = 30.831, kind = "station", label = "Montecatini Terme-Monsummano", pos = [43.8793, 10.78072], uic = "8306411" },
+  { km = 38.304, kind = "station", label = "Serravalle Pistoiese", pos = [43.90815, 10.85164], uic = "8306413" },
+  { km = 38.35, kind = "stop", label = "Serravalle Pistoiese", pos = [43.90825, 10.85221] },
+  { km = 43.796, kind = "station", label = "Pistoia", pos = [43.92669, 10.91449], uic = "8306414" },
+  { km = 51.675, kind = "station", label = "Montale-Agliana", pos = [43.91288, 11.00841], uic = "8306415" },
+  { km = 57.69, kind = "station", label = "Prato Borgonuovo", pos = [43.89144, 11.07541], uic = "8306426" },
+  { km = 59.692, kind = "station", label = "Prato Porta al Serraglio", pos = [43.88452, 11.09836], uic = "8306422" },
+  { km = 60.807, kind = "station", label = "Prato Centrale", pos = [43.87883, 11.1093], uic = "8306416" },
+  { km = 64.619, kind = "station", label = "Calenzano", pos = [43.85643, 11.14514], uic = "8306417" },
+  { km = 66.149, kind = "station", label = "Pratignone", pos = [43.8494, 11.16155], uic = "8306423" },
+  { km = 68.177, kind = "station", label = "Il Neto", pos = [43.83959, 11.18287], uic = "8306424" },
+  { km = 69.173, kind = "station", label = "Sesto Fiorentino", pos = [43.83342, 11.19193], uic = "8306418" },
+  { km = 70.585, kind = "station", label = "Zambra", pos = [43.8258, 11.20594], uic = "8306425" },
+  { km = 71.83, kind = "station", label = "Firenze Castello", pos = [43.81985, 11.21872], uic = "8306419" },
+  { km = 74.434, kind = "station", label = "Firenze Rifredi", pos = [43.80008, 11.23618], uic = "8306420" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.184, kmTo = 2.201, length = 17 },
+  { kind = "bridge", kmFrom = 3.171, kmTo = 3.189, length = 17 },
+  { kind = "bridge", kmFrom = 9.912, kmTo = 9.935, length = 23 },
+  { kind = "bridge", kmFrom = 17.304, kmTo = 17.316, length = 12 },
+  { kind = "bridge", kmFrom = 18.523, kmTo = 18.549, length = 27 },
+  { kind = "bridge", kmFrom = 20.026, kmTo = 20.106, length = 80 },
+  { kind = "bridge", kmFrom = 20.504, kmTo = 20.515, length = 11 },
+  { kind = "bridge", kmFrom = 21.708, kmTo = 21.742, length = 35 },
+  { kind = "bridge", kmFrom = 23.212, kmTo = 23.228, length = 16 },
+  { kind = "bridge", kmFrom = 23.427, kmTo = 23.536, length = 109 },
+  { kind = "bridge", kmFrom = 23.626, kmTo = 23.692, length = 65 },
+  { kind = "bridge", kmFrom = 23.778, kmTo = 23.825, length = 47 },
+  { kind = "bridge", kmFrom = 23.831, kmTo = 23.875, length = 43 },
+  { kind = "bridge", kmFrom = 25.327, kmTo = 25.348, length = 21 },
+  { kind = "bridge", kmFrom = 26.493, kmTo = 26.505, length = 12 },
+  { kind = "bridge", kmFrom = 27.22, kmTo = 27.231, length = 11 },
+  { kind = "bridge", kmFrom = 29.21, kmTo = 29.222, length = 12 },
+  { kind = "bridge", kmFrom = 29.503, kmTo = 29.514, length = 11 },
+  { kind = "bridge", kmFrom = 32.593, kmTo = 32.608, length = 15 },
+  { kind = "bridge", kmFrom = 32.918, kmTo = 32.937, length = 19 },
+  { kind = "bridge", kmFrom = 34.12, kmTo = 34.13, length = 10 },
+  { kind = "tunnel", kmFrom = 34.981, kmTo = 35.031, length = 51 },
+  { kind = "bridge", kmFrom = 35.214, kmTo = 35.225, length = 11 },
+  { kind = "bridge", kmFrom = 35.624, kmTo = 35.686, length = 61 },
+  { kind = "tunnel", kmFrom = 35.868, kmTo = 37.551, length = 1682, name = "Galleria Serravalle" },
+  { kind = "bridge", kmFrom = 39.382, kmTo = 39.403, length = 21 },
+  { kind = "bridge", kmFrom = 41.797, kmTo = 41.808, length = 11 },
+  { kind = "bridge", kmFrom = 41.985, kmTo = 42.08, length = 95 },
+  { kind = "bridge", kmFrom = 42.361, kmTo = 42.392, length = 32 },
+  { kind = "bridge", kmFrom = 45.09, kmTo = 45.114, length = 24 },
+  { kind = "bridge", kmFrom = 48.77, kmTo = 48.784, length = 14 },
+  { kind = "bridge", kmFrom = 49.56, kmTo = 49.57, length = 10 },
+  { kind = "bridge", kmFrom = 50.856, kmTo = 50.881, length = 24 },
+  { kind = "bridge", kmFrom = 51.742, kmTo = 51.754, length = 12 },
+  { kind = "bridge", kmFrom = 53.485, kmTo = 53.495, length = 10 },
+  { kind = "bridge", kmFrom = 53.5, kmTo = 53.512, length = 12 },
+  { kind = "bridge", kmFrom = 54.165, kmTo = 54.176, length = 10 },
+  { kind = "bridge", kmFrom = 54.439, kmTo = 54.464, length = 25 },
+  { kind = "bridge", kmFrom = 54.591, kmTo = 54.603, length = 11 },
+  { kind = "bridge", kmFrom = 55.308, kmTo = 55.322, length = 14 },
+  { kind = "bridge", kmFrom = 56.333, kmTo = 56.352, length = 19 },
+  { kind = "bridge", kmFrom = 56.838, kmTo = 56.849, length = 11 },
+  { kind = "bridge", kmFrom = 59.816, kmTo = 59.884, length = 68 },
+  { kind = "bridge", kmFrom = 65.324, kmTo = 65.338, length = 14 },
+  { kind = "bridge", kmFrom = 67.736, kmTo = 67.765, length = 29 },
+  { kind = "bridge", kmFrom = 68.901, kmTo = 68.919, length = 18 },
+  { kind = "bridge", kmFrom = 69.545, kmTo = 69.554, length = 10 },
+  { kind = "bridge", kmFrom = 70.048, kmTo = 70.068, length = 20 },
+  { kind = "bridge", kmFrom = 70.47, kmTo = 70.492, length = 22 },
+  { kind = "bridge", kmFrom = 72.803, kmTo = 72.833, length = 29 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "o}pjGc~b_AjA}q@" },
+  { line = "c{pjGaqd_A`\\u~QbAu[xCmWhF}T`aAkuC", v = 140 },
+  { line = "wmmjGer~_AfKi\\lEsUdHq}@?aIcAcHwLmV", v = 100 },
+  { line = "wamjGioc`AqRi^iHqJ_t@gf@ku@ws@}F{D}Cu@kFCyGbBgF`DcFpHgMlZ", v = 110 },
+  { line = "ucsjGupf`AqVl[" },
+  { line = "g{sjGgte`AcI~GkJxD}iB~^oJv@}Hi@sb@qKoIeG{GkL", v = 110 },
+  { line = "chzjGcge`AMW", tunnel = true, v = 110 },
+  { line = "qhzjG{ge`AcAyB", v = 110 },
+  { line = "ujzjGuke`A_EyKcAeFYeLdAcK" },
+  { line = "mqzjG_yf`Aj[_aB", v = 80 },
+  { line = "auyjG_{i`AhBoL|@mQbB}jDuHw_Dt@oTxF_n@pKqz@bB_U`@mSKcJoEwa@", v = 140 },
+  { line = "_cyjG_`|`AY_B", tunnel = true, v = 140 },
+  { line = "ycyjG_c|`AwEoQoF_MqEmHid@ol@", v = 140 },
+  { line = "}}zjGmz~`AsPmT", v = 150 },
+  { line = "qo{jG{o_aAm@w@", tunnel = true, v = 150 },
+  { line = "_q{jGsq_aAkNwO{FeDiHsB", v = 150 },
+  { line = "qq|jGek`aAyAS", tunnel = true, v = 150 },
+  { line = "kt|jGyk`aAaWyA{JsDwGmF", v = 150 },
+  { line = "aa~jGu{`aA}FqH{FsNeB}G_CkT[eJHyN`Bee@", tunnel = true, v = 150 },
+  { line = "qu~jGktdaAv@}]i@iLqA{IucBy`HaE}SoCoSgBaXoO}bEjB{tA~@iQlCqXlaAewFxHcXvIkT`[mm@vYca@xHmNdHqQfEuOxk@ioEvIqiAfCaVpIga@", v = 150 },
+  { line = "mc{jGsssbAtVubA`CaO~D}]zBmJfD_Hrz@_lAnMmT", v = 120 },
+  { line = "mnwjGe}zbA~a@}}@l\\yk@~KiVp~@wpC~o@ijBtK}SxWia@~LqT|Xqm@", v = 170 },
+  { line = "_cojGuxjcAvG{SlUwn@xHyQxIuP`m@c{@rK}IlUwM", v = 140 },
+  { line = "a~jjGswpcAjg@aY", v = 100 },
+  { line = "uuijGuqqcAxF_E" },
+]
+posts = [[0, 43.8372, 10.5061], [1, 43.83662, 10.51854], [2, 43.83605, 10.53098], [3, 43.83546, 10.54343], [4, 43.83486, 10.55587], [5, 43.83425, 10.5683], [6, 43.83366, 10.58074], [7, 43.83305, 10.59318], [8, 43.83245, 10.60562], [9, 43.83152, 10.618], [10, 43.82745, 10.62906], [11, 43.82277, 10.6397], [12, 43.81809, 10.65035], [13, 43.81537, 10.66214], [14, 43.81772, 10.6732], [15, 43.82436, 10.68139], [16, 43.83221, 10.68744], [17, 43.83957, 10.69461], [18, 43.84708, 10.69079], [19, 43.85364, 10.68241], [20, 43.86233, 10.67937], [21, 43.87112, 10.67671], [22, 43.87995, 10.67743], [23, 43.88657, 10.68505], [24, 43.88433, 10.69684], [25, 43.88125, 10.70854], [26, 43.88088, 10.721], [27, 43.88067, 10.73347], [28, 43.88103, 10.74592], [29, 43.8819, 10.75834], [30, 43.88126, 10.77068], [31, 43.8789, 10.78272], [32, 43.87836, 10.795], [33, 43.8827, 10.80567], [34, 43.88946, 10.81391], [35, 43.8969, 10.82055], [36, 43.90525, 10.82419], [37, 43.90813, 10.83562], [38, 43.90736, 10.84804], [39, 43.91076, 10.85954], [40, 43.91466, 10.87078], [41, 43.91857, 10.88203], [42, 43.92255, 10.89323], [43, 43.92585, 10.90481], [44, 43.92704, 10.91718], [45, 43.92809, 10.92958], [46, 43.92887, 10.942], [47, 43.92827, 10.95446], [48, 43.92578, 10.96642], [49, 43.92265, 10.97813], [50, 43.91953, 10.98984], [51, 43.91621, 11.00143], [52, 43.91101, 11.01156], [53, 43.90468, 11.0204], [54, 43.90005, 11.03093], [55, 43.89748, 11.04289], [56, 43.8949, 11.05485], [57, 43.89269, 11.06694], [58, 43.89063, 11.07907], [59, 43.88674, 11.09031], [60, 43.88375, 11.10204], [61, 43.87752, 11.11092], [62, 43.87109, 11.11963], [63, 43.86557, 11.12948], [64, 43.85959, 11.13878], [65, 43.85473, 11.14927], [66, 43.85012, 11.15997], [67, 43.84538, 11.17057], [68, 43.84059, 11.18112], [69, 43.8345, 11.19027], [70, 43.82873, 11.19982], [71, 43.82385, 11.21028], [72, 43.81831, 11.22004], [73, 43.8117, 11.22847], [74, 43.80364, 11.23397]]
+
+[[connections]]
+km = 0
+station = "Lucca"
+lines = [
+  { id = "ferrovia-lucca-aulla", name = "Ferrovia Lucca - Aulla", km = 0 },
+  { id = "ferrovia-lucca-pisa", name = "Ferrovia Lucca - Pisa", km = 43.754 },
+]
+
+[[connections]]
+km = 43.796
+station = "Pistoia"
+lines = [
+  { id = "bologna-pistoia", name = "Bologna-Pistoia", km = 83.703 },
+]
+
+[[connections]]
+km = 60.807
+station = "Prato Centrale"
+lines = [
+  { id = "linea-bologna-firenze", ref = "82", name = "Linea Bologna-Firenze", km = 16.075 },
+  { id = "ferrovia-firenze-bologna", name = "Ferrovia Firenze Bologna", km = 5.431 },
+]
+
+[[connections]]
+km = 66.149
+station = "Pratignone"
+lines = [
+  { id = "ferrovia-firenze-bologna", name = "Ferrovia Firenze Bologna", km = 0.213 },
+]
+
+[[connections]]
+km = 71.83
+station = "Firenze Castello"
+lines = [
+  { id = "ferrovia-bologna-firenze-alta-velocita", name = "Ferrovia Bologna-Firenze (alta velocità)", km = 0.844 },
+]
+
+[[connections]]
+km = 74.434
+station = "Firenze Rifredi"
+lines = [
+  { id = "linea-bologna-firenze", ref = "82", name = "Linea Bologna-Firenze", km = 2.436 },
+  { id = "firenze-pisa", ref = "FIPI", name = "Firenze-Pisa", km = 2.771 },
+]

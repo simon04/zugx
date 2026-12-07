@@ -1,0 +1,31 @@
+id = "ferrovia-cancello-santa-maria-di-capua-vetere"
+name = "Ferrovia Cancello - Santa Maria di Capua Vetere"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 13.987
+length = 13.987
+speeds = [[0, 0.429, 60, 60], [0.429, 9.158, 100, 100], [9.158, 9.203, 30, 30], [9.203, 11.66, 100, 100], [11.66, 13.66, 80, 80], [13.66, 13.987, 60, 60]]
+curves = [[2.975, 3.85, 930], [4.775, 5.6, 690], [5.95, 6.2, 1160], [7.05, 7.325, 1230], [7.475, 7.725, 1100], [8.925, 9.15, 1890], [9.2, 9.25, 2400], [9.625, 9.85, 2310], [10.625, 11.05, 1000], [12.075, 13.575, 500], [13.675, 13.875, 370]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 4.304, length = 4304 },
+  { kind = "bridge", kmFrom = 5.459, kmTo = 5.476, length = 18 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "o~iyFyfdvA`@}^", v = 60 },
+  { line = "m}iyFwfevA`E}xD`@wMnAeJnD}LhGkK~o@ul@|EyFzEiL~AwKFiNoCgf@pCwlAqBqd@`Ey}A@}P", v = 100 },
+  { line = "iagyFc_xvAIiB", v = 30 },
+  { line = "sagyFmbxvAu@}k@qH_cAmAuGwBsGuTig@", v = 100 },
+  { line = "whhyF_m}vA_NwZ}B_I", v = 80 },
+  { line = "u{hyFwr~vASuA", tunnel = true, v = 80 },
+  { line = "i|hyFmu~vA[yKfAmJvDkJxEsEbH_CbG?|GvBlH`G", v = 80 },
+  { line = "wjgyF{w_wAjFdDzHT", v = 60 },
+]
+posts = [[0, 41.01624, 14.28093], [1, 41.01585, 14.29284], [2, 41.01545, 14.30475], [3, 41.01506, 14.31665], [4, 41.01027, 14.32613], [5, 41.00305, 14.33319], [6, 41.0024, 14.34463], [7, 41.00182, 14.3565], [8, 41.00206, 14.36834], [9, 41.0013, 14.38021], [10, 41.00195, 14.39208], [11, 41.0042, 14.40352], [12, 41.00942, 14.41322], [13, 41.00835, 14.42327]]

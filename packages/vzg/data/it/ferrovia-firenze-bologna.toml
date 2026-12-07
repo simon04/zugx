@@ -1,0 +1,44 @@
+id = "ferrovia-firenze-bologna"
+name = "Ferrovia Firenze Bologna"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.431
+length = 5.431
+speeds = [[0, 4.286, 170, 170], [4.286, 5.431, 120, 120]]
+curves = [[2.3, 2.525, 2360], [3.2, 3.275, 2510], [4.225, 4.4, 2300], [4.625, 4.7, 2160]]
+points = [
+  { km = 0.213, kind = "station", label = "Pratignone", pos = [43.8494, 11.16155], uic = "8306423" },
+  { km = 1.743, kind = "station", label = "Calenzano", pos = [43.85643, 11.14514], uic = "8306417" },
+  { km = 5.431, kind = "station", label = "Prato Centrale", uic = "8306416", pos = [43.87883, 11.1093] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.023, kmTo = 1.037, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mcsjGslccAcq@tsBeJzVaLjVm\\vk@ab@~}@", v = 170 },
+  { line = "inwjG}|zbAyMvT_^xg@", v = 120 },
+]
+posts = [[0, 43.84839, 11.16378], [1, 43.85305, 11.15312], [2, 43.85765, 11.1424], [3, 43.86343, 11.13289], [4, 43.86902, 11.12312], [5, 43.87515, 11.11403]]
+
+[[connections]]
+km = 0.213
+station = "Pratignone"
+lines = [
+  { id = "linea-bologna-firenze", ref = "82", name = "Linea Bologna-Firenze", km = 10.734 },
+  { id = "ferrovia-firenze-lucca", name = "Ferrovia Firenze-Lucca", km = 66.149 },
+]
+
+[[connections]]
+km = 5.431
+station = "Prato Centrale"
+lines = [
+  { id = "linea-bologna-firenze", ref = "82", name = "Linea Bologna-Firenze", km = 16.075 },
+  { id = "ferrovia-firenze-lucca", name = "Ferrovia Firenze-Lucca", km = 60.807 },
+]

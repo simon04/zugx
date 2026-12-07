@@ -1,0 +1,54 @@
+id = "ferrovia-alessandria-ovada"
+name = "Ferrovia Alessandria-Ovada"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743288"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 33.235
+length = 33.235
+speeds = [[0, 0.651, "", ""], [0.651, 0.953, 60, 60], [0.953, 6.01, 115, 115], [6.01, 24.904, 135, 135], [24.904, 32.379, 110, 110], [32.379, 32.782, 60, 110], [32.782, 33.235, 60, 60]]
+curves = [[0.5, 0.55, 2340], [0.6, 1.025, 290], [1.35, 1.675, 720], [2.05, 2.1, 2340], [3.3, 3.675, 700], [4.4, 4.575, 1060], [5.05, 5.35, 840], [5.45, 5.5, 2340], [5.575, 5.7, 810], [7.75, 7.975, 1230], [8.825, 9.125, 900], [10.275, 10.475, 2150], [14.05, 14.175, 1250], [16.05, 16.125, 2110], [17.375, 17.7, 1210], [19.725, 19.825, 1940], [25.6, 26, 730], [26.6, 26.8, 840], [28.825, 29.175, 1060], [29.475, 29.75, 710], [32.35, 32.6, 1730], [32.65, 32.7, 2290], [32.85, 33.125, 410]]
+points = [
+  { km = 0.398, kind = "station", label = "Ovada", pos = [44.6306, 8.6325] },
+  { km = 2.609, kind = "station", label = "Ovada Nord", pos = [44.64661, 8.64459] },
+  { km = 6.01, kind = "halt", label = "Roccagrimalda", pos = [44.67522, 8.65613] },
+  { km = 7.508, kind = "halt", label = "San Giacomo", pos = [44.68774, 8.66316] },
+  { km = 14.702, kind = "station", label = "Predosa", pos = [44.751, 8.65121] },
+  { km = 26.172, kind = "halt", label = "Castellazzo-Casalcermelli", pos = [44.8434, 8.5895] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.629, kmTo = 0.651, length = 22 },
+  { kind = "bridge", kmFrom = 0.77, kmTo = 0.824, length = 55 },
+  { kind = "bridge", kmFrom = 1.654, kmTo = 1.67, length = 16 },
+  { kind = "bridge", kmFrom = 1.876, kmTo = 2.074, length = 199 },
+  { kind = "bridge", kmFrom = 5.718, kmTo = 5.734, length = 16 },
+  { kind = "bridge", kmFrom = 9.394, kmTo = 9.404, length = 10 },
+  { kind = "bridge", kmFrom = 9.575, kmTo = 9.588, length = 14 },
+  { kind = "bridge", kmFrom = 11.397, kmTo = 11.418, length = 21 },
+  { kind = "tunnel", kmFrom = 13.175, kmTo = 13.252, length = 78 },
+  { kind = "bridge", kmFrom = 18.777, kmTo = 18.787, length = 11 },
+  { kind = "bridge", kmFrom = 20.523, kmTo = 20.535, length = 12 },
+  { kind = "bridge", kmFrom = 24.057, kmTo = 24.069, length = 11 },
+  { kind = "tunnel", kmFrom = 24.842, kmTo = 24.904, length = 62 },
+  { kind = "bridge", kmFrom = 25.621, kmTo = 25.637, length = 16 },
+  { kind = "bridge", kmFrom = 29.282, kmTo = 29.483, length = 200 },
+  { kind = "bridge", kmFrom = 33.018, kmTo = 33.032, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yvkoGy`ts@aFkq@" },
+  { line = "{}koGesus@c@kCkBaDoB_BkCq@", v = 60 },
+  { line = "gjloGeavs@eZs@}GiBesAg~@oFsC{GgAsp@fBk`@_IsEgBiRoQgRaJ", v = 115 },
+  { line = "cstoGysys@_~Aks@sz@sHuG`@qJhCm~@lZwvCn`@", v = 135 },
+  { line = "ey`pGooys@kCT", tunnel = true, v = 135 },
+  { line = "q}`pGynys@}n@rJohBhp@}kAt\\oFrDoaBhzAsjAxv@edAnt@}aAxn@cg@x^", v = 135 },
+  { line = "yispGivms@_BpA", tunnel = true, v = 135 },
+  { line = "ylspGwsms@u^bXkEtCcErAgHZmi@{DqsBc|@kIa@}V`AaIwAgjCqjAiGqBwLgB", v = 110 },
+  { line = "}n`qGqiqs@cGm@yDVwCvAcDbD", v = 60 },
+]
+posts = [[0, 44.62973, 8.62749], [1, 44.63327, 8.63782], [2, 44.6418, 8.64091], [3, 44.64971, 8.64691], [4, 44.65824, 8.64957], [5, 44.66713, 8.65062], [6, 44.67514, 8.65609], [7, 44.68349, 8.6608], [8, 44.69198, 8.66484], [9, 44.70092, 8.66593], [10, 44.70954, 8.66237], [11, 44.7183, 8.65964], [12, 44.72719, 8.65769], [13, 44.73608, 8.65578], [14, 44.74495, 8.65374], [15, 44.75352, 8.64996], [16, 44.76206, 8.64597], [17, 44.77074, 8.64265], [18, 44.77889, 8.63761], [19, 44.7864, 8.63064], [20, 44.79402, 8.62393], [21, 44.80199, 8.61807], [22, 44.8099, 8.61202], [23, 44.81782, 8.60604], [24, 44.82585, 8.60031], [25, 44.83368, 8.59409], [26, 44.84186, 8.5894], [27, 44.85066, 8.59151], [28, 44.85908, 8.59597], [29, 44.86754, 8.60022], [30, 44.87633, 8.60159], [31, 44.88471, 8.60618], [32, 44.89311, 8.61071], [33, 44.90178, 8.61371]]

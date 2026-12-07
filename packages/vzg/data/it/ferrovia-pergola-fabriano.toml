@@ -1,0 +1,77 @@
+id = "ferrovia-pergola-fabriano"
+ref = "105"
+name = "Ferrovia Pergola – Fabriano"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.288
+kmTo = 31.838
+length = 31.572
+speeds = [[0.288, 11.266, 80, 80], [11.266, 15.039, 85, 85], [15.039, 24.659, 80, 80], [24.659, 28.19, 75, 75], [28.19, 31.838, 90, 90]]
+curves = [[0.409, 0.684, 320], [1.434, 1.559, 1140], [1.784, 2.034, 850], [2.334, 2.534, 960], [2.809, 3.084, 650], [3.409, 3.659, 1270], [4.634, 5.009, 530], [5.084, 5.334, 970], [5.834, 6.109, 890], [6.184, 6.509, 490], [6.634, 7.009, 430], [7.709, 7.934, 1330], [8.659, 8.959, 410], [9.034, 9.284, 900], [9.334, 9.584, 490], [9.933, 10.108, 1490], [10.508, 10.708, 700], [11.956, 12.281, 1340], [12.681, 12.855, 830], [13.704, 13.879, 910], [15.328, 15.578, 540], [15.628, 16.077, 470], [17.551, 17.801, 470], [17.876, 18.026, 970], [18.15, 19.074, 900], [19.473, 19.823, 440], [19.997, 20.247, 580], [20.372, 21.07, 390], [21.395, 21.669, 660], [22.368, 22.644, 760], [23.318, 23.642, 550], [24.516, 24.741, 590], [24.915, 25.14, 1410], [25.388, 25.447, 1030], [25.595, 25.655, 1940], [25.789, 25.826, 870], [25.974, 26.052, 680], [26.129, 26.399, 1070], [27.168, 27.361, 1180], [28.631, 28.9, 2140], [30.988, 31.288, 660]]
+points = [
+  { km = 2.758, kind = "halt", label = "Fabriano Cà Maiano", pos = [43.34562, 12.87397] },
+  { km = 3.596, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 3.686, kind = "signal", signal = "crossing", dir = 1 },
+  { km = 3.724, kind = "signal", signal = "stop", dir = -1 },
+  { km = 3.996, kind = "stop", label = "Melano-Marischio", pos = [43.34507, 12.85883] },
+  { km = 4.044, kind = "signal", signal = "stop", dir = 1 },
+  { km = 6.862, kind = "stop", label = "Bastia-Rucce", pos = [43.35489, 12.82822] },
+  { km = 13.011, kind = "stop", label = "San Donato Marche", pos = [43.40566, 12.84931] },
+  { km = 16.499, kind = "halt", label = "Sassoferrato-Arcevia", pos = [43.43628, 12.85107] },
+  { km = 21.233, kind = "halt", label = "Monterosso Marche", pos = [43.4622, 12.8183] },
+  { km = 26.852, kind = "halt", label = "Bellisio Solfare", pos = [43.52041, 12.82398] },
+  { km = 31.603, kind = "station", label = "Pergola", pos = [43.54962, 12.83301] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.626, kmTo = 2.642, length = 16 },
+  { kind = "bridge", kmFrom = 4.117, kmTo = 4.137, length = 21 },
+  { kind = "bridge", kmFrom = 4.432, kmTo = 4.457, length = 24 },
+  { kind = "bridge", kmFrom = 5.455, kmTo = 5.475, length = 20 },
+  { kind = "tunnel", kmFrom = 5.591, kmTo = 5.755, length = 164 },
+  { kind = "bridge", kmFrom = 6.085, kmTo = 6.104, length = 19 },
+  { kind = "tunnel", kmFrom = 6.984, kmTo = 7.608, length = 624 },
+  { kind = "bridge", kmFrom = 8.27, kmTo = 8.294, length = 24 },
+  { kind = "bridge", kmFrom = 8.66, kmTo = 8.694, length = 34 },
+  { kind = "bridge", kmFrom = 9.479, kmTo = 9.504, length = 25 },
+  { kind = "bridge", kmFrom = 10.402, kmTo = 10.419, length = 17 },
+  { kind = "bridge", kmFrom = 11.119, kmTo = 11.177, length = 58 },
+  { kind = "bridge", kmFrom = 15.039, kmTo = 15.297, length = 258 },
+  { kind = "bridge", kmFrom = 16.19, kmTo = 16.206, length = 15 },
+  { kind = "bridge", kmFrom = 17.655, kmTo = 17.682, length = 27 },
+  { kind = "tunnel", kmFrom = 20.35, kmTo = 20.734, length = 385 },
+  { kind = "bridge", kmFrom = 21.067, kmTo = 21.081, length = 15 },
+  { kind = "bridge", kmFrom = 21.471, kmTo = 21.492, length = 20 },
+  { kind = "bridge", kmFrom = 21.664, kmTo = 21.686, length = 22 },
+  { kind = "tunnel", kmFrom = 23.561, kmTo = 24.659, length = 1100 },
+  { kind = "tunnel", kmFrom = 25.607, kmTo = 25.645, length = 128 },
+  { kind = "bridge", kmFrom = 25.789, kmTo = 25.816, length = 90 },
+  { kind = "tunnel", kmFrom = 25.834, kmTo = 25.915, length = 272 },
+  { kind = "bridge", kmFrom = 27.122, kmTo = 27.193, length = 46 },
+  { kind = "bridge", kmFrom = 27.4, kmTo = 27.419, length = 12 },
+  { kind = "bridge", kmFrom = 29.954, kmTo = 29.999, length = 29 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "udyhGsgimAja@eL`HFnsAhYlUtI", v = 90 },
+  { line = "inthGqohmAz`@jQr[~TxJjKxLhG", v = 75 },
+  { line = "evqhGorfmA`MdG", tunnel = true, v = 75 },
+  { line = "chqhGijfmAlDhBz[vI", v = 75 },
+  { line = "yephGg|emA~EfA", tunnel = true, v = 75 },
+  { line = "y~ohG_zemA|c@|Fd[nMbSzO", v = 75 },
+  { line = "qimhGurdmAdCl@hx@bD", tunnel = true, v = 80 },
+  { line = "alkhGcldmAnGoBpi@yc@~p@aLzAw@bFqE|Q_UrAyEPgH", v = 80 },
+  { line = "{fghG{ogmAqBsQf@eI", tunnel = true, v = 80 },
+  { line = "eighGulhmAnAmOaCa`@XeFx@iD|Om`@xEsHbGuFbLwElEi@nPTzKtBlEGdoAoe@hHqB|Hb@lQbJ|SQ", v = 80 },
+  { line = "ae`hGw_mmApcAuAzx@xRb^?xB\\|l@nV", v = 85 },
+  { line = "wuygGevkmAzb@rRtVhYjUj`@jObHdMvKvFd@do@eEpKl@", v = 80 },
+  { line = "w`tgGqthmAza@fD", tunnel = true, v = 80 },
+  { line = "{}rgGiohmApDFbEsA|AwAxKsPpA}Gl@_ThDgO", v = 80 },
+  { line = "cyqgGgtjmApC_J", tunnel = true, v = 80 },
+  { line = "qtqgGg_kmA~HyVzJqPvAqDl@qDj@}xAcEqq@pEeb@l@mi@pF}_@jGm_AQeHq@uCmD}F", v = 80 },
+]
+posts = [[31, 43.54432, 12.83406], [30, 43.53776, 12.83202], [29, 43.53206, 12.83024], [28, 43.52653, 12.8277], [27, 43.52116, 12.82455], [26, 43.51582, 12.81992], [25, 43.49358, 12.8105], [24, 43.48507, 12.80757], [23, 43.47672, 12.81049], [22, 43.46848, 12.81489], [21, 43.4606, 12.82019], [20, 43.45993, 12.83206], [19, 43.45728, 12.84311], [18, 43.44917, 12.84702], [17, 43.44054, 12.84903], [16, 43.43203, 12.85308], [15, 43.42334, 12.85132], [14, 43.41434, 12.85173], [13, 43.40557, 12.84928], [12, 43.39669, 12.84793], [11, 43.38828, 12.8435], [10, 43.38075, 12.83698], [9, 43.37378, 12.82956], [8, 43.36507, 12.82913], [7, 43.35612, 12.82823], [6, 43.35097, 12.83646], [5, 43.34634, 12.84695], [4, 43.34505, 12.8588], [3, 43.34594, 12.87104], [2, 43.34476, 12.88321], [1, 43.34274, 12.89522]]

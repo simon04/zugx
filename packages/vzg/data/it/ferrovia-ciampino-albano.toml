@@ -1,0 +1,64 @@
+id = "ferrovia-ciampino-albano"
+ref = "116"
+name = "Ferrovia Ciampino – Albano"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743591"
+from = "Ciampino"
+to = "Albano Laziale"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 14.994
+length = 14.994
+speeds = [[0, 2.582, 60, 60], [2.582, 9.082, 55, 55], [9.082, 14.994, 50, 50]]
+curves = [[0.175, 0.375, 1270], [0.625, 1.425, 360], [2.45, 2.7, 2150], [2.75, 2.825, 2330], [3.525, 4.25, 1260], [4.4, 4.625, 760], [4.675, 5.15, 360], [5.2, 5.6, 270], [5.675, 6.425, 310], [6.55, 7.075, 340], [7.425, 8.4, 290], [8.55, 10.125, 390], [10.175, 10.675, 600], [10.95, 12.05, 500], [12.1, 12.35, 320], [12.4, 12.5, 1130], [12.55, 12.825, 300], [12.875, 13.225, 410], [13.5, 13.75, 540], [14.75, 14.875, 410]]
+points = [
+  { km = 0.449, kind = "station", label = "Ciampino", pos = [41.80425, 12.59951], uic = "8308650" },
+  { km = 2.327, kind = "stop", label = "Acqua Acetosa", pos = [41.79405, 12.61663], uic = "8308715" },
+  { km = 3.735, kind = "stop", label = "Sassone", pos = [41.78352, 12.62605], uic = "8308712" },
+  { km = 4.517, kind = "stop", label = "Pantanella", pos = [41.77991, 12.63394] },
+  { km = 9.082, kind = "station", label = "Marino Laziale", pos = [41.76898, 12.65598], uic = "8308701" },
+  { km = 12.35, kind = "station", label = "Castel Gandolfo", pos = [41.7469, 12.65228], uic = "8308703" },
+  { km = 13.341, kind = "stop", label = "Villetta", pos = [41.73888, 12.6494], uic = "8308711" },
+  { km = 14.941, kind = "station", label = "Albano Laziale", pos = [41.72646, 12.65797], uic = "8308704" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 5.945, kmTo = 5.963, length = 18 },
+  { kind = "tunnel", kmFrom = 7.098, kmTo = 7.358, length = 260, name = "Galleria di Colle Cimino" },
+  { kind = "bridge", kmFrom = 7.512, kmTo = 7.613, length = 100, name = "Ponte \"Sei ponti\"" },
+  { kind = "bridge", kmFrom = 8.765, kmTo = 8.788, length = 23 },
+  { kind = "tunnel", kmFrom = 9.576, kmTo = 9.947, length = 372, name = "Galleria di Marino" },
+  { kind = "tunnel", kmFrom = 12.631, kmTo = 13.021, length = 391 },
+  { kind = "bridge", kmFrom = 13.517, kmTo = 13.555, length = 38 },
+  { kind = "bridge", kmFrom = 13.844, kmTo = 13.869, length = 25 },
+  { kind = "tunnel", kmFrom = 14.227, kmTo = 14.473, length = 245 },
+  { kind = "bridge", kmFrom = 14.744, kmTo = 14.758, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ogd~Fe|zkA~GqQvGm[bAcCnFiGbA}Br@eEZuJbAsDhs@o}@", v = 60 },
+  { line = "aqa~Fqq_lA|H}Ghe@_]pEeFpFgJhDmIbHsYxK{Rn@oEEcG_CgM}A{DyBqBqCw@mMh@kEaAmE_F_BqHAqEl@qEzE}NxBeEzCaCnDy@fDJlDhA", v = 55 },
+  { line = "qb_~FucflAzLfE", tunnel = true, v = 55 },
+  { line = "ut~}Fm}elAfFhB`C|B`BnDvBtIbBrC~EtBrEc@fBmAhBqCvHmTz@uG[gLl@qH", v = 55 },
+  { line = "a_}}FwzflAbBoKvAiEbCmEfD}B", v = 50 },
+  { line = "yo|}F}wglAjH_@tCrA|CfD", tunnel = true, v = 50 },
+  { line = "y|{}FaqglArAzEr@dO|D~LpD~E~N~MtGhDhDZlIsAvJrA`Iy@bGwB~EiHtBeBnUkC", v = 50 },
+  { line = "oex}FgfflAbCRdAp@xIlM", tunnel = true, v = 50 },
+  { line = "ktw}FsuelAhCxAxBT~WMn\\wU", v = 50 },
+  { line = "wuu}FiiflAxJoH", tunnel = true, v = 50 },
+  { line = "}iu}FyrflAbO}KtEyI", v = 50 },
+]
+posts = [[0, 41.80616, 12.59475], [1, 41.80147, 12.60482], [2, 41.79628, 12.61405], [3, 41.78913, 12.6213], [4, 41.78201, 12.62845], [5, 41.77772, 12.63878], [6, 41.78441, 12.64431], [7, 41.78061, 12.65263], [8, 41.77347, 12.64633], [9, 41.76915, 12.655], [10, 41.76323, 12.659], [11, 41.75815, 12.64987], [12, 41.74949, 12.6502], [13, 41.74182, 12.65017], [14, 41.73339, 12.65176]]
+
+[[connections]]
+km = 0.449
+station = "Ciampino"
+lines = [
+  { id = "ferrovia-ciampino-frascati", ref = "116", name = "Ferrovia Ciampino – Frascati", km = 0.317 },
+  { id = "ferrovia-ciampino-velletri", ref = "116", name = "Ferrovia Ciampino – Velletri", km = 0.214 },
+  { id = "ferrovia-roma-cassino-napoli", ref = "116;125", name = "Ferrovia Roma – Cassino – Napoli", km = 13.911 },
+]

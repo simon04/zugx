@@ -1,0 +1,47 @@
+id = "bretella-s-marcellino-gricignano"
+name = "Bretella S. Marcellino-Gricignano"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.98
+length = 6.98
+speeds = [[0, 6.98, 135, 135]]
+curves = [[3.35, 3.65, 1140], [4.775, 5.375, 850]]
+points = [
+  { km = 0.546, kind = "station", label = "San Marcellino-Frignano", uic = "8309005", pos = [40.99213, 14.17199] },
+  { km = 6.979, kind = "station", label = "Gricignano-Teverola", uic = "8309300", pos = [40.9988, 14.24149] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.998, kmTo = 1.014, length = 16 },
+  { kind = "bridge", kmFrom = 1.319, kmTo = 1.332, length = 13 },
+  { kind = "bridge", kmFrom = 2.556, kmTo = 2.576, length = 19 },
+  { kind = "bridge", kmFrom = 2.972, kmTo = 2.99, length = 18 },
+  { kind = "bridge", kmFrom = 3.609, kmTo = 3.636, length = 26 },
+  { kind = "bridge", kmFrom = 4.323, kmTo = 4.339, length = 16 },
+  { kind = "bridge", kmFrom = 5.514, kmTo = 5.524, length = 10 },
+  { kind = "bridge", kmFrom = 5.911, kmTo = 5.923, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "eoeyFovmuAdl@ixFLgMeCsxAiBsOcEeLiaA{yA", v = 135 },
+]
+posts = [[0, 40.99331, 14.16568], [1, 40.99122, 14.17726], [2, 40.9891, 14.18884], [3, 40.98698, 14.20042], [4, 40.98621, 14.21218], [5, 40.98699, 14.22403], [6, 40.99267, 14.23312]]
+
+[[connections]]
+km = 0.546
+station = "San Marcellino-Frignano"
+lines = [
+  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", km = 23.978 },
+]
+
+[[connections]]
+km = 6.979
+station = "Gricignano-Teverola"
+lines = [
+  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", km = 173.654 },
+]

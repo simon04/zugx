@@ -1,0 +1,88 @@
+id = "ferrovia-gallarate-laveno"
+name = "Ferrovia Gallarate-Laveno"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 31.612
+length = 31.612
+speeds = [[0, 0.073, "", ""], [0.073, 29.849, 130, 130], [29.849, 31.43, 110, 110], [31.43, 31.612, 130, 130]]
+curves = [[1.2, 1.25, 1940], [2.7, 3.15, 1130], [4.575, 4.675, 1070], [6.45, 6.525, 2320], [8.125, 8.3, 2320], [9.45, 9.525, 2110], [9.625, 9.75, 1730], [9.875, 10.025, 1200], [10.6, 10.65, 2740], [10.775, 11.05, 2200], [11.65, 11.8, 2110], [11.85, 12.225, 1860], [13.1, 13.775, 2240], [15.725, 16.55, 1580], [17.3, 17.575, 1090], [18.025, 18.325, 1150], [25.425, 25.65, 2270], [27.85, 27.9, 2270], [29.075, 29.9, 840], [30.4, 30.925, 680], [31.15, 31.325, 1540]]
+points = [
+  { km = 0.073, kind = "station", label = "Laveno-Mombello", pos = [45.90326, 8.62443] },
+  { km = 3.332, kind = "stop", label = "Sangiano", pos = [45.87449, 8.63088] },
+  { km = 7.707, kind = "station", label = "Besozzo", pos = [45.84232, 8.66322] },
+  { km = 12.198, kind = "station", label = "Travedona-Biandronno", pos = [45.8096, 8.69629] },
+  { km = 15.345, kind = "station", label = "Ternate-Varano Borghi", pos = [45.78183, 8.70063] },
+  { km = 21.797, kind = "station", label = "Mornago-Cimbro", pos = [45.72977, 8.73425] },
+  { km = 26.15, kind = "stop", label = "Besnate", pos = [45.69545, 8.76128] },
+  { km = 31.43, kind = "station", label = "Gallarate", pos = [45.65962, 8.79826] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.72, kmTo = 1.877, length = 1158 },
+  { kind = "bridge", kmFrom = 2.339, kmTo = 2.35, length = 11 },
+  { kind = "bridge", kmFrom = 3.935, kmTo = 3.95, length = 15 },
+  { kind = "bridge", kmFrom = 4.393, kmTo = 4.459, length = 65 },
+  { kind = "tunnel", kmFrom = 4.613, kmTo = 5.332, length = 719 },
+  { kind = "bridge", kmFrom = 5.55, kmTo = 5.586, length = 36 },
+  { kind = "bridge", kmFrom = 5.93, kmTo = 5.948, length = 17 },
+  { kind = "bridge", kmFrom = 6.309, kmTo = 6.328, length = 20 },
+  { kind = "bridge", kmFrom = 6.473, kmTo = 6.484, length = 11 },
+  { kind = "bridge", kmFrom = 7.365, kmTo = 7.482, length = 118 },
+  { kind = "bridge", kmFrom = 8.194, kmTo = 8.243, length = 48 },
+  { kind = "bridge", kmFrom = 10.629, kmTo = 10.642, length = 12 },
+  { kind = "bridge", kmFrom = 16.145, kmTo = 16.172, length = 27 },
+  { kind = "bridge", kmFrom = 16.657, kmTo = 16.669, length = 11 },
+  { kind = "bridge", kmFrom = 16.876, kmTo = 16.948, length = 72 },
+  { kind = "bridge", kmFrom = 17.823, kmTo = 17.834, length = 11 },
+  { kind = "bridge", kmFrom = 18.156, kmTo = 18.17, length = 14 },
+  { kind = "tunnel", kmFrom = 18.328, kmTo = 19.919, length = 1591 },
+  { kind = "bridge", kmFrom = 21.091, kmTo = 21.105, length = 14 },
+  { kind = "bridge", kmFrom = 21.302, kmTo = 21.332, length = 30 },
+  { kind = "bridge", kmFrom = 22.807, kmTo = 22.818, length = 11 },
+  { kind = "bridge", kmFrom = 23.272, kmTo = 23.282, length = 10 },
+  { kind = "bridge", kmFrom = 27.264, kmTo = 27.291, length = 26 },
+  { kind = "bridge", kmFrom = 30.709, kmTo = 30.733, length = 24 },
+  { kind = "bridge", kmFrom = 30.821, kmTo = 30.879, length = 59 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "irdwG_oss@`CU" },
+  { line = "gndwGuoss@fc@mC", v = 130 },
+  { line = "_jcwGctss@t_AeH", tunnel = true, v = 130 },
+  { line = "iiawGi}ss@bo@eEnMgDfFaDzeAk{@", v = 130 },
+  { line = "q||vGejvs@r^cc@", tunnel = true, v = 130 },
+  { line = "}|{vGinws@`r@cx@|kAwiAt`Acs@vGaG|K_NpXuh@pM}Rt\\u^hRaO~v@{ZtL}CzFm@pM[pnBtEjQuAnJ{CrI{Efl@ce@xb@uL~JqF", v = 130 },
+  { line = "e{gvG_qdt@tlAq~@", tunnel = true, v = 130 },
+  { line = "omevGqpft@~sGkaFtvBmcAhdAeb@lDiDpFqIbDmJpBmL", v = 130 },
+  { line = "yevuGicrt@zDgq@~BcMxDsIzNkQ~GuK", v = 110 },
+  { line = "g}tuGkmut@~EyI", v = 130 },
+]
+posts = [[0, 45.90389, 8.62464], [1, 45.89493, 8.62581], [2, 45.88599, 8.62707], [3, 45.8771, 8.62874], [4, 45.86931, 8.63519], [5, 45.86185, 8.64234], [6, 45.85476, 8.65029], [7, 45.84749, 8.65788], [8, 45.84004, 8.66511], [9, 45.83225, 8.67152], [10, 45.82476, 8.67858], [11, 45.81863, 8.68799], [12, 45.81125, 8.69533], [13, 45.80278, 8.69965], [14, 45.79392, 8.70113], [15, 45.78494, 8.70057], [16, 45.77596, 8.70043], [17, 45.76785, 8.70577], [18, 45.75957, 8.71047], [19, 45.75158, 8.7163], [20, 45.74377, 8.72269], [21, 45.73597, 8.72911], [22, 45.72816, 8.73549], [23, 45.72036, 8.74189], [24, 45.71255, 8.74829], [25, 45.70475, 8.75468], [26, 45.69669, 8.76035], [27, 45.68835, 8.76516], [28, 45.67996, 8.7698], [29, 45.67147, 8.77405], [30, 45.66614, 8.7834], [31, 45.66276, 8.79479]]
+
+[[connections]]
+km = 0.073
+station = "Laveno-Mombello"
+lines = [
+  { id = "ferrovia-saronno-laveno", name = "Ferrovia Saronno-Laveno", km = 50.416 },
+  { id = "ferrovia-sesto-calende-laveno", name = "Ferrovia Sesto Calende - Laveno", km = 0.813 },
+]
+
+[[connections]]
+km = 3.332
+station = "Sangiano"
+lines = [
+  { id = "ferrovia-sesto-calende-laveno", name = "Ferrovia Sesto Calende - Laveno", km = 4.039 },
+]
+
+[[connections]]
+km = 31.43
+station = "Gallarate"
+lines = [
+  { id = "ferrovia-domodossola-milano", name = "Ferrovia Domodossola-Milano", km = 44.484 },
+  { id = "ferrovia-varese-gallarate", name = "Ferrovia Varese-Gallarate", km = 0.41 },
+]

@@ -1,0 +1,83 @@
+id = "ferrovia-porrettana"
+name = "Ferrovia Porrettana"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 8.738
+length = 8.738
+speeds = [[0, 7.618, 110, 110], [7.618, 8.738, 100, 100]]
+curves = [[0.975, 1.225, 990], [1.325, 1.45, 2340], [1.65, 1.7, 2660], [3.875, 4.825, 870], [5.175, 5.35, 2140], [5.525, 5.85, 1600], [5.925, 6.875, 2110], [8, 8.35, 720]]
+points = [
+  { km = 0, kind = "station", label = "Bologna Centrale Alta Velocità", pos = [44.50724, 11.34292] },
+  { km = 0.096, kind = "station", label = "Bologna Centrale", pos = [44.50588, 11.34334], uic = "8305043" },
+  { km = 0.303, kind = "signal", label = "INT 2", signal = "main", dir = 1 },
+  { km = 1.149, kind = "signal", signal = "main", dir = -1 },
+  { km = 1.327, kind = "signal", signal = "main", dir = 1 },
+  { km = 2.199, kind = "signal", signal = "main", dir = -1 },
+  { km = 2.474, kind = "signal", label = "INT 2", signal = "main", dir = 1 },
+  { km = 3.381, kind = "signal", signal = "main", dir = -1 },
+  { km = 3.529, kind = "signal", signal = "main", dir = 1 },
+  { km = 4.327, kind = "signal", signal = "main", dir = -1 },
+  { km = 4.796, kind = "station", label = "Bologna Borgo Panigale", pos = [44.51515, 11.28498], uic = "8305100" },
+  { km = 6.335, kind = "station", label = "Casteldebole", pos = [44.50356, 11.27458], uic = "8305102" },
+  { km = 8.712, kind = "station", label = "Casalecchio Garibaldi", pos = [44.48273, 11.27271], uic = "8305099" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.407, kmTo = 3.759, length = 352 },
+  { kind = "bridge", kmFrom = 4.02, kmTo = 4.073, length = 53 },
+  { kind = "bridge", kmFrom = 5.621, kmTo = 5.656, length = 36 },
+  { kind = "bridge", kmFrom = 7.967, kmTo = 8.003, length = 35 },
+  { kind = "bridge", kmFrom = 8.028, kmTo = 8.082, length = 54 },
+  { kind = "bridge", kmFrom = 8.111, kmTo = 8.156, length = 45 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qrsnGqdfdAsFlz@", v = 110 },
+  { line = "ezsnGciddAAX", tunnel = true, v = 110 },
+  { line = "gzsnGihddAeCbYaL`g@mk@`lDS~MpAxM~DlObI|N", v = 110 },
+  { line = "{eunG{zzcANR", tunnel = true, v = 110 },
+  { line = "keunGgzzcAzMhSfNzNlNfJlM~EpP`D~Kh@lo@uC", v = 110 },
+  { line = "kzpnGcbycAj]iAzFrArUzK", v = 100 },
+]
+posts = [[0, 44.50617, 11.34169], [1, 44.50779, 11.32929], [2, 44.51113, 11.31761], [3, 44.51419, 11.30575], [4, 44.51725, 11.29389], [5, 44.51375, 11.28295], [6, 44.50643, 11.2758], [7, 44.4976, 11.27413], [8, 44.48864, 11.27513]]
+
+[[connections]]
+km = 0
+station = "Bologna Centrale Alta Velocità"
+lines = [
+  { id = "ferrovia-verona-bologna", ref = "43", name = "Ferrovia Verona - Bologna", km = 0.067 },
+  { id = "linea-bologna-firenze", ref = "82", name = "Linea Bologna-Firenze", km = 96.626 },
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = -0.03 },
+  { id = "bologna-ferrara", name = "Bologna-Ferrara", km = 10.799 },
+  { id = "ferrovia-ad-alta-velocita-milano-bologna", name = "Ferrovia ad alta velocità Milano – Bologna", km = 0.259 },
+  { id = "ferrovia-ad-alta-velocita-milano-bologna-biforcazione", name = "Ferrovia ad alta velocità Milano – Bologna (biforcazione)", km = 0.06 },
+  { id = "ferrovia-bologna-verona", name = "Ferrovia Bologna - Verona", km = 0.06 },
+  { id = "ferrovia-milano-bologna", name = "Ferrovia Milano-Bologna", km = 0 },
+]
+
+[[connections]]
+km = 0.096
+station = "Bologna Centrale"
+lines = [
+  { id = "ferrovia-verona-bologna", ref = "43", name = "Ferrovia Verona - Bologna", km = 0.067 },
+  { id = "linea-bologna-firenze", ref = "82", name = "Linea Bologna-Firenze", km = 96.627 },
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = -0.03 },
+  { id = "bologna-ferrara", name = "Bologna-Ferrara", km = 10.799 },
+  { id = "ferrovia-ad-alta-velocita-milano-bologna", name = "Ferrovia ad alta velocità Milano – Bologna", km = 0.256 },
+  { id = "ferrovia-ad-alta-velocita-milano-bologna-biforcazione", name = "Ferrovia ad alta velocità Milano – Bologna (biforcazione)", km = 0.06 },
+  { id = "ferrovia-bologna-verona", name = "Ferrovia Bologna - Verona", km = 0.06 },
+  { id = "ferrovia-milano-bologna", name = "Ferrovia Milano-Bologna", km = 0 },
+]
+
+[[connections]]
+km = 8.712
+station = "Casalecchio Garibaldi"
+lines = [
+  { id = "bologna-pistoia-bologna-porretta", name = "Bologna-Pistoia;Bologna Porretta", km = 38.941 },
+  { id = "ferrovia-casalecchio-vignola", name = "Ferrovia Casalecchio - Vignola", km = 0 },
+]

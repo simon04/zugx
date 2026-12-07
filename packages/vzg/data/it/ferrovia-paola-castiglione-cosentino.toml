@@ -1,0 +1,48 @@
+id = "ferrovia-paola-castiglione-cosentino"
+ref = "143"
+name = "Ferrovia Paola – Castiglione Cosentino"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q3743553"
+from = "Paola"
+to = "Castiglione Cosentino"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 22.872
+length = 22.872
+speeds = [[0, 0.075, "", ""], [0.075, 4.333, 105, 105], [4.333, 20.187, 150, 150], [20.187, 22.872, 105, 105]]
+curves = [[3.275, 4.25, 660], [19.675, 20.1, 1490], [20.375, 21.275, 1120], [21.85, 22.5, 1060]]
+points = [
+  { km = 0.286, kind = "station", label = "San Lucido Marina", pos = [39.31325, 16.0455], uic = "8311740" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.417, kmTo = 1.455, length = 37 },
+  { kind = "bridge", kmFrom = 1.951, kmTo = 1.979, length = 28 },
+  { kind = "bridge", kmFrom = 2.84, kmTo = 2.865, length = 25 },
+  { kind = "bridge", kmFrom = 3.454, kmTo = 3.709, length = 255 },
+  { kind = "bridge", kmFrom = 3.746, kmTo = 3.761, length = 15 },
+  { kind = "tunnel", kmFrom = 3.885, kmTo = 19.315, length = 15429, name = "Galleria Santomarco" },
+  { kind = "bridge", kmFrom = 20.502, kmTo = 21.783, length = 1280 },
+  { kind = "bridge", kmFrom = 21.964, kmTo = 21.98, length = 16 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}z|nFe~|`BeCL" },
+  { line = "c_}nFw}|`BmUxBgcAdO{xApQ{EJkGs@iF{BoEqD", v = 105 },
+  { line = "wpcoF{a|`BcEkHsAqFkAoJ", tunnel = true, v = 105 },
+  { line = "{{coFi~|`BwpE{}_@", tunnel = true, v = 150 },
+  { line = "smjoFe}}aBwEqd@UeJRqL", v = 150 },
+  { line = "mtjoFo{_bBJ}U_AcO_EqQoFkLcXo`@}IqIcG}CgF{AoXmD", v = 105 },
+]
+posts = [[0, 39.31071, 16.04595], [1, 39.31959, 16.04418], [2, 39.32844, 16.04216], [3, 39.33732, 16.04031], [4, 39.34562, 16.04239], [5, 39.34819, 16.05349], [6, 39.35043, 16.06475], [7, 39.35267, 16.07602], [8, 39.35491, 16.08728], [9, 39.35715, 16.09855], [10, 39.35939, 16.10981], [11, 39.36163, 16.12108], [12, 39.36387, 16.13234], [13, 39.36611, 16.14361], [14, 39.36835, 16.15488], [15, 39.37059, 16.16614], [16, 39.37283, 16.17741], [17, 39.37507, 16.18867], [18, 39.37731, 16.19994], [19, 39.37955, 16.2112], [20, 39.38145, 16.22255], [21, 39.38255, 16.23389], [22, 39.38865, 16.24238]]
+
+[[connections]]
+km = 0.286
+station = "San Lucido Marina"
+lines = [
+  { id = "ferrovia-tirrenica-meridionale", ref = "123;142", name = "Ferrovia Tirrenica Meridionale", km = 221.936 },
+]

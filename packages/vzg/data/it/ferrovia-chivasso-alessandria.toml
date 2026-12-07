@@ -1,0 +1,81 @@
+id = "ferrovia-chivasso-alessandria"
+name = "Ferrovia Chivasso-Alessandria"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -2.099
+kmTo = 61.692
+length = 63.807
+speeds = [[-2.099, -1.6, "", ""], [-1.6, 0.997, 115, 115], [0.997, 14.067, 135, 135], [14.067, 16.041, 120, 120], [16.041, 21.544, 60, 60], [21.544, 27.041, 105, 105], [27.041, 52.477, 135, 135], [52.477, 56.466, 120, 120], [56.466, 59.472, 100, 100], [59.472, 61.692, 130, 130]]
+curves = [[-1.942, -1.667, 1830], [-1.467, -1.292, 1220], [-1.192, -1.042, 2150], [0.008, 0.558, 580], [0.883, 1.183, 1220], [2.683, 3.058, 990], [3.833, 4.233, 1060], [15.808, 16.033, 1170], [16.433, 16.483, 2690], [16.558, 17.083, 410], [17.358, 17.958, 490], [18.108, 18.408, 660], [19.292, 19.342, 2240], [19.417, 19.542, 1820], [19.617, 19.942, 2130], [20.067, 20.242, 1550], [20.742, 21.242, 440], [23.992, 24.417, 720], [26.467, 26.892, 670], [31.667, 31.842, 1520], [34.342, 34.742, 1070], [38.317, 38.567, 1160], [43.792, 43.892, 2090], [51.867, 52.717, 2200], [53.592, 53.867, 930], [54.067, 54.142, 2780], [54.217, 54.317, 2600], [58.617, 59.167, 660], [59.417, 60.192, 1030], [61.492, 61.542, 2570]]
+points = [
+  { km = -1.6, kind = "station", label = "Valenza", pos = [45.02351, 8.62604] },
+  { km = 5.347, kind = "station", label = "Giarole", pos = [45.05613, 8.56098] },
+  { km = 10.028, kind = "station", label = "Borgo San Martino", pos = [45.08713, 8.5207] },
+  { km = 17.169, kind = "station", label = "Casale Monferrato", pos = [45.134, 8.46005] },
+  { km = 24.208, kind = "signal", signal = "stop", dir = -1 },
+  { km = 24.26, kind = "stop", label = "Balzola", pos = [45.17414, 8.40077] },
+  { km = 24.313, kind = "signal", signal = "stop", dir = 1 },
+  { km = 27.041, kind = "station", label = "Morano sul Po", pos = [45.1707, 8.36618] },
+  { km = 33.099, kind = "station", label = "Trino Vercellese", pos = [45.19009, 8.29416] },
+  { km = 37.848, kind = "signal", signal = "stop", dir = -1 },
+  { km = 37.969, kind = "stop", label = "Palazzolo Vercellese", pos = [45.18902, 8.23283] },
+  { km = 38.094, kind = "signal", signal = "stop", dir = 1 },
+  { km = 41.446, kind = "station", label = "Fontanetto Po", pos = [45.1913, 8.18872] },
+  { km = 47.845, kind = "station", label = "Crescentino", pos = [45.19415, 8.10718] },
+  { km = 54.934, kind = "station", label = "Borgo Revel", pos = [45.19004, 8.01829] },
+  { km = 58.769, kind = "station", label = "Verolengo", pos = [45.19301, 7.96952] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.544, kmTo = 1.555, length = 11 },
+  { kind = "bridge", kmFrom = 5.018, kmTo = 5.034, length = 15 },
+  { kind = "bridge", kmFrom = 5.572, kmTo = 5.596, length = 24 },
+  { kind = "bridge", kmFrom = 11.241, kmTo = 11.275, length = 34 },
+  { kind = "bridge", kmFrom = 18.014, kmTo = 18.042, length = 28 },
+  { kind = "bridge", kmFrom = 18.12, kmTo = 18.131, length = 11 },
+  { kind = "bridge", kmFrom = 18.417, kmTo = 18.663, length = 246 },
+  { kind = "bridge", kmFrom = 25.816, kmTo = 25.841, length = 25 },
+  { kind = "bridge", kmFrom = 27.187, kmTo = 27.203, length = 17 },
+  { kind = "bridge", kmFrom = 29.11, kmTo = 29.139, length = 29 },
+  { kind = "bridge", kmFrom = 29.451, kmTo = 29.471, length = 19 },
+  { kind = "bridge", kmFrom = 31.018, kmTo = 31.028, length = 10 },
+  { kind = "bridge", kmFrom = 34.572, kmTo = 34.597, length = 25 },
+  { kind = "bridge", kmFrom = 35.712, kmTo = 35.725, length = 12 },
+  { kind = "bridge", kmFrom = 36.194, kmTo = 36.244, length = 50 },
+  { kind = "bridge", kmFrom = 47.146, kmTo = 47.168, length = 23 },
+  { kind = "bridge", kmFrom = 52.453, kmTo = 52.477, length = 24 },
+  { kind = "bridge", kmFrom = 53.016, kmTo = 53.186, length = 171 },
+  { kind = "bridge", kmFrom = 59.168, kmTo = 59.22, length = 52 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}o{rGo_mo@n@mSlJkjBrAgJxBqIrCgHhEgH", v = 130 },
+  { line = "sqzrGsgro@`SaXdCaI`AeHpJqrD", v = 100 },
+  { line = "wkyrGogyo@~Hu~CRoQMkToA{TgUydAsC}P", v = 120 },
+  { line = "}~yrGu|bp@mCk]W{[zHssRf^wfLQuLgZwzGMkQl@mKtb@ciExdBgxI", v = 135 },
+  { line = "ilurG}_ar@xD}TRkNmYwgDMoNlAyKrq@awD", v = 105 },
+  { line = "uktrGkbnr@bGm[lAaDtCyD`HaDn_@cErGuA~M}EvM_I`t@yt@`E}H`HsV`HcJpCqAhDYrWxBhEw@zCmBtDuFxQag@", v = 60 },
+  { line = "aylrGo_ur@hFoKdhAi~A", v = 120 },
+  { line = "qhjrGikxr@v`KytNlZad@jFaP`Rix@dB}Lb@gJbDsxBj@iL", v = 135 },
+  { line = "cf|qGupps@`Ich@pCqHpEaG|FkDjy@u]hNgDlJc@", v = 115 },
+  { line = "{sxqG{uss@`MEzLbA" },
+]
+posts = [[61, 45.20126, 7.94484], [60, 45.19982, 7.95742], [59, 45.19404, 7.96695], [57, 45.19159, 7.99202], [58, 45.19238, 7.9793], [56, 45.19079, 8.00473], [55, 45.19001, 8.01744], [54, 45.18951, 8.03016], [53, 45.19243, 8.0421], [52, 45.19502, 8.05424], [51, 45.19492, 8.06699], [50, 45.19472, 8.07975], [49, 45.19453, 8.09251], [48, 45.19433, 8.10527], [47, 45.19413, 8.11803], [46, 45.19393, 8.13079], [45, 45.19372, 8.14355], [44, 45.19352, 8.1563], [43, 45.1927, 8.16901], [42, 45.19176, 8.1817], [41, 45.19082, 8.19439], [40, 45.18987, 8.20708], [39, 45.18892, 8.21977], [38, 45.18897, 8.23245], [37, 45.19018, 8.2451], [36, 45.1914, 8.25774], [35, 45.19261, 8.27038], [34, 45.19202, 8.28295], [33, 45.18985, 8.29533], [32, 45.18769, 8.30772], [30, 45.18105, 8.33141], [31, 45.18453, 8.31964], [29, 45.17758, 8.34318], [28, 45.1741, 8.35494], [27, 45.17063, 8.36671], [26, 45.1708, 8.37908], [25, 45.17276, 8.39153], [22, 45.16704, 8.42776], [23, 45.17031, 8.41588], [24, 45.17358, 8.40399], [21, 45.16333, 8.43926], [20, 45.1546, 8.44189], [19, 45.14675, 8.44793], [18, 45.14014, 8.45655], [17, 45.13247, 8.46009], [16, 45.12652, 8.46898], [15, 45.12003, 8.47777], [14, 45.1134, 8.48639], [13, 45.10678, 8.49502], [12, 45.10016, 8.50365], [11, 45.09354, 8.51227], [10, 45.08691, 8.52088], [8, 45.07367, 8.53812], [9, 45.0803, 8.5295], [6, 45.06042, 8.55534], [7, 45.06705, 8.54673], [5, 45.0538, 8.56394], [4, 45.04735, 8.57279], [3, 45.04342, 8.58423], [2, 45.04245, 8.59683], [1, 45.04179, 8.60951], [0, 45.03719, 8.61978], [-1, 45.02877, 8.62424], [-2, 45.01992, 8.62557]]
+
+[[connections]]
+km = -1.6
+station = "Valenza"
+lines = [
+  { id = "ferrovia-novara-alessandria", name = "Ferrovia Novara-Alessandria", km = 13.936 },
+]
+
+[[connections]]
+km = 17.169
+station = "Casale Monferrato"
+lines = [
+  { id = "ferrovia-mortara-asti", name = "Ferrovia Mortara-Asti", km = 65.117 },
+]

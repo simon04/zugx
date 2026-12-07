@@ -1,0 +1,53 @@
+id = "ferrovia-rocchetta-sant-antonio-gioia-del-colle"
+name = "Ferrovia Rocchetta Sant'Antonio-Gioia del Colle"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 14.153
+length = 14.153
+speeds = [[0, 8.458, 110, 110], [8.458, 10.463, 80, 80], [10.463, 14.153, 100, 100]]
+curves = [[0.25, 0.75, 640], [1.55, 1.625, 2850], [1.7, 1.8, 1410], [2.425, 2.65, 1280], [3.975, 4.375, 2160], [5.075, 5.275, 1080], [7.675, 7.975, 740], [8.3, 8.6, 580], [10.425, 10.775, 1070], [12.775, 13.075, 520], [13.975, 14.05, 1220]]
+points = [
+  { km = 2.119, kind = "station", label = "Altamura", pos = [40.838, 16.55166] },
+  { km = 13.719, kind = "station", label = "Gravina in Puglia", pos = [40.82519, 16.41891] },
+  { km = 13.835, kind = "station", label = "Gravina (FAL)", pos = [40.82596, 16.41793] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.894, kmTo = 1.911, length = 18 },
+  { kind = "bridge", kmFrom = 5.975, kmTo = 6.006, length = 31 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "k}fxFqnddBoItSeApEy@zJPzJpGreA^r~@hPtjBtCnQtTvy@r`@lrDl@fNsCb`@A~F", v = 110 },
+  { line = "uwdxFqpqcBl^|mC", v = 80 },
+  { line = "gxcxFsamcBn@rJ@dJqDd{CeBnIa\\~y@kExH", v = 100 },
+]
+posts = [[0, 40.83686, 16.57593], [1, 40.83871, 16.56491], [2, 40.83768, 16.55312], [3, 40.83678, 16.54135], [4, 40.83491, 16.52972], [5, 40.83134, 16.51885], [6, 40.82883, 16.50748], [7, 40.82667, 16.49594], [8, 40.82511, 16.48434], [9, 40.82441, 16.47277], [10, 40.82185, 16.46138], [11, 40.82053, 16.44975], [12, 40.82094, 16.43788], [13, 40.8217, 16.4261], [14, 40.82659, 16.41613]]
+
+[[connections]]
+km = 2.119
+station = "Altamura"
+lines = [
+  { id = "ferrovia-bari-matera", name = "Ferrovia Bari – Matera", km = 26.257 },
+  { id = "ferrovia-rocchetta-sant-antonio-gioia", name = "Ferrovia Rocchetta Sant'Antonio – Gioia", km = 35.388 },
+]
+
+[[connections]]
+km = 13.719
+station = "Gravina in Puglia"
+lines = [
+  { id = "ferrovia-altamura-avigliano-potenza", name = "Ferrovia Altamura – Avigliano – Potenza", km = 88.38 },
+]
+
+[[connections]]
+km = 13.835
+station = "Gravina"
+lines = [
+  { id = "ferrovia-altamura-avigliano-potenza", name = "Ferrovia Altamura – Avigliano – Potenza", km = 88.38 },
+  { id = "ferrovia-rocchetta-sant-antonio-gioia", name = "Ferrovia Rocchetta Sant'Antonio – Gioia", km = 47.104 },
+]

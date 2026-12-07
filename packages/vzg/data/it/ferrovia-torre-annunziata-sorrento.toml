@@ -1,0 +1,83 @@
+id = "ferrovia-torre-annunziata-sorrento"
+name = "Ferrovia Torre Annunziata – Sorrento"
+operator = "Ente Autonomo Volturno"
+gauge = "950"
+from = "Torre Annunziata"
+to = "Sorrento"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 18.898
+length = 18.898
+speeds = [[0, 18.898, "", ""]]
+curves = [[0.1, 0.225, 820], [3, 3.7, 1500], [4.575, 4.9, 820], [5.225, 5.825, 550], [6.05, 6.25, 680], [6.325, 6.55, 380], [6.6, 7.375, 460], [7.425, 7.55, 650], [7.6, 7.725, 1000], [7.85, 8.1, 880], [9.975, 10.35, 590], [12.5, 12.65, 720], [13.075, 13.175, 1760], [13.3, 13.4, 1310], [15.45, 15.775, 1010], [16.075, 16.475, 1240], [16.925, 17.025, 1400], [17.175, 17.325, 840], [17.475, 17.6, 1330], [17.85, 17.975, 1380], [18.6, 18.725, 1330]]
+points = [
+  { km = 0, kind = "station", label = "Pompei Scavi - Villa dei Misteri", pos = [40.74879, 14.4809] },
+  { km = 1.189, kind = "station", label = "Moregine", pos = [40.73823, 14.48507] },
+  { km = 3.421, kind = "station", label = "Pioppaino", pos = [40.71886, 14.49173] },
+  { km = 5.115, kind = "station", label = "Stabia Scavi", pos = [40.70388, 14.4903] },
+  { km = 6.356, kind = "station", label = "Castellammare di Stabia", pos = [40.69531, 14.48372], uic = "8309756" },
+  { km = 12.53, kind = "station", label = "Vico Equense", pos = [40.66281, 14.42987] },
+  { km = 13.329, kind = "halt", label = "Seiano", pos = [40.65601, 14.42686] },
+  { km = 15.273, kind = "station", label = "Meta", pos = [40.6405, 14.41621] },
+  { km = 16.064, kind = "station", label = "Piano di Sorrento", pos = [40.63497, 14.41048] },
+  { km = 17.24, kind = "stop", label = "Sant'Agnello", pos = [40.6311, 14.39799] },
+  { km = 18.859, kind = "station", label = "Sorrento", pos = [40.62585, 14.37979] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.051, kmTo = 0.146, length = 95 },
+  { kind = "bridge", kmFrom = 0.314, kmTo = 0.33, length = 16 },
+  { kind = "bridge", kmFrom = 0.813, kmTo = 0.84, length = 27 },
+  { kind = "bridge", kmFrom = 1.262, kmTo = 1.288, length = 27 },
+  { kind = "bridge", kmFrom = 4.478, kmTo = 4.501, length = 23 },
+  { kind = "bridge", kmFrom = 4.775, kmTo = 4.845, length = 70 },
+  { kind = "bridge", kmFrom = 4.876, kmTo = 4.893, length = 17 },
+  { kind = "bridge", kmFrom = 5.059, kmTo = 5.072, length = 13 },
+  { kind = "tunnel", kmFrom = 5.648, kmTo = 6.087, length = 439 },
+  { kind = "tunnel", kmFrom = 6.534, kmTo = 7.008, length = 474 },
+  { kind = "bridge", kmFrom = 7.443, kmTo = 7.482, length = 40 },
+  { kind = "tunnel", kmFrom = 7.945, kmTo = 11.401, length = 3456 },
+  { kind = "bridge", kmFrom = 11.401, kmTo = 11.431, length = 30 },
+  { kind = "tunnel", kmFrom = 11.431, kmTo = 12.405, length = 974 },
+  { kind = "tunnel", kmFrom = 12.575, kmTo = 13.116, length = 541 },
+  { kind = "bridge", kmFrom = 13.116, kmTo = 13.333, length = 217 },
+  { kind = "tunnel", kmFrom = 13.349, kmTo = 15.174, length = 1825 },
+  { kind = "bridge", kmFrom = 16.256, kmTo = 16.268, length = 12 },
+  { kind = "bridge", kmFrom = 16.345, kmTo = 16.373, length = 29 },
+  { kind = "bridge", kmFrom = 16.436, kmTo = 16.499, length = 64 },
+  { kind = "bridge", kmFrom = 16.601, kmTo = 16.636, length = 35 },
+  { kind = "bridge", kmFrom = 16.997, kmTo = 17.014, length = 17 },
+  { kind = "bridge", kmFrom = 17.114, kmTo = 17.149, length = 36 },
+  { kind = "bridge", kmFrom = 17.488, kmTo = 17.525, length = 37 },
+  { kind = "bridge", kmFrom = 17.729, kmTo = 17.799, length = 70 },
+  { kind = "bridge", kmFrom = 18.519, kmTo = 18.544, length = 25 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "euuwFsjkwApGcDxVqF" },
+  { line = "yttwFiwkwArAY", tunnel = true },
+  { line = "ertwFcxkwAhVmF|gBug@bJ}A|IYhLl@pu@tLpGYh]yHbGVnFjC" },
+  { line = "oalwFkbmwAnDlD~JjP", tunnel = true },
+  { line = "_pkwFqklwAzAbD~D~NhDdD" },
+  { line = "yakwFgqkwApJxHhBdEbAzG", tunnel = true },
+  { line = "ypjwFkxjwAj@vDdDlJVrNrA~KbArS" },
+  { line = "wdjwF}uhwA|@dGdl@jbCtBbGnGnHns@fe@", tunnel = true },
+  { line = "}tfwForbwAl@`@" },
+  { line = "osfwFmqbwA|n@xa@", tunnel = true },
+  { line = "qcewFsnawAdGnE" },
+  { line = "k{dwFchawAd\\nJ", tunnel = true },
+  { line = "e~cwFs|`wAdKhE" },
+  { line = "_rcwFiv`wA|yAp}@", tunnel = true },
+  { line = "aw`wFww~vAdPpJjFrEpObXlDdJxKnk@nCvT~E|R`EbXpPvq@~BxO" },
+]
+posts = [[0, 40.74851, 14.48122], [1, 40.73986, 14.48433], [2, 40.73122, 14.48765], [3, 40.7226, 14.491], [4, 40.71372, 14.49069], [5, 40.70489, 14.48999], [6, 40.69701, 14.48726], [7, 40.6915, 14.47839], [8, 40.68944, 14.46703], [9, 40.68576, 14.45621], [10, 40.68205, 14.44541], [11, 40.67483, 14.4387], [12, 40.66696, 14.43296], [13, 40.65879, 14.42818], [14, 40.65065, 14.42321], [15, 40.64267, 14.41774], [16, 40.63543, 14.41098], [17, 40.63165, 14.40034], [18, 40.62865, 14.38921]]
+
+[[connections]]
+km = 6.356
+station = "Castellammare di Stabia"
+lines = [
+  { id = "ferrovia-torre-annunziata-castellammare-di-stabia", ref = "123", name = "Ferrovia Torre Annunziata – Castellammare di Stabia", km = 6.173 },
+]

@@ -1,0 +1,82 @@
+id = "bari-lamasinata-bari-centrale-indipendente"
+name = "Bari Lamasinata - Bari Centrale (indipendente)"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.843
+length = 4.843
+speeds = [[0, 2.283, 55, 55], [2.283, 4.843, 30, 30]]
+curves = [[0.725, 1.15, 760], [2.275, 2.325, 2250], [2.375, 2.425, 2310], [3.1, 3.7, 490]]
+points = [
+  { km = 0, kind = "station", label = "Bari Centrale (FAL)", pos = [41.11846, 16.86813] },
+  { km = 0, kind = "station", label = "Bari Centrale (FT)", pos = [41.11831, 16.86815] },
+  { km = 0.314, kind = "halt", label = "Quintino Sella", pos = [41.11807, 16.86221] },
+  { km = 0.937, kind = "station", label = "Bari Scalo", pos = [41.11495, 16.8543] },
+  { km = 1.205, kind = "halt", label = "Brigata Bari", pos = [41.11805, 16.85202] },
+  { km = 1.73, kind = "halt", label = "Francesco Crispi", pos = [41.12025, 16.84648] },
+  { km = 3.974, kind = "halt", label = "Bari Zona Industriale", pos = [41.12928, 16.82339] },
+  { km = 3.986, kind = "station", label = "Fesca-San Girolamo", pos = [41.12971, 16.82363] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.378, kmTo = 3.492, length = 114 },
+  { kind = "tunnel", kmFrom = 4.464, kmTo = 4.534, length = 69 },
+  { kind = "tunnel", kmFrom = 4.563, kmTo = 4.628, length = 65 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "aw}yFyc}eBhBxx@c@hMmE~R{YhbA", v = 55 },
+  { line = "ev~yFkdxeBcVvz@a@jEXjPu@hFg[pr@", v = 30 },
+  { line = "ok`zF_vseBiAbC", tunnel = true, v = 30 },
+  { line = "ym`zF{qseB_@v@", v = 30 },
+  { line = "yn`zFcpseBeAzB", tunnel = true, v = 30 },
+  { line = "_q`zFglseB{EdL", v = 30 },
+]
+posts = [[0, 41.11745, 16.86605], [1, 41.11716, 16.85417], [2, 41.12123, 16.84353], [3, 41.12539, 16.83294], [4, 41.12848, 16.82223]]
+
+[[connections]]
+km = 0
+station = "Bari Centrale"
+lines = [
+  { id = "ferrovia-bari-martina-franca-taranto", ref = "1", name = "Ferrovia Bari – Martina Franca – Taranto", km = 0 },
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 648.407 },
+  { id = "ferrovia-bari-taranto", name = "Ferrovia Bari-Taranto", km = 0 },
+  { id = "ferrovia-taranto-bari", name = "Ferrovia Taranto-Bari", km = 103.83 },
+  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 0 },
+]
+
+[[connections]]
+km = 0.937
+station = "Bari Scalo"
+lines = [
+  { id = "ferrovia-bari-matera", name = "Ferrovia Bari – Matera", km = 72.766 },
+]
+
+[[connections]]
+km = 1.205
+station = "Brigata Bari"
+lines = [
+  { id = "ferrovia-bari-matera", name = "Ferrovia Bari – Matera", km = 73.113 },
+  { id = "ferrovia-bari-taranto", name = "Ferrovia Bari-Taranto", km = 1.545 },
+  { id = "ferrovia-taranto-bari", name = "Ferrovia Taranto-Bari", km = 102.449 },
+]
+
+[[connections]]
+km = 3.974
+station = "Bari Zona Industriale"
+lines = [
+  { id = "ferrovia-bari-san-paolo", name = "Ferrovia Bari – San Paolo", km = 0.15 },
+]
+
+[[connections]]
+km = 3.986
+station = "Fesca-San Girolamo"
+lines = [
+  { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 644.25 },
+  { id = "ferrovia-bari-san-paolo", name = "Ferrovia Bari – San Paolo", km = 0.151 },
+  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 4.256 },
+]

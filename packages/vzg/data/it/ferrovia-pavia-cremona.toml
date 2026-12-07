@@ -1,0 +1,108 @@
+id = "ferrovia-pavia-cremona"
+name = "Ferrovia Pavia-Cremona"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+wikidata = "Q15427590"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 73.95
+length = 73.95
+speeds = [[0, 1.122, 30, 30], [1.122, 2.915, 80, 80], [2.915, 40.733, 110, 110], [40.733, 40.818, 60, 60], [40.818, 45.389, 180, 180], [45.389, 45.436, "", ""], [45.436, 45.544, 160, 160], [45.544, 46.829, "", ""], [46.829, 46.866, 30, 30], [46.866, 55.13, 110, 110], [55.13, 73.95, 140, 140]]
+curves = [[0.325, 1, 390], [1.425, 1.75, 770], [1.825, 1.9, 2220], [2.025, 2.6, 560], [4.5, 4.6, 2020], [4.65, 4.775, 2050], [6.8, 6.9, 1720], [17.675, 17.8, 1920], [17.875, 18, 1850], [27.175, 27.225, 2240], [27.55, 27.625, 2580], [36, 36.25, 1010], [40, 40.875, 770], [45.6, 46.125, 1180], [46.775, 48.025, 780], [51.05, 51.175, 1130], [53.075, 53.425, 640], [54.4, 54.625, 980], [54.675, 55.1, 720], [56.2, 56.375, 2110], [57.875, 58.025, 1530], [65.2, 65.35, 2000], [72.3, 72.8, 2030], [72.925, 72.975, 2730]]
+points = [
+  { km = 0.008, kind = "station", label = "Pavia", pos = [45.1888, 9.1449] },
+  { km = 2.313, kind = "stop", label = "Pavia Porta Garibaldi", pos = [45.18423, 9.16671] },
+  { km = 6.555, kind = "stop", label = "Motta San Damiano", pos = [45.17825, 9.21994] },
+  { km = 9.899, kind = "stop", label = "Albuzzano", pos = [45.17237, 9.26175] },
+  { km = 14.311, kind = "station", label = "Belgioioso", pos = [45.16441, 9.31689] },
+  { km = 18.952, kind = "station", label = "Corteolona", pos = [45.15957, 9.3755] },
+  { km = 20.954, kind = "stop", label = "Santa Cristina e Bissone", pos = [45.1605, 9.40101] },
+  { km = 24.792, kind = "stop", label = "Miradolo Terme", pos = [45.16196, 9.44989] },
+  { km = 28.283, kind = "station", label = "Chignolo Po", pos = [45.16081, 9.49419] },
+  { km = 30.912, kind = "stop", label = "Lambrinia", pos = [45.16432, 9.52739] },
+  { km = 32.736, kind = "stop", label = "Orio Litta", pos = [45.16666, 9.55058] },
+  { km = 34.703, kind = "station", label = "Ospedaletto Lodigiano", pos = [45.16931, 9.57519] },
+  { km = 41.419, kind = "station", label = "Casalpusterlengo", pos = [45.18239, 9.65361] },
+  { km = 46.29, kind = "station", label = "Codogno", pos = [45.15489, 9.70139] },
+  { km = 51.728, kind = "stop", label = "Maleo", pos = [45.1701, 9.75529] },
+  { km = 53.897, kind = "station", label = "Pizzighettone", pos = [45.18177, 9.77689] },
+  { km = 55.13, kind = "stop", label = "Ponte d'Adda", pos = [45.18434, 9.79091] },
+  { km = 62.936, kind = "station", label = "Acquanegra Cremonese", pos = [45.172, 9.88894] },
+  { km = 68.432, kind = "station", label = "Cava Tigozzi", pos = [45.15677, 9.95592] },
+  { km = 73.598, kind = "station", label = "Cremona", pos = [45.14325, 10.01824] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.707, kmTo = 0.807, length = 100 },
+  { kind = "tunnel", kmFrom = 1.071, kmTo = 1.122, length = 51 },
+  { kind = "tunnel", kmFrom = 1.558, kmTo = 1.672, length = 114 },
+  { kind = "bridge", kmFrom = 2.386, kmTo = 2.412, length = 26 },
+  { kind = "bridge", kmFrom = 9.385, kmTo = 9.396, length = 12 },
+  { kind = "bridge", kmFrom = 17.012, kmTo = 17.044, length = 32 },
+  { kind = "bridge", kmFrom = 25.332, kmTo = 25.343, length = 10 },
+  { kind = "bridge", kmFrom = 25.744, kmTo = 25.756, length = 12 },
+  { kind = "bridge", kmFrom = 31.227, kmTo = 31.315, length = 88 },
+  { kind = "bridge", kmFrom = 33.833, kmTo = 33.87, length = 36 },
+  { kind = "bridge", kmFrom = 37.038, kmTo = 37.055, length = 17 },
+  { kind = "bridge", kmFrom = 44.605, kmTo = 44.617, length = 12 },
+  { kind = "bridge", kmFrom = 46.762, kmTo = 46.789, length = 27 },
+  { kind = "bridge", kmFrom = 47.53, kmTo = 47.556, length = 26 },
+  { kind = "bridge", kmFrom = 54.175, kmTo = 54.32, length = 144 },
+  { kind = "bridge", kmFrom = 64.704, kmTo = 64.731, length = 27 },
+  { kind = "bridge", kmFrom = 65.769, kmTo = 65.79, length = 21 },
+  { kind = "bridge", kmFrom = 68.137, kmTo = 68.158, length = 21 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "y`yrGshyv@wTmXaBwFa@iF", v = 30 },
+  { line = "uzyrGcqzv@H}F", tunnel = true, v = 30 },
+  { line = "kzyrGayzv@z@eF|CiJ", v = 30 },
+  { line = "qsyrGqk{v@p@mB", tunnel = true, v = 30 },
+  { line = "_ryrG_o{v@tLy[", v = 80 },
+  { line = "idyrGyk|v@xC{D", tunnel = true, v = 80 },
+  { line = "o_yrGuq|v@~VwOxEwG~CaMhBy^", v = 80 },
+  { line = "kxwrGay~v@~B_g@hM_uAv@mNlImhD~lAooOte@gbIRuPcPmkOd@qh@tI_`Cb@if@oAsq@cbAofS{BkOc{AipGiAqHc@mOf@_KrByL", v = 110 },
+  { line = "{lxrGic{y@pAwD", v = 60 },
+  { line = "ijxrGai{y@hH{NxqCopG", v = 180 },
+  { line = "ensrGmjdz@l@cB" },
+  { line = "wlsrGqmdz@tB{E", v = 160 },
+  { line = "aisrGmtdz@fFmL`JgLdg@}]" },
+  { line = "qnqrGanfz@v@u@", v = 30 },
+  { line = "ylqrGwofz@xBeD|CuHxA_GtAkK\\kJOgGe@mGyBsKijBgiEauAysBgCuKyNwpA_H_\\IsGh@sL", v = 110 },
+  { line = "q`xrGmlwz@rJeyA`FsdC`tAgtPbHwe@nlB}rJv[mrBjBcQx@mTC{xA", v = 140 },
+]
+posts = [[0, 45.18941, 9.14586], [1, 45.19276, 9.15581], [2, 45.18655, 9.16451], [3, 45.18284, 9.17517], [4, 45.18112, 9.18768], [5, 45.17952, 9.20021], [6, 45.17876, 9.21292], [7, 45.17781, 9.2256], [8, 45.17598, 9.23809], [9, 45.17414, 9.25057], [10, 45.17229, 9.26306], [11, 45.17043, 9.27554], [12, 45.1686, 9.28803], [13, 45.16676, 9.30052], [14, 45.16502, 9.31303], [15, 45.16351, 9.3256], [16, 45.162, 9.33817], [17, 45.16049, 9.35075], [18, 45.1593, 9.36337], [19, 45.15973, 9.37611], [20, 45.16014, 9.38885], [21, 45.16056, 9.40159], [22, 45.16097, 9.41433], [23, 45.1614, 9.42707], [24, 45.16182, 9.43981], [25, 45.1619, 9.45255], [26, 45.16087, 9.46522], [27, 45.15997, 9.47791], [28, 45.16057, 9.49061], [29, 45.16186, 9.50323], [30, 45.16316, 9.51585], [31, 45.16448, 9.52847], [32, 45.16579, 9.54109], [33, 45.1671, 9.55371], [34, 45.16841, 9.56633], [35, 45.16972, 9.57895], [36, 45.17103, 9.59157], [37, 45.17458, 9.60325], [38, 45.17844, 9.61476], [39, 45.18234, 9.62626], [40, 45.18622, 9.63777], [41, 45.18475, 9.64945], [42, 45.17929, 9.65959], [43, 45.17385, 9.66974], [44, 45.1684, 9.67989], [45, 45.16295, 9.69003], [46, 45.15719, 9.69975], [47, 45.14954, 9.7063], [48, 45.14925, 9.71814], [49, 45.15466, 9.72833], [50, 45.16008, 9.7385], [51, 45.1655, 9.74867], [52, 45.17191, 9.75761], [53, 45.17845, 9.76636], [54, 45.1819, 9.77785], [55, 45.18443, 9.78995], [56, 45.18281, 9.8025], [57, 45.18192, 9.81519], [58, 45.1812, 9.8279], [59, 45.17933, 9.84038], [60, 45.17745, 9.85286], [61, 45.17557, 9.86533], [62, 45.17369, 9.87781], [63, 45.17182, 9.89029], [64, 45.16994, 9.90276], [65, 45.16804, 9.91523], [66, 45.16523, 9.92731], [67, 45.16176, 9.93908], [68, 45.15829, 9.95084], [69, 45.15483, 9.96261], [70, 45.15137, 9.97439], [71, 45.14797, 9.98619], [72, 45.145, 9.99822], [73, 45.14319, 10.01062]]
+
+[[connections]]
+km = 0.008
+station = "Pavia"
+lines = [
+  { id = "ferrovia-milano-genova", name = "Ferrovia Milano-Genova", km = 38.693 },
+  { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", km = 109.472 },
+  { id = "ferrovia-pavia-alessandria-vercelli-pavia", name = "Ferrovia Pavia-Alessandria/Vercelli-Pavia", km = 6.975 },
+  { id = "ferrovia-pavia-stradella", name = "Ferrovia Pavia-Stradella", km = 52.887 },
+]
+
+[[connections]]
+km = 41.419
+station = "Casalpusterlengo"
+lines = [
+  { id = "ferrovia-milano-bologna", name = "Ferrovia Milano-Bologna", km = 164.155 },
+]
+
+[[connections]]
+km = 46.29
+station = "Codogno"
+lines = [
+  { id = "ferrovia-milano-bologna", name = "Ferrovia Milano-Bologna", km = 159.287 },
+]
+
+[[connections]]
+km = 73.598
+station = "Cremona"
+lines = [
+  { id = "ferrovia-brescia-cremona", name = "Ferrovia Brescia-Cremona", km = -10.821 },
+]

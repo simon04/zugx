@@ -1,0 +1,44 @@
+id = "brennerbahn-ferrovia-del-brennero"
+name = "Brennerbahn - Ferrovia del Brennero"
+operator = "Rete Ferroviaria Italiana"
+gauge = "1435"
+source = "OpenStreetMap (italy-261207.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 234.714
+kmTo = 238.416
+length = 3.699
+speeds = [[234.714, 236, 130, 130], [236, 237.863, 110, 110], [237.863, 238.416, 55, 55]]
+curves = [[234.81, 235.004, 1170], [236.069, 236.693, 960], [236.976, 237.223, 1480], [238.043, 238.138, 2200]]
+points = [
+  { km = 235.095, kind = "signal", label = "396", signal = "main", dir = 1, measured = true },
+  { km = 235.2, kind = "signal", label = "396d", signal = "main", dir = -1, measured = true },
+  { km = 235.219, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 235.999, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 236.468, kind = "signal", label = "Avv S1;398", signal = "combined", dir = 1, measured = true },
+  { km = 236.538, kind = "signal", label = "398d", signal = "combined", dir = -1, measured = true },
+  { km = 236.901, kind = "signal", signal = "speed_limit_distant", dir = 1 },
+  { km = 237.171, kind = "signal", signal = "speed_limit_distant", dir = 1 },
+  { km = 237.395, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 237.863, kind = "signal", label = "S4", signal = "main", dir = 1, measured = true },
+  { km = 238.161, kind = "signal", signal = "shunting", dir = -1, measured = true },
+  { km = 238.164, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 238.246, kind = "signal", label = "52", signal = "shunting", dir = 1 },
+  { km = 238.376, kind = "signal", label = "47", signal = "shunting", dir = -1 },
+  { km = 238.416, kind = "signal", label = "5V", signal = "main", dir = -1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 234.723, kmTo = 234.733, length = 11 },
+  { kind = "bridge", kmFrom = 235.047, kmTo = 235.07, length = 21 },
+  { kind = "bridge", kmFrom = 236.662, kmTo = 236.688, length = 25 },
+  { kind = "bridge", kmFrom = 236.977, kmTo = 236.992, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kuu}Gal`eA}D_P{`@sbA", v = 130 },
+  { line = "e}v}Gu`ceA{HyOoK_KgGsCyXeIcd@iX", v = 110 },
+  { line = "wzy}GseeeAoZsS", v = 55 },
+]
+posts = [[235, 46.97574, 11.47942], [236, 46.98083, 11.48955], [237, 46.9886, 11.49593], [238, 46.99685, 11.5013]]
