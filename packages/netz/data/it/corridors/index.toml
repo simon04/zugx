@@ -525,6 +525,22 @@ names = ["Castel Bolognese- Riolo Terme", "Russi", "Ravenna"]
 cats = {}
 
 [[corridors]]
+id = "it-catania-caltagirone-gela"
+name = "Catania – Caltagirone – Gela"
+from = "Catania Centrale"
+to = "Gela"
+km = 102.2
+stations = 8
+trains = 90
+file = "it-catania-caltagirone-gela.toml"
+major = ["Catania Centrale", "Caltagirone", "Gela"]
+names = ["Catania Centrale", "Catania Aeroporto Fontanarossa", "Scordia", "Militello", "Vizzini-Licodia", "Grammichele", "Caltagirone", "Gela"]
+cats = { R = 90 }
+lines = [
+  { id = "linea-catania-caltagirone-gela", ref = "154", name = "Linea Catania - Caltagirone - Gela", stations = 6 },
+]
+
+[[corridors]]
 id = "it-centrale-toscana"
 name = "Centrale Toscana"
 from = "Empoli"
@@ -828,15 +844,15 @@ id = "it-foggia-potenza"
 name = "Foggia – Potenza"
 from = "Foggia"
 to = "Potenza Centrale"
-km = 113.3
-stations = 7
+km = 111.9
+stations = 14
 trains = 18
 file = "it-foggia-potenza.toml"
-major = ["Foggia", "Pietragalla", "Avigliano Lucania", "Potenza M.Romana", "Potenza Superiore", "Potenza Centrale"]
-names = ["Foggia", "Pietragalla", "Avigliano Lucania", "Potenza M.Romana", "Potenza Superiore", "Potenza Universita", "Potenza Centrale"]
+major = ["Foggia", "Melfi", "Pietragalla", "Avigliano Lucania", "Potenza M.Romana", "Potenza Superiore", "Potenza Centrale"]
+names = ["Foggia", "Melfi", "Barile", "Rionero-Atella-Ripacandida", "Forenza", "Filiano", "Castel Lagopesole", "Possidente", "Pietragalla", "Avigliano Lucania", "Potenza M.Romana", "Potenza Superiore", "Potenza Universita", "Potenza Centrale"]
 cats = { R = 18 }
 lines = [
-  { id = "ferrovia-foggia-potenza", ref = "134", name = "Ferrovia Foggia – Potenza", stations = 5 },
+  { id = "ferrovia-foggia-potenza", ref = "134", name = "Ferrovia Foggia – Potenza", stations = 12 },
   { id = "ferrovia-altamura-avigliano-potenza", name = "Ferrovia Altamura – Avigliano – Potenza", stations = 4 },
 ]
 
@@ -1436,6 +1452,22 @@ cats = { R = 74, RV = 3 }
 lines = [
   { id = "ferrovia-la-spezia-parma-fidenza", name = "Ferrovia La Spezia - Parma/Fidenza", stations = 17 },
   { id = "ferrovia-genova-pisa", name = "Ferrovia Genova-Pisa", stations = 4 },
+]
+
+[[corridors]]
+id = "it-porrettana"
+name = "Porrettana"
+from = "Bologna Centrale"
+to = "Pistoia"
+km = 84.4
+stations = 11
+trains = 12
+file = "it-porrettana.toml"
+major = ["Bologna Centrale", "Porretta Terme", "Pistoia"]
+names = ["Bologna Centrale", "Porretta Terme", "Ponte del. Venturina", "Molino del Pallone", "Biagioni Lagacci", "Pracchia", "S.Momme", "Castagno", "Corbezzi", "Pistoia Ovest", "Pistoia"]
+cats = { R = 12 }
+lines = [
+  { id = "bologna-pistoia", name = "Bologna-Pistoia", stations = 10 },
 ]
 
 [[corridors]]
