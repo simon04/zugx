@@ -22,7 +22,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { openZugxDb, rows } from "@zugx/db/query";
 import { currentCountry, osmPbf } from "@zugx/gtfs/country";
-import { writeToml } from "@zugx/toml";
+import { readToml, writeToml } from "@zugx/toml";
 import { readPbf } from "../../vzg/src/pbf.ts";
 
 const [wikiDir, pbfArg] = process.argv.slice(2).filter((a) => a !== "--");
@@ -157,6 +157,10 @@ function sections(
     const next = text.slice(end).search(/\{\{\s*Diagramma[_ ]fer/);
     i = next < 0 ? -1 : end + next;
   }
+  // a line of another gauge (Bari–Matera, 950 mm, Ferrovie Appulo Lucane): no Trenitalia trains,
+  // and its stations' names would match the standard-gauge ones (Bari Centrale)
+  const gauge = /\|\s*scartamento\s*=([^\n]*)/.exec(text)?.[1] ?? "";
+  if (/\d{3}/.test(gauge) && !/1[.\s]?435/.test(gauge)) return [];
   let main = "";
   const out: { title: string; stations: ReturnType<typeof diagram> }[] = [];
   for (const d of diagrams.length ? diagrams : [text]) {
@@ -404,11 +408,50 @@ for (const [i, r] of resolved.entries()) {
     continue;
   }
   const ends = termini(served.map((x) => x.s.stop_id));
+  // a branch's end inside the diagram (the airport between Orsa and Cinisi on Palermo-Trapani):
+  // no train runs through it, and its trains come from one side only — not on the line
+  const ids0 = served.map((x) => x.s.stop_id);
+  const pos0 = new Map(ids0.map((id, i) => [id, i]));
+  const branchEnd = (id: string, p: number) => {
+    const sides = new Set<number>();
+    for (const st of allTrips.values()) {
+      const k = st.indexOf(id);
+      if (k < 0) continue;
+      if (k > 0 && k < st.length - 1) return false; // runs through
+      const other = st.slice(k === 0 ? 1 : 0, k === 0 ? undefined : k).find((x) => pos0.has(x));
+      if (other !== undefined) sides.add(Math.sign(pos0.get(other)! - p));
+    }
+    return sides.size === 1;
+  };
+  const line = served.filter(
+    (x, i) => i === 0 || i === served.length - 1 || !branchEnd(x.s.stop_id, i),
+  );
+  served.splice(0, served.length, ...line);
   const share = stopShare(served.map((x) => x.s.stop_id));
-  if (debug === r.title)
-    console.log(
-      served.map((x) => `${x.s.stop_name} ${(share.get(x.s.stop_id) ?? -1).toFixed(2)}`).join("; "),
-    );
+  /**
+   * at least 3 trains start or end at x and don't stop at the line's end station `end`, which
+   * has more trains than x (Milano Centrale beside Porta Garibaldi; not Napoli Centrale beside the
+   * city line's Piazza Garibaldi, where the city trains would lose Gianturco)
+   */
+  const secondTerminus = (x: string, end: string) => {
+    let n = 0;
+    let atX = 0;
+    let atEnd = 0;
+    for (const st of allTripSets.values()) {
+      if (st.has(x)) atX++;
+      if (st.has(end)) atEnd++;
+    }
+    if (atEnd <= atX) return false;
+    for (const st of allTrips.values())
+      if (
+        (st[0] === x || st.at(-1) === x) &&
+        !st.includes(end) &&
+        st.some((id) => pos0.has(id) && id !== x)
+      )
+        n++;
+    return n >= 3;
+  };
+
   const keep = served.filter(
     (x, i) =>
       i === 0 ||
@@ -416,7 +459,12 @@ for (const [i, r] of resolved.entries()) {
       // where most trains on the line stop (an anchor most trains pass would lose their stops:
       // Castelrosso on Torino – Milano, Vignale on Novara – Domodossola, Orsa near Palermo)
       ((share.get(x.s.stop_id) ?? 1) >= 0.5 &&
-        (x.w.bold || (lines.get(x.s.stop_id) ?? 0) > 1 || ends.has(x.s.stop_id))),
+        (x.w.bold || (lines.get(x.s.stop_id) ?? 0) > 1 || ends.has(x.s.stop_id))) ||
+      // a second terminus near the line's end (Milano Porta Garibaldi beside Centrale): its trains
+      // don't run to the end station, so their stops need it as an anchor, though the trains from
+      // the end station pass it
+      ((i <= 2 || i >= served.length - 3) &&
+        secondTerminus(x.s.stop_id, served[i <= 2 ? 0 : served.length - 1]!.s.stop_id)),
   );
   const nr = r.title
     .replace(/^Ferrovia\s+/i, "")
@@ -445,6 +493,22 @@ for (const [i, r] of resolved.entries()) {
     // all the line's stations in the timetable: trains stopping mostly elsewhere are on another
     stations: r.ss.map((x) => x.s.stop_id),
   });
+}
+// corrections where a diagram can't be read right (kbs/it-overrides.toml): the route by stop names
+const overrides = readToml<{ lines?: { nr: string; route: string }[] }>(
+  join(import.meta.dirname, "..", "kbs", "it-overrides.toml"),
+  {},
+).lines;
+const byStopName = new Map(stops.map((s) => [s.stop_name, s.stop_id]));
+for (const o of overrides ?? []) {
+  const t = tables.find((x) => x.nr === o.nr);
+  if (!t) continue;
+  const names = o.route.split(" - ");
+  const missing = names.filter((n) => !byStopName.has(n));
+  if (missing.length) console.warn(`override ${o.nr}: unknown stops ${missing.join(", ")}`);
+  t.route = o.route;
+  t.stations = names.flatMap((n) => byStopName.get(n) ?? []);
+  delete t.nonstop;
 }
 tables.sort((a, b) => a.nr.localeCompare(b.nr));
 writeToml(OUT, {

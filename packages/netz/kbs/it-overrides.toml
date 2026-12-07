@@ -1,0 +1,10 @@
+# Corrections to it-index.toml where a Wikipedia route diagram can't be read right; applied by
+# packages/netz/scripts/it-wiki.ts. route: the line's stations by the timetable's stop names
+# (" - " between them), replacing the diagram's; its stations are the line's (lineStations).
+
+[[lines]]
+nr = "passante-ferroviario-di-palermo"
+# the diagram draws the ring line (Politeama – Porto – Giachery – Fiera) as part of the line and
+# lacks Lolli and Notarbartolo; the trains run Centrale – Guadagna – Vespri – Orleans – Lolli –
+# Notarbartolo – Francia (the ring has its own sheet)
+route = "Palermo Centrale - Palermo Guadagna - Palermo Vespri - Palermo Palazzo Reale-Orleans - Palermo Lolli - Palermo Notarbartolo - Palermo Francia - Palermo S.Lorenzo - Palermo La Malfa - Palermo Cardillo-Zen - Palermo Tommaso Natale - Palermo Sferracavallo - Isola delle Femmine - Capaci - Carini Torre Ciachea - Carini - Piraineto - Orsa - Palermo Aeroporto"
