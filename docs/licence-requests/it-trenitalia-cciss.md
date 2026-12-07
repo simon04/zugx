@@ -170,3 +170,28 @@ We have written to Trenitalia as well. Thank you for your help.
 Kind regards,
 Simon Legner
 zugx — https://zugx.legner.me
+
+## Replies
+
+### NAP / CCISS (MIT, DGSSA Div. 4), 2026-12-07
+
+Sent to div4.dgssa@mit.gov.it on 2026-12-07 ("NAP MMTIS: condizioni di riutilizzo dei dataset
+(es. Trenitalia NeTEx, dataset 1077621)"). Reply the same day:
+
+> in riferimento alla Sua richiesta sull'utilizzo dei dati pubblicati sul Punto di Accesso
+> Nazionale (NAP CCISS), i dataset resi disponibili tramite il punto di accesso nazionale sono
+> reperibili all'indirizzo https://www.cciss.it/nap/mmtis/public/catalog/Dataset e sono
+> scaricabili e utilizzabili gratuitamente senza che sia richiesta alcuna registrazione o la
+> stipula di una specifica convenzione o accordo di licenza con il nostro ufficio. Per quanto
+> riguarda l'indicazione della fonte, il regolamento 1926/2017 prevede espressamente che, in caso
+> di riutilizzo di dati statici e dinamici sulla mobilità e sul traffico, sia indicata la fonte
+> dei dati.
+
+In short: all NAP datasets may be downloaded and used free of charge, without registration and
+without any agreement or licence contract; on reuse, the source must be named (Reg. 2017/1926).
+Questions 2 and 3 (supplier-specific terms, showing the licence on the pages) were not answered
+separately; the answer covers the NAP's datasets in general.
+
+### Trenitalia
+
+No reply yet.
