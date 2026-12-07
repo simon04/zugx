@@ -413,7 +413,7 @@ osm = "estonia"
 # hardly any line numbers in OSM (the lines come from the named ways: "Tartu - Tallinn")
 lineRef = '^\d{1,2}$'
 # HAFAS has Elron's lines west and south of Tallinn, not those east (Narva, Tartu, Valga): those
-# trains get a made-up number "R 31-0934" (line, first departure), and their train page comes from
+# trains get a made-up number "R 31.0934" (line, first departure), and their train page comes from
 # the timetable (trainRuns)
 hafasNumbers = { fallback = "route_time" }
 trainRuns = true

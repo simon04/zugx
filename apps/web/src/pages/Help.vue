@@ -335,7 +335,7 @@ const { locale } = useI18n();
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
             >peatus.ee</a
           >), Elron, frei nutzbar; Zugnummern aus der ÖBB-Auskunft, die die Linien östlich von
-          Tallinn nicht kennt: dort von zugx gebildete Nummern aus Linie und Abfahrt („R 31-0934“).
+          Tallinn nicht kennt: dort von zugx gebildete Nummern aus Linie und Abfahrt („R 31.0934“).
           Lettland – VSIA Autotransporta direkcija (<a
             href="https://data.gov.lv/dati/lv/dataset/iekszemes-dzelzcela-vilcienu-kustibas-saraksts-gtfs-formata"
             >data.gov.lv</a
@@ -694,7 +694,7 @@ const { locale } = useI18n();
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
             >peatus.ee</a
           >), Elron, prosta uporaba; številke vlakov iz iskalnika ÖBB, ki ne pozna prog vzhodno od
-          Talina: tam številke, ki jih zugx sestavi iz proge in odhoda („R 31-0934“). Latvija – VSIA
+          Talina: tam številke, ki jih zugx sestavi iz proge in odhoda („R 31.0934“). Latvija – VSIA
           Autotransporta direkcija (<a
             href="https://data.gov.lv/dati/lv/dataset/iekszemes-dzelzcela-vilcienu-kustibas-saraksts-gtfs-formata"
             >data.gov.lv</a
@@ -1072,7 +1072,7 @@ const { locale } = useI18n();
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
             >peatus.ee</a
           >), Elron, uso libre; números de tren del planificador de ÖBB, que no conoce las líneas al
-          este de Tallin: allí números formados por zugx con la línea y la salida («R 31-0934»).
+          este de Tallin: allí números formados por zugx con la línea y la salida («R 31.0934»).
           Letonia – VSIA Autotransporta direkcija (<a
             href="https://data.gov.lv/dati/lv/dataset/iekszemes-dzelzcela-vilcienu-kustibas-saraksts-gtfs-formata"
             >data.gov.lv</a
@@ -1420,7 +1420,7 @@ const { locale } = useI18n();
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
             >peatus.ee</a
           >), Elron, free to use; train numbers from the ÖBB journey planner, which lacks the lines
-          east of Tallinn: there numbers made up by zugx from line and departure ("R 31-0934").
+          east of Tallinn: there numbers made up by zugx from line and departure ("R 31.0934").
           Latvia – VSIA Autotransporta direkcija (<a
             href="https://data.gov.lv/dati/lv/dataset/iekszemes-dzelzcela-vilcienu-kustibas-saraksts-gtfs-formata"
             >data.gov.lv</a

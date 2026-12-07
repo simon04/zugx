@@ -45,6 +45,9 @@ describe("categories", () => {
     expect(parseTrainName("RJX 260")).toEqual({ cat: "RJX", nr: "260" });
     expect(parseTrainName("S 2590")).toEqual({ cat: "S", nr: "2590" });
     expect(parseTrainName("SV133")).toEqual({ cat: "SV", nr: "133" });
+    // made up from line and departure (Estonia, where HAFAS lacks the train)
+    expect(parseTrainName("IR 33.0954")).toEqual({ cat: "IR", nr: "33.0954" });
+    expect(parseTrainName("R 1.5")).toBeUndefined();
     expect(parseTrainName("")).toBeUndefined();
     expect(parseTrainName("Bus")).toBeUndefined();
   });

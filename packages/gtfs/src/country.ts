@@ -45,7 +45,7 @@ export interface Country {
    * categories and numbers of the trains from HAFAS (gtfs:hafas-numbers), for feeds without them
    * (Baltic states); `fallback`: what an unmatched trip keeps — its route's number
    * (`route_short_name`, Lithuania) or the trip id (`trip_id`, Latvia), as category R, or a made-up
-   * number from the route's number and the first departure (`route_time`, Estonia: "R 31-0934");
+   * number from the route's number and the first departure (`route_time`, Estonia: "R 31.0934");
    * else dropped
    */
   hafasNumbers?: { fallback?: "route_short_name" | "trip_id" | "route_time" };

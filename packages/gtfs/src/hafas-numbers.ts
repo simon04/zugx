@@ -4,7 +4,7 @@
 // minute on a day it runs (one full-day departure board per station and day; the destination name
 // breaks ties); the matched "CAT NR" goes into trips.txt's trip_short_name. Unmatched trips keep
 // the country's fallback (Country.hafasNumbers.fallback: the GTFS number with category R, or a made-up
-// "line-HHMM" number) or, without one, are dropped. HAFAS's generic "ZUG" category takes the GTFS route's prefix instead (Elron:
+// "line.HHMM" number) or, without one, are dropped. HAFAS's generic "ZUG" category takes the GTFS route's prefix instead (Elron:
 // R, RE, E → IR). Cached: the stop → HAFAS station mapping and the boards.
 // Run after gtfs:rail, before db:build: COUNTRY=ee vp run gtfs:hafas-numbers
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -134,7 +134,7 @@ const fallback = (t: Record<string, string>) => {
     // made up (HAFAS has no Elron trains east of Tallinn): line number and first departure
     const e = ends.get(t.trip_id!);
     const line = /\d+/.exec(routes.get(t.route_id!)?.route_short_name ?? "")?.[0];
-    if (e && line) return `${routeCat(t)} ${line}-${e.first[2].slice(0, 5).replace(":", "")}`;
+    if (e && line) return `${routeCat(t)} ${line}.${e.first[2].slice(0, 5).replace(":", "")}`;
   }
   return "";
 };

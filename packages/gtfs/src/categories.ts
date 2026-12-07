@@ -99,8 +99,9 @@ export function compareCategories(a: string, b: string): number {
 
 /** "RJX 260" → { cat: "RJX", nr: "260" }; undefined if it doesn't look like a train name. */
 export function parseTrainName(s: string): { cat: string; nr: string } | undefined {
-  // any letters (also "SŽ", "HŽ": operator instead of category where a feed has none)
-  const m = /^\s*(\p{L}{1,5})\s*(\d{1,6}[A-Za-z]?)\s*$/u.exec(s);
+  // any letters (also "SŽ", "HŽ": operator instead of category where a feed has none); the
+  // number may be one made up from line and departure ("31.0934", Estonia: gtfs:hafas-numbers)
+  const m = /^\s*(\p{L}{1,5})\s*(\d{1,6}[A-Za-z]?|\d{1,3}\.\d{4})\s*$/u.exec(s);
   if (!m) return undefined;
   return { cat: m[1]!.toUpperCase(), nr: m[2]! };
 }
