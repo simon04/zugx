@@ -5,7 +5,14 @@ import { categoryBadgeColor, lineBadgeColor } from "../lib/products.ts";
 import { lineFor } from "../lib/lines.ts";
 import type { Line } from "@zugx/hafas";
 
-const props = defineProps<{ line?: Line; cat?: string; nr?: string; small?: boolean }>();
+const props = defineProps<{
+  line?: Line;
+  cat?: string;
+  nr?: string;
+  small?: boolean;
+  /** the train's country, for the line lookup (else the selected country's line wins) */
+  country?: string;
+}>();
 /**
  * regional trains: line and train number ("S 2 | 22734", "REX 1 | 22332") — from live data, or
  * the line looked up from the timetable where only category and train number are known
@@ -18,7 +25,7 @@ const parts = computed((): { label: string; nr?: string } => {
   if (l?.trainNumber) return { label: l.name, nr: l.trainNumber };
   const cat = l?.category ?? props.cat ?? "";
   const nr = l ? l.number : (props.nr ?? "");
-  const line = /^\d{3,}$/.test(nr) ? lineFor(cat, nr) : undefined;
+  const line = /^\d{3,}$/.test(nr) ? lineFor(cat, nr, props.country) : undefined;
   if (line) return { label: line, nr };
   return { label: l?.name ?? `${cat} ${nr}`.trim() };
 });

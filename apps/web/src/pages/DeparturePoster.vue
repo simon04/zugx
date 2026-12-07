@@ -36,6 +36,8 @@ const router = useRouter();
 const id = computed(() => String(route.params.id));
 const data = shallowRef<Departures>();
 const missing = shallowRef(false);
+/** the country whose data the plan comes from (its trains' lines) */
+const dataCountry = shallowRef<string>();
 watch(
   id,
   async (sid) => {
@@ -43,7 +45,9 @@ watch(
     // Austria's, for ÖBB's trains there): its own country's first, which has all its trains
     const own = countryOfStation(sid);
     const all = Object.entries(files).filter(([p]) => p.endsWith(`/${sid}.toml`));
-    const load = (all.find(([p]) => own && countryOfPath(p) === own) ?? all[0])?.[1];
+    const file = all.find(([p]) => own && countryOfPath(p) === own) ?? all[0];
+    const load = file?.[1];
+    dataCountry.value = file && countryOfPath(file[0]);
     missing.value = !load;
     data.value = load ? (await load()).default : undefined;
   },
@@ -171,7 +175,7 @@ usePageTitle(() => [t("poster.title"), data.value ? name(data.value.id) : undefi
             <RouterLink
               class="train"
               :to="{ path: `/train/${trainSlug(`${r[1]} ${r[2]}`)}`, query: { d: date } }"
-              ><LineBadge :cat="r[1]" :nr="r[2]" small
+              ><LineBadge :cat="r[1]" :nr="r[2]" :country="dataCountry" small
             /></RouterLink>
             <span class="dest">
               <RouterLink :to="stationLink(r[3])" class="dest-name">{{ name(r[3]) }}</RouterLink>
