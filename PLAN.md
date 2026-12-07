@@ -1203,6 +1203,37 @@ Trigger: Germany's Kursbuch sheets (461 tables, `packages/netz/countries/de-kbs.
 
 **Plan**: 1. slimmer sheet format, measured on the German sheets; then build and commit them. 2. Move the large generated outputs (trains, departures, sheets, routing input) to an orphan `data` branch, updated by the data workflow (or locally), squashed per update; main pins the data commit. 3. No SQLite / binary formats.
 
+### Bildfahrplan live overlay: wrong paths, smeared delays, partial cancellations (analysed 2026-12-07)
+
+User reports (screenshots, 2026-11-26/27): an RJ 658 drawn diagonally across the Ennstal sheet; 4129 seemingly crossing at Niederöblarn (single track, it crossed the late IR 611 at St. Martin am Grimming, a passing loop without stops); RJ 19966 (+76, Arlberg closed) "overtaking" on the open line instead of waiting at Landeck; WESTbahn trains (WB 907) drawn straight across sheet 200 and ending at the departure in Salzburg Hbf instead of the arrival; IR 611 cancelled Bischofshofen – Schladming but drawn as running, with a fake wait bar at Schladming.
+
+How the overlay works (`apps/web/src/lib/bf-live.ts`): past realtime from one **departure** board per **major** station (arrival boards only at the section ends); the radar adds minor stations, but only for trains running while the page is open; between reported times the delay is interpolated linearly; every HAFAS train that is not one of _this sheet's_ GTFS trains is "HAFAS only" and drawn straight through the stations it was seen at (≥ 3 stations or 2 stations ≥ 10 km apart).
+
+Causes:
+
+| Report   | Cause                                                                                                                                                                              |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RJ 658   | in the GTFS, but on another route; seen on the Leoben and Bischofshofen boards, so treated as HAFAS-only and joined straight (the running-time plausibility check lets it through) |
+| 4129     | past realtime only at the majors; the delay gained at St. Martin is spread over Öblarn / Niederöblarn. Passing loops are never in HAFAS                                            |
+| RJ 19966 | no arrival times at majors: the arrival delay is interpolated, a long wait becomes a slow line across the stretch                                                                  |
+| WB 907   | not in the ÖBB GTFS: straight between few stations; at Salzburg Hbf (mid-section) only the departure is known, so the path ends there                                              |
+| IR 611   | `cancelled` collected but not drawn, and stored per station instead of per arrival/departure                                                                                       |
+
+The AT train index (`packages/trains/data/trains-2026.toml`) has every ÖBB train's stops (`via`/`stops`), so it tells whether a HAFAS train runs along a sheet at all.
+
+Solutions:
+
+1. **Match HAFAS trains against the whole GTFS train index**: a known train whose stops are not on the sheet is ignored; only trains unknown to the GTFS (WESTbahn, extra trains, renumbered) stay HAFAS-only. No extra requests. Fixes RJ 658.
+2. **Arrival boards at the major stations too** (≈ twice the board requests, once per window), and the last point of a run on the sheet is an arrival only. Fixes RJ 19966 (long dwell at the station) and the Salzburg end of WB 907.
+3. **Delay grows at stops, not on the open line**: after a reported time keep that delay until the next station's arrival; spread only a _decreasing_ delay (recovery margins) over the stretch. Client-only. Removes most fake overtakings.
+4. **Conflict-aware placement on single track**: a delay gained between two reports on single track (`Corridor.tracks`) goes to the crossing place (`blocks.places` / stations) where the opposing train's live path meets it — e.g. St. Martin am Grimming. Client-only, moderate.
+5. **Per-train trip details on demand** (HAFAS JourneyDetails, `client.trip`) for HAFAS-only trains and trains whose delay jumps between two majors: all stops with arrival/departure and cancellation, plus the polyline (proves the route taken, also diversions). Cache finished trains; ~20–100 requests per window.
+6. **Draw partial cancellations**: cancelled stretches thin dotted with ✕, no live line; the live path starts at the first running departure (no fake wait bar). Needs per-event cancellation (5, or the board entries).
+7. **WESTbahn planned data** from data.mobilitaetsverbuende.at #66/#70 (see above, licence terms): WESTbahn then a normal GTFS train with a planned path.
+8. **Server-side recorder** (see "Historical realtime"): radar polled continuously, every stop time of every train kept; complete past even when nobody had the page open.
+
+**Plan**: 1–3 first, then 5 + 6, then 4.
+
 ## Sources
 
 - public-transport-enabler `OebbProvider`: https://github.com/schildbach/public-transport-enabler/blob/master/src/de/schildbach/pte/OebbProvider.java
