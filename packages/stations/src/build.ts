@@ -283,10 +283,11 @@ export function addLocalStations(
   c: Country = COUNTRY,
 ): number {
   const prefix = c.localStationPrefix;
-  const inside = prefix === undefined ? undefined : countryArea(c);
-  if (prefix === undefined || !inside) return 0;
-  // a national code ("71" + ADIF 79105), or with an empty prefix the stop id itself, if it is a
-  // UIC station number of the country (Italy: 830001700 Milano Centrale = 83 + RFI code)
+  const own = c.localStationIds ?? false;
+  const inside = prefix || own ? countryArea(c) : undefined;
+  if (!inside) return 0;
+  // a national code ("71" + ADIF 79105), or the stop id itself if it is a UIC station number of
+  // the country (Italy: 830001700 Milano Centrale = 83 + RFI code)
   const ok = (id: string) =>
     prefix ? /^\d{5}$/.test(id) : /^\d{9}$/.test(id) && id.startsWith(c.uic);
   let n = 0;
@@ -295,7 +296,7 @@ export function addLocalStations(
     if (e?.id && !e.local) continue;
     if (!ok(s.id) || !s.lat || !inside(s.lat, s.lon)) continue;
     map[s.id] = {
-      id: prefix + s.id,
+      id: (prefix ?? "") + s.id,
       name: s.name,
       lat: round6(s.lat),
       lon: round6(s.lon),
@@ -317,7 +318,7 @@ async function main() {
   if (local) {
     writeToml(MAP_PATH, sortKeys(map));
     console.log(
-      `stations: ${local} stations not in HAFAS, ids from the GTFS (${COUNTRY.localStationPrefix} + stop id)`,
+      `stations: ${local} stations not in HAFAS, ids from the GTFS (${COUNTRY.localStationPrefix ? `${COUNTRY.localStationPrefix} + ` : ""}stop id)`,
     );
   }
   const unmapped = [...groups.values()].filter((s) => !map[s.id]?.id);

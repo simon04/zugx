@@ -1289,12 +1289,16 @@ export function buildCorridor(
   speed?: SpeedLookup,
   /** the railway line (VzG id) a trip runs on between two positions of its shape (metres) */
   lineOf?: (trip: Trip, fromM: number, toM: number) => string | undefined,
+  /** km: a skipped station's distance from the shape still on the line, a passed one's (coarse shapes) */
+  tolerance?: { line?: number; passing?: number },
 ): Corridor {
   const stations = corridorStations(feed, def, names, year?.feed);
   const idx = new Map(stations.map((s, i) => [s.id, i]));
-  const onLine = shapes ? shapeOnLine(year?.feed ?? feed, stations, shapes) : undefined;
+  const onLine = shapes
+    ? shapeOnLine(year?.feed ?? feed, stations, shapes, tolerance?.line)
+    : undefined;
   const withPassing = shapes
-    ? passingPoints(year?.feed ?? feed, stations, shapes, undefined, speed)
+    ? passingPoints(year?.feed ?? feed, stations, shapes, tolerance?.passing, speed)
     : undefined;
   const begin = year?.begin ?? day;
   const end = year?.end ?? day;

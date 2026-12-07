@@ -26,12 +26,24 @@ export interface Country {
    */
   osmLineMembers?: boolean;
   /**
+   * also `route=railway` relations as lines (Italy: most lines are mapped so, few as
+   * route=tracks); one whose ways mostly belong to a route=tracks relation is left out
+   */
+  osmRailwayRoutes?: boolean;
+  /** the name tag of the line relations, if not `name` (Italy: `name:it`, South Tyrol's are bilingual) */
+  osmNameKey?: string;
+  /**
    * stations HAFAS doesn't know: id = this prefix + their GTFS stop id, if the stop id is a
    * national station code that HAFAS numbers the same way (Spain: "71" + ADIF code, Gualba 79105
-   * → 7179105) and the station lies inside the country; empty: the stop id itself, if it is a
-   * 9-digit UIC station number of the country (Italy: 830001700). Without it they are left out.
+   * → 7179105) and the station lies inside the country. Without it (or localStationIds) they are
+   * left out.
    */
   localStationPrefix?: string;
+  /**
+   * stations HAFAS doesn't know: id = their GTFS stop id, if it is a 9-digit UIC station number
+   * of the country and the station lies inside it (Italy: 830001700 = 83 + RFI code)
+   */
+  localStationIds?: boolean;
   /**
    * write every train's stops with times (packages/trains/data/<id>/runs-<year>/): the train page
    * shows trains HAFAS doesn't know from them (Spain: Cercanías)
@@ -55,6 +67,13 @@ export interface Country {
    * a third of its trains, would make the day files of the journey search five times as big
    */
   routeSkip?: string[];
+  /**
+   * km for the Bildfahrplan's shape checks, where the feed's shapes are coarse (Italy: a few points
+   * per stretch between two stops): how far a skipped station may lie from the shape with the
+   * train still on the sheet's line (default 3), and a passed station to get a passing time
+   * (default 0.3)
+   */
+  shapeTolerance?: { line?: number; passing?: number };
   /** reference day of the timetable sheets (a regular Tuesday; default: netz DEFAULT_DAY) */
   day?: string;
   /** licence of the timetable data, for the data files and the attribution */

@@ -409,13 +409,20 @@ timezone = "Europe/Rome"
 # vp run gtfs:it -- .cache/it-rail <trenitalia.xml> <italo.xml>
 feeds = [".cache/it-rail"]
 osm = "italy"
-# RFI line numbers on the OSM tracks (to check)
-lineRef = '^\d{1,3}$'
+# no national line numbers: OSM's refs are RFI timetable booklet numbers, shared by several
+# lines (163: Decimomannu – Iglesias and Villamassargia – Carbonia), so the lines go by their
+# relation's name; most are route=railway relations
+lineRef = '^(?!)$'
+osmRailwayRoutes = true
+osmNameKey = "name:it"
 # stations ÖBB HAFAS doesn't know: the stop id, a UIC number (83 + RFI code, 830001700)
-localStationPrefix = ""
+localStationIds = true
 # HAFAS knows only some Italian trains (no Italo): stops and times from the timetable
 trainRuns = true
 hafasNames = true
+# Trenitalia's shapes are coarse (the NeTEx service links: a few points between two stops):
+# no passing times at stations a train skips (a station may project onto the wrong stretch)
+shapeTolerance = { line = 8, passing = 0 }
 # reference day of the Bildfahrplan sheets: a regular Tuesday of the 2027 timetable
 day = "2026-12-15"
 licence = { name = "free reuse, source named (Reg. (EU) 2017/1926)", url = "https://www.cciss.it/nap/mmtis/public/catalog/Dataset", source = "Trenitalia, Italo (NAP CCISS)", page = "https://www.cciss.it/nap/mmtis/public/catalog/Dataset/1077621" }

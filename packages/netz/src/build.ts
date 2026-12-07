@@ -224,7 +224,10 @@ async function main() {
   console.log(`track counts from ${osm ? "the OSM tracks" : net ? "the VzG network" : "-"}`);
   const pairs = net || osm ? pairTrips(year.feed.trips, shapes) : undefined;
   for (const def of countryCorridors(COUNTRY.id)) {
-    const c = buildCorridor(feed, def, day, SOURCE, names, year, shapes, speeds, lineOf);
+    const c = buildCorridor(feed, def, day, SOURCE, names, year, shapes, speeds, lineOf, {
+      line: COUNTRY.shapeTolerance?.line,
+      passing: COUNTRY.shapeTolerance?.passing,
+    });
     // no trains (stations missing in the feed, e.g. DELFI's Gardelegen): no sheet
     if (!c.trains.length) {
       rmSync(join(out, "corridors", `${c.id}.toml`), { force: true });

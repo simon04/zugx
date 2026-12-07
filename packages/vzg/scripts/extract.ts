@@ -20,6 +20,8 @@ import type { RailExtract } from "../src/types.ts";
 const input = process.argv[2] ?? osmPbf();
 const output = process.argv[3] ?? osmRailPath();
 const lineMembers = currentCountry().osmLineMembers ?? false;
+const railwayRoutes = currentCountry().osmRailwayRoutes ?? false;
+const nameKey = currentCountry().osmNameKey ?? "name";
 
 /** way tags kept (the rest is not needed for speed profiles / line diagrams) */
 const WAY_TAGS = [
@@ -72,6 +74,7 @@ const lap = () => `${((Date.now() - t0) / 1000).toFixed(1)} s`;
 // ---- pass 1: relations first (to know member ways), then ways (PBF order: ways before relations,
 // so collect all candidate rail ways and filter afterwards)
 const relations: RailExtract["lines"] = [];
+const railwayRels: RailExtract["lines"] = [];
 const candidates = new Map<number, { refs: number[]; tags: Tags }>();
 const memberOnly = new Map<number, { refs: number[]; tags: Tags }>();
 let osmDate: string | undefined;
@@ -106,11 +109,12 @@ readPbf(input, {
   },
   relation: (r) => {
     const t = r.tags;
-    if (t.type !== "route" || t.route !== "tracks") return;
-    relations.push({
+    if (t.type !== "route") return;
+    if (t.route !== "tracks" && !(railwayRoutes && t.route === "railway")) return;
+    (t.route === "tracks" ? relations : railwayRels).push({
       id: r.id,
       ref: t.ref ?? "",
-      name: t.name ?? "",
+      name: t[nameKey] ?? t.name ?? "",
       operator: t.operator ?? "",
       ...(t.from ? { from: t.from } : {}),
       ...(t.to ? { to: t.to } : {}),
@@ -119,6 +123,20 @@ readPbf(input, {
     });
   },
 });
+// route=railway relations (osmRailwayRoutes) whose ways aren't mostly a route=tracks line's
+const inTracks = new Set(relations.flatMap((r) => r.ways));
+for (const r of railwayRels)
+  if (r.ways.filter((w) => inTracks.has(w)).length < r.ways.length / 2) relations.push(r);
+// one relation per direction ("Ferrovia del Brennero (direzione Nord)" / "(… Sud)", the typo
+// "direzone" included): the southbound one stands for the line, named without the suffix (its
+// ways together with the other direction's would make a path back and forth)
+const DIRECTION = /\s*\(direzi?one (nord|sud|est|ovest)\)/i;
+for (let i = relations.length - 1; i >= 0; i--) {
+  const m = DIRECTION.exec(relations[i]!.name);
+  if (!m) continue;
+  if (/nord|ovest/i.test(m[1]!)) relations.splice(i, 1);
+  else relations[i]!.name = relations[i]!.name.replace(DIRECTION, "");
+}
 const members = new Set(relations.flatMap((r) => r.ways));
 for (const [id, w] of memberOnly) if (members.has(id)) candidates.set(id, w);
 memberOnly.clear();
