@@ -74,6 +74,13 @@ export interface Country {
    * (default 0.3)
    */
   shapeTolerance?: { line?: number; passing?: number };
+  /**
+   * the Bildfahrplan sheets' detour tolerance (CorridorDef.detour, default 0.12): a trip's track
+   * distance between two anchors more than this share above the shortest one counts as another
+   * line. Italy: NeTEx distances grow with the number of stops (each stretch between two stops
+   * measured separately; Melito – Reggio 24.2 km nonstop, 28.1 km with all stops)
+   */
+  sheetDetour?: number;
   /** reference day of the timetable sheets (a regular Tuesday; default: netz DEFAULT_DAY) */
   day?: string;
   /** licence of the timetable data, for the data files and the attribution */

@@ -223,7 +223,8 @@ async function main() {
     : undefined;
   console.log(`track counts from ${osm ? "the OSM tracks" : net ? "the VzG network" : "-"}`);
   const pairs = net || osm ? pairTrips(year.feed.trips, shapes) : undefined;
-  for (const def of countryCorridors(COUNTRY.id)) {
+  for (const sheet of countryCorridors(COUNTRY.id)) {
+    const def = { ...sheet, detour: sheet.detour ?? COUNTRY.sheetDetour };
     const c = buildCorridor(feed, def, day, SOURCE, names, year, shapes, speeds, lineOf, {
       line: COUNTRY.shapeTolerance?.line,
       passing: COUNTRY.shapeTolerance?.passing,
