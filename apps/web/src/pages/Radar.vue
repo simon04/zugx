@@ -41,7 +41,8 @@ const { t } = useI18n();
 const movements = shallowRef<Movement[]>([]);
 const error = ref<string>();
 const loading = ref(false);
-const products = ref(RAIL_CLS);
+/** the train filter (product classes), remembered across visits */
+const products = useLocalStorage("zugx:radar-products", RAIL_CLS);
 let map: MlMap | undefined;
 
 // ---- look back: minutes before now (0 = live), in steps of 5, ?ago= in the URL (linkable)

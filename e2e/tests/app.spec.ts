@@ -135,6 +135,18 @@ test("radar draws trains without map errors (worker loads in the production buil
   expect(errors.filter((e) => /worker/i.test(e))).toEqual([]);
 });
 
+test("radar remembers the train filter", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the filter dropdown sits on the map there; same code");
+  await page.goto("/radar");
+  const filter = page.locator("summary", { hasText: /Trains|Züge/ });
+  await expect(filter).toContainText("6/7"); // rail by default
+  // the first group (high-speed) off
+  await page.locator("details", { has: filter }).locator(".ctl-body button").first().click();
+  await expect(filter).toContainText("5/7");
+  await page.reload();
+  await expect(filter).toContainText("5/7");
+});
+
 test("start page: the radar if it was used more recently than the search", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/$/);
