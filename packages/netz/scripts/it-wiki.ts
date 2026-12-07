@@ -409,7 +409,8 @@ for (const [i, r] of resolved.entries()) {
   }
   const ends = termini(served.map((x) => x.s.stop_id));
   // a branch's end inside the diagram (the airport between Orsa and Cinisi on Palermo-Trapani):
-  // no train runs through it, and its trains come from one side only — not on the line
+  // no train runs through it, its trains come from one side only, and other trains run on past
+  // it — not on the line
   const ids0 = served.map((x) => x.s.stop_id);
   const pos0 = new Map(ids0.map((id, i) => [id, i]));
   const branchEnd = (id: string, p: number) => {
@@ -421,7 +422,15 @@ for (const [i, r] of resolved.entries()) {
       const other = st.slice(k === 0 ? 1 : 0, k === 0 ? undefined : k).find((x) => pos0.has(x));
       if (other !== undefined) sides.add(Math.sign(pos0.get(other)! - p));
     }
-    return sides.size === 1;
+    if (sides.size !== 1) return false;
+    // and the line goes on past it: trains stop on both sides of it, without it (Piraineto →
+    // Cinisi past the airport); not where service just ends (Melfi, Foggia – Melfi without trains)
+    for (const st of allTrips.values()) {
+      if (st.includes(id)) continue;
+      const on = st.flatMap((x) => (pos0.has(x) ? [pos0.get(x)!] : []));
+      if (on.some((q) => q < p) && on.some((q) => q > p)) return true;
+    }
+    return false;
   };
   const line = served.filter(
     (x, i) => i === 0 || i === served.length - 1 || !branchEnd(x.s.stop_id, i),
