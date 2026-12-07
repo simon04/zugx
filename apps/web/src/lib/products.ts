@@ -32,6 +32,12 @@ export const LONG_DISTANCE = new Set([
   "PE",
   // Romania: InterRegio night trains
   "IRN",
+  // Italy: Frecciargento, Frecciabianca, Italo, InterCity Notte, Espresso
+  "FA",
+  "FB",
+  "ITA",
+  "ICN",
+  "EXP",
 ]);
 export const REGIONAL = new Set([
   ...["CJX", "REX", "R", "RB", "RE", "ER", "Os", "SB"],
@@ -43,17 +49,17 @@ export const REGIONAL = new Set([
   ...["IRE", "MEX", "FEX"],
   // Switzerland: French TER (Geneva, Basel), rack railways (Jungfraubahn, Gornergrat …)
   ...["TER", "CC"],
-  // Romania: Regio Metropolitan
-  ...["RM"],
+  // Romania: Regio Metropolitan; Italy: Regionale Veloce
+  ...["RM", "RV"],
 ]);
 /** S-Bahn and suburban trains (Bulgaria: KPV крайградски, Spain: C Cercanías/Rodalies, Switzerland: SN night S-Bahn) */
-export const SUBURBAN = new Set(["S", "KPV", "C", "SN"]);
-export const NIGHT = new Set(["NJ", "EN"]);
+export const SUBURBAN = new Set(["S", "KPV", "C", "SN", "SFM", "MET"]);
+export const NIGHT = new Set(["NJ", "EN", "ICN", "EXP"]);
 
 /** private long-distance operators (WESTbahn, RegioJet, Leo Express): orange */
 const PRIVATE_LD = "#b35800";
-const PRIVATE_LD_CATS = new Set(["WB", "RGJ", "LEO", "FLX"]);
-const PRIVATE_LD_OPERATORS = /westbahn|regiojet|leo express|flixtrain/i;
+const PRIVATE_LD_CATS = new Set(["WB", "RGJ", "LEO", "FLX", "ITA"]);
+const PRIVATE_LD_OPERATORS = /westbahn|regiojet|leo express|flixtrain|italo/i;
 
 // Colours by offer level, as common among Austrian timetable planners (FBS): RJX ≠ RJ (two levels
 // of the long-distance offer), IR + CJX violet, REX green (≠ R), private long-distance orange.
@@ -85,6 +91,17 @@ const CAT_COLORS: Record<string, string> = {
   AVANT: "#8448b8",
   REG: "#5a7590",
   C: "#1659c9",
+  // Italy, the same way: Frecciarossa top (RJ), Frecciargento second (RJX), Frecciabianca and
+  // InterCity long-distance (EC/IC), InterCity Notte and Espresso night, Regionale Veloce fast
+  // regional (IR/CJX), Regionale (R), suburban (S); Italo private long-distance
+  FR: "#d0102a",
+  FA: "#b8157a",
+  FB: "#7d1a14",
+  ICN: "#26296b",
+  EXP: "#26296b",
+  RV: "#8448b8",
+  SFM: "#1659c9",
+  MET: "#1659c9",
 };
 
 const PRODUCT_COLORS: Record<ProductId, string> = {

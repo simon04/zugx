@@ -12,11 +12,16 @@ export const CATEGORY_ORDER = [
   "TGV",
   "EUR",
   "FR",
+  "ITA",
+  "FA",
+  "FB",
   "EC",
   "IC",
   "PE",
   "EN",
   "NJ",
+  "ICN",
+  "EXP",
   "ES",
   "IR",
   "IRN",
@@ -34,6 +39,7 @@ export const CATEGORY_ORDER = [
   "MEX",
   "FEX",
   "RE",
+  "RV",
   "TER",
   "RB",
   "RR",
@@ -44,6 +50,8 @@ export const CATEGORY_ORDER = [
   "REG",
   "S",
   "SN",
+  "SFM",
+  "MET",
   "C",
 ] as const;
 
@@ -70,6 +78,12 @@ export const LONG_DISTANCE_CATEGORIES: readonly string[] = [
   "PE",
   // Romania: InterRegio night trains
   "IRN",
+  // Italy: Frecciargento, Frecciabianca, Italo, InterCity Notte, Espresso
+  "FA",
+  "FB",
+  "ITA",
+  "ICN",
+  "EXP",
   // other countries' long-distance trains: Slovenia InterCity Slovenija, Croatia international,
   // Montenegro / Serbia brzi voz, Bulgaria бърз, експресен, международен бърз влак; Spain
   // (Renfe) AVE, AVLO (low-cost AVE), Euromed
@@ -84,7 +98,7 @@ export const LONG_DISTANCE_CATEGORIES: readonly string[] = [
   "MBV",
 ];
 
-export const NIGHT_CATEGORIES: readonly string[] = ["NJ", "EN"];
+export const NIGHT_CATEGORIES: readonly string[] = ["NJ", "EN", "ICN", "EXP"];
 
 const rank = new Map<string, number>(CATEGORY_ORDER.map((c, i) => [c, i]));
 
