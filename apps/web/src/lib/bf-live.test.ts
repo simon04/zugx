@@ -11,6 +11,9 @@ import {
   minutesOn,
   newLiveState,
   plannedTrain,
+  enterLeave,
+  refreshLive,
+  type LiveClient,
   routeOnCorridor,
   trainKey,
 } from "./bf-live.ts";
@@ -122,6 +125,64 @@ describe("Bildfahrplan live overlay", () => {
         .get("RJ 658")!
         .pts.map((p) => p.i),
     ).toEqual([0, 3]);
+  });
+
+  it("a train known only from realtime enters at its first station and leaves at its last", () => {
+    const a = { plan: 600, rt: 602 };
+    const d = { plan: 605, rt: 607 };
+    expect(
+      enterLeave([
+        { i: 0, arr: a, dep: d },
+        { i: 1, arr: a, dep: d },
+        { i: 2, arr: a, dep: d },
+      ]),
+    ).toEqual([
+      { i: 0, dep: d },
+      { i: 1, arr: a, dep: d },
+      { i: 2, arr: a },
+    ]);
+    // only the departure known at the last station: kept (better than nothing)
+    expect(
+      enterLeave([
+        { i: 0, dep: d },
+        { i: 1, dep: d },
+      ]),
+    ).toEqual([
+      { i: 0, dep: d },
+      { i: 1, dep: d },
+    ]);
+  });
+
+  it("boards: departures and arrivals at every major station of the section", async () => {
+    const calls: [string, boolean][] = [];
+    const client: LiveClient = {
+      board: async (id, o) => {
+        calls.push([id, !!o?.arrivals]);
+        return [];
+      },
+      radar: async () => [],
+    };
+    const ss = [st("A", 0), { ...st("P", 25), major: false }, st("B", 50), st("C", 100)];
+    await refreshLive({
+      client,
+      st: newLiveState(),
+      day: DAY,
+      nowMin: 700,
+      t0: 600,
+      t1: 720,
+      stations: ss,
+      lo: 0,
+      hi: 3,
+      trains: [rjx],
+    });
+    expect(calls.map((c) => c.join()).toSorted()).toEqual([
+      "A,false",
+      "A,true",
+      "B,false",
+      "B,true",
+      "C,false",
+      "C,true",
+    ]);
   });
 
   it("trains not in the GTFS taking another way between two stations are left out", () => {

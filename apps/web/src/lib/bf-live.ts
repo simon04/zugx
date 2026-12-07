@@ -1,6 +1,6 @@
 // Bildfahrplan live overlay ("Aramis für Arme"): realtime train paths from ÖBB HAFAS (Scotty) on
 // top of the planned GTFS paths. Only for today. No per-train requests:
-// - past: one departure board per major station of the shown section (+ arrival boards at the
+// - past: one departure and one arrival board per major station of the shown section (+ the
 //   section ends), once per window — every train there with its realtime;
 // - now: one radar request (JourneyGeoPos) over the section per round — realtime of the stops
 //   around every running train, also at minor stations;
@@ -294,6 +294,20 @@ export function routeOnCorridor(stops: string[], idx: Map<string, number>): Set<
   return new Set(best.length >= 2 ? best : []);
 }
 
+/**
+ * a train known only from realtime enters the sheet at its first station and leaves it at its
+ * last: no arrival at the first, no departure at the last (where known), like a timetable train —
+ * WB 907 Saalfelden → Wien ends at its arrival in Salzburg Hbf, not at its departure towards Wien
+ */
+export function enterLeave(pts: LivePt[]): LivePt[] {
+  return pts.map((p, k) => {
+    const { arr, dep, ...rest } = p;
+    const keepArr = arr && !(k === 0 && dep && pts.length > 1);
+    const keepDep = dep && !(k === pts.length - 1 && arr && pts.length > 1);
+    return { ...rest, ...(keepArr ? { arr } : {}), ...(keepDep ? { dep } : {}) };
+  });
+}
+
 /** record a HAFAS stop event of train `key` at corridor station `i` */
 export function addEvent(
   st: LiveState,
@@ -391,12 +405,14 @@ export function buildRuns(
           .reduce((a, b) => (b.size > a.size ? b : a), new Set<number>())
       : undefined;
     const time = (s: StationRt) => s.arr?.plan ?? s.dep?.plan ?? 0;
-    const pts = plausiblePiece(
-      [...rt]
-        .filter(([i]) => !on || on.has(i))
-        .sort((a, b) => time(a[1]) - time(b[1]))
-        .map(([i, s]) => ({ i, ...s })),
-      trains,
+    const pts = enterLeave(
+      plausiblePiece(
+        [...rt]
+          .filter(([i]) => !on || on.has(i))
+          .sort((a, b) => time(a[1]) - time(b[1]))
+          .map(([i, s]) => ({ i, ...s })),
+        trains,
+      ),
     );
     if (
       !alongCorridor(
@@ -463,11 +479,15 @@ export async function refreshLive(o: {
   const until = Math.min(o.t1, nowMin + 60);
   if (st.boardsFor !== tag && until > o.t0) {
     st.boardsFor = tag;
+    // departures and arrivals: a wait (e.g. a closed line ahead) shows as a dwell at the station
+    // instead of being spread over the stretch before it
     const boards: { i: number; arrivals: boolean }[] = stations
       .map((s, i) => ({ s, i }))
       .filter(({ s, i }) => i >= lo && i <= hi && s.hafasId && (s.major || i === lo || i === hi))
-      .map(({ i }) => ({ i, arrivals: false }));
-    for (const i of [lo, hi]) if (stations[i]?.hafasId) boards.push({ i, arrivals: true });
+      .flatMap(({ i }) => [
+        { i, arrivals: false },
+        { i, arrivals: true },
+      ]);
     await pool(boards, 2, async ({ i, arrivals }) => {
       // time range of the window's trains at this station (a train visible in the window may
       // pass this station before or after it)
