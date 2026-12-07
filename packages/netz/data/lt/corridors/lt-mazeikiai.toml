@@ -1,0 +1,31 @@
+id = "lt-mazeikiai"
+name = "Šiauliai – Mažeikiai"
+day = "2026-12-09"
+begin = "2026-05-23"
+end = "2027-06-30"
+source = "Lietuvos transporto saugos administracija (data.gov.lt) 2026 (CC BY 4.0)"
+stations = [
+  { id = "90_Šiauliai", name = "Šiauliai", km = 0, major = true, hafasId = "2400129" },
+  { id = "90_Kužiai", name = "Kužiai", km = 15.5, major = false, hafasId = "2400243" },
+  { id = "90_Kuršėnai", name = "Kuršėnai", km = 27.6, major = false, hafasId = "2400149" },
+  { id = "90_Papilė", name = "Papilė", km = 46.3, major = false, hafasId = "2400151" },
+  { id = "90_Akmenė", name = "Akmenė", km = 56.1, major = false, hafasId = "2400279" },
+  { id = "90_Viekšniai", name = "Viekšniai", km = 71.4, major = false, hafasId = "2400280" },
+  { id = "90_Mažeikiai", name = "Mažeikiai", km = 85.5, major = true, hafasId = "2400161" },
+]
+blocks = { up = [], down = [], known = [[0, 15.5], [46.3, 56.1], [56.1, 71.4], [71.4, 85.5]] }
+minRun = { R = [[8.4, 8.4], ["", ""], ["", ""], [5.9, 5.9], [9.2, 9.2], [8.5, 8.5]] }
+format = 2
+texts = ["Mažeikiai", "Radviliškis", "Klaipėda", "Šiauliai"]
+calendars = ["//////////////////////////////////////////////////////////////////AA", "v379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv37AA", "gwYMGDBgwYMGDBgwYMGDBgwYMGDBgwYMGDBgwYMGDBgwYMGDBgwYMGDBgwYMGDBgwYAA", "QIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIEAA", "///+P/////////////////////////////////////////////////////////////AA"]
+trains = [
+  ["R", "610", -1, 0, 1, 0, "6,,365 -1,11,1 -1,11,1 -1,7,1 -1,13,1 -1,9,1 -1,12,"],
+  ["R", "629", 1, 1, 2, 1, "0,,376 1,13,"],
+  ["R", "611", 1, 1, 0, 0, "0,,609 1,12,1 1,9,1 1,12,1 1,7,1 1,11,1 1,12,"],
+  ["R", "632", -1, 2, 3, 2, "1,,703 -1,12,"],
+  ["R", "633", 1, 1, 2, 3, "0,,731 1,13,"],
+  ["R", "635", 1, 3, 2, 2, "0,,731 1,13,"],
+  ["R", "612", -1, 0, 3, 0, "6,,765 -1,11,1 -1,11,1 -1,7,1 -1,13,1 -1,9,1 -1,12,"],
+  ["R", "634", -1, 2, 1, 4, "1,,1063 -1,12,"],
+  ["R", "615", 1, 3, 0, 0, "0,,1165 1,12,1 1,8,1 1,12,1 1,7,1 1,11,1 1,11,"],
+]

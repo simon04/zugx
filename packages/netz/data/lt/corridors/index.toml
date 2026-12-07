@@ -1,0 +1,204 @@
+day = "2026-12-09"
+begin = "2026-05-23"
+end = "2027-06-30"
+source = "Lietuvos transporto saugos administracija (data.gov.lt) 2026 (CC BY 4.0)"
+aliases = {}
+
+[[corridors]]
+id = "lt-kaunas"
+name = "Vilnius – Kaišiadorys – Kaunas"
+from = "Vilnius"
+to = "Kaunas"
+km = 109.6
+stations = 17
+trains = 86
+file = "lt-kaunas.toml"
+major = ["Vilnius", "Lentvaris", "Kaišiadorys", "Palemonas", "Kaunas"]
+names = ["Vilnius", "Paneriai", "Vokė", "Lentvaris", "Kariotiškės", "Rykantai", "Lazdėnai", "Baltamiškis", "Vievis", "Kaugonys", "Žasliai", "Kaišiadorys", "Pamieris", "Pravieniškės", "Karčiupis", "Palemonas", "Kaunas"]
+cats = { R = 80, IC = 5, INT = 1 }
+lines = [
+  { id = "1", ref = "1", name = "Klaipėda - Pagėgiai", stations = 12 },
+]
+
+[[corridors]]
+id = "lt-klaipeda"
+name = "Kaišiadorys – Radviliškis – Šiauliai – Telšiai – Klaipėda"
+from = "Kaišiadorys"
+to = "Klaipėda"
+km = 333.6
+stations = 25
+trains = 43
+file = "lt-klaipeda.toml"
+major = ["Kaišiadorys", "Radviliškis", "Šiauliai", "Telšiai", "Plungė", "Kretinga", "Klaipėda"]
+names = ["Kaišiadorys", "Jonava", "Kėdainiai", "Radviliškis", "Durpynas", "Kutiškiai", "Mankiškiai", "Šilėnai", "Sodai", "Šiauliai", "Kužiai", "Pavenčiai", "Raudėnai", "Tryškiai", "Dūseikiai", "Telšiai", "Lieplaukė", "Tarvainiai", "Plungė", "Šateikiai", "Kūlupėnai", "Kretinga", "Kretingalė", "Giruliai", "Klaipėda"]
+cats = { R = 42, INT = 1 }
+lines = [
+  { id = "1", ref = "1", name = "Klaipėda - Pagėgiai", stations = 25 },
+  { id = "18", ref = "18", stations = 7 },
+]
+
+[[corridors]]
+id = "lt-kedainiai"
+name = "Kaunas – Jonava – Kėdainiai – Radviliškis"
+from = "Kaunas"
+to = "Radviliškis"
+km = 142.8
+stations = 6
+trains = 37
+file = "lt-kedainiai.toml"
+major = ["Kaunas", "Jonava", "Kėdainiai", "Radviliškis"]
+names = ["Kaunas", "Palemonas", "Jonava", "Kėdainiai", "Baisogala", "Radviliškis"]
+cats = { R = 36, INT = 1 }
+lines = [
+  { id = "1", ref = "1", name = "Klaipėda - Pagėgiai", stations = 4 },
+]
+
+[[corridors]]
+id = "lt-kybartai"
+name = "Kaunas – Kazlų Rūda – Kybartai"
+from = "Kaunas"
+to = "Kybartai"
+km = 92.8
+stations = 12
+trains = 26
+file = "lt-kybartai.toml"
+major = ["Kaunas", "Kazlų Rūda", "Kybartai"]
+names = ["Kaunas", "Garliava", "Mauručiai", "Pabališkiai", "Jūrė", "Kazlų Rūda", "Bagotoji", "Pilviškiai", "Alksnėnai", "Vilkaviškis", "Alvitas", "Kybartai"]
+cats = { R = 21, IC = 5 }
+
+[[corridors]]
+id = "lt-mockava"
+name = "Kazlų Rūda – Marijampolė – Mockava"
+from = "Kazlų Rūda"
+to = "Mockava"
+km = 55.7
+stations = 7
+trains = 18
+file = "lt-mockava.toml"
+major = ["Kazlų Rūda", "Marijampolė", "Mockava"]
+names = ["Kazlų Rūda", "Bebruliškė", "Vinčai", "Būdviečiai", "Marijampolė", "Kalvarija", "Mockava"]
+cats = { R = 13, IC = 5 }
+
+[[corridors]]
+id = "lt-marcinkonys"
+name = "Vilnius – Varėna – Marcinkonys"
+from = "Vilnius"
+to = "Marcinkonys"
+km = 102.7
+stations = 16
+trains = 63
+file = "lt-marcinkonys.toml"
+major = ["Vilnius", "Varėna", "Marcinkonys"]
+names = ["Vilnius", "Paneriai", "Vokė", "Lentvaris", "Senieji Trakai", "Miškiniai", "Šklėriai", "Rūdiškės", "Klepočiai", "Kalviai", "Valkininkai", "Pamerkiai", "Matuizos", "Varėna", "Zervynos", "Marcinkonys"]
+cats = { R = 62, IC = 1 }
+lines = [
+  { id = "9", ref = "9", stations = 12 },
+  { id = "1", ref = "1", name = "Klaipėda - Pagėgiai", stations = 4 },
+]
+
+[[corridors]]
+id = "lt-turmantas"
+name = "Vilnius – Švenčionėliai – Ignalina – Turmantas"
+from = "Vilnius"
+to = "Turmantas"
+km = 160.2
+stations = 20
+trains = 28
+file = "lt-turmantas.toml"
+major = ["Vilnius", "Naujoji Vilnia", "Švenčionėliai", "Ignalina", "Turmantas"]
+names = ["Vilnius", "Pavilnys", "Naujoji Vilnia", "Elektrinių traukinių depas-1", "Mickūnai", "Bezdonys", "Skersabaliai", "Santaka", "Pailgis", "Pabradė", "Pažeimenė", "Žeimena", "Švenčionėliai", "Pakretuonė", "Ignalina", "Lobiniai", "Dūkštas", "Gerkonys", "Visaginas", "Turmantas"]
+cats = { R = 28 }
+lines = [
+  { id = "4", ref = "4", name = "Vilnius - Ignalina - Turmantas", stations = 18 },
+]
+
+[[corridors]]
+id = "lt-trakai"
+name = "Vilnius – Lentvaris – Trakai"
+from = "Vilnius"
+to = "Trakai"
+km = 26.2
+stations = 6
+trains = 63
+file = "lt-trakai.toml"
+major = ["Vilnius", "Lentvaris", "Trakai"]
+names = ["Vilnius", "Paneriai", "Vokė", "Lentvaris", "Senieji Trakai", "Trakai"]
+cats = { R = 62, IC = 1 }
+lines = [
+  { id = "1", ref = "1", name = "Klaipėda - Pagėgiai", stations = 4 },
+]
+
+[[corridors]]
+id = "lt-oro-uostas"
+name = "Vilnius – Oro uostas"
+from = "Vilnius"
+to = "Oro uostas"
+km = 3.5
+stations = 2
+trains = 19
+file = "lt-oro-uostas.toml"
+major = ["Vilnius", "Oro uostas"]
+names = ["Vilnius", "Oro uostas"]
+cats = { R = 19 }
+
+[[corridors]]
+id = "lt-mazeikiai"
+name = "Šiauliai – Mažeikiai"
+from = "Šiauliai"
+to = "Mažeikiai"
+km = 85.5
+stations = 7
+trains = 6
+file = "lt-mazeikiai.toml"
+major = ["Šiauliai", "Mažeikiai"]
+names = ["Šiauliai", "Kužiai", "Kuršėnai", "Papilė", "Akmenė", "Viekšniai", "Mažeikiai"]
+cats = { R = 6 }
+lines = [
+  { id = "23", ref = "23", stations = 4 },
+]
+
+[[corridors]]
+id = "lt-panevezys"
+name = "Radviliškis – Panevėžys"
+from = "Radviliškis"
+to = "Panevėžys"
+km = 59.3
+stations = 6
+trains = 8
+file = "lt-panevezys.toml"
+major = ["Radviliškis", "Panevėžys"]
+names = ["Radviliškis", "Šeduva", "Laba", "Labučiai", "Gustonys", "Panevėžys"]
+cats = { R = 8 }
+lines = [
+  { id = "18", ref = "18", stations = 6 },
+]
+
+[[corridors]]
+id = "lt-riga"
+name = "Šiauliai – Joniškis – Rīga"
+from = "Šiauliai"
+to = "Rīgas Centrālā stacija"
+km = 143
+stations = 4
+trains = 2
+file = "lt-riga.toml"
+major = ["Šiauliai", "Joniškis", "Rīgas Centrālā stacija"]
+names = ["Šiauliai", "Joniškis", "Jelgava", "Rīgas Centrālā stacija"]
+cats = { R = 1, INT = 1 }
+
+[[corridors]]
+id = "lt-silute"
+name = "Kretinga – Šilutė"
+from = "Kretinga"
+to = "Šilutė"
+km = 71.4
+stations = 11
+trains = 16
+file = "lt-silute.toml"
+major = ["Kretinga", "Šilutė"]
+names = ["Kretinga", "Kretingalė", "Giruliai", "Klaipėda", "Rimkai", "Gružeikiai", "Dituva", "Priekulė", "Vilkyčiai", "Kukorai", "Šilutė"]
+cats = { R = 16 }
+lines = [
+  { id = "27", ref = "27", name = "Klaipėda - Pagėgiai", stations = 7 },
+  { id = "1", ref = "1", name = "Klaipėda - Pagėgiai", stations = 4 },
+]
