@@ -1249,7 +1249,7 @@ Italy's sheets (Trenitalia/Italo NeTEx, lines from Italian Wikipedia's route dia
 
 **Fixes made** (country options in `countries.toml`, see `docs/data-flow.md`): `sheetDetour = 0.25` and `sheetDetourStopping` (detour reference = trains with the most stops), `lineStations` (the diagram's stations: a trip stopping only elsewhere between two anchors is on another line), `nonstop` stretches (neighbours in the diagram; high-speed lines), `shapeTolerance` (no passing points on coarse shapes), diagram sections as lines of their own, a line ends where all trains run along another way (> 1.6 × the straight distance), stops at the same place merged, shared HAFAS stations unmatched where the names differ.
 
-**How to catch such errors: a sheet check after `netz:build`** (planned) — a report per sheet, ranked, with the change against the previous build:
+**How to catch such errors: a sheet check after `netz:build`** (built 2026-12-07: `vp run netz:check`; Italy's total score 1,759 → 999 in the first round, which also changed the anchors to stations most trains stop at) — a report per sheet, ranked, with the change against the previous build:
 
 | Check                                                                                                | Catches                                    |
 | ---------------------------------------------------------------------------------------------------- | ------------------------------------------ |

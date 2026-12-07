@@ -78,6 +78,7 @@ export default defineConfig({
       "route:build": { command: "vpx packages/route/src/build.ts", cache: false },
       "kursbuch:pdf": { command: "vpx e2e/scripts/kursbuch-pdf.ts", cache: false },
       "netz:build": { command: "vpx packages/netz/src/build.ts", cache: false },
+      "netz:check": { command: "vpx packages/netz/scripts/check.ts", cache: false },
       // OSM PBF (Geofabrik, download to .cache/ first) → .cache/osm-rail.json → packages/vzg/data
       "vzg:extract": { command: "vpx packages/vzg/scripts/extract.ts", cache: false },
       "vzg:build": { command: "vpx packages/vzg/scripts/build.ts", cache: false },

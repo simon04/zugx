@@ -92,10 +92,12 @@ for y in 2026 2027; do COUNTRY=it TRAINS_YEAR=$y NAMES=0 vp run trains:build; do
 COUNTRY=it TRAINS_YEAR=2027 vp run departures:build
 COUNTRY=it vp run stations:abbr
 COUNTRY=it vpx packages/netz/scripts/it-wiki.ts <Linee_ferroviarie_in_Italia folder> && COUNTRY=it vpx packages/netz/scripts/kbs.ts
-COUNTRY=it vp run netz:build
+COUNTRY=it vp run netz:build && COUNTRY=it vp run netz:check   # sheet check, see below
 for y in 2026 2027; do COUNTRY=it TRAINS_YEAR=$y vp run route:export; done
 vp run route:build
 ```
+
+**Sheet check** (`COUNTRY=<id> vp run netz:check [sheet …]`, any country): compares every Bildfahrplan sheet with the timetable's trains on its reference day and lists, ranked by a score, runs cut where the train continues, stops between two sheet stations the sheet lacks ("off the sheet": another line, or missing stations), the route diagram's stations missing from the sheet (`lineStations`), stretches no train connects on any day, duplicate stations and runs going backwards. It keeps the scores in `.cache/netz-check-<id>.json` and shows the change against the previous run, so a fix that breaks other sheets stands out.
 
 The diagram shows the Austrian pipeline; the others are the same.
 
