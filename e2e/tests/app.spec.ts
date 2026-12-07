@@ -147,6 +147,18 @@ test("radar remembers the train filter", async ({ page, isMobile }) => {
   await expect(filter).toContainText("5/7");
 });
 
+test("radar shows the trains of one federal state, remembered", async ({ page }) => {
+  await page.goto("/radar");
+  const all = page.getByText(/(\d+) (trains|Züge)/).first();
+  await expect(all).toHaveText(/[1-9]\d* (trains|Züge)/);
+  const n = Number((await all.textContent())!.match(/\d+/)![0]);
+  const region = page.getByRole("combobox", { name: /Region/ });
+  await region.selectOption({ label: "Tirol" });
+  await expect(all).not.toHaveText(new RegExp(`^${n} `));
+  await page.reload();
+  await expect(region).toHaveValue("AT-7");
+});
+
 test("start page: the radar if it was used more recently than the search", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/$/);

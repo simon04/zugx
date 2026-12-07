@@ -192,6 +192,8 @@ export default {
     agoHint:
       "Looking back: positions at the chosen time; the further back, the fewer trains have realtime data (about a third after 3 hours), the others follow the timetable.",
     trainsFilter: "Trains",
+    region: "Region",
+    allRegions: "all regions",
     donutTip: "{n} trains ({pct} %)",
     donutLabel: "Delay distribution: {pct} % of {n} trains with realtime data at most 5′ late",
     openTrip: "Open train run",

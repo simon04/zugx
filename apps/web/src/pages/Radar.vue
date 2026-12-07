@@ -33,7 +33,10 @@ import {
   platformPosition,
   type PlatformEdge,
 } from "../lib/platforms.ts";
-import { countryOfStation } from "../lib/country.ts";
+import { country, countryOfStation } from "../lib/country.ts";
+import { vzgFile } from "../lib/vzg-data.ts";
+import { decodePolyline } from "@zugx/hafas";
+import type { VzgBoundaries } from "@zugx/vzg";
 
 const route = useRoute();
 const router = useRouter();
@@ -44,6 +47,52 @@ const loading = ref(false);
 /** the train filter (product classes), remembered across visits */
 const products = useLocalStorage("zugx:radar-products", RAIL_CLS);
 let map: MlMap | undefined;
+
+// ---- region: only the trains inside one federal state ("AT-7" Tirol), remembered across visits;
+// the states of the selected country (OSM borders, packages/vzg/data/boundaries.toml)
+const region = useLocalStorage("zugx:radar-region", "");
+const boundaries = shallowRef<VzgBoundaries>();
+watch(country, async (c) => (boundaries.value = await vzgFile<VzgBoundaries>("boundaries", c)), {
+  immediate: true,
+});
+const regions = computed(() =>
+  (boundaries.value?.areas ?? [])
+    .filter((a) => a.code.includes("-"))
+    .map((a) => ({ code: a.code, name: a.name, rings: a.rings.map((r) => decodePolyline(r)) }))
+    .sort((a, b) => a.name.localeCompare(b.name)),
+);
+const shownRegion = computed(() => regions.value.find((r) => r.code === region.value));
+/** even-odd rule over the region's rings */
+function inRegion(lat: number, lon: number): boolean {
+  let inside = false;
+  for (const r of shownRegion.value!.rings)
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const [yi, xi] = r[i]!;
+      const [yj, xj] = r[j]!;
+      if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi)
+        inside = !inside;
+    }
+  return inside;
+}
+/** the map onto the chosen region */
+function fitRegion() {
+  const pts = shownRegion.value?.rings.flat();
+  if (!map || !pts?.length) return;
+  const lats = pts.map((p) => p[0]);
+  const lons = pts.map((p) => p[1]);
+  map.fitBounds(
+    [
+      [Math.min(...lons), Math.min(...lats)],
+      [Math.max(...lons), Math.max(...lats)],
+    ],
+    { padding: 20, duration: 0 },
+  );
+}
+watch(region, fitRegion);
+/** the region's border on the map */
+const regionLines = computed<MapLine[]>(() =>
+  (shownRegion.value?.rings ?? []).map((coords) => ({ coords, color: "#6b7280", dashed: true })),
+);
 
 // ---- look back: minutes before now (0 = live), in steps of 5, ?ago= in the URL (linkable)
 const MAX_AGO = 180;
@@ -93,6 +142,7 @@ async function refresh(background = false) {
 function onReady(m: MlMap) {
   map = m;
   zoom.value = m.getZoom();
+  if (shownRegion.value) fitRegion();
   void refresh();
 }
 const onMove = useDebounceFn(() => {
@@ -178,11 +228,15 @@ watch([movements, zoom], async () => {
   const loaded = await Promise.all(need.map(async (c) => [c, await platformEdges(c)] as const));
   edges.value = new Map([...edges.value, ...loaded]);
 });
+/** the trains in view, of the chosen region only */
+const inView = computed(() =>
+  shownRegion.value ? movements.value.filter((m) => inRegion(m.lat, m.lon)) : movements.value,
+);
 /** the trains, those standing at a mapped platform moved onto it (with its number) */
 const placed = computed<(Movement & { platform?: string })[]>(() => {
-  if (zoom.value < PLATFORM_ZOOM || !edges.value.size) return movements.value;
+  if (zoom.value < PLATFORM_ZOOM || !edges.value.size) return inView.value;
   const t = shownNow.value;
-  return movements.value.map((m) => {
+  return inView.value.map((m) => {
     const c = m.nextStops.map((s) => countryOfStation(s.stop.id)).find((x) => x);
     const es = c ? edges.value.get(c) : undefined;
     const p = es?.length ? platformPosition(m, t, es) : undefined;
@@ -369,6 +423,16 @@ function toggle(cls: number) {
           </button>
         </span>
       </details>
+      <select
+        v-if="regions.length"
+        v-model="region"
+        class="btn chip py-0.5 text-xs"
+        :class="shownRegion && 'btn-on'"
+        :aria-label="$t('radar.region')"
+      >
+        <option value="">{{ $t("radar.allRegions") }}</option>
+        <option v-for="r in regions" :key="r.code" :value="r.code">{{ r.name }}</option>
+      </select>
     </Teleport>
     <Status :error="error" @retry="refresh" />
     <div class="relative">
@@ -385,7 +449,7 @@ function toggle(cls: number) {
       </div>
       <MapView
         :points="points"
-        :lines="routeLines"
+        :lines="[...regionLines, ...routeLines]"
         :fit="false"
         height="calc(100vh - 170px)"
         @ready="onReady"

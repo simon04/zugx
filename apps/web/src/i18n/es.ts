@@ -194,6 +194,8 @@ export default {
     agoHint:
       "Vista atrás: posiciones a la hora elegida; cuanto más atrás, menos trenes tienen datos en tiempo real (tras 3 horas, cerca de un tercio); los demás siguen el horario.",
     trainsFilter: "Trenes",
+    region: "Región",
+    allRegions: "todas las regiones",
     donutTip: "{n} trenes ({pct} %)",
     donutLabel:
       "Distribución de retrasos: {pct} % de {n} trenes con datos en tiempo real con 5′ de retraso como máximo",

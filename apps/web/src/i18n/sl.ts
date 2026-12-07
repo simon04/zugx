@@ -192,6 +192,8 @@ export default {
     agoHint:
       "Pogled nazaj: položaji ob izbranem času; dlje nazaj ima manj vlakov podatke v realnem času (po 3 urah približno tretjina), ostali sledijo voznemu redu.",
     trainsFilter: "Vlaki",
+    region: "Regija",
+    allRegions: "vse regije",
     donutTip: "{n} vlakov ({pct} %)",
     donutLabel:
       "Porazdelitev zamud: {pct} % od {n} vlakov s podatki v realnem času z največ 5′ zamude",

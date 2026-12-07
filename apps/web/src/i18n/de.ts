@@ -194,6 +194,8 @@ export default {
     agoHint:
       "Rückblick: Positionen zur gewählten Zeit; je weiter zurück, desto weniger Züge haben Echtzeitdaten (nach 3 Stunden etwa ein Drittel), die übrigen folgen dem Fahrplan.",
     trainsFilter: "Züge",
+    region: "Region",
+    allRegions: "alle Regionen",
     donutTip: "{n} Züge ({pct} %)",
     donutLabel:
       "Verspätungsverteilung: {pct} % von {n} Zügen mit Echtzeitdaten höchstens 5′ verspätet",
