@@ -589,6 +589,20 @@ test("footer links imprint and privacy policy (German version authoritative)", a
   await expect(page).toHaveURL(/\/imprint$/);
 });
 
+test("footer links the copyright page listing every data source", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .getByRole("link", { name: /^(Copyright & data sources|Copyright & Datenquellen)/ })
+    .click();
+  await expect(page).toHaveURL(/\/copyright$/);
+  const items = page.locator("article ol > li");
+  await expect(items.filter({ hasText: "ÖBB GTFS" })).toHaveCount(1);
+  await expect(items.filter({ hasText: "opentransportdata.swiss" })).toHaveCount(2);
+  await expect(items.filter({ hasText: "ODbL" }).first()).toBeVisible();
+  // the footer itself names no data source any more
+  await expect(page.locator("footer")).not.toContainText("ÖBB HAFAS");
+});
+
 test("bildfahrplan hover tooltip shows train, departure station and destination", async ({
   page,
 }) => {

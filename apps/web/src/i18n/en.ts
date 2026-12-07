@@ -589,11 +589,7 @@ export default {
     commandPalette: "Quick jump",
     today: "today",
     tomorrow: "tomorrow",
-    source: {
-      data: "Data",
-      unofficial: "unofficial",
-      osm: "OpenStreetMap contributors",
-    },
+    copyright: "Copyright & data sources",
   },
   products: {
     highspeed: "RJX/RJ/ICE",
@@ -614,5 +610,26 @@ export default {
     only: "only {list}",
     weekdays: "Mon–Fri",
     and: "also {list}",
+  },
+  copyright: {
+    title: "Copyright and data sources",
+    intro:
+      "zugx combines open timetable data, OpenStreetMap and the ÖBB journey planner. Each source keeps its own licence; credit it when you reuse data from zugx.",
+    timetable: "{country}: planned timetable (stations, trains, departure plans, Bildfahrplan)",
+    realtime: "Realtime, journeys, station boards, train runs, positions, disruptions",
+    unofficial: "unofficial interface, no licence stated",
+    osm: "Railway lines, tracks, speed limits, signals, platforms, station abbreviations",
+    osmBy: "© OpenStreetMap contributors, via Geofabrik",
+    wikidata: "Wikidata items of the railway lines",
+    chFields: "Switzerland: timetable field numbers (Bildfahrplan sheets)",
+    roCorridors:
+      "Romania: Bildfahrplan sheets defined by zugx; station positions also from ÖBB HAFAS and OpenStreetMap",
+    basemap: "Base map (radar, train run)",
+    stationMap: "Station map",
+    railOverlay: "Railway overlay",
+    code: "zugx source code",
+    shareAlike: "share-alike: data derived from it is CC BY-SA 4.0 too",
+    noWarranty:
+      "No warranty: binding information comes only from the respective transport company.",
   },
 };

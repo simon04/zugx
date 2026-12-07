@@ -307,21 +307,11 @@ const shortcuts: [string, string][] = [
   </main>
   <DebugPanel v-if="state.debug" />
   <footer class="muted mx-auto max-w-6xl px-3 py-6 text-xs">
-    {{ $t("common.source.data") }}: <a href="https://fahrplan.oebb.at/">ÖBB HAFAS</a> ({{
-      $t("common.source.unofficial")
-    }}),
-    <template v-for="c in COUNTRIES" :key="c.id"
-      ><a :href="c.licence.page">{{ c.licence.source }}</a> (<a :href="c.licence.url">{{
-        c.licence.name
-      }}</a
-      >),
-    </template>
-    <a href="https://www.openstreetmap.org/copyright">© {{ $t("common.source.osm") }}</a>
-    (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>) ·
     <a href="https://github.com/simon04/zugx">zugx</a>
     (Simon Legner,
     <a href="https://github.com/simon04/zugx/blob/master/LICENSE" rel="license">AGPL-3.0</a>,
     <a href="/licenses.txt" target="_blank">{{ $t("common.ossLicenses") }}</a>) ·
+    <RouterLink to="/copyright">{{ $t("common.copyright") }}</RouterLink> ·
     <RouterLink to="/imprint">{{ $t("common.imprint") }}</RouterLink> ·
     <RouterLink to="/privacy">{{ $t("common.privacy") }}</RouterLink>
     <template v-if="commitHash">

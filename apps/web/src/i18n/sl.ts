@@ -594,11 +594,7 @@ export default {
     commandPalette: "Hitri skok",
     today: "danes",
     tomorrow: "jutri",
-    source: {
-      data: "Podatki",
-      unofficial: "neuradno",
-      osm: "sodelavci OpenStreetMap",
-    },
+    copyright: "Avtorske pravice in viri podatkov",
   },
   products: {
     highspeed: "RJX/RJ/ICE",
@@ -619,5 +615,25 @@ export default {
     only: "samo {list}",
     weekdays: "Pon–pet",
     and: "tudi {list}",
+  },
+  copyright: {
+    title: "Avtorske pravice in viri podatkov",
+    intro:
+      "zugx združuje odprte podatke o voznih redih, OpenStreetMap in voznoredni iskalnik ÖBB. Vsak vir ohrani svojo licenco; ob ponovni uporabi podatkov iz zugx navedite vir.",
+    timetable: "{country}: načrtovani vozni red (postaje, vlaki, odhodi, grafikon)",
+    realtime: "Podatki v živo, povezave, prikazovalniki odhodov, poteki vlakov, položaji, motnje",
+    unofficial: "neuradni vmesnik, licenca ni navedena",
+    osm: "Proge, tiri, hitrosti, signali, perroni, okrajšave postaj",
+    osmBy: "© sodelavci OpenStreetMap, prek Geofabrik",
+    wikidata: "Elementi Wikidata prog",
+    chFields: "Švica: številke voznorednih polj (listi grafikona)",
+    roCorridors:
+      "Romunija: liste grafikona je določil zugx; položaji postaj tudi iz ÖBB HAFAS in OpenStreetMap",
+    basemap: "Osnovni zemljevid (radar, potek vlaka)",
+    stationMap: "Zemljevid postaje",
+    railOverlay: "Železniški sloj",
+    code: "Izvorna koda zugx",
+    shareAlike: "deljenje pod enakimi pogoji: tudi izpeljani podatki so CC BY-SA 4.0",
+    noWarranty: "Brez jamstva: zavezujoči so le podatki posameznega prevoznika.",
   },
 };

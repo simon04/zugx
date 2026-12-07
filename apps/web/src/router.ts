@@ -13,6 +13,7 @@ const TITLES: Record<string, MessageKey> = {
   "/help": "nav.help",
   "/imprint": "common.imprint",
   "/privacy": "common.privacy",
+  "/copyright": "common.copyright",
 };
 
 export const router = createRouter({
@@ -51,6 +52,7 @@ export const router = createRouter({
     { path: "/impressum", redirect: "/imprint" },
     { path: "/privacy", component: () => import("./pages/Privacy.vue") },
     { path: "/datenschutz", redirect: "/privacy" },
+    { path: "/copyright", component: () => import("./pages/Copyright.vue") },
     { path: "/:rest(.*)*", component: () => import("./pages/NotFound.vue") },
   ],
 });

@@ -595,11 +595,7 @@ export default {
     commandPalette: "Schnellzugriff",
     today: "heute",
     tomorrow: "morgen",
-    source: {
-      data: "Daten",
-      unofficial: "inoffiziell",
-      osm: "OpenStreetMap-Mitwirkende",
-    },
+    copyright: "Copyright & Datenquellen",
   },
   products: {
     highspeed: "RJX/RJ/ICE",
@@ -620,5 +616,26 @@ export default {
     only: "nur {list}",
     weekdays: "Mo–Fr",
     and: "auch {list}",
+  },
+  copyright: {
+    title: "Copyright und Datenquellen",
+    intro:
+      "zugx verbindet offene Fahrplandaten, OpenStreetMap und die ÖBB-Fahrplanauskunft. Jede Quelle behält ihre eigene Lizenz; bei Weiterverwendung von Daten aus zugx bitte die Quelle nennen.",
+    timetable: "{country}: Sollfahrplan (Bahnhöfe, Züge, Abfahrtspläne, Bildfahrplan)",
+    realtime: "Echtzeit, Verbindungen, Abfahrtstafeln, Zugläufe, Positionen, Störungen",
+    unofficial: "inoffizielle Schnittstelle, keine Lizenz angegeben",
+    osm: "Strecken, Gleise, Geschwindigkeiten, Signale, Bahnsteige, Betriebsstellenabkürzungen",
+    osmBy: "© OpenStreetMap-Mitwirkende, über Geofabrik",
+    wikidata: "Wikidata-Objekte der Strecken",
+    chFields: "Schweiz: Fahrplanfeldnummern (Bildfahrplan-Blätter)",
+    roCorridors:
+      "Rumänien: Bildfahrplan-Blätter von zugx festgelegt; Bahnhofspositionen auch aus ÖBB HAFAS und OpenStreetMap",
+    basemap: "Grundkarte (Radar, Zuglauf)",
+    stationMap: "Bahnhofskarte",
+    railOverlay: "Eisenbahn-Overlay",
+    code: "Quellcode von zugx",
+    shareAlike: "Share-alike: davon abgeleitete Daten stehen ebenfalls unter CC BY-SA 4.0",
+    noWarranty:
+      "Angaben ohne Gewähr – verbindlich sind die Informationen des jeweiligen Verkehrsunternehmens.",
   },
 } satisfies typeof en;

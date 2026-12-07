@@ -597,11 +597,7 @@ export default {
     commandPalette: "Salto rápido",
     today: "hoy",
     tomorrow: "mañana",
-    source: {
-      data: "Datos",
-      unofficial: "no oficial",
-      osm: "colaboradores de OpenStreetMap",
-    },
+    copyright: "Copyright y fuentes de datos",
   },
   products: {
     highspeed: "RJX/RJ/ICE",
@@ -622,5 +618,27 @@ export default {
     only: "solo {list}",
     weekdays: "lun–vie",
     and: "también {list}",
+  },
+  copyright: {
+    title: "Copyright y fuentes de datos",
+    intro:
+      "zugx combina datos abiertos de horarios, OpenStreetMap y el planificador de viajes de ÖBB. Cada fuente mantiene su propia licencia; cítala si reutilizas datos de zugx.",
+    timetable:
+      "{country}: horario programado (estaciones, trenes, carteles de salidas, malla gráfica)",
+    realtime: "Tiempo real, conexiones, paneles de salidas, recorridos, posiciones, incidencias",
+    unofficial: "interfaz no oficial, sin licencia indicada",
+    osm: "Líneas, vías, velocidades, señales, andenes, abreviaturas de estaciones",
+    osmBy: "© colaboradores de OpenStreetMap, vía Geofabrik",
+    wikidata: "Elementos de Wikidata de las líneas",
+    chFields: "Suiza: números de campo de horario (hojas de la malla)",
+    roCorridors:
+      "Rumanía: hojas de la malla definidas por zugx; posiciones de estaciones también de ÖBB HAFAS y OpenStreetMap",
+    basemap: "Mapa base (radar, recorrido)",
+    stationMap: "Mapa de la estación",
+    railOverlay: "Capa ferroviaria",
+    code: "Código fuente de zugx",
+    shareAlike: "compartir igual: los datos derivados también son CC BY-SA 4.0",
+    noWarranty:
+      "Sin garantía: solo es vinculante la información de la empresa de transporte correspondiente.",
   },
 } satisfies typeof en;

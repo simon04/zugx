@@ -16,7 +16,7 @@ export interface CountryInfo {
   licence: { name: string; url: string; source: string; page: string };
 }
 
-/** a usable country entry: everything the selector, footer and data lookups read */
+/** a usable country entry: everything the selector, copyright page and data lookups read */
 export function completeCountry(c: Partial<Omit<CountryInfo, "id">> | undefined): boolean {
   return (
     !!c &&

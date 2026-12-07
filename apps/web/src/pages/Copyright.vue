@@ -1,0 +1,85 @@
+<script setup lang="ts">
+// Copyright and data sources: every source zugx uses (built into the app or loaded live) with its
+// licence. Keep in sync with README.md → "Data & licences" and packages/gtfs/countries.toml.
+import { useI18n } from "../i18n/index.ts";
+import { COUNTRIES } from "../lib/country.ts";
+const { t, locale } = useI18n();
+
+const ODBL = "https://opendatacommons.org/licenses/odbl/1-0/";
+/** Geofabrik extract page of each country (OSM data for lines, platforms, abbreviations) */
+const GEOFABRIK: Record<string, string> = {
+  at: "austria",
+  de: "germany",
+  ch: "switzerland",
+  si: "slovenia",
+  es: "spain",
+  ro: "romania",
+};
+</script>
+
+<template>
+  <article class="legal max-w-3xl">
+    <h1>{{ t("copyright.title") }}</h1>
+    <p>{{ t("copyright.intro") }}</p>
+    <ol>
+      <li v-for="c in COUNTRIES" :key="c.id">
+        {{ t("copyright.timetable", { country: c.name[locale] }) }}:
+        <a :href="c.licence.page">{{ c.licence.source }}</a>,
+        <a :href="c.licence.url" rel="license">{{ c.licence.name }}</a>
+        <template v-if="c.licence.name.includes('BY-SA')">
+          ({{ t("copyright.shareAlike") }})</template
+        >
+      </li>
+      <li>
+        {{ t("copyright.chFields") }}:
+        <a href="https://data.opentransportdata.swiss/dataset/timetable-field-number-v2"
+          >opentransportdata.swiss</a
+        >, <a href="https://opentransportdata.swiss/en/terms-of-use/" rel="license">terms of use</a>
+      </li>
+      <li>{{ t("copyright.roCorridors") }}</li>
+      <li>
+        {{ t("copyright.realtime") }}: <a href="https://fahrplan.oebb.at/">ÖBB HAFAS</a> ({{
+          t("copyright.unofficial")
+        }})
+      </li>
+      <li>
+        {{ t("copyright.osm") }}:
+        <a href="https://www.openstreetmap.org/copyright">{{ t("copyright.osmBy") }}</a>
+        (<template v-for="(g, id, k) in GEOFABRIK" :key="id"
+          >{{ k ? ", " : ""
+          }}<a :href="`https://download.geofabrik.de/europe/${g}.html`">{{ id }}</a></template
+        >), <a :href="ODBL" rel="license">ODbL 1.0</a>
+      </li>
+      <li>
+        {{ t("copyright.wikidata") }}: <a href="https://www.wikidata.org/">Wikidata</a>,
+        <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0 1.0</a>
+      </li>
+      <li>
+        {{ t("copyright.basemap") }}: <a href="https://openfreemap.org/">OpenFreeMap</a>,
+        <a href="https://openmaptiles.org/">© OpenMapTiles</a>,
+        <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+        (<a :href="ODBL" rel="license">ODbL 1.0</a>)
+      </li>
+      <li>
+        {{ t("copyright.stationMap") }}:
+        <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+        (<a :href="ODBL" rel="license">ODbL 1.0</a>),
+        <a href="https://operations.osmfoundation.org/policies/tiles/">tile usage policy</a>
+      </li>
+      <li>
+        {{ t("copyright.railOverlay") }}:
+        <a href="https://www.openrailwaymap.org/">OpenRailwayMap</a>
+        (<a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license">CC BY-SA 2.0</a>),
+        <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+        (<a :href="ODBL" rel="license">ODbL 1.0</a>)
+      </li>
+      <li>
+        {{ t("copyright.code") }}: <a href="https://github.com/simon04/zugx">zugx</a>, © Simon
+        Legner,
+        <a href="https://github.com/simon04/zugx/blob/master/LICENSE" rel="license">AGPL-3.0</a>
+        (<a href="/licenses.txt" target="_blank">{{ t("common.ossLicenses") }}</a>)
+      </li>
+    </ol>
+    <p class="muted">{{ t("copyright.noWarranty") }}</p>
+  </article>
+</template>
