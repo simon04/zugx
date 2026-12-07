@@ -265,12 +265,12 @@ const decoded = computed(() =>
     pieces: l.pieces.map((p) => ({ p, pts: decodePolyline(p.line) })),
   })),
 );
-/** borders: the country and its federal states, decoded */
+/** borders: the country and its federal states, decoded; on land only (not out to sea) */
 const areas = computed(() =>
   (boundaries.value?.areas ?? []).map((a) => ({
     code: a.code,
     name: a.name,
-    rings: a.rings.map((r) => decodePolyline(r)),
+    rings: (a.land?.length ? a.land : a.rings).map((r) => decodePolyline(r)),
   })),
 );
 /** the whole country's region code ("AT", "SI"; ISO 3166-1) */

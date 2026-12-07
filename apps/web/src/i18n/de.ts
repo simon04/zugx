@@ -627,6 +627,8 @@ export default {
     osm: "Strecken, Gleise, Geschwindigkeiten, Signale, Bahnsteige, Betriebsstellenabkürzungen",
     osmBy: "© OpenStreetMap-Mitwirkende, über Geofabrik",
     wikidata: "Wikidata-Objekte der Strecken",
+    coast: "Küstenlinie der Infrastrukturnetzkarte",
+    publicDomain: "gemeinfrei",
     chFields: "Schweiz: Fahrplanfeldnummern (Bildfahrplan-Blätter)",
     roCorridors:
       "Rumänien: Bildfahrplan-Blätter von zugx festgelegt; Bahnhofspositionen auch aus ÖBB HAFAS und OpenStreetMap",

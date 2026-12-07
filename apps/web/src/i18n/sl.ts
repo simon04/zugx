@@ -626,6 +626,8 @@ export default {
     osm: "Proge, tiri, hitrosti, signali, perroni, okrajšave postaj",
     osmBy: "© sodelavci OpenStreetMap, prek Geofabrik",
     wikidata: "Elementi Wikidata prog",
+    coast: "Obala na zemljevidu omrežja",
+    publicDomain: "javna domena",
     chFields: "Švica: številke voznorednih polj (listi grafikona)",
     roCorridors:
       "Romunija: liste grafikona je določil zugx; položaji postaj tudi iz ÖBB HAFAS in OpenStreetMap",

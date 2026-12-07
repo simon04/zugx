@@ -55,6 +55,14 @@ const GEOFABRIK: Record<string, string> = {
         <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0 1.0</a>
       </li>
       <li>
+        {{ t("copyright.coast") }}:
+        <a href="https://www.naturalearthdata.com/">Natural Earth</a> (<a
+          href="https://www.naturalearthdata.com/about/terms-of-use/"
+          rel="license"
+          >{{ t("copyright.publicDomain") }}</a
+        >)
+      </li>
+      <li>
         {{ t("copyright.basemap") }}: <a href="https://openfreemap.org/">OpenFreeMap</a>,
         <a href="https://openmaptiles.org/">© OpenMapTiles</a>,
         <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>

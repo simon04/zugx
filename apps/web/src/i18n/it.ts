@@ -628,6 +628,8 @@ export default {
     osm: "Linee, binari, velocità, segnali, marciapiedi, abbreviazioni delle stazioni",
     osmBy: "© contributori di OpenStreetMap, tramite Geofabrik",
     wikidata: "Elementi Wikidata delle linee",
+    coast: "Linea di costa della mappa della rete",
+    publicDomain: "pubblico dominio",
     chFields: "Svizzera: numeri dei campi d'orario (fogli del grafico orario)",
     roCorridors:
       "Romania: fogli del grafico orario definiti da zugx; posizioni delle stazioni anche da ÖBB HAFAS e OpenStreetMap",

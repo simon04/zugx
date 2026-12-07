@@ -630,6 +630,8 @@ export default {
     osm: "Líneas, vías, velocidades, señales, andenes, abreviaturas de estaciones",
     osmBy: "© colaboradores de OpenStreetMap, vía Geofabrik",
     wikidata: "Elementos de Wikidata de las líneas",
+    coast: "Línea de costa del mapa de la red",
+    publicDomain: "dominio público",
     chFields: "Suiza: números de campo de horario (hojas de la malla)",
     roCorridors:
       "Rumanía: hojas de la malla definidas por zugx; posiciones de estaciones también de ÖBB HAFAS y OpenStreetMap",

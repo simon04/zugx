@@ -621,6 +621,8 @@ export default {
     osm: "Railway lines, tracks, speed limits, signals, platforms, station abbreviations",
     osmBy: "© OpenStreetMap contributors, via Geofabrik",
     wikidata: "Wikidata items of the railway lines",
+    coast: "Coastline of the network map",
+    publicDomain: "public domain",
     chFields: "Switzerland: timetable field numbers (Bildfahrplan sheets)",
     roCorridors:
       "Romania: Bildfahrplan sheets defined by zugx; station positions also from ÖBB HAFAS and OpenStreetMap",

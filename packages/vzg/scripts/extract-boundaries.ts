@@ -8,8 +8,15 @@
  * round): relations (boundary=administrative, admin_level 2 with ISO3166-1 AT, admin_level 4
  * with ISO3166-2 AT-1 … AT-9) → their member ways → the ways' node coordinates. Rings are
  * assembled from the outer ways by joining shared end nodes.
+ *
+ * OSM's country borders run out to sea (territorial waters). For the map, each area also gets
+ * `land`: the area cut to Natural Earth's 1:10m land polygons (public domain,
+ * https://www.naturalearthdata.com/about/terms-of-use/; downloaded to .cache once). `rings` stay
+ * whole: the point-in-country test (stations' area.ts) must not lose stops on the coast.
  */
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import polygonClipping, { type MultiPolygon, type Polygon } from "polygon-clipping";
 import { currentCountry, dataDir, osmPbf } from "@zugx/gtfs/country";
 import { writeToml } from "@zugx/toml";
 import { encodePolyline, simplify } from "../src/geo.ts";
@@ -87,19 +94,73 @@ function simplifyRing(pts: Coord[], tol: number): Coord[] {
   return [...simplify(pts.slice(0, mid + 1), tol), ...simplify(pts.slice(mid), tol).slice(1)];
 }
 
+// Natural Earth land, as [lat, lon] polygons
+const LAND_URL =
+  "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson";
+const landFile = ".cache/ne_10m_land.geojson";
+if (!existsSync(landFile)) {
+  const res = await fetch(LAND_URL);
+  if (!res.ok) throw new Error(`${LAND_URL}: HTTP ${res.status}`);
+  writeFileSync(landFile, Buffer.from(await res.arrayBuffer()));
+}
+const land: Polygon[] = (
+  JSON.parse(readFileSync(landFile, "utf8")) as {
+    features: { geometry: { type: string; coordinates: unknown } }[];
+  }
+).features.flatMap((f) =>
+  (f.geometry.type === "Polygon"
+    ? [f.geometry.coordinates as Coord[][]]
+    : (f.geometry.coordinates as Coord[][][])
+  ).map((poly) => poly.map((ring) => ring.map(([lon, lat]) => [lat, lon] as Coord))),
+);
+
+/** the land part of an area (rings: even-odd, as drawn), cut to the land polygons near it */
+function landOf(rs: Coord[][]): Coord[][] {
+  const lats = rs.flat().map((c) => c[0]);
+  const lons = rs.flat().map((c) => c[1]);
+  const [s, n, w, e] = [Math.min(...lats), Math.max(...lats), Math.min(...lons), Math.max(...lons)];
+  const box: Polygon = [
+    [
+      [s, w],
+      [s, e],
+      [n, e],
+      [n, w],
+      [s, w],
+    ],
+  ];
+  const near = land.filter(
+    (p) =>
+      p[0]!.some(([la]) => la >= s) &&
+      p[0]!.some(([la]) => la <= n) &&
+      p[0]!.some(([, lo]) => lo >= w) &&
+      p[0]!.some(([, lo]) => lo <= e),
+  );
+  const landHere = polygonClipping.intersection(box, near);
+  const [first, ...rest] = rs.map((r): MultiPolygon => [[r]]);
+  const area = polygonClipping.xor(first!, ...rest);
+  return polygonClipping.intersection(area, landHere).flat();
+}
+
 const result = areas
   .sort((a, b) => a.code.localeCompare(b.code))
-  .map((a) => ({
-    code: a.code,
-    name: a.name,
-    rings: rings(a.outer)
+  .map((a) => {
+    const rs = rings(a.outer)
       .map((r) => r.map((n) => coords.get(n)).filter((c): c is Coord => !!c))
       .map((pts) => simplifyRing(pts, a.code === "AT" ? 150 : 100))
-      .filter((pts) => pts.length > 3)
-      .map(encodePolyline),
-  }));
+      .filter((pts) => pts.length > 3);
+    return {
+      code: a.code,
+      name: a.name,
+      rings: rs.map(encodePolyline),
+      land: landOf(rs)
+        .map((pts) => simplifyRing(pts, 100))
+        .filter((pts) => pts.length > 3)
+        .map(encodePolyline),
+    };
+  });
 writeToml(out, {
-  source: "OpenStreetMap, © OpenStreetMap contributors, ODbL 1.0",
+  source:
+    "OpenStreetMap, © OpenStreetMap contributors, ODbL 1.0; land: Natural Earth (public domain)",
   areas: result,
 });
 console.log(

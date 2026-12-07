@@ -268,5 +268,6 @@ export interface VzgNetwork {
 /** `data/boundaries.toml` (scripts/extract-boundaries.ts): Austria and its federal states */
 export interface VzgBoundaries {
   source: string;
-  areas: { code: string; name: string; rings: string[] }[];
+  /** rings: the OSM border (with territorial waters); land: cut to the coast (for the map) */
+  areas: { code: string; name: string; rings: string[]; land?: string[] }[];
 }
