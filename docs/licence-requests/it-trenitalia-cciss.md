@@ -175,9 +175,15 @@ zugx — https://zugx.legner.me
 
 ### NAP / CCISS (MIT, DGSSA Div. 4), 2026-12-07
 
-Sent to div4.dgssa@mit.gov.it on 2026-12-07 ("NAP MMTIS: condizioni di riutilizzo dei dataset
-(es. Trenitalia NeTEx, dataset 1077621)"). Reply the same day:
+Sent to div4.dgssa@mit.gov.it on 2026-12-07, 15:42 ("NAP MMTIS: condizioni di riutilizzo dei
+dataset (es. Trenitalia NeTEx, dataset 1077621) / NAP MMTIS: reuse terms of the datasets").
 
+Reply: from DGSSA - Div. 4 <div4.dgssa@mit.gov.it>, Mon, 7 Dec 2026, 18:08, subject "R: NAP
+MMTIS: condizioni di riutilizzo dei dataset (es. Trenitalia NeTEx, dataset 1077621) / NAP MMTIS:
+reuse terms of the datasets":
+
+> Gentile Utente,
+>
 > in riferimento alla Sua richiesta sull'utilizzo dei dati pubblicati sul Punto di Accesso
 > Nazionale (NAP CCISS), i dataset resi disponibili tramite il punto di accesso nazionale sono
 > reperibili all'indirizzo https://www.cciss.it/nap/mmtis/public/catalog/Dataset e sono
@@ -186,11 +192,16 @@ Sent to div4.dgssa@mit.gov.it on 2026-12-07 ("NAP MMTIS: condizioni di riutilizz
 > riguarda l'indicazione della fonte, il regolamento 1926/2017 prevede espressamente che, in caso
 > di riutilizzo di dati statici e dinamici sulla mobilità e sul traffico, sia indicata la fonte
 > dei dati.
+>
+> Grazie per averci contattato, restiamo a disposizione per eventuali ulteriori chiarimenti
 
 In short: all NAP datasets may be downloaded and used free of charge, without registration and
 without any agreement or licence contract; on reuse, the source must be named (Reg. 2017/1926).
 Questions 2 and 3 (supplier-specific terms, showing the licence on the pages) were not answered
-separately; the answer covers the NAP's datasets in general.
+separately; the answer covers the NAP's datasets in general — all 542 assets carry the same
+"No licence – No contract" value (catalogue survey 2026-12-07, docs/europe-rail-data.md), so it
+also covers the regional operators' files. zugx names the source as "Trenitalia, Italo (NAP
+CCISS)" (countries.toml licence, shown with the data and on the copyright page).
 
 ### Trenitalia
 
