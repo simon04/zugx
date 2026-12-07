@@ -13,10 +13,10 @@
 // Trenitalia: the number is the journey's Name; stop keys are the numeric codes after the last
 // ":" (the same stop appears as "railTRENITALIA:…" and "otherTRENITALIA:…"); shapes and
 // shape_dist_traveled come from the service links. Buses ("Autobus") are left out.
-// Italo: the numbers are in the Line name ("9907_#1"; "8970_9904_#1" when a train changes number
-// on the way, as Venezia → Milano 8970 continuing to Torino as 9904: named by the first); Italobus
-// legs ("Sorrento BUS") are cut off; stops are matched to Trenitalia's within 500 m, so a station
-// is one stop for both. No distances or shapes.
+// Italo: the number is in the Line name ("9907_#1"). Lines with two numbers are connection offers
+// (a train and an Italobus, "1012_9946": Sorrento → Napoli Afragola by bus, then train 9946; or
+// two trains, "8134_8918") whose trains also run as journeys of their own: left out. Stops are
+// matched to Trenitalia's within 500 m, so a station is one stop for both. No distances or shapes.
 import { createReadStream, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { StringDecoder } from "node:string_decoder";
@@ -246,6 +246,11 @@ async function convert(file: string) {
         const lineRef = refs(xml, "LineRef")[0] ?? pattern?.line ?? "";
         const line = lines.get(lineRef);
         if (!pattern || !line) {
+          nSkipped++;
+          break;
+        }
+        // Italo's connection offers (two numbers) duplicate their trains' own journeys
+        if (isItalo && line.numbers.length !== 1) {
           nSkipped++;
           break;
         }
