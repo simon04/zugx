@@ -77,6 +77,22 @@ done
 vp run route:build
 ```
 
+Italy: no GTFS; Trenitalia's and Italo's NeTEx (Italian profile, Livello 1) on the national access point NAP CCISS (datasets 1077621 and 1813935; anonymous download `https://www.cciss.it/nap/mmtis/public/api/v1/download/blob/Asset/<asset>/resource`, assets 1080596 and 1814124) are converted to GTFS by `gtfs:it` (streamed: Trenitalia's file is 480 MB unpacked). HAFAS knows only some Italian trains and numbers stations its own way: stations it lacks keep their stop id (a UIC number, 83 + RFI code), the train pages come from the timetable. OSM: the lines are mostly `route=railway` relations named in Italian (`osmRailwayRoutes`, `osmNameKey`), without national numbers. The Bildfahrplan sheets come from Italian Wikipedia's route diagrams (a local folder of the "Linee ferroviarie in Italia" articles' wikitext, not committed) via `scripts/it-wiki.ts` → `kbs/it-index.toml` → `scripts/kbs.ts`:
+
+```sh
+curl -L -o .cache/it-download/trenitalia-l1.xml.gz https://www.cciss.it/nap/mmtis/public/api/v1/download/blob/Asset/1080596/resource
+curl -L -o .cache/it-download/italo-l1.xml.gz https://www.cciss.it/nap/mmtis/public/api/v1/download/blob/Asset/1814124/resource
+gunzip -k .cache/it-download/*.xml.gz
+vp run gtfs:it -- .cache/it-rail .cache/it-download/trenitalia-l1.xml .cache/it-download/italo-l1.xml
+COUNTRY=it vp run vzg:extract && COUNTRY=it vp run vzg:build && COUNTRY=it vp run vzg:boundaries && COUNTRY=it vp run vzg:platforms
+COUNTRY=it vp run db:build && COUNTRY=it vp run stations:build
+COUNTRY=it NAMES=0 vp run trains:build && COUNTRY=it vp run departures:build
+COUNTRY=it vp run stations:abbr
+COUNTRY=it vpx packages/netz/scripts/it-wiki.ts <Linee_ferroviarie_in_Italia folder> && COUNTRY=it vpx packages/netz/scripts/kbs.ts
+COUNTRY=it vp run netz:build && COUNTRY=it vp run route:export
+vp run route:build
+```
+
 The diagram shows the Austrian pipeline; the others are the same.
 
 ```mermaid
