@@ -1051,7 +1051,7 @@ stations = 38
 trains = 157
 file = "it-messina-siracusa.toml"
 major = ["Messina Centrale", "San Paolo", "Giampilieri", "Alcantara", "Giarre-Riposto", "Catania Centrale", "Catania Aeroporto Fontanarossa", "Siracusa"]
-names = ["Messina Centrale", "Fiumara Gazzi", "Fiumara Gazzi", "Tremestieri", "Mili Marina", "Galati(I)", "Ponte Santo Stefano", "Ponte Schiavo", "San Paolo", "Giampilieri", "Scaletta Zanclea", "Ali Terme", "Nizza di Sicilia", "Roccalumera-Mandanici", "Furci", "S.Teresa di Riva", "S.Alessio Siculo-Forza d'Agrò", "Letojanni", "Taormina-Giardini", "Alcantara", "Calatabiano", "Fiumefreddo Sicilia", "Mascali", "Giarre-Riposto", "Carruba", "Guardia-Mangano-S. V", "Acireale", "Cannizzaro", "Catania Ognina", "Catania Picanello", "Catania, Piazza Europa", "Catania Centrale", "Catania Aeroporto Fontanarossa", "Lentini", "Agnone di Siracusa", "Augusta", "Priolo-Melilli", "Siracusa"]
+names = ["Messina Centrale", "Fiumara Gazzi", "Contesse", "Tremestieri", "Mili Marina", "Galati(I)", "Ponte Santo Stefano", "Ponte Schiavo", "San Paolo", "Giampilieri", "Scaletta Zanclea", "Ali Terme", "Nizza di Sicilia", "Roccalumera-Mandanici", "Furci", "S.Teresa di Riva", "S.Alessio Siculo-Forza d'Agrò", "Letojanni", "Taormina-Giardini", "Alcantara", "Calatabiano", "Fiumefreddo Sicilia", "Mascali", "Giarre-Riposto", "Carruba", "Guardia-Mangano-S. V", "Acireale", "Cannizzaro", "Catania Ognina", "Catania Picanello", "Catania, Piazza Europa", "Catania Centrale", "Catania Aeroporto Fontanarossa", "Lentini", "Agnone di Siracusa", "Augusta", "Priolo-Melilli", "Siracusa"]
 cats = { R = 153, ICN = 4 }
 lines = [
   { id = "linea-messina-siracusa", ref = "152", name = "Linea Messina - Siracusa", stations = 30 },
@@ -1326,14 +1326,14 @@ lines = [
 id = "it-palermo-trapani"
 name = "Palermo – Trapani"
 from = "Palermo Centrale"
-to = "Trapani"
-km = 172.4
-stations = 34
-trains = 138
+to = "Alcamo Diramazione"
+km = 71
+stations = 21
+trains = 168
 file = "it-palermo-trapani.toml"
-major = ["Palermo Centrale", "Palermo Brancaccio", "Palermo Guadagna", "Palermo Vespri", "Palermo Palazzo Reale-Orleans", "Palermo Notarbartolo", "Palermo Francia", "Palermo Francia", "Palermo La Malfa", "Palermo Cardillo Z.E.N.", "Tommaso Natale", "Palermo Sferracavallo", "Isola delle Femmine", "Capaci", "Carini Torre Ciachea", "Carini", "Piraineto", "Orsa(IT)", "Palermo Aeroporto", "Alcamo Diramazione", "Trapani"]
-names = ["Palermo Centrale", "Palermo Brancaccio", "Palermo Guadagna", "Palermo Vespri", "Palermo Palazzo Reale-Orleans", "Palermo Lolli", "Palermo Notarbartolo", "Palermo Francia", "Palermo Francia", "Palermo S.Lorenzo Colli", "Palermo La Malfa", "Palermo Cardillo Z.E.N.", "Tommaso Natale", "Palermo Sferracavallo", "Isola delle Femmine", "Capaci", "Carini Torre Ciachea", "Carini", "Piraineto", "Orsa(IT)", "Palermo Aeroporto", "Alcamo Diramazione", "Salemi-Gibellina", "Castelvetrano", "Campobello di Mazara", "Mazara del Vallo", "Petrosino Strasatti", "Terrenove", "Marsala", "Spagnuola", "Ragattisi Birgi", "Marausa", "Paceco", "Trapani"]
-cats = { R = 138 }
+major = ["Palermo Centrale", "Palermo Brancaccio", "Palermo Guadagna", "Palermo Vespri", "Palermo Palazzo Reale-Orleans", "Palermo Notarbartolo", "Palermo Francia", "Palermo La Malfa", "Palermo Cardillo Z.E.N.", "Tommaso Natale", "Palermo Sferracavallo", "Isola delle Femmine", "Capaci", "Carini Torre Ciachea", "Carini", "Piraineto", "Orsa(IT)", "Palermo Aeroporto", "Alcamo Diramazione"]
+names = ["Palermo Centrale", "Palermo Brancaccio", "Palermo Guadagna", "Palermo Vespri", "Palermo Palazzo Reale-Orleans", "Palermo Lolli", "Palermo Notarbartolo", "Palermo Francia", "Palermo S.Lorenzo Colli", "Palermo La Malfa", "Palermo Cardillo Z.E.N.", "Tommaso Natale", "Palermo Sferracavallo", "Isola delle Femmine", "Capaci", "Carini Torre Ciachea", "Carini", "Piraineto", "Orsa(IT)", "Palermo Aeroporto", "Alcamo Diramazione"]
+cats = { R = 168 }
 lines = [
   { id = "linea-caltanissetta-centrale-palermo-centrale", ref = "157", name = "Linea Caltanissetta Centrale - Palermo Centrale", stations = 3 },
 ]
@@ -1395,11 +1395,11 @@ name = "Passante ferroviario di Palermo"
 from = "Roccella"
 to = "Palermo Aeroporto"
 km = 40.7
-stations = 24
+stations = 23
 trains = 258
 file = "it-passante-ferroviario-di-palermo.toml"
-major = ["Roccella", "Palermo Brancaccio", "Palermo Guadagna", "Palermo Centrale", "Palermo Vespri", "Palermo Palazzo Reale-Orleans", "Palermo Politeama (M)", "Palermo Porto (M)", "Palermo Giachery", "Palermo Fiera", "Palermo Francia", "Palermo Francia", "Palermo S.Lorenzo Colli", "Palermo La Malfa", "Palermo Cardillo Z.E.N.", "Tommaso Natale", "Palermo Sferracavallo", "Isola delle Femmine", "Capaci", "Carini Torre Ciachea", "Carini", "Piraineto", "Orsa(IT)", "Palermo Aeroporto"]
-names = ["Roccella", "Palermo Brancaccio", "Palermo Guadagna", "Palermo Centrale", "Palermo Vespri", "Palermo Palazzo Reale-Orleans", "Palermo Politeama (M)", "Palermo Porto (M)", "Palermo Giachery", "Palermo Fiera", "Palermo Francia", "Palermo Francia", "Palermo S.Lorenzo Colli", "Palermo La Malfa", "Palermo Cardillo Z.E.N.", "Tommaso Natale", "Palermo Sferracavallo", "Isola delle Femmine", "Capaci", "Carini Torre Ciachea", "Carini", "Piraineto", "Orsa(IT)", "Palermo Aeroporto"]
+major = ["Roccella", "Palermo Brancaccio", "Palermo Guadagna", "Palermo Centrale", "Palermo Vespri", "Palermo Palazzo Reale-Orleans", "Palermo Politeama (M)", "Palermo Porto (M)", "Palermo Giachery", "Palermo Fiera", "Palermo Francia", "Palermo S.Lorenzo Colli", "Palermo La Malfa", "Palermo Cardillo Z.E.N.", "Tommaso Natale", "Palermo Sferracavallo", "Isola delle Femmine", "Capaci", "Carini Torre Ciachea", "Carini", "Piraineto", "Orsa(IT)", "Palermo Aeroporto"]
+names = ["Roccella", "Palermo Brancaccio", "Palermo Guadagna", "Palermo Centrale", "Palermo Vespri", "Palermo Palazzo Reale-Orleans", "Palermo Politeama (M)", "Palermo Porto (M)", "Palermo Giachery", "Palermo Fiera", "Palermo Francia", "Palermo S.Lorenzo Colli", "Palermo La Malfa", "Palermo Cardillo Z.E.N.", "Tommaso Natale", "Palermo Sferracavallo", "Isola delle Femmine", "Capaci", "Carini Torre Ciachea", "Carini", "Piraineto", "Orsa(IT)", "Palermo Aeroporto"]
 cats = { R = 258 }
 lines = [
   { id = "linea-caltanissetta-centrale-palermo-centrale", ref = "157", name = "Linea Caltanissetta Centrale - Palermo Centrale", stations = 4 },
@@ -1877,7 +1877,7 @@ stations = 25
 trains = 57
 file = "it-terni-sulmona.toml"
 major = ["Terni", "Rieti", "Antrodoco-Borgo Velino", "L'Aquila", "Bazzano", "Sulmona"]
-names = ["Terni", "Marmore", "Greccio", "Contigliano", "Poggio Fidoni", "Rieti", "Cittaducale", "Castel S. Angelo", "Canetra", "Antrodoco-Borgo Velino", "Antrodoco-Borgo Velino", "Rocca di Fondi", "Sella di Corno", "Sassa-Tornimparte", "L'Aquila Campo di Pile", "L'Aquila", "Bazzano", "Paganica", "L'Aquila S.Gregorio", "S.Demetrio de Vestini", "Fagnano-Campana", "Molina-Castelvecchio Subequo", "Raiano", "Pratola Peligna Superiore", "Sulmona"]
+names = ["Terni", "Marmore", "Greccio", "Contigliano", "Poggio Fidoni", "Rieti", "Cittaducale", "Castel S. Angelo", "Canetra", "Antrodoco-Borgo Velino", "Antrodoco Centro", "Rocca di Fondi", "Sella di Corno", "Sassa-Tornimparte", "L'Aquila Campo di Pile", "L'Aquila", "Bazzano", "Paganica", "L'Aquila S.Gregorio", "S.Demetrio de Vestini", "Fagnano-Campana", "Molina-Castelvecchio Subequo", "Raiano", "Pratola Peligna Superiore", "Sulmona"]
 cats = { R = 55, RV = 2 }
 lines = [
   { id = "ferrovia-sulmona-terni", ref = "107", name = "Ferrovia Sulmona – Terni", stations = 25 },
@@ -2156,14 +2156,14 @@ name = "Venezia – Udine"
 from = "Venezia Santa Lucia"
 to = "Udine"
 km = 130.6
-stations = 23
+stations = 22
 trains = 491
 file = "it-venezia-udine.toml"
 major = ["Venezia Santa Lucia", "Venezia Porto Marghera", "Venezia Mestre", "Treviso Centrale", "Conegliano", "Sacile", "Casarsa", "Udine"]
-names = ["Venezia Santa Lucia", "Venezia Porto Marghera", "Venezia Mestre", "Venezia Mestre Ospedale", "Venezia Mestre Ospedale", "Mogliano Veneto", "Preganziol", "San Trovaso", "Treviso Centrale", "Lancenigo", "Spresiano", "Susegana", "Conegliano", "Pianzano", "Orsago", "Sacile", "Fontanafredda", "Pordenone", "Cusano", "Casarsa", "Codroipo", "Basiliano", "Udine"]
+names = ["Venezia Santa Lucia", "Venezia Porto Marghera", "Venezia Mestre", "Venezia Mestre Ospedale", "Mogliano Veneto", "Preganziol", "San Trovaso", "Treviso Centrale", "Lancenigo", "Spresiano", "Susegana", "Conegliano", "Pianzano", "Orsago", "Sacile", "Fontanafredda", "Pordenone", "Cusano", "Casarsa", "Codroipo", "Basiliano", "Udine"]
 cats = { R = 240, RV = 139, FR = 71, ITA = 34, EC = 4, ICN = 3 }
 lines = [
-  { id = "ferrovia-venezia-santa-lucia-sacile", name = "Ferrovia Venezia Santa Lucia - Sacile", stations = 12 },
+  { id = "ferrovia-venezia-santa-lucia-sacile", name = "Ferrovia Venezia Santa Lucia - Sacile", stations = 11 },
   { id = "pontebbana", ref = "62", name = "Pontebbana", stations = 8 },
 ]
 
