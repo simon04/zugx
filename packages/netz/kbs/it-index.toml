@@ -9,6 +9,7 @@ tables = [
   { nr = "albano-nettuno", name = "Albano – Nettuno", route = "Albano Laziale - Campoleone - Nettuno", nonstop = [
     "Albano Laziale",
   ] },
+  { nr = "alcamo-diramazione-castelvetrano-trapani", name = "Alcamo Diramazione – Castelvetrano – Trapani", route = "Alcamo Diramazione - Castelvetrano - Trapani" },
   { nr = "alessandria-cavallermaggiore", name = "Alessandria – Cavallermaggiore", route = "Alessandria - Nizza Monferrato - Castagnole delle Lanze - Alba - Bra - Cavallermaggiore" },
   { nr = "alessandria-ovada", name = "Alessandria – Ovada", route = "Alessandria - Ovada" },
   { nr = "alessandria-piacenza", name = "Alessandria – Piacenza", route = "Alessandria - Tortona - Pontecurone - Voghera - Piacenza", nonstop = [
@@ -35,6 +36,7 @@ tables = [
     "Genova Sampierdarena",
     "Genova Piazza Principe",
   ] },
+  { nr = "aversa-caserta", name = "Aversa – Caserta", route = "Aversa - Marcianise - Caserta" },
   { nr = "avezzano-roccasecca", name = "Avezzano – Roccasecca", route = "Avezzano - Capistrello - Roccasecca", nonstop = [
     "Avezzano",
   ] },
@@ -134,6 +136,7 @@ tables = [
     "CUZZAGO (Domo-Novara)",
     "Premosello Chiovenda",
   ] },
+  { nr = "eccellente-rosarno-via-tropea", name = "Eccellente – Rosarno (via Tropea)", route = "Pizzo - Rosarno" },
   { nr = "faentina", name = "Faentina", route = "Firenze Campo Marte - Firenze S.Maria Novella - Borgo S.Lorenzo - Faenza", nonstop = [
     "Firenze Campo Marte",
   ] },
@@ -190,10 +193,9 @@ tables = [
   { nr = "leopolda", name = "Leopolda", route = "Firenze S.Maria Novella - Firenze Rifredi - Le Piagge - Empoli - Pontedera Casciana Terme - Pisa Centrale", nonstop = [
     "Firenze S.Maria Novella",
   ] },
-  { nr = "linea-a-monte-del-vesuvio", name = "Linea a monte del Vesuvio", route = "Napoli Centrale - NA Afragola PES - Salerno - Sarno", nonstop = [
+  { nr = "linea-a-monte-del-vesuvio", name = "Linea a monte del Vesuvio", route = "Napoli Centrale - NA Afragola PES - Salerno", nonstop = [
     "Napoli Centrale",
     "NA Afragola PES",
-    "Salerno",
   ] },
   { nr = "lucca-aulla", name = "Lucca – Aulla", route = "Lucca - Piazza Al Serchio - Minucciano-Pieve-Casola - Aulla Lunigiana", nonstop = [
     "Piazza Al Serchio",
@@ -247,8 +249,11 @@ tables = [
     "Portici-Ercolano",
     "Torre Annunziata Citta'",
   ] },
-  { nr = "napoli-foggia", name = "Napoli – Foggia", route = "Aversa - Marcianise - Caserta - Maddaloni Inferiore - Benevento - Foggia" },
+  { nr = "napoli-foggia", name = "Napoli – Foggia", route = "Caserta - Maddaloni Inferiore - Benevento - Foggia", nonstop = [
+    "Caserta",
+  ] },
   { nr = "napoli-nola-baiano", name = "Napoli – Nola – Baiano", route = "Napoli Centrale - Casalnuovo(new) - Nola" },
+  { nr = "napoli-ottaviano-sarno", name = "Napoli – Ottaviano – Sarno", route = "Napoli Centrale - Sarno" },
   { nr = "novara-alessandria", name = "Novara – Alessandria", route = "Novara - Mortara - Torreberetti - Valenza - Valmadonna - Alessandria", nonstop = [
     "Valenza",
     "Valmadonna",
@@ -301,7 +306,7 @@ tables = [
     "Trabia",
     "S.Giorgio",
   ] },
-  { nr = "palermo-trapani", name = "Palermo – Trapani", route = "Palermo Centrale - Palermo Brancaccio - Palermo Guadagna - Palermo Vespri - Palermo Palazzo Reale-Orleans - Palermo Notarbartolo - Palermo De Gasperi - Palermo Francia - Palermo La Malfa - Palermo Cardillo-Zen - Palermo Tommaso Natale - Palermo Sferracavallo - Isola delle Femmine - Capaci - Carini Torre Ciachea - Carini - Piraineto - Orsa - Palermo Aeroporto - Trapani - Castelvetrano - Paceco", nonstop = [
+  { nr = "palermo-trapani", name = "Palermo – Trapani", route = "Palermo Centrale - Palermo Brancaccio - Palermo Guadagna - Palermo Vespri - Palermo Palazzo Reale-Orleans - Palermo Notarbartolo - Palermo De Gasperi - Palermo Francia - Palermo La Malfa - Palermo Cardillo-Zen - Palermo Tommaso Natale - Palermo Sferracavallo - Isola delle Femmine - Capaci - Carini Torre Ciachea - Carini - Piraineto - Orsa - Palermo Aeroporto - Alcamo Diramazione - Trapani", nonstop = [
     "Palermo Centrale",
     "Palermo Guadagna",
     "Palermo Vespri",
@@ -455,6 +460,7 @@ tables = [
   { nr = "san-candido-maribor", name = "San Candido – Maribor", route = "Lienz - Versciaco Elmo/Vierschach Helm - S.Candido", nonstop = [
     "Versciaco Elmo/Vierschach Helm",
   ] },
+  { nr = "san-giuseppe-di-cairo-savona-via-altare", name = "San Giuseppe di Cairo – Savona (via Altare)", route = "S.Giuseppe di Cairo - Savona" },
   { nr = "santhia-arona", name = "Santhià – Arona", route = "Santhia' - Rovasenda - Borgomanero - Arona" },
   { nr = "santhia-biella", name = "Santhià – Biella", route = "Santhia' - Biella S.Paolo" },
   { nr = "santo-stefano-di-magra-sarzana", name = "Santo Stefano di Magra – Sarzana", route = "S.Stefano di Magra - Sarzana" },
@@ -480,20 +486,16 @@ tables = [
     "Sulmona S.Rufina",
   ] },
   { nr = "terontola-foligno", name = "Terontola – Foligno", route = "Terontola Cortona - Perugia - Foligno" },
-  { nr = "tirrenica", name = "Tirrenica", route = "Livorno Centrale - Cecina - Campiglia Marittima - Montepescali - Grosseto - Orbetello - Montalto di Castro - Civitavecchia - Ladispoli-Cerveteri - Roma S.Pietro - Roma Ostiense - Roma Tuscolana - Roma Termini - Ponte Galeria - Muratella - Magliana - Villa Bonelli - Roma Trastevere", nonstop = [
+  { nr = "tirrenica", name = "Tirrenica", route = "Livorno Centrale - Cecina - Campiglia Marittima - Montepescali - Grosseto - Orbetello - Montalto di Castro - Civitavecchia - Ladispoli-Cerveteri - Maccarese - Roma S.Pietro - Roma Ostiense - Roma Tuscolana - Roma Termini", nonstop = [
     "Montepescali",
     "Roma Ostiense",
     "Roma Tuscolana",
-    "Ponte Galeria",
-    "Muratella",
-    "Magliana",
-    "Villa Bonelli",
   ] },
-  { nr = "tirrenica-meridionale", name = "Tirrenica Meridionale", route = "Battipaglia - Agropoli Castellabate - Sapri - Paola - Lamezia Terme Centrale - Villa S.Giovanni - Reggio di Calabria Centrale - Nicotera" },
+  { nr = "tirrenica-meridionale", name = "Tirrenica Meridionale", route = "Battipaglia - Agropoli Castellabate - Sapri - Paola - Lamezia Terme Centrale - Rosarno - Villa S.Giovanni - Reggio di Calabria Centrale" },
   { nr = "torino-ceres", name = "Torino – Ceres", route = "Torino Reb.Foss. - Torino Aeroporto di Caselle - S. Maurizio Canavese - Germagnano - Ceres", nonstop = [
     "Torino Aeroporto di Caselle",
   ] },
-  { nr = "torino-fossano-savona", name = "Torino – Fossano – Savona", route = "Torino Porta Nuova - Torino Lingotto - Moncalieri - Trofarello - Carmagnola - Cavallermaggiore - Savigliano - Fossano - Mondovi' - Ceva - S.Giuseppe di Cairo - Savona - Altare", nonstop = [
+  { nr = "torino-fossano-savona", name = "Torino – Fossano – Savona", route = "Torino Porta Nuova - Torino Lingotto - Moncalieri - Trofarello - Carmagnola - Cavallermaggiore - Savigliano - Fossano - Mondovi' - Ceva - S.Giuseppe di Cairo - Savona", nonstop = [
     "Torino Porta Nuova",
     "Torino Lingotto",
     "Moncalieri",
@@ -520,6 +522,13 @@ tables = [
   ] },
   { nr = "torre-annunziata-castellammare-di-stabia-gragnano", name = "Torre Annunziata – Castellammare di Stabia – Gragnano", route = "Torre Annunziata Centrale - Castellammare di Stabia" },
   { nr = "tortona-novi-ligure", name = "Tortona – Novi Ligure", route = "Tortona - Novi Ligure" },
+  { nr = "tracciato-originario-via-ponte-galeria", name = "Tracciato originario via Ponte Galeria", route = "Maccarese - Ponte Galeria - Muratella - Magliana - Villa Bonelli - Roma Trastevere", nonstop = [
+    "Maccarese",
+    "Ponte Galeria",
+    "Muratella",
+    "Magliana",
+    "Villa Bonelli",
+  ] },
   { nr = "trento-venezia", name = "Trento – Venezia", route = "Trento - Borgo Valsugana Est - Primolano - Bassano del Grappa - Castelfranco Veneto - Venezia Mestre - Venezia Porto Marghera - Venezia S.Lucia", nonstop = [
     "Venezia Porto Marghera",
   ] },
