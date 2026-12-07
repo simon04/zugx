@@ -309,12 +309,70 @@ export function addLocalStations(
   return n;
 }
 
+/**
+ * HAFAS stations matched by several station groups that are different stations (> 100 m apart,
+ * names not alike: Mestre Gazzera onto HAFAS's "Mestre Ospedale"): only the group whose name fits
+ * best (else the closest) keeps it; the others are unmatched (and, where the country allows,
+ * stations of their own, see addLocalStations). Returns the number unmatched.
+ */
+export function dropShared(groups: Iterable<GroupStats>, map: GtfsHafasMap): number {
+  const pos = new Map([...groups].map((g) => [g.id, g]));
+  const norm = (s = "") =>
+    s
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  const fit = (gtfs?: string, hafas?: string) => {
+    const [a, b] = [norm(gtfs), norm(hafas)];
+    // "Mestre Ospedale" in HAFAS's "Venezia Mestre Ospedale"
+    return a === b ? 2 : a && b && (a.includes(b) || b.includes(a)) ? 1 : 0;
+  };
+  const byHafas = new Map<string, string[]>();
+  for (const [gid, e] of Object.entries(map))
+    if (e?.id && !e.local && pos.has(gid)) byHafas.set(e.id, [...(byHafas.get(e.id) ?? []), gid]);
+  let n = 0;
+  const today = Temporal.Now.plainDateISO("Europe/Vienna").toString();
+  for (const gids of byHafas.values()) {
+    if (gids.length < 2) continue;
+    const ranked = gids.sort(
+      (a, b) =>
+        fit(map[b]!.gtfs, map[b]!.name) - fit(map[a]!.gtfs, map[a]!.name) ||
+        (map[a]!.d ?? 0) - (map[b]!.d ?? 0),
+    );
+    const keep = pos.get(ranked[0]!)!;
+    for (const gid of ranked.slice(1)) {
+      const g = pos.get(gid)!;
+      const apart = haversineM(keep.lat, keep.lon, g.lat, g.lon);
+      // another station: apart, and its name not the HAFAS station's (Contesse 190 m from Fiumara
+      // Gazzi in the feed, though 2.5 km in reality; Rastignano and Musiano-Pian di Macina 250 m)
+      if (apart <= 100 || fit(map[gid]!.gtfs, map[gid]!.name) > 0) continue;
+      map[gid] = { id: null, gtfs: map[gid]!.gtfs, checked: today };
+      n++;
+    }
+  }
+  return n;
+}
+const haversineM = (lat1: number, lon1: number, lat2: number, lon2: number) => {
+  const r = Math.PI / 180;
+  const h =
+    Math.sin(((lat2 - lat1) * r) / 2) ** 2 +
+    Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
+  return 2 * 6371000 * Math.asin(Math.sqrt(h));
+};
+
 async function main() {
   const total = timer();
   const groups = railGroups(openZugxDb());
   console.log(`stations: ${COUNTRY.id}: ${groups.size} rail station groups`);
   const map = await updateMap(groups.values());
+  // only where they become stations of their own (else they would be left out)
+  const ownIds = COUNTRY.localStationIds || COUNTRY.localStationPrefix;
+  const shared = ownIds ? dropShared(groups.values(), map) : 0;
+  if (shared) console.log(`stations: ${shared} stations had another's HAFAS station, unmatched`);
   const local = addLocalStations(groups.values(), map);
+  if (shared && !local) writeToml(MAP_PATH, sortKeys(map));
   if (local) {
     writeToml(MAP_PATH, sortKeys(map));
     console.log(
