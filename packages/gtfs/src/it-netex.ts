@@ -288,7 +288,8 @@ async function convert(file: string) {
         let dist = 0;
         let base = 0;
         let last = -1;
-        const shape: string[] = [];
+        /** the service links' geometry, each with its track distance and where it starts */
+        const shape: { coords: string; from: number; dist: number }[] = [];
         const rows: (string | number)[][] = [];
         pts.forEach((p, i) => {
           const t = times.get(p.id)!;
@@ -324,22 +325,36 @@ async function convert(file: string) {
           ]);
           const link = p.link ? links.get(p.link) : undefined;
           if (link && i < pts.length - 1) {
+            shape.push({ coords: link.coords, from: dist, dist: link.dist });
             dist += link.dist;
-            shape.push(link.coords);
           }
         });
         const shapeId = !isItalo && shape.length ? tripId : "";
         if (shapeId) {
-          const nums = shape.join(" ").split(/\s+/).map(Number);
+          // shape_dist_traveled on the stops' scale (the links' track distances): within a link,
+          // its points by their share of the link's length (the geometry is coarse, a few points
+          // per link, so its own length would differ)
           let seq = 0;
           let prev: [number, number] | undefined;
-          let along = 0;
-          for (let k = 0; k + 1 < nums.length; k += 2) {
-            const pt: [number, number] = [nums[k]!, nums[k + 1]!];
-            if (prev && pt[0] === prev[0] && pt[1] === prev[1]) continue;
-            if (prev) along += haversine(prev, pt);
-            shapes.push([shapeId, pt[0], pt[1], ++seq, Math.round(along)]);
-            prev = pt;
+          for (const l of shape) {
+            const nums = l.coords.split(/\s+/).map(Number);
+            const pts: [number, number][] = [];
+            for (let k = 0; k + 1 < nums.length; k += 2) pts.push([nums[k]!, nums[k + 1]!]);
+            const seg = pts.slice(1).map((pt, k) => haversine(pts[k]!, pt));
+            const len = seg.reduce((a, b) => a + b, 0) || 1;
+            let along = 0;
+            pts.forEach((pt, k) => {
+              if (k) along += seg[k - 1]!;
+              if (prev && pt[0] === prev[0] && pt[1] === prev[1]) return;
+              shapes.push([
+                shapeId,
+                pt[0],
+                pt[1],
+                ++seq,
+                Math.round(l.from + (along / len) * l.dist),
+              ]);
+              prev = pt;
+            });
           }
         }
         stopTimes.push(...rows);
