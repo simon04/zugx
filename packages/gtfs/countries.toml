@@ -393,3 +393,85 @@ fixups = [
   select p.cer || '/' || p.trip_id, ld_days.ymd, 2 from cer_part p join ld_days on ld_days.service_id = p.ld
   """,
 ]
+
+# the Baltic states: rail GTFS without train categories (Estonia: without numbers too), so
+# gtfs:hafas-numbers takes "CAT NR" from ÖBB HAFAS (matching each trip's first departure);
+# trains without a headsign get the name of their last stop (fixup)
+
+[ee]
+name = { de = "Estland", en = "Estonia", it = "Estonia", sl = "Estonija", es = "Estonia" }
+uic = "26"
+timezone = "Europe/Tallinn"
+# Elron's feed of the national public transport register (Regionaal- ja
+# Põllumajandusministeerium, peatus.ee; "free to use, no restrictions", no named licence; licence
+# check in docs/europe-rail-data.md): unzip https://eu-gtfs.remix.com/elron.zip into .cache/ee-rail
+# without the extension files node-gtfs rejects (-x route_attributes.txt calendar_attributes.txt
+# directions.txt)
+# (wipe it first: hafas-numbers rewrites trips.txt), then COUNTRY=ee vp run gtfs:hafas-numbers
+feeds = [".cache/ee-rail"]
+osm = "estonia"
+# hardly any line numbers in OSM (the lines come from the named ways: "Tartu - Tallinn")
+lineRef = '^\d{1,2}$'
+# HAFAS has Elron's lines west and south of Tallinn, not those east (Narva, Tartu, Valga): those
+# trains get a made-up number "R 31-0934" (line, first departure), and their train page comes from
+# the timetable (trainRuns)
+hafasNumbers = { fallback = "route_time" }
+trainRuns = true
+day = "2026-12-09"
+licence = { name = "open data, free use", url = "https://www.agri.ee/avaandmed", source = "Regionaal- ja Põllumajandusministeerium (peatus.ee)", page = "https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed" }
+fixups = [
+  """
+  update trips set trip_headsign = (
+    select s.stop_name from stop_times st join stops s using (stop_id)
+     where st.trip_id = trips.trip_id order by st.stop_sequence desc limit 1)
+  where coalesce(trim(trip_headsign), '') = ''
+  """,
+]
+
+[lv]
+name = { de = "Lettland", en = "Latvia", it = "Lettonia", sl = "Latvija", es = "Letonia" }
+uic = "25"
+timezone = "Europe/Riga"
+# Vivi's domestic rail GTFS, published by VSIA Autotransporta direkcija on data.gov.lv (CC0 1.0):
+# unzip https://vivi.lv/uploads/GTFS.zip into .cache/lv-rail (fresh), then
+# COUNTRY=lv vp run gtfs:hafas-numbers. The train number is the trip id ("6236-824": changes en route)
+feeds = [".cache/lv-rail"]
+osm = "latvia"
+# LDz line numbers on the OSM track ways ("17", "01")
+lineRef = '^\d{1,2}$'
+hafasNumbers = { fallback = "trip_id" }
+# the feed has no trains after 2026-12-12 yet (new timetable not published)
+day = "2026-12-09"
+licence = { name = "CC0 1.0", url = "https://creativecommons.org/publicdomain/zero/1.0/", source = "VSIA Autotransporta direkcija (data.gov.lv)", page = "https://data.gov.lv/dati/lv/dataset/iekszemes-dzelzcela-vilcienu-kustibas-saraksts-gtfs-formata" }
+fixups = [
+  """
+  update trips set trip_headsign = (
+    select s.stop_name from stop_times st join stops s using (stop_id)
+     where st.trip_id = trips.trip_id order by st.stop_sequence desc limit 1)
+  where coalesce(trim(trip_headsign), '') = '' or trip_headsign like '% - %'
+  """,
+]
+
+[lt]
+name = { de = "Litauen", en = "Lithuania", it = "Lituania", sl = "Litva", es = "Lituania" }
+uic = "24"
+timezone = "Europe/Vilnius"
+# the national GTFS of Lietuvos transporto saugos administracija (visimarsrutai.lt, dataset
+# "Viešojo transporto kelionių duomenys" on data.gov.lt, CC BY 4.0), all modes:
+# vp run gtfs:rail -- <gtfs_all.zip> .cache/lt-rail, then COUNTRY=lt vp run gtfs:hafas-numbers.
+# LTG Link's train number is the route's short name ("703"; "42/41": by direction)
+feeds = [".cache/lt-rail"]
+osm = "lithuania"
+# LTG line numbers on the OSM track ways ("1", "20")
+lineRef = '^\d{1,2}$'
+hafasNumbers = { fallback = "route_short_name" }
+day = "2026-12-09"
+licence = { name = "CC BY 4.0", url = "https://creativecommons.org/licenses/by/4.0/", source = "Lietuvos transporto saugos administracija (data.gov.lt)", page = "https://data.gov.lt/datasets/1929/" }
+fixups = [
+  """
+  update trips set trip_headsign = (
+    select s.stop_name from stop_times st join stops s using (stop_id)
+     where st.trip_id = trips.trip_id order by st.stop_sequence desc limit 1)
+  where coalesce(trim(trip_headsign), '') = ''
+  """,
+]
