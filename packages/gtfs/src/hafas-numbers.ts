@@ -83,6 +83,15 @@ const norm = (s: string) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
+/**
+ * destinations alike: the first four letters of the first word, without "h" (HAFAS transliterates:
+ * "Shilute" = Šilutė, "Riga Pass" = Rīga, "Vilnius(LT)" = Vilnius)
+ */
+const sameDest = (a: string, b: string) => {
+  const k = (s: string) => (norm(s).split(" ")[0] ?? "").replaceAll("h", "").slice(0, 4);
+  return k(a) !== "" && k(a) === k(b);
+};
+
 /** HAFAS station of a GTFS stop: the nearest, one of the country (id prefix = UIC code) first
  * (cross-border trains start abroad: Rīga, Tallinn) */
 async function hafasStation(stopId: string): Promise<string | undefined> {
@@ -151,16 +160,14 @@ for (const t of trips) {
     const [h, m] = e!.first[2].split(":").map(Number) as [number, number];
     const b = await board(station!, h >= 24 ? day.add({ days: 1 }) : day);
     const min = (h % 24) * 60 + m;
-    const dest = norm(stops.get(e!.last[1])?.stop_name ?? "").split(" ")[0];
+    const dest = stops.get(e!.last[1])?.stop_name ?? "";
     const at = (d: number) =>
       b.filter((x) => Number(x[0].slice(0, 2)) * 60 + Number(x[0].slice(3)) === min + d);
     let best: Board[number] | undefined;
-    // the same minute; else up to 5 minutes off with the same destination
+    // the same minute, else up to 5 minutes off; always with a similar destination (a lone train
+    // at that minute may be another: Tallinn 10:22 → Narva is not INT 12 Tallinn 10:22 → Vilnius)
     for (const d of [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5]) {
-      const cands = at(d);
-      best =
-        cands.find((x) => norm(x[3]).split(" ")[0] === dest) ??
-        (d === 0 && cands.length === 1 ? cands[0] : undefined);
+      best = at(d).find((x) => sameDest(x[3], dest));
       if (best) break;
     }
     if (best) {
