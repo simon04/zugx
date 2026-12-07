@@ -139,13 +139,49 @@ function diagram(text: string): WikiStation[] & { closed?: number } {
   return out;
 }
 
+/**
+ * an article's lines: its diagram, and each further section of it as a line of its own
+ * ("{{Percorso_fer_titolo|nome = Tratta Eccellente-Rosarno (via Tropea)}}" after the main line:
+ * the loop via Tropea beside it, not the main line's continuation)
+ */
+function sections(
+  title: string,
+  text: string,
+): { title: string; stations: ReturnType<typeof diagram> }[] {
+  // the diagrams ({{Diagramma_fer …}}; an article may have several: Napoli-Foggia has a small one
+  // of the Aversa-Caserta stretch before the main one), else the whole text
+  const diagrams: string[] = [];
+  for (let i = text.search(/\{\{\s*Diagramma[_ ]fer/); i >= 0;) {
+    const { end } = templateAt(text, i);
+    diagrams.push(text.slice(i, end));
+    const next = text.slice(end).search(/\{\{\s*Diagramma[_ ]fer/);
+    i = next < 0 ? -1 : end + next;
+  }
+  let main = "";
+  const out: { title: string; stations: ReturnType<typeof diagram> }[] = [];
+  for (const d of diagrams.length ? diagrams : [text]) {
+    const parts = d.split(/\{\{\s*Percorso[_ ]fer[_ ]titolo\s*\|/);
+    main += parts[0];
+    for (const part of parts.slice(1)) {
+      const nome = (/^\s*nome\s*=\s*([^}|]*)/.exec(part)?.[1] ?? "")
+        .replace(/<ref[\s\S]*$|''|\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, (_, a: string) => a ?? "")
+        .replace(/^Tratta\s+/i, "")
+        .trim();
+      if (nome) out.push({ title: `Ferrovia ${nome}`, stations: diagram(part) });
+    }
+  }
+  return [{ title, stations: diagram(main) }, ...out];
+}
+
 const articles = readdirSync(wikiDir)
   .filter((f) => f.endsWith(".mw") && !f.startsWith("Categoria:"))
-  .map((f) => ({
+  .flatMap((f) =>
     // file names on macOS are decomposed (NFD): "velocità" as "velocita" + accent
-    title: f.slice(0, -3).replace(/_/g, " ").normalize("NFC"),
-    stations: diagram(readFileSync(join(wikiDir, f), "utf8")),
-  }))
+    sections(
+      f.slice(0, -3).replace(/_/g, " ").normalize("NFC"),
+      readFileSync(join(wikiDir, f), "utf8"),
+    ),
+  )
   // closed lines (most stations closed): their open stations are other lines' junctions
   .filter((a) => a.stations.length >= 2 && a.stations.length >= (a.stations.closed ?? 0));
 console.log(`${articles.length} articles with a route diagram`);
