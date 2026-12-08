@@ -2,7 +2,7 @@
 // keeps the rail routes (route_type 2 and 100–117), their trips, stop times, shapes, services and
 // agencies, and the stops they use with their parent stations. Writes plain CSV files into a
 // directory, which db:build imports like a zip. Streams the zip twice (trips.txt comes after
-// stop_times.txt), never unpacking it.
+// stop_times.txt; three times where trips.txt precedes routes.txt), never unpacking it.
 // Run: vp run gtfs:rail -- <feed.zip> <out dir>   (Germany: … .cache/de-rail)
 import { createWriteStream, mkdirSync, rmSync, type WriteStream } from "node:fs";
 import { join, resolve } from "node:path";
@@ -93,19 +93,24 @@ async function main() {
     agencies.add(r("agency_id"));
     routeRows.push(raw);
   });
-  const tripSink = filterSink(out, "trips.txt", (r) => {
-    if (!routes.has(r("route_id"))) return false;
-    trips.add(r("trip_id"));
-    services.add(r("service_id"));
-    if (r("shape_id")) shapes.add(r("shape_id"));
-    return true;
-  });
-  // routes.txt precedes trips.txt in the DELFI zip; trips are kept only once routes are known
+  const tripSink = () =>
+    filterSink(out, "trips.txt", (r) => {
+      if (!routes.has(r("route_id"))) return false;
+      trips.add(r("trip_id"));
+      services.add(r("service_id"));
+      if (r("shape_id")) shapes.add(r("shape_id"));
+      return true;
+    });
+  // routes.txt precedes trips.txt in the DELFI zip; trips are kept only once routes are known,
+  // so where trips.txt comes first (Entur) it is read in a pass of its own
+  let routesRead = false;
+  let tripsRead = false;
   await streamZip(zip, (name) => {
-    if (name === "routes.txt") return routeSink;
-    if (name === "trips.txt") return tripSink;
+    if (name === "routes.txt") return ((routesRead = true), routeSink);
+    if (name === "trips.txt" && routesRead) return ((tripsRead = true), tripSink());
     return undefined;
   });
+  if (!tripsRead) await streamZip(zip, (name) => (name === "trips.txt" ? tripSink() : undefined));
   routeHeader = routeSink.header() ?? [];
   const rw = createWriteStream(join(out, "routes.txt"));
   rw.write(routeHeader.map(cell).join(",") + "\n");
