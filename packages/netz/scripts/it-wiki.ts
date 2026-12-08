@@ -317,6 +317,8 @@ function abbreviated(name: string): (typeof stops)[number] | undefined {
       .replace(/\p{M}/gu, "")
       .toLowerCase()
       .replace(/\b(santa|santo|san|sant)\b/g, "s")
+      // as norm() writes the stops' names ("Reggio Cal. C.le" = Reggio di Calabria Centrale)
+      .replace(/\bc\.le\b/g, "c")
       // words, each "x." an abbreviation of its own ("S.M.Novella": s., m., novella)
       .match(/[a-z0-9]+\.?/g)
       ?.filter((w) => !/^(di|de|del|della|dei|delle|d|fs)\.?$/.test(w)) ?? [];
