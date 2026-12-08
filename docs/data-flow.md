@@ -101,6 +101,17 @@ for y in 2026 2027; do COUNTRY=it TRAINS_YEAR=$y vp run route:export; done
 vp run route:build
 ```
 
+Croatia: HŽPP's GTFS (`https://www.hzpp.hr/GTFS_files.zip`, terms in `docs/licence-requests/hr-hzpp.md`) has train numbers but no categories and no shapes: `gtfs:hafas-numbers` takes the categories from HAFAS, unmatched trips keep their own number as "R" (`hafasNumbers.fallback = "trip_short_name"`). Without shapes there is no traffic density. OSM: the HŽ Infrastruktura lines are `route=railway` relations ("M202", `osmRailwayRoutes`). The sheets follow those line numbers by hand (`packages/netz/countries/hr.toml`):
+
+```sh
+rm -rf .cache/hr-rail && unzip <GTFS_files.zip> -d .cache/hr-rail
+COUNTRY=hr vp run gtfs:hafas-numbers && COUNTRY=hr vp run db:build
+COUNTRY=hr vp run vzg:extract && COUNTRY=hr vp run vzg:build && COUNTRY=hr vp run vzg:boundaries && COUNTRY=hr vp run vzg:platforms
+COUNTRY=hr vp run stations:build && COUNTRY=hr NAMES=0 vp run trains:build && COUNTRY=hr vp run departures:build
+COUNTRY=hr vp run stations:abbr && COUNTRY=hr vp run netz:build && COUNTRY=hr vp run netz:check
+COUNTRY=hr vp run route:export && vp run route:build
+```
+
 **Sheet check** (`COUNTRY=<id> vp run netz:check [sheet …]`, any country): compares every Bildfahrplan sheet with the timetable's trains on its reference day and lists, ranked by a score, runs cut where the train continues, stops between two sheet stations the sheet lacks ("off the sheet": another line, or missing stations), the route diagram's stations missing from the sheet (`lineStations`), stretches no train connects on any day, duplicate stations and runs going backwards. It keeps the scores in `.cache/netz-check-<id>.json` and shows the change against the previous run, so a fix that breaks other sheets stands out.
 
 The diagram shows the Austrian pipeline; the others are the same.
