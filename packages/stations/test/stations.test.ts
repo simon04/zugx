@@ -135,6 +135,9 @@ describe("withDiacritics", () => {
     expect(withDiacritics("Aandalsnes", ["Åndalsnes stasjon"])).toBe("Åndalsnes");
     expect(withDiacritics("Bergen(N)", ["Bergen stasjon"])).toBe("Bergen");
   });
+  it("matches names HAFAS spells out (Åkarp → Aakarp)", () => {
+    expect(nameSimilarity("Åkarp station", "Aakarp station")).toBe(1);
+  });
   it("keeps HAFAS names that differ otherwise or already have diacritics", () => {
     expect(withDiacritics("Jesenice(SLO)", ["Jesenice na Dolenjskem"])).toBe("Jesenice(SLO)");
     expect(withDiacritics("Wien Hbf", ["Wien Hauptbahnhof"])).toBe("Wien Hbf");

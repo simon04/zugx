@@ -25,8 +25,27 @@ export function normalizeName(s: string, expand = false): string {
 
 const tokens = (s: string) => normalizeName(s, true).split(" ").filter(Boolean);
 
-/** Token Dice similarity (0…1); tokens match if equal or one is a prefix (≥ 3 chars) of the other. */
+/** the Nordic and German letters spelled out as HAFAS writes them abroad ("Åkarp" → "Aakarp") */
+const spelledOut = (s: string) =>
+  s.replace(/[åÅäÄöÖøØæÆüÜ]/g, (c) => {
+    const l = { å: "aa", ä: "ae", ö: "oe", ø: "oe", æ: "ae", ü: "ue" }[c.toLowerCase()]!;
+    return c === c.toLowerCase() ? l : l[0]!.toUpperCase() + l[1];
+  });
+
+/**
+ * Token Dice similarity (0…1); tokens match if equal or one is a prefix (≥ 3 chars) of the other.
+ * Either name may spell out å, ä, ö, ø, æ, ü (HAFAS: "Aakarp station" for Åkarp): the best of both.
+ */
 export function nameSimilarity(a: string, b: string): number {
+  return Math.max(
+    dice(a, b),
+    dice(spelledOut(a), b),
+    dice(a, spelledOut(b)),
+    dice(spelledOut(a), spelledOut(b)),
+  );
+}
+
+function dice(a: string, b: string): number {
   const ta = tokens(a);
   const tb = tokens(b);
   if (!ta.length || !tb.length) return 0;
@@ -75,12 +94,16 @@ export function dhidCountry(id: string): string {
   return m?.[1] ?? "";
 }
 
-/** Strip HAFAS name suffixes we don't want to show, e.g. "Wien Hbf (Bahnsteige 3-12)" → "Wien Hbf". */
+/** Strip HAFAS name suffixes we don't want to show, e.g. "Wien Hbf (Bahnsteige 3-12)" → "Wien Hbf", "Väse station" → "Väse". */
 export function cleanHafasName(name: string): string {
-  return name
-    .replace(/\s*\((Bahnsteig|Bahnsteige|Bstg\.?|Gleis|Gleise)\s[^)]*\)\s*$/i, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    name
+      .replace(/\s*\((Bahnsteig|Bahnsteige|Bstg\.?|Gleis|Gleise)\s[^)]*\)\s*$/i, "")
+      // Sweden: "Väse station", "Kaegeröd st" (lower case: Swiss "Thörishaus Station" is a name)
+      .replace(/\s+(station|st)$/, "")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
 /**
@@ -124,8 +147,8 @@ export function stationName(e: { name?: string; gtfs: string }): string {
 export function cleanGtfsName(name: string): string {
   return (
     name
-      // Norway: "Bodø stasjon", "Oslo lufthavn stasjon"
-      .replace(/\s+(Bahnhof|Bahnhst|Haltestelle|Bf|Bhf|stasjon)$/i, "")
+      // Norway: "Bodø stasjon"; Sweden: "Åkarp station", "Enafors järnvägsstation"
+      .replace(/\s+(Bahnhof|Bahnhst|Haltestelle|Bf|Bhf|stasjon|station|järnvägsstation)$/i, "")
       .replace(/\s+/g, " ")
       .trim()
   );
