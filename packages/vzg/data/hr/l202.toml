@@ -1,0 +1,40 @@
+id = "l202"
+ref = "L202"
+name = "L202 Hum-Lug rasputnica – Gornja Stubica"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+wikidata = "Q25345307"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.635
+length = 10.635
+speeds = [[0, 10.635, 40, 40]]
+curves = [[0.1, 0.225, 660], [0.3, 0.45, 800], [1.15, 1.35, 720], [1.8, 1.925, 1900], [2.425, 2.775, 580], [3.375, 3.5, 1380], [3.775, 4, 1250], [4.475, 4.7, 880], [5.175, 5.75, 260], [6.45, 6.725, 470], [6.775, 7.1, 370], [7.75, 7.9, 1740], [10.1, 10.35, 530]]
+points = [
+  { km = 0, kind = "halt", label = "Hum Lug", pos = [46.02113, 15.92593] },
+  { km = 2.208, kind = "stop", label = "Oroslavje", pos = [46.00187, 15.92901] },
+  { km = 5.443, kind = "stop", label = "Stubičke Toplice", pos = [45.97482, 15.9416] },
+  { km = 7.634, kind = "stop", label = "Donja Stubica", pos = [45.98286, 15.9659] },
+  { km = 10.635, kind = "station", label = "Gornja Stubica", pos = [45.98327, 16.00417] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.274, kmTo = 0.299, length = 25 },
+  { kind = "bridge", kmFrom = 5.354, kmTo = 5.368, length = 14 },
+  { kind = "bridge", kmFrom = 8.564, kmTo = 8.575, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "um{wGmre`BzEqGlJuFpo@iLx_@|Dzb@tJdGQbh@sVdYyIh_@oX~b@aKxBuAjB{CnAoH[{HeUix@aEwIqJcI{BgGoGyz@qIeaEb@_HvGqX", v = 40 },
+]
+posts = [[0, 46.02091, 15.92631], [1, 46.01258, 15.93048], [2, 46.00369, 15.92967], [3, 45.99503, 15.92992], [4, 45.98659, 15.93427], [5, 45.97834, 15.93913], [6, 45.97629, 15.94804], [7, 45.98177, 15.95791], [8, 45.98338, 15.97062], [9, 45.98406, 15.98352], [10, 45.98473, 15.99643]]
+
+[[connections]]
+km = 0
+station = "Hum Lug"
+lines = [
+  { id = "r201", ref = "R201", name = "R201 Zaprešić – Zabok – Varaždin – Čakovec", km = 25.895 },
+]

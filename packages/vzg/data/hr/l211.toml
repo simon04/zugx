@@ -1,0 +1,40 @@
+id = "l211"
+ref = "L211"
+name = "L211 Ražine – Šibenik Luka"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.316
+length = 4.316
+speeds = [[0, 3.457, 50, 50], [3.457, 4.316, 30, 30]]
+curves = [[0.1, 0.225, 420], [0.325, 0.6, 450], [0.65, 0.8, 420], [1.175, 1.4, 740], [1.65, 1.75, 920], [1.8, 2.075, 370], [2.125, 2.45, 410], [2.525, 2.85, 440], [3.05, 3.4, 330], [3.525, 3.7, 1220], [4.05, 4.15, 1340]]
+points = [
+  { km = 0.179, kind = "station", label = "Šibenik", pos = [43.73015, 15.89772] },
+  { km = 1.526, kind = "halt", label = "Mandalina", pos = [43.72006, 15.90693] },
+  { km = 3.738, kind = "station", label = "Ražine", pos = [43.70541, 15.92316] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ya|iGer_`BvDkGlEkRxEeE~CqEp^oQtNoSjFcKxDcCjHcA|CyAnCuD`G{NtCqC`SaFzCaBjCuDnBsI", v = 50 },
+  { line = "_mwiGmkd`BbCwKhMs[fG}L", v = 30 },
+]
+posts = [[0, 43.73037, 15.89555], [1, 43.72399, 15.90352], [2, 43.71693, 15.91084], [3, 43.7095, 15.91667], [4, 43.70404, 15.92583]]
+
+[[connections]]
+km = 0.179
+station = "Šibenik"
+lines = [
+  { id = "m607", ref = "M607", name = "M607 Perković – Šibenik", km = 0.087 },
+]
+
+[[connections]]
+km = 3.738
+station = "Ražine"
+lines = [
+  { id = "m607", ref = "M607", name = "M607 Perković – Šibenik", km = 3.712 },
+]

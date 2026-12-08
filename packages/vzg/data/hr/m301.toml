@@ -1,0 +1,61 @@
+id = "m301"
+ref = "M301"
+name = "M301 (Magyarbóly) – Državna granica – Beli Manastir – Osijek"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+wikidata = "Q51849170"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 32.263
+length = 32.263
+speeds = [[0, 4.355, 100, 100], [4.355, 6.337, 20, 20], [6.337, 15.154, 100, 100], [15.154, 15.222, 20, 20], [15.222, 18.317, 100, 100], [18.317, 18.406, 20, 20], [18.406, 21.171, 100, 100], [21.171, 22.22, 50, 50], [22.22, 25.753, 100, 100], [25.753, 25.862, 40, 40], [25.862, 30.265, 100, 100], [30.265, 30.99, 20, 20], [30.99, 31.158, 35, 35], [31.158, 32.263, 20, 20]]
+curves = [[2.2, 2.4, 1930], [2.45, 2.95, 2130], [23.025, 23.325, 1740], [23.4, 24.025, 2130], [24.125, 24.2, 1980], [29.325, 29.425, 2850], [29.675, 29.825, 1290], [30.4, 31.075, 630]]
+points = [
+  { km = 4.802, kind = "station", label = "Beli Manastir", pos = [45.76574, 18.59618] },
+  { km = 14.86, kind = "halt", label = "Čeminac", pos = [45.6854, 18.6557] },
+  { km = 21.505, kind = "station", label = "Darda", pos = [45.63394, 18.69922] },
+  { km = 30.187, kind = "halt", label = "Osijek Dravski Most", pos = [45.55871, 18.70362] },
+  { km = 32.059, kind = "station", label = "Osijek", pos = [45.55274, 18.68348] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.58, kmTo = 1.612, length = 32 },
+  { kind = "bridge", kmFrom = 3.527, kmTo = 3.54, length = 12 },
+  { kind = "bridge", kmFrom = 4.376, kmTo = 4.394, length = 17 },
+  { kind = "bridge", kmFrom = 25.753, kmTo = 25.862, length = 109 },
+  { kind = "bridge", kmFrom = 27.487, kmTo = 27.504, length = 17 },
+  { kind = "bridge", kmFrom = 29.877, kmTo = 30.07, length = 194 },
+  { kind = "bridge", kmFrom = 30.108, kmTo = 30.157, length = 49 },
+  { kind = "bridge", kmFrom = 31.158, kmTo = 31.182, length = 24 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{|ovGmkgpBfw@{dBbUue@hHqL`JsK`I_HzeAct@", v = 100 },
+  { line = "eijvGipnpB~aBmhA", v = 20 },
+  { line = "efgvGwyppB~vLmeI", v = 100 },
+  { line = "enyuGe`{pBlBoA", v = 20 },
+  { line = "wjyuGub{pB`u@sj@z~AsqA", v = 100 },
+  { line = "yttuG}`_qBhCuB", v = 20 },
+  { line = "optuGsd_qB`dCsqB", v = 100 },
+  { line = "mkpuGgwbqBpq@kj@", v = 50 },
+  { line = "{xnuGsbdqB`l@}d@tNqG|NaDhMu@~HFnwA`J", v = 100 },
+  { line = "k{huGqleqB`ET", v = 40 },
+  { line = "iuhuG{keqBj~D`WhXxExZtM", v = 100 },
+  { line = "y`auGi~cqBtLfGlD~DbDjJ~AtK", v = 20 },
+  { line = "qe`uG_xbqBb@jL", v = 35 },
+  { line = "md`uGsjbqBbEfwA", v = 20 },
+]
+posts = [[0, 45.79806, 18.55687], [1, 45.79247, 18.56698], [2, 45.78685, 18.57705], [3, 45.7801, 18.5854], [4, 45.77214, 18.59139], [5, 45.76415, 18.59732], [6, 45.75617, 18.60325], [7, 45.74818, 18.60917], [8, 45.74019, 18.6151], [9, 45.73221, 18.62102], [10, 45.72422, 18.62694], [11, 45.71624, 18.63287], [12, 45.70825, 18.63879], [13, 45.70026, 18.64471], [14, 45.69228, 18.65064], [15, 45.68429, 18.65654], [16, 45.67643, 18.66279], [17, 45.66868, 18.66932], [18, 45.66098, 18.67596], [19, 45.65327, 18.6826], [20, 45.64557, 18.68924], [21, 45.63786, 18.69586], [22, 45.63015, 18.70248], [23, 45.62243, 18.70908], [24, 45.61385, 18.71246], [25, 45.60489, 18.71148], [26, 45.59593, 18.71037], [27, 45.58697, 18.70926], [28, 45.57801, 18.70813], [29, 45.56905, 18.70702], [30, 45.56028, 18.70447], [31, 45.55367, 18.69699], [32, 45.5528, 18.68421]]
+
+[[connections]]
+km = 32.059
+station = "Osijek"
+lines = [
+  { id = "l205", ref = "L205", name = "L205 Nova Kapela-Batrina – Pleternica – Našice", km = 48.087 },
+  { id = "l208", ref = "L208", name = "L208 Vinkovci – Gaboš – Osijek", km = 33.78 },
+  { id = "m302", ref = "M302", name = "M302 Osijek – Đakovo – Strizivojna-Vrpolje", km = 47.214 },
+  { id = "r202", ref = "R202", name = "R202 Varaždin – Koprivnica – Virovitica – Osijek – Dalj", km = 225.564 },
+]

@@ -1,0 +1,56 @@
+id = "l101"
+ref = "L101"
+name = "L101 Čakovec – Mursko Središće – Državna granica – (Lendava)"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 20.593
+length = 20.593
+speeds = [[0, 1.081, 40, 40], [1.081, 4.094, 60, 60], [4.094, 4.102, 20, 20], [4.102, 11.341, 60, 60], [11.341, 11.843, 30, 30], [11.843, 13.57, 60, 60], [13.57, 13.582, 20, 20], [13.582, 16.742, 60, 60], [16.742, 17.566, 35, 35], [17.566, 20.593, 40, 40]]
+curves = [[0.15, 0.225, 1600], [0.625, 0.725, 1460], [0.775, 0.875, 1180], [2.4, 2.95, 310], [4.7, 4.8, 2410], [5.15, 5.2, 2530], [5.375, 5.45, 2640], [8.125, 8.275, 1010], [8.625, 9.15, 900], [9.275, 9.65, 880], [11.3, 11.975, 870], [13.5, 14.2, 1940], [14.3, 15.1, 2030], [16.5, 16.75, 690], [18.05, 18.35, 1260]]
+points = [
+  { km = 0.476, kind = "station", label = "Čakovec", pos = [46.38437, 16.42052] },
+  { km = 2.406, kind = "stop", label = "Čakovec-Buzovec", pos = [46.38379, 16.44566] },
+  { km = 7.76, kind = "stop", label = "Novo Selo Rok", pos = [46.42973, 16.45649] },
+  { km = 12.924, kind = "stop", label = "Vratišinec", pos = [46.47301, 16.45364] },
+  { km = 17.095, kind = "stop", label = "Mursko Središće", pos = [46.50831, 16.44641] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.028, kmTo = 3.054, length = 25 },
+  { kind = "bridge", kmFrom = 12.417, kmTo = 12.434, length = 16 },
+  { kind = "bridge", kmFrom = 13.57, kmTo = 13.582, length = 12 },
+  { kind = "bridge", kmFrom = 17.852, kmTo = 17.982, length = 130 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mobzGs|dcB|@ss@Jib@", v = 40 },
+  { line = "cmbzGqtgcBlBkoB]{EwAcFoDsEeDkAkcAaG", v = 60 },
+  { line = "m|dzG_dlcBMA", v = 20 },
+  { line = "{|dzGadlcB{b@wBiWd@}Re@csCg`@s]p@oJgCcFeDcJqIyDeCcGeBk`BgN", v = 60 },
+  { line = "ylqzGcrncBcFCmFr@oKnF", v = 30 },
+  { line = "{grzGcincB}jAvvA", v = 60 },
+  { line = "ystzGkqkcBOR", v = 20 },
+  { line = "ittzGwpkcBiM|J{N|GyPrDkMn@eReAwoAaTaIV", v = 60 },
+  { line = "u`zzGgkkcBcl@xM", v = 35 },
+  { line = "ym{zGm|jcBo]zH}G\\w`C{H", v = 40 },
+]
+posts = [[0, 46.38471, 16.41434], [1, 46.38437, 16.42735], [2, 46.38397, 16.44038], [3, 46.38722, 16.45022], [4, 46.39618, 16.45126], [5, 46.40516, 16.45188], [6, 46.4141, 16.4528], [7, 46.42298, 16.4549], [8, 46.43186, 16.45694], [9, 46.44073, 16.45797], [10, 46.4491, 16.46199], [11, 46.45804, 16.46338], [12, 46.46656, 16.46122], [13, 46.47355, 16.45299], [14, 46.48097, 16.44572], [15, 46.48979, 16.44397], [16, 46.49864, 16.44622], [17, 46.50749, 16.4467], [18, 46.51626, 16.44378], [19, 46.52521, 16.44379], [20, 46.5342, 16.44448]]
+
+[[connections]]
+km = 0.476
+station = "Čakovec"
+lines = [
+  { id = "m501", ref = "M501", name = "M501 (Središče) – Državna granica – Čakovec – Kotoriba – Državna granica – (Murakeresztur)", km = 60.847 },
+]
+
+[[connections]]
+km = 2.406
+station = "Čakovec-Buzovec"
+lines = [
+  { id = "m501", ref = "M501", name = "M501 (Središče) – Državna granica – Čakovec – Kotoriba – Državna granica – (Murakeresztur)", km = 62.783 },
+]

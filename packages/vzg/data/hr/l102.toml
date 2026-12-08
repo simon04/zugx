@@ -1,0 +1,42 @@
+id = "l102"
+ref = "L102"
+name = "L102 Savski Marof – Kumrovec – Državna granica – (Imeno)"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+wikidata = "Q3511525"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.586
+length = 5.586
+speeds = [[0, 4.558, 80, 80], [4.558, 5.586, 55, 55]]
+curves = [[0.225, 0.825, 1040]]
+points = [
+  { km = 0.077, kind = "halt", label = "Harmica", uic = "74212", pos = [45.89149, 15.68577] },
+  { km = 1.027, kind = "halt", label = "Sutla", uic = "74201", pos = [45.88614, 15.69494] },
+  { km = 3.067, kind = "halt", label = "Laduč", pos = [45.87865, 15.719] },
+  { km = 4.847, kind = "station", label = "Savski Marof", pos = [45.87206, 15.7401] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "khbwGsov~A~OiO|GqLlCgIpvA}wG", v = 80 },
+  { line = "mr~vGup`_BxVqjA", v = 55 },
+]
+posts = [[0, 45.89206, 15.68522], [1, 45.88624, 15.69462], [2, 45.88256, 15.70641], [3, 45.8789, 15.71821], [4, 45.87523, 15.73], [5, 45.87157, 15.7418]]
+
+[[connections]]
+km = 1.027
+station = "Sutla"
+lines = [
+  { id = "m101", ref = "M101", name = "M101 (Dobova) – Državna granica – Savski Marof – Zagreb Glavni kolodvor", km = 449.94 },
+]
+
+[[connections]]
+km = 4.847
+station = "Savski Marof"
+lines = [
+  { id = "m101", ref = "M101", name = "M101 (Dobova) – Državna granica – Savski Marof – Zagreb Glavni kolodvor", km = 446.114 },
+]

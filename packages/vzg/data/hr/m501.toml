@@ -1,0 +1,59 @@
+id = "m501"
+ref = "M501"
+name = "M501 (Središče) – Državna granica – Čakovec – Kotoriba – Državna granica – (Murakeresztur)"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+wikidata = "Q15081423"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 50.824
+kmTo = 94.233
+length = 43.341
+speeds = [[50.824, 59.946, 100, 100], [59.946, 61.193, 35, 35], [61.193, 90.099, 100, 100], [90.099, 91.162, 50, 50], [91.162, 93.966, 100, 100], [93.966, 94.142, 75, 75], [94.142, 94.233, 80, 80]]
+curves = [[60.381, 60.456, 1550], [60.507, 60.582, 1750], [61.007, 61.108, 1320], [61.158, 61.258, 1440], [91.408, 91.983, 1600]]
+points = [
+  { km = 53.543, kind = "halt", label = "Macinec", pos = [46.38754, 16.3256] },
+  { km = 57.023, kind = "halt", label = "Dunjkovec", pos = [46.3861, 16.3708] },
+  { km = 60.847, kind = "station", label = "Čakovec", pos = [46.38437, 16.42052] },
+  { km = 62.783, kind = "stop", label = "Čakovec-Buzovec", pos = [46.38379, 16.44566] },
+  { km = 69.677, kind = "station", label = "Mala Subotica", pos = [46.37728, 16.53484] },
+  { km = 76.062, kind = "halt", label = "Čehovec", pos = [46.37024, 16.61716] },
+  { km = 78.238, kind = "station", label = "Donji Kraljevec", pos = [46.36783, 16.6452] },
+  { km = 84.327, kind = "halt", label = "Donji Mihaljevec", pos = [46.36109, 16.72387] },
+  { km = 90.865, kind = "station", label = "Kotoriba", pos = [46.35377, 16.80841] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 64.94, kmTo = 64.952, length = 12 },
+  { kind = "bridge", kmFrom = 67.472, kmTo = 67.482, length = 10 },
+  { kind = "bridge", kmFrom = 87.283, kmTo = 87.294, length = 11 },
+  { kind = "bridge", kmFrom = 90.083, kmTo = 90.099, length = 16 },
+  { kind = "bridge", kmFrom = 94.142, kmTo = 94.233, length = 91 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "in}yGmfzeBj@dF", v = 80 },
+  { line = "}l}yGg_zeBpAxL", v = 75 },
+  { line = "kj}yGmqyeBf^vcDn@~VgAb`@", v = 100 },
+  { line = "{k|yGqsreBmF~tA", v = 50 },
+  { line = "is|yGq}oeBseAdoXgjBvmf@kGj~F", v = 100 },
+  { line = "qmbzGg_gcBL~He@|f@mAfr@", v = 35 },
+  { line = "wpbzGazccBmVhdV", v = 100 },
+]
+posts = [[94, 46.35838, 16.84818], [93, 46.35597, 16.83562], [92, 46.35357, 16.82306], [91, 46.35361, 16.81015], [90, 46.35472, 16.79722], [89, 46.35585, 16.78429], [88, 46.35697, 16.77136], [87, 46.35809, 16.75843], [85, 46.36034, 16.73258], [86, 46.35921, 16.7455], [83, 46.36256, 16.70671], [84, 46.36147, 16.71965], [82, 46.36367, 16.69378], [81, 46.36479, 16.68086], [80, 46.36591, 16.66796], [79, 46.367, 16.65506], [78, 46.36811, 16.64216], [77, 46.36921, 16.62926], [76, 46.37031, 16.61636], [75, 46.37141, 16.60347], [74, 46.37251, 16.59057], [72, 46.37472, 16.56479], [73, 46.37361, 16.57768], [71, 46.37579, 16.55189], [70, 46.37688, 16.53899], [69, 46.37799, 16.52609], [68, 46.3791, 16.51319], [66, 46.38125, 16.48735], [67, 46.38017, 16.50027], [65, 46.38233, 16.47443], [64, 46.38328, 16.4615], [63, 46.38368, 16.44849], [62, 46.38408, 16.43549], [61, 46.38436, 16.42249], [60, 46.3849, 16.4095], [59, 46.3853, 16.3965], [58, 46.38571, 16.3835], [57, 46.38611, 16.3705], [55, 46.38693, 16.34452], [56, 46.38653, 16.35751], [54, 46.38734, 16.33154], [53, 46.38776, 16.31853], [52, 46.38818, 16.30551], [51, 46.3886, 16.29249]]
+
+[[connections]]
+km = 60.847
+station = "Čakovec"
+lines = [
+  { id = "l101", ref = "L101", name = "L101 Čakovec – Mursko Središće – Državna granica – (Lendava)", km = 0.476 },
+]
+
+[[connections]]
+km = 62.783
+station = "Čakovec-Buzovec"
+lines = [
+  { id = "l101", ref = "L101", name = "L101 Čakovec – Mursko Središće – Državna granica – (Lendava)", km = 2.406 },
+]

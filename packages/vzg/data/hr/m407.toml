@@ -1,0 +1,35 @@
+id = "m407"
+ref = "M407"
+name = "M407 Sava rasputnica – Velika Gorica"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.252
+length = 6.252
+speeds = [[0, 1.362, 100, 100], [1.362, 4.379, 70, 70], [4.379, 6.252, 100, 100]]
+curves = [[0.2, 0.475, 2290], [3.475, 4.575, 1010]]
+points = [
+  { km = 5.949, kind = "station", label = "Velika Gorica", pos = [45.70859, 16.0469] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.197, kmTo = 0.228, length = 31 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "oygvGyt|`BfWlElp@lU", v = 100 },
+  { line = "yoevG}w{`B|nBbr@nHlBnI`@|I{@hIwCtGwE", v = 70 },
+  { line = "}m`vGumz`BvGcIxbAe|A", v = 100 },
+]
+posts = [[0, 45.75656, 16.04445], [1, 45.74787, 16.04124], [2, 45.7393, 16.03733], [3, 45.73073, 16.03342], [4, 45.722, 16.0312], [5, 45.71474, 16.03843], [6, 45.70827, 16.04739]]
+
+[[connections]]
+km = 5.949
+station = "Velika Gorica"
+lines = [
+  { id = "m502-zagreb-glavni-kolodvor-velika-gorica-sisak-novska", ref = "M502-1;M502-2", name = "M502 Zagreb Glavni kolodvor – Velika Gorica – Sisak – Novska", km = 409.845 },
+]

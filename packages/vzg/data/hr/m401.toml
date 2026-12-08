@@ -1,0 +1,50 @@
+id = "m401"
+ref = "M401"
+name = "M401 Sesvete – Sava rasputnica"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+wikidata = "Q101753825"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.648
+kmTo = 10.476
+length = 11.12
+speeds = [[-0.648, 0.328, 35, 35], [0.328, 8.136, 100, 100], [8.136, 9.215, 80, 80], [9.215, 9.917, 100, 100], [9.917, 10.355, 20, 20], [10.355, 10.476, 100, 100]]
+curves = [[-0.548, -0.498, 1390], [0.427, 1.077, 1230], [2.252, 3.203, 1010], [7.782, 8.057, 1230]]
+points = [
+  { km = 0.005, kind = "station", label = "Sesvete", uic = "72402", pos = [45.82493, 16.11003] },
+  { km = 1.932, kind = "halt", label = "Sesvetska Sopnica", uic = "7872408", pos = [45.82456, 16.08579] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.603, kmTo = 0.613, length = 10 },
+  { kind = "bridge", kmFrom = 5.138, kmTo = 5.205, length = 67 },
+  { kind = "bridge", kmFrom = 6.193, kmTo = 6.227, length = 34 },
+  { kind = "bridge", kmFrom = 9.917, kmTo = 10.355, length = 437 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qxtvGi`kaBkPpiA", v = 35 },
+  { line = "}iuvGwuhaBoBfNi@jJAvPn@rLpPzdBbFdRdHdM|F|FnFjDzhFrmChInDbKfB", v = 100 },
+  { line = "u{kvGyo}`B~z@lK", v = 80 },
+  { line = "u_jvGkc}`Bbf@bG", v = 100 },
+  { line = "qxhvGg{|`BhW~C", v = 20 },
+  { line = "g`hvGgv|`BvEl@", v = 100 },
+]
+posts = [[0, 45.82479, 16.11003], [1, 45.8264, 16.09753], [2, 45.82431, 16.08498], [3, 45.81995, 16.07415], [4, 45.81175, 16.06894], [5, 45.80348, 16.0639], [6, 45.79521, 16.05885], [7, 45.78694, 16.05381], [8, 45.7786, 16.04904], [9, 45.7697, 16.04718], [10, 45.7608, 16.04533]]
+
+[[connections]]
+km = 0.005
+station = "Sesvete"
+lines = [
+  { id = "m102", ref = "M102", name = "M102 Zagreb Glavni kolodvor – Dugo Selo", km = 435.004 },
+]
+
+[[connections]]
+km = 1.932
+station = "Sesvetska Sopnica"
+lines = [
+  { id = "m102", ref = "M102", name = "M102 Zagreb Glavni kolodvor – Dugo Selo", km = 433.04 },
+]

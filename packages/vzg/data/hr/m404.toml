@@ -1,0 +1,35 @@
+id = "m404"
+ref = "M404"
+name = "M404 Zagreb Klara – Delta rasputnica"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+from = "Zagreb Klara"
+to = "Delta rasputnica"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.545
+length = 3.545
+speeds = [[0, 3.545, 60, 60]]
+curves = [[2.075, 3.375, 1070]]
+points = [
+  { km = 0.444, kind = "station", label = "Zagreb Klara", pos = [45.75575, 15.98128] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.496, kmTo = 2.511, length = 15 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "obgvGybq`BwsAruBoI|QqBfIqAtJq@lUv@~OlFxX", v = 60 },
+]
+posts = [[0, 45.75288, 15.98525], [1, 45.75929, 15.97622], [2, 45.76575, 15.96724], [3, 45.76935, 15.95593]]
+
+[[connections]]
+km = 0.444
+station = "Zagreb Klara"
+lines = [
+  { id = "m502-zagreb-glavni-kolodvor-velika-gorica-sisak-novska", ref = "M502-1;M502-2", name = "M502 Zagreb Glavni kolodvor – Velika Gorica – Sisak – Novska", km = 417.174 },
+]

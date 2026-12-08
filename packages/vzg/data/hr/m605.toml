@@ -1,0 +1,34 @@
+id = "m605"
+ref = "M605"
+name = "M605 Ogulin – Krpelj rasputnica"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.067
+length = 6.067
+speeds = [[0, 0.056, 30, 30], [0.056, 1.775, 75, 75], [1.775, 5.471, 80, 80], [5.471, 5.976, 60, 60], [5.976, 6.067, 30, 30]]
+curves = [[5.5, 5.95, 310]]
+points = [
+  { km = 0.248, kind = "station", label = "Ogulin", pos = [45.26603, 15.23156] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}ghsGcl}{A`AkB", v = 30 },
+  { line = "{ehsGoo}{A|v@{nB", v = 75 },
+  { line = "}mfsGk_a|A``@qaA|sAioD", v = 80 },
+  { line = "}wbsGgrh|AfCcGdDaD|EaAlFvA", v = 60 },
+  { line = "c`bsGw~h|AlCrB", v = 30 },
+]
+posts = [[0, 45.26735, 15.22898], [1, 45.26212, 15.23936], [2, 45.2569, 15.24977], [3, 45.25174, 15.26023], [4, 45.24667, 15.27078], [5, 45.24159, 15.28131], [6, 45.23519, 15.28814]]
+
+[[connections]]
+km = 0.248
+station = "Ogulin"
+lines = [
+  { id = "m202", ref = "M202", name = "M202 Zagreb Glavni kolodvor – Karlovac – Rijeka", km = 119.569 },
+]

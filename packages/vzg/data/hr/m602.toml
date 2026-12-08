@@ -1,0 +1,43 @@
+id = "m602"
+ref = "M602"
+name = "M602 Škrljevo – Bakar"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 12.542
+length = 12.542
+speeds = [[0, 2.549, 40, 40], [2.549, 2.558, "", ""], [2.558, 11.736, 40, 40], [11.736, 12.542, 30, 30]]
+curves = [[0.15, 0.325, 1360], [0.625, 1.1, 390], [1.175, 1.9, 310], [1.95, 2.5, 470], [2.6, 3.275, 430], [3.325, 3.6, 270], [3.65, 3.7, 1980], [3.875, 4.075, 1320], [4.15, 4.275, 690], [4.325, 5.45, 230], [5.5, 5.6, 780], [5.65, 5.925, 820], [6.1, 7.175, 410], [7.25, 7.325, 1520], [7.375, 7.45, 730], [7.5, 7.575, 890], [7.625, 7.725, 620], [7.775, 8.6, 510], [8.65, 9, 370], [9.175, 9.675, 240], [9.8, 10.05, 530], [10.1, 10.325, 320], [10.375, 10.45, 930], [10.5, 10.625, 590], [10.675, 10.725, 1670], [10.775, 10.825, 1470], [10.875, 10.95, 1060], [11, 11.075, 1160], [11.125, 11.4, 1000], [11.475, 11.6, 720], [11.65, 11.8, 720], [11.975, 12.225, 720], [12.325, 12.425, 940]]
+points = [
+  { km = 0.386, kind = "station", label = "Škrljevo", uic = "7800116", pos = [45.32455, 14.53901] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.907, kmTo = 0.934, length = 28 },
+  { kind = "bridge", kmFrom = 2.241, kmTo = 2.263, length = 22 },
+  { kind = "tunnel", kmFrom = 3.248, kmTo = 3.405, length = 157 },
+  { kind = "tunnel", kmFrom = 10.036, kmTo = 10.093, length = 57 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ezssGulwwAfHvQfN~U~DbE~Cz@fCG~LoFjCc@nEj@pDtCpBhE~@hGa@|Sv@`InDvLpG|F", v = 40 },
+  { line = "u_qsGmzswALH" },
+  { line = "g_qsGczswApEzCxDZdCg@`IsFrHw@", v = 40 },
+  { line = "_{osG__twAvG\\", tunnel = true, v = 40 },
+  { line = "grosGa~swAnE{B`MqXtIaMpFmMrBoB`Ek@pDhAxBtCrCjIbDpCdEPlEmCfB}E`G}^lHwWt@uLo@}JcCoJoCeDqEo@mEpBmMfVcL|YqFrHoDjIsEtG{CbJeHhGoEtIaC|AoQvE{Ck@sC}CaAaDWmDIiQr@yL", v = 40 },
+  { line = "ahpsG}lvwA?qC", tunnel = true, v = 40 },
+  { line = "ahpsGoqvwARcGbAmDhJaRzXc_@xCsIlCaLpEuK", v = 40 },
+  { line = "ipnsGsvywAfFuTtBwFvFgJlGiH", v = 30 },
+]
+posts = [[0, 45.32659, 14.54299], [1, 45.32008, 14.53512], [2, 45.31464, 14.53028], [3, 45.30839, 14.52476], [4, 45.30116, 14.53056], [5, 45.29457, 14.53222], [6, 45.2895, 14.54045], [7, 45.29189, 14.54928], [8, 45.29765, 14.53961], [9, 45.304, 14.53098], [10, 45.30834, 14.53745], [11, 45.30329, 14.54733], [12, 45.2984, 14.55787]]
+
+[[connections]]
+km = 0.386
+station = "Škrljevo"
+lines = [
+  { id = "m202", ref = "M202", name = "M202 Zagreb Glavni kolodvor – Karlovac – Rijeka", km = 11.952 },
+]

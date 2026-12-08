@@ -1,0 +1,51 @@
+id = "m601"
+ref = "M601"
+name = "M601 Vinkovci – Vukovar-Borovo naselje – Vukovar"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+wikidata = "Q45896467"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.368
+kmTo = 18.445
+length = 18.783
+speeds = [[-0.368, 0.853, 40, 40], [0.853, 15.521, 120, 120], [15.521, 17.381, 80, 80], [17.381, 18.445, 60, 60]]
+curves = [[-0.268, -0.193, 1500], [0.082, 0.132, 2540], [0.182, 0.232, 1850], [0.382, 0.882, 370], [2.722, 3.447, 860], [4.004, 4.439, 1160], [4.807, 5.083, 1240], [10.847, 11.205, 1050], [14.496, 14.573, 2520], [15.133, 15.209, 1930], [15.259, 15.334, 1920], [16.111, 16.586, 550], [17.336, 17.511, 590], [17.561, 17.736, 570]]
+points = [
+  { km = -0.014, kind = "station", label = "Vinkovci", pos = [45.30035, 18.80263], uic = "7800024" },
+  { km = 0.499, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 5.236, kind = "halt", label = "Nuštar", pos = [45.336, 18.84058] },
+  { km = 12.214, kind = "halt", label = "Bršadin-Lipovača", pos = [45.36754, 18.91558] },
+  { km = 15.521, kind = "station", label = "Vukovar-Borovo Naselje", pos = [45.37358, 18.95618] },
+  { km = 18.445, kind = "station", label = "Vukovar", pos = [45.36221, 18.98733] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 7.584, kmTo = 7.621, length = 37 },
+  { kind = "bridge", kmFrom = 14.188, kmTo = 14.212, length = 23 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_rnsGwovqBaAeGyHo|@_CqGmBsBeE}A", v = 40 },
+  { line = "okosGqdyqBalBo`@yGoCgEcDuFsHiDgIiPgn@qCsH}DgH{U_ZoEmHe[ux@{uCezHcGoRkBaM{i@mnFoBa]qCe|@", v = 120 },
+  { line = "i_}sGgkurBiCms@p@wNvC}Jn\\_r@", v = 80 },
+  { line = "y_|sGknyrBbBgCjE{ChBcChYyp@", v = 60 },
+]
+posts = [[0, 45.30053, 18.80274], [1, 45.30508, 18.81218], [2, 45.31416, 18.81494], [3, 45.32313, 18.81824], [4, 45.32831, 18.82897], [5, 45.33476, 18.83813], [6, 45.33989, 18.84861], [7, 45.34492, 18.85918], [8, 45.34997, 18.86973], [9, 45.35493, 18.88009], [10, 45.35989, 18.89046], [11, 45.36476, 18.9009], [12, 45.36708, 18.91298], [13, 45.36927, 18.92513], [14, 45.37146, 18.93728], [15, 45.37303, 18.9496], [16, 45.37399, 18.96227], [17, 45.37064, 18.97343], [18, 45.36459, 18.98272]]
+
+[[connections]]
+km = -0.014
+station = "Vinkovci"
+lines = [
+  { id = "m104", ref = "M104", name = "M104 Novska – Vinkovci – Tovarnik – Državna granica – (Šid)", km = 150.733 },
+  { id = "r105", ref = "R105", name = "R105 Vinkovci – Drenovci – Državna granica – (Brčko)", km = 0.355 },
+]
+
+[[connections]]
+km = 15.521
+station = "Vukovar-Borovo Naselje"
+lines = [
+  { id = "r104", ref = "R104", name = "R104 Vukovar-Borovo naselje – Dalj – Erdut – Državna granica – (Bogojevo)", km = 0.333 },
+]

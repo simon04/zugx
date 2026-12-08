@@ -1,0 +1,35 @@
+id = "m603"
+ref = "M603"
+name = "M603 Sušak-Pećine – Rijeka Brajdica"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.481
+length = 3.481
+speeds = [[0, 3.481, 35, 35]]
+curves = [[0.1, 2.65, 380], [2.975, 3.1, 2030]]
+points = [
+  { km = 2.907, kind = "station", label = "Sušak-Pećine", pos = [45.32087, 14.46381], uic = "7800107" },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.534, kmTo = 2.382, length = 1849, name = "Tunel Brajdica" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "adssGy}ewAhAiK`BgInC{Hj@wE", v = 35 },
+  { line = "yxrsG_egwAPyL[uJiB_KoB}BcD}@oDKgCh@wC~AqC~CkBtFs@hIHtG|AfHbBlCdFvAzEaA", tunnel = true, v = 35 },
+  { line = "uhssGk~fwAlD{BrBgDfLk_@tLe[", v = 35 },
+]
+posts = [[0, 45.32305, 14.45357], [1, 45.32174, 14.46567], [2, 45.32675, 14.46009], [3, 45.32046, 14.46484]]
+
+[[connections]]
+km = 2.907
+station = "Sušak-Pećine"
+lines = [
+  { id = "m202", ref = "M202", name = "M202 Zagreb Glavni kolodvor – Karlovac – Rijeka", km = 2.958 },
+]

@@ -1,0 +1,42 @@
+id = "m406"
+ref = "M406"
+name = "M406 Zagreb Borongaj – Zagreb Resnik"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 429.251
+kmTo = 433.404
+length = 4.154
+speeds = [[429.251, 431.424, 140, 140], [431.424, 433.404, 70, 70]]
+curves = [[431.379, 432.354, 400]]
+points = [
+  { km = 430.077, kind = "stop", label = "Trnava", pos = [45.81835, 16.04891], uic = "72404" },
+  { km = 431.268, kind = "stop", label = "Čulinec", pos = [45.82077, 16.06335], uic = "72403" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 431.301, kmTo = 431.313, length = 12 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mvqvGm|`aBww@ca@sC{@aDGyDz@uClB}DjGoAvEg@tEPhM", v = 70 },
+  { line = "oltvGgw`aBn[niD", v = 140 },
+]
+posts = [[433, 45.81063, 16.06813], [432, 45.81905, 16.07151], [431, 45.82016, 16.05999], [430, 45.81807, 16.04743]]
+
+[[connections]]
+km = 430.077
+station = "Trnava"
+lines = [
+  { id = "m102", ref = "M102", name = "M102 Zagreb Glavni kolodvor – Dugo Selo", km = 430.167 },
+]
+
+[[connections]]
+km = 431.268
+station = "Čulinec"
+lines = [
+  { id = "m102", ref = "M102", name = "M102 Zagreb Glavni kolodvor – Dugo Selo", km = 431.273 },
+]

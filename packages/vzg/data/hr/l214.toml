@@ -1,0 +1,42 @@
+id = "l214"
+ref = "L214"
+name = "L214 Gradec – Sveti Ivan Žabno"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+wikidata = "Q102037872"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 12.462
+length = 12.462
+speeds = [[0, 11.053, 120, 120], [11.053, 12.462, 80, 80]]
+curves = [[0.15, 0.55, 840], [1, 1.075, 2810], [1.35, 1.775, 1220], [2.6, 3.375, 760], [3.65, 3.8, 1740], [6.475, 6.55, 2380], [6.675, 7.125, 1170], [7.975, 8.6, 750], [8.85, 9.3, 1220], [11, 11.725, 510]]
+points = [
+  { km = 0.101, kind = "station", label = "Sveti Ivan Žabno", pos = [45.94494, 16.62029] },
+  { km = 3.547, kind = "halt", label = "Haganj", pos = [45.92671, 16.58651] },
+  { km = 7.313, kind = "halt", label = "Remetinec Križevački", pos = [45.92394, 16.53856] },
+  { km = 9.311, kind = "halt", label = "Lubena", pos = [45.92361, 16.51418] },
+  { km = 12.43, kind = "stop", label = "Gradec Stajalište", pos = [45.91204, 16.4841] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.46, kmTo = 1.487, length = 27 },
+  { kind = "bridge", kmFrom = 2.81, kmTo = 2.821, length = 11 },
+  { kind = "bridge", kmFrom = 9.555, kmTo = 9.642, length = 88 },
+  { kind = "bridge", kmFrom = 10.047, kmTo = 10.101, length = 54 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{slwG{kmdBxA|RzCfOpPda@pM|]|KlOvh@vf@rEpFbFdKxCdOhBhm@lMvlB|G|iBPrNShLyAzNuQ~eA{@`KAtIdAbN|Jna@jBtQlFhsC", v = 120 },
+  { line = "ufhwGg`tcB~@pIfBjG`ClEnEdEvD|A`k@fK", v = 80 },
+]
+posts = [[0, 45.9451, 16.62158], [1, 45.94104, 16.61029], [2, 45.93493, 16.60106], [3, 45.92781, 16.5933], [4, 45.92614, 16.58071], [5, 45.92443, 16.56802], [6, 45.9233, 16.5552], [7, 45.923, 16.54237], [8, 45.92613, 16.53025], [9, 45.92417, 16.51812], [10, 45.92318, 16.5053], [11, 45.92254, 16.49241], [12, 45.91609, 16.48534]]
+
+[[connections]]
+km = 0.101
+station = "Sveti Ivan Žabno"
+lines = [
+  { id = "l203", ref = "L203", name = "L203 Križevci – Bjelovar – Kloštar", km = 48.02 },
+]

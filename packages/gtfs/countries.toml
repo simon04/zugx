@@ -432,6 +432,36 @@ sheetDetourStopping = true
 day = "2026-12-15"
 licence = { name = "free reuse, source named (Reg. (EU) 2017/1926)", url = "https://www.cciss.it/nap/mmtis/public/catalog/Dataset", source = "Trenitalia, Italo (NAP CCISS)", page = "https://www.cciss.it/nap/mmtis/public/catalog/Dataset/1077621" }
 
+[hr]
+name = { de = "Kroatien", en = "Croatia", it = "Croazia", sl = "Hrvaška", es = "Croacia" }
+uic = "78"
+timezone = "Europe/Zagreb"
+# HŽ Putnički prijevoz's GTFS (https://www.hzpp.hr/GTFS_files.zip) under its terms of use (Open
+# Licence of the Republic of Croatia; confirmed in writing 2026-12-08, docs/licence-requests/
+# hr-hzpp.md): attribution with dataset and licence links, the data's date, changes marked, and
+# a "not an official HŽPP service" notice (copyright page). Unzip into .cache/hr-rail (wipe it
+# first: hafas-numbers rewrites trips.txt), then COUNTRY=hr vp run gtfs:hafas-numbers
+feeds = [".cache/hr-rail"]
+osm = "croatia"
+# HŽ Infrastruktura line numbers in OSM ("M101", "R201", "L102"), mostly on route=railway relations
+lineRef = '^[MRL]\d{3}$'
+osmRailwayRoutes = true
+# the trains have numbers but no category (and no headsign): category from ÖBB HAFAS (R, IC, EC,
+# INT), else the number as R
+hafasNumbers = { fallback = "trip_short_name" }
+trainRuns = true
+day = "2026-12-09"
+licence = { name = "Otvorena dozvola (Open Licence of the Republic of Croatia)", url = "https://narodne-novine.nn.hr/clanci/sluzbeni/2017_07_67_1577.html", source = "HŽ Putnički prijevoz d.o.o. (GTFS vozni red), modified and combined by zugx", page = "https://www.hzpp.hr/hr/vozni-red" }
+fixups = [
+  # no headsigns: the last stop's name
+  """
+  update trips set trip_headsign = (
+    select s.stop_name from stop_times st join stops s using (stop_id)
+     where st.trip_id = trips.trip_id order by st.stop_sequence desc limit 1)
+  where coalesce(trim(trip_headsign), '') = ''
+  """,
+]
+
 [ee]
 name = { de = "Estland", en = "Estonia", it = "Estonia", sl = "Estonija", es = "Estonia" }
 uic = "26"

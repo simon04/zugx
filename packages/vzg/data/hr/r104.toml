@@ -1,0 +1,52 @@
+id = "r104"
+ref = "R104"
+name = "R104 Vukovar-Borovo naselje – Dalj – Erdut – Državna granica – (Bogojevo)"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+wikidata = "Q101924176"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 28.372
+length = 28.372
+speeds = [[0, 0.806, "", ""], [0.806, 5.985, 20, 20], [5.985, 15.636, 50, 50], [15.636, 16.3, 40, 40], [16.3, 21.699, 50, 50], [21.699, 22.501, 10, 10], [22.501, 26.052, 50, 50], [26.052, 28.372, 40, 40]]
+curves = [[0.825, 1.35, 320], [11, 11.2, 1900], [14.4, 15.3, 520], [23, 23.125, 2100], [23.8, 24.675, 1000]]
+points = [
+  { km = 0.333, kind = "station", label = "Vukovar-Borovo Naselje", pos = [45.37358, 18.95618] },
+  { km = 15.874, kind = "station", label = "Dalj", pos = [45.50048, 18.96734] },
+  { km = 22.296, kind = "station", label = "Erdut", pos = [45.50734, 19.04916] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 16.863, kmTo = 16.889, length = 26 },
+  { kind = "bridge", kmFrom = 25.752, kmTo = 26.373, length = 621 },
+  { kind = "bridge", kmFrom = 26.894, kmTo = 26.912, length = 18 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "s}|sGuptrBkDa_A" },
+  { line = "_c}sGwpvrBe@cIsBwGuDyDyE}@cxAgAilDrI", v = 20 },
+  { line = "wzetG_cwrBe{GnPm_E|r@_F_@oEiBoDeD{CuFeCiLyB{`@", v = 50 },
+  { line = "gwutG}}vrBqCys@", v = 40 },
+  { line = "y{utGwrxrBgc@{lL", v = 50 },
+  { line = "a`wtGs`fsBkD}~@", v = 10 },
+  { line = "mewtGq`hsBuBkk@gAo`Ay@wJoBoI_FiKqI{KkdAqy@", v = 50 },
+  { line = "sgztGmxnsBepBm{A", v = 40 },
+]
+posts = [[0, 45.37322, 18.95195], [1, 45.37452, 18.96458], [2, 45.38304, 18.96664], [3, 45.39203, 18.96676], [4, 45.40101, 18.96622], [5, 45.41, 18.96566], [6, 45.41898, 18.96511], [7, 45.42797, 18.96456], [8, 45.43695, 18.96399], [9, 45.44594, 18.96347], [10, 45.45492, 18.96286], [11, 45.46391, 18.96235], [12, 45.47276, 18.9601], [13, 45.48159, 18.95767], [14, 45.49041, 18.95521], [15, 45.49878, 18.9565], [16, 45.5006, 18.96894], [17, 45.50166, 18.98168], [18, 45.50275, 18.99442], [19, 45.50383, 19.00716], [20, 45.5049, 19.0199], [21, 45.50598, 19.03264], [22, 45.50706, 19.04538], [23, 45.50813, 19.05812], [24, 45.50876, 19.0709], [25, 45.51515, 19.07945], [26, 45.5229, 19.08596], [27, 45.53066, 19.09245], [28, 45.53852, 19.0987]]
+
+[[connections]]
+km = 0.333
+station = "Vukovar-Borovo Naselje"
+lines = [
+  { id = "m601", ref = "M601", name = "M601 Vinkovci – Vukovar-Borovo naselje – Vukovar", km = 15.521 },
+]
+
+[[connections]]
+km = 15.874
+station = "Dalj"
+lines = [
+  { id = "r202", ref = "R202", name = "R202 Varaždin – Koprivnica – Virovitica – Osijek – Dalj", km = 248.934 },
+]

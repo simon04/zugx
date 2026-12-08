@@ -1,0 +1,46 @@
+id = "m405"
+ref = "M405"
+name = "M405 Zagreb Zapadni kolodvor – Trešnjevka rasputnica"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.237
+length = 1.237
+speeds = [[0, 1.237, 40, 40]]
+curves = [[0.175, 1.125, 510]]
+points = [
+  { km = 0.057, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 0.062, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 0.188, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 0.193, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 0.417, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 0.448, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 0.554, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 0.571, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 0.709, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 0.715, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 0.988, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 0.993, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 1.237, kind = "station", label = "Zagreb Zapadni kolodvor", uic = "74060", pos = [45.80911, 15.95423] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.337, kmTo = 0.364, length = 27 },
+  { kind = "bridge", kmFrom = 0.835, kmTo = 0.86, length = 25 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "elpvG{ml`BeL{GsDmAuFQoFhAeFlDkD~FoCrJs@xJ", v = 40 },
+]
+posts = [[0, 45.80051, 15.96142], [1, 45.80834, 15.95995]]
+
+[[connections]]
+km = 1.237
+station = "Zagreb Zapadni kolodvor"
+lines = [
+  { id = "m101", ref = "M101", name = "M101 (Dobova) – Državna granica – Savski Marof – Zagreb Glavni kolodvor", km = 426.585 },
+]

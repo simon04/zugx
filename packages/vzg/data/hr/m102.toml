@@ -1,0 +1,80 @@
+id = "m102"
+ref = "M102"
+name = "M102 Zagreb Glavni kolodvor – Dugo Selo"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+wikidata = "Q15077548"
+from = "Zagreb Glavni kolodvor"
+to = "Dugo Selo"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 424.442
+kmTo = 446.025
+length = 21.567
+speeds = [[424.442, 425.965, 50, 50], [425.965, 427.561, 40, 40], [427.561, 428.548, 60, 60], [428.548, 429.263, 80, 80], [429.263, 432.666, 140, 140], [432.666, 434.638, 120, 120], [434.638, 435.747, 35, 35], [435.747, 439.474, 140, 140], [439.474, 440.025, 100, 100], [440.025, 444.482, 140, 140], [444.482, 446.025, 20, 20]]
+curves = [[425.192, 425.367, 640], [425.467, 425.517, 2850], [425.867, 425.917, 2440], [427.942, 428.042, 1790], [433.929, 434.584, 1230], [443.083, 443.858, 2020], [445.508, 445.683, 90]]
+points = [
+  { km = 424.442, kind = "station", label = "Zagreb Glavni kolodvor", pos = [45.80445, 15.97883], uic = "7872480" },
+  { km = 428.152, kind = "stop", label = "Maksimir", pos = [45.81412, 16.02429], uic = "72405" },
+  { km = 430.167, kind = "stop", label = "Trnava", pos = [45.81835, 16.04891], uic = "72404" },
+  { km = 431.273, kind = "stop", label = "Čulinec", pos = [45.82077, 16.06335], uic = "72403" },
+  { km = 433.04, kind = "stop", label = "Sesvetska Sopnica", pos = [45.82456, 16.08579], uic = "7872408" },
+  { km = 435.004, kind = "station", label = "Sesvete", pos = [45.82493, 16.11003], uic = "72402" },
+  { km = 439.838, kind = "stop", label = "Sesvetski Kraljevec", pos = [45.81069, 16.16891] },
+  { km = 445.143, kind = "station", label = "Dugo Selo", pos = [45.80137, 16.23476] },
+  { km = 446.025, kind = "stop", label = "Dugo Selo", pos = [45.80132, 16.23481] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 425.426, kmTo = 425.438, length = 12 },
+  { kind = "bridge", kmFrom = 425.509, kmTo = 425.565, length = 56 },
+  { kind = "bridge", kmFrom = 425.965, kmTo = 427.561, length = 1596 },
+  { kind = "bridge", kmFrom = 427.737, kmTo = 427.797, length = 59 },
+  { kind = "bridge", kmFrom = 431.308, kmTo = 431.321, length = 13 },
+  { kind = "bridge", kmFrom = 434.398, kmTo = 434.408, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}dqvGszo`BsBk`AyLqt@", v = 50 },
+  { line = "kvqvGqqs`Bo_@_wB", v = 40 },
+  { line = "{vrvGqiw`BwGga@cF{h@", v = 60 },
+  { line = "wfsvGuuy`BuH}v@", v = 80 },
+  { line = "mpsvGsm{`Byk@eiG", v = 140 },
+  { line = "g}tvGywcaBaQolB@iXrBsR", v = 120 },
+  { line = "skuvGgrhaBjSusA", v = 35 },
+  { line = "gwtvG}fkaBdcAgyG", v = 140 },
+  { line = "asrvGeataBrI_k@", v = 100 },
+  { line = "mhrvGemuaBhy@cqFxA{SZoQqBy}@", v = 140 },
+  { line = "_npvGoe`bBgBat@", v = 20 },
+]
+posts = [[425, 45.80486, 15.98599], [426, 45.80738, 15.99827], [427, 45.81064, 16.0103], [428, 45.81382, 16.02236], [429, 45.81597, 16.03489], [430, 45.81811, 16.04742], [431, 45.82022, 16.05992], [432, 45.82233, 16.07244], [433, 45.82448, 16.08494], [434, 45.82651, 16.09744], [435, 45.82496, 16.10992], [436, 45.82201, 16.1221], [437, 45.81909, 16.13422], [438, 45.81616, 16.14634], [439, 45.81324, 16.15845], [440, 45.81023, 16.17093], [441, 45.80729, 16.18307], [442, 45.80433, 16.19525], [443, 45.80138, 16.20744], [444, 45.80039, 16.22013], [445, 45.80124, 16.23297], [446, 45.80134, 16.23513]]
+
+[[connections]]
+km = 424.442
+station = "Zagreb Glavni kolodvor"
+lines = [
+  { id = "m101", ref = "M101", name = "M101 (Dobova) – Državna granica – Savski Marof – Zagreb Glavni kolodvor", km = 424.478 },
+]
+
+[[connections]]
+km = 433.04
+station = "Sesvetska Sopnica"
+lines = [
+  { id = "m401", ref = "M401", name = "M401 Sesvete – Sava rasputnica", km = 1.932 },
+]
+
+[[connections]]
+km = 435.004
+station = "Sesvete"
+lines = [
+  { id = "m401", ref = "M401", name = "M401 Sesvete – Sava rasputnica", km = 0.005 },
+]
+
+[[connections]]
+km = 445.143
+station = "Dugo Selo"
+lines = [
+  { id = "m103", ref = "M103", name = "M103 Dugo Selo – Novska", km = 0 },
+]

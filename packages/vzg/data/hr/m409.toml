@@ -1,0 +1,30 @@
+id = "m409"
+ref = "M409"
+name = "M409 Zagreb Klara (Mlaka) – Zagreb Ranžirni kolodvor (Prijamna skupina) (Sisački kolosijek)"
+operator = "HŽ Infrastruktura"
+gauge = "1435"
+source = "OpenStreetMap (croatia-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.091
+length = 1.091
+speeds = [[0, 1.091, 20, 20]]
+curves = [[0.2, 0.975, 300]]
+points = [
+  { km = 0.534, kind = "station", label = "Zagreb Klara", pos = [45.75575, 15.98128] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wxfvGkpq`BcMrP{DlA{DQkEoCwCkGq@_GAeM", v = 20 },
+]
+posts = [[0, 45.75132, 15.98742], [1, 45.75751, 15.98873]]
+
+[[connections]]
+km = 0.534
+station = "Zagreb Klara"
+lines = [
+  { id = "m502-zagreb-glavni-kolodvor-velika-gorica-sisak-novska", ref = "M502-1;M502-2", name = "M502 Zagreb Glavni kolodvor – Velika Gorica – Sisak – Novska", km = 417.174 },
+]
