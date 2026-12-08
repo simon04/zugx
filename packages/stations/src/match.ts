@@ -95,12 +95,13 @@ export function dhidCountry(id: string): string {
 }
 
 /** Strip HAFAS name suffixes we don't want to show, e.g. "Wien Hbf (Bahnsteige 3-12)" → "Wien Hbf", "Väse station" → "Väse". */
-export function cleanHafasName(name: string): string {
+export function cleanHafasName(name: string, id = ""): string {
   return (
     name
       .replace(/\s*\((Bahnsteig|Bahnsteige|Bstg\.?|Gleis|Gleise)\s[^)]*\)\s*$/i, "")
-      // Sweden: "Väse station", "Kaegeröd st" (lower case: Swiss "Thörishaus Station" is a name)
-      .replace(/\s+(station|st)$/, "")
+      // Sweden: "Väse station", "Aamaal Station", "Kaegeröd st" (elsewhere lower case only: Swiss
+      // "Thörishaus Station" is a name)
+      .replace(id.startsWith("74") ? /\s+(station|stn|st)$/i : /\s+(station|st)$/, "")
       .replace(/\s+/g, " ")
       .trim()
   );
@@ -124,23 +125,34 @@ export function withDiacritics(hafas: string, gtfsNames: Iterable<string>): stri
         .replace(/å/g, "aa")
         .replace(/Å/g, "Aa"),
     );
-  if (plain(hafas) !== hafas) return hafas;
-  // a country suffix HAFAS adds to foreign names: "Pozega(HR)", "Jesenice(SLO)", "Bergen(N)"
-  const base = /^(.*\S)\s*\([A-Z]{1,3}\)$/.exec(hafas)?.[1];
-  for (const g of gtfsNames) {
-    const c = cleanGtfsName(g);
-    if (c === hafas) continue;
-    for (const f of [plain, translit]) if (f(c) === hafas || (base && f(c) === base)) return c;
+  // a name without any diacritics: the whole GTFS name, where it only differs by them
+  if (plain(hafas) === hafas) {
+    // a country suffix HAFAS adds to foreign names: "Pozega(HR)", "Jesenice(SLO)", "Bergen(N)"
+    const base = /^(.*\S)\s*\([A-Z]{1,3}\)$/.exec(hafas)?.[1];
+    for (const g of gtfsNames) {
+      const c = cleanGtfsName(g);
+      if (c === hafas) continue;
+      for (const f of [plain, translit]) if (f(c) === hafas || (base && f(c) === base)) return c;
+    }
   }
-  return hafas;
+  // else word by word where HAFAS spells Nordic letters out and a GTFS name has the word ("Aange"
+  // ← "Ånge bstn", "Erikslund (Aange kn)" ← "Ånge"; ä, ö too: "Aangelholm" → "Ängelholm")
+  const spelled = (w: string) => plain(spelledOut(w));
+  // only å spelled out, ä and ö kept ("Västeraas" for Västerås)
+  const aa = (w: string) => w.replace(/å/g, "aa").replace(/Å/g, "Aa");
+  const words = new Map<string, string>();
+  for (const g of gtfsNames)
+    for (const w of g.match(/\p{L}+/gu) ?? [])
+      for (const f of [translit, spelled, aa]) if (f(w) !== plain(w)) words.set(f(w), w);
+  return hafas.replace(/\p{L}+/gu, (w) => words.get(w) ?? w);
 }
 
 /**
  * the display name of a matched station (a gtfs-hafas-map entry): the HAFAS name, with diacritics
  * and without the country suffix where the GTFS name allows (withDiacritics)
  */
-export function stationName(e: { name?: string; gtfs: string }): string {
-  return withDiacritics(cleanHafasName(e.name ?? e.gtfs), [e.gtfs]);
+export function stationName(e: { id?: string | null; name?: string; gtfs: string }): string {
+  return withDiacritics(cleanHafasName(e.name ?? e.gtfs, e.id ?? ""), [e.gtfs]);
 }
 
 /** Remove GTFS name suffixes like " Bahnhof", " stasjon" that HAFAS names don't carry. */
@@ -203,7 +215,7 @@ export function scoreCandidates(
     const dist = distanceMetres(gtfs.lat, gtfs.lon, loc.lat, loc.lon);
     const sim = Math.max(
       nameSimilarity(gtfs.name, loc.name),
-      nameSimilarity(cleanGtfsName(gtfs.name), cleanHafasName(loc.name)),
+      nameSimilarity(cleanGtfsName(gtfs.name), cleanHafasName(loc.name, loc.id)),
     );
     // HAFAS product classes are sometimes incomplete (e.g. Wien Quartier Belvedere: tram + bus only),
     // so a station of the expected country with (nearly) the same name is fine, too

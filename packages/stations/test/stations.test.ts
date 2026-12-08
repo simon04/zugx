@@ -138,6 +138,13 @@ describe("withDiacritics", () => {
   it("matches names HAFAS spells out (Åkarp → Aakarp)", () => {
     expect(nameSimilarity("Åkarp station", "Aakarp station")).toBe(1);
   });
+  it("restores spelled-out words and drops Sweden's Station suffix", () => {
+    expect(withDiacritics(cleanHafasName("Aamaal Station", "7400033"), ["Åmål"])).toBe("Åmål");
+    expect(withDiacritics("Aange", ["Ånge bstn"])).toBe("Ånge");
+    expect(withDiacritics("Erikslund (Aange kn)", ["Ånge"])).toBe("Erikslund (Ånge kn)");
+    expect(withDiacritics("Västeraas Central", ["Västerås C"])).toBe("Västerås Central");
+    expect(cleanHafasName("Thörishaus Station", "8507000")).toBe("Thörishaus Station");
+  });
   it("keeps HAFAS names that differ otherwise or already have diacritics", () => {
     expect(withDiacritics("Jesenice(SLO)", ["Jesenice na Dolenjskem"])).toBe("Jesenice(SLO)");
     expect(withDiacritics("Wien Hbf", ["Wien Hauptbahnhof"])).toBe("Wien Hbf");

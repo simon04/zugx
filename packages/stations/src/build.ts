@@ -245,7 +245,7 @@ export function buildStations(groups: Map<string, GroupStats>, map: GtfsHafasMap
   for (const [id, x] of byId) {
     const name = x.e.local
       ? cleanGtfsName(x.e.gtfs)
-      : withDiacritics(cleanHafasName(x.e.name ?? ""), x.gtfsNames);
+      : withDiacritics(cleanHafasName(x.e.name ?? "", x.e.id ?? ""), x.gtfsNames);
     // aliases: GTFS names that the client search wouldn't find via the HAFAS name anyway
     const words = new Set(normalizeName(name).split(" "));
     const alias = new Set<string>();
