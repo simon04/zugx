@@ -1,12 +1,14 @@
 # Corrections to it-index.toml where a Wikipedia route diagram or a timetable table can't be read right; applied by
 # packages/netz/scripts/it-wiki.ts. route: the line's stations by the timetable's stop names
-# (" - " between them), replacing the diagram's; its stations are the line's (lineStations).
+# (" - " between them), replacing the diagram's; its stations are the line's (lineStations). With a
+# name and a number no table has, an extra sheet.
 
 [[lines]]
 nr = "passante-ferroviario-di-palermo"
+name = "Passante ferroviario di Palermo"
 # the diagram draws the ring line (Politeama – Porto – Giachery – Fiera) as part of the line and
 # lacks Lolli and Notarbartolo; the trains run Centrale – Guadagna – Vespri – Orleans – Lolli –
-# Notarbartolo – Francia (the ring has its own sheet)
+# Notarbartolo – Francia (the ring has its own sheet); the timetable book has no table for it
 route = "Palermo Centrale - Palermo Guadagna - Palermo Vespri - Palermo Palazzo Reale-Orleans - Palermo Lolli - Palermo Notarbartolo - Palermo Francia - Palermo S.Lorenzo - Palermo La Malfa - Palermo Cardillo-Zen - Palermo Tommaso Natale - Palermo Sferracavallo - Isola delle Femmine - Capaci - Carini Torre Ciachea - Carini - Piraineto - Orsa - Palermo Aeroporto"
 
 [[lines]]
@@ -15,3 +17,17 @@ nr = "88"
 # (Vibo Valentia Pizzo, Mileto) without km after Rosarno: the sheet is the direct line, which the
 # long-distance trains take
 route = "Paola - S.Lucido Marina - Amantea - Lamezia Terme Centrale - Vibo Valentia Pizzo - Mileto - Rosarno - Gioia Tauro - Palmi - Bagnara - Favazzina - Scilla - Villa S.Giovanni Cannitello - Villa S.Giovanni - Reggio di Calabria Catona - Reggio di Calabria Gallico - Reggio di Calabria Archi - Reggio di Calabria Pentimele - Reggio di Calabria S.Caterina - Reggio di Calabria Lido - Reggio di Calabria Centrale"
+
+[[lines]]
+nr = "88-tropea"
+name = "Lamezia Terme – Tropea – Rosarno (88)"
+# table 88's loop via Tropea beside the direct line (above): a sheet of its own (regionals Lamezia –
+# Tropea – Reggio, Intercity trains via Tropea)
+route = "Lamezia Terme Centrale - Pizzo - Vibo Marina - Briatico - Zambrone - Parghelia - Tropea - S.Domenica - Ricadi - Joppolo - Nicotera - Rosarno"
+
+[[lines]]
+nr = "asti-acqui-terme"
+name = "Asti – Nizza Monferrato – Acqui Terme"
+# no table of its own in the timetable book; the route diagram's line (Asti – Genova) is mostly on
+# table 121 (Acqui Terme – Genova)
+route = "Asti - Mongardino - Vigliano d'Asti - Montegrosso - Agliano Castelnuovo Calcea - Nizza Monferrato - Bazzana - Mombaruzzo - Alice Belcolle - Acqui Terme"

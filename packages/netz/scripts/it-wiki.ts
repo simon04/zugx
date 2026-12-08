@@ -191,6 +191,8 @@ interface Line {
   /** the sheet's number and name (timetable tables), else from the title */
   nr?: string;
   name?: string;
+  /** from a timetable table (--tables), not a route diagram */
+  table?: boolean;
   stations: ReturnType<typeof diagram>;
 }
 const fromTables = (file: string): Line[] =>
@@ -204,21 +206,24 @@ const fromTables = (file: string): Line[] =>
       km,
     }));
     stations.closed = 0;
-    return { title: t.title, nr: t.nr.toLowerCase(), name: t.title, stations };
+    return { title: t.title, nr: t.nr.toLowerCase(), name: t.title, table: true, stations };
   });
-const articles: Line[] = (
-  tablesFile
-    ? fromTables(tablesFile)
-    : readdirSync(wikiDir!)
+// the tables (--tables) and/or the route diagrams (a wiki folder; with --tables only the lines
+// the tables lack, see below)
+const articles: Line[] = [
+  ...(tablesFile ? fromTables(tablesFile) : []),
+  ...(wikiDir
+    ? readdirSync(wikiDir)
         .filter((f) => f.endsWith(".mw") && !f.startsWith("Categoria:"))
         .flatMap((f) =>
           // file names on macOS are decomposed (NFD): "velocità" as "velocita" + accent
           sections(
             f.slice(0, -3).replace(/_/g, " ").normalize("NFC"),
-            readFileSync(join(wikiDir!, f), "utf8"),
+            readFileSync(join(wikiDir, f), "utf8"),
           ),
         )
-)
+    : []),
+]
   // closed lines (most stations closed): their open stations are other lines' junctions
   .filter((a) => a.stations.length >= 2 && a.stations.length >= (a.stations.closed ?? 0));
 console.log(`${articles.length} articles with a route diagram`);
@@ -234,7 +239,7 @@ try {
 } catch {
   console.warn("no OSM extract: stations by name only");
 }
-if (pbf && !tablesFile)
+if (pbf && wikiDir)
   readPbf(pbf, {
     node: (n) => {
       const t = n.tags;
@@ -354,7 +359,7 @@ const resolved = articles.map((a) => {
   // Rifredi, S.M.N., Campo di Marte, Rovezzano before Compiobbi): the line starts with the
   // longest sequence of them the trains run often up to the first station with km
   const lead = ss.findIndex((x) => (x.w.km ?? 0) > 0);
-  if (tablesFile && lead > 1) {
+  if (a.table && lead > 1) {
     const head = new Map(ss.slice(0, lead).map((x) => [x.s.stop_id, x]));
     const after = new Set(ss.slice(lead).map((x) => x.s.stop_id));
     const count = new Map<string, number>();
@@ -390,6 +395,7 @@ const resolved = articles.map((a) => {
     title: a.title,
     nr: a.nr,
     name: a.name,
+    table: a.table,
     all: a.stations.length,
     ss: ss.filter((x) => !seen.has(x.s.stop_id) && seen.add(x.s.stop_id)),
   };
@@ -482,13 +488,22 @@ const tables: {
   route: string;
   nonstop?: string[];
   stations?: string[];
+  /** from a timetable table (only for the fallback below, not written) */
+  table?: boolean;
 }[] = [];
 const skipped: string[] = [];
 // a line whose stations all lie on another, longer line (a planned high-speed line along the
 // existing one, "Venezia-Trieste (alta velocità)"): the longer one's sheet has them already
 const sets = resolved.map((r) => new Set(r.ss.map((x) => x.s.stop_id)));
+// (a table only against other tables: a route diagram doesn't replace an official table)
 const inOther = (i: number) =>
-  sets.some((o, j) => j !== i && o.size > sets[i]!.size && [...sets[i]!].every((id) => o.has(id)));
+  sets.some(
+    (o, j) =>
+      j !== i &&
+      (!resolved[i]!.table || resolved[j]!.table) &&
+      o.size > sets[i]!.size &&
+      [...sets[i]!].every((id) => o.has(id)),
+  );
 for (const [i, r] of resolved.entries()) {
   if (r.ss.length >= 2 && inOther(i)) {
     skipped.push(`${r.title} (on another line)`);
@@ -541,7 +556,7 @@ for (const [i, r] of resolved.entries()) {
     return false;
   };
   const line = served.filter(
-    (x, i) => i === 0 || i === served.length - 1 || !!tablesFile || !branchEnd(x.s.stop_id, i),
+    (x, i) => i === 0 || i === served.length - 1 || !!r.table || !branchEnd(x.s.stop_id, i),
   );
   served.splice(0, served.length, ...line);
   const share = stopShare(served.map((x) => x.s.stop_id));
@@ -622,16 +637,34 @@ for (const [i, r] of resolved.entries()) {
     ...(nonstop.length ? { nonstop } : {}),
     // all the line's stations in the timetable: trains stopping mostly elsewhere are on another
     stations: r.ss.map((x) => x.s.stop_id),
+    ...(r.table ? { table: true } : {}),
   });
 }
+// with timetable tables, a route diagram's line only where three or more, and at least half, of
+// its served stations are on no table (lines the book shows only as connections: Torino – Ceres,
+// Palermo's ring)
+if (tables.some((t) => t.table)) {
+  const covered = new Set(tables.filter((t) => t.table).flatMap((t) => t.stations ?? []));
+  for (let i = tables.length - 1; i >= 0; i--) {
+    const t = tables[i]!;
+    if (t.table) continue;
+    const served = (t.stations ?? []).filter((id) => servedOnDay.has(id));
+    const own = served.filter((id) => !covered.has(id));
+    // most of it (a main line's diagram whose few stations the tables didn't name alike stays out)
+    if (own.length < 3 || own.length < served.length / 2) tables.splice(i, 1);
+  }
+}
+for (const t of tables) delete t.table;
 // corrections where a diagram can't be read right (kbs/it-overrides.toml): the route by stop names
-const overrides = readToml<{ lines?: { nr: string; route: string }[] }>(
+const overrides = readToml<{ lines?: { nr: string; name?: string; route: string }[] }>(
   join(import.meta.dirname, "..", "kbs", "it-overrides.toml"),
   {},
 ).lines;
 const byStopName = new Map(stops.map((s) => [s.stop_name, s.stop_id]));
 for (const o of overrides ?? []) {
-  const t = tables.find((x) => x.nr === o.nr);
+  // a sheet of its own where the table has none (with a name): the loop via Tropea of table 88
+  let t = tables.find((x) => x.nr === o.nr);
+  if (!t && o.name) tables.push((t = { nr: o.nr, name: o.name, route: "" }));
   if (!t) continue;
   const names = o.route.split(" - ");
   const missing = names.filter((n) => !byStopName.has(n));
