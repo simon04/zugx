@@ -130,6 +130,11 @@ describe("withDiacritics", () => {
     expect(withDiacritics("Pozega(HR)", ["Požega"])).toBe("Požega");
     expect(withDiacritics("Jesenice(SLO)", ["Jesenice"])).toBe("Jesenice");
   });
+  it("restores Nordic letters HAFAS transliterates (ø → oe, å → aa)", () => {
+    expect(withDiacritics("Bodoe", ["Bodø stasjon"])).toBe("Bodø");
+    expect(withDiacritics("Aandalsnes", ["Åndalsnes stasjon"])).toBe("Åndalsnes");
+    expect(withDiacritics("Bergen(N)", ["Bergen stasjon"])).toBe("Bergen");
+  });
   it("keeps HAFAS names that differ otherwise or already have diacritics", () => {
     expect(withDiacritics("Jesenice(SLO)", ["Jesenice na Dolenjskem"])).toBe("Jesenice(SLO)");
     expect(withDiacritics("Wien Hbf", ["Wien Hauptbahnhof"])).toBe("Wien Hbf");

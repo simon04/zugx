@@ -85,16 +85,29 @@ export function cleanHafasName(name: string): string {
 
 /**
  * The HAFAS name with its diacritics restored from a GTFS name that only differs by them (ÖBB
- * HAFAS writes foreign names without: "Divaca" → "Divača"); else the HAFAS name.
+ * HAFAS writes foreign names without: "Divaca" → "Divača", or transliterated: "Bodoe" → "Bodø",
+ * "Aandalsnes" → "Åndalsnes"); else the HAFAS name.
  */
 export function withDiacritics(hafas: string, gtfsNames: Iterable<string>): string {
   const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  // the Nordic letters as HAFAS spells them without: ø → oe, æ → ae, å → aa
+  const translit = (s: string) =>
+    plain(
+      s
+        .replace(/ø/g, "oe")
+        .replace(/Ø/g, "Oe")
+        .replace(/æ/g, "ae")
+        .replace(/Æ/g, "Ae")
+        .replace(/å/g, "aa")
+        .replace(/Å/g, "Aa"),
+    );
   if (plain(hafas) !== hafas) return hafas;
-  // a country suffix HAFAS adds to foreign names: "Pozega(HR)", "Jesenice(SLO)"
-  const base = /^(.*\S)\s*\([A-Z]{2,3}\)$/.exec(hafas)?.[1];
+  // a country suffix HAFAS adds to foreign names: "Pozega(HR)", "Jesenice(SLO)", "Bergen(N)"
+  const base = /^(.*\S)\s*\([A-Z]{1,3}\)$/.exec(hafas)?.[1];
   for (const g of gtfsNames) {
     const c = cleanGtfsName(g);
-    if (c !== hafas && (plain(c) === hafas || (base && plain(c) === base))) return c;
+    if (c === hafas) continue;
+    for (const f of [plain, translit]) if (f(c) === hafas || (base && f(c) === base)) return c;
   }
   return hafas;
 }
@@ -107,12 +120,15 @@ export function stationName(e: { name?: string; gtfs: string }): string {
   return withDiacritics(cleanHafasName(e.name ?? e.gtfs), [e.gtfs]);
 }
 
-/** Remove GTFS name suffixes like " Bahnhof" that HAFAS names don't carry. */
+/** Remove GTFS name suffixes like " Bahnhof", " stasjon" that HAFAS names don't carry. */
 export function cleanGtfsName(name: string): string {
-  return name
-    .replace(/\s+(Bahnhof|Bahnhst|Haltestelle|Bf|Bhf)$/i, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    name
+      // Norway: "Bodø stasjon", "Oslo lufthavn stasjon"
+      .replace(/\s+(Bahnhof|Bahnhst|Haltestelle|Bf|Bhf|stasjon)$/i, "")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
 const popcount = (n: number) => {
