@@ -38,6 +38,8 @@ export const LONG_DISTANCE = new Set([
   "ITA",
   "ICN",
   "EXP",
+  // Norway: fjerntog (Vy, SJ Nord, Go-Ahead: F4 Oslo – Bergen …)
+  "F",
 ]);
 export const REGIONAL = new Set([
   ...["CJX", "REX", "R", "RB", "RE", "ER", "Os", "SB"],
@@ -51,9 +53,11 @@ export const REGIONAL = new Set([
   ...["TER", "CC"],
   // Romania: Regio Metropolitan; Italy: Regionale Veloce
   ...["RM", "RV"],
+  // Norway: Flytoget (Oslo airport express)
+  "FLY",
 ]);
-/** S-Bahn and suburban trains (Bulgaria: KPV крайградски, Spain: C Cercanías/Rodalies, Switzerland: SN night S-Bahn) */
-export const SUBURBAN = new Set(["S", "KPV", "C", "SN", "SFM", "MET"]);
+/** S-Bahn and suburban trains (Norway: L lokaltog; Bulgaria: KPV крайградски, Spain: C Cercanías/Rodalies, Switzerland: SN night S-Bahn) */
+export const SUBURBAN = new Set(["S", "KPV", "C", "SN", "SFM", "MET", "L"]);
 export const NIGHT = new Set(["NJ", "EN", "ICN", "EXP"]);
 
 /** private long-distance operators (WESTbahn, RegioJet, Leo Express): orange */
