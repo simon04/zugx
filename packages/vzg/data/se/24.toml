@@ -1,0 +1,77 @@
+id = "24"
+ref = "24"
+name = "Malmö närområde"
+operator = "Trafikverket"
+gauge = "1435"
+source = "OpenStreetMap (sweden-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 9.728
+length = 9.652
+speeds = [[0, 0.495, 80, 80], [0.495, 2.642, 100, 100], [2.642, 3.767, 120, 120], [3.767, 7.053, 160, 160], [7.053, 9.728, 200, 200]]
+curves = [[0.098, 0.394, 1080], [0.497, 1.488, 570], [1.946, 2.049, 2090], [2.176, 2.378, 690], [2.579, 2.88, 1110], [3.082, 3.489, 810], [3.616, 3.718, 1380], [5.686, 6.34, 1570], [6.516, 6.591, 2060], [6.716, 7.116, 1870], [7.414, 8.673, 1820]]
+points = [
+  { km = 0.015, kind = "stop", label = "Malmö C", pos = [55.60993, 13.00075] },
+  { km = 0.043, kind = "station", label = "Malmö central", pos = [55.60914, 13.00066] },
+  { km = 0.449, kind = "signal", label = "M 108", signal = "main", dir = -1, measured = true },
+  { km = 0.495, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 0.645, kind = "signal", label = "M 003", signal = "main", dir = 1, measured = true },
+  { km = 0.745, kind = "signal", label = "M 104", signal = "main", dir = -1, measured = true },
+  { km = 1.244, kind = "signal", label = "M 011", signal = "main", dir = 1, measured = true },
+  { km = 1.743, kind = "signal", label = "M 068", signal = "main", dir = -1, measured = true },
+  { km = 2.14, kind = "signal", label = "M 027", signal = "main", dir = 1, measured = true },
+  { km = 2.393, kind = "signal", label = "M 035", signal = "main", dir = 1, measured = true },
+  { km = 2.393, kind = "signal", label = "M 052", signal = "main", dir = -1, measured = true },
+  { km = 2.47, kind = "station", label = "Triangeln", pos = [55.59329, 13.00104] },
+  { km = 2.642, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 2.674, kind = "signal", label = "M 051", signal = "main", dir = 1, measured = true },
+  { km = 2.674, kind = "signal", label = "M 036", signal = "main", dir = -1, measured = true },
+  { km = 2.93, kind = "signal", label = "M 028", signal = "main", dir = -1, measured = true },
+  { km = 3.386, kind = "signal", label = "M 063", signal = "main", dir = 1, measured = true },
+  { km = 3.948, kind = "signal", label = "M 012", signal = "main", dir = -1, measured = true },
+  { km = 4.519, kind = "signal", label = "M 079", signal = "main", dir = 1, measured = true },
+  { km = 5.072, kind = "signal", label = "M 004", signal = "main", dir = -1, measured = true },
+  { km = 5.522, kind = "signal", label = "M 907", signal = "main", dir = 1, measured = true },
+  { km = 5.522, kind = "signal", label = "M 996", signal = "main", dir = -1, measured = true },
+  { km = 6.19, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+  { km = 6.234, kind = "signal", label = "M 978", signal = "main,minor", dir = -1, measured = true },
+  { km = 6.421, kind = "signal", label = "M 927", signal = "main", dir = 1, measured = true },
+  { km = 6.421, kind = "signal", label = "M 968", signal = "main", dir = -1, measured = true },
+  { km = 6.456, kind = "station", label = "Hyllie", pos = [55.56275, 12.97587] },
+  { km = 6.608, kind = "signal", label = "M 937", signal = "main", dir = 1, measured = true },
+  { km = 6.727, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 6.839, kind = "signal", label = "M 958", signal = "main", dir = -1, measured = true },
+  { km = 7.419, kind = "signal", label = "M 957", signal = "main", dir = 1, measured = true },
+  { km = 7.522, kind = "signal", label = "M 948", signal = "main", dir = -1, measured = true },
+  { km = 8.853, kind = "signal", label = "M 967", signal = "combined", dir = 1, measured = true },
+  { km = 8.964, kind = "signal", label = "M 938", signal = "main", dir = -1, measured = true },
+  { km = 9.728, kind = "signal", label = "M 959", signal = "combined", dir = 1, measured = true },
+  { km = 617.829, kind = "signal", label = "M 187", signal = "main", dir = 1, measured = true },
+  { km = 617.829, kind = "signal", label = "M 118", signal = "main", dir = -1, measured = true },
+  { km = 618.02, kind = "signal", label = "M 197", signal = "main", dir = 1, measured = true },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 5.721, length = 5660, name = "Malmö närområde / Citytunneln" },
+  { kind = "tunnel", kmFrom = 6.34, kmTo = 6.523, length = 182 },
+  { kind = "bridge", kmFrom = 7.02, kmTo = 7.053, length = 34 },
+  { kind = "bridge", kmFrom = 7.584, kmTo = 7.699, length = 113 },
+  { kind = "bridge", kmFrom = 7.74, kmTo = 7.784, length = 43 },
+  { kind = "tunnel", kmFrom = 9.141, kmTo = 9.424, length = 283 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "iilrIegjnApDzXxEbQ", tunnel = true, v = 80 },
+  { line = "}|krIe{hnAvDbJdI|JnKbCdFm@jI{EvVmf@bKiOfRkK", tunnel = true, v = 100 },
+  { line = "ywhrImljnApImBhWG|GdC`OjM", tunnel = true, v = 120 },
+  { line = "}{frIq}inAj{A``B", tunnel = true, v = 160 },
+  { line = "q_drIo|fnAhKxOnKhX", v = 160 },
+  { line = "wfcrIkrenA~DtM", tunnel = true, v = 160 },
+  { line = "w`crIucenApGjXjD~S", v = 160 },
+  { line = "yrbrIiucnA~Dx`@zAfUf@xRE`Vu@pTiBpTyL`w@", v = 200 },
+  { line = "u{brIeo}mAqEpX", tunnel = true, v = 200 },
+  { line = "gbcrIsu|mAaFlZ", v = 200 },
+]
+posts = [[0, 55.60997, 13.00099], [1, 55.60423, 12.98972], [2, 55.59683, 12.99724], [3, 55.58864, 13.00249], [4, 55.58047, 12.99759], [5, 55.57291, 12.98963], [6, 55.56548, 12.98123], [7, 55.56047, 12.9682], [8, 55.55866, 12.9528], [9, 55.56119, 12.93775]]

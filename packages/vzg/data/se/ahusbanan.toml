@@ -1,0 +1,36 @@
+id = "ahusbanan"
+name = "Åhusbanan"
+operator = "Trafikverket"
+gauge = "1435"
+source = "OpenStreetMap (sweden-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 29.87
+kmTo = 47.132
+length = 17.225
+speeds = [[29.87, 47.132, 40, 40]]
+curves = [[29.969, 30.094, 1020], [30.394, 30.619, 940], [30.719, 30.795, 2340], [30.995, 31.095, 1670], [31.396, 31.772, 840], [31.822, 32.299, 2280], [32.7, 32.775, 2030], [32.825, 33.176, 550], [33.653, 34.356, 700], [34.933, 35.233, 790], [36.914, 37.316, 1000], [37.868, 38.371, 610], [38.798, 38.923, 2130], [39.878, 40.054, 1990], [42.837, 42.887, 2830], [46.164, 47.032, 760]]
+points = [
+  { km = 29.87, kind = "station", label = "Kristianstad C", pos = [56.03172, 14.1513] },
+  { km = 30.942, kind = "halt", label = "Kristianstads södra", pos = [56.02278, 14.16158] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 30.706, kmTo = 30.723, length = 17 },
+  { kind = "bridge", kmFrom = 31.463, kmTo = 31.551, length = 88 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ahjtIgyhvA?|Gy@bLiA`KqBnJiGnOcC~CyDfC}sIvxBw`Apd@", v = 40 },
+  { line = "uxwtIqravA}@X", tunnel = true, v = 40 },
+  { line = "szwtIwqavA}X`JiDbC}DhFaDzHgSbt@eD`QmArM{S|oDsBfLiThx@kCrR_@lLTjNtJr~@^nMiI~eA{Gfe@aD~NiCrG}Ux\\gSh_@yWdVqFzH", v = 40 },
+]
+posts = [[47, 55.92729, 14.30227], [46, 55.93344, 14.29214], [45, 55.94225, 14.28899], [44, 55.95105, 14.28586], [43, 55.95986, 14.28273], [42, 55.96867, 14.27961], [41, 55.97747, 14.27648], [40, 55.98624, 14.27332], [39, 55.99474, 14.26835], [38, 56.00307, 14.26307], [37, 56.00779, 14.24956], [36, 56.00965, 14.2339], [35, 56.01175, 14.21834], [34, 56.01611, 14.20449], [33, 56.01401, 14.18905], [32, 56.0164, 14.17363], [31, 56.02238, 14.16218], [30, 56.02974, 14.1532]]
+
+[[connections]]
+km = 29.87
+station = "Kristianstad C"
+lines = [
+  { id = "skanebanan", name = "Skånebanan", km = -29.645 },
+]

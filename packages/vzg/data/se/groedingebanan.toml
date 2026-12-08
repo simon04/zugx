@@ -1,0 +1,89 @@
+id = "groedingebanan"
+name = "Grödingebanan"
+operator = "Trafikverket"
+gauge = "1435"
+source = "OpenStreetMap (sweden-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 16.484
+kmTo = 35.544
+length = 19.006
+speeds = [[16.484, 18.991, 230, 230], [18.991, 35.544, 250, 250]]
+curves = [[16.709, 16.931, 2560], [17.104, 17.18, 1940], [17.486, 17.664, 1190], [17.817, 18.119, 1850], [18.744, 18.895, 1470], [18.971, 19.948, 1810], [20.846, 21.603, 2220], [21.999, 22.075, 2700], [22.226, 22.301, 2850], [22.477, 22.527, 2240], [22.703, 22.754, 2340], [23.306, 23.356, 2820], [25.442, 25.543, 1830], [26.589, 26.815, 2220], [26.915, 27.492, 1950], [27.568, 27.717, 1590], [27.792, 27.966, 2030], [28.066, 28.267, 1710], [31.46, 32.406, 2080], [33.06, 33.915, 2020], [35.113, 35.439, 2210]]
+points = [
+  { km = 16.484, kind = "station", label = "Flemingsberg", pos = [59.2186, 17.94659] },
+  { km = 16.781, kind = "signal", label = "Flb 43", signal = "combined", dir = 1, measured = true },
+  { km = 16.894, kind = "signal", label = "Flb 94", signal = "combined", dir = -1, measured = true },
+  { km = 17.96, kind = "signal", label = "Bjn 21", signal = "combined", dir = 1, measured = true },
+  { km = 18.06, kind = "signal", label = "Bjn N72", signal = "combined", dir = -1, measured = true },
+  { km = 18.685, kind = "signal", label = "Bjn 54", signal = "combined", dir = -1, measured = true },
+  { km = 19.83, kind = "signal", label = "Bjn N41", signal = "combined", dir = 1, measured = true },
+  { km = 19.95, kind = "signal", label = "Bjn 52", signal = "combined", dir = -1, measured = true },
+  { km = 21.76, kind = "signal", label = "Bjn N3", signal = "combined", dir = 1, measured = true },
+  { km = 21.876, kind = "signal", label = "Msj N10", signal = "combined", dir = -1, measured = true },
+  { km = 23.691, kind = "signal", label = "Bjn N5", signal = "combined", dir = 1, measured = true },
+  { km = 23.791, kind = "signal", label = "Msj N8", signal = "combined", dir = -1, measured = true },
+  { km = 25.515, kind = "signal", label = "Bjn N7", signal = "combined", dir = 1, measured = true },
+  { km = 25.7, kind = "signal", label = "Msj N6", signal = "combined", dir = -1, measured = true },
+  { km = 27.301, kind = "signal", label = "Bjn N9", signal = "distant", dir = 1, measured = true },
+  { km = 27.451, kind = "signal", label = "Bjn N9", signal = "combined", dir = 1, measured = true },
+  { km = 27.551, kind = "signal", label = "Msj N4", signal = "combined", dir = -1, measured = true },
+  { km = 27.701, kind = "signal", label = "Msj N4", signal = "distant", dir = -1, measured = true },
+  { km = 29.312, kind = "signal", label = "Msj 21", signal = "combined", dir = 1, measured = true },
+  { km = 29.412, kind = "signal", label = "Msj N72", signal = "combined", dir = -1, measured = true },
+  { km = 30.088, kind = "signal", label = "Msj 23", signal = "combined", dir = 1, measured = true },
+  { km = 30.63, kind = "signal", label = "Msj 54", signal = "combined", dir = -1, measured = true },
+  { km = 31.31, kind = "signal", label = "Msj N41", signal = "combined", dir = 1, measured = true },
+  { km = 31.41, kind = "signal", label = "Msj 52", signal = "combined", dir = -1, measured = true },
+  { km = 33.14, kind = "signal", label = "Msj N3", signal = "combined", dir = 1, measured = true },
+  { km = 33.317, kind = "signal", label = "Söö N6", signal = "combined", dir = -1, measured = true },
+  { km = 35.066, kind = "signal", label = "Msj N5", signal = "combined", dir = 1, measured = true },
+  { km = 35.183, kind = "signal", label = "Söö N4", signal = "combined", dir = -1, measured = true },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 17.15, kmTo = 17.546, length = 388 },
+  { kind = "tunnel", kmFrom = 17.607, kmTo = 17.852, length = 240 },
+  { kind = "tunnel", kmFrom = 18.198, kmTo = 18.78, length = 580 },
+  { kind = "tunnel", kmFrom = 18.834, kmTo = 18.991, length = 156 },
+  { kind = "bridge", kmFrom = 20.149, kmTo = 20.191, length = 42 },
+  { kind = "tunnel", kmFrom = 23.702, kmTo = 25.491, length = 1778 },
+  { kind = "bridge", kmFrom = 26.466, kmTo = 26.686, length = 220 },
+  { kind = "tunnel", kmFrom = 26.831, kmTo = 28.129, length = 1296 },
+  { kind = "bridge", kmFrom = 28.28, kmTo = 28.387, length = 107 },
+  { kind = "tunnel", kmFrom = 28.418, kmTo = 28.543, length = 125 },
+  { kind = "tunnel", kmFrom = 28.986, kmTo = 29.903, length = 907 },
+  { kind = "bridge", kmFrom = 33.415, kmTo = 33.479, length = 64 },
+  { kind = "bridge", kmFrom = 33.941, kmTo = 34.028, length = 87 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "c~lhJg_plBbLbSdNl[", v = 230 },
+  { line = "yalhJunnlBzO|Y", tunnel = true, v = 230 },
+  { line = "}pkhJwsmlBzAnB", v = 230 },
+  { line = "ankhJgpmlBbKpJ", tunnel = true, v = 230 },
+  { line = "}akhJudmlBnQfJ", v = 230 },
+  { line = "mojhJmyllBv^tM", tunnel = true, v = 230 },
+  { line = "uoihJwjllBzAv@", v = 230 },
+  { line = "ylihJ_illBbGhE", tunnel = true, v = 230 },
+  { line = "udihJubllBdMlNlLbTdKp[n[`tAhHrUlMxXd`@fj@rSja@`Qhf@jP~p@", v = 250 },
+  { line = "kochJcu`lBlt@xcD", tunnel = true, v = 250 },
+  { line = "}yahJip{kBvNvf@", v = 250 },
+  { line = "ejahJqhzkBr@`C", tunnel = true, v = 250 },
+  { line = "qhahJodzkB~Tvq@nFrS", v = 250 },
+  { line = "ak`hJc}wkB~EnW|Efd@lBvh@A~^", tunnel = true, v = 250 },
+  { line = "wy_hJsuskBiAf^", v = 250 },
+  { line = "a|_hJkvrkBg@nL", tunnel = true, v = 250 },
+  { line = "i}_hJ{hrkBqCpn@", v = 250 },
+  { line = "{a`hJiypkBsHr`B", tunnel = true, v = 250 },
+  { line = "ok`hJuwmkBmOnhDqEdg@yDvUsFtUo]dhAkFlXyDx[oCdd@gItkBm@xVCxU", v = 250 },
+]
+posts = [[17, 59.21419, 17.9397], [18, 59.20691, 17.93025], [19, 59.19827, 17.92564], [20, 59.1916, 17.91419], [21, 59.18662, 17.89961], [22, 59.17963, 17.88881], [23, 59.17297, 17.87725], [24, 59.1679, 17.86281], [25, 59.16312, 17.84802], [26, 59.15796, 17.83374], [27, 59.15252, 17.81987], [28, 59.15049, 17.803], [29, 59.15184, 17.78572], [30, 59.15352, 17.7687], [31, 59.15518, 17.75148], [32, 59.15756, 17.73463], [33, 59.16297, 17.72073], [34, 59.16669, 17.7051], [35, 59.16836, 17.68779]]
+
+[[connections]]
+km = 16.484
+station = "Flemingsberg"
+lines = [
+  { id = "vaestra-stambanan", name = "Västra stambanan", km = 16.356 },
+]

@@ -1,0 +1,34 @@
+id = "513"
+ref = "513"
+name = "Torneå–Haparanda-banan"
+operator = "Väylävirasto"
+gauge = "1435;1524"
+source = "OpenStreetMap (sweden-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 887
+kmTo = 888
+length = 1.001
+speeds = [[887, 887.008, 30, 30], [887.008, 888, 40, 40]]
+curves = [[887.525, 887.6, 2160], [887.775, 887.899, 890]]
+points = [
+  { km = 85.783, kind = "station", label = "Haparanda", pos = [65.82813, 24.13089], measured = true },
+  { km = 887.008, kind = "signal", label = "E151;T151", signal = "distant,main,shunting,station_distant", dir = -1 },
+  { km = 887.009, kind = "signal", label = "SET152", signal = "shunting", dir = -1 },
+  { km = 887.491, kind = "signal", label = "SEO152", signal = "shunting", dir = 1 },
+  { km = 887.492, kind = "signal", label = "P151;O151", signal = "distant,main,shunting,station_distant", dir = 1 },
+  { km = 887.862, kind = "signal", label = "T131", signal = "shunting", dir = -1 },
+  { km = 887.936, kind = "signal", label = "O131", signal = "shunting", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 887.03, kmTo = 887.439, length = 409 },
+  { kind = "bridge", kmFrom = 887.612, kmTo = 887.635, length = 23 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "q_xpKawlrC@`@", v = 30 },
+  { line = "o_xpK_vlrCf@njAM|b@_AfW", v = 40 },
+]
+posts = [[887, 65.82793, 24.15489], [888, 65.82811, 24.13301]]

@@ -1,0 +1,38 @@
+id = "berga-oskarshamn"
+name = "Berga-Oskarshamn"
+operator = "Trafikverket"
+gauge = "1435"
+source = "OpenStreetMap (sweden-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 120.141
+kmTo = 147.57
+length = 27.347
+speeds = [[120.141, 120.475, "", ""], [120.475, 143.552, 100, 100], [143.552, 144.474, 90, 90], [144.474, 145.02, 75, 75], [145.02, 146.823, 95, 95], [146.823, 147.57, 75, 75]]
+curves = [[121.558, 121.909, 860], [122.461, 122.737, 1300], [123.464, 123.966, 850], [124.818, 125.144, 1290], [125.671, 125.972, 960], [126.624, 126.975, 1090], [127.875, 128.126, 960], [128.553, 128.855, 1630], [129.031, 129.232, 1160], [129.834, 130.311, 840], [130.837, 131.013, 1630], [131.64, 131.815, 1810], [132.317, 132.567, 850], [133.32, 133.847, 850], [133.947, 134.223, 1080], [136.956, 137.106, 1820], [137.257, 137.458, 1380], [137.708, 137.784, 2540], [138.386, 138.762, 1250], [138.887, 139.063, 1680], [139.339, 139.565, 1130], [140.443, 140.719, 1490], [141.722, 141.898, 1930], [143.202, 143.528, 930], [143.578, 143.854, 740], [143.93, 144.181, 740], [144.482, 144.809, 430], [144.859, 145.261, 610], [145.362, 145.814, 1450], [145.99, 146.166, 2120], [146.317, 146.418, 1950], [146.821, 147.172, 390]]
+points = [
+  { km = 120.157, kind = "signal", label = "Bg 32", signal = "main", dir = -1, measured = true },
+  { km = 120.192, kind = "station", label = "Berga", pos = [57.21652, 16.03297] },
+  { km = 120.295, kind = "signal", label = "Bg 31", signal = "main", dir = 1, measured = true },
+  { km = 120.705, kind = "signal", label = "Bg 41", signal = "main", dir = 1, measured = true },
+  { km = 120.705, kind = "signal", label = "Bg 22", signal = "main", dir = -1, measured = true },
+  { km = 121.705, kind = "signal", label = "Bg 22", signal = "distant", dir = -1, measured = true },
+  { km = 144.48, kind = "signal", label = "Oh AY", signal = "distant", dir = 1, measured = true },
+  { km = 145.565, kind = "signal", label = "Oh AY", signal = "main", dir = 1, measured = true },
+  { km = 146.886, kind = "signal", label = "Oh A", signal = "distant", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 147.536, kmTo = 147.57, length = 34 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "waf|Iahz`BmAs`@" },
+  { line = "edf|Iui{`BwGc_Cf@ePnIiiAv@{wAc@wUwCiU{[e|AoIouAyXcxAmAeOoHwbB@iQhBcq@`A}PtDk^n@uNnCm`AYuUsAuNeN{{@kLcqAaNa_Ai@_MmBarA}@oNmD_RkJaXwCuMmz@orFyDmZ}Bm\\}@of@mDicAIgT|Aoe@x@kr@lNa`BdAoVbC}qBiDarCJcNdAoO", v = 100 },
+  { line = "wal|IcybcB`AoRi@gc@tC_e@", v = 90 },
+  { line = "i|k|I{vecB^uHOiIkGm_@", v = 75 },
+  { line = "edl|IikgcB_@uKd@w[Y{O}OozB", v = 95 },
+  { line = "wul|IcamcB{AgMgCqGoSkReCw@", v = 75 },
+]
+posts = [[121, 57.21748, 16.04647], [122, 57.21773, 16.06284], [123, 57.2162, 16.07904], [124, 57.21733, 16.09514], [125, 57.22174, 16.10956], [126, 57.22402, 16.12546], [127, 57.22788, 16.1403], [128, 57.22939, 16.15668], [129, 57.22786, 16.17288], [130, 57.2266, 16.18922], [131, 57.22982, 16.20459], [132, 57.23263, 16.22029], [133, 57.23464, 16.23623], [134, 57.23764, 16.25122], [135, 57.24161, 16.26604], [136, 57.24532, 16.28113], [137, 57.24887, 16.29635], [138, 57.25037, 16.31263], [139, 57.25049, 16.32905], [140, 57.24893, 16.34526], [141, 57.24719, 16.36143], [142, 57.2468, 16.37796], [143, 57.24742, 16.3945], [144, 57.24707, 16.41085], [145, 57.2475, 16.4266], [146, 57.24862, 16.44283], [147, 57.25097, 16.45869]]

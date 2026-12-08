@@ -1,0 +1,30 @@
+id = "98"
+ref = "98"
+name = "Öresundsbanan"
+operator = "Øresundsbro Konsoriet"
+gauge = "1435"
+source = "OpenStreetMap (sweden-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 24
+kmTo = 28
+length = 3.981
+speeds = [[24, 28, 200, 200]]
+curves = []
+points = [
+  { km = 24.7, kind = "signal", label = "Phm N6", signal = "combined", dir = 1, measured = true },
+  { km = 24.702, kind = "signal", label = "M N5", signal = "combined", dir = -1, measured = true },
+  { km = 26.924, kind = "signal", label = "Phm N8", signal = "main", dir = 1, measured = true },
+  { km = 26.925, kind = "signal", label = "M N3", signal = "combined", dir = -1, measured = true },
+  { km = 27.998, kind = "signal", label = "M 904", signal = "distant", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 24, kmTo = 28, length = 3981 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "oafrIuwemAva@_|CnIws@fLaoAvIwtA", v = 200 },
+]
+posts = [[24, 55.578, 12.81419], [25, 55.57473, 12.82893], [26, 55.57154, 12.84371], [27, 55.56889, 12.85883], [28, 55.56692, 12.87428]]

@@ -1,0 +1,32 @@
+id = "holmsundsbanan"
+name = "Holmsundsbanan"
+operator = "Trafikverket"
+gauge = "1435"
+source = "OpenStreetMap (sweden-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 892.996
+kmTo = 903.909
+length = 10.835
+speeds = [[892.996, 903.416, 70, 70], [903.416, 903.909, 40, 40]]
+curves = [[895.035, 895.435, 1080], [895.61, 896.036, 1400], [896.161, 896.387, 960], [896.437, 896.612, 930], [897.088, 897.74, 1020], [898.617, 899.043, 1030], [901.595, 902.107, 670], [902.507, 902.808, 770], [903.259, 903.409, 2580]]
+points = [
+  { km = 893.169, kind = "signal", label = "Gim 262", signal = "main", dir = -1, measured = true },
+  { km = 894.126, kind = "signal", label = "Gim 261", signal = "main", dir = 1, measured = true },
+  { km = 894.536, kind = "signal", label = "Gim L11", signal = "main", dir = 1, measured = true },
+  { km = 894.651, kind = "signal", label = "Gim 252", signal = "combined", dir = -1, measured = true },
+  { km = 895.651, kind = "signal", label = "Gim 252", signal = "distant", dir = -1, measured = true },
+  { km = 900.708, kind = "signal", label = "Hod 1/1", signal = "distant", dir = 1, measured = true },
+  { km = 901.718, kind = "signal", label = "Hod L2", signal = "main", dir = -1, measured = true },
+  { km = 901.718, kind = "signal", label = "Hod 1/1", signal = "main", dir = 1, measured = true },
+  { km = 901.931, kind = "signal", label = "Hod 1/6", signal = "main", dir = -1, measured = true },
+  { km = 903.261, kind = "signal", label = "Hod 1/4", signal = "main", dir = -1, measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "q|ycKaei{B}Tce@", v = 40 },
+  { line = "orzcKekj{BoVsm@iEaJ{D}Ew^{O{GFiEpByjCbgDuIrU{a@xcBiEbLcIhMaGdFe]zP}N`BiQpK}HpBsRd@uJzCymBtiB", v = 70 },
+]
+posts = [[903, 63.71408, 20.38003], [902, 63.72221, 20.3875], [901, 63.73036, 20.37995], [900, 63.73828, 20.37046], [899, 63.74619, 20.36094], [898, 63.75215, 20.34594], [897, 63.75909, 20.33405], [896, 63.76782, 20.32967], [895, 63.7762, 20.32676], [894, 63.78445, 20.31879], [893, 63.79269, 20.31074]]

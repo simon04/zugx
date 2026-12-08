@@ -1,0 +1,56 @@
+id = "bergslagsbanan-hoerkensparet"
+name = "Bergslagsbanan - Hörkenspåret"
+operator = "Trafikverket"
+gauge = "1435"
+source = "OpenStreetMap (sweden-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 86.228
+kmTo = 105.282
+length = 18.948
+speeds = [[86.228, 88.862, 120, 120], [88.862, 89.304, 105, 105], [89.304, 91.999, 115, 115], [91.999, 93.036, 100, 100], [93.036, 95.704, 120, 120], [95.704, 96.586, 115, 115], [96.586, 98.587, 140, 140], [98.587, 99.546, 120, 120], [99.546, 103.473, 140, 140], [103.473, 104.87, 105, 105], [104.87, 105.282, 90, 90]]
+curves = [[86.576, 87.003, 700], [87.605, 88.195, 630], [88.276, 89.507, 880], [90.283, 91.059, 750], [91.135, 91.436, 640], [91.586, 91.887, 1010], [92.011, 92.762, 460], [92.812, 93.039, 820], [93.19, 94.015, 900], [95.093, 95.472, 720], [95.548, 95.672, 1400], [95.721, 96.218, 560], [96.268, 96.543, 820], [97.344, 97.669, 1860], [98.071, 98.457, 960], [98.586, 99.047, 640], [99.12, 99.461, 640], [99.851, 99.9, 2310], [100.223, 100.548, 1270], [100.623, 100.773, 1270], [100.873, 101.406, 880], [101.83, 102.257, 940], [102.704, 103.253, 1900], [103.478, 103.927, 650], [104.257, 104.91, 630], [104.96, 105.158, 810]]
+points = [
+  { km = 86.464, kind = "signal", label = "Gg 22", signal = "combined", dir = -1, measured = true },
+  { km = 86.464, kind = "signal", label = "Gg L41", signal = "main", dir = 1, measured = true },
+  { km = 87.588, kind = "signal", label = "Gg F22", signal = "distant", dir = -1, measured = true },
+  { km = 91.95, kind = "signal", label = "Gg", signal = "distant", dir = 1, measured = true },
+  { km = 92.983, kind = "signal", label = "Stl L4", signal = "main", dir = -1, measured = true },
+  { km = 92.983, kind = "signal", label = "Gg L3", signal = "main", dir = 1, measured = true },
+  { km = 93.75, kind = "signal", signal = "crossing_distant", dir = 1, measured = true },
+  { km = 94.031, kind = "signal", label = "Stl FL4", signal = "distant", dir = -1, measured = true },
+  { km = 94.607, kind = "signal", signal = "crossing", measured = true },
+  { km = 95.584, kind = "signal", signal = "crossing_distant", dir = -1, measured = true },
+  { km = 101.338, kind = "signal", signal = "crossing_distant", dir = 1, measured = true },
+  { km = 101.724, kind = "signal", signal = "crossing", measured = true },
+  { km = 102.055, kind = "signal", signal = "crossing_distant", dir = -1, measured = true },
+  { km = 103.627, kind = "signal", label = "Stl F21", signal = "distant", dir = 1, measured = true },
+  { km = 104.476, kind = "signal", signal = "crossing_distant", dir = 1, measured = true },
+  { km = 104.826, kind = "signal", label = "Stl L42", signal = "main", dir = -1, measured = true },
+  { km = 104.826, kind = "signal", label = "Stl 21", signal = "combined", dir = 1, measured = true },
+  { km = 105.185, kind = "signal", signal = "crossing", dir = 1, measured = true },
+  { km = 105.231, kind = "signal", signal = "crossing", dir = -1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 89.29, kmTo = 89.304, length = 14 },
+  { kind = "bridge", kmFrom = 91.407, kmTo = 91.431, length = 24 },
+  { kind = "bridge", kmFrom = 100.148, kmTo = 100.179, length = 31 },
+  { kind = "bridge", kmFrom = 105.133, kmTo = 105.183, length = 51 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yhylJc|dzAwIlKaGnM", v = 90 },
+  { line = "s{ylJeadzAiH|IsHnCqHu@_[qLcFEkJhE", v = 105 },
+  { line = "sf|lJ{zczAoOfKeMrEud@~BaIhB}HtFcYr[eFhDuF`Bmd@LyZ{H_RuC", v = 140 },
+  { line = "g|bmJcbbzAgHsAgEeC_N}SqDkDgEcBaFY", v = 120 },
+  { line = "smdmJegczA{IEcHyA}a@uYws@_U", v = 140 },
+  { line = "iygmJ{zdzAeJaFaJcLyDoCmHy@cHxB", v = 115 },
+  { line = "}gimJqqezA{Q~FsF|E{s@rsAuJxL{FfDiIrAyFWsLuD", v = 120 },
+  { line = "sjmmJw~azAmFiAcORsGaEyDeHaB{FqAqIq@sL", v = 100 },
+  { line = "ywnmJwoczA}@{\\pA{g@vAuM~FmVxAgJpAsQJoQyA}WuOmsA}C{P", v = 115 },
+  { line = "c_omJgllzAsBgHaD{FmCeCyEeB", v = 105 },
+  { line = "asomJwdmzAwG_@iHhAwFtCuKhJoDvAcGToF_Boc@_^oFiGeFuMoKyg@", v = 120 },
+]
+posts = [[105, 59.93847, 14.93701], [104, 59.94666, 14.93462], [103, 59.95532, 14.93169], [102, 59.96423, 14.92996], [101, 59.97241, 14.92298], [100, 59.98133, 14.92415], [99, 59.98999, 14.92923], [98, 59.99837, 14.933], [97, 60.00699, 14.93784], [96, 60.01541, 14.94358], [95, 60.02377, 14.93845], [94, 60.03077, 14.9272], [93, 60.0393, 14.92489], [92, 60.04621, 14.93258], [91, 60.04453, 14.94957], [90, 60.04489, 14.96665], [89, 60.04945, 14.98151], [88, 60.05743, 14.97889], [87, 60.06587, 14.98409]]

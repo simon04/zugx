@@ -1,0 +1,31 @@
+id = "1"
+ref = "1"
+gauge = "1435"
+source = "OpenStreetMap (sweden-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 160.278
+kmTo = 161.076
+length = 0.798
+speeds = [[160.278, 161.076, "", ""]]
+curves = []
+points = [
+  { km = 160.278, kind = "signal", label = "Avky 33", signal = "main", dir = -1, measured = true },
+  { km = 160.641, kind = "stop", label = "Avesta Krylbo", pos = [60.12921, 16.2166] },
+  { km = 160.676, kind = "signal", label = "Avky 56", signal = "main", dir = 1, measured = true },
+  { km = 161.076, kind = "signal", label = "Avky 64", signal = "main", dir = 1, measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yj~mJyr~aBkj@bV" },
+]
+posts = [[161, 60.13233, 16.2149]]
+
+[[connections]]
+km = 160.641
+station = "Avesta Krylbo"
+lines = [
+  { id = "dalabanan", name = "Dalabanan", km = 125.392 },
+]

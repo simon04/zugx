@@ -1,0 +1,75 @@
+id = "lommabanan"
+name = "Lommabanan"
+operator = "Trafikverket"
+gauge = "1435"
+source = "OpenStreetMap (sweden-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 275.631
+kmTo = 293.793
+length = 18.142
+speeds = [[275.631, 275.974, 90, 90], [275.974, 278.359, 130, 130], [278.359, 282.359, 150, 150], [282.359, 282.578, 120, 120], [282.578, 292.56, 140, 140], [292.56, 292.607, 110, 110], [292.607, 293.156, 140, 140], [293.156, 293.793, 110, 110]]
+curves = [[276.197, 276.594, 780], [277.341, 277.49, 2760], [277.988, 278.387, 1040], [279.262, 279.462, 2180], [279.835, 280.17, 2290], [282.329, 282.604, 970], [287.338, 287.765, 1090], [289.119, 289.242, 1850], [289.611, 289.832, 1760], [293.242, 293.693, 970]]
+points = [
+  { km = 276.028, kind = "signal", label = "Kg 24", signal = "combined", dir = -1, measured = true },
+  { km = 276.028, kind = "signal", label = "Kg 73", signal = "main", dir = 1, measured = true },
+  { km = 277.276, kind = "signal", label = "Kg 24", signal = "distant", dir = -1, measured = true },
+  { km = 277.479, kind = "station", label = "Furulund", pos = [55.77521, 13.0973] },
+  { km = 278.783, kind = "signal", label = "Sie 21", signal = "distant", dir = 1, measured = true },
+  { km = 279.865, kind = "signal", label = "Sie 21", signal = "main", dir = 1, measured = true },
+  { km = 279.991, kind = "signal", label = "Sie 42(L2)", signal = "main", dir = -1, measured = true },
+  { km = 280.521, kind = "signal", label = "Sie 32", signal = "main", dir = -1, measured = true },
+  { km = 280.721, kind = "signal", label = "Sie 24", signal = "main", dir = -1, measured = true },
+  { km = 281.282, kind = "signal", label = "Sie 23", signal = "main", dir = 1, measured = true },
+  { km = 281.482, kind = "signal", label = "Sie 31", signal = "main", dir = 1, measured = true },
+  { km = 281.932, kind = "signal", label = "Sie 41", signal = "main", dir = 1, measured = true },
+  { km = 282.058, kind = "signal", label = "Sie 22", signal = "main", dir = -1, measured = true },
+  { km = 283.015, kind = "signal", label = "Fl 42", signal = "main", dir = -1, measured = true },
+  { km = 283.015, kind = "signal", label = "Fl 21", signal = "main", dir = 1, measured = true },
+  { km = 283.424, kind = "signal", label = "Fl 32", signal = "main", dir = -1, measured = true },
+  { km = 283.524, kind = "signal", label = "Fl 24", signal = "main", dir = -1, measured = true },
+  { km = 283.824, kind = "signal", label = "Fl 23", signal = "main", dir = 1, measured = true },
+  { km = 283.924, kind = "signal", label = "Fl 31", signal = "main", dir = 1, measured = true },
+  { km = 284.575, kind = "signal", label = "Fl 22", signal = "main", dir = -1, measured = true },
+  { km = 284.575, kind = "signal", label = "Fl 41", signal = "main", dir = 1, measured = true },
+  { km = 285.575, kind = "signal", label = "Fl 22", signal = "distant", dir = -1, measured = true },
+  { km = 287.764, kind = "signal", label = "Lma 21", signal = "distant", dir = 1, measured = true },
+  { km = 288.763, kind = "signal", label = "Lma 21", signal = "main", dir = 1, measured = true },
+  { km = 288.889, kind = "signal", label = "Lma 42", signal = "main", dir = -1, measured = true },
+  { km = 289.332, kind = "station", label = "Lomma", pos = [55.67393, 13.07494] },
+  { km = 289.818, kind = "signal", label = "Lma 41", signal = "main", dir = 1, measured = true },
+  { km = 289.923, kind = "signal", label = "Lma 22", signal = "main", dir = -1, measured = true },
+  { km = 290.874, kind = "signal", label = "Lma 22", signal = "distant", dir = -1, measured = true },
+  { km = 292.299, kind = "signal", label = "M 609:2", signal = "distant", dir = 1, measured = true },
+  { km = 293.3, kind = "signal", label = "M 609", signal = "combined", dir = 1, measured = true },
+  { km = 293.399, kind = "signal", label = "M 680", signal = "main", dir = -1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 275.919, kmTo = 275.974, length = 55 },
+  { kind = "bridge", kmFrom = 276.093, kmTo = 276.111, length = 18 },
+  { kind = "bridge", kmFrom = 277.015, kmTo = 277.03, length = 15 },
+  { kind = "bridge", kmFrom = 278.04, kmTo = 278.064, length = 24 },
+  { kind = "bridge", kmFrom = 278.332, kmTo = 278.359, length = 27 },
+  { kind = "bridge", kmFrom = 283.327, kmTo = 283.338, length = 11 },
+  { kind = "bridge", kmFrom = 284.971, kmTo = 284.985, length = 15 },
+  { kind = "bridge", kmFrom = 286.614, kmTo = 286.637, length = 23 },
+  { kind = "bridge", kmFrom = 288.269, kmTo = 288.287, length = 18 },
+  { kind = "bridge", kmFrom = 289.23, kmTo = 289.25, length = 20 },
+  { kind = "bridge", kmFrom = 290.444, kmTo = 290.463, length = 19 },
+  { kind = "bridge", kmFrom = 292.351, kmTo = 292.433, length = 82 },
+  { kind = "bridge", kmFrom = 293.09, kmTo = 293.105, length = 16 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "o`qrI}lwnAmEaGwFoEiGgCoImA", v = 110 },
+  { line = "oarrIebxnAy]oD", v = 140 },
+  { line = "i`srIugxnAsAO", v = 110 },
+  { line = "}bsrIehxnAqlAaL}kA|B}Jc@sZ{EohAed@aMeB{sFfy@gZnH", v = 140 },
+  { line = "uldsI}}wnA{Dh@iEU", v = 120 },
+  { line = "{xdsIi}wnAiuBe]aOcE_^oSio@am@", v = 150 },
+  { line = "qnksIed{nAeKiO{Mg]cJeRge@ku@sIaIwRqF", v = 130 },
+  { line = "kynsI}m_oA}QmE", v = 90 },
+]
+posts = [[293, 55.64085, 13.07212], [292, 55.64982, 13.07374], [291, 55.6588, 13.07494], [290, 55.66782, 13.07439], [289, 55.67691, 13.07604], [288, 55.68527, 13.08032], [287, 55.6941, 13.08116], [286, 55.70298, 13.07901], [285, 55.71188, 13.07686], [284, 55.72076, 13.07471], [283, 55.72968, 13.07253], [282, 55.73853, 13.0719], [281, 55.74745, 13.07417], [280, 55.7562, 13.0766], [279, 55.76447, 13.08268], [278, 55.77202, 13.09119], [277, 55.77853, 13.10222], [276, 55.78639, 13.10951]]
