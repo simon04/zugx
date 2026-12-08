@@ -38,8 +38,9 @@ export const LONG_DISTANCE = new Set([
   "ITA",
   "ICN",
   "EXP",
-  // Norway: fjerntog (Vy, SJ Nord, Go-Ahead: F4 Oslo – Bergen …)
+  // Norway: fjerntog (Vy, SJ Nord, Go-Ahead: F4 Oslo – Bergen …); Sweden: high-speed (SJ, MTR)
   "F",
+  "X",
 ]);
 export const REGIONAL = new Set([
   ...["CJX", "REX", "R", "RB", "RE", "ER", "Os", "SB"],
@@ -53,8 +54,9 @@ export const REGIONAL = new Set([
   ...["TER", "CC"],
   // Romania: Regio Metropolitan; Italy: Regionale Veloce
   ...["RM", "RV"],
-  // Norway: Flytoget (Oslo airport express)
+  // Norway: Flytoget, Sweden: Arlanda Express (airport express trains)
   "FLY",
+  "AEX",
 ]);
 /** S-Bahn and suburban trains (Norway: L lokaltog; Bulgaria: KPV крайградски, Spain: C Cercanías/Rodalies, Switzerland: SN night S-Bahn) */
 export const SUBURBAN = new Set(["S", "KPV", "C", "SN", "SFM", "MET", "L"]);

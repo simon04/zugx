@@ -16,6 +16,7 @@ export const CATEGORY_ORDER = [
   "FA",
   "FB",
   "EC",
+  "X",
   "IC",
   "F",
   "PE",
@@ -40,6 +41,7 @@ export const CATEGORY_ORDER = [
   "MEX",
   "FEX",
   "FLY",
+  "AEX",
   "RE",
   "RV",
   "TER",
@@ -81,8 +83,9 @@ export const LONG_DISTANCE_CATEGORIES: readonly string[] = [
   "PE",
   // Romania: InterRegio night trains
   "IRN",
-  // Norway: fjerntog (F4 Oslo – Bergen, F6 Dovrebanen …)
+  // Norway: fjerntog (F4 Oslo – Bergen, F6 Dovrebanen …); Sweden: high-speed (SJ Snabbtåg, MTR)
   "F",
+  "X",
   // Italy: Frecciargento, Frecciabianca, Italo, InterCity Notte, Espresso
   "FA",
   "FB",
