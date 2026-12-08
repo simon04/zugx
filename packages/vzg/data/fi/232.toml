@@ -1,0 +1,38 @@
+id = "232"
+ref = "232"
+name = "Kymintehtaan rata"
+operator = "Väylävirasto"
+gauge = "1524"
+source = "OpenStreetMap (finland-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 193
+kmTo = 202.32
+length = 9.383
+speeds = [[193, 193.453, 50, 50], [193.453, 193.613, 10, 10], [193.613, 200.16, 50, 50], [200.16, 200.486, 35, 35], [200.486, 202.32, "", ""]]
+curves = [[193.1, 193.426, 820], [193.901, 194.832, 390], [195.032, 195.484, 970], [196.042, 196.333, 1300], [196.82, 197.064, 840], [197.138, 197.741, 650], [197.841, 198.056, 1520], [198.246, 198.627, 620], [199.008, 199.158, 1420], [199.308, 199.432, 1730], [199.756, 200.278, 790], [200.972, 201.248, 690], [201.298, 201.8, 290], [202.105, 202.208, 1590]]
+points = [
+  { km = 197.291, kind = "signal", label = "EoC", signal = "distant", dir = 1 },
+  { km = 198.417, kind = "signal", label = "C²", signal = "main,station_distant", dir = 1 },
+  { km = 200.486, kind = "signal", signal = "catenary_mast,snowplow", dir = 1 },
+  { km = 200.505, kind = "signal", signal = "catenary_mast,electricity", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 196.515, kmTo = 196.722, length = 213 },
+  { kind = "bridge", kmFrom = 200.349, kmTo = 200.36, length = 11 },
+  { kind = "bridge", kmFrom = 200.486, kmTo = 200.6, length = 115 },
+  { kind = "bridge", kmFrom = 200.636, kmTo = 200.679, length = 43 },
+  { kind = "bridge", kmFrom = 201.164, kmTo = 201.194, length = 30 },
+  { kind = "bridge", kmFrom = 201.288, kmTo = 201.299, length = 12 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "goprJkjwaD{GyNoFiV", v = 50 },
+  { line = "s_qrJoqxaDgCgO", v = 10 },
+  { line = "{cqrJwayaDgH{a@cEuOkEiG{FmBuDh@qDpCqOf_@uG~IyLvGgZfLaJdAq]iBcGsAsQaL{ESaG|A}SfQ_R~IsIrKeDlJcPtp@eHja@oM~j@yFnN_ExE", v = 50 },
+  { line = "wpzrJw|raDwPjI", v = 35 },
+  { line = "ob{rJkrraDo]nOwE`@_LiA{BdAaCfDoBvGu@tG{Bph@c@tV" },
+]
+posts = [[193, 60.87428, 26.66678], [194, 60.87927, 26.68188], [195, 60.88587, 26.68144], [196, 60.89401, 26.67472], [197, 60.90292, 26.67513], [198, 60.91141, 26.67379], [199, 60.91946, 26.66097], [200, 60.92449, 26.64567], [201, 60.93306, 26.63998], [202, 60.93915, 26.63125]]

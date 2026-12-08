@@ -1,0 +1,41 @@
+id = "223"
+ref = "223"
+operator = "Väylävirasto"
+gauge = "1524"
+source = "OpenStreetMap (finland-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 242.768
+kmTo = 247
+length = 4.188
+speeds = [[242.768, 244.318, 50, 50], [244.318, 247, 30, 30]]
+curves = [[242.85, 243.282, 470], [243.68, 244.048, 660], [244.098, 244.574, 590], [244.974, 245.299, 880], [245.799, 245.899, 1140], [245.949, 246.879, 520]]
+points = [
+  { km = 243.858, kind = "signal", label = "P651;O651", signal = "distant,main,shunting", dir = 1 },
+  { km = 243.869, kind = "signal", label = "EoE651", signal = "distant", dir = -1 },
+  { km = 244.111, kind = "signal", label = "T635", signal = "shunting", dir = -1 },
+  { km = 244.305, kind = "signal", label = "O635", signal = "shunting", dir = 1 },
+  { km = 244.41, kind = "signal", label = "T631", signal = "shunting", dir = -1 },
+  { km = 244.523, kind = "signal", label = "O631", signal = "shunting", dir = 1 },
+  { km = 244.616, kind = "signal", label = "E606;T606", signal = "main,shunting", dir = -1 },
+  { km = 245.87, kind = "signal", label = "O606", signal = "shunting,stop", dir = 1 },
+  { km = 246.116, kind = "signal", label = "T781", signal = "shunting", dir = -1 },
+  { km = 246.293, kind = "signal", label = "O781", signal = "shunting", dir = 1 },
+  { km = 246.48, kind = "signal", label = "T704", signal = "shunting", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 242.957, kmTo = 242.997, length = 49 },
+  { kind = "bridge", kmFrom = 243.216, kmTo = 243.242, length = 25 },
+  { kind = "bridge", kmFrom = 243.263, kmTo = 243.511, length = 234 },
+  { kind = "bridge", kmFrom = 243.584, kmTo = 243.614, length = 28 },
+  { kind = "bridge", kmFrom = 243.817, kmTo = 243.981, length = 155 },
+  { kind = "bridge", kmFrom = 244.318, kmTo = 244.348, length = 30, name = "Tökkärin ratasilta" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "y~_pJqficDbM|CdDfDjBpDzNlr@~FtPjFdXdCrG", v = 50 },
+  { line = "ud~oJ{oecDlDfGdBnAh[fJjHlEh]~c@jLpQjEtClFc@vKcJjEoKtDsQ", v = 30 },
+]
+posts = [[243, 60.45955, 26.9212], [244, 60.45437, 26.90789], [245, 60.44696, 26.89971], [246, 60.43919, 26.89076], [247, 60.43217, 26.89593]]

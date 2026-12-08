@@ -1,0 +1,25 @@
+id = "004"
+ref = "004"
+name = "Kuusaankosken ratasilta"
+operator = "Väylävirasto"
+gauge = "1524"
+source = "OpenStreetMap (finland-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 417.389
+kmTo = 418.206
+length = 0.812
+speeds = [[417.389, 417.494, 70, 70], [417.494, 418.206, 100, 100]]
+curves = [[417.49, 417.591, 730]]
+points = [
+  { km = 417.389, kind = "signal", label = "E391", signal = "combined", dir = -1, measured = true },
+  { km = 418.206, kind = "signal", label = "P391", signal = "combined", dir = 1, measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mqy|Jsjy|CiCjG", v = 70 },
+  { line = "wuy|Jgby|CcUzfA", v = 100 },
+]
+posts = [[418, 62.56231, 25.84841]]

@@ -1,0 +1,24 @@
+id = "225"
+ref = "225"
+operator = "Väylävirasto"
+gauge = "1524"
+source = "OpenStreetMap (finland-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.512
+length = 0.512
+speeds = [[0, 0.512, 35, 35]]
+curves = []
+points = [
+  { km = 0.035, kind = "signal", label = "E671;T671", signal = "distant,main,shunting", dir = -1 },
+  { km = 0.512, kind = "signal", label = "671", signal = "stop", dir = 1 },
+  { km = 243.579, kind = "station", label = "Kotka satama", uic = "1000644", pos = [60.46836, 26.93941], measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}u`pJoikcDaQkl@", v = 35 },
+]
+posts = [[0, 60.46575, 26.93288]]

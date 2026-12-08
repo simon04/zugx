@@ -1,0 +1,38 @@
+id = "jakobstadsbanan"
+name = "Jakobstadsbanan"
+operator = "Väylävirasto"
+gauge = "1524"
+source = "OpenStreetMap (finland-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 518.402
+kmTo = 531.289
+length = 12.859
+speeds = [[518.402, 519.09, 30, 30], [519.09, 528.171, 60, 60], [528.171, 529.133, 20, 20], [529.133, 531.289, 35, 35]]
+curves = [[518.502, 519.128, 300], [520.387, 520.81, 560], [521.206, 521.354, 1760], [522.559, 523.111, 1000], [524.212, 524.288, 2390], [524.413, 524.488, 2310], [525.736, 525.852, 2100], [526.042, 526.443, 1240], [526.618, 527.075, 1110], [527.276, 527.653, 650], [527.753, 528.132, 580], [528.331, 528.68, 660], [529.356, 529.454, 1640], [529.726, 530.033, 610], [530.107, 530.751, 1190]]
+points = [
+  { km = 518.604, kind = "station", label = "Jakobstad-Pedersöre", uic = "1000305", pos = [63.59559, 22.79075], measured = true },
+  { km = 519.444, kind = "signal", label = "E519", signal = "distant,main,station_distant", dir = -1 },
+  { km = 520.66, kind = "signal", label = "EoE519", signal = "distant", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 522.746, kmTo = 522.763, length = 16 },
+  { kind = "bridge", kmFrom = 528.83, kmTo = 528.864, length = 33 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ovccKqrajCzAlHv@|IDvJa@|GsA`IaBjEaCzC{CfA", v = 30 },
+  { line = "kadcK}q_jCkiAhJsGpCgGdJaXrs@kv@|}AqHbK{KjGqw@vD_TlDgNbG_z@xg@kRzIyJxJmQ|YgG|QaKhd@iF~LiQ|NuFXwFkB", v = 60 },
+  { line = "ijrcKmmsiC_M_FyFIg]xR", v = 20 },
+  { line = "k~scK}`siCkMxH}WnK{DpEkMxUgM~K{HlCg^lF", v = 35 },
+]
+posts = [[519, 63.59512, 22.77715], [520, 63.60404, 22.77556], [521, 63.6121, 22.76899], [522, 63.61904, 22.75623], [523, 63.62661, 22.74569], [524, 63.63559, 22.7447], [525, 63.64437, 22.74073], [526, 63.65295, 22.73504], [527, 63.66051, 22.72498], [528, 63.66752, 22.71406], [529, 63.67628, 22.71336], [530, 63.68488, 22.70751], [531, 63.69321, 22.70098]]
+
+[[connections]]
+km = 518.604
+station = "Jakobstad-Pedersöre"
+lines = [
+  { id = "oesterbottenbanan", name = "Österbottenbanan", km = 518.62 },
+]

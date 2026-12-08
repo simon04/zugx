@@ -1,0 +1,28 @@
+id = "vilppula-mantta"
+name = "Vilppula - Mantta"
+operator = "Väylävirasto"
+gauge = "1524"
+source = "OpenStreetMap (finland-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 275.036
+kmTo = 282.711
+length = 7.671
+speeds = [[275.036, 282.422, 50, 50], [282.422, 282.711, 20, 20]]
+curves = [[275.136, 275.771, 310], [275.819, 276.515, 580], [276.791, 276.941, 1590], [277.569, 277.794, 1360], [279.531, 279.831, 780], [280.531, 280.834, 900], [282.302, 282.591, 600]]
+points = [
+  { km = 275.386, kind = "signal", label = "E266", signal = "main", dir = -1 },
+  { km = 276.593, kind = "signal", label = "EoE266", signal = "distant", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 280.127, kmTo = 280.136, length = 10 },
+  { kind = "bridge", kmFrom = 281.919, kmTo = 281.945, length = 34 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_|qyJqkqtCgD_@iD{DqCqIkA}MB_Il@iHbIqZrAsJt@uKLkO_AcSmHun@cKqzAgDuzEDiMj@iM|M{wAx@iQDclE", v = 50 },
+  { line = "kgryJoskuCf@oJ~ByQ", v = 20 },
+]
+posts = [[276, 62.02895, 24.52025], [277, 62.03061, 24.53843], [278, 62.03246, 24.557], [279, 62.03288, 24.57604], [280, 62.03217, 24.59482], [281, 62.03014, 24.61332], [282, 62.03018, 24.63399]]

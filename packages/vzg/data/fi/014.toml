@@ -1,0 +1,43 @@
+id = "014"
+ref = "014"
+name = "Huutokoski–Parikkala-rata"
+operator = "Väylävirasto"
+gauge = "1524"
+source = "OpenStreetMap (finland-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 483
+kmTo = 485
+length = 1.957
+speeds = [[483, 483.507, 50, 50], [483.507, 483.855, 20, 20], [483.855, 484.358, 90, 90], [484.358, 485, 110, 110]]
+curves = [[483.1, 483.375, 510], [484.027, 484.366, 1570]]
+points = [
+  { km = 482.797, kind = "station", label = "Savonlinna", uic = "1000521", pos = [61.86891, 28.88829], measured = true },
+  { km = 483.507, kind = "signal", label = "EoE551", signal = "distant", dir = -1 },
+  { km = 483.667, kind = "signal", signal = "minor", dir = 1 },
+  { km = 483.711, kind = "signal", signal = "minor", dir = -1 },
+  { km = 484.231, kind = "signal", label = "T531", signal = "shunting", dir = -1 },
+  { km = 484.358, kind = "signal", label = "O531", signal = "shunting", dir = -1 },
+  { km = 484.489, kind = "signal", label = "E571;T571", signal = "main,shunting", dir = -1 },
+  { km = 484.555, kind = "station", label = "Pääskylahti", pos = [61.86314, 28.91844], uic = "1000519" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 483.102, kmTo = 483.118, length = 16 },
+  { kind = "bridge", kmFrom = 483.388, kmTo = 483.456, length = 68 },
+  { kind = "bridge", kmFrom = 483.548, kmTo = 483.773, length = 225 },
+  { kind = "bridge", kmFrom = 483.822, kmTo = 483.855, length = 33 },
+  { kind = "tunnel", kmFrom = 483.893, kmTo = 484.225, length = 323, name = "Kyrönniemi" },
+  { kind = "bridge", kmFrom = 484.408, kmTo = 484.449, length = 40 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mwrxJe}ioD@aMl@sKvF{[", v = 50 },
+  { line = "enrxJwtkoDnI_b@", v = 20 },
+  { line = "ucrxJwwloDb@wB", v = 90 },
+  { line = "qbrxJo{loD~Gm`@", tunnel = true, v = 90 },
+  { line = "qyqxJ}|moDlAgM", v = 90 },
+  { line = "cwqxJeknoD|HgeA", v = 110 },
+]
+posts = [[483, 61.86887, 28.89187], [484, 61.86502, 28.9087], [485, 61.86211, 28.92583]]

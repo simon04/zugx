@@ -1,0 +1,27 @@
+id = "087"
+ref = "087"
+name = "Kyösti Kallion rata"
+operator = "Väylävirasto"
+gauge = "1524"
+source = "OpenStreetMap (finland-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 583.686
+kmTo = 585
+length = 1.319
+speeds = [[583.686, 584.415, 120, 120], [584.415, 584.703, 70, 70], [584.703, 585, 100, 100]]
+curves = [[584.556, 584.881, 1490]]
+points = [
+  { km = 583.773, kind = "signal", label = "E281", signal = "main,stop", dir = -1 },
+  { km = 583.996, kind = "station", label = "Kiuruvesi", pos = [63.64086, 26.6114], uic = "1000417" },
+  { km = 584.484, kind = "signal", label = "P281", signal = "main,stop", dir = 1 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{olcKqmmaD_Y~fA", v = 120 },
+  { line = "{imcKqekaD}Hz[", v = 70 },
+  { line = "ysmcKuhjaDsFl`@", v = 100 },
+]
+posts = [[584, 63.64098, 26.61108], [585, 63.64615, 26.5946]]

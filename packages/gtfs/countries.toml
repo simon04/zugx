@@ -462,6 +462,36 @@ fixups = [
   """,
 ]
 
+[fi]
+name = { de = "Finnland", en = "Finland", it = "Finlandia", sl = "Finska", es = "Finlandia" }
+uic = "10"
+timezone = "Europe/Helsinki"
+# Fintraffic's passenger rail GTFS on Digitraffic (CC BY 4.0 per Fintraffic's terms of service,
+# https://www.digitraffic.fi/en/terms-of-service/; attribution "Fintraffic / digitraffic.fi"):
+# curl --compressed -H "Digitraffic-User: zugx" -O https://rata.digitraffic.fi/api/v1/trains/gtfs-passenger-stops.zip
+# and unzip into .cache/fi-rail. Generated daily, all current and future trains (a year ahead).
+feeds = [".cache/fi-rail"]
+osm = "finland"
+# Finnish track section numbers on the OSM track ways ("003" Päärata, "001" Rantarata)
+lineRef = '^\d{3}$'
+day = "2026-12-16"
+licence = { name = "CC BY 4.0", url = "https://creativecommons.org/licenses/by/4.0/", source = "Fintraffic / digitraffic.fi, modified by zugx", page = "https://www.digitraffic.fi/en/railway-traffic/" }
+fixups = [
+  # VR's categories as ÖBB HAFAS (and the other countries) name them: Pendolino "S" and InterCity
+  # share their numbers (train 1 runs as either) → IC; commuter trains "A (HL 8192)" → S by their
+  # HL number (the line letter stays the route's short name); local trains H, HDM → R; night
+  # trains PYO → EN
+  """
+  update trips set trip_short_name = case
+    when trip_short_name like '% (HL %)' then 'S ' || trim(replace(substr(trip_short_name, instr(trip_short_name, '(HL ') + 4), ')', ''))
+    when trip_short_name like 'S %' then 'IC ' || substr(trip_short_name, 3)
+    when trip_short_name like 'HDM %' then 'R ' || substr(trip_short_name, 5)
+    when trip_short_name like 'H %' then 'R ' || substr(trip_short_name, 3)
+    when trip_short_name like 'PYO %' then 'EN ' || substr(trip_short_name, 5)
+    else trip_short_name end
+  """,
+]
+
 [ee]
 name = { de = "Estland", en = "Estonia", it = "Estonia", sl = "Estonija", es = "Estonia" }
 uic = "26"

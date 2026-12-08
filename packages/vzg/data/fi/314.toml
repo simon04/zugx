@@ -1,0 +1,38 @@
+id = "314"
+ref = "314"
+name = "Valkeakosken rata"
+operator = "Väylävirasto"
+gauge = "1524"
+source = "OpenStreetMap (finland-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 148.91
+kmTo = 163.458
+length = 14.521
+speeds = [[148.91, 150.226, 50, 50], [150.226, 150.257, "", ""], [150.257, 151.342, 50, 50], [151.342, 151.577, "", ""], [151.577, 163.458, 50, 50]]
+curves = [[150.053, 150.153, 1500], [150.703, 151.429, 710], [151.477, 151.891, 400], [151.946, 152.328, 450], [152.682, 153.154, 1070], [153.835, 154.234, 1610], [155.06, 155.213, 1720], [156.746, 156.959, 2080], [157.589, 157.815, 1900], [159.043, 159.194, 1780], [159.395, 159.496, 1750], [159.772, 160, 2500], [160.298, 160.599, 1190], [160.902, 161.25, 670], [163.033, 163.336, 660]]
+points = [
+  { km = 148.933, kind = "signal", label = "T063", signal = "shunting", dir = -1 },
+  { km = 149.384, kind = "signal", label = "O063", signal = "shunting", dir = 1 },
+  { km = 149.887, kind = "signal", label = "E065", signal = "distant,main,station_distant", dir = -1 },
+  { km = 151.126, kind = "signal", label = "EoE065", signal = "distant", dir = -1 },
+  { km = 155.102, kind = "halt", label = "Ilola", uic = "1001345", pos = [61.22994, 23.87515], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 150.226, kmTo = 150.257, length = 31 },
+  { kind = "bridge", kmFrom = 151.342, kmTo = 151.39, length = 50 },
+  { kind = "bridge", kmFrom = 151.438, kmTo = 151.577, length = 144 },
+  { kind = "bridge", kmFrom = 152.329, kmTo = 152.409, length = 80 },
+  { kind = "bridge", kmFrom = 161.213, kmTo = 161.223, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "inltJe|opCifAhj@", v = 50 },
+  { line = "suntJ{pnpCu@T" },
+  { line = "iwntJepnpCmYfIyEV{EcAmEgC_EsEeEgI", v = 50 },
+  { line = "arptJm|npC_HmT" },
+  { line = "a{ptJ{qopCgGiHwO{AoEqDeBkD_Ooe@}GgOqGmIof@k`@cHwHwJwPq`@}x@caAcnCi`@qyAsv@imBaJiZqQye@uM_e@yE}VyFcg@eAqTvModFI}QeBkR", v = 50 },
+]
+posts = [[149, 61.18222, 23.84283], [150, 61.19081, 23.83746], [151, 61.19968, 23.83507], [152, 61.20721, 23.8435], [153, 61.21395, 23.85496], [154, 61.22218, 23.86235], [155, 61.22922, 23.8739], [156, 61.23551, 23.8872], [157, 61.24162, 23.90094], [158, 61.24723, 23.9154], [159, 61.25376, 23.92821], [160, 61.25985, 23.94174], [161, 61.26418, 23.95784], [162, 61.26337, 23.97638], [163, 61.26216, 23.99484]]

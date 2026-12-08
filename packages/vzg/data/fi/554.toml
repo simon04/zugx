@@ -1,0 +1,29 @@
+id = "554"
+ref = "554"
+name = "Vartiuksen rata"
+operator = "Väylävirasto"
+gauge = "1524"
+source = "OpenStreetMap (finland-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 752.56
+kmTo = 755.045
+length = 2.474
+speeds = [[752.56, 753.218, 80, 80], [753.218, 754.937, 60, 60], [754.937, 755.045, 20, 20]]
+curves = [[754.819, 754.919, 1610]]
+points = [
+  { km = 753.64, kind = "signal", label = "E661", signal = "main,stop", dir = -1 },
+  { km = 754.667, kind = "signal", label = "P661", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 753.474, kmTo = 753.513, length = 39 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "au{hKywsuDyLknA", v = 80 },
+  { line = "{b|hKegvuDsb@_oE", v = 60 },
+  { line = "of}hKew|uDo@oL", v = 20 },
+]
+posts = [[753, 64.53749, 29.93374], [754, 64.54085, 29.95304], [755, 64.54406, 29.9725]]

@@ -1,0 +1,60 @@
+id = "vuosaaren-satamarata"
+name = "Vuosaaren satamarata"
+operator = "Väylävirasto"
+gauge = "1524"
+source = "OpenStreetMap (finland-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 29.833
+kmTo = 49.595
+length = 19.716
+speeds = [[29.833, 49.393, 80, 80], [49.393, 49.57, 40, 40], [49.57, 49.595, 35, 35]]
+curves = [[31.533, 31.583, 2620], [32.358, 32.833, 990], [32.908, 33.283, 1900], [33.358, 33.808, 1590], [34.184, 34.234, 1420], [34.736, 35.037, 1480], [35.965, 36.04, 2360], [36.443, 36.543, 1720], [36.997, 37.099, 2570], [37.355, 37.457, 1460], [37.636, 37.713, 1990], [37.815, 37.866, 2320], [37.918, 38.07, 1210], [38.17, 38.271, 1240], [38.472, 38.523, 2270], [39.301, 39.376, 2140], [39.551, 39.601, 2790], [39.776, 39.851, 2070], [41.261, 41.76, 1010], [43.722, 43.874, 2260], [43.925, 44.223, 890], [44.891, 45.875, 1200], [46.199, 47.076, 820], [47.176, 47.476, 1340], [47.75, 47.825, 2410], [47.925, 48, 2450], [48.1, 48.251, 2540], [48.527, 49.104, 1150], [49.279, 49.454, 1700]]
+points = [
+  { km = 26.265, kind = "station", label = "Savio", uic = "1000555", pos = [60.38042, 25.09773], measured = true },
+  { km = 30, kind = "signal", label = "E615", signal = "distant,main,station_distant", dir = -1 },
+  { km = 30.883, kind = "signal", signal = "catenary_mast,electricity", dir = 1 },
+  { km = 31.003, kind = "signal", signal = "catenary_mast,electricity", dir = -1 },
+  { km = 31.425, kind = "signal", label = "E515", signal = "distant,main", dir = -1 },
+  { km = 32.62, kind = "signal", label = "P515", signal = "main", dir = 1 },
+  { km = 33.054, kind = "signal", label = "EoE515", signal = "distant", dir = -1 },
+  { km = 39.977, kind = "signal", label = "EoP917", signal = "distant", dir = 1 },
+  { km = 42.348, kind = "signal", label = "P917", signal = "main", dir = 1 },
+  { km = 46.591, kind = "signal", label = "E920", signal = "main", dir = -1 },
+  { km = 46.594, kind = "signal", signal = "snowplow" },
+  { km = 46.849, kind = "signal", label = "EoP920", signal = "distant", dir = 1 },
+  { km = 48.072, kind = "signal", signal = "catenary_mast,train_protection", dir = 1 },
+  { km = 48.095, kind = "signal", label = "EoE920", signal = "distant", dir = -1 },
+  { km = 48.195, kind = "signal", signal = "catenary_mast,speed_limit_distant", dir = 1 },
+  { km = 48.59, kind = "signal", signal = "snowplow" },
+  { km = 48.593, kind = "signal", label = "P920", signal = "distant,main,station_distant", dir = 1 },
+  { km = 48.721, kind = "signal", signal = "snowplow", dir = 1 },
+  { km = 49.393, kind = "signal", label = "T922", signal = "shunting", dir = -1 },
+  { km = 49.397, kind = "signal", label = "IM9", signal = "catenary_mast,station_distant", dir = -1 },
+  { km = 49.402, kind = "signal", signal = "catenary_mast,speed_limit", dir = 1 },
+  { km = 49.551, kind = "signal", label = "O922", signal = "shunting", dir = 1 },
+  { km = 49.57, kind = "signal", signal = "catenary_mast,speed_limit", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 29.902, kmTo = 29.961, length = 60 },
+  { kind = "bridge", kmFrom = 32.131, kmTo = 32.178, length = 46 },
+  { kind = "tunnel", kmFrom = 32.664, kmTo = 46.235, length = 13530, name = "Savion rautatietunneli" },
+  { kind = "tunnel", kmFrom = 47.323, kmTo = 47.547, length = 224 },
+  { kind = "tunnel", kmFrom = 48.721, kmTo = 49.376, length = 654, name = "Labbacka" },
+  { kind = "bridge", kmFrom = 49.409, kmTo = 49.585, length = 176 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "u`soJo~exCnkC~p@rHn@vEc@", v = 80 },
+  { line = "ycnoJcldxCzDiBlM{KfVa^hD}Cl]wSh]_QpJwB`x@qFhYmFb`@wMjOqC`Me@lQ|@~JvDdy@pl@fY|MhqAn_@xLg@tKkFhzAucA|UmS~DmGl]wbAjFcLbEyFnJaGtJwCfIHpUfG", tunnel = true, v = 80 },
+  { line = "y{wnJwpkxC~Fd@|Ee@dL_HfJiOdK_Z", v = 80 },
+  { line = "ghvnJaemxCbIeN", tunnel = true, v = 80 },
+  { line = "c~unJgtmxC|KmQhJyRvVwr@", v = 80 },
+  { line = "cntnJgnpxCxIqMdUyO", tunnel = true, v = 80 },
+  { line = "cmsnJsmqxC\\Q", v = 80 },
+  { line = "elsnJenqxCtHmC", v = 40 },
+  { line = "obsnJsrqxCj@U", v = 35 },
+]
+posts = [[30, 60.39431, 25.10275], [31, 60.38546, 25.09959], [32, 60.3766, 25.09648], [33, 60.36787, 25.09736], [34, 60.35992, 25.10559], [35, 60.3513, 25.11037], [36, 60.34235, 25.11154], [37, 60.33358, 25.11481], [38, 60.32484, 25.11574], [39, 60.31642, 25.10973], [40, 60.30783, 25.10455], [41, 60.29911, 25.10095], [42, 60.29035, 25.10257], [43, 60.282, 25.10902], [44, 60.27372, 25.11558], [45, 60.26741, 25.12866], [46, 60.25884, 25.13257], [47, 60.25047, 25.13585], [48, 60.24365, 25.14755], [49, 60.23711, 25.15968]]

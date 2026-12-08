@@ -1,0 +1,51 @@
+id = "222"
+ref = "222"
+name = "Haminan rata"
+operator = "Väylävirasto"
+gauge = "1524"
+source = "OpenStreetMap (finland-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 228
+kmTo = 243
+length = 14.872
+speeds = [[228, 236.03, 100, 100], [236.03, 242.197, 80, 80], [242.197, 242.598, 50, 80], [242.598, 243, 50, 50]]
+curves = [[228.1, 228.176, 1090], [231.461, 231.536, 2570], [233.319, 233.37, 2220], [233.47, 233.521, 2270], [233.672, 233.772, 2070], [236.757, 237.284, 730], [237.986, 238.086, 2400], [238.713, 239.179, 530], [239.944, 240.274, 770], [240.95, 241.05, 2600], [241.35, 241.85, 1070], [241.95, 242.176, 1350], [242.376, 242.502, 1720], [242.702, 242.878, 1080]]
+points = [
+  { km = 228.325, kind = "signal", label = "EoP362", signal = "distant", dir = 1 },
+  { km = 229.652, kind = "signal", label = "P362", signal = "main", dir = 1 },
+  { km = 229.662, kind = "signal", label = "E382", signal = "distant,main", dir = -1 },
+  { km = 230.909, kind = "signal", label = "EoE382", signal = "distant", dir = -1 },
+  { km = 237.369, kind = "signal", label = "EoP891", signal = "distant", dir = 1 },
+  { km = 238.615, kind = "signal", label = "P891", signal = "distant,main", dir = 1 },
+  { km = 238.625, kind = "signal", label = "E851", signal = "main", dir = -1 },
+  { km = 240.311, kind = "signal", label = "EoE851", signal = "distant", dir = -1 },
+  { km = 241.023, kind = "signal", label = "EoA", signal = "distant", dir = 1 },
+  { km = 242.031, kind = "signal", label = "P851", signal = "distant,main", dir = 1 },
+  { km = 242.033, kind = "signal", label = "T831", signal = "shunting", dir = -1 },
+  { km = 242.519, kind = "signal", label = "O831", signal = "shunting", dir = 1 },
+  { km = 242.598, kind = "signal", label = "E801", signal = "main", dir = -1 },
+  { km = 242.599, kind = "signal", label = "T801", signal = "shunting", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 228.683, kmTo = 228.728, length = 45 },
+  { kind = "bridge", kmFrom = 229.521, kmTo = 229.535, length = 14 },
+  { kind = "bridge", kmFrom = 235.878, kmTo = 235.952, length = 74 },
+  { kind = "tunnel", kmFrom = 236.03, kmTo = 236.794, length = 763, name = "Suurivuori" },
+  { kind = "bridge", kmFrom = 239.151, kmTo = 239.231, length = 74 },
+  { kind = "bridge", kmFrom = 240.239, kmTo = 240.26, length = 21 },
+  { kind = "bridge", kmFrom = 240.764, kmTo = 240.811, length = 47 },
+  { kind = "bridge", kmFrom = 241.944, kmTo = 241.98, length = 36 },
+  { kind = "bridge", kmFrom = 242.12, kmTo = 242.197, length = 77 },
+  { kind = "bridge", kmFrom = 242.33, kmTo = 242.369, length = 39 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mqwpJcrrcDSwNmPqxCgQgiEu@o\\uCe`DsBcv@kGmv@gh@svE", v = 100 },
+  { line = "kqzpJqjndDmL_rA", tunnel = true, v = 80 },
+  { line = "y~zpJq}pdDg@wYx@_PdRwsArT{lA~B{GlGsIll@cU`Gg@vj@hP`_@hPjMEvP_En[]", v = 80 },
+  { line = "akspJi{wdD|I}@bJ_E", v = 50 },
+]
+posts = [[228, 60.58279, 26.9701], [229, 60.58467, 26.98788], [230, 60.58646, 27.0058], [231, 60.58808, 27.02374], [232, 60.58909, 27.04186], [233, 60.58962, 27.06006], [234, 60.59154, 27.07775], [235, 60.5948, 27.09475], [236, 60.59805, 27.11174], [237, 60.60049, 27.12928], [238, 60.59713, 27.14609], [239, 60.59222, 27.16113], [240, 60.58426, 27.16526], [241, 60.57544, 27.1623], [242, 60.56665, 27.16067], [243, 60.55776, 27.16228]]
