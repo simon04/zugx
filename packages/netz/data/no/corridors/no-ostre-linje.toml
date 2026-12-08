@@ -1,0 +1,76 @@
+id = "no-ostre-linje"
+name = "Ski – Mysen – Rakkestad (Østre linje)"
+day = "2026-12-16"
+begin = "2025-10-31"
+end = "2027-12-01"
+source = "Entur (contains data under the Norwegian licence for Open Government data (NLOD) distributed by Entur), modified by zugx 2026 (NLOD 2.0)"
+stations = [
+  { id = "NSR:StopPlace:127", name = "Ski", km = 0, major = true, hafasId = "7600067" },
+  { id = "NSR:StopPlace:617", name = "Kråkstad", km = 5.7, major = false, hafasId = "7600144" },
+  { id = "NSR:StopPlace:97", name = "Skotbu", km = 9.5, major = false, hafasId = "7600145" },
+  { id = "NSR:StopPlace:667", name = "Tomter", km = 12.9, major = false, hafasId = "7600146" },
+  { id = "NSR:StopPlace:560", name = "Knapstad", km = 17.2, major = false, hafasId = "7600147" },
+  { id = "NSR:StopPlace:691", name = "Spydeberg", km = 20.3, major = false, hafasId = "7600148" },
+  { id = "NSR:StopPlace:412", name = "Askim", km = 29.1, major = true, hafasId = "7600150" },
+  { id = "NSR:StopPlace:654", name = "Slitu", km = 35, major = false, hafasId = "7600151" },
+  { id = "NSR:StopPlace:226", name = "Mysen", km = 39.5, major = true, hafasId = "7600152" },
+  { id = "NSR:StopPlace:63", name = "Eidsberg", km = 44.3, major = false, hafasId = "7600153" },
+  { id = "NSR:StopPlace:133", name = "Heia", km = 49.1, major = false, hafasId = "7600154" },
+  { id = "NSR:StopPlace:64", name = "Rakkestad", km = 54.3, major = true, hafasId = "7600155" },
+]
+blocks = { up = [], down = [], known = [[0, 5.7], [5.7, 9.5], [9.5, 12.9], [12.9, 17.2], [17.2, 20.3], [20.3, 29.1], [29.1, 35], [35, 39.5], [39.5, 44.3], [44.3, 49.1], [49.1, 54.3]] }
+minRun = { R = [[3.6, 3.6], [2.4, 2.4], [2.4, 2.4], [2.7, 2.7], [2.1, 2.1], [3.9, 3.9], [2.5, 2.5], [1.9, 1.9], [2.1, 2.1], [2.1, 2.1], [2.2, 2.2]] }
+format = 2
+texts = ["Rakkestad stasjon", "Oslo S", "Rakkestad", "Mysen stasjon", "Mysen", "Ski", "Ski stasjon"]
+calendars = ["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAefOHD58+fPnz58+fPmB58AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAffvHr9+/fv379+/fv2B9+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAefOAD58+fPnz58+fPgB58AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//f/9///////////+D//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf////////////////+D//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//f/////////////+D//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////////////////+D//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/+//////////////+D//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/+//////////////+D//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/+/f////////////+D//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/+/f////////////+D7/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/+/f////////////8D7/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]
+trains = [
+  ["R", "1904", -1, 0, 1, 0, "11,,269 -1,4,0 -1,4,0 -1,6,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1906", -1, 0, 1, 1, "11,,333 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1903", 1, 1, 2, 0, "0,,361 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,9,3 1,5,0 1,5,8 1,4,0 1,4,0 1,7,"],
+  ["R", "1952", -1, 3, 1, 2, "8,,385 -1,3,1 -1,6,1 -1,10,1 -1,2,1 -1,4,1 -1,2,1 -1,4,1 -1,6,"],
+  ["R", "1908", -1, 0, 1, 3, "11,,400 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,5,2 -1,3,1 -1,4,2 -1,6,"],
+  ["R", "1908", -1, 3, 1, 4, "8,,415 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,5,2 -1,3,1 -1,4,2 -1,6,"],
+  ["R", "1905", 1, 1, 2, 1, "0,,429 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,8,1 1,4,1 1,5,8 1,4,0 1,4,0 1,7,"],
+  ["R", "1954", -1, 3, 1, 2, "8,,448 -1,3,1 -1,6,2 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1910", -1, 0, 1, 5, "11,,465 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,2 -1,9,1 -1,2,1 -1,4,1 -1,2,1 -1,3,1 -1,6,"],
+  ["R", "1907", 1, 1, 2, 6, "0,,493 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,8,1 1,4,1 1,6,3 1,4,0 1,4,0 1,7,"],
+  ["R", "1912", -1, 0, 1, 5, "11,,525 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1909", 1, 1, 2, 5, "0,,553 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,8,1 1,4,1 1,6,3 1,4,0 1,4,0 1,7,"],
+  ["R", "1914", -1, 0, 1, 5, "11,,585 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1911", 1, 1, 2, 5, "0,,613 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,8,1 1,4,1 1,6,3 1,4,0 1,4,0 1,7,"],
+  ["R", "1916", -1, 0, 1, 5, "11,,645 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1913", 1, 1, 2, 5, "0,,673 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,8,1 1,4,1 1,6,3 1,4,0 1,4,0 1,7,"],
+  ["R", "1918", -1, 0, 1, 5, "11,,705 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1915", 1, 1, 2, 5, "0,,733 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,8,1 1,4,1 1,6,3 1,4,0 1,4,0 1,7,"],
+  ["R", "1920", -1, 0, 1, 5, "11,,765 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1917", 1, 1, 2, 5, "0,,793 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,8,1 1,4,1 1,6,3 1,4,0 1,4,0 1,7,"],
+  ["R", "1922", -1, 0, 1, 5, "11,,825 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1919", 1, 1, 2, 5, "0,,853 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,8,1 1,4,1 1,6,3 1,4,0 1,4,0 1,7,"],
+  ["R", "1924", -1, 0, 1, 5, "11,,885 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1921", 1, 1, 2, 5, "0,,913 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,8,1 1,4,1 1,6,3 1,4,0 1,4,0 1,8,"],
+  ["R", "1951", 1, 1, 4, 2, "0,,942 1,5,1 1,2,1 1,4,1 1,3,1 1,3,1 1,8,2 1,4,1 1,5,"],
+  ["R", "1926", -1, 0, 1, 5, "11,,945 -1,3,0 -1,4,0 -1,7,3 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1923", 1, 1, 2, 5, "0,,973 1,4,1 1,3,1 1,4,4 1,3,1 1,3,1 1,8,1 1,3,1 1,6,4 1,4,0 1,4,0 1,7,"],
+  ["R", "1953", 1, 1, 4, 2, "0,,1004 1,4,1 1,3,1 1,4,1 1,3,1 1,3,1 1,8,1 1,4,1 1,5,"],
+  ["R", "1928", -1, 0, 1, 5, "11,,1007 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,6,2 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1925", 1, 1, 2, 7, "0,,1034 1,5,1 1,3,1 1,4,4 1,3,1 1,3,1 1,8,1 1,4,1 1,6,1 1,4,0 1,4,0 1,7,"],
+  ["R", "1930", -1, 0, 1, 5, "11,,1063 -1,3,0 -1,4,0 -1,7,3 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1927", 1, 1, 2, 8, "0,,1093 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,8,1 1,4,1 1,6,3 1,4,0 1,4,0 1,7,"],
+  ["R", "1932", -1, 0, 1, 9, "11,,1125 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1929", 1, 1, 2, 10, "0,,1153 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,8,1 1,4,1 1,6,3 1,4,0 1,4,0 1,7,"],
+  ["R", "1934", -1, 0, 1, 10, "11,,1185 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1931", 1, 1, 2, 10, "0,,1213 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,8,1 1,4,1 1,6,3 1,4,0 1,4,0 1,7,"],
+  ["R", "1936", -1, 0, 5, 11, "11,,1245 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1936", -1, 0, 1, 12, "11,,1245 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1933", 1, 1, 2, 10, "0,,1273 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,8,1 1,4,1 1,6,3 1,4,0 1,4,0 1,7,"],
+  ["R", "1938", -1, 0, 5, 11, "11,,1305 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1938", -1, 0, 1, 12, "11,,1305 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1935", 1, 6, 2, 11, "0,,1333 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,7,1 1,4,1 1,5,5 1,4,0 1,4,0 1,7,"],
+  ["R", "1935", 1, 1, 2, 12, "0,,1333 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,7,1 1,4,1 1,5,5 1,4,0 1,4,0 1,7,"],
+  ["R", "1940", -1, 0, 5, 11, "11,,1365 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1940", -1, 0, 1, 12, "11,,1365 -1,3,0 -1,4,0 -1,7,1 -1,3,1 -1,5,1 -1,9,1 -1,2,1 -1,4,1 -1,3,1 -1,3,1 -1,6,"],
+  ["R", "1937", 1, 6, 2, 11, "0,,1393 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,9,1 1,5,1 1,5,1 1,3,0 1,4,0 1,7,"],
+  ["R", "1937", 1, 1, 2, 12, "0,,1393 1,4,1 1,3,1 1,4,2 1,3,1 1,3,1 1,9,1 1,5,1 1,5,1 1,3,0 1,4,0 1,7,"],
+  ["R", "1939", 1, 1, 4, 13, "0,,1483 1,4,1 1,3,1 1,3,1 1,4,1 1,3,1 1,8,1 1,4,1 1,6,"],
+  ["R", "91939", 1, 6, 4, 11, "0,,1555 1,5,1 1,3,1 1,3,1 1,4,1 1,3,1 1,8,1 1,4,1 1,5,"],
+]

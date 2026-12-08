@@ -1,0 +1,298 @@
+day = "2026-12-16"
+begin = "2025-10-31"
+end = "2027-12-01"
+source = "Entur (contains data under the Norwegian licence for Open Government data (NLOD) distributed by Entur), modified by zugx 2026 (NLOD 2.0)"
+aliases = {}
+
+[[corridors]]
+id = "no-drammenbanen"
+name = "Oslo S – Lysaker – Sandvika – Asker – Drammen"
+from = "Oslo S"
+to = "Drammen"
+km = 40.6
+stations = 17
+trains = 792
+file = "no-drammenbanen.toml"
+major = ["Oslo S", "Oslo Nationaltheatret", "Skøyen", "Lysaker", "Sandvika", "Asker", "Drammen"]
+names = ["Oslo S", "Oslo Nationaltheatret", "Skøyen", "Lysaker", "Stabekk", "Høvik", "Blommenholm", "Sandvika", "Slependen", "Billingstad", "Hvalstad", "Vakås", "Høn", "Asker", "Lier", "Brakerøya", "Drammen"]
+cats = { L = 278, R = 230, FLY = 174, RE = 84, F = 26 }
+lines = [
+  { id = "drammenbanen", name = "Drammenbanen", stations = 15 },
+]
+
+[[corridors]]
+id = "no-spikkestad"
+name = "Asker – Røyken – Spikkestad"
+from = "Asker"
+to = "Spikkestad"
+km = 13.4
+stations = 6
+trains = 78
+file = "no-spikkestad.toml"
+major = ["Asker", "Røyken", "Spikkestad"]
+names = ["Asker", "Bondivatn", "Gullhella", "Heggedal", "Røyken", "Spikkestad"]
+cats = { L = 78 }
+lines = [
+  { id = "spikkestadbanen", name = "Spikkestadbanen", stations = 5 },
+]
+
+[[corridors]]
+id = "no-gardermobanen"
+name = "Oslo S – Lillestrøm – Oslo lufthavn – Eidsvoll (Gardermobanen)"
+from = "Oslo S"
+to = "Eidsvoll"
+km = 62.6
+stations = 5
+trains = 362
+file = "no-gardermobanen.toml"
+major = ["Oslo S", "Lillestrøm", "Oslo Lufthavn Gardermoen", "Eidsvoll"]
+names = ["Oslo S", "Lillestrøm", "Oslo Lufthavn Gardermoen", "Eidsvoll Verk", "Eidsvoll"]
+cats = { R = 156, FLY = 118, RE = 76, F = 12 }
+lines = [
+  { id = "gardermobanen", name = "Gardermobanen", stations = 4 },
+]
+
+[[corridors]]
+id = "no-hovedbanen"
+name = "Lillestrøm – Kløfta – Jessheim – Dal (Hovedbanen)"
+from = "Lillestrøm"
+to = "Dal"
+km = 36.3
+stations = 9
+trains = 204
+file = "no-hovedbanen.toml"
+major = ["Lillestrøm", "Kløfta", "Jessheim", "Dal"]
+names = ["Lillestrøm", "Leirsund", "Frogner", "Lindeberg", "Kløfta", "Jessheim", "Nordby", "Hauerseter", "Dal"]
+cats = { R = 117, RE = 75, F = 12 }
+lines = [
+  { id = "hovedbanen", name = "Hovedbanen", stations = 8 },
+  { id = "gardermobanen", name = "Gardermobanen", stations = 3 },
+]
+
+[[corridors]]
+id = "no-dovrebanen"
+name = "Eidsvoll – Hamar – Lillehammer – Dombås – Støren – Trondheim"
+from = "Eidsvoll"
+to = "Trondheim S"
+km = 484.6
+stations = 30
+trains = 100
+file = "no-dovrebanen.toml"
+major = ["Eidsvoll", "Hamar", "Lillehammer", "Otta", "Dombås", "Oppdal", "Støren", "Trondheim S"]
+names = ["Eidsvoll", "Tangen", "Stange", "Hamar", "Brumunddal", "Moelv", "Lillehammer", "Hunderfossen", "Kvitfjell", "Ringebu", "Vinstra", "Kvam", "Otta", "Dovre", "Dombås", "Hjerkinn", "Kongsvoll", "Oppdal", "Berkåk", "Støren", "Hovin", "Lundamo", "Ler", "Kvål", "Melhus", "Heimdal", "Selsbakk", "Marienborg", "Skansen", "Trondheim S"]
+cats = { R = 49, RE = 39, F = 12 }
+lines = [
+  { id = "dovrebanen", name = "Dovrebanen", stations = 16 },
+]
+
+[[corridors]]
+id = "no-raumabanen"
+name = "Dombås – Åndalsnes"
+from = "Dombås"
+to = "Åndalsnes"
+km = 114.2
+stations = 5
+trains = 8
+file = "no-raumabanen.toml"
+major = ["Dombås", "Åndalsnes"]
+names = ["Dombås", "Lesja", "Lesjaverk", "Bjorli", "Åndalsnes"]
+cats = { R = 8 }
+lines = [
+  { id = "raumabanen", name = "Raumabanen", stations = 5 },
+]
+
+[[corridors]]
+id = "no-rorosbanen"
+name = "Hamar – Elverum – Røros – Støren"
+from = "Hamar"
+to = "Støren"
+km = 383.1
+stations = 28
+trains = 14
+file = "no-rorosbanen.toml"
+major = ["Hamar", "Elverum", "Tynset", "Røros", "Støren"]
+names = ["Hamar", "Ilseng", "Løten", "Elverum", "Rena", "Steinvik", "Opphus", "Evenstad", "Stai", "Koppang", "Atna", "Hanestad", "Bellingmo", "Alvdal", "Auma", "Tynset", "Tolga", "Os", "Røros", "Glåmos", "Reitan", "Ålen", "Haltdalen", "Langlete", "Singsås", "Kotsøy", "Rognes", "Støren"]
+cats = { R = 14 }
+lines = [
+  { id = "r-rosbanen", name = "Rørosbanen", stations = 27 },
+]
+
+[[corridors]]
+id = "no-nordlandsbanen"
+name = "Trondheim – Steinkjer – Mosjøen – Mo i Rana – Bodø"
+from = "Trondheim S"
+to = "Bodø"
+km = 726.9
+stations = 45
+trains = 68
+file = "no-nordlandsbanen.toml"
+major = ["Trondheim S", "Stjørdal", "Steinkjer", "Grong", "Mosjøen", "Mo i Rana", "Fauske", "Bodø"]
+names = ["Trondheim S", "Lademoen (Nedre Elvehavn)", "Lilleby (Lademoen)", "Leangen", "Rotvoll", "Ranheim", "Vikhammer", "Hommelvik", "Hell", "Vaernes (Trondheim Lufthavn)", "Stjørdal", "Skatval", "Åsen", "Ronglan", "Skogn", "Levanger", "Røstad", "Bergsgrav", "Verdal", "Røra", "Sparbu", "Steinkjer", "Jørstad", "Snåsa", "Grong", "Harran", "Lassemoen", "Namsskogan", "Majvatn", "Trofors", "Mosjøen", "Drevvatn", "Bjerka", "Mo i Rana", "Skonseng", "Dunderland", "Lønsdal", "Røkland", "Rognan", "Fauske", "Valnesfjord", "Oteråga", "Tverlandet", "Mørkved", "Bodø"]
+cats = { R = 60, F = 8 }
+
+[[corridors]]
+id = "no-meraakerbanen"
+name = "Hell – Storlien"
+from = "Hell"
+to = "Storlien station"
+km = 74.6
+stations = 6
+trains = 4
+file = "no-meraakerbanen.toml"
+major = ["Hell", "Meråker", "Storlien station"]
+names = ["Hell", "Hegra", "Gudå", "Meråker", "Kopperå", "Storlien station"]
+cats = { R = 4 }
+lines = [
+  { id = "merakerbanen", name = "Meråkerbanen", stations = 5 },
+]
+
+[[corridors]]
+id = "no-bergensbanen"
+name = "Drammen – Hønefoss – Geilo – Myrdal – Voss – Bergen"
+from = "Drammen"
+to = "Bergen"
+km = 442.8
+stations = 40
+trains = 238
+file = "no-bergensbanen.toml"
+major = ["Drammen", "Hokksund", "Hønefoss", "Gol", "Geilo", "Finse", "Myrdal", "Voss", "Arna", "Bergen"]
+names = ["Drammen", "Gulskogen", "Mjøndalen", "Steinberg", "Hokksund", "Vikersund", "Hønefoss", "Flå", "Nesbyen", "Gol", "Ål", "Geilo", "Ustaoset", "Haugastøl", "Finse", "Hallingskeid", "Myrdal", "Upsete", "Vieren", "Ørneberget", "Ljosanbotn", "Mjølfjell", "Reimegrend", "Skiple", "Øyeflaten", "Urdland", "Kløve", "Ygre", "Gjerdåker", "Voss", "Bulken", "Seimsgrend", "Evanger", "Bolstadøyri", "Dale", "Stanghelle", "Vaksdal", "Trengereid", "Arna", "Bergen"]
+cats = { L = 132, R = 80, F = 26 }
+lines = [
+  { id = "bergensbanen", name = "Bergensbanen", stations = 34 },
+]
+
+[[corridors]]
+id = "no-flaamsbana"
+name = "Myrdal – Flåm"
+from = "Myrdal"
+to = "Flåm"
+km = 20.2
+stations = 9
+trains = 8
+file = "no-flaamsbana.toml"
+major = ["Myrdal", "Flåm"]
+names = ["Myrdal", "Vatnahalsen", "Reinunga", "Kjosfossen", "Blomheller", "Berekvam", "Håreina", "Lunden", "Flåm"]
+cats = { R = 8 }
+
+[[corridors]]
+id = "no-sorlandsbanen"
+name = "Drammen – Kongsberg – Nordagutu – Kristiansand – Egersund – Stavanger"
+from = "Drammen"
+to = "Stavanger"
+km = 545.7
+stations = 46
+trains = 211
+file = "no-sorlandsbanen.toml"
+major = ["Drammen", "Kongsberg", "Nordagutu", "Bø", "Nelaug", "Kristiansand", "Egersund", "Sandnes Sentrum", "Stavanger"]
+names = ["Drammen", "Gulskogen", "Mjøndalen", "Steinberg", "Hokksund", "Vestfossen", "Darbu", "Kongsberg", "Nordagutu", "Bø", "Lunde", "Drangedal", "Neslandsvatn", "Gjerstad", "Vegårshei", "Nelaug", "Vennesla", "Kristiansand", "Nodeland", "Breland", "Marnardal", "Audnedal", "Snartemo", "Storekvina", "Gyland", "Sira", "Moi", "Egersund", "Hellvik", "Sirevåg", "Ogna", "Brusand", "Vigrestad", "Varhaug", "Nærbø", "Bryne", "Klepp", "Øksnavadporten", "Ganddal", "Skeiane", "Sandnes Sentrum", "Gausel", "Jåttåvågen", "Mariero", "Paradis", "Stavanger"]
+cats = { L = 139, R = 43, F = 29 }
+
+[[corridors]]
+id = "no-vestfoldbanen"
+name = "Drammen – Tønsberg – Sandefjord – Larvik – Porsgrunn – Skien"
+from = "Drammen"
+to = "Skien"
+km = 136.8
+stations = 11
+trains = 64
+file = "no-vestfoldbanen.toml"
+major = ["Drammen", "Holmestrand", "Tønsberg", "Sandefjord", "Larvik", "Porsgrunn", "Skien"]
+names = ["Drammen", "Sande", "Holmestrand", "Horten stasjon", "Tønsberg", "Stokke", "Torp", "Sandefjord", "Larvik", "Porsgrunn", "Skien"]
+cats = { RE = 50, R = 14 }
+lines = [
+  { id = "vestfoldbanen", name = "Vestfoldbanen", stations = 8 },
+]
+
+[[corridors]]
+id = "no-bratsbergbanen"
+name = "Porsgrunn – Skien – Nordagutu – Notodden"
+from = "Porsgrunn"
+to = "Notodden"
+km = 63.8
+stations = 6
+trains = 80
+file = "no-bratsbergbanen.toml"
+major = ["Porsgrunn", "Skien", "Nordagutu", "Notodden"]
+names = ["Porsgrunn", "Skien", "Nisterud", "Nordagutu", "Trykkerud", "Notodden"]
+cats = { RE = 50, R = 16, F = 14 }
+lines = [
+  { id = "bratsbergbanen", name = "Bratsbergbanen", stations = 4 },
+]
+
+[[corridors]]
+id = "no-ostfoldbanen"
+name = "Oslo S – Ski – Moss – Fredrikstad – Halden"
+from = "Oslo S"
+to = "Halden"
+km = 134.1
+stations = 24
+trains = 342
+file = "no-ostfoldbanen.toml"
+major = ["Oslo S", "Ski", "Moss", "Fredrikstad", "Sarpsborg", "Halden"]
+names = ["Oslo S", "Nordstrand", "Ljan", "Hauketo", "Holmlia", "Rosenholm", "Kolbotn", "Solbråtan", "Myrvoll", "Greverud", "Oppegård", "Vevelstad", "Langhus", "Ski", "Ås", "Vestby", "Sonsveien", "Kambo", "Moss", "Rygge", "Råde", "Fredrikstad", "Sarpsborg", "Halden"]
+cats = { L = 153, R = 143, RE = 46 }
+lines = [
+  { id = "stfoldbanen", name = "Østfoldbanen", stations = 23 },
+]
+
+[[corridors]]
+id = "no-ostre-linje"
+name = "Ski – Mysen – Rakkestad (Østre linje)"
+from = "Ski"
+to = "Rakkestad"
+km = 54.3
+stations = 12
+trains = 42
+file = "no-ostre-linje.toml"
+major = ["Ski", "Askim", "Mysen", "Rakkestad"]
+names = ["Ski", "Kråkstad", "Skotbu", "Tomter", "Knapstad", "Spydeberg", "Askim", "Slitu", "Mysen", "Eidsberg", "Heia", "Rakkestad"]
+cats = { R = 42 }
+lines = [
+  { id = "stfoldbanen-stre-linje", name = "Østfoldbanen Østre linje", stations = 12 },
+]
+
+[[corridors]]
+id = "no-kongsvingerbanen"
+name = "Lillestrøm – Kongsvinger – Charlottenberg"
+from = "Lillestrøm"
+to = "Charlottenberg station"
+km = 123.4
+stations = 12
+trains = 38
+file = "no-kongsvingerbanen.toml"
+major = ["Lillestrøm", "Årnes", "Kongsvinger", "Charlottenberg station"]
+names = ["Lillestrøm", "Nerdrum", "Fetsund", "Sørumsand", "Blaker", "Rånåsfoss", "Auli", "Haga", "Årnes", "Skarnes", "Kongsvinger", "Charlottenberg station"]
+cats = { R = 38 }
+lines = [
+  { id = "kongsvingerbanen", name = "Kongsvingerbanen", stations = 11 },
+]
+
+[[corridors]]
+id = "no-gjovikbanen"
+name = "Oslo S – Grefsen – Hakadal – Jaren – Gjøvik"
+from = "Oslo S"
+to = "Gjøvik"
+km = 123.5
+stations = 22
+trains = 69
+file = "no-gjovikbanen.toml"
+major = ["Oslo S", "Grefsen", "Hakadal", "Roa", "Jaren", "Gjøvik"]
+names = ["Oslo S", "Tøyen", "Grefsen", "Nydalen", "Kjelsås", "Snippen", "Movatn", "Nittedal", "Åneby", "Varingskollen", "Hakadal", "Harestua", "Grua", "Roa", "Lunner", "Gran", "Jaren", "Bleiken", "Eina", "Reinsvoll", "Raufoss", "Gjøvik"]
+cats = { R = 38, RE = 31 }
+lines = [
+  { id = "gj-vikbanen", name = "Gjøvikbanen", stations = 21 },
+]
+
+[[corridors]]
+id = "no-arendalsbanen"
+name = "Nelaug – Arendal"
+from = "Nelaug"
+to = "Arendal"
+km = 36.2
+stations = 9
+trains = 16
+file = "no-arendalsbanen.toml"
+major = ["Nelaug", "Arendal"]
+names = ["Nelaug", "Flaten", "Bøylestad", "Froland", "Blakstad", "Rise", "Bråstad", "Stoa", "Arendal"]
+cats = { R = 16 }

@@ -1,0 +1,216 @@
+# Bildfahrplan sheets (corridors) of Norway along the named lines (Bane NOR has no line numbers in
+# OSM; no numbered timetable tables). Anchors: Entur's stop places ("NSR:StopPlace:337" Oslo S) in
+# corridor order; the stations between them come from the trains (see CorridorDef in
+# src/corridors.ts).
+
+[[corridors]]
+id = "no-drammenbanen"
+name = "Oslo S – Lysaker – Sandvika – Asker – Drammen"
+anchors = [
+  "NSR:StopPlace:337", # Oslo S
+  "NSR:StopPlace:288", # Nationaltheatret
+  "NSR:StopPlace:152", # Skøyen
+  "NSR:StopPlace:157", # Lysaker
+  "NSR:StopPlace:610", # Sandvika
+  "NSR:StopPlace:418", # Asker
+  "NSR:StopPlace:11", # Drammen
+]
+
+[[corridors]]
+id = "no-spikkestad"
+name = "Asker – Røyken – Spikkestad"
+anchors = [
+  "NSR:StopPlace:418", # Asker
+  "NSR:StopPlace:80", # Røyken
+  "NSR:StopPlace:694", # Spikkestad
+]
+
+[[corridors]]
+id = "no-gardermobanen"
+name = "Oslo S – Lillestrøm – Oslo lufthavn – Eidsvoll (Gardermobanen)"
+anchors = [
+  "NSR:StopPlace:337", # Oslo S
+  "NSR:StopPlace:451", # Lillestrøm
+  "NSR:StopPlace:269", # Oslo lufthavn
+  "NSR:StopPlace:159", # Eidsvoll
+]
+
+[[corridors]]
+id = "no-hovedbanen"
+name = "Lillestrøm – Kløfta – Jessheim – Dal (Hovedbanen)"
+anchors = [
+  "NSR:StopPlace:451", # Lillestrøm
+  "NSR:StopPlace:553", # Kløfta
+  "NSR:StopPlace:344", # Jessheim
+  "NSR:StopPlace:621", # Dal
+]
+
+[[corridors]]
+id = "no-dovrebanen"
+name = "Eidsvoll – Hamar – Lillehammer – Dombås – Støren – Trondheim"
+anchors = [
+  "NSR:StopPlace:159", # Eidsvoll
+  "NSR:StopPlace:219", # Hamar
+  "NSR:StopPlace:420", # Lillehammer
+  "NSR:StopPlace:4", # Otta
+  "NSR:StopPlace:645", # Dombås
+  "NSR:StopPlace:316", # Oppdal
+  "NSR:StopPlace:603", # Støren
+  "NSR:StopPlace:659", # Trondheim S
+]
+
+[[corridors]]
+id = "no-raumabanen"
+name = "Dombås – Åndalsnes"
+anchors = [
+  "NSR:StopPlace:645", # Dombås
+  "NSR:StopPlace:520", # Åndalsnes
+]
+
+[[corridors]]
+id = "no-rorosbanen"
+name = "Hamar – Elverum – Røros – Støren"
+anchors = [
+  "NSR:StopPlace:219", # Hamar
+  "NSR:StopPlace:117", # Elverum
+  "NSR:StopPlace:699", # Tynset
+  "NSR:StopPlace:53", # Røros
+  "NSR:StopPlace:603", # Støren
+]
+
+[[corridors]]
+id = "no-nordlandsbanen"
+name = "Trondheim – Steinkjer – Mosjøen – Mo i Rana – Bodø"
+anchors = [
+  "NSR:StopPlace:659", # Trondheim S
+  "NSR:StopPlace:712", # Stjørdal
+  "NSR:StopPlace:714", # Steinkjer
+  "NSR:StopPlace:351", # Grong
+  "NSR:StopPlace:211", # Mosjøen
+  "NSR:StopPlace:195", # Mo i Rana
+  "NSR:StopPlace:176", # Fauske
+  "NSR:StopPlace:507", # Bodø
+]
+
+[[corridors]]
+id = "no-meraakerbanen"
+name = "Hell – Storlien"
+anchors = [
+  "NSR:StopPlace:141", # Hell
+  "NSR:StopPlace:180", # Meråker
+  "NSR:StopPlace:591", # Storlien
+]
+
+[[corridors]]
+id = "no-bergensbanen"
+name = "Drammen – Hønefoss – Geilo – Myrdal – Voss – Bergen"
+anchors = [
+  "NSR:StopPlace:11", # Drammen
+  "NSR:StopPlace:245", # Hokksund
+  "NSR:StopPlace:158", # Hønefoss
+  "NSR:StopPlace:324", # Gol
+  "NSR:StopPlace:318", # Geilo
+  "NSR:StopPlace:200", # Finse
+  "NSR:StopPlace:222", # Myrdal
+  "NSR:StopPlace:440", # Voss
+  "NSR:StopPlace:398", # Arna
+  "NSR:StopPlace:548", # Bergen
+]
+
+[[corridors]]
+id = "no-flaamsbana"
+name = "Myrdal – Flåm"
+anchors = [
+  "NSR:StopPlace:222", # Myrdal
+  "NSR:StopPlace:231", # Flåm
+]
+
+[[corridors]]
+id = "no-sorlandsbanen"
+name = "Drammen – Kongsberg – Nordagutu – Kristiansand – Egersund – Stavanger"
+anchors = [
+  "NSR:StopPlace:11", # Drammen
+  "NSR:StopPlace:519", # Kongsberg
+  "NSR:StopPlace:263", # Nordagutu
+  "NSR:StopPlace:590", # Bø
+  "NSR:StopPlace:250", # Nelaug
+  "NSR:StopPlace:609", # Kristiansand
+  "NSR:StopPlace:82", # Egersund
+  "NSR:StopPlace:702", # Sandnes sentrum
+  "NSR:StopPlace:596", # Stavanger
+]
+
+[[corridors]]
+id = "no-vestfoldbanen"
+name = "Drammen – Tønsberg – Sandefjord – Larvik – Porsgrunn – Skien"
+anchors = [
+  "NSR:StopPlace:11", # Drammen
+  "NSR:StopPlace:259", # Holmestrand
+  "NSR:StopPlace:653", # Tønsberg
+  "NSR:StopPlace:108", # Sandefjord
+  "NSR:StopPlace:506", # Larvik
+  "NSR:StopPlace:12", # Porsgrunn
+  "NSR:StopPlace:136", # Skien
+]
+
+[[corridors]]
+id = "no-bratsbergbanen"
+name = "Porsgrunn – Skien – Nordagutu – Notodden"
+anchors = [
+  "NSR:StopPlace:12", # Porsgrunn
+  "NSR:StopPlace:136", # Skien
+  "NSR:StopPlace:263", # Nordagutu
+  "NSR:StopPlace:61101", # Notodden
+]
+
+[[corridors]]
+id = "no-ostfoldbanen"
+name = "Oslo S – Ski – Moss – Fredrikstad – Halden"
+anchors = [
+  "NSR:StopPlace:337", # Oslo S
+  "NSR:StopPlace:127", # Ski
+  "NSR:StopPlace:203", # Moss
+  "NSR:StopPlace:239", # Fredrikstad
+  "NSR:StopPlace:94", # Sarpsborg
+  "NSR:StopPlace:192", # Halden
+]
+
+[[corridors]]
+id = "no-ostre-linje"
+name = "Ski – Mysen – Rakkestad (Østre linje)"
+anchors = [
+  "NSR:StopPlace:127", # Ski
+  "NSR:StopPlace:412", # Askim
+  "NSR:StopPlace:226", # Mysen
+  "NSR:StopPlace:64", # Rakkestad
+]
+
+[[corridors]]
+id = "no-kongsvingerbanen"
+name = "Lillestrøm – Kongsvinger – Charlottenberg"
+anchors = [
+  "NSR:StopPlace:451", # Lillestrøm
+  "NSR:StopPlace:540", # Årnes
+  "NSR:StopPlace:635", # Kongsvinger
+  "NSR:StopPlace:615", # Charlottenberg
+]
+
+[[corridors]]
+id = "no-gjovikbanen"
+name = "Oslo S – Grefsen – Hakadal – Jaren – Gjøvik"
+anchors = [
+  "NSR:StopPlace:337", # Oslo S
+  "NSR:StopPlace:343", # Grefsen
+  "NSR:StopPlace:61", # Hakadal
+  "NSR:StopPlace:46", # Roa
+  "NSR:StopPlace:336", # Jaren
+  "NSR:StopPlace:302", # Gjøvik
+]
+
+[[corridors]]
+id = "no-arendalsbanen"
+name = "Nelaug – Arendal"
+anchors = [
+  "NSR:StopPlace:250", # Nelaug
+  "NSR:StopPlace:380", # Arendal
+]
