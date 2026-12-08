@@ -1116,6 +1116,38 @@ Feedback: DB long-distance realtime is well covered in ÖBB HAFAS, but many Swis
 
 **Suggested**: Switzerland first (opentransportdata.swiss GTFS-RT, licence check first), proxy fetching every minute, merged into train run, departure board and Bildfahrplan, radar delay colour only; then Renfe GTFS-RT for Spain the same way.
 
+**Switzerland (checked 2026-12-08)**: feedback again: "in Switzerland many trains lack realtime at ÖBB". Measured with ÖBB HAFAS departure boards for the coming hour (12:40, a Tuesday; trains only, realtime = `when.actual`):
+
+| Station                    | Trains | With realtime in ÖBB HAFAS                      |
+| -------------------------- | ------ | ----------------------------------------------- |
+| Zürich HB                  | 86     | 85 (SBB 83/84, SOB 2/2)                         |
+| Bern                       | 66     | 6 (BLS 0/33, RBS 0/20, SBB 5/11)                |
+| Basel SBB                  | 25     | 7 (SBB 5/19, DB FV 2/2)                         |
+| Luzern                     | 26     | 2 (Zentralbahn 0/6, SBB 2/12, SOB 0/3, BLS 0/4) |
+| Genève                     | 24     | 2 (SBB 2/23)                                    |
+| Lugano                     | 17     | 3 (SBB 3/15)                                    |
+| Innsbruck Hbf (comparison) | 15     | 15                                              |
+| München Hbf (comparison)   | 82     | 50                                              |
+
+So ÖBB HAFAS has Swiss realtime almost only around Zürich; BLS, RBS and Zentralbahn none.
+
+**opentransportdata.swiss GTFS-RT, terms checked** ([terms of use](https://opentransportdata.swiss/en/terms-of-use/), [GTFS-RT cookbook](https://opentransportdata.swiss/de/cookbook/realtime-prediction-cookbook/gtfs-rt/), [realtime cookbook](https://opentransportdata.swiss/en/cookbook/realtime-prediction-cookbook/)):
+
+- Reuse: "The data obtained can be processed, analysed and published, including incorporating additional data" (processing includes "aggregating them, selecting them or supplementing them with other data"). Attribution: "The URL opentransportdata.swiss must be cited as the source for raw data in publications and analyses"; processed data is published under the data user's name. Commercial use not addressed (zugx is free anyway). Swiss law.
+- Freshness: processed data "must be updated regularly and at the same frequency as the underlying raw data" → fetch every 30 s.
+- Access: free API key after registration (API Manager), may be withdrawn on non-compliance. Not stated whether one key may serve a public website with many users → ask in writing.
+- Limit: 2 requests per minute per key (sliding window, `{"error": "Rate limit exceeded"}`); the feed is cached for 30 s, so 2 updates per minute anyway.
+- Endpoint: `GET https://api.opentransportdata.swiss/la/gtfs-rt` (protobuf; `?format=JSON` only for testing), "all transport companies that deliver real-time data" (availability varies per company). Also SIRI-ET / SIRI-PT (SIRI-PT: 24 per day, 10 per hour, the day's timetable).
+
+**Plan for Switzerland**:
+
+1. A small server service (zugx's first; in the container, or a Cloudflare Worker with a cron trigger): fetches the GTFS-RT feed every 30 s with the key (never in the browser) and writes the current delays as a small JSON (per train: date, operator, number, per stop: planned/actual arrival/departure, cancelled), cached by Cloudflare for all users.
+2. Matching: by train number, day and operator, not by GTFS trip id (changes with each GTFS release, twice a week); stops by the 85… station numbers, as in HAFAS.
+3. Merging: only where ÖBB HAFAS has no realtime for that train and stop, marked "Realtime: SBB (opentransportdata.swiss)"; departure boards, train runs and the Bildfahrplan's live overlay first; the radar only the delay colour (HAFAS computes the positions).
+4. Attribution on the copyright page and with the times.
+
+Open: the API key (registered by the user), the hosting decision, and a written question to opentransportdata.swiss whether one key may serve a public website.
+
 **Germany (checked 2026-12-06)**: DB switched off its HAFAS API (mgate) around January 2025 (hafas-client's DB profile, KDE bug 499193, v6.db.transport.rest). Its replacement in the community, db-vendo-client, wraps the DB Navigator's "vendo"/"movas" API: unofficial, much tighter rate limits, may be switched off, no radar, and its readme says DB's permission is needed.
 
 | Option                              | Gives                                                               | Catch                                                                                         |
