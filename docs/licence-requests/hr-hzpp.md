@@ -103,3 +103,52 @@ next to the data source. We are happy to answer any questions.
 Kind regards,
 Simon Legner
 zugx — https://zugx.legner.me
+
+## Reply
+
+From Zoran Marinčić (HŽPP), Tue, 8 Dec 2026, 13:23, cc pristupinfo@hzpp.hr and the IT
+department (DG Informatika); subject "RE: Zahtjev za ponovnu uporabu informacija: GTFS vozni red
+HŽPP-a / Request to re-use HŽPP's GTFS timetable":
+
+> Hvala Vam na upitu i na interesu za uključivanje voznog reda HŽ Putničkog prijevoza u projekt
+> zugx.
+>
+> Na stranici voznog reda HŽPP-a uz GTFS datoteku sada su objavljeni i Uvjeti korištenja GTFS
+> podataka.
+>
+> GTFS podatke možete koristiti u projektu zugx u skladu s objavljenim uvjetima. U dokumentu su
+> navedena pravila ponovne uporabe podataka i način navođenja izvora. Na objavu izvedenih datoteka
+> u javnom repozitoriju također se primjenjuju objavljeni uvjeti.
+
+In short: zugx may use the GTFS under the terms now published next to it on
+https://www.hzpp.hr/hr/vozni-red, which also cover publishing derived files in the public
+repository.
+
+## Terms of use ("Uvjeti korištenja GTFS podataka HŽPP-a")
+
+https://www.hzpp.hr/api/v1/repository/download/a36968de-b7ba-4699-a76e-6a9f24d665ee (PDF, one
+page, created 8 Dec 2026); the feed: https://www.hzpp.hr/GTFS_files.zip.
+
+- **Licence**: the Open Licence of the Republic of Croatia (Otvorena dozvola, NN 67/17, Annex I),
+  free, without registration or individual approval. Commercial and non-commercial use,
+  download, storage, copying, sharing, processing and combining with other data are allowed, on
+  websites, in apps, for research and journey planners.
+- **Attribution**: name "HŽ Putnički prijevoz d.o.o." as the source, link the published dataset,
+  name and link the Open Licence, give the date of the last change (if HŽPP published one) and
+  the update interval; modified, adapted or combined data must be marked as such next to the
+  source. Example: "HŽ Putnički prijevoz d.o.o. (GTFS vozni red), Otvorena dozvola. Posljednja
+  izmjena skupa [date of the last download]."
+- **Not official**: the attribution doesn't mean HŽPP endorses the service; no HŽPP logos. A public
+  website showing the data must show, in an easily found place (next to the source, or "about"),
+  this or an equivalent notice: "Ova web-stranica odnosno aplikacija nije službena usluga društva
+  HŽ Putnički prijevoz d.o.o. Za upite, primjedbe i reklamacije povezane s njezinim sadržajem ili
+  radom obratite se administratoru stranice odnosno pružatelju aplikacije. Za službene informacije
+  o putovanju i prigovore vezane uz uslugu prijevoza obratite se HŽ Putničkom prijevozu." (This
+  website is not an official service of HŽPP; questions about its content go to its operator;
+  official travel information and complaints to HŽPP.)
+- **Own responsibility**: the reuser is responsible for its processing, display and updating;
+  suspected errors in the GTFS can be reported to HŽPP's IT service. The feed is the planned
+  timetable only (no realtime).
+
+Verdict: cleared for zugx, with the attribution (source, dataset link, Open Licence link, date
+and update interval, "modified/combined") and the "not an official HŽPP service" notice.
