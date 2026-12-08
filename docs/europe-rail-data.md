@@ -113,7 +113,7 @@ Details per country (agents' findings): see "NeTEx check — details" below.
 - **Licence** ("Retningslinjer for Labs"): access to Rejseplan's data is under CC BY 4.0. Static data may be used commercially (paid apps, websites, ad-funded); only the RESTful API needs a paid agreement for commercial use. Guidelines "Use it – don't abuse it": don't alter the data so it deviates from the original, don't present it misleadingly. Map, address and road data from Klimadatastyrelsen and the background maps may not be redistributed (not in the GTFS). Rejseplan may close access without notice on abuse or server overload.
 - **GTFS Schedule/Static** ("Om GTFS Schedule/Static"): updated about every 14 days, at least 2 months ahead, no real-time data; an archive back to 2025-12-15. One stop id per physical stop; transfers between nearby stops (station ↔ bus stop) are included.
 - **Access** ("Adgang til data fra Labs"): request via the Labs contact form; after approval Rejseplan creates a Labs user for the e-mail address, and the download is found in Labs. NeTEx and SIRI-ET come from the NAP (Dataudveksleren) instead, free after registration.
-- **Status in zugx:** not built yet; waiting for Labs access. Attribution to use: "Rejseplanen (labs.rejseplan.dk), CC BY 4.0, modified".
+- **Status in zugx:** not built yet; access requested 2026-12-08 (Labs request #126242, GTFS, "Gratis tjeneste"), open. Attribution to use: "Rejseplanen (labs.rejseplan.dk), CC BY 4.0, modified".
 
 ## Details: Italy
 
