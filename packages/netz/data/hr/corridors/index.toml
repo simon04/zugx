@@ -1,0 +1,422 @@
+day = "2026-12-09"
+begin = "2025-12-08"
+end = "2026-12-13"
+source = "HŽ Putnički prijevoz d.o.o. (GTFS vozni red), modified and combined by zugx 2026 (Otvorena dozvola (Open Licence of the Republic of Croatia))"
+aliases = {}
+
+[[corridors]]
+id = "hr-m101"
+name = "Savski Marof – Zagreb Glavni kolodvor"
+from = "Savski Marof"
+to = "Zagreb Glavni kolodvor"
+km = 23
+stations = 10
+trains = 100
+file = "hr-m101.toml"
+major = ["Savski Marof", "Zaprešić", "Zagreb Glavni kolodvor"]
+names = ["Savski Marof", "Brdovec", "Zaprešić Savska", "Zaprešić", "Podsused Stajalište", "Gajnice", "Vrapče", "Kustošija", "Zagreb Zapadni Kolodvor", "Zagreb Glavni kolodvor"]
+cats = { R = 95, INT = 2, EC = 2, EN = 1 }
+lines = [
+  { id = "m101", ref = "M101", name = "M101 (Dobova) – Državna granica – Savski Marof – Zagreb Glavni kolodvor", stations = 10 },
+]
+
+[[corridors]]
+id = "hr-m102-m103"
+name = "Zagreb – Dugo Selo – Novska"
+from = "Zagreb Glavni kolodvor"
+to = "Novska"
+km = 114.2
+stations = 25
+trains = 118
+file = "hr-m102-m103.toml"
+major = ["Zagreb Glavni kolodvor", "Dugo Selo", "Ivanić Grad", "Kutina", "Banova Jaruga", "Novska"]
+names = ["Zagreb Glavni kolodvor", "Maksimir", "Trnava", "Čulinec", "Sesvetska Sopnica", "Sesvete", "Sesvetski Kraljevec", "Dugo Selo", "Ostrna", "Prečec stajalište", "Ivanić Grad", "Deanovec", "Širinec", "Novoselec", "Ludina", "Popovača", "Voloder", "Moslavačka Gračenica", "Repušnica", "Kutina", "Ilova", "Banova Jaruga", "Lipovljani", "Stara Subocka", "Novska"]
+cats = { R = 115, IC = 2, INT = 1 }
+lines = [
+  { id = "m103", ref = "M103", name = "M103 Dugo Selo – Novska", stations = 18 },
+  { id = "m102", ref = "M102", name = "M102 Zagreb Glavni kolodvor – Dugo Selo", stations = 8 },
+]
+
+[[corridors]]
+id = "hr-m104"
+name = "Novska – Slavonski Brod – Vinkovci – Tovarnik"
+from = "Novska"
+to = "Tovarnik"
+km = 205.1
+stations = 38
+trains = 42
+file = "hr-m104.toml"
+major = ["Novska", "Nova Gradiška", "Slavonski Brod", "Strizivojna-Vrpolje", "Vinkovci", "Tovarnik"]
+names = ["Novska", "Rajić", "Okučani", "Dragalić", "Nova Gradiška", "Zapolje", "Staro Petrovo Selo", "Vrbova", "Nova Kapela-Batrina", "Lužani-Malino", "Oriovac", "Brodski Stupnik", "Kuti", "Stari Slatnik", "Sibinj", "Slobodnica", "Slavonski Brod", "Donja Vrba", "Zadubravlje", "Garčin", "Staro Topolje", "Andrijevci", "Perkovci", "Strizivojna-Vrpolje", "Stari Mikanovci", "Vođinci", "Ivankovo", "Vinkovci", "Mirkovci", "Novi Jankovci", "Sremske Laze", "Slakovci", "Orolik", "Đeletovci stajalište", "Vinkovački Banovci", "Šidski Banovci", "Ilača", "Tovarnik"]
+cats = { R = 41, INT = 1 }
+lines = [
+  { id = "m104", ref = "M104", name = "M104 Novska – Vinkovci – Tovarnik – Državna granica – (Šid)", stations = 38 },
+  { id = "l205", ref = "L205", name = "L205 Nova Kapela-Batrina – Pleternica – Našice", stations = 16 },
+]
+
+[[corridors]]
+id = "hr-m201"
+name = "Dugo Selo – Križevci – Koprivnica"
+from = "Dugo Selo"
+to = "Koprivnica"
+km = 70.5
+stations = 13
+trains = 43
+file = "hr-m201.toml"
+major = ["Dugo Selo", "Vrbovec", "Križevci", "Koprivnica"]
+names = ["Dugo Selo", "Božjakovina", "Vrbovec", "Gradec", "Repinec", "Križevci", "Majurec", "Vojakovački Kloštar", "Carevdar", "Lepavina", "Sokolovac", "Mučna Reka", "Koprivnica"]
+cats = { R = 40, IC = 3 }
+
+[[corridors]]
+id = "hr-m202"
+name = "Zagreb – Karlovac – Ogulin – Rijeka"
+from = "Zagreb Glavni kolodvor"
+to = "Rijeka"
+km = 185.1
+stations = 47
+trains = 48
+file = "hr-m202.toml"
+major = ["Zagreb Glavni kolodvor", "Karlovac", "Generalski Stol", "Gornje Dubrave", "Oštarije", "Ogulin", "Moravice", "Delnice", "Rijeka"]
+names = ["Zagreb Glavni kolodvor", "Remetinec", "Hrvatski Leskovac", "Horvati", "Mavračići", "Zdenčina", "Desinec", "Jastrebarsko", "Domagović", "Lazina", "Draganići", "Karlovac", "Karlovac Centar", "Mrzlo Polje", "Duga Resa", "Belavići", "Zvečaj", "Gornji Zvečaj", "Generalski Stol", "Donje Dubrave", "Gornje Dubrave", "Tounj", "Kukača", "Košare", "Oštarije", "Ogulin", "Ogulinski Hreljin", "Gomirje", "Vrbovsko", "Moravice", "Brod Moravice", "Žrnovac", "Skrad", "Kupjak", "Zalesina", "Delnice", "Lokve", "Vrata", "Fužine", "Lič", "Drivenik", "Zlobin", "Plase", "Meja", "Škrljevo", "Sušak-Pećine", "Rijeka"]
+cats = { R = 46, IC = 2 }
+lines = [
+  { id = "m202", ref = "M202", name = "M202 Zagreb Glavni kolodvor – Karlovac – Rijeka", stations = 46 },
+]
+
+[[corridors]]
+id = "hr-m502"
+name = "Zagreb – Velika Gorica – Sisak – Sunja – Novska"
+from = "Zagreb Glavni kolodvor"
+to = "Novska"
+km = 116
+stations = 25
+trains = 44
+file = "hr-m502.toml"
+major = ["Zagreb Glavni kolodvor", "Velika Gorica", "Sisak", "Sunja", "Novska"]
+names = ["Zagreb Glavni kolodvor", "Zagreb Klara", "Buzin", "Odra", "Velika Gorica", "Mraclin", "Turopolje", "Pešćenica", "Lekenik", "Greda", "Stupno", "Sisak", "Sisak Caprag", "Blinjski Kut", "Brđani Krajiški", "Sunja", "Staza", "Papići", "Šaš", "Živaja", "Cerovljani", "Hrvatska Dubica", "Višnjica", "Jasenovac", "Novska"]
+cats = { R = 44 }
+lines = [
+  { id = "m502-zagreb-glavni-kolodvor-velika-gorica-sisak-novska", ref = "M502-1;M502-2", name = "M502 Zagreb Glavni kolodvor – Velika Gorica – Sisak – Novska", stations = 24 },
+]
+
+[[corridors]]
+id = "hr-m604"
+name = "Oštarije – Gospić – Knin – Split"
+from = "Oštarije"
+to = "Split"
+km = 272.6
+stations = 40
+trains = 59
+file = "hr-m604.toml"
+major = ["Oštarije", "Josipdol", "Plaški", "Gospić", "Gračac", "Knin", "Perković", "Split"]
+names = ["Oštarije", "Josipdol", "Vojnovac", "Lički Podhum", "Latin", "Plaški", "Vrhovine", "Ličko Lešće", "Perušić", "Gospić", "Lovinac", "Gračac", "Knin", "Kaldrma", "Kosovo", "Tepljuh", "Siverić", "Drniš", "Žitnić", "Sedramić", "Planjane", "Unešić", "Cera", "Koprno", "Perković", "Donji Dolac", "Primorski Dolac", "Bakovići", "Preslo", "Prgomet", "Labin Dalmatinski", "Sadine", "Kaštel Stari", "Kaštel Kambelovac", "Kaštel Gomilica", "Kaštel Sućurac", "Solin", "Dujmovača", "Split Predgrađe", "Split"]
+cats = { R = 57, IC = 2 }
+
+[[corridors]]
+id = "hr-m607"
+name = "Perković – Šibenik"
+from = "Perković"
+to = "Šibenik"
+km = 21.5
+stations = 8
+trains = 14
+file = "hr-m607.toml"
+major = ["Perković", "Šibenik"]
+names = ["Perković", "Ripište", "Dabar", "Primorsko Vrpolje", "Primorski Sveti Juraj", "Ražine", "Mandalina", "Šibenik"]
+cats = { R = 14 }
+lines = [
+  { id = "m607", ref = "M607", name = "M607 Perković – Šibenik", stations = 8 },
+  { id = "l211", ref = "L211", name = "L211 Ražine – Šibenik Luka", stations = 3 },
+]
+
+[[corridors]]
+id = "hr-r201"
+name = "Zagreb – Zaprešić – Zabok – Varaždin – Čakovec"
+from = "Zagreb Glavni kolodvor"
+to = "Čakovec"
+km = 105.3
+stations = 32
+trains = 174
+file = "hr-r201.toml"
+major = ["Zagreb Glavni kolodvor", "Zaprešić", "Zabok", "Varaždin", "Čakovec"]
+names = ["Zagreb Glavni kolodvor", "Zagreb Zapadni Kolodvor", "Kustošija", "Vrapče", "Gajnice", "Podsused Stajalište", "Zaprešić", "Novi Dvori", "Pojatno", "Kupljenovo", "Luka", "Žeinci", "Veliko Trgovišće", "Zabok", "Hum-Lug", "Dubrava Zabočka", "Špičkovina", "Bedekovčina", "Poznanovec", "Zlatar Bistrica", "Donji Lipovec", "Konjšćina", "Hrašćina-Trgovišće", "Budinšćina", "Podrute", "Mađarevo", "Novi Marof", "Krušljevec", "Doljan", "Turčin", "Varaždin", "Čakovec"]
+cats = { R = 169, INT = 2, EC = 2, EN = 1 }
+lines = [
+  { id = "r201", ref = "R201", name = "R201 Zaprešić – Zabok – Varaždin – Čakovec", stations = 25 },
+  { id = "m101", ref = "M101", name = "M101 (Dobova) – Državna granica – Savski Marof – Zagreb Glavni kolodvor", stations = 7 },
+]
+
+[[corridors]]
+id = "hr-r106"
+name = "Zabok – Krapina – Đurmanec"
+from = "Zabok"
+to = "Đurmanec"
+km = 22.6
+stations = 10
+trains = 38
+file = "hr-r106.toml"
+major = ["Zabok", "Krapina", "Đurmanec"]
+names = ["Zabok", "Štrucljevo", "Sveti Križ Začretje", "Dukovec", "Velika Ves", "Pristava Krapinska", "Krapina", "Doliće", "Žutnica", "Đurmanec"]
+cats = { R = 38 }
+lines = [
+  { id = "r106", ref = "R106", name = "R106 Zabok – Krapina – Đurmanec – Državna granica – (Rogatec)", stations = 10 },
+]
+
+[[corridors]]
+id = "hr-l202"
+name = "Zabok – Hum-Lug – Gornja Stubica"
+from = "Zabok"
+to = "Gornja Stubica"
+km = 10.6
+stations = 6
+trains = 44
+file = "hr-l202.toml"
+major = ["Zabok", "Hum-Lug", "Gornja Stubica"]
+names = ["Zabok", "Hum-Lug", "Oroslavje", "Stubičke Toplice", "Donja Stubica", "Gornja Stubica"]
+cats = { R = 44 }
+lines = [
+  { id = "l202", ref = "L202", name = "L202 Hum-Lug rasputnica – Gornja Stubica", stations = 5 },
+]
+
+[[corridors]]
+id = "hr-r202-west"
+name = "Varaždin – Koprivnica – Virovitica"
+from = "Varaždin"
+to = "Virovitica"
+km = 113.4
+stations = 21
+trains = 50
+file = "hr-r202-west.toml"
+major = ["Varaždin", "Ludbreg", "Koprivnica", "Virovitica"]
+names = ["Varaždin", "Zbelava", "Jalžabet", "Novakovec", "Martijanec", "Ludbreg", "Čukovec", "Rasinja", "Kunovec-Subotica", "Koprivnica", "Bregi", "Novigrad Podravski", "Virje", "Đurđevac", "Kalinovac", "Kloštar", "Pitomača", "Vukosavljevica", "Špišić Bukovica", "Virovitica grad", "Virovitica"]
+cats = { R = 48, IC = 2 }
+lines = [
+  { id = "r202", ref = "R202", name = "R202 Varaždin – Koprivnica – Virovitica – Osijek – Dalj", stations = 20 },
+]
+
+[[corridors]]
+id = "hr-r202-east"
+name = "Virovitica – Slatina – Našice – Osijek – Dalj"
+from = "Virovitica"
+to = "Dalj"
+km = 154.3
+stations = 37
+trains = 23
+file = "hr-r202-east.toml"
+major = ["Virovitica", "Slatina", "Našice", "Osijek", "Dalj"]
+names = ["Virovitica", "Suhopolje", "Pčelić", "Cabuna", "Podravska Bistrica", "Sladojevci", "Slatina", "Nova Bukovica", "Mikleuš", "Čačinci", "Zdenci-Orahovica", "Feričanci", "Đurđenovac", "Velimirovac", "Našice", "Jelisavac", "Našička Breznica", "Niza", "Koška", "Normanci", "Cret", "Bizovac", "Samatovci", "Josipovac", "Višnjevac IPK", "Višnjevac", "Frigis - Osijek", "Petrove Gore", "Vodovod", "Osijek", "Osijek OLT", "Osijek Donji grad", "Standard", "Osijek Luka", "Sarvaš", "Bijelo Brdo", "Dalj"]
+cats = { R = 21, IC = 2 }
+lines = [
+  { id = "r202", ref = "R202", name = "R202 Varaždin – Koprivnica – Virovitica – Osijek – Dalj", stations = 37 },
+  { id = "l205", ref = "L205", name = "L205 Nova Kapela-Batrina – Pleternica – Našice", stations = 16 },
+]
+
+[[corridors]]
+id = "hr-m501"
+name = "Čakovec – Kotoriba"
+from = "Čakovec"
+to = "Kotoriba"
+km = 34.5
+stations = 7
+trains = 32
+file = "hr-m501.toml"
+major = ["Čakovec", "Kotoriba"]
+names = ["Čakovec", "Čakovec-Buzovec", "Mala Subotica", "Čehovec", "Donji Kraljevec", "Donji Mihaljevec", "Kotoriba"]
+cats = { R = 32 }
+lines = [
+  { id = "m501", ref = "M501", name = "M501 (Središče) – Državna granica – Čakovec – Kotoriba – Državna granica – (Murakeresztur)", stations = 7 },
+]
+
+[[corridors]]
+id = "hr-l101"
+name = "Čakovec – Mursko Središće"
+from = "Čakovec"
+to = "Mursko Središće"
+km = 16
+stations = 5
+trains = 32
+file = "hr-l101.toml"
+major = ["Čakovec", "Mursko Središće"]
+names = ["Čakovec", "Čakovec-Buzovec", "Novo Selo Rok", "Vratišinec", "Mursko Središće"]
+cats = { R = 32 }
+lines = [
+  { id = "l101", ref = "L101", name = "L101 Čakovec – Mursko Središće – Državna granica – (Lendava)", stations = 5 },
+]
+
+[[corridors]]
+id = "hr-l201"
+name = "Varaždin – Ivanec"
+from = "Varaždin"
+to = "Ivanec"
+km = 21.8
+stations = 5
+trains = 14
+file = "hr-l201.toml"
+major = ["Varaždin", "Ivanec"]
+names = ["Varaždin", "Vidovec", "Cerje Tužno", "Stažnjevec", "Ivanec"]
+cats = { R = 14 }
+lines = [
+  { id = "l201", ref = "L201", name = "L201 Varaždin – Ivanec – Golubovec", stations = 5 },
+]
+
+[[corridors]]
+id = "hr-l214-l203"
+name = "Vrbovec – Gradec – Sveti Ivan Žabno – Bjelovar – Kloštar"
+from = "Vrbovec"
+to = "Kloštar"
+km = 70.6
+stations = 20
+trains = 46
+file = "hr-l214-l203.toml"
+major = ["Vrbovec", "Gradec", "Sveti Ivan Žabno", "Bjelovar", "Kloštar"]
+names = ["Vrbovec", "Gradec", "Lubena", "Remetinec Križevački", "Haganj", "Sveti Ivan Žabno", "Cirkvena", "Hrsovo", "Rovišće", "Žabjak", "Klokočevac", "Stare Plavnice", "Bjelovar", "Grginac", "Grginac Novi", "Veliko Trojstvo", "Mišulinovac", "Paulovac", "Sirova Katalena", "Kloštar"]
+cats = { R = 44, IC = 2 }
+lines = [
+  { id = "l203", ref = "L203", name = "L203 Križevci – Bjelovar – Kloštar", stations = 15 },
+  { id = "l214", ref = "L214", name = "L214 Gradec – Sveti Ivan Žabno", stations = 4 },
+]
+
+[[corridors]]
+id = "hr-l204"
+name = "Banova Jaruga – Daruvar"
+from = "Banova Jaruga"
+to = "Daruvar"
+km = 36.3
+stations = 13
+trains = 8
+file = "hr-l204.toml"
+major = ["Banova Jaruga", "Daruvar"]
+names = ["Banova Jaruga", "Međurić", "Poljana", "Brezine-Bujavica", "Kukunjevac", "Dobrovac", "Lipik", "Pakrac Grad", "Pakrac", "Badljevina", "Sirač", "Bijela", "Daruvar"]
+cats = { R = 8 }
+lines = [
+  { id = "l204", ref = "L204", name = "L204 Banova Jaruga – Daruvar – Pčelić rasputnica", stations = 13 },
+]
+
+[[corridors]]
+id = "hr-l205-l206"
+name = "Nova Kapela-Batrina – Pleternica – Požega – Velika"
+from = "Nova Kapela-Batrina"
+to = "Velika"
+km = 45.2
+stations = 12
+trains = 20
+file = "hr-l205-l206.toml"
+major = ["Nova Kapela-Batrina", "Pleternica", "Požega", "Velika"]
+names = ["Nova Kapela-Batrina", "Dragovci", "Ratkovica", "Bučje-Koprivnica", "Sulkovci", "Pleternica", "Novoselci", "Blacko-Jakšić", "Požega", "Mihaljevci", "Trenkovo", "Velika"]
+cats = { R = 20 }
+lines = [
+  { id = "l206", ref = "L206", name = "L206 Pleternica – Požega – Velika", stations = 6 },
+]
+
+[[corridors]]
+id = "hr-m302"
+name = "Strizivojna-Vrpolje – Đakovo – Osijek"
+from = "Strizivojna-Vrpolje"
+to = "Osijek"
+km = 49.6
+stations = 10
+trains = 13
+file = "hr-m302.toml"
+major = ["Strizivojna-Vrpolje", "Đakovo", "Osijek"]
+names = ["Strizivojna-Vrpolje", "Budrovci", "Đakovo", "Viškovci", "Lipovac-Koritna", "Hrastovac Vučki", "Dopsin", "Vladislavci", "Čepin", "Osijek"]
+cats = { R = 13 }
+lines = [
+  { id = "l205", ref = "L205", name = "L205 Nova Kapela-Batrina – Pleternica – Našice", stations = 10 },
+  { id = "m302", ref = "M302", name = "M302 Osijek – Đakovo – Strizivojna-Vrpolje", stations = 9 },
+]
+
+[[corridors]]
+id = "hr-m303"
+name = "Strizivojna-Vrpolje – Slavonski Šamac"
+from = "Strizivojna-Vrpolje"
+to = "Slavonski Šamac"
+km = 20.3
+stations = 4
+trains = 6
+file = "hr-m303.toml"
+major = ["Strizivojna-Vrpolje", "Slavonski Šamac"]
+names = ["Strizivojna-Vrpolje", "Kopanica-Beravci", "Sikirevci", "Slavonski Šamac"]
+cats = { R = 6 }
+lines = [
+  { id = "m303", ref = "M303", name = "M303 Strizivojna-Vrpolje – Slavonski Šamac – Državna granica – (Bosanski Šamac)", stations = 3 },
+]
+
+[[corridors]]
+id = "hr-m301"
+name = "Osijek – Beli Manastir"
+from = "Osijek"
+to = "Beli Manastir"
+km = 28.3
+stations = 5
+trains = 20
+file = "hr-m301.toml"
+major = ["Osijek", "Beli Manastir"]
+names = ["Osijek", "Osijek Dravski Most", "Darda", "Čeminac", "Beli Manastir"]
+cats = { R = 20 }
+lines = [
+  { id = "m301", ref = "M301", name = "M301 (Magyarbóly) – Državna granica – Beli Manastir – Osijek", stations = 5 },
+]
+
+[[corridors]]
+id = "hr-l208"
+name = "Vinkovci – Osijek"
+from = "Vinkovci"
+to = "Osijek"
+km = 34
+stations = 9
+trains = 15
+file = "hr-l208.toml"
+major = ["Vinkovci", "Osijek"]
+names = ["Vinkovci", "Ostrovo", "Gaboš", "Markušica-Antin", "Laslovo-Korođ", "Ernestinovo", "Antunovac", "Brijest", "Osijek"]
+cats = { R = 15 }
+lines = [
+  { id = "l208", ref = "L208", name = "L208 Vinkovci – Gaboš – Osijek", stations = 8 },
+]
+
+[[corridors]]
+id = "hr-m601"
+name = "Vinkovci – Vukovar"
+from = "Vinkovci"
+to = "Vukovar"
+km = 19.7
+stations = 5
+trains = 18
+file = "hr-m601.toml"
+major = ["Vinkovci", "Vukovar-Borovo naselje", "Vukovar"]
+names = ["Vinkovci", "Nuštar Stajalište", "Bršadin-Lipovača", "Vukovar-Borovo naselje", "Vukovar"]
+cats = { R = 18 }
+lines = [
+  { id = "m601", ref = "M601", name = "M601 Vinkovci – Vukovar-Borovo naselje – Vukovar", stations = 5 },
+]
+
+[[corridors]]
+id = "hr-l209"
+name = "Vinkovci – Županja"
+from = "Vinkovci"
+to = "Županja"
+km = 29.5
+stations = 7
+trains = 11
+file = "hr-l209.toml"
+major = ["Vinkovci", "Županja"]
+names = ["Vinkovci", "Vinkovačko Novo Selo", "Rokovci", "Andrijaševci", "Cerna", "Gradište", "Županja"]
+cats = { R = 11 }
+lines = [
+  { id = "l209", ref = "L209", name = "L209 Vinkovci – Županja", stations = 6 },
+]
+
+[[corridors]]
+id = "hr-r101"
+name = "Buzet – Pazin – Pula"
+from = "Buzet"
+to = "Pula"
+km = 81.6
+stations = 26
+trains = 14
+file = "hr-r101.toml"
+major = ["Buzet", "Lupoglav", "Pazin", "Pula"]
+names = ["Buzet", "Nugla", "Roč", "Ročko polje", "Lupoglav", "Hum u Istri", "Borut", "Cerovlje", "Novaki", "Pazin", "Heki", "Heki stajalište", "Sveti Petar u šumi", "Krajcar Brijeg", "Žminj", "Kanfanar", "Smoljanci", "Savićenta", "Čabrunići", "Čabrunići Selo", "Juršići", "Vodnjan", "Vodnjan stajalište", "Galižana", "Šijana", "Pula"]
+cats = { R = 14 }
+lines = [
+  { id = "r101", ref = "R101", name = "R101 (Podgorje) – Državna granica – Buzet – Pazin – Pula", stations = 26 },
+]

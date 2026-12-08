@@ -1,0 +1,39 @@
+id = "hr-m302"
+name = "Strizivojna-Vrpolje – Đakovo – Osijek"
+day = "2026-12-09"
+begin = "2025-12-08"
+end = "2026-12-13"
+source = "HŽ Putnički prijevoz d.o.o. (GTFS vozni red), modified and combined by zugx 2026 (Otvorena dozvola (Open Licence of the Republic of Croatia))"
+stations = [
+  { id = "i-o410", name = "Strizivojna-Vrpolje", km = 0, major = true, hafasId = "7800047" },
+  { id = "i-o469", name = "Budrovci", km = 4.4, major = false, hafasId = "7800233" },
+  { id = "i-o468", name = "Đakovo", km = 11.1, major = true, hafasId = "7800590" },
+  { id = "i-o467", name = "Viškovci", km = 15.2, major = false, hafasId = "7800539" },
+  { id = "i-o470", name = "Lipovac-Koritna", km = 27.6, major = false, hafasId = "7800362" },
+  { id = "i-o465", name = "Hrastovac Vučki", km = 30.7, major = false, hafasId = "7800555" },
+  { id = "i-o464", name = "Dopsin", km = 33.2, major = false, hafasId = "7800271" },
+  { id = "i-o463", name = "Vladislavci", km = 34.9, major = false, hafasId = "7800543" },
+  { id = "i-o462", name = "Čepin", km = 39.7, major = false, hafasId = "7800248" },
+  { id = "i-o485", name = "Osijek", km = 49.6, major = true, hafasId = "7800011" },
+]
+blocks = { up = [], down = [], known = [[0, 4.4], [4.4, 11.1], [11.1, 15.2], [15.2, 27.6], [27.6, 30.7], [30.7, 33.2], [33.2, 34.9], [34.9, 39.7], [39.7, 49.6]] }
+minRun = { R = [[2.8, 2.8], [5, 5], [6.4, 6.4], [8, 8], [2, 2], [1.6, 1.6], [1.3, 1.3], [3.1, 3.1], [7.2, 7.2]] }
+format = 2
+texts = ["Osijek", "Slavonski Brod", "Strizivojna-Vrpolje", "Erdut", "Slavonski Šamac", "Zagreb Glavni kolodvor", "Beli Manastir"]
+calendars = ["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8A=", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4A=", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA="]
+trains = [
+  ["R", "6311", -1, 0, 1, 0, "9,,256 -1,10,0 -1,4,0 -1,2,0 -1,3,0 -1,3,0 -1,9,0 -1,7,0 -1,8,0 -1,5,"],
+  ["R", "6300", 1, 2, 3, 1, "0,,323 1,4,0 1,8,1 1,6,0 1,9,0 1,3,0 1,3,0 1,2,0 1,5,1 1,10,"],
+  ["R", "6310", 1, 1, 0, 0, "0,,386 1,4,0 1,8,1 1,6,0 1,9,0 1,3,0 1,3,0 1,2,0 1,5,1 1,10,"],
+  ["R", "6321", -1, 0, 4, 0, "9,,454 -1,10,0 -1,4,0 -1,2,0 -1,3,0 -1,3,0 -1,9,0 -1,7,1 -1,8,0 -1,5,"],
+  ["R", "6320", 1, 4, 0, 0, "0,,610 1,4,0 1,8,1 1,6,0 1,9,0 1,3,0 1,3,0 1,2,0 1,5,1 1,10,"],
+  ["R", "6331", -1, 0, 2, 1, "9,,667 -1,10,0 -1,4,0 -1,2,0 -1,3,0 -1,3,0 -1,9,0 -1,7,1 -1,8,0 -1,5,"],
+  ["R", "6330", 1, 2, 0, 1, "0,,744 1,4,0 1,8,0 1,6,0 1,9,0 1,3,0 1,3,0 1,2,0 1,5,0 1,10,"],
+  ["R", "6323", -1, 0, 4, 1, "9,,810 -1,10,0 -1,4,0 -1,2,0 -1,3,0 -1,3,0 -1,9,0 -1,7,1 -1,8,0 -1,5,"],
+  ["R", "6301", -1, 3, 1, 1, "9,,926 -1,10,0 -1,4,0 -1,2,0 -1,3,0 -1,3,0 -1,9,0 -1,7,1 -1,8,0 -1,5,"],
+  ["R", "6322", 1, 4, 0, 1, "0,,1034 1,4,0 1,8,1 1,6,0 1,9,0 1,3,0 1,3,0 1,2,0 1,5,0 1,10,"],
+  ["R", "6324", 1, 4, 0, 1, "0,,1170 1,4,0 1,8,1 1,6,0 1,9,0 1,3,0 1,3,0 1,2,0 1,5,0 1,10,"],
+  ["R", "6333", -1, 0, 2, 0, "9,,1230 -1,10,0 -1,4,0 -1,2,0 -1,3,0 -1,3,0 -1,9,0 -1,7,1 -1,8,0 -1,5,"],
+  ["R", "1749", 1, 5, 0, 2, "0,,1252 2,11,10 7,31,"],
+  ["R", "6306", 1, 2, 6, 0, "0,,1303 1,4,0 1,8,0 1,6,0 1,9,0 1,3,0 1,3,0 1,2,0 1,5,0 1,10,"],
+]

@@ -1,0 +1,38 @@
+id = "hr-m601"
+name = "Vinkovci – Vukovar"
+day = "2026-12-09"
+begin = "2025-12-08"
+end = "2026-12-13"
+source = "HŽ Putnički prijevoz d.o.o. (GTFS vozni red), modified and combined by zugx 2026 (Otvorena dozvola (Open Licence of the Republic of Croatia))"
+stations = [
+  { id = "i-o412", name = "Vinkovci", km = 0, major = true, hafasId = "7800018" },
+  { id = "i-o414", name = "Nuštar Stajalište", km = 5.6, major = false, hafasId = "7800409" },
+  { id = "i-o416", name = "Bršadin-Lipovača", km = 13.1, major = false, hafasId = "7800229" },
+  { id = "i-o417", name = "Vukovar-Borovo naselje", km = 16.6, major = true, hafasId = "7800589" },
+  { id = "i-o439", name = "Vukovar", km = 19.7, major = true, hafasId = "7800073" },
+]
+blocks = { up = [], down = [], known = [[0, 5.6], [5.6, 13.1], [13.1, 16.6], [16.6, 19.7]] }
+minRun = { R = [[3.7, 3.7], [3.8, 3.8], [1.8, 1.8], [2.6, 2.6]] }
+format = 2
+texts = ["Vinkovci", "Vukovar", "Zagreb Glavni kolodvor"]
+calendars = ["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8A=", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4A="]
+trains = [
+  ["R", "2900", 1, 0, 1, 0, "0,,250 1,6,0 1,6,0 1,4,1 1,4,"],
+  ["R", "742", -1, 1, 2, 0, "4,,297 -1,4,1 -1,3,0 -1,5,0 -1,7,"],
+  ["R", "2902", 1, 0, 1, 1, "0,,386 1,5,0 1,5,0 1,4,1 1,4,"],
+  ["R", "2901", -1, 1, 0, 1, "4,,415 -1,3,1 -1,4,0 -1,5,0 -1,6,"],
+  ["R", "2904", 1, 0, 1, 0, "0,,443 1,5,0 1,5,0 1,4,1 1,4,"],
+  ["R", "2903", -1, 1, 0, 0, "4,,468 -1,3,1 -1,5,0 -1,4,0 -1,6,"],
+  ["R", "2906", 1, 0, 1, 0, "0,,553 1,5,0 1,5,0 1,4,1 1,4,"],
+  ["R", "2905", -1, 1, 0, 0, "4,,595 -1,3,1 -1,4,0 -1,5,0 -1,6,"],
+  ["R", "2908", 1, 0, 1, 0, "0,,629 1,5,0 1,5,0 1,4,1 1,4,"],
+  ["R", "2907", -1, 1, 0, 0, "4,,659 -1,3,1 -1,4,0 -1,5,0 -1,6,"],
+  ["R", "2910", 1, 0, 1, 1, "0,,730 1,5,0 1,5,0 1,4,1 1,4,"],
+  ["R", "2911", -1, 1, 0, 1, "4,,767 -1,3,1 -1,4,0 -1,5,0 -1,6,"],
+  ["R", "2912", 1, 0, 1, 1, "0,,833 1,5,0 1,5,0 1,4,1 1,4,"],
+  ["R", "2913", -1, 1, 0, 1, "4,,883 -1,3,1 -1,4,0 -1,5,0 -1,6,"],
+  ["R", "2914", 1, 0, 1, 0, "0,,936 1,5,0 1,5,0 1,4,1 1,4,"],
+  ["R", "2915", -1, 1, 0, 0, "4,,983 -1,3,1 -1,4,0 -1,5,0 -1,6,"],
+  ["R", "745", 1, 2, 1, 0, "0,,1193 1,6,0 2,9,1 1,4,"],
+  ["R", "2917", -1, 1, 0, 0, "4,,1260 -1,4,1 -1,4,0 -1,5,0 -1,7,"],
+]

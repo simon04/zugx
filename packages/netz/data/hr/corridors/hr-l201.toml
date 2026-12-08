@@ -1,0 +1,34 @@
+id = "hr-l201"
+name = "Varaždin – Ivanec"
+day = "2026-12-09"
+begin = "2025-12-08"
+end = "2026-12-13"
+source = "HŽ Putnički prijevoz d.o.o. (GTFS vozni red), modified and combined by zugx 2026 (Otvorena dozvola (Open Licence of the Republic of Croatia))"
+stations = [
+  { id = "i-o741", name = "Varaždin", km = 0, major = true, hafasId = "7800051" },
+  { id = "i-o757", name = "Vidovec", km = 9.8, major = false, hafasId = "7800535" },
+  { id = "i-o758", name = "Cerje Tužno", km = 12.7, major = false, hafasId = "7800238" },
+  { id = "i-o759", name = "Stažnjevec", km = 17.2, major = false, hafasId = "7800503" },
+  { id = "i-o760", name = "Ivanec", km = 21.8, major = true, hafasId = "7800311" },
+]
+blocks = { up = [], down = [], known = [[0, 9.8], [9.8, 12.7], [12.7, 17.2], [17.2, 21.8]] }
+minRun = { R = [[14.7, 14.7], [4.3, 4.3], [7.4, 7.4], [7.3, 7.3]] }
+format = 2
+texts = ["Golubovec", "Varaždin"]
+calendars = ["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4A=", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8A="]
+trains = [
+  ["R", "3501", -1, 0, 1, 0, "4,,262 -1,7,0 -1,7,1 -1,5,0 -1,16,"],
+  ["R", "3500", 1, 1, 0, 0, "0,,309 1,16,0 1,5,0 1,7,0 1,7,"],
+  ["R", "3503", -1, 0, 1, 1, "4,,358 -1,7,0 -1,7,1 -1,5,0 -1,16,"],
+  ["R", "3505", -1, 0, 1, 1, "4,,423 -1,7,0 -1,7,1 -1,5,0 -1,16,"],
+  ["R", "3502", 1, 1, 0, 1, "0,,625 1,16,0 1,5,1 1,7,0 1,7,"],
+  ["R", "3507", -1, 0, 1, 1, "4,,723 -1,7,0 -1,7,1 -1,5,0 -1,16,"],
+  ["R", "3504", 1, 1, 0, 1, "0,,796 1,16,0 1,5,1 1,7,0 1,7,"],
+  ["R", "3506", 1, 1, 0, 1, "0,,858 1,16,0 1,5,1 1,7,0 1,7,"],
+  ["R", "3509", -1, 0, 1, 1, "4,,901 -1,7,0 -1,7,1 -1,5,0 -1,16,"],
+  ["R", "3508", 1, 1, 0, 0, "0,,947 1,16,0 1,5,0 1,7,0 1,7,"],
+  ["R", "3511", -1, 0, 1, 1, "4,,989 -1,7,0 -1,7,0 -1,5,0 -1,16,"],
+  ["R", "3513", -1, 0, 1, 0, "4,,1118 -1,7,0 -1,7,1 -1,5,0 -1,16,"],
+  ["R", "3510", 1, 1, 0, 0, "0,,1164 1,16,0 1,5,1 1,7,0 1,7,"],
+  ["R", "3515", -1, 0, 1, 0, "4,,1258 -1,7,0 -1,7,0 -1,5,0 -1,16,"],
+]

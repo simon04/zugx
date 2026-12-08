@@ -1,0 +1,25 @@
+id = "hr-m303"
+name = "Strizivojna-Vrpolje – Slavonski Šamac"
+day = "2026-12-09"
+begin = "2025-12-08"
+end = "2026-12-13"
+source = "HŽ Putnički prijevoz d.o.o. (GTFS vozni red), modified and combined by zugx 2026 (Otvorena dozvola (Open Licence of the Republic of Croatia))"
+stations = [
+  { id = "i-o410", name = "Strizivojna-Vrpolje", km = 0, major = true, hafasId = "7800047" },
+  { id = "i-o1015", name = "Kopanica-Beravci", km = 9.7, major = false, hafasId = "7800331" },
+  { id = "i-o1016", name = "Sikirevci", km = 12.6, major = false, hafasId = "7800484" },
+  { id = "i-o1017", name = "Slavonski Šamac", km = 20.3, major = true, hafasId = "7800072" },
+]
+blocks = { up = [], down = [], known = [[9.7, 12.6], [12.6, 20.3]] }
+minRun = { R = [["", ""], [2.5, 2.5], [6, 6]] }
+format = 2
+texts = ["Osijek", "Slavonski Šamac", "Slavonski Brod"]
+calendars = ["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8A=", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4A="]
+trains = [
+  ["R", "6321", 1, 0, 1, 0, "0,,515 1,9,0 1,4,0 1,8,"],
+  ["R", "6320", -1, 1, 0, 0, "3,,570 -1,8,0 -1,4,1 -1,9,"],
+  ["R", "6323", 1, 0, 1, 1, "0,,884 1,9,0 1,4,0 1,8,"],
+  ["R", "6322", -1, 1, 0, 1, "3,,1004 -1,8,0 -1,4,1 -1,9,"],
+  ["R", "2531", 1, 2, 1, 1, "0,,1074 1,9,0 1,4,0 1,8,"],
+  ["R", "6324", -1, 1, 0, 1, "3,,1135 -1,8,0 -1,4,1 -1,9,"],
+]

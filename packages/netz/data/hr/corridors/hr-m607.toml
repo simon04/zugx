@@ -1,0 +1,39 @@
+id = "hr-m607"
+name = "Perković – Šibenik"
+day = "2026-12-09"
+begin = "2025-12-08"
+end = "2026-12-13"
+source = "HŽ Putnički prijevoz d.o.o. (GTFS vozni red), modified and combined by zugx 2026 (Otvorena dozvola (Open Licence of the Republic of Croatia))"
+stations = [
+  { id = "i-o946", name = "Perković", km = 0, major = true, hafasId = "7800012" },
+  { id = "i-o967", name = "Ripište", km = 5.9, major = false, hafasId = "7800467" },
+  { id = "i-o968", name = "Dabar", km = 9.4, major = false, hafasId = "7800251" },
+  { id = "i-o969", name = "Primorsko Vrpolje", km = 11.9, major = false, hafasId = "7800454" },
+  { id = "i-o970", name = "Primorski Sveti Juraj", km = 15.5, major = false, hafasId = "7800453" },
+  { id = "i-o974", name = "Ražine", km = 17.7, major = false, hafasId = "7800463" },
+  { id = "i-o971", name = "Mandalina", km = 20, major = false, hafasId = "7800379" },
+  { id = "i-o972", name = "Šibenik", km = 21.5, major = true, hafasId = "7800017" },
+]
+blocks = { up = [], down = [], known = [[0, 5.9], [5.9, 9.4], [9.4, 11.9], [11.9, 15.5], [15.5, 17.7], [17.7, 20], [20, 21.5]] }
+minRun = { R = [[5.4, 5.4], [3.2, 3.2], [2.3, 2.3], [3.3, 3.3], [2, 2], [3, 3], [1.4, 1.4]] }
+format = 2
+texts = ["Perković", "Šibenik", "Knin", "Unešić"]
+calendars = ["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4A=", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEA=", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8A="]
+trains = [
+  ["R", "5835", 1, 0, 1, 0, "0,,261 5,19,1 2,5,"],
+  ["R", "5800", -1, 1, 2, 0, "7,,288 -1,2,0 -1,3,1 -1,3,0 -1,4,0 -1,3,0 -1,6,0 -1,7,"],
+  ["R", "5801", 1, 2, 1, 1, "0,,352 1,7,0 1,5,0 1,3,0 1,5,0 1,3,1 1,3,0 1,3,"],
+  ["R", "5811", 1, 2, 1, 0, "0,,352 1,7,0 1,5,0 1,3,0 1,5,0 1,3,1 1,3,0 1,3,"],
+  ["R", "5820", -1, 1, 0, 0, "7,,389 -1,2,0 -1,3,1 -1,3,0 -1,4,0 -1,3,0 -1,6,0 -1,7,"],
+  ["R", "5821", 1, 0, 1, 0, "0,,425 1,7,0 1,5,0 1,3,0 1,5,0 1,3,1 1,3,0 1,3,"],
+  ["R", "5802", -1, 1, 2, 2, "7,,511 -1,2,0 -1,3,1 -1,3,0 -1,4,0 -1,3,0 -1,6,0 -1,7,"],
+  ["R", "5803", 1, 2, 1, 0, "0,,544 1,7,0 1,5,0 1,3,0 1,5,0 1,3,1 1,3,0 1,3,"],
+  ["R", "5822", -1, 1, 3, 0, "7,,670 -1,2,0 -1,3,1 -1,3,0 -1,4,0 -1,3,0 -1,6,0 -1,7,"],
+  ["R", "5823", 1, 3, 1, 0, "0,,781 1,7,0 1,5,0 1,3,0 1,5,0 1,3,1 1,3,0 1,3,"],
+  ["R", "5824", -1, 1, 0, 0, "7,,867 -1,2,0 -1,3,1 -1,3,0 -1,4,0 -1,3,0 -1,6,0 -1,7,"],
+  ["R", "5825", 1, 0, 1, 0, "0,,918 1,7,0 1,5,0 1,3,0 2,7,1 1,3,0 1,3,"],
+  ["R", "5804", -1, 1, 2, 0, "7,,963 -1,2,0 -1,3,1 -1,3,0 -1,4,0 -1,3,0 -1,6,0 -1,7,"],
+  ["R", "5805", 1, 2, 1, 2, "0,,1002 1,7,0 1,5,0 1,3,0 1,5,0 1,3,1 1,3,0 1,3,"],
+  ["R", "5806", -1, 1, 2, 2, "7,,1231 -1,2,0 -1,3,1 -1,3,0 -1,4,0 -1,3,0 -1,6,0 -1,7,"],
+  ["R", "5807", 1, 0, 1, 1, "0,,1262 1,7,0 1,5,0 1,3,0 1,5,0 1,3,1 1,3,0 1,3,"],
+]

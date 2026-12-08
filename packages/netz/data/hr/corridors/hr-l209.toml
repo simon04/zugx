@@ -1,0 +1,33 @@
+id = "hr-l209"
+name = "Vinkovci – Županja"
+day = "2026-12-09"
+begin = "2025-12-08"
+end = "2026-12-13"
+source = "HŽ Putnički prijevoz d.o.o. (GTFS vozni red), modified and combined by zugx 2026 (Otvorena dozvola (Open Licence of the Republic of Croatia))"
+stations = [
+  { id = "i-o412", name = "Vinkovci", km = 0, major = true, hafasId = "7800018" },
+  { id = "i-o433", name = "Vinkovačko Novo Selo", km = 2.3, major = false, hafasId = "7800536" },
+  { id = "i-o438", name = "Rokovci", km = 9.6, major = false, hafasId = "7800471" },
+  { id = "i-o434", name = "Andrijaševci", km = 10.8, major = false, hafasId = "7800200" },
+  { id = "i-o435", name = "Cerna", km = 15.8, major = false, hafasId = "7800239" },
+  { id = "i-o436", name = "Gradište", km = 21.7, major = false, hafasId = "7800294" },
+  { id = "i-o437", name = "Županja", km = 29.5, major = true, hafasId = "7889050" },
+]
+blocks = { up = [], down = [], known = [[2.3, 9.6], [9.6, 10.8], [10.8, 15.8], [15.8, 21.7], [21.7, 29.5]] }
+minRun = { R = [["", ""], [11, 11], [1.8, 1.8], [7.5, 7.5], [8.8, 8.8], [12.9, 12.9]] }
+format = 2
+texts = ["Vinkovci", "Županja", "Osijek"]
+calendars = ["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4A="]
+trains = [
+  ["R", "2701", 1, 0, 1, 0, "0,,216 1,5,0 1,11,0 1,2,0 1,8,0 1,10,0 1,12,"],
+  ["R", "2703", 1, 0, 1, 0, "0,,354 1,5,0 1,11,0 1,2,0 1,8,0 1,10,0 1,12,"],
+  ["R", "2700", -1, 1, 0, 0, "6,,412 -1,11,0 -1,9,0 -1,8,0 -1,3,0 -1,10,1 -1,6,"],
+  ["R", "2705", 1, 0, 1, 0, "0,,569 1,5,0 1,11,0 1,2,0 1,8,0 1,10,0 1,12,"],
+  ["R", "2702", -1, 1, 0, 0, "6,,627 -1,11,0 -1,10,0 -1,8,0 -1,2,0 -1,11,0 -1,6,"],
+  ["R", "2707", 1, 0, 1, 0, "0,,921 1,5,0 1,11,0 1,2,0 1,8,0 1,10,0 1,12,"],
+  ["R", "2704", -1, 1, 0, 0, "6,,979 -1,11,0 -1,10,0 -1,8,0 -1,2,0 -1,11,0 -1,6,"],
+  ["R", "2709", 1, 0, 1, 0, "0,,1202 1,5,0 1,11,0 1,2,0 1,8,0 1,10,0 1,12,"],
+  ["R", "2614", -1, 1, 2, 0, "6,,1258 -1,11,0 -1,10,0 -1,8,0 -1,3,0 -1,10,1 -1,5,"],
+  ["R", "2613", 1, 2, 1, 0, "0,,1336 1,5,0 1,11,0 1,2,0 1,8,1 1,9,0 1,12,"],
+  ["R", "2706", -1, 1, 0, 0, "6,,1391 -1,11,0 -1,10,0 -1,8,0 -1,2,0 -1,11,0 -1,6,"],
+]

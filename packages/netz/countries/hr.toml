@@ -1,0 +1,258 @@
+# Bildfahrplan sheets (corridors) of Croatia, by the HŽ Infrastruktura line numbers (OSM
+# route=railway ref, packages/vzg/data/hr). HŽPP publishes no list of timetable tables, so these
+# are hand-made. Anchors: GTFS stop ids of HŽPP's feed in corridor order (the stations between
+# them come from the trains); see CorridorDef in src/corridors.ts.
+
+[[corridors]]
+id = "hr-m101"
+name = "Savski Marof – Zagreb Glavni kolodvor"
+anchors = [
+  "i-o702", # Savski Marof
+  "i-o695", # Zaprešić
+  "i-o523", # Zagreb Glavni kolodvor
+]
+
+[[corridors]]
+id = "hr-m102-m103"
+name = "Zagreb – Dugo Selo – Novska"
+anchors = [
+  "i-o523", # Zagreb Glavni kolodvor
+  "i-o540", # Dugo Selo
+  "i-o537", # Ivanić Grad
+  "i-o528", # Kutina
+  "i-o526", # Banova Jaruga
+  "i-o541", # Novska
+]
+
+[[corridors]]
+id = "hr-m104"
+name = "Novska – Slavonski Brod – Vinkovci – Tovarnik"
+anchors = [
+  "i-o541", # Novska
+  "i-o545", # Nova Gradiška
+  "i-o564", # Slavonski Brod
+  "i-o410", # Strizivojna-Vrpolje
+  "i-o412", # Vinkovci
+  "i-o396", # Tovarnik
+]
+
+[[corridors]]
+id = "hr-m201"
+name = "Dugo Selo – Križevci – Koprivnica"
+anchors = [
+  "i-o540", # Dugo Selo
+  "i-o599", # Vrbovec
+  "i-o596", # Križevci
+  "i-o603", # Koprivnica
+]
+
+[[corridors]]
+id = "hr-m202"
+name = "Zagreb – Karlovac – Ogulin – Rijeka"
+anchors = [
+  "i-o523", # Zagreb Glavni kolodvor
+  "i-o793", # Karlovac
+  "i-o799", # Generalski Stol
+  "i-o801", # Gornje Dubrave
+  "i-o804", # Oštarije
+  "i-o858", # Ogulin
+  "i-o841", # Moravice
+  "i-o847", # Delnice
+  "i-o860", # Rijeka
+]
+
+[[corridors]]
+id = "hr-m502"
+name = "Zagreb – Velika Gorica – Sisak – Sunja – Novska"
+anchors = [
+  "i-o523", # Zagreb Glavni kolodvor
+  "i-o573", # Velika Gorica
+  "i-o566", # Sisak
+  "i-o495", # Sunja
+  "i-o541", # Novska
+]
+
+[[corridors]]
+id = "hr-m604"
+name = "Oštarije – Gospić – Knin – Split"
+anchors = [
+  "i-o804", # Oštarije
+  "i-o874", # Josipdol
+  "i-o877", # Plaški
+  "i-o894", # Gospić
+  "i-o903", # Gračac
+  "i-o913", # Knin
+  "i-o946", # Perković
+  "i-o964", # Split
+]
+
+[[corridors]]
+id = "hr-m607"
+name = "Perković – Šibenik"
+anchors = [
+  "i-o946", # Perković
+  "i-o972", # Šibenik
+]
+
+[[corridors]]
+id = "hr-r201"
+name = "Zagreb – Zaprešić – Zabok – Varaždin – Čakovec"
+anchors = [
+  "i-o523", # Zagreb Glavni kolodvor
+  "i-o695", # Zaprešić
+  "i-o724", # Zabok
+  "i-o741", # Varaždin
+  "i-o775", # Čakovec
+]
+
+[[corridors]]
+id = "hr-r106"
+name = "Zabok – Krapina – Đurmanec"
+anchors = [
+  "i-o724", # Zabok
+  "i-o749", # Krapina
+  "i-o751", # Đurmanec
+]
+
+[[corridors]]
+id = "hr-l202"
+name = "Zabok – Hum-Lug – Gornja Stubica"
+anchors = [
+  "i-o724", # Zabok
+  "i-o725", # Hum-Lug
+  "i-o745", # Gornja Stubica
+]
+
+[[corridors]]
+id = "hr-r202-west"
+name = "Varaždin – Koprivnica – Virovitica"
+anchors = [
+  "i-o741", # Varaždin
+  "i-o675", # Ludbreg
+  "i-o603", # Koprivnica
+  "i-o579", # Virovitica
+]
+
+[[corridors]]
+id = "hr-r202-east"
+name = "Virovitica – Slatina – Našice – Osijek – Dalj"
+anchors = [
+  "i-o579", # Virovitica
+  "i-o688", # Slatina
+  "i-o680", # Našice
+  "i-o485", # Osijek
+  "i-o420", # Dalj
+]
+
+[[corridors]]
+id = "hr-m501"
+name = "Čakovec – Kotoriba"
+anchors = [
+  "i-o775", # Čakovec
+  "i-o772", # Kotoriba
+]
+
+[[corridors]]
+id = "hr-l101"
+name = "Čakovec – Mursko Središće"
+anchors = [
+  "i-o775", # Čakovec
+  "i-o779", # Mursko Središće
+]
+
+[[corridors]]
+id = "hr-l201"
+name = "Varaždin – Ivanec"
+anchors = [
+  "i-o741", # Varaždin
+  "i-o760", # Ivanec
+]
+
+[[corridors]]
+id = "hr-l214-l203"
+name = "Vrbovec – Gradec – Sveti Ivan Žabno – Bjelovar – Kloštar"
+anchors = [
+  "i-o599", # Vrbovec
+  "i-o602", # Gradec
+  "i-o611", # Sveti Ivan Žabno
+  "i-o615", # Bjelovar
+  "i-o584", # Kloštar
+]
+
+[[corridors]]
+id = "hr-l204"
+name = "Banova Jaruga – Daruvar"
+anchors = [
+  "i-o526", # Banova Jaruga
+  "i-o658", # Daruvar
+]
+
+[[corridors]]
+id = "hr-l205-l206"
+name = "Nova Kapela-Batrina – Pleternica – Požega – Velika"
+anchors = [
+  "i-o557", # Nova Kapela-Batrina
+  "i-o646", # Pleternica
+  "i-o641", # Požega
+  "i-o644", # Velika
+]
+
+[[corridors]]
+id = "hr-m302"
+name = "Strizivojna-Vrpolje – Đakovo – Osijek"
+anchors = [
+  "i-o410", # Strizivojna-Vrpolje
+  "i-o468", # Đakovo
+  "i-o485", # Osijek
+]
+
+[[corridors]]
+id = "hr-m303"
+name = "Strizivojna-Vrpolje – Slavonski Šamac"
+anchors = [
+  "i-o410", # Strizivojna-Vrpolje
+  "i-o1017", # Slavonski Šamac
+]
+
+[[corridors]]
+id = "hr-m301"
+name = "Osijek – Beli Manastir"
+anchors = [
+  "i-o485", # Osijek
+  "i-o458", # Beli Manastir
+]
+
+[[corridors]]
+id = "hr-l208"
+name = "Vinkovci – Osijek"
+anchors = [
+  "i-o412", # Vinkovci
+  "i-o485", # Osijek
+]
+
+[[corridors]]
+id = "hr-m601"
+name = "Vinkovci – Vukovar"
+anchors = [
+  "i-o412", # Vinkovci
+  "i-o417", # Vukovar-Borovo naselje
+  "i-o439", # Vukovar
+]
+
+[[corridors]]
+id = "hr-l209"
+name = "Vinkovci – Županja"
+anchors = [
+  "i-o412", # Vinkovci
+  "i-o437", # Županja
+]
+
+[[corridors]]
+id = "hr-r101"
+name = "Buzet – Pazin – Pula"
+anchors = [
+  "i-o998", # Buzet
+  "i-o975", # Lupoglav
+  "i-o980", # Pazin
+  "i-o991", # Pula
+]
