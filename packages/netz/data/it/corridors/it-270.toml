@@ -1,0 +1,23 @@
+id = "it-270"
+name = "da Faenza – Granarolo – Ravenna e Lugo – Lavezzola"
+day = "2026-12-15"
+begin = "2026-11-28"
+end = "2027-06-12"
+source = "Trenitalia, Italo (NAP CCISS) 2026 (free reuse, source named (Reg. (EU) 2017/1926))"
+stations = [
+  { id = "830005058", name = "Faenza", km = 0, major = true, hafasId = "8300199" },
+  { id = "830005955", name = "Granarolo Faentino", km = 8.3, major = false, hafasId = "8300999" },
+  { id = "830005903", name = "Russi", km = 16.2, major = true, hafasId = "8301001" },
+  { id = "830005811", name = "Ravenna", km = 31, major = true, hafasId = "8300219" },
+]
+blocks = { up = [], down = [16.005], known = [[8.3, 16.2]] }
+minRun = { R = [["", ""], [4.2, 4.2], ["", ""]] }
+format = 2
+texts = ["Ravenna", "Firenze S.Maria Novella"]
+calendars = ["QKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="]
+trains = [
+  ["R", "94522", -1, 0, 1, 0, "3,,440 -1,14,1 -1,7,1 -1,12,"],
+  ["R", "94525", 1, 1, 0, 0, "0,,608 1,8,1 1,7,1 1,16,"],
+  ["R", "94526", -1, 0, 1, 0, "3,,1130 -1,14,1 -1,8,1 -1,10,"],
+  ["R", "94523", 1, 1, 0, 0, "0,,1203 1,8,1 1,6,1 1,16,"],
+]

@@ -1,0 +1,54 @@
+id = "it-268"
+name = "Bologna – Castelbolognese – Russi – Ravenna"
+day = "2026-12-15"
+begin = "2026-11-28"
+end = "2027-06-12"
+source = "Trenitalia, Italo (NAP CCISS) 2026 (free reuse, source named (Reg. (EU) 2017/1926))"
+stations = [
+  { id = "830005043", name = "Bologna Centrale", km = 0, major = true, hafasId = "8300217" },
+  { id = "830005055", name = "Ozzano dell'Emilia", km = 12.9, major = true, hafasId = "8305055" },
+  { id = "830005053", name = "Castel S. Pietro Terme", km = 23.1, major = true, hafasId = "8301452" },
+  { id = "830005054", name = "Imola", km = 34.1, major = true, hafasId = "8300204" },
+  { id = "830005903", name = "Russi", km = 62.8, major = true, hafasId = "8301001" },
+  { id = "830005811", name = "Ravenna", km = 77.6, major = true, hafasId = "8300219" },
+]
+blocks = { up = [], down = [], known = [[0, 12.9], [12.9, 23.1], [23.1, 34.1]], places = [2.652, 6.524, 16.141] }
+minRun = { RV = [[5.3, 5.3], [3.8, 3.8], [4.1, 4.1], ["", ""], ["", ""]], R = [[5.7, 5.7], [4.4, 4.4], [4.7, 4.7], ["", ""], ["", ""]] }
+format = 2
+texts = ["Bologna C.Le", "Ancona", "Cesena", "Ravenna", "Firenze S.Maria Novella", "Piacenza", "Reggio Emilia", "Pescara"]
+calendars = ["///////Pn///////////////////////+A==", "AAAAAAAwYAAAAAAAAAAAAAAAAAAAAAAAAA==", "AACBAhSAACBAgAIECBAgIIECBAgQIAAQAA==", "QKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==", "P//////Pn///////////////////////+A==", "wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==", "AAAAAAAAAAAAAAAAAAADwAYMGDHg4YMGCA==", "P//////Pn//////////8P/nz584fHnz58A==", "QKECHCkAAECBAgQIECBAwQIECDAgQIEiAA==", "P17949bPn79+/fv379+/Pv3798/fv37d+A==", "AAAAAAAgQAAAAAAAAAAAAAAAAAAAAAAAAA==", "gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==", "AAAAAAAQIAAAAAAAAAAAAAAAAAAAAAAAAA==", "AgQIwIBAgAIECBAgQIEOBAgQIECBAgRIAA==", "AgQIwIBAgQIECBAgQIEOBAgQIECBAgRIAA==", "AAAAACEAAAAAAAAAAAAAQAAAAAAAAAAgAA==", "AAAAAABw4AAAAAAAAAAAAAAAAAAAAAAAAA==", "//////+PH///////////////////////+A=="]
+trains = [
+  ["RV", "3901", 1, 0, 1, 0, "0,,394 2,11,1 1,8,"],
+  ["RV", "3901", 1, 0, 2, 1, "0,,394 2,11,1 1,8,"],
+  ["RV", "1723", 1, 0, 1, 2, "0,,425 2,23,1 1,8,"],
+  ["R", "94522", -1, 3, 4, 3, "5,,440 -1,14,"],
+  ["RV", "3904", -1, 1, 5, 4, "3,,480 -1,8,1 -2,17,"],
+  ["RV", "3904", -1, 1, 6, 5, "3,,480 -1,8,1 -2,17,"],
+  ["RV", "3906", -1, 1, 5, 6, "3,,533 -1,6,1 -2,26,"],
+  ["RV", "3906", -1, 2, 5, 1, "3,,540 -1,8,1 -2,17,"],
+  ["RV", "3906", -1, 1, 5, 7, "3,,540 -1,8,1 -2,17,"],
+  ["RV", "3906", -1, 1, 6, 5, "3,,540 -1,8,1 -2,17,"],
+  ["RV", "3908", -1, 2, 5, 1, "3,,600 -1,8,1 -2,17,"],
+  ["RV", "3908", -1, 1, 5, 4, "3,,600 -1,8,1 -2,17,"],
+  ["RV", "3908", -1, 1, 6, 5, "3,,600 -1,8,1 -2,17,"],
+  ["R", "94525", 1, 4, 3, 3, "4,,625 1,16,"],
+  ["RV", "1776", -1, 1, 0, 8, "3,,730 -3,24,"],
+  ["RV", "3921", 1, 5, 1, 9, "0,,814 2,11,1 1,8,"],
+  ["RV", "3921", 1, 5, 2, 10, "0,,814 2,11,1 1,8,"],
+  ["RV", "3921", 1, 6, 1, 11, "0,,814 2,11,1 1,8,"],
+  ["RV", "3923", 1, 0, 1, 8, "0,,814 2,11,1 1,8,"],
+  ["RV", "3923", 1, 0, 2, 12, "0,,814 2,11,1 1,8,"],
+  ["RV", "1714", -1, 1, 0, 13, "3,,929 -3,19,"],
+  ["RV", "3929", 1, 5, 1, 4, "0,,994 2,11,1 1,8,"],
+  ["RV", "3929", 1, 5, 2, 1, "0,,994 2,11,1 1,8,"],
+  ["RV", "3929", 1, 6, 1, 5, "0,,994 2,11,1 1,8,"],
+  ["RV", "1725", 1, 0, 1, 14, "0,,1020 3,21,"],
+  ["RV", "3931", 1, 5, 1, 4, "0,,1054 1,6,1 1,6,1 1,7,"],
+  ["RV", "3931", 1, 5, 2, 1, "0,,1054 1,6,1 1,6,1 1,7,"],
+  ["RV", "3931", 1, 6, 1, 5, "0,,1054 1,6,1 1,6,1 1,7,"],
+  ["R", "94526", -1, 3, 4, 3, "5,,1130 -1,14,"],
+  ["R", "94523", 1, 4, 3, 3, "4,,1219 1,16,"],
+  ["RV", "1724", -1, 7, 0, 15, "3,,1222 -1,8,1 -2,17,"],
+  ["RV", "3932", -1, 2, 0, 16, "3,,1380 -3,21,"],
+  ["RV", "3932", -1, 1, 0, 17, "3,,1380 -3,21,"],
+]

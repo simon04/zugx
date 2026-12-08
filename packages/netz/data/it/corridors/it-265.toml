@@ -1,0 +1,21 @@
+id = "it-265"
+name = "Ferrara – Ravenna – Rimini"
+day = "2026-12-15"
+begin = "2026-11-28"
+end = "2027-06-12"
+source = "Trenitalia, Italo (NAP CCISS) 2026 (free reuse, source named (Reg. (EU) 2017/1926))"
+stations = [
+  { id = "830005712", name = "Ferrara", km = 0, major = true, hafasId = "8300209" },
+  { id = "830002761", name = "S.Biagio di Callalta", km = 128.2, major = true, hafasId = "8302069" },
+  { id = "830005811", name = "Ravenna", km = 290.9, major = true, hafasId = "8300219" },
+  { id = "830005071", name = "Rimini", km = 340, major = true, hafasId = "8300221" },
+]
+blocks = { up = [], down = [], known = [[290.9, 340]], places = [295.554, 304.28, 311.782, 319.102, 323.708, 326.913, 329.695, 333.022, 335.876] }
+minRun = { FA = [["", ""], ["", ""], [25.3, 25.3]] }
+format = 2
+texts = ["Ravenna", "Roma Termini"]
+calendars = ["///////Hj///////////////////////+A==", "//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="]
+trains = [
+  ["FA", "8851", 1, 0, 1, 0, "2,,368 1,42,"],
+  ["FA", "8852", -1, 1, 0, 1, "3,,1291 -1,43,"],
+]
