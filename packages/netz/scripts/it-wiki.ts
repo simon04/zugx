@@ -25,9 +25,16 @@ import { currentCountry, osmPbf } from "@zugx/gtfs/country";
 import { readToml, writeToml } from "@zugx/toml";
 import { readPbf } from "../../vzg/src/pbf.ts";
 
-const [wikiDir, pbfArg] = process.argv.slice(2).filter((a) => a !== "--");
-if (!wikiDir) {
-  console.error("usage: COUNTRY=it vpx packages/netz/scripts/it-wiki.ts <wiki folder> [pbf]");
+// --tables <it-intreno.toml>: the official timetable tables (it-intreno.py) instead of the
+// Wikipedia diagrams: one line per table, its stations in line order, named by its number
+const args = process.argv.slice(2).filter((a) => a !== "--");
+const tablesArg = args.indexOf("--tables");
+const tablesFile = tablesArg >= 0 ? args.splice(tablesArg, 2)[1] : undefined;
+const [wikiDir, pbfArg] = args;
+if (!wikiDir && !tablesFile) {
+  console.error(
+    "usage: COUNTRY=it vpx packages/netz/scripts/it-wiki.ts <wiki folder> [pbf] | --tables <file>",
+  );
   process.exit(1);
 }
 const OUT = join(import.meta.dirname, "..", "kbs", "it-index.toml");
@@ -81,6 +88,8 @@ interface WikiStation {
    * between them
    */
   row: number;
+  /** km in the timetable table (--tables) */
+  km?: number;
 }
 
 /** a closed station or halt (to tell closed lines: most of their stations are) */
@@ -177,15 +186,39 @@ function sections(
   return [{ title, stations: diagram(main) }, ...out];
 }
 
-const articles = readdirSync(wikiDir)
-  .filter((f) => f.endsWith(".mw") && !f.startsWith("Categoria:"))
-  .flatMap((f) =>
-    // file names on macOS are decomposed (NFD): "velocità" as "velocita" + accent
-    sections(
-      f.slice(0, -3).replace(/_/g, " ").normalize("NFC"),
-      readFileSync(join(wikiDir, f), "utf8"),
-    ),
-  )
+interface Line {
+  title: string;
+  /** the sheet's number and name (timetable tables), else from the title */
+  nr?: string;
+  name?: string;
+  stations: ReturnType<typeof diagram>;
+}
+const fromTables = (file: string): Line[] =>
+  readToml<{ tables: { nr: string; title: string; stations: [string, number][] }[] }>(file, {
+    tables: [],
+  }).tables.map((t) => {
+    const stations: ReturnType<typeof diagram> = t.stations.map(([name, km], i) => ({
+      name,
+      bold: false,
+      row: i + 1,
+      km,
+    }));
+    stations.closed = 0;
+    return { title: t.title, nr: t.nr.toLowerCase(), name: t.title, stations };
+  });
+const articles: Line[] = (
+  tablesFile
+    ? fromTables(tablesFile)
+    : readdirSync(wikiDir!)
+        .filter((f) => f.endsWith(".mw") && !f.startsWith("Categoria:"))
+        .flatMap((f) =>
+          // file names on macOS are decomposed (NFD): "velocità" as "velocita" + accent
+          sections(
+            f.slice(0, -3).replace(/_/g, " ").normalize("NFC"),
+            readFileSync(join(wikiDir!, f), "utf8"),
+          ),
+        )
+)
   // closed lines (most stations closed): their open stations are other lines' junctions
   .filter((a) => a.stations.length >= 2 && a.stations.length >= (a.stations.closed ?? 0));
 console.log(`${articles.length} articles with a route diagram`);
@@ -201,7 +234,7 @@ try {
 } catch {
   console.warn("no OSM extract: stations by name only");
 }
-if (pbf)
+if (pbf && !tablesFile)
   readPbf(pbf, {
     node: (n) => {
       const t = n.tags;
@@ -260,8 +293,55 @@ function stopOf(w: WikiStation): (typeof stops)[number] | undefined {
     }
     if (best) return best[0];
   }
+  return abbreviated(w.name);
+}
+
+/**
+ * a stop by an abbreviated name, as the timetable book has them ("Castelbolognese-Riolo T." =
+ * Castel Bolognese-Riolo Terme, "Musiano-Pian di M."): compared without spaces and punctuation, a
+ * word ending in "." stands for any word starting so; the busiest of the matches
+ */
+/** without spaces and the articles "di", "del" …, which one source has and the other not */
+const squeeze = (s: string) =>
+  s.replace(/\b(di|de|del|della|dei|delle|d)\b/g, "").replaceAll(" ", "");
+const squeezed = stops.map((s) => ({ s, k: squeeze(norm(s.stop_name)) }));
+function abbreviated(name: string): (typeof stops)[number] | undefined {
+  const words =
+    name
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .toLowerCase()
+      .replace(/\b(santa|santo|san|sant)\b/g, "s")
+      // words, each "x." an abbreviation of its own ("S.M.Novella": s., m., novella)
+      .match(/[a-z0-9]+\.?/g)
+      ?.filter((w) => !/^(di|de|del|della|dei|delle|d|fs)\.?$/.test(w)) ?? [];
+  if (!words.length) return undefined;
+  const pattern = new RegExp(
+    `^${words.map((w) => (w.endsWith(".") ? `${w.replace(/\./g, "")}[a-z]*` : w.replace(/\./g, ""))).join("")}$`,
+  );
+  const hits = squeezed.filter((x) => pattern.test(x.k)).map((x) => x.s);
+  if (hits.length) return hits.sort((a, b) => b.n - a.n)[0];
+  // the stop's name goes on ("Rho Fiera" = Rho-Fiera Milano): only if a single stop fits
+  const open = new RegExp(pattern.source.replace(/\$$/, ""));
+  const longer = squeezed.filter((x) => open.test(x.k));
+  if (longer.length === 1) return longer[0]!.s;
+  // a bilingual name (South Tyrol: "Bolzano Bozen", "Fortezza Franzensfeste"): its first words
+  const parts = name.split(/\s+/);
+  for (let k = parts.length - 1; k >= 1; k--) {
+    const s = byName.get(norm(parts.slice(0, k).join(" ")));
+    if (s) return s;
+  }
   return undefined;
 }
+
+/** each trip's stops in order, on any day of the timetable */
+const allTrips = new Map<string, string[]>();
+for (const r of rows<{ trip_id: string; stop_id: string }>(
+  db,
+  "select trip_id, stop_id from stop_times order by trip_id, stop_sequence",
+))
+  (allTrips.get(r.trip_id) ?? allTrips.set(r.trip_id, []).get(r.trip_id)!).push(r.stop_id);
+const allTripSets = new Map([...allTrips].map(([id, st]) => [id, new Set(st)]));
 
 // ---- per line: the route
 const resolved = articles.map((a) => {
@@ -269,11 +349,47 @@ const resolved = articles.map((a) => {
     const s = stopOf(w);
     return s ? [{ w, s }] : [];
   });
+  // a table's leading stations at km 0 are a city's stations in no order, often alternative
+  // origins (Roma Tiburtina, Termini, Ostiense, Tuscolana before Capannelle; Firenze Castello,
+  // Rifredi, S.M.N., Campo di Marte, Rovezzano before Compiobbi): the line starts with the
+  // longest sequence of them the trains run often up to the first station with km
+  const lead = ss.findIndex((x) => (x.w.km ?? 0) > 0);
+  if (tablesFile && lead > 1) {
+    const head = new Map(ss.slice(0, lead).map((x) => [x.s.stop_id, x]));
+    const after = new Set(ss.slice(lead).map((x) => x.s.stop_id));
+    const count = new Map<string, number>();
+    for (const st of allTrips.values()) {
+      // the trip's first stop on the line after the city's stations (Compiobbi, or Sieci)
+      const k = st.findIndex((id) => after.has(id));
+      if (k < 0) continue;
+      // the trip's cluster stops right before (or, the other way, after) the first station
+      for (const dir of [-1, 1]) {
+        const seq: string[] = [];
+        for (let m = k + dir; m >= 0 && m < st.length && head.has(st[m]!); m += dir)
+          seq.unshift(st[m]!);
+        if (seq.length) count.set(seq.join(" "), (count.get(seq.join(" ")) ?? 0) + 1);
+      }
+    }
+    // the longest of the frequent ones (Firenze S.M.N. – Campo di Marte – Rovezzano, not
+    // Rovezzano alone; most trains run through without stopping): a tenth of the most common
+    // one's trains
+    const most = Math.max(0, ...count.values());
+    const best = [...count]
+      .filter(([, n]) => n >= most / 10)
+      .sort((a, b) => b[0].split(" ").length - a[0].split(" ").length || b[1] - a[1])[0];
+    if (best) {
+      const chain = best[0].split(" ").map((id) => head.get(id)!);
+      chain.forEach((x, k) => (x.w = { ...x.w, row: ss[lead]!.w.row - chain.length + k }));
+      ss.splice(0, lead, ...chain);
+    }
+  }
   // the same stop twice in a row (two diagram rows of one station) once
   // each stop once (two diagram rows of one station; a branch back to the main line)
   const seen = new Set<string>();
   return {
     title: a.title,
+    nr: a.nr,
+    name: a.name,
     all: a.stations.length,
     ss: ss.filter((x) => !seen.has(x.s.stop_id) && seen.add(x.s.stop_id)),
   };
@@ -331,14 +447,6 @@ function termini(ids: string[]): Set<string> {
   return new Set([...n].filter(([, k]) => k >= 3).map(([id]) => id));
 }
 
-/** each trip's stops in order, on any day of the timetable */
-const allTrips = new Map<string, string[]>();
-for (const r of rows<{ trip_id: string; stop_id: string }>(
-  db,
-  "select trip_id, stop_id from stop_times order by trip_id, stop_sequence",
-))
-  (allTrips.get(r.trip_id) ?? allTrips.set(r.trip_id, []).get(r.trip_id)!).push(r.stop_id);
-const allTripSets = new Map([...allTrips].map(([id, st]) => [id, new Set(st)]));
 const position = new Map(stops.map((s) => [s.stop_id, [s.lat, s.lon] as [number, number]]));
 /**
  * trains run between a and b only along another line: each of them (on any day) takes a way more
@@ -433,10 +541,19 @@ for (const [i, r] of resolved.entries()) {
     return false;
   };
   const line = served.filter(
-    (x, i) => i === 0 || i === served.length - 1 || !branchEnd(x.s.stop_id, i),
+    (x, i) => i === 0 || i === served.length - 1 || !!tablesFile || !branchEnd(x.s.stop_id, i),
   );
   served.splice(0, served.length, ...line);
   const share = stopShare(served.map((x) => x.s.stop_id));
+  if (debug === r.title)
+    console.log(
+      served
+        .map(
+          (x) =>
+            `${x.s.stop_name} ${(share.get(x.s.stop_id) ?? -1).toFixed(2)} ${ends.has(x.s.stop_id) ? "T" : ""}${(lines.get(x.s.stop_id) ?? 0) > 1 ? "J" : ""}`,
+        )
+        .join("; "),
+    );
   /**
    * at least 3 trains start or end at x and don't stop at the line's end station `end`, which
    * has more trains than x (Milano Centrale beside Porta Garibaldi; not Napoli Centrale beside the
@@ -475,21 +592,25 @@ for (const [i, r] of resolved.entries()) {
       ((i <= 2 || i >= served.length - 3) &&
         secondTerminus(x.s.stop_id, served[i <= 2 ? 0 : served.length - 1]!.s.stop_id)),
   );
-  const nr = r.title
-    .replace(/^Ferrovia\s+/i, "")
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+  const nr =
+    r.nr ??
+    r.title
+      .replace(/^Ferrovia\s+/i, "")
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
   // "Ferrovia Milano-Venezia" → "Milano – Venezia"; "Ferrovia del Brennero" stays
-  const name = /^Ferrovia\s+\p{Lu}/u.test(r.title)
-    ? r.title.replace(/^Ferrovia\s+/, "").replace(/-/g, " – ")
-    : r.title;
+  const name =
+    r.name ??
+    (/^Ferrovia\s+\p{Lu}/u.test(r.title)
+      ? r.title.replace(/^Ferrovia\s+/, "").replace(/-/g, " – ")
+      : r.title);
   // stretches without stations: two route stations next to each other in the diagram, and all of a
   // high-speed line or the Direttissima (their diagrams also show the old line's junctions, and
   // the regional trains on the old line beside them would put its stations on the sheet)
-  const fast = /alta velocità|direttissima/i.test(r.title);
+  const fast = /alta velocità|direttissima|\bAV\b/i.test(r.title);
   const nonstop = keep.flatMap((x, k) => {
     const next = keep[k + 1];
     return next && (fast || Math.abs(next.w.row - x.w.row) === 1) ? [x.s.stop_name] : [];

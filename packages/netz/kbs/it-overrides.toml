@@ -1,4 +1,4 @@
-# Corrections to it-index.toml where a Wikipedia route diagram can't be read right; applied by
+# Corrections to it-index.toml where a Wikipedia route diagram or a timetable table can't be read right; applied by
 # packages/netz/scripts/it-wiki.ts. route: the line's stations by the timetable's stop names
 # (" - " between them), replacing the diagram's; its stations are the line's (lineStations).
 
@@ -8,3 +8,10 @@ nr = "passante-ferroviario-di-palermo"
 # lacks Lolli and Notarbartolo; the trains run Centrale – Guadagna – Vespri – Orleans – Lolli –
 # Notarbartolo – Francia (the ring has its own sheet)
 route = "Palermo Centrale - Palermo Guadagna - Palermo Vespri - Palermo Palazzo Reale-Orleans - Palermo Lolli - Palermo Notarbartolo - Palermo Francia - Palermo S.Lorenzo - Palermo La Malfa - Palermo Cardillo-Zen - Palermo Tommaso Natale - Palermo Sferracavallo - Isola delle Femmine - Capaci - Carini Torre Ciachea - Carini - Piraineto - Orsa - Palermo Aeroporto"
+
+[[lines]]
+nr = "88"
+# the timetable book gives the km via Tropea (the loop beside the line) and lists the direct line
+# (Vibo Valentia Pizzo, Mileto) without km after Rosarno: the sheet is the direct line, which the
+# long-distance trains take
+route = "Paola - S.Lucido Marina - Amantea - Lamezia Terme Centrale - Vibo Valentia Pizzo - Mileto - Rosarno - Gioia Tauro - Palmi - Bagnara - Favazzina - Scilla - Villa S.Giovanni Cannitello - Villa S.Giovanni - Reggio di Calabria Catona - Reggio di Calabria Gallico - Reggio di Calabria Archi - Reggio di Calabria Pentimele - Reggio di Calabria S.Caterina - Reggio di Calabria Lido - Reggio di Calabria Centrale"
