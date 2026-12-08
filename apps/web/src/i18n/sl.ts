@@ -1,7 +1,7 @@
 export default {
   app: {
     tagline:
-      "Vlaki v Avstriji, Nemčiji, Švici, Italiji, Hrvaški, Finski, Norveški, Estoniji, Latviji, Litvi, Romuniji, Sloveniji in Španiji, hitro. Odhodi, povezave, poteki vlakov – v živo.",
+      "Vlaki v Avstriji, Nemčiji, Švici, Italiji, Hrvaški, Finski, Norveški, Švedski, Estoniji, Latviji, Litvi, Romuniji, Sloveniji in Španiji, hitro. Odhodi, povezave, poteki vlakov – v živo.",
   },
   stations: {
     title: "Postaje",

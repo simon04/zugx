@@ -142,6 +142,21 @@ for y in 2026 2027; do COUNTRY=no TRAINS_YEAR=$y vp run route:export; done
 vp run route:build
 ```
 
+Sweden: Samtrafiken's GTFS Sweden 3 via Trafiklab (CC0 1.0) needs an API key: kept in `.env.local` as `TRAFIKLAB_GTFS_KEY` (never committed; 50 downloads a month). The server resets HTTP/2 streams and answers 406 without gzip. Most trips carry their train number in `samtrafiken_internal_trip_number`, which `gtfs:rail` copies into trip_short_name. The category comes from route type and operator (X high-speed, IC, EN night, AEX Arlanda Express, S Stockholm pendeltåg, else R; fixups in `countries.toml`); each operator has stop areas of its own, which a fixup merges by name and distance. Many shapes are straight lines between stops, hence the wider `shapeTolerance` and the detour settings. HAFAS spells out the letters ("Aakarp station"): the matching tries both. OSM: the lines are named ways without numbers. The sheets are hand-made (`packages/netz/countries/se.toml`):
+
+```sh
+set -a; . ./.env.local; set +a
+curl --http1.1 --compressed -o .cache/se-download/sweden.zip "https://opendata.samtrafiken.se/gtfs-sweden/sweden.zip?key=$TRAFIKLAB_GTFS_KEY"
+vp run gtfs:rail -- .cache/se-download/sweden.zip .cache/se-rail
+COUNTRY=se vp run db:build && COUNTRY=se vp run stations:build
+COUNTRY=se vp run vzg:extract && COUNTRY=se vp run vzg:build && COUNTRY=se vp run vzg:boundaries && COUNTRY=se vp run vzg:platforms
+for y in 2026 2027; do COUNTRY=se TRAINS_YEAR=$y NAMES=0 vp run trains:build && COUNTRY=se TRAINS_YEAR=$y vp run lines:build; done
+COUNTRY=se TRAINS_YEAR=2027 vp run departures:build && COUNTRY=se vp run stations:abbr
+COUNTRY=se vp run netz:build && COUNTRY=se vp run netz:check
+for y in 2026 2027; do COUNTRY=se TRAINS_YEAR=$y vp run route:export; done
+vp run route:build
+```
+
 **Sheet check** (`COUNTRY=<id> vp run netz:check [sheet …]`, any country): compares every Bildfahrplan sheet with the timetable's trains on its reference day and lists, ranked by a score, runs cut where the train continues, stops between two sheet stations the sheet lacks ("off the sheet": another line, or missing stations), the route diagram's stations missing from the sheet (`lineStations`), stretches no train connects on any day, duplicate stations and runs going backwards. It keeps the scores in `.cache/netz-check-<id>.json` and shows the change against the previous run, so a fix that breaks other sheets stands out.
 
 The diagram shows the Austrian pipeline; the others are the same.

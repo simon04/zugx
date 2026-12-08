@@ -18,6 +18,7 @@ const GEOFABRIK: Record<string, string> = {
   hr: "croatia",
   fi: "finland",
   no: "norway",
+  se: "sweden",
   ee: "estonia",
   lv: "latvia",
   lt: "lithuania",
