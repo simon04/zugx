@@ -46,8 +46,13 @@ function csvSink(onRow: (r: Row, raw: string[]) => void, onEnd?: () => void) {
   return sink;
 }
 
-/** a sink copying the rows `keep` accepts into out/<name> */
-function filterSink(out: string, name: string, keep: (r: Row) => boolean) {
+/** a sink copying the rows `keep` accepts into out/<name>, changed by `edit` */
+function filterSink(
+  out: string,
+  name: string,
+  keep: (r: Row) => boolean,
+  edit?: (raw: string[], header: string[]) => string[],
+) {
   let w: WriteStream | undefined;
   let n = 0;
   let headerWritten = false;
@@ -59,7 +64,7 @@ function filterSink(out: string, name: string, keep: (r: Row) => boolean) {
         headerWritten = true;
       }
       if (!keep(r)) return;
-      w.write(raw.map(cell).join(",") + "\n");
+      w.write((edit ? edit(raw, sink.header()!) : raw).map(cell).join(",") + "\n");
       n++;
     },
     () => {
@@ -68,6 +73,19 @@ function filterSink(out: string, name: string, keep: (r: Row) => boolean) {
     },
   );
   return sink;
+}
+
+/**
+ * Sweden (Samtrafiken): the train number is in `samtrafiken_internal_trip_number` where
+ * trip_short_name is empty (db:build drops the extra column): copied into trip_short_name
+ */
+function tripNumber(raw: string[], header: string[]): string[] {
+  const own = header.indexOf("trip_short_name");
+  const nr = header.indexOf("samtrafiken_internal_trip_number");
+  if (own < 0 || nr < 0 || raw[own]?.trim() || !raw[nr]?.trim()) return raw;
+  const out = [...raw];
+  out[own] = raw[nr]!.trim();
+  return out;
 }
 
 async function main() {
@@ -94,13 +112,18 @@ async function main() {
     routeRows.push(raw);
   });
   const tripSink = () =>
-    filterSink(out, "trips.txt", (r) => {
-      if (!routes.has(r("route_id"))) return false;
-      trips.add(r("trip_id"));
-      services.add(r("service_id"));
-      if (r("shape_id")) shapes.add(r("shape_id"));
-      return true;
-    });
+    filterSink(
+      out,
+      "trips.txt",
+      (r) => {
+        if (!routes.has(r("route_id"))) return false;
+        trips.add(r("trip_id"));
+        services.add(r("service_id"));
+        if (r("shape_id")) shapes.add(r("shape_id"));
+        return true;
+      },
+      tripNumber,
+    );
   // routes.txt precedes trips.txt in the DELFI zip; trips are kept only once routes are known,
   // so where trips.txt comes first (Entur) it is read in a pass of its own
   let routesRead = false;
