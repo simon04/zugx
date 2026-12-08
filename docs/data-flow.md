@@ -77,7 +77,7 @@ done
 vp run route:build
 ```
 
-Italy: no GTFS; Trenitalia's and Italo's NeTEx (Italian profile, Livello 1) on the national access point NAP CCISS (datasets 1077621 and 1813935; anonymous download `https://www.cciss.it/nap/mmtis/public/api/v1/download/blob/Asset/<asset>/resource`, assets 1080596 and 1814124) are converted to GTFS by `gtfs:it` (streamed: Trenitalia's file is 480 MB unpacked). HAFAS knows only some Italian trains and numbers stations its own way: stations it lacks keep their stop id (a UIC number, 83 + RFI code), the train pages come from the timetable. OSM: the lines are mostly `route=railway` relations named in Italian (`osmRailwayRoutes`, `osmNameKey`), without national numbers. The Bildfahrplan sheets come from Italian Wikipedia's route diagrams (a local folder of the "Linee ferroviarie in Italia" articles' wikitext, not committed) via `scripts/it-wiki.ts` → `kbs/it-index.toml` → `scripts/kbs.ts`:
+Italy: no GTFS; Trenitalia's and Italo's NeTEx (Italian profile, Livello 1) on the national access point NAP CCISS (datasets 1077621 and 1813935; anonymous download `https://www.cciss.it/nap/mmtis/public/api/v1/download/blob/Asset/<asset>/resource`, assets 1080596 and 1814124) are converted to GTFS by `gtfs:it` (streamed: Trenitalia's file is 480 MB unpacked). HAFAS knows only some Italian trains and numbers stations its own way: stations it lacks keep their stop id (a UIC number, 83 + RFI code), the train pages come from the timetable. OSM: the lines are mostly `route=railway` relations named in Italian (`osmRailwayRoutes`, `osmNameKey`), without national numbers. The Bildfahrplan sheets are the official timetable tables (quadri orario) of Trenitalia's timetable book "In Treno – Orario Tutt'Italia": `scripts/it-intreno.py` reads their numbers, titles and stations from the PDF into `kbs/it-intreno.toml`, `scripts/it-wiki.ts --tables` resolves them to the timetable's stops and picks the anchors (`kbs/it-index.toml`; corrections in `kbs/it-overrides.toml`), `scripts/kbs.ts` makes the sheets. (Without `--tables`, `it-wiki.ts` reads Italian Wikipedia's route diagrams instead, from a local folder of the "Linee ferroviarie in Italia" articles' wikitext.)
 
 ```sh
 curl -L -o .cache/it-download/trenitalia-l1.xml.gz https://www.cciss.it/nap/mmtis/public/api/v1/download/blob/Asset/1080596/resource
@@ -91,7 +91,10 @@ COUNTRY=it vp run db:build && COUNTRY=it vp run stations:build
 for y in 2026 2027; do COUNTRY=it TRAINS_YEAR=$y NAMES=0 vp run trains:build; done
 COUNTRY=it TRAINS_YEAR=2027 vp run departures:build
 COUNTRY=it vp run stations:abbr
-COUNTRY=it vpx packages/netz/scripts/it-wiki.ts <Linee_ferroviarie_in_Italia folder> && COUNTRY=it vpx packages/netz/scripts/kbs.ts
+# sheets from Trenitalia's timetable book "In Treno – Orario Tutt'Italia" (PDF from trenitalia.com):
+# its tables' numbers, titles and stations (python with pypdf, see the script's header)
+/tmp/pdfenv/bin/python -I packages/netz/scripts/it-intreno.py <In_Treno_Orario_TuttItalia.pdf> packages/netz/kbs/it-intreno.toml
+COUNTRY=it vpx packages/netz/scripts/it-wiki.ts --tables packages/netz/kbs/it-intreno.toml && COUNTRY=it vpx packages/netz/scripts/kbs.ts
 COUNTRY=it vp run netz:build && COUNTRY=it vp run netz:check   # sheet check, see below
 for y in 2026 2027; do COUNTRY=it TRAINS_YEAR=$y vp run route:export; done
 vp run route:build

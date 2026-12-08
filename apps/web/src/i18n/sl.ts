@@ -369,6 +369,8 @@ export default {
     swap: "Zamenjaj smer",
     fullRoute: "Celotna pot",
     oebbTip: "Številka grafikona voznega reda ÖBB (Fahrplanbild)",
+    number: "Št.",
+    numberTip: "Številka voznoredne tabele",
     oebbLink: "ÖBB Fahrplanbild {n} (seznam PDF na oebb.at)",
     wheel: "Kolešček",
     wheelHint:
@@ -632,7 +634,8 @@ export default {
     coast: "Obala na zemljevidu omrežja",
     publicDomain: "javna domena",
     chFields: "Švica: številke voznorednih polj (listi grafikona)",
-    itLines: "Italija: proge in vrstni red postaj (listi grafikona), iz diagramov prog v člankih",
+    itLines:
+      "Italija: voznoredne tabele – številke, naslovi in vrstni red postaj (listi grafikona)",
     roCorridors:
       "Romunija: liste grafikona je določil zugx; položaji postaj tudi iz ÖBB HAFAS in OpenStreetMap",
     basemap: "Osnovni zemljevid (radar, potek vlaka)",

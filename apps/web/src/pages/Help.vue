@@ -334,11 +334,9 @@ const { locale } = useI18n();
           Fahrplantabellen gibt es nicht). Italien – Trenitalia und Italo über den nationalen
           Zugangspunkt (<a href="https://www.cciss.it/nap/mmtis/public/catalog/Dataset">NAP CCISS</a
           >), NeTEx, frei nutzbar mit Quellenangabe; von zugx nach GTFS umgewandelt; Bildfahrpläne
-          für die Strecken mit Streckenband in der italienischen Wikipedia (<a
-            href="https://it.wikipedia.org/wiki/Categoria:Linee_ferroviarie_in_Italia"
-            >Linee ferroviarie in Italia</a
-          >, CC BY-SA 4.0: Reihenfolge der Bahnhöfe). Estland – Regionaal- ja
-          Põllumajandusministeerium (<a
+          nach den Fahrplantabellen (quadri orario) des Trenitalia-Kursbuchs „In Treno – Orario
+          Tutt'Italia“ (<a href="https://www.trenitalia.com">trenitalia.com</a>: Nummern, Titel und
+          Reihenfolge der Bahnhöfe). Estland – Regionaal- ja Põllumajandusministeerium (<a
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
             >peatus.ee</a
           >), Elron, frei nutzbar; Zugnummern aus der ÖBB-Auskunft, die die Linien östlich von
@@ -702,11 +700,9 @@ const { locale } = useI18n();
             href="https://www.cciss.it/nap/mmtis/public/catalog/Dataset"
             >NAP CCISS</a
           >), NeTEx, prosta uporaba z navedbo vira; zugx ga pretvori v GTFS; grafikoni voznega reda
-          za proge z diagramom v italijanski Wikipediji (<a
-            href="https://it.wikipedia.org/wiki/Categoria:Linee_ferroviarie_in_Italia"
-            >Linee ferroviarie in Italia</a
-          >, CC BY-SA 4.0: vrstni red postaj). Estonija – Regionaal- ja Põllumajandusministeerium
-          (<a
+          po voznorednih tabelah (quadri orario) Trenitalijinega voznega reda „In Treno – Orario
+          Tutt'Italia“ (<a href="https://www.trenitalia.com">trenitalia.com</a>: številke, naslovi
+          in vrstni red postaj). Estonija – Regionaal- ja Põllumajandusministeerium (<a
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
             >peatus.ee</a
           >), Elron, prosta uporaba; številke vlakov iz iskalnika ÖBB, ki ne pozna prog vzhodno od
@@ -1088,11 +1084,9 @@ const { locale } = useI18n();
             href="https://www.cciss.it/nap/mmtis/public/catalog/Dataset"
             >NAP CCISS</a
           >), NeTEx, uso libre citando la fuente; convertido a GTFS por zugx; gráficos de
-          circulación para las líneas con diagrama en la Wikipedia italiana (<a
-            href="https://it.wikipedia.org/wiki/Categoria:Linee_ferroviarie_in_Italia"
-            >Linee ferroviarie in Italia</a
-          >, CC BY-SA 4.0: orden de las estaciones). Estonia – Regionaal- ja
-          Põllumajandusministeerium (<a
+          circulación según los cuadros horarios (quadri orario) del horario de Trenitalia „In Treno
+          – Orario Tutt'Italia“ (<a href="https://www.trenitalia.com">trenitalia.com</a>: números,
+          títulos y orden de las estaciones). Estonia – Regionaal- ja Põllumajandusministeerium (<a
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
             >peatus.ee</a
           >), Elron, uso libre; números de tren del planificador de ÖBB, que no conoce las líneas al
@@ -1442,12 +1436,10 @@ const { locale } = useI18n();
           OpenStreetMap; graphic timetables only for a few main corridors defined by zugx (no open
           list of timetable tables exists). Italy – Trenitalia and Italo via the national access
           point (<a href="https://www.cciss.it/nap/mmtis/public/catalog/Dataset">NAP CCISS</a>),
-          NeTEx, free reuse naming the source; converted to GTFS by zugx; graphic timetables for the
-          lines with a route diagram on Italian Wikipedia (<a
-            href="https://it.wikipedia.org/wiki/Categoria:Linee_ferroviarie_in_Italia"
-            >Linee ferroviarie in Italia</a
-          >, CC BY-SA 4.0: the order of the stations). Estonia – Regionaal- ja
-          Põllumajandusministeerium (<a
+          NeTEx, free reuse naming the source; converted to GTFS by zugx; graphic timetables after
+          the timetable tables (quadri orario) of Trenitalia's timetable book “In Treno – Orario
+          Tutt'Italia” (<a href="https://www.trenitalia.com">trenitalia.com</a>: numbers, titles and
+          the order of the stations). Estonia – Regionaal- ja Põllumajandusministeerium (<a
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
             >peatus.ee</a
           >), Elron, free to use; train numbers from the ÖBB journey planner, which lacks the lines

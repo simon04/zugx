@@ -371,6 +371,8 @@ export default {
     swap: "Invertir sentido",
     fullRoute: "Recorrido completo",
     oebbTip: "Número del gráfico de horario de ÖBB (Fahrplanbild)",
+    number: "N.º",
+    numberTip: "Número del cuadro horario",
     oebbLink: "Fahrplanbild de ÖBB {n} (lista de PDF en oebb.at)",
     wheel: "Rueda",
     wheelHint:
@@ -637,7 +639,7 @@ export default {
     publicDomain: "dominio público",
     chFields: "Suiza: números de campo de horario (hojas de la malla)",
     itLines:
-      "Italia: líneas y el orden de sus estaciones (hojas de la malla), de los diagramas de los artículos",
+      "Italia: cuadros horarios – números, títulos y orden de las estaciones (hojas de la malla)",
     roCorridors:
       "Rumanía: hojas de la malla definidas por zugx; posiciones de estaciones también de ÖBB HAFAS y OpenStreetMap",
     basemap: "Mapa base (radar, recorrido)",

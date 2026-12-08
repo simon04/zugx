@@ -372,6 +372,8 @@ export default {
     swap: "Inverti direzione",
     fullRoute: "Linea intera",
     oebbTip: "Numero del quadro orario ÖBB (Fahrplanbild)",
+    number: "N.",
+    numberTip: "Numero del quadro orario",
     oebbLink: "Fahrplanbild ÖBB {n} (elenco PDF su oebb.at)",
     wheel: "Rotellina",
     wheelHint:
@@ -635,7 +637,7 @@ export default {
     publicDomain: "pubblico dominio",
     chFields: "Svizzera: numeri dei campi d'orario (fogli del grafico orario)",
     itLines:
-      "Italia: linee e ordine delle stazioni (fogli del grafico orario), dai diagrammi di percorso delle voci",
+      "Italia: quadri orario – numeri, titoli e ordine delle stazioni (fogli del grafico orario)",
     roCorridors:
       "Romania: fogli del grafico orario definiti da zugx; posizioni delle stazioni anche da ÖBB HAFAS e OpenStreetMap",
     basemap: "Mappa di base (radar, percorso del treno)",

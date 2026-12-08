@@ -5,6 +5,7 @@ import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { isImeEnter, useKeys } from "../lib/keys.ts";
 import SortHeader from "./SortHeader.vue";
+import { country } from "../lib/country.ts";
 import { normalize } from "../lib/normalize.ts";
 import { categoryColor } from "../lib/products.ts";
 import { compareSheetNumbers, sheetNumber } from "../lib/sheets.ts";
@@ -124,11 +125,11 @@ useKeys({
       <thead>
         <tr>
           <SortHeader
-            v-tip="$t('bf.oebbTip')"
+            v-tip="country === 'at' ? $t('bf.oebbTip') : $t('bf.numberTip')"
             :active="sort === 'oebb'"
             :desc="desc"
             @sort="sortBy('oebb')"
-            >ÖBB</SortHeader
+            >{{ country === "at" ? "ÖBB" : $t("bf.number") }}</SortHeader
           >
           <SortHeader :active="sort === 'name'" :desc="desc" @sort="sortBy('name')">{{
             $t("bf.corridor")

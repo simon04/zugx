@@ -367,6 +367,8 @@ export default {
     swap: "Swap direction",
     fullRoute: "Whole route",
     oebbTip: "ÖBB timetable diagram (Fahrplanbild) number",
+    number: "No.",
+    numberTip: "Timetable table number",
     oebbLink: "ÖBB Fahrplanbild {n} (PDF list on oebb.at)",
     wheel: "Wheel",
     wheelHint:
@@ -628,7 +630,7 @@ export default {
     publicDomain: "public domain",
     chFields: "Switzerland: timetable field numbers (Bildfahrplan sheets)",
     itLines:
-      "Italy: lines and the order of their stations (Bildfahrplan sheets), from the articles' route diagrams",
+      "Italy: timetable tables – numbers, titles and order of the stations (Bildfahrplan sheets)",
     roCorridors:
       "Romania: Bildfahrplan sheets defined by zugx; station positions also from ÖBB HAFAS and OpenStreetMap",
     basemap: "Base map (radar, train run)",

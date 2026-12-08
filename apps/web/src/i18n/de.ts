@@ -372,6 +372,8 @@ export default {
     swap: "Richtung tauschen",
     fullRoute: "Ganze Strecke",
     oebbTip: "Nummer des ÖBB-Fahrplanbilds",
+    number: "Nr.",
+    numberTip: "Nummer der Fahrplantabelle",
     oebbLink: "ÖBB-Fahrplanbild {n} (PDF-Liste auf oebb.at)",
     wheel: "Mausrad",
     wheelHint:
@@ -634,7 +636,7 @@ export default {
     publicDomain: "gemeinfrei",
     chFields: "Schweiz: Fahrplanfeldnummern (Bildfahrplan-Blätter)",
     itLines:
-      "Italien: Strecken und Reihenfolge ihrer Bahnhöfe (Bildfahrplan-Blätter), aus den Streckenbändern der Artikel",
+      "Italien: Fahrplantabellen – Nummern, Titel und Reihenfolge der Bahnhöfe (Bildfahrplan-Blätter)",
     roCorridors:
       "Rumänien: Bildfahrplan-Blätter von zugx festgelegt; Bahnhofspositionen auch aus ÖBB HAFAS und OpenStreetMap",
     basemap: "Grundkarte (Radar, Zuglauf)",
