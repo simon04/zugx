@@ -1,0 +1,352 @@
+day = "2026-12-16"
+begin = "2026-08-29"
+end = "2027-12-11"
+source = "Samtrafiken (GTFS Sweden 3 via Trafiklab) 2026 (CC0 1.0)"
+aliases = {}
+
+[[corridors]]
+id = "se-vastra-stambanan"
+name = "Stockholm – Katrineholm – Hallsberg – Skövde – Göteborg (Västra stambanan)"
+from = "Stockholm Centralstation"
+to = "Göteborg Centralstation"
+km = 483.2
+stations = 28
+trains = 492
+file = "se-vastra-stambanan.toml"
+major = ["Stockholm Centralstation", "Södertälje syd station", "Katrineholm Central (TÅG)", "Hallsbergs resecentrum", "Skövde Centralstation", "Falköping resecentrum", "Herrljunga station", "Alingsås station", "Lerum", "Göteborg Centralstation"]
+names = ["Stockholm Centralstation", "Flemingsberg", "Södertälje syd station", "Gnesta Järnvägsstation", "Flen station", "Katrineholm Central (TÅG)", "Vingåker station", "Hallsbergs resecentrum", "Laxå jvstn", "Töreboda resecentrum (tåg)", "Skövde Centralstation", "Stenstorp station", "Falköping resecentrum", "Floby", "Herrljunga station", "Vårgårda Station", "Alingsås station", "Västra Bodarna station", "Norsesund station", "Floda station", "Stenkullen station", "Lerum", "Aspedalen station", "Aspen station", "Jonsered station", "Partille station", "Göteborg Sävenäs", "Göteborg Centralstation"]
+cats = { R = 355, X = 98, IC = 39 }
+lines = [
+  { id = "vaestra-stambanan", name = "Västra stambanan", stations = 24 },
+]
+
+[[corridors]]
+id = "se-sodra-stambanan"
+name = "Katrineholm – Norrköping – Linköping – Nässjö – Hässleholm – Malmö (Södra stambanan)"
+from = "Katrineholm Central (TÅG)"
+to = "Malmö Centralstation"
+km = 516.8
+stations = 39
+trains = 728
+file = "se-sodra-stambanan.toml"
+major = ["Katrineholm Central (TÅG)", "Norrköping Centralstation", "Linköping Centralstation", "Mjölby", "Tranås station", "Nässjö Resecentrum", "Alvesta station", "Hässleholm Centralstation", "Höör station", "Eslöv station", "Lund Centralstation", "Malmö Centralstation"]
+names = ["Katrineholm Central (TÅG)", "Norrköping Centralstation", "Kimstad station", "Linghems station", "Linköping Centralstation", "Vikingstad station", "Mantorps station", "Mjölby", "Boxholms station", "Tranås station", "Aneby Resecentrum", "Nässjö Resecentrum", "Bodafors station", "Sävsjö station", "Stockaryd Järnvägsparken", "Lammhult station", "Moheda station", "Alvesta station", "Vislanda station", "Diö station", "Älmhult station", "Killeberg station", "Osby station", "Hästveda station", "Ballingslöv station", "Hässleholm Centralstation", "Sösdala station", "Tjörnarp station", "Höör station", "Stehag station", "Eslöv station", "Örtofta station", "Stångby station", "Lund Centralstation", "Klostergården station", "Hjärup station", "Åkarp station", "Burlöv station", "Malmö Centralstation"]
+cats = { R = 646, X = 42, IC = 35, EN = 5 }
+lines = [
+  { id = "soedra-stambanan", name = "Södra stambanan", stations = 38 },
+  { id = "stangadalsbanan", name = "Stångådalsbanan", stations = 13 },
+  { id = "halmstad-naessjoe", name = "Halmstad-Nässjö", stations = 8 },
+]
+
+[[corridors]]
+id = "se-vastkustbanan"
+name = "Göteborg – Varberg – Halmstad – Helsingborg – Lund (Västkustbanan)"
+from = "Göteborg Centralstation"
+to = "Lund Centralstation"
+km = 286
+stations = 31
+trains = 628
+file = "se-vastkustbanan.toml"
+major = ["Göteborg Centralstation", "Kungsbacka station", "Varbergs central", "Halmstad Centralstation", "Båstad station", "Ängelholm station", "Helsingborg Centralstation", "Landskrona station", "Lund Centralstation"]
+names = ["Göteborg Centralstation", "Liseberg", "Mölndal station", "Kållered station", "Lindome station", "Anneberg", "Kungsbacka Hede station", "Kungsbacka station", "Åsa station", "Varbergs central", "Falkenberg Station", "Halmstad Centralstation", "Laholm Station", "Laholm Järnvägsstationen", "Båstad station", "Förslöv station", "Barkåkra station", "Ängelholm station", "Kattarp station", "Ödåkra station", "Maria station", "Helsingborg Centralstation", "Ramlösa station", "Rydebäck station", "Glumslöv station", "Landskrona station", "Häljarp station", "Dösjebro station", "Kävlinge station", "Lund Gunnesbo station", "Lund Centralstation"]
+cats = { R = 609, X = 14, EN = 3, IC = 2 }
+lines = [
+  { id = "vaestkustbanan", name = "Västkustbanan", stations = 30 },
+]
+
+[[corridors]]
+id = "se-oresund"
+name = "Malmö – Hyllie – Københavns Lufthavn – København H"
+from = "Malmö Centralstation"
+to = "København H"
+km = 41
+stations = 7
+trains = 494
+file = "se-oresund.toml"
+major = ["Malmö Centralstation", "Malmö Triangeln", "Malmö Hyllie", "CPH Airport", "København H"]
+names = ["Malmö Centralstation", "Malmö Triangeln", "Malmö Hyllie", "CPH Airport", "Tårnby", "Ørestad", "København H"]
+cats = { R = 494 }
+lines = [
+  { id = "24", ref = "24", name = "Malmö närområde", stations = 3 },
+]
+
+[[corridors]]
+id = "se-ostkustbanan"
+name = "Stockholm – Arlanda – Uppsala – Gävle – Sundsvall (Ostkustbanan)"
+from = "Stockholm Centralstation"
+to = "Sundsvall Centralstation"
+km = 404.9
+stations = 23
+trains = 330
+file = "se-ostkustbanan.toml"
+major = ["Stockholm Centralstation", "Arlanda central", "Uppsala Centralstation", "Tierp station (Tierp)", "Gävle Centralstation", "Söderhamn resecentrum", "Hudiksvalls station", "Sundsvall Centralstation"]
+names = ["Stockholm Centralstation", "Arlanda central", "Knivsta station (Knivsta)", "Uppsala Centralstation", "Storvreta station (Uppsala)", "Vattholma station (Uppsala)", "Skyttorp station (Uppsala)", "Örbyhus station (Tierp)", "Tobo station (Tierp)", "Tierp station (Tierp)", "Mehedeby station (Tierp)", "Marma station (Älvkarleby)", "Älvkarleby station (Älvkarleby)", "Skutskär station (Älvkarleby)", "Furuvik (Gävle)", "Gävle Centralstation", "Ljusne station", "Söderhamn resecentrum", "Iggesund", "Hudiksvalls station", "Gnarp station", "Njurunda Resec", "Sundsvall Centralstation"]
+cats = { R = 172, S = 82, IC = 45, X = 22, EN = 9 }
+lines = [
+  { id = "ostkustbanan", name = "Ostkustbanan", stations = 18 },
+]
+
+[[corridors]]
+id = "se-sl-sodertalje-marsta"
+name = "Södertälje – Älvsjö – Stockholm City – Upplands Väsby – Märsta (SL pendeltåg)"
+from = "Södertälje centrum station"
+to = "Märsta"
+km = 77.8
+stations = 24
+trains = 552
+file = "se-sl-sodertalje-marsta.toml"
+major = ["Södertälje centrum station", "Flemingsberg", "Älvsjö", "Stockholm City", "Stockholm Odenplan", "Solna station", "Upplands Väsby", "Märsta"]
+names = ["Södertälje centrum station", "Södertälje hamn station", "Östertälje", "Rönninge", "Tumba station", "Tullinge", "Flemingsberg", "Huddinge station", "Stuvsta", "Älvsjö", "Årstaberg", "Stockholms södra", "Stockholm City", "Stockholm Odenplan", "Solna station", "Ulriksdal", "Helenelund", "Sollentuna station", "Häggvik", "Norrviken", "Rotebro", "Upplands Väsby", "Rosersberg", "Märsta"]
+cats = { S = 552 }
+lines = [
+  { id = "vaestra-stambanan", name = "Västra stambanan", stations = 11 },
+  { id = "ostkustbanan", name = "Ostkustbanan", stations = 10 },
+]
+
+[[corridors]]
+id = "se-sl-nynashamn-balsta"
+name = "Nynäshamn – Älvsjö – Stockholm City – Sundbyberg – Bålsta (SL pendeltåg)"
+from = "Nynäshamn"
+to = "Bålsta station (SL-pendeln) (Håbo)"
+km = 106
+stations = 28
+trains = 558
+file = "se-sl-nynashamn-balsta.toml"
+major = ["Nynäshamn", "Västerhaninge", "Handen station", "Älvsjö", "Stockholm City", "Sundbyberg", "Barkarby station", "Kungsängen", "Bålsta station (SL-pendeln) (Håbo)"]
+names = ["Nynäshamn", "Gröndalsviken", "Nynäsgård", "Ösmo", "Segersäng", "Hemfosa", "Tungelsta", "Krigslida", "Västerhaninge", "Jordbro", "Handen station", "Vega", "Skogås", "Trångsund", "Farsta strand", "Älvsjö", "Årstaberg", "Stockholms södra", "Stockholm City", "Stockholm Odenplan", "Sundbyberg", "Spånga", "Barkarby station", "Jakobsberg station", "Kallhäll", "Kungsängen", "Bro", "Bålsta station (SL-pendeln) (Håbo)"]
+cats = { S = 503, R = 55 }
+lines = [
+  { id = "nynaesbanan", name = "Nynäsbanan", stations = 15 },
+  { id = "maelarbanan", name = "Mälarbanan", stations = 8 },
+  { id = "vaestra-stambanan", name = "Västra stambanan", stations = 3 },
+]
+
+[[corridors]]
+id = "se-malarbanan"
+name = "Stockholm – Enköping – Västerås – Arboga – Örebro (Mälarbanan)"
+from = "Stockholm Centralstation"
+to = "Örebro Centralstation"
+km = 208.6
+stations = 9
+trains = 84
+file = "se-malarbanan.toml"
+major = ["Stockholm Centralstation", "Enköping station (Enköping)", "Västerås Centralstation", "Köping Jvstn", "Arboga Resecentrum", "Örebro Centralstation"]
+names = ["Stockholm Centralstation", "Sundbyberg", "Barkarby station", "Bålsta station (SL-pendeln) (Håbo)", "Enköping station (Enköping)", "Västerås Centralstation", "Köping Jvstn", "Arboga Resecentrum", "Örebro Centralstation"]
+cats = { R = 84 }
+lines = [
+  { id = "maelarbanan", name = "Mälarbanan", stations = 7 },
+]
+
+[[corridors]]
+id = "se-svealandsbanan"
+name = "Södertälje – Eskilstuna – Arboga (Svealandsbanan)"
+from = "Södertälje syd station"
+to = "Arboga Resecentrum"
+km = 122.3
+stations = 7
+trains = 55
+file = "se-svealandsbanan.toml"
+major = ["Södertälje syd station", "Eskilstuna C", "Arboga Resecentrum"]
+names = ["Södertälje syd station", "Nykvarns station", "Läggesta jvstn", "Strängnäs Resecentrum", "Eskilstuna C", "Kungsör järnvägsstation", "Arboga Resecentrum"]
+cats = { R = 55 }
+lines = [
+  { id = "svealandsbanan", name = "Svealandsbanan", stations = 6 },
+]
+
+[[corridors]]
+id = "se-hallsberg-orebro"
+name = "Hallsberg – Örebro"
+from = "Hallsbergs resecentrum"
+to = "Örebro Centralstation"
+km = 24.9
+stations = 4
+trains = 128
+file = "se-hallsberg-orebro.toml"
+major = ["Hallsbergs resecentrum", "Kumla resecentrum", "Örebro Centralstation"]
+names = ["Hallsbergs resecentrum", "Kumla resecentrum", "Södra station", "Örebro Centralstation"]
+cats = { R = 128 }
+
+[[corridors]]
+id = "se-varmlandsbanan"
+name = "Hallsberg – Kristinehamn – Karlstad – Arvika – Charlottenberg (Värmlandsbanan)"
+from = "Hallsbergs resecentrum"
+to = "Charlottenberg resecentrum"
+km = 229.8
+stations = 16
+trains = 137
+file = "se-varmlandsbanan.toml"
+major = ["Hallsbergs resecentrum", "Laxå jvstn", "Kristinehamn resecentrum", "Karlstad Centralstation", "Kil resecentrum", "Arvika station", "Charlottenberg resecentrum"]
+names = ["Hallsbergs resecentrum", "Laxå jvstn", "Kristinehamn resecentrum", "Väse station", "Välsviken station", "Karlstad Centralstation", "Kil resecentrum", "Fagerås resecentrum", "Lene station", "Högboda station", "Brunsberg station", "Edane station", "Arvika station", "Ottebol station", "Åmotfors station", "Charlottenberg resecentrum"]
+cats = { R = 123, X = 8, IC = 6 }
+lines = [
+  { id = "vaermlandsbanan", name = "Värmlandsbanan", stations = 12 },
+]
+
+[[corridors]]
+id = "se-norge-vanern"
+name = "Göteborg – Trollhättan – Öxnered – Åmål – Karlstad (Norge/Vänerbanan)"
+from = "Göteborg Centralstation"
+to = "Karlstad Centralstation"
+km = 246.1
+stations = 16
+trains = 282
+file = "se-norge-vanern.toml"
+major = ["Göteborg Centralstation", "Trollhättan station", "Öxnered station (tåg)", "Åmål station", "Säffle resecentrum", "Karlstad Centralstation"]
+names = ["Göteborg Centralstation", "Gamlestaden Station", "Surte station", "Bohus", "Nödinge station", "Nol station", "Älvängen resecentrum", "Lödöse södra station", "Trollhättan station", "Öxnered station (tåg)", "Mellerud station", "Åmål station", "Säffle resecentrum", "Grums resecentrum", "Kil resecentrum", "Karlstad Centralstation"]
+cats = { R = 264, X = 16, IC = 2 }
+lines = [
+  { id = "norge-vaenerbanan", name = "Norge-/Vänerbanan", stations = 9 },
+  { id = "bohusbanan", name = "Bohusbanan", stations = 7 },
+  { id = "vaenerbanan", name = "Vänerbanan", stations = 5 },
+]
+
+[[corridors]]
+id = "se-dalabanan"
+name = "Uppsala – Sala – Borlänge – Falun"
+from = "Uppsala Centralstation"
+to = "Falun TÅG"
+km = 186.5
+stations = 10
+trains = 64
+file = "se-dalabanan.toml"
+major = ["Uppsala Centralstation", "Sala Resecentrum", "Borlänge resecentrum", "Falun TÅG"]
+names = ["Uppsala Centralstation", "Morgongåva station (Heby)", "Heby station (Heby)", "Sala Resecentrum", "Krylbo resecentrum", "Avesta centrum (Tåg)", "Hedemora resecentrum", "Säter station", "Borlänge resecentrum", "Falun TÅG"]
+cats = { R = 50, IC = 14 }
+lines = [
+  { id = "dalabanan", name = "Dalabanan", stations = 4 },
+]
+
+[[corridors]]
+id = "se-kust-till-kust"
+name = "Göteborg – Borås – Värnamo – Alvesta – Växjö – Kalmar (Kust till kustbanan)"
+from = "Göteborg Centralstation"
+to = "Kalmar Centralstation"
+km = 355
+stations = 26
+trains = 269
+file = "se-kust-till-kust.toml"
+major = ["Göteborg Centralstation", "Borås central", "Värnamo Central", "Alvesta station", "Växjö station", "Emmaboda station", "Kalmar Centralstation"]
+names = ["Göteborg Centralstation", "Liseberg", "Mölnlycke station", "Hindås station", "Rävlanda station", "Bollebygd station tåg", "Sandared station tåg", "Borås central", "Limmared station", "Hestra station", "Gnosjö station", "Värnamo Central", "Rörstorp", "Bor station", "Rydaholm station", "Alvesta station", "Gemla station", "Växjö station", "Hovmantorp station", "Lessebo station", "Emmaboda station", "Örsjö station", "Nybro station", "Trekanten station", "Smedby station", "Kalmar Centralstation"]
+cats = { R = 265, IC = 4 }
+lines = [
+  { id = "kust-till-kust-banan", name = "Kust till kust-banan", stations = 14 },
+  { id = "stangadalsbanan", name = "Stångådalsbanan", stations = 9 },
+  { id = "halmstad-naessjoe", name = "Halmstad-Nässjö", stations = 4 },
+]
+
+[[corridors]]
+id = "se-skanebanan"
+name = "Helsingborg – Åstorp – Hässleholm – Kristianstad (Skånebanan)"
+from = "Helsingborg Centralstation"
+to = "Kristianstad Centralstation"
+km = 109.3
+stations = 14
+trains = 297
+file = "se-skanebanan.toml"
+major = ["Helsingborg Centralstation", "Åstorp station", "Hässleholm Centralstation", "Kristianstad Centralstation"]
+names = ["Helsingborg Centralstation", "Ramlösa station", "Påarp station", "Mörarp station", "Bjuv station", "Åstorp station", "Kvidinge station", "Klippan station", "Perstorp station", "Tyringe station", "Hässleholm Centralstation", "Vinslöv station", "Önnestad station", "Kristianstad Centralstation"]
+cats = { R = 295, EN = 2 }
+lines = [
+  { id = "skanebanan", name = "Skånebanan", stations = 12 },
+]
+
+[[corridors]]
+id = "se-ystadbanan"
+name = "Malmö – Svedala – Ystad – Simrishamn"
+from = "Malmö Centralstation"
+to = "Simrishamn station"
+km = 112.3
+stations = 15
+trains = 508
+file = "se-ystadbanan.toml"
+major = ["Malmö Centralstation", "Svedala station", "Ystad station", "Tomelilla station", "Simrishamn station"]
+names = ["Malmö Centralstation", "Malmö Triangeln", "Malmö Hyllie", "Oxie station", "Svedala station", "Skurup station", "Rydsgård station", "Svarte station", "Ystad station", "Köpingebro station", "Tomelilla station", "Lunnarp station", "Smedstorp station", "Gärsnäs station", "Simrishamn station"]
+cats = { R = 508 }
+lines = [
+  { id = "ystadsbanan", name = "Ystadsbanan", stations = 6 },
+  { id = "24", ref = "24", name = "Malmö närområde", stations = 3 },
+  { id = "simrishamnsbanan", name = "Simrishamnsbanan", stations = 3 },
+]
+
+[[corridors]]
+id = "se-trelleborg"
+name = "Malmö – Trelleborg"
+from = "Malmö Centralstation"
+to = "Trelleborg C"
+km = 32.5
+stations = 7
+trains = 496
+file = "se-trelleborg.toml"
+major = ["Malmö Centralstation", "Trelleborg C"]
+names = ["Malmö Centralstation", "Malmö Triangeln", "Malmö Hyllie", "Malmö Svågertorp", "Västra Ingelstad station", "Östra Grevie station", "Trelleborg C"]
+cats = { R = 496 }
+lines = [
+  { id = "24", ref = "24", name = "Malmö närområde", stations = 3 },
+]
+
+[[corridors]]
+id = "se-jonkopingsbanan"
+name = "Nässjö – Jönköping – Falköping"
+from = "Nässjö Resecentrum"
+to = "Falköping resecentrum"
+km = 104.9
+stations = 10
+trains = 84
+file = "se-jonkopingsbanan.toml"
+major = ["Nässjö Resecentrum", "Jönköping Centralstation", "Falköping resecentrum"]
+names = ["Nässjö Resecentrum", "Forserum station", "Tenhult station", "Huskvarna", "Jönköping Centralstation", "Bankeryd station", "Habo station", "Mullsjö Resecentrum", "Sandhem station", "Falköping resecentrum"]
+cats = { R = 82, IC = 2 }
+lines = [
+  { id = "joenkoepingsbanan", name = "Jönköpingsbanan", stations = 9 },
+  { id = "kust-till-kust-banan", name = "Kust till kust-banan", stations = 5 },
+]
+
+[[corridors]]
+id = "se-botniabanan"
+name = "Sundsvall – Härnösand – Örnsköldsvik – Umeå (Botniabanan)"
+from = "Sundsvall Centralstation"
+to = "Umeå Östra"
+km = 255.9
+stations = 12
+trains = 79
+file = "se-botniabanan.toml"
+major = ["Sundsvall Centralstation", "Härnösand Central", "Örnsköldsvik ReseC", "Umeå Östra"]
+names = ["Sundsvall Centralstation", "Sundsvalls västra jvstn", "Timrå jvg", "Härnösand Central", "Kramfors ReseC", "Höga Kusten Flygplats", "Örnsköldsvik ReseC", "Örnsköldsvik norra", "Husum ReseC", "Nordmaling Resecentrum", "Hörnefors Resecentrum", "Umeå Östra"]
+cats = { R = 67, X = 6, EN = 6 }
+lines = [
+  { id = "adalsbanan", name = "Ådalsbanan", stations = 6 },
+  { id = "botniabanan", name = "Botniabanan", stations = 4 },
+]
+
+[[corridors]]
+id = "se-mittbanan"
+name = "Sundsvall – Östersund – Storlien (Mittbanan)"
+from = "Sundsvall Centralstation"
+to = "Storlien järnvägsstation"
+km = 333.2
+stations = 25
+trains = 71
+file = "se-mittbanan.toml"
+major = ["Sundsvall Centralstation", "Östersund Centralstation", "Storlien järnvägsstation"]
+names = ["Sundsvall Centralstation", "Sundsvalls västra jvstn", "Stöde jvg", "Torpshammar", "Fränsta jvg", "Ljungaverk jvg", "Erikslund", "Ånge bstn", "Bräcke järnvägsstation", "Stavre", "Gällö järnvägsstation", "Pilgrimstad järnvägsstation", "Brunflo järnvägsstation", "Östersund Centralstation", "Västra Station", "Krokom järnvägsstation", "Nälden", "Mörsil järnvägsstation", "Järpen järnvägsstation", "Undersåker järnvägsstation", "Åre Resecentrum", "Duved", "Ånn järnvägsstation", "Enafors järnvägsstation", "Storlien järnvägsstation"]
+cats = { R = 62, IC = 4, EN = 3, X = 2 }
+lines = [
+  { id = "mittbanan", name = "Mittbanan", stations = 21 },
+  { id = "inlandsbanan", name = "Inlandsbanan", stations = 3 },
+]
+
+[[corridors]]
+id = "se-malmbanan"
+name = "Luleå – Boden – Kiruna – Riksgränsen – Narvik (Malmbanan)"
+from = "Luleå Centralstation"
+to = "Narvik station"
+km = 465
+stations = 21
+trains = 26
+file = "se-malmbanan.toml"
+major = ["Luleå Centralstation", "Sunderby Station", "Gällivare C/Resecentrum", "Kiruna malmbangård", "Riksgränsen station", "Narvik station"]
+names = ["Luleå Centralstation", "Notviken Station", "Sunderby Station", "Boden Resecentrum Tät", "Murjek Järnvägsstation", "Nattavaara Station", "Gällivare C/Resecentrum", "Fjällåsen", "Kaitum", "Sjisjka", "Kiruna malmbangård", "Abisko östra", "Abisko Turist E10", "Björkliden", "Katterjåkk", "Riksgränsen station", "Björnfjell station", "Sösterbekk", "Katterat", "Rombak", "Narvik station"]
+cats = { R = 20, EN = 6 }
+lines = [
+  { id = "malmbanan", name = "Malmbanan", stations = 12 },
+]

@@ -1,0 +1,254 @@
+# Bildfahrplan sheets (corridors) of Sweden along the main lines (Trafikverket's line numbers are
+# not in OSM in a usable way; no open list of timetable tables). Anchors: Samtrafiken's stop areas
+# ("1" Stockholm C) in corridor order; the stations between them come from the trains (see
+# CorridorDef in src/corridors.ts).
+
+[[corridors]]
+id = "se-vastra-stambanan"
+name = "Stockholm – Katrineholm – Hallsberg – Skövde – Göteborg (Västra stambanan)"
+anchors = [
+  "1", # Stockholm C
+  "55", # Södertälje syd
+  "58587", # Katrineholm
+  "77", # Hallsberg
+  "8", # Skövde
+  "60", # Falköping
+  "40", # Herrljunga
+  "18", # Alingsås
+  "73635", # Lerum
+  "2", # Göteborg C
+]
+
+[[corridors]]
+id = "se-sodra-stambanan"
+name = "Katrineholm – Norrköping – Linköping – Nässjö – Hässleholm – Malmö (Södra stambanan)"
+anchors = [
+  "58587", # Katrineholm
+  "7", # Norrköping
+  "9", # Linköping
+  "73619", # Mjölby
+  "41", # Tranås
+  "140", # Nässjö
+  "4", # Alvesta
+  "6", # Hässleholm
+  "185", # Höör
+  "260", # Eslöv
+  "120", # Lund
+  "3", # Malmö C
+]
+
+[[corridors]]
+id = "se-vastkustbanan"
+name = "Göteborg – Varberg – Halmstad – Helsingborg – Lund (Västkustbanan)"
+anchors = [
+  "2", # Göteborg C
+  "161", # Kungsbacka
+  "74020", # Varberg
+  "80", # Halmstad
+  "1603", # Båstad
+  "64", # Ängelholm
+  "44", # Helsingborg
+  "1554", # Landskrona
+  "120", # Lund
+]
+
+[[corridors]]
+id = "se-oresund"
+name = "Malmö – Hyllie – Københavns Lufthavn – København H"
+anchors = [
+  "3", # Malmö C
+  "1587", # Malmö Triangeln
+  "1586", # Malmö Hyllie
+  "25314", # CPH Airport
+  "25315", # København H
+]
+
+[[corridors]]
+id = "se-ostkustbanan"
+name = "Stockholm – Arlanda – Uppsala – Gävle – Sundsvall (Ostkustbanan)"
+anchors = [
+  "1", # Stockholm C
+  "556", # Arlanda C
+  "5", # Uppsala C
+  "301", # Tierp
+  "210", # Gävle
+  "154", # Söderhamn
+  "187", # Hudiksvall
+  "130", # Sundsvall
+]
+
+[[corridors]]
+id = "se-sl-sodertalje-marsta"
+name = "Södertälje – Älvsjö – Stockholm City – Upplands Väsby – Märsta (SL pendeltåg)"
+anchors = [
+  "721", # Södertälje centrum
+  "31", # Flemingsberg
+  "789", # Älvsjö
+  "1617", # Stockholm City
+  "1618", # Stockholm Odenplan
+  "759", # Solna
+  "782", # Upplands Väsby
+  "27", # Märsta
+]
+
+[[corridors]]
+id = "se-sl-nynashamn-balsta"
+name = "Nynäshamn – Älvsjö – Stockholm City – Sundbyberg – Bålsta (SL pendeltåg)"
+anchors = [
+  "727", # Nynäshamn
+  "12036", # Västerhaninge
+  "699", # Handen
+  "789", # Älvsjö
+  "1617", # Stockholm City
+  "773", # Sundbyberg
+  "12603", # Barkarby station
+  "284", # Kungsängen
+  "660", # Bålsta
+]
+
+[[corridors]]
+id = "se-malarbanan"
+name = "Stockholm – Enköping – Västerås – Arboga – Örebro (Mälarbanan)"
+anchors = [
+  "1", # Stockholm C
+  "72", # Enköping
+  "99", # Västerås
+  "167", # Köping
+  "262", # Arboga
+  "133", # Örebro
+]
+
+[[corridors]]
+id = "se-svealandsbanan"
+name = "Södertälje – Eskilstuna – Arboga (Svealandsbanan)"
+anchors = [
+  "55", # Södertälje syd
+  "71678", # Eskilstuna
+  "262", # Arboga
+]
+
+[[corridors]]
+id = "se-hallsberg-orebro"
+name = "Hallsberg – Örebro"
+anchors = [
+  "77", # Hallsberg
+  "70103", # Kumla
+  "133", # Örebro
+]
+
+[[corridors]]
+id = "se-varmlandsbanan"
+name = "Hallsberg – Kristinehamn – Karlstad – Arvika – Charlottenberg (Värmlandsbanan)"
+anchors = [
+  "77", # Hallsberg
+  "194", # Laxå
+  "222", # Kristinehamn
+  "70", # Karlstad
+  "206", # Kil
+  "221", # Arvika
+  "48", # Charlottenberg
+]
+
+[[corridors]]
+id = "se-norge-vanern"
+name = "Göteborg – Trollhättan – Öxnered – Åmål – Karlstad (Norge/Vänerbanan)"
+anchors = [
+  "2", # Göteborg C
+  "191", # Trollhättan
+  "38337", # Öxnered
+  "76", # Åmål
+  "23", # Säffle
+  "70", # Karlstad
+]
+
+[[corridors]]
+id = "se-dalabanan"
+name = "Uppsala – Sala – Borlänge – Falun"
+anchors = [
+  "5", # Uppsala C
+  "214", # Sala
+  "160", # Borlänge
+  "30", # Falun
+]
+
+[[corridors]]
+id = "se-kust-till-kust"
+name = "Göteborg – Borås – Värnamo – Alvesta – Växjö – Kalmar (Kust till kustbanan)"
+anchors = [
+  "2", # Göteborg C
+  "73628", # Borås
+  "52", # Värnamo
+  "4", # Alvesta
+  "250", # Växjö
+  "96", # Emmaboda
+  "20", # Kalmar
+]
+
+[[corridors]]
+id = "se-skanebanan"
+name = "Helsingborg – Åstorp – Hässleholm – Kristianstad (Skånebanan)"
+anchors = [
+  "44", # Helsingborg
+  "155", # Åstorp
+  "6", # Hässleholm
+  "200", # Kristianstad
+]
+
+[[corridors]]
+id = "se-ystadbanan"
+name = "Malmö – Svedala – Ystad – Simrishamn"
+anchors = [
+  "3", # Malmö C
+  "397", # Svedala
+  "28", # Ystad
+  "323", # Tomelilla
+  "169", # Simrishamn
+]
+
+[[corridors]]
+id = "se-trelleborg"
+name = "Malmö – Trelleborg"
+anchors = [
+  "3", # Malmö C
+  "88", # Trelleborg
+]
+
+[[corridors]]
+id = "se-jonkopingsbanan"
+name = "Nässjö – Jönköping – Falköping"
+anchors = [
+  "140", # Nässjö
+  "90", # Jönköping
+  "60", # Falköping
+]
+
+[[corridors]]
+id = "se-botniabanan"
+name = "Sundsvall – Härnösand – Örnsköldsvik – Umeå (Botniabanan)"
+anchors = [
+  "130", # Sundsvall
+  "253", # Härnösand
+  "1570", # Örnsköldsvik
+  "1581", # Umeå Östra
+]
+
+[[corridors]]
+id = "se-mittbanan"
+name = "Sundsvall – Östersund – Storlien (Mittbanan)"
+anchors = [
+  "130", # Sundsvall
+  "123", # Östersund
+  "25", # Storlien
+]
+
+[[corridors]]
+id = "se-malmbanan"
+name = "Luleå – Boden – Kiruna – Riksgränsen – Narvik (Malmbanan)"
+anchors = [
+  "144", # Luleå
+  "57764", # Sunderby
+  "254", # Gällivare
+  "59175", # Kiruna
+  "229", # Riksgränsen
+  "72599", # Narvik
+]
