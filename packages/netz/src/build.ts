@@ -74,12 +74,23 @@ function loadHafasMap(): Map<string, string> | undefined {
   return map;
 }
 
-/** GTFS station id → HAFAS name (stations data, gtfs-hafas-map.toml) */
+/** GTFS station id → its station's name as zugx shows it (stations data: gtfs-hafas-map.toml, stations.toml) */
 function loadHafasNames(): Map<string, string> {
-  const p = join(dataDir("stations", COUNTRY), "gtfs-hafas-map.toml");
-  const raw = existsSync(p) ? readToml<Record<string, { name?: string }>>(p, {}) : {};
+  const dir = dataDir("stations", COUNTRY);
+  const p = join(dir, "gtfs-hafas-map.toml");
+  const raw = existsSync(p) ? readToml<Record<string, { id?: string; name?: string }>>(p, {}) : {};
+  // the stations data's display name (diacritics restored: HAFAS "Stoeren" → "Støren"), else HAFAS's
+  const sp = join(dir, "stations.toml");
+  const display = new Map(
+    (existsSync(sp)
+      ? (readToml<{ stations?: { id: string; name: string }[] }>(sp, {}).stations ?? [])
+      : []
+    ).map((s) => [s.id, s.name]),
+  );
   return new Map(
-    Object.entries(raw).flatMap(([k, v]) => (v && typeof v.name === "string" ? [[k, v.name]] : [])),
+    Object.entries(raw).flatMap(([k, v]) =>
+      v && typeof v.name === "string" ? [[k, (v.id && display.get(v.id)) || v.name]] : [],
+    ),
   );
 }
 
