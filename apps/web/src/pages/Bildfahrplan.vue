@@ -1602,7 +1602,13 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
         @hover="hover = $event"
       />
     </template>
-    <TripPanel v-if="panelTrain" :name="panelTrain" :date="date" @close="closeTrain" />
+    <TripPanel
+      v-if="panelTrain"
+      :name="panelTrain"
+      :date="date"
+      :country="sheetCountry ?? country"
+      @close="closeTrain"
+    />
   </section>
 </template>
 

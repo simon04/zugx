@@ -22,6 +22,8 @@ const props = defineProps<{
   name: string;
   /** service day, YYYY-MM-DD */
   date: string;
+  /** the country whose train of that name is meant (the sheet's; default: the selected one) */
+  country?: string;
 }>();
 const emit = defineEmits<{ close: [] }>();
 
@@ -32,7 +34,7 @@ const now = ref(Date.now());
 /** the HAFAS journey of a train name on a day (exact category/operator and number, if any) */
 async function findJourney(name: string, date: string): Promise<string | undefined> {
   const when = fromLocalInput(date) || Temporal.Now.instant();
-  return (await findTrains(name, when))[0]?.journeyId;
+  return (await findTrains(name, when, props.country))[0]?.journeyId;
 }
 
 let jid: string | undefined;
@@ -53,7 +55,7 @@ async function load(background = false) {
   }
 }
 watch(
-  () => [props.name, props.date],
+  () => [props.name, props.date, props.country],
   () => {
     trip.value = undefined;
     jid = undefined;

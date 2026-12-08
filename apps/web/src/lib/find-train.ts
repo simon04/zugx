@@ -7,7 +7,7 @@
 //   when Spain is the selected country.
 import type { TripMatch, When } from "@zugx/hafas";
 import { api } from "./api.ts";
-import { country } from "./country.ts";
+import { country, countryOfStation } from "./country.ts";
 
 const RENFE = /^renfe/i;
 /** categories used as operator / own product names → HAFAS operator names */
@@ -23,8 +23,16 @@ const BY_COUNTRY: Record<string, Record<string, RegExp>> = {
   es: { AVE: RENFE, EM: RENFE, IC: RENFE },
 };
 
-/** the exact matches (number, and category or operator); else all HAFAS found for the name */
-export async function findTrains(name: string, when: When): Promise<TripMatch[]> {
+/**
+ * the exact matches (number, and category or operator); else all HAFAS found for the name. Trains
+ * starting or ending in `inCountry` come first: "IC 562" is a Swiss and an Italian train, a
+ * Calabrian sheet wants the Italian one.
+ */
+export async function findTrains(
+  name: string,
+  when: When,
+  inCountry: string = country.value,
+): Promise<TripMatch[]> {
   const [cat, nr] = name.includes(" ") ? (name.split(" ") as [string, string]) : ["", name];
   const c = cat.toUpperCase();
   const op = OPERATORS[c] ?? BY_COUNTRY[country.value]?.[c];
@@ -35,5 +43,8 @@ export async function findTrains(name: string, when: When): Promise<TripMatch[]>
       (!cat || (op ? op.test(m.line.operator ?? "") : m.line.category.toUpperCase() === c)),
   );
   // by operator: other operators' trains of that number aren't candidates
-  return exact.length || op ? exact : found;
+  const out = exact.length || op ? exact : found;
+  const home = (m: TripMatch) =>
+    [m.origin?.id, m.destination?.id].some((id) => !!id && countryOfStation(id) === inCountry);
+  return out.sort((a, b) => +home(b) - +home(a));
 }
