@@ -3,7 +3,7 @@ import type en from "./en.ts";
 export default {
   app: {
     tagline:
-      "Trenes en Austria, Alemania, Suiza, Italia, Estonia, Letonia, Lituania, Rumanía, Eslovenia y España, rápido. Salidas, conexiones, recorridos de trenes – en tiempo real.",
+      "Trenes en Austria, Alemania, Suiza, Italia, Croacia, Estonia, Letonia, Lituania, Rumanía, Eslovenia y España, rápido. Salidas, conexiones, recorridos de trenes – en tiempo real.",
   },
   stations: {
     title: "Estaciones",
@@ -638,6 +638,9 @@ export default {
     coast: "Línea de costa del mapa de la red",
     publicDomain: "dominio público",
     chFields: "Suiza: números de campo de horario (hojas de la malla)",
+    hrNotice:
+      "Croacia: zugx no es un servicio oficial de HŽ Putnički prijevoz d.o.o. Las preguntas y reclamaciones sobre el contenido o el funcionamiento de zugx van a su operador (aviso legal); la información oficial de viaje y las reclamaciones sobre el servicio de transporte, a HŽ Putnički prijevoz.",
+    hrData: "a {date}, actualizados con cada cambio de horario",
     itLines:
       "Italia: cuadros horarios – números, títulos y orden de las estaciones (hojas de la malla)",
     roCorridors:

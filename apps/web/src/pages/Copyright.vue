@@ -14,7 +14,15 @@ const GEOFABRIK: Record<string, string> = {
   si: "slovenia",
   es: "spain",
   ro: "romania",
+  it: "italy",
+  hr: "croatia",
+  ee: "estonia",
+  lv: "latvia",
+  lt: "lithuania",
 };
+/** HŽPP's terms: the "not an official service" notice, in Croatian as they publish it */
+const HR_NOTICE =
+  "Ova web-stranica odnosno aplikacija nije službena usluga društva HŽ Putnički prijevoz d.o.o. Za upite, primjedbe i reklamacije povezane s njezinim sadržajem ili radom obratite se administratoru stranice odnosno pružatelju aplikacije. Za službene informacije o putovanju i prigovore vezane uz uslugu prijevoza obratite se HŽ Putničkom prijevozu.";
 </script>
 
 <template>
@@ -29,6 +37,10 @@ const GEOFABRIK: Record<string, string> = {
         <template v-if="c.licence.name.includes('BY-SA')">
           ({{ t("copyright.shareAlike") }})</template
         >
+        <template v-if="c.id === 'hr'">
+          (<a href="https://www.hzpp.hr/GTFS_files.zip">GTFS vozni red</a>;
+          {{ t("copyright.hrData", { date: "2026-12-08" }) }})
+        </template>
       </li>
       <li>
         {{ t("copyright.chFields") }}:
@@ -92,6 +104,10 @@ const GEOFABRIK: Record<string, string> = {
         (<a href="/licenses.txt" target="_blank">{{ t("common.ossLicenses") }}</a>)
       </li>
     </ol>
+    <p>
+      {{ t("copyright.hrNotice") }}<br />
+      <span lang="hr">{{ HR_NOTICE }}</span>
+    </p>
     <p class="muted">{{ t("copyright.noWarranty") }}</p>
   </article>
 </template>

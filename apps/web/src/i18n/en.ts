@@ -1,7 +1,7 @@
 export default {
   app: {
     tagline:
-      "Trains in Austria, Germany, Switzerland, Italy, Estonia, Latvia, Lithuania, Romania, Slovenia and Spain, fast. Departures, connections, train runs – live.",
+      "Trains in Austria, Germany, Switzerland, Italy, Croatia, Estonia, Latvia, Lithuania, Romania, Slovenia and Spain, fast. Departures, connections, train runs – live.",
   },
   stations: {
     title: "Stations",
@@ -629,6 +629,9 @@ export default {
     coast: "Coastline of the network map",
     publicDomain: "public domain",
     chFields: "Switzerland: timetable field numbers (Bildfahrplan sheets)",
+    hrNotice:
+      "Croatia: zugx is not an official service of HŽ Putnički prijevoz d.o.o. Questions and complaints about zugx's content or operation go to its operator (imprint); official travel information and complaints about the transport service to HŽ Putnički prijevoz.",
+    hrData: "as of {date}, updated with each timetable change",
     itLines:
       "Italy: timetable tables – numbers, titles and order of the stations (Bildfahrplan sheets)",
     roCorridors:

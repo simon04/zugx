@@ -3,7 +3,7 @@ import type en from "./en.ts";
 export default {
   app: {
     tagline:
-      "Züge in Österreich, Deutschland, der Schweiz, Italien, Estland, Lettland, Litauen, Rumänien, Slowenien und Spanien, schnell. Abfahrten, Verbindungen, Zugläufe – live.",
+      "Züge in Österreich, Deutschland, der Schweiz, Italien, Kroatien, Estland, Lettland, Litauen, Rumänien, Slowenien und Spanien, schnell. Abfahrten, Verbindungen, Zugläufe – live.",
   },
   stations: {
     title: "Bahnhöfe",
@@ -635,6 +635,9 @@ export default {
     coast: "Küstenlinie der Infrastrukturnetzkarte",
     publicDomain: "gemeinfrei",
     chFields: "Schweiz: Fahrplanfeldnummern (Bildfahrplan-Blätter)",
+    hrNotice:
+      "Kroatien: zugx ist kein offizielles Angebot von HŽ Putnički prijevoz d.o.o. Fragen und Beschwerden zu Inhalt oder Funktion von zugx an den Betreiber (Impressum); offizielle Reiseinformationen und Beschwerden zur Beförderung bei HŽ Putnički prijevoz.",
+    hrData: "Stand {date}, aktualisiert mit jedem Fahrplanwechsel",
     itLines:
       "Italien: Fahrplantabellen – Nummern, Titel und Reihenfolge der Bahnhöfe (Bildfahrplan-Blätter)",
     roCorridors:

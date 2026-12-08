@@ -20,8 +20,8 @@ const EMAIL = "simon.legner@gmail.com";
       <h2>Grundlegende Richtung</h2>
       <p>
         zugx ist eine private, nicht-kommerzielle Website mit Fahrplan- und Echtzeitinformationen zu
-        Zügen in Österreich, Deutschland, der Schweiz, Italien, Estland, Lettland, Litauen,
-        Rumänien, Slowenien und Spanien. Es gibt keine Werbung und keine Bezahlfunktionen.
+        Zügen in Österreich, Deutschland, der Schweiz, Italien, Kroatien, Estland, Lettland,
+        Litauen, Rumänien, Slowenien und Spanien. Es gibt keine Werbung und keine Bezahlfunktionen.
       </p>
       <h2>Keine Verbindung zur ÖBB</h2>
       <p>
@@ -42,6 +42,9 @@ const EMAIL = "simon.legner@gmail.com";
         >), <a href="https://data.gov.ro/pages/licence">OGL-ROU-1.0</a> (Ferotrafic: CC BY 4.0);
         Trenitalia, Italo (<a href="https://www.cciss.it/nap/mmtis/public/catalog/Dataset"
           >NAP CCISS</a
+        >); HŽ Putnički prijevoz d.o.o. (<a href="https://www.hzpp.hr/GTFS_files.zip">hzpp.hr</a>,
+        <a href="https://narodne-novine.nn.hr/clanci/sluzbeni/2017_07_67_1577.html"
+          >Otvorena dozvola</a
         >); Regionaal- ja Põllumajandusministeerium (<a
           href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
           >peatus.ee</a
@@ -82,8 +85,8 @@ const EMAIL = "simon.legner@gmail.com";
       <h2>Namen</h2>
       <p>
         zugx je zasebna, nekomercialna spletna stran z informacijami o voznem redu in podatki v
-        realnem času za vlake v Avstriji, Nemčiji, Švici, Italiji, Estoniji, Latviji, Litvi,
-        Romuniji, Sloveniji in Španiji. Ni oglasov in ničesar ni mogoče kupiti.
+        realnem času za vlake v Avstriji, Nemčiji, Švici, Italiji, Hrvaški, Estoniji, Latviji,
+        Litvi, Romuniji, Sloveniji in Španiji. Ni oglasov in ničesar ni mogoče kupiti.
       </p>
       <h2>Ni povezave z ÖBB ali SŽ</h2>
       <p>
@@ -104,6 +107,9 @@ const EMAIL = "simon.legner@gmail.com";
         >), <a href="https://data.gov.ro/pages/licence">OGL-ROU-1.0</a> (Ferotrafic: CC BY 4.0);
         Trenitalia, Italo (<a href="https://www.cciss.it/nap/mmtis/public/catalog/Dataset"
           >NAP CCISS</a
+        >); HŽ Putnički prijevoz d.o.o. (<a href="https://www.hzpp.hr/GTFS_files.zip">hzpp.hr</a>,
+        <a href="https://narodne-novine.nn.hr/clanci/sluzbeni/2017_07_67_1577.html"
+          >Otvorena dozvola</a
         >); Regionaal- ja Põllumajandusministeerium (<a
           href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
           >peatus.ee</a
@@ -142,8 +148,8 @@ const EMAIL = "simon.legner@gmail.com";
       <h2>Finalidad</h2>
       <p>
         zugx es un sitio web privado y sin ánimo de lucro con información de horarios y en tiempo
-        real sobre trenes en Austria, Alemania, Suiza, Italia, Estonia, Letonia, Lituania, Rumanía,
-        Eslovenia y España. No hay publicidad ni nada que comprar.
+        real sobre trenes en Austria, Alemania, Suiza, Italia, Croacia, Estonia, Letonia, Lituania,
+        Rumanía, Eslovenia y España. No hay publicidad ni nada que comprar.
       </p>
       <h2>Sin vinculación con ÖBB</h2>
       <p>
@@ -164,6 +170,9 @@ const EMAIL = "simon.legner@gmail.com";
         >), <a href="https://data.gov.ro/pages/licence">OGL-ROU-1.0</a> (Ferotrafic: CC BY 4.0);
         Trenitalia, Italo (<a href="https://www.cciss.it/nap/mmtis/public/catalog/Dataset"
           >NAP CCISS</a
+        >); HŽ Putnički prijevoz d.o.o. (<a href="https://www.hzpp.hr/GTFS_files.zip">hzpp.hr</a>,
+        <a href="https://narodne-novine.nn.hr/clanci/sluzbeni/2017_07_67_1577.html"
+          >Otvorena dozvola</a
         >); Regionaal- ja Põllumajandusministeerium (<a
           href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
           >peatus.ee</a
@@ -203,8 +212,8 @@ const EMAIL = "simon.legner@gmail.com";
       <h2>Purpose</h2>
       <p>
         zugx is a private, non-commercial website with timetable and realtime information on trains
-        in Austria, Germany, Switzerland, Italy, Estonia, Latvia, Lithuania, Romania, Slovenia and
-        Spain. There is no advertising and nothing to buy.
+        in Austria, Germany, Switzerland, Italy, Croatia, Estonia, Latvia, Lithuania, Romania,
+        Slovenia and Spain. There is no advertising and nothing to buy.
       </p>
       <h2>Not affiliated with ÖBB</h2>
       <p>
@@ -225,6 +234,9 @@ const EMAIL = "simon.legner@gmail.com";
         >), <a href="https://data.gov.ro/pages/licence">OGL-ROU-1.0</a> (Ferotrafic: CC BY 4.0);
         Trenitalia, Italo (<a href="https://www.cciss.it/nap/mmtis/public/catalog/Dataset"
           >NAP CCISS</a
+        >); HŽ Putnički prijevoz d.o.o. (<a href="https://www.hzpp.hr/GTFS_files.zip">hzpp.hr</a>,
+        <a href="https://narodne-novine.nn.hr/clanci/sluzbeni/2017_07_67_1577.html"
+          >Otvorena dozvola</a
         >); Regionaal- ja Põllumajandusministeerium (<a
           href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
           >peatus.ee</a

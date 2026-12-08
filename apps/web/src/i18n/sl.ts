@@ -1,7 +1,7 @@
 export default {
   app: {
     tagline:
-      "Vlaki v Avstriji, Nemčiji, Švici, Italiji, Estoniji, Latviji, Litvi, Romuniji, Sloveniji in Španiji, hitro. Odhodi, povezave, poteki vlakov – v živo.",
+      "Vlaki v Avstriji, Nemčiji, Švici, Italiji, Hrvaški, Estoniji, Latviji, Litvi, Romuniji, Sloveniji in Španiji, hitro. Odhodi, povezave, poteki vlakov – v živo.",
   },
   stations: {
     title: "Postaje",
@@ -634,6 +634,9 @@ export default {
     coast: "Obala na zemljevidu omrežja",
     publicDomain: "javna domena",
     chFields: "Švica: številke voznorednih polj (listi grafikona)",
+    hrNotice:
+      "Hrvaška: zugx ni uradna storitev družbe HŽ Putnički prijevoz d.o.o. Vprašanja in pritožbe glede vsebine ali delovanja zugx naslovite na upravljavca (impresum); uradne potovalne informacije in pritožbe glede prevoza pri HŽ Putnički prijevoz.",
+    hrData: "stanje {date}, posodobljeno ob vsaki spremembi voznega reda",
     itLines:
       "Italija: voznoredne tabele – številke, naslovi in vrstni red postaj (listi grafikona)",
     roCorridors:
