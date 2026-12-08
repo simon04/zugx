@@ -66,6 +66,7 @@ export default defineConfig({
       "gtfs:ro": { command: "vpx packages/gtfs/src/ro-xml.ts", cache: false },
       "gtfs:it": { command: "vpx packages/gtfs/src/it-netex.ts", cache: false },
       "gtfs:hafas-numbers": { command: "vpx packages/gtfs/src/hafas-numbers.ts", cache: false },
+      "gtfs:no-numbers": { command: "vpx packages/gtfs/src/no-netex-numbers.ts", cache: false },
       "gtfs:ro-stations": { command: "vpx packages/gtfs/src/ro-stations.ts", cache: false },
       "db:build": { command: "vpx packages/db/src/build.ts", cache: false },
       "stations:build": { command: "vpx packages/stations/src/build.ts", cache: false },
