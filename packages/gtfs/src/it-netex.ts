@@ -139,6 +139,30 @@ const routes = new Map<string, [string, string, string, number]>(); // id → ag
 const trips: (string | number)[][] = [];
 const stopTimes: (string | number)[][] = [];
 const shapes: (string | number)[][] = [];
+/** the links whose geometry strays from their two stops (see straySegment), drawn straight */
+let strayLinks = 0;
+/**
+ * a link's geometry strays: a point lies further than half the stops' distance (and 5 km) off
+ * the straight line between its first and last point. Some of Trenitalia's links carry another
+ * stretch's points (IC 558, Brancaleone → Melito di Porto Salvo: points near Siderno and Locri,
+ * 35 km away), which would put the train on another line
+ */
+function straySegment(pts: [number, number][]): boolean {
+  if (pts.length < 3) return false;
+  const a = pts[0]!;
+  const b = pts.at(-1)!;
+  // local plane, km
+  const kx = 111.32 * Math.cos((a[0] * Math.PI) / 180);
+  const xy = (p: [number, number]) => [(p[1] - a[1]) * kx, (p[0] - a[0]) * 110.57] as const;
+  const [bx, by] = xy(b);
+  const len2 = bx * bx + by * by;
+  const limit = Math.max(5, Math.sqrt(len2) / 2);
+  return pts.some((p) => {
+    const [px, py] = xy(p);
+    const t = len2 ? Math.min(1, Math.max(0, (px * bx + py * by) / len2)) : 0;
+    return Math.hypot(px - t * bx, py - t * by) > limit;
+  });
+}
 const services = new Map<string, string>(); // day list → service id
 const calDates: string[][] = [];
 
@@ -343,8 +367,12 @@ async function convert(file: string) {
           let prev: [number, number] | undefined;
           for (const l of shape) {
             const nums = l.coords.split(/\s+/).map(Number);
-            const pts: [number, number][] = [];
+            let pts: [number, number][] = [];
             for (let k = 0; k + 1 < nums.length; k += 2) pts.push([nums[k]!, nums[k + 1]!]);
+            if (straySegment(pts)) {
+              pts = [pts[0]!, pts.at(-1)!];
+              strayLinks++;
+            }
             const seg = pts.slice(1).map((pt, k) => haversine(pts[k]!, pt));
             const len = seg.reduce((a, b) => a + b, 0) || 1;
             let along = 0;
@@ -466,5 +494,5 @@ w("feed_info.txt", [
   ],
 ]);
 console.log(
-  `it: ${trips.length} trips, ${usedStops.size} stops, ${services.size} services, ${shapes.length} shape points → ${outDir}`,
+  `it: ${trips.length} trips, ${usedStops.size} stops, ${services.size} services, ${shapes.length} shape points (${strayLinks} stray links drawn straight) → ${outDir}`,
 );
