@@ -18,6 +18,8 @@ export function lineOf(cat: string, routeShort: string): string | undefined {
   // R2N, RG1, T1)
   if (cat === "C")
     return /^[A-Z]{1,2}\d+[A-Za-z]{0,2}$/.test(routeShort.trim()) ? routeShort.trim() : undefined;
+  // Finland: Helsinki commuter trains ("S 8192") in lines named by a letter (A, E, P, I …)
+  if (cat === "S" && /^[A-Z]$/.test(routeShort.trim())) return routeShort.trim();
   const m = /^([A-Z]+)(\d+)$/.exec(routeShort.trim());
   if (!m) return undefined;
   const rc = m[1] === "RX" ? "REX" : m[1];
