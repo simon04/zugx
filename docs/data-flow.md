@@ -126,6 +126,22 @@ for y in 2026 2027; do COUNTRY=fi TRAINS_YEAR=$y vp run route:export; done
 vp run route:build
 ```
 
+Norway: Entur's national GTFS (NLOD 2.0; at most one download a day) has no train numbers. `gtfs:rail` extracts the rail trips (its trips.txt precedes routes.txt: read in a pass of its own), `gtfs:no-numbers` takes the numbers from the operators' NeTEx (ServiceJourney PrivateCode, same ids as the GTFS trips) and the category from the line ("F4" → F long-distance, RE/RX → RE, R, L local, FLY Flytoget; SJ: IC); it leaves out rail replacement buses and Entur's purely Swedish trains (Öresundståg, Norrtåg, Snälltåget: no NeTEx file given). HAFAS transliterates the names ("Bodoe"): the stations get them back from the GTFS ("Bodø stasjon" → Bodø). OSM: the lines are named ways without numbers ("Dovrebanen"). The sheets are hand-made (`packages/netz/countries/no.toml`):
+
+```sh
+curl -o .cache/no-download/rb_norway-aggregated-gtfs.zip https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_norway-aggregated-gtfs.zip
+for o in vyg flt goa sjn sjv; do curl -o .cache/no-download/netex/rb_$o.zip https://storage.googleapis.com/marduk-production/outbound/netex/rb_$o-aggregated-netex.zip; done
+vp run gtfs:rail -- .cache/no-download/rb_norway-aggregated-gtfs.zip .cache/no-rail
+vp run gtfs:no-numbers -- .cache/no-rail .cache/no-download/netex/rb_*.zip
+COUNTRY=no vp run db:build && COUNTRY=no vp run stations:build
+COUNTRY=no vp run vzg:extract && COUNTRY=no vp run vzg:build && COUNTRY=no vp run vzg:boundaries && COUNTRY=no vp run vzg:platforms
+for y in 2026 2027; do COUNTRY=no TRAINS_YEAR=$y NAMES=0 vp run trains:build && COUNTRY=no TRAINS_YEAR=$y vp run lines:build; done
+COUNTRY=no TRAINS_YEAR=2027 vp run departures:build && COUNTRY=no vp run stations:abbr
+COUNTRY=no vp run netz:build && COUNTRY=no vp run netz:check
+for y in 2026 2027; do COUNTRY=no TRAINS_YEAR=$y vp run route:export; done
+vp run route:build
+```
+
 **Sheet check** (`COUNTRY=<id> vp run netz:check [sheet …]`, any country): compares every Bildfahrplan sheet with the timetable's trains on its reference day and lists, ranked by a score, runs cut where the train continues, stops between two sheet stations the sheet lacks ("off the sheet": another line, or missing stations), the route diagram's stations missing from the sheet (`lineStations`), stretches no train connects on any day, duplicate stations and runs going backwards. It keeps the scores in `.cache/netz-check-<id>.json` and shows the change against the previous run, so a fix that breaks other sheets stands out.
 
 The diagram shows the Austrian pipeline; the others are the same.

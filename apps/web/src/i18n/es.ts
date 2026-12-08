@@ -3,7 +3,7 @@ import type en from "./en.ts";
 export default {
   app: {
     tagline:
-      "Trenes en Austria, Alemania, Suiza, Italia, Croacia, Finlandia, Estonia, Letonia, Lituania, Rumanía, Eslovenia y España, rápido. Salidas, conexiones, recorridos de trenes – en tiempo real.",
+      "Trenes en Austria, Alemania, Suiza, Italia, Croacia, Finlandia, Noruega, Estonia, Letonia, Lituania, Rumanía, Eslovenia y España, rápido. Salidas, conexiones, recorridos de trenes – en tiempo real.",
   },
   stations: {
     title: "Estaciones",
