@@ -130,6 +130,7 @@ const fallback = (t: Record<string, string>) => {
   if (opt.fallback === "route_short_name")
     return `R ${routes.get(t.route_id!)?.route_short_name?.split("/")[0] ?? ""}`.trim();
   if (opt.fallback === "trip_id") return `R ${t.trip_id!.split("-")[0]}`;
+  if (opt.fallback === "trip_short_name") return `R ${t.trip_short_name ?? ""}`.trim();
   if (opt.fallback === "route_time") {
     // made up (HAFAS has no Elron trains east of Tallinn): line number and first departure
     const e = ends.get(t.trip_id!);

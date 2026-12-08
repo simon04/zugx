@@ -57,11 +57,14 @@ export interface Country {
   /**
    * categories and numbers of the trains from HAFAS (gtfs:hafas-numbers), for feeds without them
    * (Baltic states); `fallback`: what an unmatched trip keeps — its route's number
-   * (`route_short_name`, Lithuania) or the trip id (`trip_id`, Latvia), as category R, or a made-up
+   * (`route_short_name`, Lithuania), the trip id (`trip_id`, Latvia) or the trip's own number
+   * (`trip_short_name`, Croatia: numbers without category), as category R, or a made-up
    * number from the route's number and the first departure (`route_time`, Estonia: "R 31.0934");
    * else dropped
    */
-  hafasNumbers?: { fallback?: "route_short_name" | "trip_id" | "route_time" };
+  hafasNumbers?: {
+    fallback?: "route_short_name" | "trip_id" | "trip_short_name" | "route_time";
+  };
   /**
    * train categories left out of the timetable routing input (route:export): Germany's S-Bahn,
    * a third of its trains, would make the day files of the journey search five times as big
