@@ -1,0 +1,26 @@
+id = "fi-joensuu-nurmes"
+name = "Joensuu – Lieksa – Nurmes"
+day = "2026-12-16"
+begin = "2026-12-01"
+end = "2027-12-31"
+source = "Fintraffic / digitraffic.fi, modified by zugx 2026 (CC BY 4.0)"
+stations = [
+  { id = "JNS", name = "Joensuu", km = 0, major = true, hafasId = "1000016" },
+  { id = "ENO", name = "Eno", km = 31.7, major = false, hafasId = "1000004" },
+  { id = "UIM", name = "Uimaharju", km = 44.1, major = false, hafasId = "1000042" },
+  { id = "VSL", name = "Vuonislahti", km = 71.8, major = false, hafasId = "1000055" },
+  { id = "LIS", name = "Lieksa", km = 92.9, major = true, hafasId = "1000035" },
+  { id = "KYN", name = "Kylänlahti", km = 109, major = false, hafasId = "1000172" },
+  { id = "HÖL", name = "Höljäkkä", km = 130.1, major = false, hafasId = "1000117" },
+  { id = "KOH", name = "Kohtavaara", km = 141.6, major = false, hafasId = "1000155" },
+  { id = "NRM", name = "Nurmes", km = 150.7, major = true, hafasId = "1000066" },
+]
+format = 2
+texts = ["Nurmes", "Joensuu"]
+calendars = ["v///f/////////////////////////////////////////////////////////8AAAA=", "v//+//////////////////////////////////////////////////////////8AAAA=", "f//+//////////////////////////////////////////////////////////8AAAA="]
+trains = [
+  ["R", "760", -1, 0, 1, 0, "8,,395 -1,8,0 -1,8,0 -1,17,0 -1,11,3 -1,21,0 -1,25,0 -1,11,0 -1,31,"],
+  ["R", "761", 1, 1, 0, 0, "0,,714 1,25,0 1,11,0 1,23,0 1,20,2 1,11,0 1,17,0 1,8,0 1,9,"],
+  ["R", "762", -1, 0, 1, 1, "8,,940 -1,8,0 -1,8,0 -1,17,0 -1,11,2 -1,20,0 -1,22,0 -1,11,0 -1,26,"],
+  ["R", "763", 1, 1, 0, 2, "0,,1080 1,25,0 1,11,0 1,23,0 1,20,2 1,11,0 1,17,0 1,8,0 1,9,"],
+]

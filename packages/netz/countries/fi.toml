@@ -1,0 +1,305 @@
+# Bildfahrplan sheets (corridors) of Finland along the main lines. VR publishes no numbered
+# timetable tables, so these are hand-made. Anchors: the feed's station codes (parent stops:
+# "HKI" Helsinki, "TPE" Tampere) in corridor order; the stations between them come from the
+# trains (see CorridorDef in src/corridors.ts).
+
+[[corridors]]
+id = "fi-rantarata"
+name = "Helsinki – Espoo – Karjaa – Salo – Turku"
+anchors = [
+  "HKI", # Helsinki
+  "LPV", # Leppävaara
+  "EPO", # Espoo
+  "KKN", # Kirkkonummi
+  "KR", # Karjaa
+  "SLO", # Salo
+  "KUT", # Kupittaa
+  "TKU", # Turku
+]
+
+[[corridors]]
+id = "fi-paarata-tampere"
+name = "Helsinki – Tikkurila – Riihimäki – Hämeenlinna – Tampere"
+anchors = [
+  "HKI", # Helsinki
+  "PSL", # Pasila
+  "TKL", # Tikkurila
+  "KE", # Kerava
+  "JP", # Järvenpää
+  "HY", # Hyvinkää
+  "RI", # Riihimäki
+  "HL", # Hämeenlinna
+  "TL", # Toijala
+  "TPE", # Tampere
+]
+# the main line's stations: the airport ring trains (I, P) between Pasila and Tikkurila run on the
+# Kehärata (sheet fi-keharata)
+lineStations = [
+  "HKI", # Helsinki
+  "PSL", # Pasila
+  "KÄP", # Käpylä
+  "OLK", # Oulunkylä
+  "PMK", # Pukinmäki
+  "ML", # Malmi
+  "TNA", # Tapanila
+  "PLA", # Puistola
+  "TKL", # Tikkurila
+  "HKH", # Hiekkaharju
+  "KVY", # Koivukylä
+  "RKL", # Rekola
+  "KRS", # Korso
+  "SAV", # Savio
+  "KE", # Kerava
+  "AIN", # Ainola
+  "JP", # Järvenpää
+  "SAU", # Saunakallio
+  "JK", # Jokela
+  "HY", # Hyvinkää
+  "RI", # Riihimäki
+  "RY", # Ryttylä
+  "TU", # Turenki
+  "HL", # Hämeenlinna
+  "PRL", # Parola
+  "ITA", # Iittala
+  "TL", # Toijala
+  "VIA", # Viiala
+  "LPÄ", # Lempäälä
+  "TPE", # Tampere
+]
+
+[[corridors]]
+id = "fi-tampere-seinajoki"
+name = "Tampere – Parkano – Seinäjoki"
+anchors = [
+  "TPE", # Tampere
+  "PKO", # Parkano
+  "SK", # Seinäjoki
+]
+
+[[corridors]]
+id = "fi-pohjanmaa"
+name = "Seinäjoki – Kokkola – Ylivieska – Oulu"
+anchors = [
+  "SK", # Seinäjoki
+  "KOK", # Kokkola
+  "YV", # Ylivieska
+  "OU", # Oulainen
+  "OL", # Oulu
+]
+
+[[corridors]]
+id = "fi-oulu-rovaniemi"
+name = "Oulu – Kemi – Rovaniemi – Kemijärvi"
+anchors = [
+  "OL", # Oulu
+  "KEM", # Kemi
+  "ROI", # Rovaniemi
+  "KJÄ", # Kemijärvi
+]
+
+[[corridors]]
+id = "fi-kemi-kolari"
+name = "Kemi – Tornio-Itäinen – Kolari"
+anchors = [
+  "KEM", # Kemi
+  "TRI", # Tornio-Itäinen
+  "YTR", # Ylitornio
+  "KLI", # Kolari
+]
+
+[[corridors]]
+id = "fi-tornio-haaparanta"
+name = "Kemi – Tornio – Haaparanta"
+anchors = [
+  "KEM", # Kemi
+  "TRI", # Tornio-Itäinen
+  "TOR", # Tornio
+  "HPA", # Haaparanta pohjoinen
+]
+[[corridors]]
+id = "fi-oikorata"
+name = "Kerava – Mäntsälä – Lahti"
+anchors = [
+  "KE", # Kerava
+  "HAA", # Haarajoki
+  "MLÄ", # Mäntsälä
+  "LH", # Lahti
+]
+
+[[corridors]]
+id = "fi-riihimaki-lahti"
+name = "Riihimäki – Lahti"
+anchors = [
+  "RI", # Riihimäki
+  "HR", # Herrala
+  "LH", # Lahti
+]
+
+[[corridors]]
+id = "fi-lahti-kouvola"
+name = "Lahti – Kouvola"
+anchors = [
+  "LH", # Lahti
+  "KA", # Kausala
+  "KV", # Kouvola
+]
+
+[[corridors]]
+id = "fi-karjala"
+name = "Kouvola – Lappeenranta – Imatra – Parikkala – Joensuu"
+anchors = [
+  "KV", # Kouvola
+  "LR", # Lappeenranta
+  "IMR", # Imatra
+  "PAR", # Parikkala
+  "JNS", # Joensuu
+]
+
+[[corridors]]
+id = "fi-savo"
+name = "Kouvola – Mikkeli – Pieksämäki – Kuopio"
+anchors = [
+  "KV", # Kouvola
+  "MR", # Mäntyharju
+  "MI", # Mikkeli
+  "PM", # Pieksämäki
+  "KUO", # Kuopio
+]
+
+[[corridors]]
+id = "fi-kuopio-oulu"
+name = "Kuopio – Iisalmi – Kajaani – Kontiomäki – Oulu"
+anchors = [
+  "KUO", # Kuopio
+  "ILM", # Iisalmi
+  "KAJ", # Kajaani
+  "KON", # Kontiomäki
+  "OL", # Oulu
+]
+
+[[corridors]]
+id = "fi-tampere-jyvaskyla"
+name = "Tampere – Orivesi – Jämsä – Jyväskylä"
+anchors = [
+  "TPE", # Tampere
+  "OV", # Orivesi
+  "JÄS", # Jämsä
+  "JY", # Jyväskylä
+]
+
+[[corridors]]
+id = "fi-jyvaskyla-pieksamaki"
+name = "Jyväskylä – Pieksämäki"
+anchors = [
+  "JY", # Jyväskylä
+  "HKS", # Hankasalmi
+  "PM", # Pieksämäki
+]
+
+[[corridors]]
+id = "fi-vaasa"
+name = "Seinäjoki – Vaasa"
+anchors = [
+  "SK", # Seinäjoki
+  "VS", # Vaasa
+]
+
+[[corridors]]
+id = "fi-pori"
+name = "Tampere – Nokia – Pori"
+anchors = [
+  "TPE", # Tampere
+  "NOA", # Nokia
+  "KKI", # Kokemäki
+  "PRI", # Pori
+]
+
+[[corridors]]
+id = "fi-turku-toijala"
+name = "Turku – Loimaa – Toijala"
+anchors = [
+  "TKU", # Turku
+  "LM", # Loimaa
+  "TL", # Toijala
+]
+
+[[corridors]]
+id = "fi-kotka"
+name = "Kouvola – Kotka satama"
+anchors = [
+  "KV", # Kouvola
+  "KY", # Kymi
+  "KTA", # Kotka
+  "KTS", # Kotkan satama
+]
+
+[[corridors]]
+id = "fi-keharata"
+name = "Huopalahti – Myyrmäki – Lentoasema – Tikkurila (Kehärata)"
+anchors = [
+  "HPL", # Huopalahti
+  "MYR", # Myyrmäki
+  "LEN", # Lentoasema
+  "TKL", # Tikkurila
+]
+
+[[corridors]]
+id = "fi-hanko"
+name = "Karjaa – Tammisaari – Hanko"
+anchors = [
+  "KR", # Karjaa
+  "TMS", # Tammisaari
+  "HNK", # Hanko
+]
+
+[[corridors]]
+id = "fi-savonlinna"
+name = "Parikkala – Savonlinna"
+anchors = [
+  "PAR", # Parikkala
+  "SL", # Savonlinna
+]
+
+[[corridors]]
+id = "fi-joensuu-nurmes"
+name = "Joensuu – Lieksa – Nurmes"
+anchors = [
+  "JNS", # Joensuu
+  "LIS", # Lieksa
+  "NRM", # Nurmes
+]
+
+[[corridors]]
+id = "fi-pieksamaki-joensuu"
+name = "Pieksämäki – Varkaus – Joensuu"
+anchors = [
+  "PM", # Pieksämäki
+  "VAR", # Varkaus
+  "JNS", # Joensuu
+]
+
+[[corridors]]
+id = "fi-haapamaki"
+name = "Orivesi – Haapamäki – Jyväskylä"
+anchors = [
+  "OV", # Orivesi
+  "HPK", # Haapamäki
+  "JY", # Jyväskylä
+]
+[[corridors]]
+id = "fi-iisalmi-ylivieska"
+name = "Iisalmi – Haapajärvi – Ylivieska"
+anchors = [
+  "ILM", # Iisalmi
+  "HPJ", # Haapajärvi
+  "YV", # Ylivieska
+]
+
+[[corridors]]
+id = "fi-ahtari"
+name = "Seinäjoki – Alavus – Ähtäri"
+anchors = [
+  "SK", # Seinäjoki
+  "ALV", # Alavus
+  "ÄHT", # Ähtäri
+]

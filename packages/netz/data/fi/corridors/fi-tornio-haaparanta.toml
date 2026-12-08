@@ -1,0 +1,29 @@
+id = "fi-tornio-haaparanta"
+name = "Kemi – Tornio – Haaparanta"
+day = "2026-12-16"
+begin = "2026-12-01"
+end = "2027-12-31"
+source = "Fintraffic / digitraffic.fi, modified by zugx 2026 (CC BY 4.0)"
+stations = [
+  { id = "KEM", name = "Kemi", km = 0, major = true, hafasId = "1000020" },
+  { id = "TRI", name = "Tornio-Itäinen", km = 25.1, major = true, hafasId = "1000274" },
+  { id = "TOR", name = "Tornio", km = 26.4, major = true, hafasId = "1000267" },
+  { id = "HPA", name = "Haaparanta pohjoinen", km = 29.2, major = true, hafasId = "7400064" },
+]
+format = 2
+texts = ["Oulu", "Haaparanta pohjoinen", "Kolari", "Helsinki"]
+calendars = ["+/fvH79+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv378AAAA=", "AAgQYECBAgQIECBAgQIGCBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIGAAAAA=", "AAAAAAAAAAAAAAAAAAAAAAAAAQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIEAAAA=", "AABUqqgAAAgQIVKlSpUqVKlSgAAAAAAAAAAAAAAAAAAAApUqVKAAAAAAAAAAAAAAAAA=", "///+//////////////////////////////////////////////////////////8AAAA=", "rV/+//////////////////////////////////////////////////////////8AAAA=", "AACqVVAABBAgQqVKlSpUqVKAAAAAAAAAAAAAAAAAAAAABSpUqUAAAAAAAAAAAAAAAAA=", "Wr/+////+/////////////////////////////////////////////////////8AAAA="]
+trains = [
+  ["IC", "401", 1, 0, 1, 0, "0,,370 1,21,1 1,3,2 1,8,"],
+  ["IC", "402", -1, 1, 0, 0, "3,,440 -1,8,2 -1,3,1 -1,21,"],
+  ["IC", "403", 1, 0, 1, 1, "0,,490 1,21,1 1,3,2 1,8,"],
+  ["IC", "404", -1, 1, 0, 1, "3,,590 -1,8,2 -1,3,1 -1,21,"],
+  ["IC", "405", 1, 0, 1, 2, "0,,835 1,21,1 1,3,2 1,8,"],
+  ["IC", "406", -1, 1, 0, 2, "3,,885 -1,8,2 -1,3,1 -1,21,"],
+  ["EN", "262", -1, 2, 3, 3, "1,,1055 -1,25,"],
+  ["IC", "407", 1, 0, 1, 4, "0,,1255 1,21,1 1,3,2 1,8,"],
+  ["IC", "408", -1, 1, 0, 4, "3,,1305 -1,8,2 -1,3,1 -1,21,"],
+  ["EN", "276", -1, 2, 3, 5, "1,,1336 -1,30,"],
+  ["EN", "263", 1, 3, 2, 6, "0,,1790 1,25,"],
+  ["EN", "269", 1, 3, 2, 7, "0,,1916 1,25,"],
+]

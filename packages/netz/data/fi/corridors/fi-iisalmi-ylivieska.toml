@@ -1,0 +1,25 @@
+id = "fi-iisalmi-ylivieska"
+name = "Iisalmi – Haapajärvi – Ylivieska"
+day = "2026-12-16"
+begin = "2026-12-01"
+end = "2027-12-31"
+source = "Fintraffic / digitraffic.fi, modified by zugx 2026 (CC BY 4.0)"
+stations = [
+  { id = "ILM", name = "Iisalmi", km = 0, major = true, hafasId = "1000012" },
+  { id = "RNN", name = "Runni", km = 18.7, major = false, hafasId = "1000220" },
+  { id = "KRV", name = "Kiuruvesi", km = 35.1, major = false, hafasId = "1000163" },
+  { id = "PHÄ", name = "Pyhäsalmi", km = 71, major = false, hafasId = "1000205" },
+  { id = "HPJ", name = "Haapajärvi", km = 108.8, major = true, hafasId = "1000122" },
+  { id = "NVL", name = "Nivala", km = 140, major = false, hafasId = "1000197" },
+  { id = "YV", name = "Ylivieska", km = 169.1, major = true, hafasId = "1000057" },
+]
+format = 2
+texts = ["Iisalmi", "Ylivieska"]
+calendars = ["+/fvn79+/fv379+/fv359+/fv379+/fv375+/fv379+/fv379+/fv379+/fv358AAAA=", "//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=", "AA////////////////////////////////////////////////////////////8AAAA=", "///+//////////////////////////////////////////////////////////8AAAA=", "9+/eP379+/fv379+/fvz79+/fv379+/fv3z9+/fv379+/fv379+/fv379+/fvz4AAAA="]
+trains = [
+  ["R", "491", 1, 0, 1, 0, "0,,510 1,12,0 1,10,4 1,19,1 1,20,1 1,17,1 1,18,"],
+  ["R", "494", -1, 1, 0, 1, "6,,817 -1,17,1 -1,17,1 -1,20,1 -1,19,1 -1,11,0 -1,13,"],
+  ["R", "494", -1, 1, 0, 2, "6,,835 -1,17,1 -1,18,1 -1,21,1 -1,20,1 -1,12,0 -1,13,"],
+  ["R", "495", 1, 0, 1, 3, "0,,1005 1,12,0 1,10,1 1,19,1 1,19,1 1,17,1 1,18,"],
+  ["R", "496", -1, 1, 0, 4, "6,,1152 -1,17,1 -1,17,1 -1,20,1 -1,19,4 -1,11,0 -1,12,"],
+]

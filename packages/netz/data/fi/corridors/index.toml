@@ -1,0 +1,384 @@
+day = "2026-12-16"
+begin = "2026-12-01"
+end = "2027-12-31"
+source = "Fintraffic / digitraffic.fi, modified by zugx 2026 (CC BY 4.0)"
+aliases = {}
+
+[[corridors]]
+id = "fi-rantarata"
+name = "Helsinki – Espoo – Karjaa – Salo – Turku"
+from = "Helsinki"
+to = "Turku"
+km = 196.1
+stations = 25
+trains = 1248
+file = "fi-rantarata.toml"
+major = ["Helsinki", "Leppävaara", "Espoo", "Kirkkonummi", "Karjaa", "Salo", "Kupittaa", "Turku"]
+names = ["Helsinki", "Pasila", "Ilmala", "Huopalahti", "Valimo", "Pitäjänmäki", "Mäkkylä", "Leppävaara", "Kilo", "Kera", "Kauniainen", "Koivuhovi", "Tuomarila", "Espoo", "Kauklahti", "Masala", "Jorvas", "Tolsa", "Kirkkonummi", "Siuntio", "Inkoo", "Karjaa", "Salo", "Kupittaa", "Turku"]
+cats = { S = 1124, IC = 117, EN = 7 }
+lines = [
+  { id = "001", ref = "001", name = "Rantarata", stations = 18 },
+  { id = "123", ref = "123", name = "Vantaankosken rata", stations = 5 },
+]
+
+[[corridors]]
+id = "fi-paarata-tampere"
+name = "Helsinki – Tikkurila – Riihimäki – Hämeenlinna – Tampere"
+from = "Helsinki"
+to = "Tampere"
+km = 205.3
+stations = 30
+trains = 1287
+file = "fi-paarata-tampere.toml"
+major = ["Helsinki", "Pasila", "Tikkurila", "Kerava", "Järvenpää", "Hyvinkää", "Riihimäki", "Hämeenlinna", "Toijala", "Tampere"]
+names = ["Helsinki", "Pasila", "Käpylä", "Oulunkylä", "Pukinmäki", "Malmi", "Tapanila", "Puistola", "Tikkurila", "Hiekkaharju", "Koivukylä", "Rekola", "Korso", "Savio", "Kerava", "Ainola", "Järvenpää", "Saunakallio", "Jokela", "Hyvinkää", "Riihimäki", "Ryttylä", "Turenki", "Hämeenlinna", "Parola", "Iittala", "Toijala", "Viiala", "Lempäälä", "Tampere"]
+cats = { S = 1147, IC = 131, EN = 9 }
+
+[[corridors]]
+id = "fi-tampere-seinajoki"
+name = "Tampere – Parkano – Seinäjoki"
+from = "Tampere"
+to = "Seinäjoki"
+km = 178
+stations = 3
+trains = 41
+file = "fi-tampere-seinajoki.toml"
+major = ["Tampere", "Parkano", "Seinäjoki"]
+names = ["Tampere", "Parkano", "Seinäjoki"]
+cats = { IC = 34, EN = 7 }
+
+[[corridors]]
+id = "fi-pohjanmaa"
+name = "Seinäjoki – Kokkola – Ylivieska – Oulu"
+from = "Seinäjoki"
+to = "Oulu"
+km = 350.5
+stations = 12
+trains = 29
+file = "fi-pohjanmaa.toml"
+major = ["Seinäjoki", "Kokkola", "Ylivieska", "Oulainen", "Oulu"]
+names = ["Seinäjoki", "Lapua", "Kauhava", "Pännäinen", "Kokkola", "Kannus", "Ylivieska", "Oulainen", "Vihanti", "Ruukki", "Kempele", "Oulu"]
+cats = { IC = 22, EN = 7 }
+
+[[corridors]]
+id = "fi-oulu-rovaniemi"
+name = "Oulu – Kemi – Rovaniemi – Kemijärvi"
+from = "Oulu"
+to = "Kemijärvi"
+km = 309.1
+stations = 7
+trains = 19
+file = "fi-oulu-rovaniemi.toml"
+major = ["Oulu", "Kemi", "Rovaniemi", "Kemijärvi"]
+names = ["Oulu", "Kemi", "Tervola", "Muurola", "Rovaniemi", "Misi", "Kemijärvi"]
+cats = { IC = 12, EN = 7 }
+
+[[corridors]]
+id = "fi-kemi-kolari"
+name = "Kemi – Tornio-Itäinen – Kolari"
+from = "Kemi"
+to = "Kolari"
+km = 222.2
+stations = 5
+trains = 6
+file = "fi-kemi-kolari.toml"
+major = ["Kemi", "Tornio-Itäinen", "Ylitornio", "Kolari"]
+names = ["Kemi", "Tornio-Itäinen", "Ylitornio", "Pello", "Kolari"]
+cats = { IC = 4, EN = 2 }
+
+[[corridors]]
+id = "fi-tornio-haaparanta"
+name = "Kemi – Tornio – Haaparanta"
+from = "Kemi"
+to = "Haaparanta pohjoinen"
+km = 29.2
+stations = 4
+trains = 6
+file = "fi-tornio-haaparanta.toml"
+major = ["Kemi", "Tornio-Itäinen", "Tornio", "Haaparanta pohjoinen"]
+names = ["Kemi", "Tornio-Itäinen", "Tornio", "Haaparanta pohjoinen"]
+cats = { IC = 4, EN = 2 }
+
+[[corridors]]
+id = "fi-oikorata"
+name = "Kerava – Mäntsälä – Lahti"
+from = "Kerava"
+to = "Lahti"
+km = 81.5
+stations = 5
+trains = 38
+file = "fi-oikorata.toml"
+major = ["Kerava", "Haarajoki", "Mäntsälä", "Lahti"]
+names = ["Kerava", "Haarajoki", "Mäntsälä", "Henna", "Lahti"]
+cats = { S = 38 }
+lines = [
+  { id = "lahden-oikorata", name = "Lahden oikorata", stations = 3 },
+]
+
+[[corridors]]
+id = "fi-riihimaki-lahti"
+name = "Riihimäki – Lahti"
+from = "Riihimäki"
+to = "Lahti"
+km = 63.1
+stations = 8
+trains = 34
+file = "fi-riihimaki-lahti.toml"
+major = ["Riihimäki", "Herrala", "Lahti"]
+names = ["Riihimäki", "Hikiä", "Oitti", "Mommila", "Lappila", "Järvelä", "Herrala", "Lahti"]
+cats = { S = 34 }
+lines = [
+  { id = "riihimaeki-lahti-rata", name = "Riihimäki–Lahti-rata", stations = 5 },
+]
+
+[[corridors]]
+id = "fi-lahti-kouvola"
+name = "Lahti – Kouvola"
+from = "Lahti"
+to = "Kouvola"
+km = 66.8
+stations = 7
+trains = 45
+file = "fi-lahti-kouvola.toml"
+major = ["Lahti", "Kausala", "Kouvola"]
+names = ["Lahti", "Villähde", "Nastola", "Uusikylä", "Kausala", "Koria", "Kouvola"]
+cats = { IC = 29, S = 16 }
+
+[[corridors]]
+id = "fi-karjala"
+name = "Kouvola – Lappeenranta – Imatra – Parikkala – Joensuu"
+from = "Kouvola"
+to = "Joensuu"
+km = 334.4
+stations = 9
+trains = 18
+file = "fi-karjala.toml"
+major = ["Kouvola", "Lappeenranta", "Imatra", "Parikkala", "Joensuu"]
+names = ["Kouvola", "Lappeenranta", "Joutseno", "Imatra", "Simpele", "Parikkala", "Kesälahti", "Kitee", "Joensuu"]
+cats = { IC = 18 }
+lines = [
+  { id = "006", ref = "006", name = "Joensuu–Kontiomäki-rata", stations = 4 },
+]
+
+[[corridors]]
+id = "fi-savo"
+name = "Kouvola – Mikkeli – Pieksämäki – Kuopio"
+from = "Kouvola"
+to = "Kuopio"
+km = 274.3
+stations = 6
+trains = 14
+file = "fi-savo.toml"
+major = ["Kouvola", "Mäntyharju", "Mikkeli", "Pieksämäki", "Kuopio"]
+names = ["Kouvola", "Mäntyharju", "Mikkeli", "Pieksämäki", "Suonenjoki", "Kuopio"]
+cats = { IC = 14 }
+
+[[corridors]]
+id = "fi-kuopio-oulu"
+name = "Kuopio – Iisalmi – Kajaani – Kontiomäki – Oulu"
+from = "Kuopio"
+to = "Oulu"
+km = 372.2
+stations = 12
+trains = 12
+file = "fi-kuopio-oulu.toml"
+major = ["Kuopio", "Iisalmi", "Kajaani", "Kontiomäki", "Oulu"]
+names = ["Kuopio", "Siilinjärvi", "Lapinlahti", "Iisalmi", "Sukeva", "Kajaani", "Kontiomäki", "Paltamo", "Vaala", "Utajärvi", "Muhos", "Oulu"]
+cats = { IC = 12 }
+lines = [
+  { id = "005", ref = "005", name = "Savon rata", stations = 3 },
+]
+
+[[corridors]]
+id = "fi-tampere-jyvaskyla"
+name = "Tampere – Orivesi – Jämsä – Jyväskylä"
+from = "Tampere"
+to = "Jyväskylä"
+km = 156.4
+stations = 4
+trains = 28
+file = "fi-tampere-jyvaskyla.toml"
+major = ["Tampere", "Orivesi", "Jämsä", "Jyväskylä"]
+names = ["Tampere", "Orivesi", "Jämsä", "Jyväskylä"]
+cats = { IC = 20, R = 8 }
+
+[[corridors]]
+id = "fi-jyvaskyla-pieksamaki"
+name = "Jyväskylä – Pieksämäki"
+from = "Jyväskylä"
+to = "Pieksämäki"
+km = 84.7
+stations = 3
+trains = 8
+file = "fi-jyvaskyla-pieksamaki.toml"
+major = ["Jyväskylä", "Hankasalmi", "Pieksämäki"]
+names = ["Jyväskylä", "Hankasalmi", "Pieksämäki"]
+cats = { IC = 8 }
+
+[[corridors]]
+id = "fi-vaasa"
+name = "Seinäjoki – Vaasa"
+from = "Seinäjoki"
+to = "Vaasa"
+km = 81.1
+stations = 3
+trains = 18
+file = "fi-vaasa.toml"
+major = ["Seinäjoki", "Vaasa"]
+names = ["Seinäjoki", "Tervajoki", "Vaasa"]
+cats = { IC = 18 }
+
+[[corridors]]
+id = "fi-pori"
+name = "Tampere – Nokia – Pori"
+from = "Tampere"
+to = "Pori"
+km = 138.3
+stations = 8
+trains = 52
+file = "fi-pori.toml"
+major = ["Tampere", "Nokia", "Kokemäki", "Pori"]
+names = ["Tampere", "Tesoma", "Nokia", "Karkku", "Vammala", "Kokemäki", "Harjavalta", "Pori"]
+cats = { S = 34, IC = 18 }
+lines = [
+  { id = "002", ref = "002", name = "Kauvatsanjoen ratasilta", stations = 5 },
+]
+
+[[corridors]]
+id = "fi-turku-toijala"
+name = "Turku – Loimaa – Toijala"
+from = "Turku"
+to = "Toijala"
+km = 135.3
+stations = 4
+trains = 16
+file = "fi-turku-toijala.toml"
+major = ["Turku", "Loimaa", "Toijala"]
+names = ["Turku", "Loimaa", "Humppila", "Toijala"]
+cats = { IC = 14, EN = 2 }
+
+[[corridors]]
+id = "fi-kotka"
+name = "Kouvola – Kotka satama"
+from = "Kouvola"
+to = "Kotkan satama"
+km = 53.8
+stations = 9
+trains = 18
+file = "fi-kotka.toml"
+major = ["Kouvola", "Kymi", "Kotka", "Kotkan satama"]
+names = ["Kouvola", "Myllykoski", "Inkeroinen", "Tavastila", "Kymi", "Kyminlinna", "Paimenportti", "Kotka", "Kotkan satama"]
+cats = { S = 18 }
+lines = [
+  { id = "221", ref = "221", name = "Huuman ratasilta", stations = 5 },
+]
+
+[[corridors]]
+id = "fi-keharata"
+name = "Huopalahti – Myyrmäki – Lentoasema – Tikkurila (Kehärata)"
+from = "Huopalahti"
+to = "Tikkurila"
+km = 21.7
+stations = 15
+trains = 442
+file = "fi-keharata.toml"
+major = ["Huopalahti", "Myyrmäki", "Lentoasema", "Tikkurila"]
+names = ["Huopalahti", "Pohjois-Haaga", "Kannelmäki", "Malminkartano", "Myyrmäki", "Louhela", "Martinlaakso", "Vantaankoski", "Vehkala", "Kivistö", "Aviapolis", "Lentoasema", "Leinelä", "Hiekkaharju", "Tikkurila"]
+cats = { S = 442 }
+lines = [
+  { id = "123", ref = "123", name = "Vantaankosken rata", stations = 13 },
+]
+
+[[corridors]]
+id = "fi-hanko"
+name = "Karjaa – Tammisaari – Hanko"
+from = "Karjaa"
+to = "Hanko"
+km = 54.2
+stations = 8
+trains = 16
+file = "fi-hanko.toml"
+major = ["Karjaa", "Tammisaari", "Hanko"]
+names = ["Karjaa", "Dragsvik", "Tammisaari", "Skogby", "Lappohja", "Santala", "Hanko-Pohjoinen", "Hanko"]
+cats = { S = 16 }
+lines = [
+  { id = "142", ref = "142", name = "Hangöbanan", stations = 4 },
+]
+
+[[corridors]]
+id = "fi-savonlinna"
+name = "Parikkala – Savonlinna"
+from = "Parikkala"
+to = "Savonlinna"
+km = 54.4
+stations = 7
+trains = 12
+file = "fi-savonlinna.toml"
+major = ["Parikkala", "Savonlinna"]
+names = ["Parikkala", "Punkaharju", "Lusto", "Retretti", "Kerimäki", "Pääskylahti", "Savonlinna"]
+cats = { R = 12 }
+
+[[corridors]]
+id = "fi-joensuu-nurmes"
+name = "Joensuu – Lieksa – Nurmes"
+from = "Joensuu"
+to = "Nurmes"
+km = 150.7
+stations = 9
+trains = 4
+file = "fi-joensuu-nurmes.toml"
+major = ["Joensuu", "Lieksa", "Nurmes"]
+names = ["Joensuu", "Eno", "Uimaharju", "Vuonislahti", "Lieksa", "Kylänlahti", "Höljäkkä", "Kohtavaara", "Nurmes"]
+cats = { R = 4 }
+
+[[corridors]]
+id = "fi-pieksamaki-joensuu"
+name = "Pieksämäki – Varkaus – Joensuu"
+from = "Pieksämäki"
+to = "Joensuu"
+km = 160.4
+stations = 6
+trains = 4
+file = "fi-pieksamaki-joensuu.toml"
+major = ["Pieksämäki", "Varkaus", "Joensuu"]
+names = ["Pieksämäki", "Varkaus", "Heinävesi", "Vihtari", "Viinijärvi", "Joensuu"]
+cats = { R = 4 }
+
+[[corridors]]
+id = "fi-haapamaki"
+name = "Orivesi – Haapamäki – Jyväskylä"
+from = "Orivesi"
+to = "Jyväskylä"
+km = 153.9
+stations = 9
+trains = 12
+file = "fi-haapamaki.toml"
+major = ["Orivesi", "Haapamäki", "Jyväskylä"]
+names = ["Orivesi", "Orivesi keskusta", "Juupajoki", "Vilppula", "Kolho", "Haapamäki", "Keuruu", "Petäjävesi", "Jyväskylä"]
+cats = { R = 12 }
+
+[[corridors]]
+id = "fi-iisalmi-ylivieska"
+name = "Iisalmi – Haapajärvi – Ylivieska"
+from = "Iisalmi"
+to = "Ylivieska"
+km = 169.1
+stations = 7
+trains = 4
+file = "fi-iisalmi-ylivieska.toml"
+major = ["Iisalmi", "Haapajärvi", "Ylivieska"]
+names = ["Iisalmi", "Runni", "Kiuruvesi", "Pyhäsalmi", "Haapajärvi", "Nivala", "Ylivieska"]
+cats = { R = 4 }
+
+[[corridors]]
+id = "fi-ahtari"
+name = "Seinäjoki – Alavus – Ähtäri"
+from = "Seinäjoki"
+to = "Ähtäri"
+km = 78.1
+stations = 4
+trains = 8
+file = "fi-ahtari.toml"
+major = ["Seinäjoki", "Alavus", "Ähtäri"]
+names = ["Seinäjoki", "Alavus", "Tuuri", "Ähtäri"]
+cats = { R = 8 }

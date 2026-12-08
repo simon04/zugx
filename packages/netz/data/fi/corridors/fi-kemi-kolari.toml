@@ -1,0 +1,30 @@
+id = "fi-kemi-kolari"
+name = "Kemi – Tornio-Itäinen – Kolari"
+day = "2026-12-16"
+begin = "2026-12-01"
+end = "2027-12-31"
+source = "Fintraffic / digitraffic.fi, modified by zugx 2026 (CC BY 4.0)"
+stations = [
+  { id = "KEM", name = "Kemi", km = 0, major = true, hafasId = "1000020" },
+  { id = "TRI", name = "Tornio-Itäinen", km = 25.1, major = true, hafasId = "1000274" },
+  { id = "YTR", name = "Ylitornio", km = 91, major = true, hafasId = "1000256" },
+  { id = "PEL", name = "Pello", km = 150.9, major = false, hafasId = "1000074" },
+  { id = "KLI", name = "Kolari", km = 222.2, major = true, hafasId = "1000112" },
+]
+format = 2
+texts = ["Oulu", "Haaparanta pohjoinen", "Kolari", "Helsinki"]
+calendars = ["+/fvH79+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv378AAAA=", "AAgQYECBAgQIECBAgQIGCBAgQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIGAAAAA=", "AAAAAAAAAAAAAAAAAAAAAAAAAQIECBAgQIECBAgQIECBAgQIECBAgQIECBAgQIEAAAA=", "AABUqqgAAAgQIVKlSpUqVKlSgAAAAAAAAAAAAAAAAAAAApUqVKAAAAAAAAAAAAAAAAA=", "rV/+//////////////////////////////////////////////////////////8AAAA=", "///+//////////////////////////////////////////////////////////8AAAA=", "AACqVVAABBAgQqVKlSpUqVKAAAAAAAAAAAAAAAAAAAAABSpUqUAAAAAAAAAAAAAAAAA=", "Wr/+////+/////////////////////////////////////////////////////8AAAA="]
+trains = [
+  ["IC", "401", 1, 0, 1, 0, "0,,370 1,21,"],
+  ["IC", "402", -1, 1, 0, 0, "1,,454 -1,21,"],
+  ["IC", "403", 1, 0, 1, 1, "0,,490 1,21,"],
+  ["IC", "404", -1, 1, 0, 1, "1,,604 -1,21,"],
+  ["IC", "405", 1, 0, 1, 2, "0,,835 1,21,"],
+  ["IC", "406", -1, 1, 0, 2, "1,,899 -1,21,"],
+  ["EN", "262", -1, 2, 3, 3, "4,,900 -1,48,3 -1,48,3 -1,50,3 -1,25,"],
+  ["EN", "276", -1, 2, 3, 4, "4,,1182 -1,47,3 -1,48,3 -1,50,3 -1,30,"],
+  ["IC", "407", 1, 0, 1, 5, "0,,1255 1,21,"],
+  ["IC", "408", -1, 1, 0, 5, "1,,1319 -1,21,"],
+  ["EN", "263", 1, 3, 2, 6, "0,,1790 1,25,3 1,48,4 1,45,3 1,51,"],
+  ["EN", "269", 1, 3, 2, 7, "0,,1916 1,25,3 1,48,4 1,45,3 1,51,"],
+]

@@ -1,0 +1,26 @@
+id = "fi-pieksamaki-joensuu"
+name = "Pieksämäki – Varkaus – Joensuu"
+day = "2026-12-16"
+begin = "2026-12-01"
+end = "2027-12-31"
+source = "Fintraffic / digitraffic.fi, modified by zugx 2026 (CC BY 4.0)"
+stations = [
+  { id = "PM", name = "Pieksämäki", km = 0, major = true, hafasId = "1000077" },
+  { id = "VAR", name = "Varkaus", km = 42, major = true, hafasId = "1000049" },
+  { id = "HNV", name = "Heinävesi", km = 88.3, major = false, hafasId = "1000121" },
+  { id = "VIH", name = "Vihtari", km = 109.4, major = false, hafasId = "1000250" },
+  { id = "VNJ", name = "Viinijärvi", km = 129.4, major = false, hafasId = "1000051" },
+  { id = "JNS", name = "Joensuu", km = 160.4, major = true, hafasId = "1000016" },
+]
+format = 2
+texts = ["Joensuu", "Pieksämäki"]
+calendars = ["////f/////////////////////////////////////////////////////////8AAAA=", "//////////////////////////////////////////////////////////////8AAAA=", "AAAAAAAAAAAAAAAAAAAAAAAAPnz58+fPnz58+fPnz58+fPnz58+AAAAAAAAAAAAAAAA=", "CBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=", "AAAgwIECBAgQIECBAgQMECBAgQIECBAgQIMCBAgQIECBAgQIECBAgQIECBAgQMEAAAA=", "9+/eP379+/fv379+/fvz79+/fv379+/fv3z9+/fv379+/fv379+/fv379+/fvz4AAAA="]
+trains = [
+  ["R", "720", -1, 0, 1, 0, "5,,360 -1,22,1 -1,23,1 -1,15,1 -1,31,2 -1,34,"],
+  ["R", "723", 1, 1, 0, 1, "0,,705 1,35,2 1,31,1 1,15,1 1,23,1 1,22,"],
+  ["R", "725", 1, 1, 0, 2, "0,,740 1,35,2 1,31,1 1,15,1 1,23,1 1,22,"],
+  ["R", "724", -1, 0, 1, 1, "5,,940 -1,22,1 -1,23,1 -1,15,1 -1,31,3 -1,35,"],
+  ["R", "727", 1, 1, 0, 3, "0,,1087 1,35,2 1,31,1 1,15,1 1,23,1 1,22,"],
+  ["R", "727", 1, 1, 0, 4, "0,,1101 1,35,2 1,31,1 1,15,1 1,23,1 1,22,"],
+  ["R", "729", 1, 1, 0, 5, "0,,1250 1,35,1 1,31,1 1,15,1 1,23,1 1,22,"],
+]
