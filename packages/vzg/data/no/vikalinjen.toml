@@ -1,0 +1,33 @@
+id = "vikalinjen"
+name = "Vikalinjen"
+operator = "Sporveien"
+gauge = "1435"
+wikidata = "Q7929374"
+source = "OpenStreetMap (norway-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.572
+length = 1.572
+speeds = [[0, 1.572, "", ""]]
+curves = [[0.125, 0.2, 1000], [0.35, 0.4, 2440], [0.45, 0.5, 2300], [0.625, 1, 170], [1.225, 1.45, 200]]
+points = [
+  { km = 0.327, kind = "halt", label = "Ruseløkka", pos = [59.91299, 10.7238] },
+  { km = 0.781, kind = "halt", label = "Aker brygge", pos = [59.91104, 10.73002] },
+  { km = 1.157, kind = "halt", label = "Kontraskjæret", pos = [59.91086, 10.73585] },
+  { km = 1.572, kind = "station", label = "Stortinget", pos = [59.91357, 10.74334] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qculJ}tl`ADuAzCcFlTyn@E}AgEeObHeg@uI_J?eC" },
+]
+posts = [[0, 59.91497, 10.71967], [1, 59.91146, 10.7333]]
+
+[[connections]]
+km = 1.572
+station = "Stortinget"
+lines = [
+  { id = "gaustadlinjen", name = "Gaustadlinjen", km = 4.873 },
+]

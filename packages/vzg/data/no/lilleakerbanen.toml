@@ -1,0 +1,63 @@
+id = "lilleakerbanen"
+name = "Lilleakerbanen"
+operator = "Sporveien"
+gauge = "1435"
+wikidata = "Q4343537"
+from = "Skøyen"
+to = "Bekkestua"
+source = "OpenStreetMap (norway-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.094
+length = 3.094
+speeds = [[0, 0.045, 15, 15], [0.045, 0.113, 30, 30], [0.113, 0.175, 15, 15], [0.175, 0.255, 30, 30], [0.255, 0.563, 50, 50], [0.563, 0.781, 45, 45], [0.781, 0.881, 35, 35], [0.881, 0.985, 50, 50], [0.985, 1.139, 40, 40], [1.139, 1.278, 50, 50], [1.278, 1.454, 20, 20], [1.454, 1.595, 50, 50], [1.595, 1.714, 40, 40], [1.714, 1.877, 25, 25], [1.877, 2.015, 30, 30], [2.015, 2.098, 20, 20], [2.098, 2.141, 30, 30], [2.141, 2.445, 50, 50], [2.445, 2.59, 40, 40], [2.59, 2.832, 50, 50], [2.832, 3.001, 40, 40], [3.001, 3.094, 15, 15]]
+curves = [[0.1, 0.425, 830], [0.55, 1.925, 340], [2, 2.75, 360], [2.8, 2.975, 500]]
+points = [
+  { km = 0, kind = "station", label = "Skøyen", pos = [59.92243, 10.6785] },
+  { km = 0.283, kind = "halt", label = "Hoff", pos = [59.92475, 10.67598] },
+  { km = 0.856, kind = "halt", label = "Abbediengen", pos = [59.92517, 10.66716] },
+  { km = 1.32, kind = "halt", label = "Ullern", pos = [59.92442, 10.65931] },
+  { km = 2.039, kind = "halt", label = "Furulund", pos = [59.92029, 10.65039] },
+  { km = 2.491, kind = "halt", label = "Sollerud", pos = [59.92097, 10.64311] },
+  { km = 2.887, kind = "halt", label = "Lilleaker", pos = [59.92074, 10.6364] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.113, kmTo = 0.175, length = 62 },
+  { kind = "bridge", kmFrom = 1.657, kmTo = 1.667, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}|vlJw|d`A{@jB", v = 15 },
+  { line = "y~vlJkyd`AUfF", v = 30 },
+  { line = "o_wlJcrd`AJvA", v = 15 },
+  { line = "c_wlJkod`A_@pG", v = 30 },
+  { line = "c`wlJyfd`AsF|]", v = 50 },
+  { line = "wgwlJ{gc`A}@bJ`@tDjAfC", v = 45 },
+  { line = "gfwlJyrb`AtBjG", v = 35 },
+  { line = "qbwlJmjb`AvAfI", v = 50 },
+  { line = "y_wlJe`b`Ar@zGMvF", v = 40 },
+  { line = "s~vlJqoa`A[vFJpF", v = 50 },
+  { line = "c_wlJg`a`An@jIpB~C", v = 20 },
+  { line = "azvlJ{p``AnFvC", v = 50 },
+  { line = "qrvlJcl``A`BhBr@jD", v = 40 },
+  { line = "{mvlJmc``A|BpO", v = 25 },
+  { line = "}ivlJ{r_`AjCvK", v = 30 },
+  { line = "qevlJcf_`AhA|F", v = 20 },
+  { line = "gcvlJe~~_AJvC", v = 30 },
+  { line = "{bvlJmy~_AMxPm@pGgAlD", v = 50 },
+  { line = "_gvlJsy}_AgB~D]`F", v = 40 },
+  { line = "ekvlJql}_APvJvAfM", v = 50 },
+  { line = "{gvlJqr|_AQtQ", v = 40 },
+  { line = "mhvlJ{_|_A}@tH", v = 15 },
+]
+posts = [[0, 59.92415, 10.67996], [1, 59.92456, 10.6649], [2, 59.92049, 10.65097], [3, 59.92087, 10.63439]]
+
+[[connections]]
+km = 0
+station = "Skøyen"
+lines = [
+  { id = "drammenbanen", name = "Drammenbanen", km = 4.38 },
+]

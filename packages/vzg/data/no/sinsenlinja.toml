@@ -1,0 +1,55 @@
+id = "sinsenlinja"
+name = "Sinsenlinja"
+operator = "Sporveien"
+gauge = "1435"
+wikidata = "Q7525042"
+source = "OpenStreetMap (norway-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.341
+length = 3.341
+speeds = [[0, 3.341, "", ""]]
+curves = [[0.2, 1.25, 590], [1.625, 1.9, 1090], [1.95, 2.15, 470], [2.375, 2.525, 1050], [2.575, 2.825, 480]]
+points = [
+  { km = 0, kind = "halt", label = "Grefsen stasjon", pos = [59.9423, 10.78126] },
+  { km = 0.04, kind = "station", label = "Grefsen", pos = [59.94182, 10.78044] },
+  { km = 0.374, kind = "halt", label = "Sinsenkrysset (G)", pos = [59.93913, 10.78341] },
+  { km = 0.714, kind = "station", label = "Sinsen", pos = [59.93717, 10.78183] },
+  { km = 1.061, kind = "halt", label = "Sinsenterrassen", pos = [59.93414, 10.77917] },
+  { km = 1.489, kind = "halt", label = "Rosenhoff", pos = [59.93034, 10.77824] },
+  { km = 1.881, kind = "station", label = "Carl Berners plass", pos = [59.92577, 10.77961] },
+  { km = 2.395, kind = "halt", label = "Sofienberg", pos = [59.92309, 10.77195] },
+  { km = 2.728, kind = "halt", label = "Lakkegata skole", pos = [59.92065, 10.76856] },
+  { km = 3.224, kind = "halt", label = "Heimdalsgata", pos = [59.91838, 10.76093] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.723, kmTo = 0.748, length = 25 },
+  { kind = "bridge", kmFrom = 0.986, kmTo = 1.031, length = 46 },
+  { kind = "bridge", kmFrom = 3.332, kmTo = 3.341, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "knzlJ{ux`AzNgHbEqFr@P" },
+  { line = "wvylJcfy`Az@|B", tunnel = true },
+  { line = "{tylJeby`Av@DlB}B" },
+  { line = "uoylJ}ey`An@F", tunnel = true },
+  { line = "enylJuey`AzHhRhFnGjHpCtZpC`NfKfCd@~NjYzHrJrCvGxOrw@" },
+]
+posts = [[0, 59.9423, 10.78126], [1, 59.93466, 10.77955], [2, 59.92596, 10.77589], [3, 59.91938, 10.76441]]
+
+[[connections]]
+km = 0.04
+station = "Grefsen"
+lines = [
+  { id = "gj-vikbanen", name = "Gjøvikbanen", km = 6.8 },
+]
+
+[[connections]]
+km = 1.881
+station = "Carl Berners plass"
+lines = [
+  { id = "gj-vikbanen", name = "Gjøvikbanen", km = 4.973 },
+]

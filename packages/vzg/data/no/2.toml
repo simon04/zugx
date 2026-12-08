@@ -1,0 +1,26 @@
+id = "2"
+ref = "2"
+name = "Sørlandsbanen"
+operator = "Bane NOR"
+gauge = "1435"
+source = "OpenStreetMap (norway-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 181
+kmTo = 182
+length = 1
+speeds = [[181, 182, 80, 80]]
+curves = [[181.824, 181.899, 850]]
+points = [
+  { km = 181.122, kind = "signal", signal = "distant,main", dir = 1 },
+  { km = 181.493, kind = "signal", signal = "distant,main", dir = -1 },
+  { km = 181.632, kind = "station", label = "Snåsa - Snåase", pos = [64.24579, 12.38016], ele = 71 },
+  { km = 181.792, kind = "signal", signal = "distant,main", dir = 1 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "odbgKmhojAae@yfAgEuE", v = 80 },
+]
+posts = [[181, 64.24152, 12.37143], [182, 64.24861, 12.38399]]

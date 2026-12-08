@@ -1,0 +1,27 @@
+id = "bj-rvikalinja"
+name = "Bjørvikalinja"
+operator = "Sporveien"
+gauge = "1435"
+source = "OpenStreetMap (norway-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.162
+length = 1.162
+speeds = [[0, 1.162, "", ""]]
+curves = [[0.1, 0.275, 1120]]
+points = [
+  { km = 0.201, kind = "halt", label = "Middelalderparken", pos = [59.90626, 10.76457] },
+  { km = 0.676, kind = "halt", label = "Bjørvika", pos = [59.9081, 10.75689] },
+  { km = 1.006, kind = "station", label = "Oslo S", uic = "7600001", pos = [59.91103, 10.75314] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.717, kmTo = 0.738, length = 22 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yhslJs`v`Au@h@oB`UuUt{A" },
+]
+posts = [[0, 59.90557, 10.76762], [1, 59.90937, 10.75165]]

@@ -1,0 +1,52 @@
+id = "askerbanen"
+name = "Askerbanen"
+operator = "Bane NOR"
+gauge = "1435"
+source = "OpenStreetMap (norway-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 6.681
+kmTo = 19.195
+length = 12.371
+speeds = [[6.681, 7.593, 80, 80], [7.593, 13.078, 160, 160], [13.078, 14.273, 110, 130], [14.273, 14.725, 110, 110], [14.725, 15.381, 140, 110], [15.381, 15.54, 160, 110], [15.54, 19.195, 160, 160]]
+curves = [[6.802, 7.232, 560], [7.359, 7.64, 650], [8.38, 8.431, 2580], [8.558, 8.686, 2460], [8.737, 8.813, 2720], [10.548, 10.905, 2470], [10.956, 11.977, 2540], [12.283, 12.997, 1390], [13.099, 13.431, 1250], [13.813, 13.864, 2560], [13.966, 14.068, 1900], [14.22, 14.67, 700], [14.87, 15.295, 1340], [15.345, 15.395, 2730], [16.145, 17.745, 1800], [18.02, 18.12, 1650], [18.22, 18.32, 1500], [18.395, 18.695, 1910]]
+points = [
+  { km = 7, kind = "station", label = "Lysaker", pos = [59.91345, 10.63698], measured = true },
+  { km = 14.14, kind = "station", label = "Sandvika", pos = [59.89259, 10.52452], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 6.778, kmTo = 6.883, length = 105 },
+  { kind = "tunnel", kmFrom = 7.593, kmTo = 13.319, length = 5612, name = "Bærumstunnelen" },
+  { kind = "bridge", kmFrom = 14.273, kmTo = 14.431, length = 158 },
+  { kind = "bridge", kmFrom = 14.631, kmTo = 14.725, length = 94 },
+  { kind = "tunnel", kmFrom = 15.217, kmTo = 18.673, length = 3456, name = "Tanumtunnelen" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "grklJcxy~@uU}c@", v = 160 },
+  { line = "}hllJa}z~@iR}VoIaHgWyNcKeJcL_P}GkNqIaWiGeY{Rq`B", tunnel = true, v = 160 },
+  { line = "}gplJgmb_A}AkP", tunnel = true, v = 140 },
+  { line = "{jplJs~b_AoAyWOy\\", v = 140 },
+  { line = "{mplJgud_Ae@sX{CuU", v = 110 },
+  { line = "}splJqef_A}[wvA", v = 130 },
+  { line = "{pqlJi}h_AiDgW", tunnel = true, v = 130 },
+  { line = "evqlJqui_AaDaYyEsUcH{SgSib@qJ}WeK_b@gHwd@_Do\\qW{vDuAib@qAyyA", tunnel = true, v = 160 },
+  { line = "gculJssz_Af@{O`Em[n@sKG_PcB}T", v = 80 },
+]
+posts = [[19, 59.86747, 10.46127], [18, 59.87507, 10.47061], [17, 59.88309, 10.47836], [16, 59.88804, 10.49307], [15, 59.89093, 10.50999], [14, 59.89337, 10.52664], [13, 59.89769, 10.54187], [12, 59.90304, 10.55548], [11, 59.90848, 10.56916], [10, 59.91124, 10.58581], [9, 59.91354, 10.60279], [8, 59.91472, 10.62015], [7, 59.91349, 10.63723]]
+
+[[connections]]
+km = 7
+station = "Lysaker"
+lines = [
+  { id = "drammenbanen", name = "Drammenbanen", km = 7 },
+]
+
+[[connections]]
+km = 14.14
+station = "Sandvika"
+lines = [
+  { id = "drammenbanen", name = "Drammenbanen", km = 14.14 },
+]

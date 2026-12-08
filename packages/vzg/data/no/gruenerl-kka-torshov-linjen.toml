@@ -1,0 +1,56 @@
+id = "gruenerl-kka-torshov-linjen"
+name = "Grünerløkka–Torshov-linjen"
+operator = "Sporveien"
+gauge = "1435"
+wikidata = "Q5612904"
+from = "Grefsen stasjon"
+to = "Storo"
+source = "OpenStreetMap (norway-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.551
+length = 4.551
+speeds = [[0, 4.551, "", ""]]
+curves = [[0.1, 0.375, 1450], [0.425, 0.8, 1740], [0.9, 1.1, 410], [1.95, 2.225, 170], [2.425, 2.575, 490], [3.625, 3.675, 2170], [3.75, 3.875, 1390], [4.075, 4.45, 1190]]
+points = [
+  { km = 0, kind = "halt", label = "Stortorvet", pos = [59.91294, 10.74544] },
+  { km = 0, kind = "station", label = "Stortinget", pos = [59.91357, 10.74334] },
+  { km = 0.291, kind = "station", label = "Jernbanetorget", pos = [59.91221, 10.75169] },
+  { km = 0.384, kind = "halt", label = "Storgata", pos = [59.91396, 10.75141] },
+  { km = 0.909, kind = "halt", label = "Nybrua", pos = [59.91708, 10.75829] },
+  { km = 1.339, kind = "halt", label = "Schous plass", pos = [59.92081, 10.75928] },
+  { km = 1.564, kind = "halt", label = "Olaf Ryes plass", pos = [59.92284, 10.7592] },
+  { km = 2.09, kind = "halt", label = "Birkelunden", pos = [59.92715, 10.76011] },
+  { km = 2.535, kind = "halt", label = "Biermanns gate", pos = [59.93076, 10.76128] },
+  { km = 2.99, kind = "halt", label = "Torshov", pos = [59.93454, 10.76444] },
+  { km = 3.513, kind = "halt", label = "Sandaker senter", pos = [59.93878, 10.76851] },
+  { km = 4.01, kind = "halt", label = "Grefsenveien", pos = [59.94258, 10.77315] },
+  { km = 4.39, kind = "station", label = "Storo", pos = [59.94459, 10.77855] },
+  { km = 4.442, kind = "halt", label = "Storo (A)", pos = [59.94528, 10.77856] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.988, kmTo = 1.014, length = 25 },
+  { kind = "bridge", kmFrom = 4.41, kmTo = 4.458, length = 49 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{vtlJ_vq`A^eBe@oCVsFyKag@oDwLuKyO}w@Ti@w@GmGc@gAaSIoZeVce@ce@{M}TcFaLwBwGc@}GVuAk@qA" },
+]
+posts = [[0, 59.91294, 10.74544], [1, 59.91778, 10.75916], [2, 59.92675, 10.75908], [3, 59.93462, 10.76452], [4, 59.9425, 10.77304]]
+
+[[connections]]
+km = 0
+station = "Stortinget"
+lines = [
+  { id = "gaustadlinjen", name = "Gaustadlinjen", km = 4.873 },
+]
+
+[[connections]]
+km = 4.39
+station = "Storo"
+lines = [
+  { id = "gj-vikbanen", name = "Gjøvikbanen", km = 7.164 },
+]

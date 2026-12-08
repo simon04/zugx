@@ -1,0 +1,41 @@
+id = "sk-yenlinjen"
+name = "Skøyenlinjen"
+operator = "Sporveien"
+gauge = "1435"
+wikidata = "Q7538284"
+from = "Slottsparken"
+to = "Skøyen"
+source = "OpenStreetMap (norway-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.315
+length = 3.315
+speeds = [[0, 2.873, "", ""], [2.873, 3.044, 50, 50], [3.044, 3.257, 30, 30], [3.257, 3.315, 15, 15]]
+curves = [[0.125, 0.25, 1110], [0.325, 0.55, 960], [0.65, 0.8, 880], [0.85, 1.05, 290], [1.175, 1.475, 440], [1.55, 1.7, 250], [1.75, 1.975, 320], [2.025, 2.325, 270], [2.4, 2.55, 410], [2.6, 2.725, 1210], [2.775, 2.95, 830], [3.025, 3.2, 450]]
+points = [
+  { km = 0, kind = "halt", label = "Nationaltheatret", pos = [59.91485, 10.73022] },
+  { km = 0.492, kind = "halt", label = "Solli", pos = [59.91487, 10.71897] },
+  { km = 0.99, kind = "halt", label = "Skillebekk", pos = [59.91283, 10.71117] },
+  { km = 1.52, kind = "halt", label = "Skarpsno", pos = [59.9143, 10.70254] },
+  { km = 1.991, kind = "halt", label = "Nobels gate", pos = [59.91768, 10.69825] },
+  { km = 2.776, kind = "halt", label = "Thune", pos = [59.92197, 10.68743] },
+  { km = 3.205, kind = "station", label = "Skøyen", pos = [59.92243, 10.6785] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "keulJ{fn`AOhT~@`[|DvZxFhUe@|`@sCdPeFnM}AzA_Et@uEbFkB`MgGtKyDrVcF`MaFbR" },
+  { line = "krvlJqbf`AiB~P", v = 50 },
+  { line = "uuvlJqpe`A{@pG_DpI", v = 30 },
+  { line = "q|vlJm}d`AqAxB", v = 15 },
+]
+posts = [[0, 59.91526, 10.72766], [1, 59.91283, 10.71099], [2, 59.91771, 10.69809], [3, 59.92286, 10.68387]]
+
+[[connections]]
+km = 3.205
+station = "Skøyen"
+lines = [
+  { id = "drammenbanen", name = "Drammenbanen", km = 4.38 },
+]

@@ -1,0 +1,46 @@
+id = "kjelsasbanen"
+name = "Kjelsåsbanen"
+operator = "Sporveien"
+gauge = "1435"
+wikidata = "Q6419449"
+from = "Sinsen"
+to = "Kjelsås"
+source = "OpenStreetMap (norway-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.789
+length = 2.789
+speeds = [[0, 2.789, "", ""]]
+curves = [[0.45, 0.725, 310], [0.8, 1.425, 270], [1.85, 2.275, 1030], [2.375, 2.6, 350]]
+points = [
+  { km = 0, kind = "station", label = "Storo", pos = [59.94459, 10.77855] },
+  { km = 0.492, kind = "halt", label = "Disen", pos = [59.9463, 10.78778] },
+  { km = 0.977, kind = "halt", label = "Doktor Smiths vei", pos = [59.95009, 10.7901] },
+  { km = 1.374, kind = "halt", label = "Glads vei", pos = [59.95226, 10.78536] },
+  { km = 1.788, kind = "halt", label = "Grefsenplatået", pos = [59.95597, 10.78577] },
+  { km = 2.223, kind = "halt", label = "Grefsen stadion", pos = [59.95984, 10.78494] },
+  { km = 2.605, kind = "halt", label = "Kjelsåsalleen", pos = [59.96308, 10.78413] },
+  { km = 2.789, kind = "station", label = "Kjelsås", pos = [59.96606, 10.78303] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ga{lJyhx`AqEkx@_AcEoBeBqKsA_F~@cApCqA`PuA|C}A|@{c@kAgI`CmNlIcOgJ" },
+]
+posts = [[0, 59.94532, 10.77917], [1, 59.95029, 10.79001], [2, 59.95788, 10.78577]]
+
+[[connections]]
+km = 0
+station = "Storo"
+lines = [
+  { id = "gj-vikbanen", name = "Gjøvikbanen", km = 7.164 },
+]
+
+[[connections]]
+km = 2.789
+station = "Kjelsås"
+lines = [
+  { id = "gj-vikbanen", name = "Gjøvikbanen", km = 10.28 },
+]

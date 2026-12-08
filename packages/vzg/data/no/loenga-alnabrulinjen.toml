@@ -1,0 +1,61 @@
+id = "loenga-alnabrulinjen"
+name = "Loenga–Alnabrulinjen"
+operator = "Bane NOR"
+gauge = "1435"
+source = "OpenStreetMap (norway-261208.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.936
+length = 5.936
+speeds = [[0, 0.049, "", ""], [0.049, 0.264, 40, 40], [0.264, 1.883, 60, 60], [1.883, 2.511, "", ""], [2.511, 3.325, 60, 60], [3.325, 5.849, "", ""], [5.849, 5.936, 40, 40]]
+curves = [[0.1, 0.2, 450], [0.25, 0.55, 1530], [1.05, 1.125, 2440], [1.2, 1.35, 470], [1.4, 2.45, 1070], [3.125, 3.425, 1070], [3.575, 3.775, 1230], [3.875, 4.4, 1810], [4.925, 5.225, 390], [5.35, 5.45, 1010], [5.525, 5.6, 2210], [5.75, 5.825, 1740]]
+points = [
+  { km = 2.138, kind = "signal", label = "P 133 BR", signal = "distant,main", dir = -1 },
+  { km = 2.363, kind = "station", label = "Bryn", pos = [59.90839, 10.81944] },
+  { km = 2.421, kind = "signal", label = "S 134 BR", signal = "distant,main", dir = 1 },
+  { km = 2.735, kind = "station", label = "Brynseng", pos = [59.90924, 10.81193] },
+  { km = 2.758, kind = "signal", signal = "distant,main", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.174, kmTo = 0.232, length = 58 },
+  { kind = "bridge", kmFrom = 0.361, kmTo = 0.477, length = 116 },
+  { kind = "tunnel", kmFrom = 1.352, kmTo = 1.406, length = 55 },
+  { kind = "bridge", kmFrom = 1.78, kmTo = 1.79, length = 10 },
+  { kind = "bridge", kmFrom = 3.325, kmTo = 3.34, length = 14 },
+  { kind = "bridge", kmFrom = 4.001, kmTo = 4.019, length = 18 },
+  { kind = "bridge", kmFrom = 4.302, kmTo = 4.339, length = 37 },
+  { kind = "bridge", kmFrom = 4.51, kmTo = 4.597, length = 87 },
+  { kind = "bridge", kmFrom = 5.102, kmTo = 5.122, length = 20 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mqwlJgccaApA|@" },
+  { line = "{nwlJiacaAzDhA`EU", v = 40 },
+  { line = "}bwlJu_caAxLbDbf@`YtDr@", v = 60 },
+  { line = "ihulJ{~aaA`BA", tunnel = true, v = 60 },
+  { line = "geulJ}~aaAzGzBtN`O", v = 60 },
+  { line = "ultlJ_kaaAnMfXbCxKxAvN" },
+  { line = "gwslJeu_aA|I~cAx@nQ", v = 60 },
+  { line = "ojslJu}|`APrc@dBdb@TpUQfXuB`_AHbI`A`IjFdS~Ohf@" },
+  { line = "qorlJivt`AzAzF", v = 40 },
+]
+posts = [[0, 59.92743, 10.8346], [1, 59.91874, 10.83057], [2, 59.91047, 10.82433], [3, 59.90655, 10.80864], [4, 59.90522, 10.79099], [5, 59.90582, 10.77314]]
+
+[[connections]]
+km = 2.363
+station = "Bryn"
+lines = [
+  { id = "gardermobanen", name = "Gardermobanen", km = 7.225 },
+  { id = "hovedbanen", name = "Hovedbanen", km = 3.89 },
+]
+
+[[connections]]
+km = 2.735
+station = "Brynseng"
+lines = [
+  { id = "gardermobanen", name = "Gardermobanen", km = 6.799 },
+  { id = "hovedbanen", name = "Hovedbanen", km = 3.443 },
+]
