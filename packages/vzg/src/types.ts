@@ -271,3 +271,28 @@ export interface VzgBoundaries {
   /** rings: the OSM border (with territorial waters); land: cut to the coast (for the map) */
   areas: { code: string; name: string; rings: string[]; land?: string[] }[];
 }
+
+/**
+ * `data/elevation/<line id>.toml` (scripts/elevation.ts): terrain and track elevation along a
+ * line, sampled from the Mapterhorn terrain tiles (Austria: BEV/geoland/state DGMs, CC BY 4.0)
+ * along the track geometry of the line file. Metres above the Adriatic (Austrian heights).
+ */
+export interface VzgElevation {
+  id: string;
+  source: string;
+  created: string;
+  tracks: VzgTrackElevation[];
+}
+export interface VzgTrackElevation {
+  track: string;
+  /** km of the first terrain sample; the samples follow every `step` km (km increasing) */
+  from: number;
+  step: number;
+  /** terrain at the track (m, whole metres): the ground over tunnels, under bridges */
+  ground: number[];
+  /**
+   * the track's elevation as gradient sections: vertices [km, m] in km order (terrain smoothed,
+   * bridges and tunnels bridged straight between their ends, then simplified)
+   */
+  rail: [number, number][];
+}

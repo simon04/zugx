@@ -3,7 +3,14 @@
 // the line files by their id (unique across the countries: "101-01", "10").
 import { countryOfPath, ofCountry } from "./country.ts";
 
-const FILES = import.meta.glob<{ default: unknown }>("../../../../packages/vzg/data/**/*.toml");
+const FILES = import.meta.glob<{ default: unknown }>([
+  "../../../../packages/vzg/data/**/*.toml",
+  "!**/elevation/**",
+]);
+// elevation profiles (Mapterhorn terrain, scripts/elevation.ts): one file per line, loaded with it
+const ELEVATION = import.meta.glob<{ default: unknown }>(
+  "../../../../packages/vzg/data/**/elevation/*.toml",
+);
 const DENSITY = import.meta.glob<{ default: unknown }>(
   "../../../../packages/netz/data/**/density.toml",
 );
@@ -32,5 +39,11 @@ export async function vzgLine<T>(id: string): Promise<T | undefined> {
 /** trains per day on each km of a country's lines (netz build, reference day) */
 export async function densityOf<T>(c: string): Promise<T | undefined> {
   const f = Object.values(ofCountry(DENSITY, c))[0];
+  return f ? ((await f()).default as T) : undefined;
+}
+
+/** a line's elevation profile, if built */
+export async function vzgElevation<T>(id: string): Promise<T | undefined> {
+  const f = fileOf(ELEVATION, id)?.[1];
   return f ? ((await f()).default as T) : undefined;
 }

@@ -188,6 +188,11 @@ flowchart LR
     bound["relations boundary=administrative<br/>admin_level 2 + ISO3166-1=AT,<br/>admin_level 4 + ISO3166-2=AT-1…9,<br/>name:de, name; outer member ways"]
   end
 
+  %% ---------------- inputs: terrain ----------------
+  subgraph DEM["Mapterhorn · planet.pmtiles (z12, range requests)"]
+    terrarium["Terrarium WebP tiles<br/>Austria: BEV, geoland.at, Länder (CC BY 4.0)"]
+  end
+
   %% ---------------- inputs: HAFAS ----------------
   subgraph HAFAS["ÖBB HAFAS (fahrplan.oebb.at)"]
     locmatch["LocMatch<br/>station search → HAFAS id"]
@@ -205,6 +210,7 @@ flowchart LR
   vx(["vzg:extract<br/>packages/vzg/scripts/extract.ts"])
   vb(["vzg:build<br/>packages/vzg/scripts/build.ts"])
   vbd(["vzg:boundaries<br/>packages/vzg/scripts/extract-boundaries.ts"])
+  ve(["vzg:elevation<br/>packages/vzg/scripts/elevation.ts"])
   nb(["netz:build<br/>packages/netz/src/build.ts"])
   railjson[(".cache/osm-rail.json<br/>(intermediate, not committed)")]
 
@@ -227,6 +233,7 @@ flowchart LR
     geomToml["geometry.toml<br/>all lines, coarse"]
     netToml["network.toml<br/>pieces with speed, electrification,<br/>ETCS, PZB, gauge, track count; km posts"]
     boundToml["boundaries.toml<br/>Austria + federal states"]
+    eleToml["elevation/&lt;line&gt;.toml<br/>terrain every 0.1 km,<br/>track profile [km, m] per track"]
   end
   subgraph OUT_NETZ["packages/netz/data"]
     netzToml["netz.toml, netz-saturday.toml, netz-sunday.toml<br/>Netzgrafik (+ nge*.json)"]
@@ -259,6 +266,9 @@ flowchart LR
   vb --> lineToml & indexToml & geomToml & netToml
   header & bound --> vbd
   vbd --> boundToml
+  lineToml -- "geo (map geometry, km posts),<br/>structures" --> ve
+  terrarium --> ve
+  ve --> eleToml
 
   %% ---------------- edges: VzG → netz ----------------
   lineToml -- "speeds → passing times,<br/>lines through each sheet" --> nb
@@ -282,6 +292,7 @@ flowchart LR
 | `vzg/data/<line>.toml`, `index.toml` | –                                                                                                                                                              | `route=tracks` relations (`ref`, `name`, `operator`, `from`, `to`, `wikidata`); ways (`ref`, `railway`, `usage`, `service`, `railway:track_ref`, `railway:preferred_direction`, `maxspeed*`, `tunnel*`, `bridge*`, `gauge`); nodes (`railway`, `railway:position*`, `name`, `uic_ref`, `ele`, `railway:signal:*`); PBF header timestamp → `osmDate` | –                                                                   |
 | `vzg/data/network.toml`              | –                                                                                                                                                              | as above, plus `electrified`, `railway:etcs`, `railway:pzb`, `operator`; track count = `railway:preferred_direction` forward/backward                                                                                                                                                                                                               | –                                                                   |
 | `vzg/data/geometry.toml`             | –                                                                                                                                                              | way geometry of the line paths                                                                                                                                                                                                                                                                                                                      | –                                                                   |
+| `vzg/data/elevation/<line>.toml`     | –                                                                                                                                                              | the line file's map geometry, km posts and structures (`tunnel*`, `bridge*`)                                                                                                                                                                                                                                                                        | Mapterhorn terrain tiles (zoom 12); validated against station `ele` |
 | `vzg/data/boundaries.toml`           | –                                                                                                                                                              | `boundary=administrative`, `admin_level`, `ISO3166-1`, `ISO3166-2`, `name:de`, `name`                                                                                                                                                                                                                                                               | –                                                                   |
 | `netz/data/netz*.toml`, `nge*.json`  | `trips.txt`, `stop_times.txt`, `stops.txt`, `calendar*.txt` (one day per day type)                                                                             | –                                                                                                                                                                                                                                                                                                                                                   | HAFAS ids from `gtfs-hafas-map.toml`                                |
 | `netz/data/corridors/*.toml`         | whole year: `trips.txt`, `stop_times.txt` (incl. `shape_dist_traveled`), `calendar*.txt` → running-day bitsets; `shapes.txt` → passing points and track counts | `ref` + `railway:preferred_direction` of the sheet's lines (via `.cache/osm-rail.json`)                                                                                                                                                                                                                                                             | VzG speeds (`<line>.toml`) weight the passing times; HAFAS ids      |
@@ -290,4 +301,4 @@ flowchart LR
 
 GTFS columns in the table are read from the SQLite tables of the same name (`stop_times`, `trips` …), not from the `.txt` files.
 
-Order when rebuilding everything: `db:build` → `stations:build` (→ `stations:abbr`, needs the OSM extract) → `trains:build`, `departures:build`, `lines:build`; `vzg:extract` → `vzg:build` (and `vzg:boundaries`, `vzg:platforms`); then `netz:build` (reads the VzG data and the OSM extract).
+Order when rebuilding everything: `db:build` → `stations:build` (→ `stations:abbr`, needs the OSM extract) → `trains:build`, `departures:build`, `lines:build`; `vzg:extract` → `vzg:build` → `vzg:elevation` (and `vzg:boundaries`, `vzg:platforms`); then `netz:build` (reads the VzG data and the OSM extract).

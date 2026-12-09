@@ -82,6 +82,22 @@ const HR_NOTICE =
         >)
       </li>
       <li>
+        {{ t("copyright.terrain") }}: <a href="https://mapterhorn.com/attribution">Mapterhorn</a> —
+        Austria:
+        <a
+          href="https://www.bev.gv.at/Services/Produkte/Digitales-Gelaendehoehenmodell/ALS-Hoehenraster.html"
+          >BEV ALS-DGM</a
+        >,
+        <a href="https://www.data.gv.at/datasets/b5de6975-417b-4320-afdb-eb2a9e2a1dbf"
+          >geoland.at DEM</a
+        >, Land Burgenland, Land Kärnten, Land Oberösterreich, Land Salzburg (<a
+          href="https://creativecommons.org/licenses/by/4.0/"
+          rel="license"
+          >CC BY 4.0</a
+        >); elsewhere Copernicus GLO-30 (© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH
+        2014–2018, provided under COPERNICUS by the European Union and ESA)
+      </li>
+      <li>
         {{ t("copyright.basemap") }}: <a href="https://openfreemap.org/">OpenFreeMap</a>,
         <a href="https://openmaptiles.org/">© OpenMapTiles</a>,
         <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>

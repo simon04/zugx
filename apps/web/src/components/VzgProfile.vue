@@ -3,14 +3,15 @@
 // electrification, train protection, double track, elevation, trains per day, connections.
 // From the line data (speeds, structures, points, curves), the network map data (attributes per
 // piece) and the traffic density (GTFS reference day).
-import type { VzgLine, VzgNetwork } from "@zugx/vzg";
+import type { VzgLine, VzgNetwork, VzgTrackElevation } from "@zugx/vzg";
+import { elevationSummary } from "@zugx/vzg/elevation";
 import { decodePolyline } from "@zugx/vzg/geo";
 import { computed, onMounted, shallowRef } from "vue";
 import { useI18n } from "../i18n/index.ts";
 import { DEFAULT_COUNTRY } from "../lib/country.ts";
 import { densityOf, lineCountry, vzgFile } from "../lib/vzg-data.ts";
 
-const props = defineProps<{ line: VzgLine }>();
+const props = defineProps<{ line: VzgLine; elevation?: VzgTrackElevation }>();
 const { t, locale } = useI18n();
 
 // network attributes and densities of the line's country: loaded once per country
@@ -144,6 +145,31 @@ const rows = computed<[string, string][]>(() => {
   const eles = tr.points.filter((p) => p.ele !== undefined).map((p) => p.ele!);
   if (eles.length >= 2)
     out.push([t("vzg.profEle"), `${Math.min(...eles)} – ${Math.max(...eles)} m ü. A.`]);
+  // the track's elevation profile (terrain model): summit, steepest section, total rise/fall
+  if (props.elevation?.rail.length) {
+    const s = elevationSummary(props.elevation.rail);
+    out.push([
+      t("vzg.profSummit"),
+      t("vzg.profSummitValue", {
+        lo: Math.round(s.bottom[1]),
+        hi: Math.round(s.top[1]),
+        km: km(s.top[0]),
+      }),
+    ]);
+    if (s.steepest)
+      out.push([
+        t("vzg.profGradient"),
+        t("vzg.profGradientValue", {
+          g: Math.round(Math.abs(s.steepest[2])),
+          from: km(s.steepest[0]),
+          to: km(s.steepest[1]),
+        }),
+      ]);
+    out.push([
+      t("vzg.profClimb"),
+      t("vzg.profClimbValue", { up: Math.round(s.up), down: Math.round(s.down) }),
+    ]);
+  }
   // trains per day (reference day)
   const dl = density.value?.lines.find((x) => x.id === l.id);
   if (dl?.n.length)

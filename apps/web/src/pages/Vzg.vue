@@ -3,17 +3,18 @@
 // Regelgleis, modelled on ÖBB's VzG pages — vertical km axis in the direction of travel, columns
 // km · operating points/signals · km of the speed changes · speed diagram · curve radii · km.
 // Data: packages/vzg/data (from OpenStreetMap, ODbL).
-import type { VzgIndex, VzgLine, VzgPoint, VzgTrack } from "@zugx/vzg";
+import type { VzgElevation, VzgIndex, VzgLine, VzgPoint, VzgTrack } from "@zugx/vzg";
 import { computed, nextTick, onMounted, ref, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import VzgIndexView from "../components/VzgIndex.vue";
 import VzgAbbr from "../components/VzgAbbr.vue";
 import VzgBand from "../components/VzgBand.vue";
+import VzgElevationView from "../components/VzgElevation.vue";
 import VzgProfile from "../components/VzgProfile.vue";
 import { useI18n } from "../i18n/index.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { country } from "../lib/country.ts";
-import { lineCountry, vzgFile, vzgLine } from "../lib/vzg-data.ts";
+import { lineCountry, vzgElevation, vzgFile, vzgLine } from "../lib/vzg-data.ts";
 import { itemWikidata } from "../lib/wikidata.ts";
 import { download, standaloneSvg } from "../lib/svg-export.ts";
 import type { TipContent } from "../lib/tip.ts";
@@ -22,6 +23,8 @@ const route = useRoute();
 const router = useRouter();
 const index = shallowRef<VzgIndex>();
 const data = shallowRef<VzgLine>();
+/** elevation profile of the line (Austria; absent where not built) */
+const elevation = shallowRef<VzgElevation>();
 const missing = ref(false);
 
 const slug = computed(() => (route.params.line ? String(route.params.line) : undefined));
@@ -40,12 +43,16 @@ watch(
   slug,
   async (s) => {
     data.value = undefined;
+    elevation.value = undefined;
     missing.value = false;
     if (!s) return;
     const c = lineCountry(s);
     if (!c) return void (missing.value = true);
     country.value = c;
-    data.value = await vzgLine<VzgLine>(s);
+    [data.value, elevation.value] = await Promise.all([
+      vzgLine<VzgLine>(s),
+      vzgElevation<VzgElevation>(s),
+    ]);
   },
   { immediate: true },
 );
@@ -62,6 +69,9 @@ const track = computed<VzgTrack | undefined>(() => {
   const ts = data.value?.tracks ?? [];
   return ts.find((t) => t.track === route.query.t) ?? ts[0];
 });
+const trackElevation = computed(() =>
+  elevation.value?.tracks.find((e) => e.track === track.value?.track),
+);
 /** km increase in the direction of travel: Regelgleis 1 → increasing, 2 → decreasing */
 const increasing = computed(() => (track.value?.track === "2") === (route.query.rev === "1"));
 const ZOOMS = [15, 40, 100, 250];
@@ -313,17 +323,20 @@ usePageTitle(() => {
   ];
 });
 const bandView = ref<{ svg?: SVGSVGElement }>();
-function exportSvg() {
+const elevationView = ref<{ svg?: SVGSVGElement }>();
+/** download the chart, the Streckenband or (`ele`) the elevation profile as SVG */
+function exportSvg(ele = false) {
   const l = data.value;
   const tr = track.value;
-  const el = band.value ? bandView.value?.svg : chart.value;
+  const el = ele ? elevationView.value?.svg : band.value ? bandView.value?.svg : chart.value;
   if (!el || !l || !tr) return;
   // stations in the direction of travel: first and last
   const st = tr.points.filter((p) => p.kind === "station" && p.label).sort((a, b) => a.km - b.km);
   const ends = increasing.value ? [st[0], st.at(-1)] : [st.at(-1), st[0]];
   const dir = ends.every(Boolean) ? `${ends[0]!.label} → ${ends[1]!.label}` : "";
   const line = [l.ref, l.name].filter(Boolean).join(" ");
-  const caption = `${band.value ? t("vzg.band") : t("vzg.title")} ${line} – ${t("vzg.track")} ${tr.track}${dir ? `: ${dir}` : ""}`;
+  const kind = ele ? t("vzg.eleProfile") : band.value ? t("vzg.band") : t("vzg.title");
+  const caption = `${kind} ${line} – ${t("vzg.track")} ${tr.track}${dir ? `: ${dir}` : ""}`;
   const subtitle = [
     l.operator,
     l.gauge && l.gauge !== "1435" ? `${l.gauge} mm` : "",
@@ -335,16 +348,18 @@ function exportSvg() {
   const url = `${location.origin}${route.fullPath}`;
   const svg = standaloneSvg(el, {
     title: caption,
-    description: t("vzg.exportDesc"),
+    description: ele ? t("vzg.eleExportDesc") : t("vzg.exportDesc"),
     caption,
     subtitle,
     footer: [
-      band.value ? t("vzg.bandLegend") : t("vzg.exportLegend"),
+      ele ? t("vzg.eleLegend") : band.value ? t("vzg.bandLegend") : t("vzg.exportLegend"),
       t("vzg.exportData", { date: index.value?.osmDate ?? index.value?.created ?? "" }),
+      ...(ele ? [t("vzg.eleData")] : []),
       t("vzg.exportMadeWith", { url }),
     ],
   });
-  const file = `zugx_${band.value ? "Streckenband" : "VzG"}_${(line || l.id).replace(/[^\p{L}\p{N}]+/gu, "_")}_${t("vzg.track")}_${tr.track}.svg`;
+  const name = ele ? "Hoehenprofil" : band.value ? "Streckenband" : "VzG";
+  const file = `zugx_${name}_${(line || l.id).replace(/[^\p{L}\p{N}]+/gu, "_")}_${t("vzg.track")}_${tr.track}.svg`;
   download(svg, file);
 }
 
@@ -480,7 +495,7 @@ const fmt = (km: number) => kmText(km, 3);
             {{ $t("vzg.allSignals") }}
           </label>
         </template>
-        <button class="btn ml-2" v-tip="$t('vzg.exportTip')" @click="exportSvg">⤓ SVG</button>
+        <button class="btn ml-2" v-tip="$t('vzg.exportTip')" @click="exportSvg()">⤓ SVG</button>
       </span>
     </div>
     <p v-if="missing" class="muted">{{ $t("vzg.noData") }}</p>
@@ -721,7 +736,16 @@ const fmt = (km: number) => kmText(km, 3);
           </g>
         </svg>
       </div>
-      <VzgProfile :line="data" />
+      <VzgElevationView
+        v-if="trackElevation"
+        ref="elevationView"
+        :line="data"
+        :track="track"
+        :elevation="trackElevation"
+        :increasing="increasing"
+        @export="exportSvg(true)"
+      />
+      <VzgProfile :line="data" :elevation="elevation?.tracks[0]" />
       <section v-if="connections.length" class="my-3">
         <h2 class="m-0 mb-1 text-base">{{ $t("vzg.connections") }}</h2>
         <ul class="m-0 list-none p-0 text-sm">
