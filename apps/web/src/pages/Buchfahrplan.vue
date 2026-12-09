@@ -10,12 +10,13 @@
 import type { Trip } from "@zugx/hafas";
 import type { VzgLine, VzgStructure } from "@zugx/vzg";
 import type { Routing } from "@zugx/vzg/routing";
-import { useEventListener, useIntervalFn } from "@vueuse/core";
-import { computed, nextTick, ref, shallowRef, watch } from "vue";
+import { useEventListener, useIntervalFn, useWakeLock } from "@vueuse/core";
+import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "../i18n/index.ts";
 import { api } from "../lib/api.ts";
 import { runProfile, runTimes, type RunStop } from "../lib/buchfahrplan.ts";
+import { kmLine, project } from "../lib/buchfahrplan-gps.ts";
 import { routeStops } from "../lib/buchfahrplan-route.ts";
 import { buildSheet, legAt, type Sheet, type SheetRow } from "../lib/buchfahrplan-sheet.ts";
 import { delayColor, fmtSignedDelay } from "../lib/delay.ts";
@@ -169,14 +170,123 @@ const timeAt = (ts: typeof planned.value, s: number) => {
   const c = ts.find((x) => s >= x.c.s0 - 1e-6 && s <= x.c.s1 + 1e-6);
   return c?.r.timeAt(s);
 };
-/** the train now: on the forecast (Live) or the plan */
-const position = computed(() => {
+/** the train now by the model: on the forecast (Live) or the plan */
+const modelPosition = computed(() => {
   for (const x of liveMode.value ? forecast.value : planned.value) {
     const p = x.r.at(now.value);
     if (p) return { ...p, s: p.km };
   }
   return undefined;
 });
+
+// ---- GPS (button, for riding along): the phone's fixes projected onto the route; while fresh
+// they place the train instead of the model, extrapolated with the measured speed between fixes.
+// The position stays in the browser (no request carries it).
+const gpsAvailable = typeof navigator !== "undefined" && "geolocation" in navigator;
+const gpsOn = ref(false);
+const gpsError = ref<string>();
+type Fix = { s: number; t: number; acc: number; v?: number };
+const fix = shallowRef<Fix>();
+/** the last fix that was too far from the route (m), for the note */
+const offRoute = ref<number>();
+const kmLines = computed(() =>
+  (sheet.value?.legs ?? []).map((l) => kmLine(l.track.geo ?? l.line.tracks[0]?.geo)),
+);
+function onFix(p: GeolocationPosition) {
+  const sh = sheet.value;
+  if (!sh) return;
+  const { latitude, longitude, accuracy, speed } = p.coords;
+  gpsError.value = undefined;
+  // the nearest leg; between parallel lines the one nearer the last fix (or the model)
+  const near = fix.value?.s ?? modelPosition.value?.km;
+  let best: { s: number; dist: number; score: number } | undefined;
+  sh.legs.forEach((leg, i) => {
+    const kl = kmLines.value[i];
+    if (!kl) return;
+    const r = project(kl, latitude, longitude);
+    const lo = Math.min(leg.from, leg.to);
+    const hi = Math.max(leg.from, leg.to);
+    if (r.km < lo - 0.3 || r.km > hi + 0.3) return;
+    const s = leg.s0 + leg.dir * (Math.min(hi, Math.max(lo, r.km)) - leg.from);
+    const score = r.dist + (near !== undefined ? Math.abs(s - near) * 20 : 0);
+    if (!best || score < best.score) best = { s, dist: r.dist, score };
+  });
+  if (!best || best.dist > Math.max(150, accuracy * 1.5)) {
+    offRoute.value = best ? Math.round(best.dist) : undefined;
+    return;
+  }
+  offRoute.value = undefined;
+  const prev = fix.value;
+  const dt = prev ? (p.timestamp - prev.t) / 1000 : 0;
+  // m/s: the receiver's own (Doppler) speed, else from the last fix
+  const v =
+    speed !== null && speed >= 0
+      ? speed
+      : prev && dt > 0 && dt < 30
+        ? Math.max(0, ((best.s - prev.s) * 1000) / dt)
+        : undefined;
+  // a jump between two fixes is no speed: no more than the train can run
+  const vOk = v !== undefined && v <= (vmax.value / 3.6) * 1.2 ? v : undefined;
+  fix.value = {
+    s: best.s,
+    t: p.timestamp,
+    acc: accuracy,
+    ...(vOk !== undefined ? { v: vOk } : {}),
+  };
+}
+let watchId: number | undefined;
+const wake = useWakeLock();
+watch(gpsOn, (on) => {
+  if (watchId !== undefined) navigator.geolocation.clearWatch(watchId);
+  watchId = undefined;
+  fix.value = undefined;
+  gpsError.value = undefined;
+  if (!on) {
+    wake.release().catch(() => {});
+    return;
+  }
+  // the screen stays on while riding along
+  if (wake.isSupported.value) wake.request("screen").catch(() => {});
+  watchId = navigator.geolocation.watchPosition(
+    onFix,
+    (e) =>
+      // a timeout or lost signal is reported, but the watch goes on (the next fix clears it)
+      (gpsError.value = t(e.code === e.PERMISSION_DENIED ? "bfp.gpsDenied" : "bfp.gpsUnavailable")),
+    { enableHighAccuracy: true, maximumAge: 2000, timeout: 30_000 },
+  );
+});
+onBeforeUnmount(() => {
+  if (watchId !== undefined) navigator.geolocation.clearWatch(watchId);
+});
+/** the train by GPS: the last fix (≤ 60 s old), moved on at its speed (≤ 20 s) */
+const gpsPosition = computed(() => {
+  const f = fix.value;
+  const sh = sheet.value;
+  if (!gpsOn.value || !f || !sh || simStart.value) return undefined;
+  const age = (now.value - f.t) / 1000;
+  if (age > 60) return undefined;
+  const v = f.v ?? 0;
+  const s = Math.min(sh.length, f.s + (v * Math.max(0, Math.min(age, 20))) / 1000);
+  // speed unknown until the receiver reports one or there are two fixes
+  const kmh = f.v === undefined ? NaN : v * 3.6;
+  return { km: s, s, v: kmh, stopped: f.v !== undefined && v < 0.5, acc: f.acc };
+});
+const gpsNote = computed(() => {
+  if (!gpsOn.value) return undefined;
+  if (gpsError.value) return gpsError.value;
+  if (simStart.value) return t("bfp.gpsSim");
+  if (offRoute.value !== undefined) return t("bfp.gpsOff", { m: offRoute.value });
+  if (!gpsPosition.value) return t("bfp.gpsWaiting");
+  return undefined;
+});
+/** the train now: by GPS while there are fresh fixes, else by the model */
+const position = computed(() => {
+  const g = gpsPosition.value;
+  if (g) return g;
+  const m = modelPosition.value;
+  return m && { ...m, acc: undefined };
+});
+
 const status = computed(() => {
   const sh = sheet.value;
   if (!sh?.chains.length || position.value) return undefined;
@@ -292,7 +402,16 @@ const nowText = computed(() => {
   const x = zoned(now.value);
   const at = legAt(sh, p.s);
   const where = at ? `${at.leg.line.ref ?? ""} km ${kmText(at.km)}`.trim() : "";
-  return `${two(x.hour)}:${two(x.minute)}:${two(x.second)} · ${where} · ${p.stopped ? t("bfp.stopped") : `${Math.round(p.v)} km/h`}`;
+  const base = `${two(x.hour)}:${two(x.minute)}:${two(x.second)} · ${where} · ${p.stopped ? t("bfp.stopped") : Number.isFinite(p.v) ? `${Math.round(p.v)} km/h` : "– km/h"}`;
+  if (p.acc === undefined) return base;
+  // by GPS: how late against the plan at this point
+  const plan = timeAt(planned.value, p.s);
+  const d = plan === undefined ? undefined : (now.value - plan) / 60_000;
+  const late =
+    d === undefined
+      ? ""
+      : ` · ${t("bfp.gpsVsPlan", { d: `${d < 0 ? "−" : "+"}${Math.abs(d).toFixed(1)}′` })}`;
+  return `${base} · GPS ±${Math.round(p.acc)} m${late}`;
 });
 const lineText = (l: VzgLine) => {
   const n = l.ref && l.name?.startsWith(l.ref) ? l.name.slice(l.ref.length).trim() : l.name;
@@ -357,6 +476,16 @@ const vzgHref = (l: { line: VzgLine; track: { track: string }; from: number; dir
         <button class="btn" :class="follow && 'btn-on'" :aria-pressed="follow" @click="resume">
           ⤓ {{ $t("bfp.follow") }}
         </button>
+        <button
+          v-if="gpsAvailable"
+          class="btn"
+          :class="gpsOn && 'btn-on'"
+          :aria-pressed="gpsOn"
+          v-tip="$t('bfp.gpsTip')"
+          @click="gpsOn = !gpsOn"
+        >
+          ⌖ GPS
+        </button>
         <span class="muted ml-2">{{ $t("vzg.zoom") }}</span>
         <button
           v-for="v in ZOOMS"
@@ -396,6 +525,7 @@ const vzgHref = (l: { line: VzgLine; track: { track: string }; from: number; dir
     <p v-else-if="sheet && !sheet.legs.length" class="muted">
       {{ $t("bfp.noRoute", { train: name }) }}
     </p>
+    <p v-if="gpsNote" class="text-sm text-[var(--warn)]">{{ gpsNote }}</p>
     <p v-if="status && sheet?.legs.length" class="muted text-sm">
       {{ $t(`bfp.${status}`) }}
     </p>

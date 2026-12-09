@@ -412,6 +412,14 @@ export default {
     liveAt: "realni čas na {n} postajah, zadnja {station} {time}",
   },
   bfp: {
+    gpsTip:
+      "Vozi se z vlakom: položaj vlaka po GPS telefona namesto ocene. Lokacija ostane na tej napravi; zaslon ostane prižgan.",
+    gpsWaiting: "GPS: čakam na položaj …",
+    gpsOff: "GPS: {m} m od poti vlaka – ni uporabljeno",
+    gpsDenied: "GPS: dostop do lokacije zavrnjen (nastavitve brskalnika)",
+    gpsUnavailable: "GPS: položaj ni na voljo",
+    gpsSim: "GPS se ne uporablja pri simulirani uri (?at=)",
+    gpsVsPlan: "{d} glede na vozni red",
     trainTip:
       "Vožnja vlaka v Avstriji kot vozni red za strojevodjo: kilometri proge, dovoljene hitrosti, časi prevoza, kje je zdaj",
     noRoute: "Za {train} ni najdene poti po progah VzG.",

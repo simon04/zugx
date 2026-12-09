@@ -105,6 +105,11 @@ const EMAIL = "simon.legner@gmail.com";
         übertragen oder gespeichert. Rechtsgrundlage: Ihre Einwilligung (Art. 6 Abs. 1 lit. a
         DSGVO), die Sie in den Browser-Einstellungen widerrufen können.
       </p>
+      <p>
+        Im Buchfahrplan können Sie mit „GPS“ den Zug nach Ihrem Standort zeigen lassen. Der Standort
+        wird dann laufend abgefragt, solange die Seite offen und GPS eingeschaltet ist, und
+        ebenfalls nur im Browser verwendet – weder übertragen noch gespeichert.
+      </p>
 
       <h2>8. Kalender und Teilen</h2>
       <p>
@@ -215,6 +220,11 @@ const EMAIL = "simon.legner@gmail.com";
         Samo če izberete »V bližini«, brskalnik vpraša za vašo lokacijo. Uporabi se izključno v
         vašem brskalniku za iskanje najbližje postaje in se ne prenaša ne shranjuje. Pravna podlaga:
         vaša privolitev (člen 6(1)(a) GDPR), ki jo lahko prekličete v nastavitvah brskalnika.
+      </p>
+      <p>
+        V voznem redu za strojevodjo lahko z gumbom »GPS« vlak prikažete po svoji lokaciji. Ta se
+        nato sproti bere, dokler je stran odprta in GPS vklopljen, in se prav tako uporablja samo v
+        brskalniku – se ne prenaša ne shranjuje.
       </p>
 
       <h2>8. Koledar in deljenje</h2>
@@ -329,6 +339,11 @@ const EMAIL = "simon.legner@gmail.com";
         jurídica: su consentimiento (art. 6.1.a RGPD), que puede revocar en los ajustes del
         navegador.
       </p>
+      <p>
+        En el libro horario puede mostrar el tren según su ubicación con «GPS». La ubicación se
+        consulta entonces de forma continua mientras la página esté abierta y el GPS activado, y
+        también se usa solo en el navegador: no se transmite ni se guarda.
+      </p>
 
       <h2>8. Calendario y compartir</h2>
       <p>
@@ -436,6 +451,11 @@ const EMAIL = "simon.legner@gmail.com";
         Only if you choose "near me" does the browser ask for your location. It is used solely in
         your browser to find the nearest station and is neither transmitted nor stored. Legal basis:
         your consent (Art. 6(1)(a) GDPR), which you can withdraw in your browser settings.
+      </p>
+      <p>
+        In the driver's timetable, "GPS" shows the train by your location. The location is then read
+        continuously while the page is open and GPS is on, and likewise used only in your browser –
+        neither transmitted nor stored.
       </p>
 
       <h2>8. Calendar and sharing</h2>

@@ -415,6 +415,14 @@ export default {
     liveAt: "Echtzeit an {n} Bahnhöfen, zuletzt {station} {time}",
   },
   bfp: {
+    gpsTip:
+      "Mitfahren: den Zug nach dem Standort des Handys (GPS) statt nach der Schätzung zeigen. Der Standort bleibt auf diesem Gerät; der Bildschirm bleibt an.",
+    gpsWaiting: "GPS: warte auf Standort …",
+    gpsOff: "GPS: {m} m neben dem Laufweg des Zuges – nicht verwendet",
+    gpsDenied: "GPS: Standortzugriff verweigert (Browser-Einstellungen)",
+    gpsUnavailable: "GPS: kein Standort verfügbar",
+    gpsSim: "GPS wird bei simulierter Uhr (?at=) nicht verwendet",
+    gpsVsPlan: "{d} zum Plan",
     trainTip:
       "Der Lauf des Zuges in Österreich als Buchfahrplan: Streckenkilometer, zulässige Geschwindigkeiten, Durchfahrzeiten, wo er gerade ist",
     noRoute: "Kein Weg über die VzG-Strecken für {train} gefunden.",

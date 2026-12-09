@@ -409,6 +409,14 @@ export default {
     liveAt: "realtime at {n} stations, last {station} {time}",
   },
   bfp: {
+    gpsTip:
+      "Ride along: place the train by your phone's position (GPS) instead of the estimate. Your position stays on this device; the screen is kept on.",
+    gpsWaiting: "GPS: waiting for a position …",
+    gpsOff: "GPS: {m} m from the train's route – not used",
+    gpsDenied: "GPS: location access denied (browser settings)",
+    gpsUnavailable: "GPS: no position available",
+    gpsSim: "GPS is not used while the clock is simulated (?at=)",
+    gpsVsPlan: "{d} vs plan",
     trainTip:
       "The train's run in Austria as a driver's timetable: line km, permitted speeds, passing times, where it is now",
     noRoute: "No route over the VzG lines found for {train}.",

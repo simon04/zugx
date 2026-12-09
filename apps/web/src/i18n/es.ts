@@ -414,6 +414,14 @@ export default {
     liveAt: "tiempo real en {n} estaciones, última {station} {time}",
   },
   bfp: {
+    gpsTip:
+      "Viajar con el tren: posición del tren por el GPS del móvil en lugar de la estimación. La ubicación se queda en este dispositivo; la pantalla permanece encendida.",
+    gpsWaiting: "GPS: esperando posición …",
+    gpsOff: "GPS: a {m} m del recorrido del tren – no se usa",
+    gpsDenied: "GPS: acceso a la ubicación denegado (ajustes del navegador)",
+    gpsUnavailable: "GPS: no hay posición disponible",
+    gpsSim: "El GPS no se usa con el reloj simulado (?at=)",
+    gpsVsPlan: "{d} respecto al horario",
     trainTip:
       "El recorrido del tren en Austria como libro horario: PK de la línea, velocidades permitidas, horas de paso, dónde está ahora",
     noRoute: "No se encontró recorrido por las líneas VzG para {train}.",
