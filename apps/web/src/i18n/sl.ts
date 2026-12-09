@@ -412,6 +412,8 @@ export default {
     liveAt: "realni čas na {n} postajah, zadnja {station} {time}",
   },
   bfp: {
+    comesFrom: "prihaja s proge",
+    goesOn: "nadaljuje po progi",
     title: "Vozni red za strojevodjo",
     follow: "Sledi",
     live: "V živo: napoved",

@@ -415,6 +415,8 @@ export default {
     liveAt: "Echtzeit an {n} Bahnhöfen, zuletzt {station} {time}",
   },
   bfp: {
+    comesFrom: "kommt von",
+    goesOn: "weiter auf",
     title: "Buchfahrplan",
     follow: "Mitfahren",
     live: "Live: Prognose",

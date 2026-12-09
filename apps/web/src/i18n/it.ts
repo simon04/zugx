@@ -415,6 +415,8 @@ export default {
     liveAt: "tempo reale in {n} stazioni, ultima {station} {time}",
   },
   bfp: {
+    comesFrom: "proviene da",
+    goesOn: "prosegue su",
     title: "Fascicolo orario",
     follow: "Segui",
     live: "Live: previsione",

@@ -414,6 +414,8 @@ export default {
     liveAt: "tiempo real en {n} estaciones, última {station} {time}",
   },
   bfp: {
+    comesFrom: "viene de",
+    goesOn: "continúa por",
     title: "Libro horario",
     follow: "Seguir",
     live: "En vivo: previsión",

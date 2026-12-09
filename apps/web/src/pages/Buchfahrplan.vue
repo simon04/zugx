@@ -82,17 +82,18 @@ useAutoRefresh(() => {
 usePageTitle(() => [t("bfp.title"), name.value]);
 
 // ---- the train's stops on the line: by UIC number (= HAFAS id), else within 400 m
-const allStations = computed(() =>
-  (line.value?.tracks ?? []).flatMap((tr) =>
+const allStations = computed(() => (line.value ? stationsOf(line.value) : []));
+const stationsOf = (l: VzgLine) =>
+  l.tracks.flatMap((tr) =>
     tr.points.filter((p) => (p.kind === "station" || p.kind === "halt") && p.km >= tr.kmFrom - 1),
-  ),
-);
-function pointOf(s: Stopover): VzgPoint | undefined {
-  const byId = allStations.value.find((p) => p.uic === s.stop.id);
+  );
+const pointOf = (s: Stopover) => stopPoint(allStations.value, s);
+function stopPoint(points: VzgPoint[], s: Stopover): VzgPoint | undefined {
+  const byId = points.find((p) => p.uic === s.stop.id);
   if (byId) return byId;
   if (s.stop.lat === undefined || s.stop.lon === undefined) return undefined;
   let best: { p: VzgPoint; d: number } | undefined;
-  for (const p of allStations.value) {
+  for (const p of points) {
     if (!p.pos) continue;
     const dy = (p.pos[0] - s.stop.lat) * 111.2;
     const dx = (p.pos[1] - s.stop.lon) * 111.2 * Math.cos((s.stop.lat * Math.PI) / 180);
@@ -132,6 +133,40 @@ const domain = computed(() => {
   if (st.length < 2) return undefined;
   return { from: st[0]!.km, to: st.at(-1)!.km };
 });
+
+// ---- where the train comes from and goes on: the line at a junction (the line's connections,
+// from the train's first/last stop here outwards) that has the train's previous/next stop
+type Neighbour = { id: string; text: string; station: string };
+const neighbours = shallowRef<{ prev?: Neighbour; next?: Neighbour }>({});
+async function neighbour(dir: 1 | -1): Promise<Neighbour | undefined> {
+  const l = line.value;
+  const all = trip.value?.stopovers ?? [];
+  const on = onLine.value;
+  if (!l || on.length < 2) return undefined;
+  const edge = dir > 0 ? on.at(-1)! : on[0]!;
+  const other = all[all.indexOf(edge.s) + dir];
+  if (!other) return undefined;
+  // km direction away from the train's run on this line
+  const out = dir > 0 === increasing.value ? 1 : -1;
+  const junctions = (l.connections ?? [])
+    .filter((c) => out * (c.km - edge.km) >= -0.5)
+    .sort((a, b) => out * (a.km - b.km));
+  for (const c of junctions)
+    for (const o of c.lines) {
+      const ol = o.id === l.id ? undefined : await vzgLine<VzgLine>(o.id);
+      if (ol && stopPoint(stationsOf(ol), other))
+        return { id: o.id, text: [o.ref, o.name].filter(Boolean).join(" "), station: c.station };
+    }
+  return undefined;
+}
+watch(
+  () => [line.value?.id, onLine.value.map((o) => o.s.stop.id).join()],
+  async () => {
+    const [prev, next] = await Promise.all([neighbour(-1), neighbour(1)]);
+    neighbours.value = { ...(prev ? { prev } : {}), ...(next ? { next } : {}) };
+  },
+);
+const lineLink = (id: string) => ({ path: route.path, query: { ...route.query, line: id } });
 
 // ---- times: plan, and (Live) the forecast; along the line from the running-time model
 const VMAX: Record<string, number> = { rjx: 230, rj: 230, ice: 230, nj: 200, ec: 200, ic: 200 };
@@ -415,6 +450,11 @@ function setQuery(patch: Record<string, string | undefined>) {
       {{ status === "before" ? $t("bfp.before") : $t("bfp.after") }}
     </p>
 
+    <p v-if="neighbours.prev" class="my-1 text-sm">
+      ↑ {{ $t("bfp.comesFrom") }}
+      <RouterLink :to="lineLink(neighbours.prev.id)">{{ neighbours.prev.text }}</RouterLink>
+      ({{ neighbours.prev.station }})
+    </p>
     <div v-if="domain && track" class="overflow-x-auto">
       <svg
         ref="chart"
@@ -600,6 +640,11 @@ function setQuery(patch: Record<string, string | undefined>) {
         </template>
       </svg>
     </div>
+    <p v-if="neighbours.next" class="my-2 text-sm">
+      ↓ {{ $t("bfp.goesOn") }}
+      <RouterLink :to="lineLink(neighbours.next.id)">{{ neighbours.next.text }}</RouterLink>
+      ({{ neighbours.next.station }})
+    </p>
   </section>
 </template>
 

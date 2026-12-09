@@ -409,6 +409,8 @@ export default {
     liveAt: "realtime at {n} stations, last {station} {time}",
   },
   bfp: {
+    comesFrom: "comes from",
+    goesOn: "continues on",
     title: "Driver's timetable",
     follow: "Follow",
     live: "Live: realtime forecast",
