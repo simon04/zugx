@@ -491,7 +491,7 @@ export default {
     exportDesc:
       "Permitted speeds (VzG-style chart) along the line, from OpenStreetMap data; not the official ÖBB VzG.",
     exportLegend:
-      "Red line: permitted speed in the direction of travel (km/h, top scale); dash-dot: opposite direction. Blue bars: curve radius (m), estimated from the track geometry.",
+      "Red line: permitted speed in the direction of travel (km/h, top scale); dash-dot: opposite direction. Blue bars: curve radius (m), estimated from the track geometry. Left of the speeds: bridges (brackets) and tunnels (grey bar) from OSM.",
     exportData:
       "Data: © OpenStreetMap contributors (ODbL 1.0), as of {date}. Not official, no guarantee.",
     exportMadeWith: "Made with zugx – {url}",

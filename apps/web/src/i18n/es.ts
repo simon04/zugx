@@ -496,7 +496,7 @@ export default {
     exportDesc:
       "Velocidades permitidas (diagrama al estilo VzG) a lo largo de la línea, a partir de datos de OpenStreetMap; no es el VzG oficial de ÖBB.",
     exportLegend:
-      "Línea roja: velocidad permitida en el sentido de la marcha (km/h, escala superior); trazo y punto: sentido contrario. Barras azules: radio de curva (m), estimado a partir de la geometría de la vía.",
+      "Línea roja: velocidad permitida en el sentido de la marcha (km/h, escala superior); trazo y punto: sentido contrario. Barras azules: radio de curva (m), estimado a partir de la geometría de la vía. A la izquierda de las velocidades: puentes (corchetes) y túneles (barra gris) de OSM.",
     exportData:
       "Datos: © colaboradores de OpenStreetMap (ODbL 1.0), a fecha de {date}. No oficial, sin garantía.",
     exportMadeWith: "Hecho con zugx – {url}",

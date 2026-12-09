@@ -493,7 +493,7 @@ export default {
     exportDesc:
       "Dovoljene hitrosti (diagram v slogu VzG) vzdolž proge, iz podatkov OpenStreetMap; ni uradni VzG ÖBB.",
     exportLegend:
-      "Rdeča črta: dovoljena hitrost v smeri vožnje (km/h, zgornja lestvica); črta-pika: nasprotna smer. Modri stolpci: polmer loka (m), ocenjen iz geometrije tira.",
+      "Rdeča črta: dovoljena hitrost v smeri vožnje (km/h, zgornja lestvica); črta-pika: nasprotna smer. Modri stolpci: polmer loka (m), ocenjen iz geometrije tira. Levo od hitrosti: mostovi (oglati oklepaji) in predori (siv stolpec) iz OSM.",
     exportData:
       "Podatki: © sodelavci OpenStreetMap (ODbL 1.0), stanje {date}. Neuradno, brez jamstva.",
     exportMadeWith: "Izdelano z zugx – {url}",

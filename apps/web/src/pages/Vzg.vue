@@ -3,7 +3,7 @@
 // Regelgleis, modelled on ÖBB's VzG pages — vertical km axis in the direction of travel, columns
 // km · operating points/signals · km of the speed changes · speed diagram · curve radii · km.
 // Data: packages/vzg/data (from OpenStreetMap, ODbL).
-import type { VzgElevation, VzgIndex, VzgLine, VzgPoint, VzgTrack } from "@zugx/vzg";
+import type { VzgElevation, VzgIndex, VzgLine, VzgPoint, VzgStructure, VzgTrack } from "@zugx/vzg";
 import { computed, nextTick, onMounted, ref, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import VzgIndexView from "../components/VzgIndex.vue";
@@ -308,6 +308,28 @@ const curves = computed(() =>
 );
 const curveLabels = computed(() => new Set(place(curves.value, (c) => y((c[0] + c[1]) / 2), 11)));
 const curveOpacity = (r: number) => Math.max(0.15, Math.min(0.9, 300 / r));
+
+// ---- bridges and tunnels: a bar just left of the speed diagram, at the speed changes' km
+const structures = computed(() =>
+  (track.value?.structures ?? []).filter(
+    (s) => s.kmTo >= domain.value.lo && s.kmFrom <= domain.value.hi,
+  ),
+);
+const structY = (s: VzgStructure) => Math.min(y(s.kmFrom), y(s.kmTo));
+const structH = (s: VzgStructure) => Math.max(1.5, Math.abs(y(s.kmTo) - y(s.kmFrom)));
+function structureTip(s: VzgStructure): TipContent {
+  const kind = t(s.kind === "bridge" ? "vzg.bandBridge" : "vzg.bandTunnel");
+  const [a, b] = increasing.value ? [s.kmFrom, s.kmTo] : [s.kmTo, s.kmFrom];
+  return {
+    title: s.name ?? kind,
+    lines: [
+      s.name && kind,
+      `${s.length} m`,
+      t("vzg.tipSection", { from: kmText(a), to: kmText(b), len: kmText(Math.abs(b - a), 2) }),
+      speedLine((s.kmFrom + s.kmTo) / 2),
+    ],
+  };
+}
 
 // ---- SVG export (e.g. for Wikimedia Commons): caption, data sources, link back to this view
 const chart = ref<SVGSVGElement>();
@@ -633,6 +655,34 @@ const fmt = (km: number) => kmText(km, 3);
             class="hit"
           />
           <path :d="travelPath" class="travel" />
+          <!-- bridges (two rails with splayed ends) and tunnels (a dark bar with portals) -->
+          <g>
+            <g
+              v-for="(s, i) in structures"
+              :key="`st${i}`"
+              v-tip="structureTip(s)"
+              class="hit"
+              :class="s.kind"
+            >
+              <rect
+                :x="COL.d0 - 13"
+                :y="structY(s) - 2"
+                width="12"
+                :height="structH(s) + 4"
+                fill="transparent"
+              />
+              <template v-if="s.kind === 'tunnel'">
+                <rect :x="COL.d0 - 10" :y="structY(s)" width="6" :height="structH(s)" />
+                <path
+                  :d="`M${COL.d0 - 12},${structY(s)}h10M${COL.d0 - 12},${structY(s) + structH(s)}h10`"
+                />
+              </template>
+              <path
+                v-else
+                :d="`M${COL.d0 - 12},${structY(s) - 2}l2,2v${structH(s)}l-2,2M${COL.d0 - 2},${structY(s) - 2}l-2,2v${structH(s)}l2,2`"
+              />
+            </g>
+          </g>
           <!-- speed changes -->
           <g font-size="10" class="mono">
             <template v-for="c in changes" :key="`c${c.km}`">
@@ -843,6 +893,18 @@ const fmt = (km: number) => kmText(km, 3);
 }
 .vzg .hit {
   cursor: help;
+}
+.vzg .tunnel rect:not([fill]) {
+  fill: var(--muted);
+}
+.vzg .tunnel path {
+  stroke: var(--fg);
+  stroke-width: 1.5;
+}
+.vzg .bridge path {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.2;
 }
 .vzg .curve {
   fill: var(--link);

@@ -497,7 +497,7 @@ export default {
     exportDesc:
       "Zulässige Geschwindigkeiten (VzG-artige Grafik) entlang der Strecke, aus OpenStreetMap-Daten; nicht das amtliche ÖBB-VzG.",
     exportLegend:
-      "Rote Linie: zulässige Geschwindigkeit in Fahrtrichtung (km/h, Skala oben); strichpunktiert: Gegenrichtung. Blaue Balken: Kurvenradius (m), aus der Gleisgeometrie geschätzt.",
+      "Rote Linie: zulässige Geschwindigkeit in Fahrtrichtung (km/h, Skala oben); strichpunktiert: Gegenrichtung. Blaue Balken: Kurvenradius (m), aus der Gleisgeometrie geschätzt. Links der Geschwindigkeit: Brücken (eckige Klammern) und Tunnel (grauer Balken) aus OSM.",
     exportData:
       "Daten: © OpenStreetMap-Mitwirkende (ODbL 1.0), Stand {date}. Nicht amtlich, ohne Gewähr.",
     exportMadeWith: "Erstellt mit zugx – {url}",

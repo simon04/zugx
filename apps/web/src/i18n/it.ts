@@ -497,7 +497,7 @@ export default {
     exportDesc:
       "Velocità ammesse (grafico tipo VzG) lungo la linea, da dati OpenStreetMap; non il VzG ufficiale ÖBB.",
     exportLegend:
-      "Linea rossa: velocità ammessa nel senso di marcia (km/h, scala in alto); tratto-punto: senso opposto. Barre blu: raggio di curva (m), stimato dalla geometria dei binari.",
+      "Linea rossa: velocità ammessa nel senso di marcia (km/h, scala in alto); tratto-punto: senso opposto. Barre blu: raggio di curva (m), stimato dalla geometria dei binari. A sinistra delle velocità: ponti (parentesi quadre) e gallerie (barra grigia) da OSM.",
     exportData:
       "Dati: © contributori di OpenStreetMap (ODbL 1.0), aggiornati al {date}. Non ufficiale, senza garanzia.",
     exportMadeWith: "Creato con zugx – {url}",
