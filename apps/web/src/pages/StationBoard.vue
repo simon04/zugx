@@ -81,7 +81,8 @@ async function resolveName() {
 /** departures loaded with "Earlier" / "Later", kept around the current window */
 const before = shallowRef<BoardEntry[]>([]);
 const after = shallowRef<BoardEntry[]>([]);
-const paging = ref(false);
+/** the direction being loaded ("Earlier" / "Later"), as on the journey list */
+const paging = ref<"earlier" | "later">();
 const pageError = ref<string>();
 const entryKey = (e: BoardEntry) => e.journeyId + e.when.planned;
 
@@ -100,7 +101,7 @@ async function more(dir: 1 | -1) {
   const edge = dir > 0 ? list.at(-1) : list[0];
   if (!edge) return;
   const edgeMs = ms(edge.when.planned);
-  paging.value = true;
+  paging.value = dir > 0 ? "later" : "earlier";
   pageError.value = undefined;
   try {
     const r = await api().board(id.value, {
@@ -125,7 +126,7 @@ async function more(dir: 1 | -1) {
   } catch (e) {
     pageError.value = e instanceof Error ? e.message : String(e);
   } finally {
-    paging.value = false;
+    paging.value = undefined;
   }
 }
 
@@ -268,9 +269,6 @@ watch(sel, (i) =>
         </button>
       </span>
       <span class="ml-auto flex flex-wrap items-center gap-1">
-        <button class="btn" :disabled="paging || !entries.length" @click="more(-1)">
-          ‹ {{ $t("board.earlier") }} <span class="kbd">h</span>
-        </button>
         <input
           type="datetime-local"
           class="input text-xs"
@@ -280,9 +278,6 @@ watch(sel, (i) =>
         />
         <button v-if="t" class="btn" @click="setQuery({ t: undefined })">
           {{ $t("search.now") }}
-        </button>
-        <button class="btn" :disabled="paging || !entries.length" @click="more(1)">
-          {{ $t("board.later") }} <span class="kbd">l</span> ›
         </button>
         <label class="ml-2 flex items-center gap-1 muted" v-tip="$t('board.autoRefresh')">
           <input v-model="auto" type="checkbox" /> ⟳ 30s
@@ -298,7 +293,22 @@ watch(sel, (i) =>
 
     <div class="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_380px]">
       <div class="min-w-0">
-        <table v-if="rows.length" class="dense">
+        <!-- "Earlier" / "Later" as on the journey list: full width above and below -->
+        <button
+          v-if="rows.length"
+          class="btn mb-2 w-full justify-center text-xs"
+          :disabled="!!paging || !entries.length"
+          @click="more(-1)"
+        >
+          <span v-if="paging === 'earlier'" class="inline-block animate-spin" aria-hidden="true"
+            >⟳</span
+          >
+          <template v-else>▲</template> {{ $t("board.earlier") }} <span class="kbd">h</span>
+        </button>
+        <div v-if="paging === 'earlier'" class="skeleton-rows" aria-hidden="true">
+          <div v-for="n in 3" :key="n" class="skeleton" />
+        </div>
+        <table v-if="rows.length" class="dense" :aria-busy="!!paging">
           <caption class="sr-only">
             {{ arrivals ? $t("board.arrivals") : $t("board.departures") }}
             {{ name }}
@@ -370,6 +380,20 @@ watch(sel, (i) =>
             </template>
           </tbody>
         </table>
+        <div v-if="paging === 'later'" class="skeleton-rows" aria-hidden="true">
+          <div v-for="n in 3" :key="n" class="skeleton" />
+        </div>
+        <button
+          v-if="rows.length"
+          class="btn mt-2 w-full justify-center text-xs"
+          :disabled="!!paging || !entries.length"
+          @click="more(1)"
+        >
+          <span v-if="paging === 'later'" class="inline-block animate-spin" aria-hidden="true"
+            >⟳</span
+          >
+          <template v-else>▼</template> {{ $t("board.later") }} <span class="kbd">l</span>
+        </button>
         <p v-else-if="!board.loading.value && !board.error.value" class="muted">
           {{ $t("board.empty") }}
         </p>
