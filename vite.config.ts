@@ -87,6 +87,8 @@ export default defineConfig({
       "vzg:boundaries": { command: "vpx packages/vzg/scripts/extract-boundaries.ts", cache: false },
       "vzg:platforms": { command: "vpx packages/vzg/scripts/extract-platforms.ts", cache: false },
       // terrain along the lines (Mapterhorn tiles, cached in .cache/mapterhorn) → data/elevation
+      // stations and junctions per line from the line files (vzg:build writes it too)
+      "vzg:routing": { command: "vpx packages/vzg/scripts/routing.ts", cache: false },
       "vzg:elevation": { command: "vpx packages/vzg/scripts/elevation.ts", cache: false },
       "hafas:canary": { command: "vpx packages/hafas/scripts/canary.ts", cache: false },
       "hafas:record": { command: "vpx packages/hafas/scripts/record-fixtures.ts", cache: false },
