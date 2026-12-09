@@ -115,7 +115,10 @@ writeToml(join(out, "geometry.toml"), {
 });
 writeToml(join(out, "network.toml"), { lines: network });
 // stations and junctions per line: routing a train over the lines (Buchfahrplan)
-writeToml(join(out, "routing.toml"), { created: ex.created, lines: routingData(lines) });
+writeToml(join(out, "routing.toml"), {
+  created: ex.created,
+  lines: routingData(lines, (l) => lineRef.test(l.ref ?? "")),
+});
 writeToml(join(out, "index.toml"), {
   source: `OpenStreetMap (${ex.source}), © OpenStreetMap contributors, ODbL 1.0`,
   created: ex.created,

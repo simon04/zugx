@@ -14,6 +14,7 @@ import type { VzgIndex, VzgLine } from "../src/types.ts";
 const dir = dataDir("vzg");
 const index = fromToml<VzgIndex>(readFileSync(join(dir, "index.toml"), "utf8"));
 const lines = index.lines.map((e) => fromToml<VzgLine>(readFileSync(join(dir, e.file), "utf8")));
-const routing = routingData(lines);
+const national = new Set(index.lines.filter((e) => e.oebb).map((e) => e.id));
+const routing = routingData(lines, (l) => national.has(l.id));
 writeToml(join(dir, "routing.toml"), { created: index.created, lines: routing });
 console.log(`${routing.length} lines → ${join(dir, "routing.toml")}`);

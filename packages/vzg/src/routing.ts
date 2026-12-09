@@ -3,12 +3,17 @@
  * position) and the junctions with other lines, small enough to load whole in the browser and
  * route a train's stops over the network before loading the line files it runs on.
  */
+import { decodePolyline } from "./geo.ts";
 import type { VzgLine } from "./types.ts";
 
 export interface RoutingLine {
   id: string;
   ref?: string;
   name?: string;
+  /** track gauge in mm, if not standard gauge (1435) */
+  gauge?: string;
+  /** not of the national numbering (private railways, trams, U-Bahn): only if no other way */
+  minor?: boolean;
   /** stations and halts of the first track: [km, lat, lon, UIC (if known)] */
   stations: [number, number, number, string?][];
   /** other lines meeting this one: [km here, other line, km there] */
@@ -34,8 +39,52 @@ function posAt(l: VzgLine, km: number): [number, number] | undefined {
 const distKm = (a: [number, number], b: [number, number]) =>
   Math.hypot((a[0] - b[0]) * 111.2, (a[1] - b[1]) * 111.2 * Math.cos((a[0] * Math.PI) / 180));
 
-export function routingData(lines: VzgLine[]): RoutingLine[] {
+/** the first track's two ends: [km, position] (from the map geometry and its km posts) */
+function ends(l: VzgLine): [number, [number, number]][] {
+  const tr = l.tracks[0];
+  const segs = tr?.geo?.segments ?? [];
+  const posts = tr?.geo?.posts ?? [];
+  if (!tr || !segs.length || !posts.length) return [];
+  const a = decodePolyline(segs[0]!.line)[0];
+  const b = decodePolyline(segs.at(-1)!.line).at(-1);
+  if (!a || !b) return [];
+  const low = posts.reduce((m, p) => (p[0] < m[0] ? p : m));
+  const aLow = distKm(a, [low[1], low[2]]) <= distKm(b, [low[1], low[2]]);
+  return [
+    [tr.kmFrom, aLow ? a : b],
+    [tr.kmTo, aLow ? b : a],
+  ];
+}
+
+/**
+ * junctions where a line ends next to another line's station without sharing it (101 05 begins
+ * west of Innsbruck Hbf, which only 302 02 has): line end within 1.5 km of the station
+ */
+function endJunctions(lines: VzgLine[]): Map<string, [number, string, number][]> {
+  const out = new Map<string, [number, string, number][]>();
+  const add = (id: string, j: [number, string, number]) => out.set(id, [...(out.get(id) ?? []), j]);
+  for (const l of lines) {
+    if (l.gauge && l.gauge !== "1435") continue;
+    for (const [km, pos] of ends(l))
+      for (const o of lines) {
+        if (o === l || (o.gauge && o.gauge !== "1435")) continue;
+        let best: { km: number; d: number } | undefined;
+        for (const p of o.tracks[0]?.points ?? []) {
+          if ((p.kind !== "station" && p.kind !== "halt") || !p.pos) continue;
+          const d = distKm(pos, p.pos);
+          if (d < 1.5 && (!best || d < best.d)) best = { km: p.km, d };
+        }
+        if (!best) continue;
+        add(l.id, [round(km, 3), o.id, round(best.km, 3)]);
+        add(o.id, [round(best.km, 3), l.id, round(km, 3)]);
+      }
+  }
+  return out;
+}
+
+export function routingData(lines: VzgLine[], national: (l: VzgLine) => boolean): RoutingLine[] {
   const byId = new Map(lines.map((l) => [l.id, l]));
+  const extra = endJunctions(lines);
   return lines.flatMap((l) => {
     const seen = new Set<string>();
     const stations: RoutingLine["stations"] = [];
@@ -65,11 +114,16 @@ export function routingData(lines: VzgLine[]): RoutingLine[] {
           : [];
       }),
     );
+    // line ends next to another line: unless the lines already meet there
+    for (const j of extra.get(l.id) ?? [])
+      if (!junctions.some((x) => x[1] === j[1] && Math.abs(x[0] - j[0]) < 2)) junctions.push(j);
     return [
       {
         id: l.id,
         ...(l.ref ? { ref: l.ref } : {}),
         ...(l.name ? { name: l.name } : {}),
+        ...(l.gauge && l.gauge !== "1435" ? { gauge: l.gauge } : {}),
+        ...(national(l) ? {} : { minor: true }),
         stations,
         junctions,
       },
