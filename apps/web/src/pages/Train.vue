@@ -124,6 +124,11 @@ const trainName = computed(() => {
   return l.trainNumber ? `${l.category.toUpperCase()} ${l.trainNumber}` : l.name;
 });
 
+/** the Buchfahrplan covers the Austrian lines: two stops in Austria (IBNR 81…) */
+const inAustria = computed(
+  () => (trip.value?.stopovers ?? []).filter((s) => s.stop.id.startsWith("81")).length >= 2,
+);
+
 const tripDate = computed(() => {
   const d = trip.value?.date;
   return d ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}` : "";
@@ -194,6 +199,13 @@ function goDay(delta: number) {
           <RouterLink :to="`/trains?q=${encodeURIComponent(trainName)}`" class="btn">{{
             $t("nav.trains")
           }}</RouterLink>
+          <RouterLink
+            v-if="inAustria && !fromTimetable"
+            :to="`/buchfahrplan/${trainSlug(trainName)}`"
+            class="btn"
+            v-tip="$t('bfp.trainTip')"
+            >{{ $t("bfp.title") }}</RouterLink
+          >
         </span>
       </div>
       <p v-if="trip.runningDays" class="muted my-1 text-xs">

@@ -412,8 +412,11 @@ export default {
     liveAt: "realni čas na {n} postajah, zadnja {station} {time}",
   },
   bfp: {
-    comesFrom: "prihaja s proge",
-    goesOn: "nadaljuje po progi",
+    trainTip:
+      "Vožnja vlaka v Avstriji kot vozni red za strojevodjo: kilometri proge, dovoljene hitrosti, časi prevoza, kje je zdaj",
+    noRoute: "Za {train} ni najdene poti po progah VzG.",
+    outside: "Vlak je zunaj prikazanih prog (v tujini).",
+    gap: "… zunaj podatkov (tujina) …",
     title: "Vozni red za strojevodjo",
     follow: "Sledi",
     live: "V živo: napoved",
@@ -422,7 +425,6 @@ export default {
     legend:
       "rdeča črta: vlak zdaj (med postajami ocenjeno iz dovoljenih hitrosti); ležeče: časi prevoza",
     notFound: "{train} ni najden",
-    notOnLine: "{train} na progi {line} ne ustavlja na dveh postajah",
     before: "Vlak še ni dosegel te proge.",
     after: "Vlak je zapustil to progo.",
     stopped: "na postaji",

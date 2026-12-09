@@ -1,18 +1,22 @@
 <script setup lang="ts">
-// Buchfahrplan (driver's timetable) of one train on one VzG line, e.g. /buchfahrplan/RJ-113:
-// the line's km, permitted speeds, bridges and tunnels, stations and main signals, with the
-// train's times — at its stops from HAFAS (realtime forecast with Live on), at the stations it
-// passes from a running-time model (lib/buchfahrplan.ts). A red line marks where the train is
-// now; the page scrolls along with it. ?line= (VzG line, default 222-01 Tauernbahn), ?at=HH:MM
-// (simulated clock, ?x= time-lapse factor) for trying it out when the train isn't running.
-import type { Stopover, Trip } from "@zugx/hafas";
-import type { VzgLine, VzgPoint, VzgStructure } from "@zugx/vzg";
+// Buchfahrplan (driver's timetable) of a train over its whole route in the VzG data, e.g.
+// /buchfahrplan/RJ-113: one continuous strip through all the lines it runs on (routed from its
+// stops, lib/buchfahrplan-route.ts), with each line's km, permitted speeds, bridges and tunnels,
+// stations and main signals, and the train's times — at its stops from HAFAS (realtime forecast
+// with Live on), at the stations it passes from a running-time model (lib/buchfahrplan.ts). A red
+// line marks where the train is now; the page scrolls along with it. ?at=HH:MM (simulated clock,
+// ?x= time-lapse factor) for trying it out when the train isn't running.
+import type { Trip } from "@zugx/hafas";
+import type { VzgLine, VzgStructure } from "@zugx/vzg";
+import type { Routing } from "@zugx/vzg/routing";
 import { useEventListener, useIntervalFn } from "@vueuse/core";
-import { computed, nextTick, onMounted, ref, shallowRef, watch } from "vue";
+import { computed, nextTick, ref, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "../i18n/index.ts";
 import { api } from "../lib/api.ts";
 import { runProfile, runTimes, type RunStop } from "../lib/buchfahrplan.ts";
+import { routeStops } from "../lib/buchfahrplan-route.ts";
+import { buildSheet, legAt, type Sheet, type SheetRow } from "../lib/buchfahrplan-sheet.ts";
 import { delayColor, fmtSignedDelay } from "../lib/delay.ts";
 import { findTrains } from "../lib/find-train.ts";
 import { fromLocalInput, hhmm, ms, viennaDate } from "../lib/format.ts";
@@ -21,14 +25,13 @@ import { useAutoRefresh } from "../lib/refresh.ts";
 import type { TipContent } from "../lib/tip.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { slugToTrain, trainSlug } from "../lib/url.ts";
-import { vzgLine } from "../lib/vzg-data.ts";
+import { vzgFile, vzgLine } from "../lib/vzg-data.ts";
 
 const route = useRoute();
 const router = useRouter();
 const { t, locale } = useI18n();
 
 const name = computed(() => slugToTrain(String(route.params.train)));
-const lineId = computed(() => (typeof route.query.line === "string" ? route.query.line : "222-01"));
 
 // ---- clock: real, or simulated from ?at=HH:MM (today or ?d=) running ?x= times as fast
 const simStart = computed(() => {
@@ -46,11 +49,12 @@ const now = ref(clock());
 useIntervalFn(() => (now.value = clock()), 1000);
 watch(simStart, () => (now.value = clock()));
 
-// ---- data: the line, the train
-const line = shallowRef<VzgLine>();
+// ---- data: the train, the routing data, the lines it runs on
 const trip = shallowRef<Trip>();
+const sheet = shallowRef<Sheet>();
 const error = ref<string>();
 const loading = ref(false);
+let routing: Promise<Routing | undefined> | undefined;
 
 async function loadTrip(background = false) {
   loading.value = true;
@@ -69,145 +73,112 @@ async function loadTrip(background = false) {
     loading.value = false;
   }
 }
-onMounted(async () => {
-  line.value = await vzgLine<VzgLine>(lineId.value);
-  if (!line.value) error.value = t("vzg.noData");
-});
 watch([name, simStart], () => loadTrip(), { immediate: true });
-watch(lineId, async (id) => (line.value = await vzgLine<VzgLine>(id)));
 useAutoRefresh(() => {
   if (trip.value && liveMode.value) void loadTrip(true);
 }, 30_000);
 
+/** the stops it calls at (not cancelled), by index in the stop list */
+const calls = computed(() =>
+  (trip.value?.stopovers ?? []).flatMap((s, i) => (s.cancelled ? [] : [{ s, i }])),
+);
+// the route over the lines: only when the stops change (not on every realtime refresh)
+const stopKey = computed(() => calls.value.map((c) => c.s.stop.id).join());
+watch(stopKey, async () => {
+  const cs = calls.value;
+  if (!cs.length) return;
+  routing ??= vzgFile<Routing>("routing", "at");
+  const r = await routing;
+  if (!r) return;
+  const chains = routeStops(
+    r.lines,
+    cs.map(({ s }) => ({
+      id: s.stop.id,
+      ...(s.stop.lat !== undefined ? { lat: s.stop.lat, lon: s.stop.lon! } : {}),
+    })),
+  );
+  // chain stop indices → the train's stop list
+  for (const c of chains) for (const st of c.stops) st.i = cs[st.i]!.i;
+  const ids = [...new Set(chains.flatMap((c) => c.legs.map((l) => l.line)))];
+  const lines = new Map<string, VzgLine>();
+  await Promise.all(
+    ids.map(async (id) => {
+      const l = await vzgLine<VzgLine>(id);
+      if (l) lines.set(id, l);
+    }),
+  );
+  sheet.value = buildSheet(
+    chains,
+    lines,
+    (trip.value?.stopovers ?? []).map((s) => s.stop.name),
+  );
+});
+
 usePageTitle(() => [t("bfp.title"), name.value]);
 
-// ---- the train's stops on the line: by UIC number (= HAFAS id), else within 400 m
-const allStations = computed(() => (line.value ? stationsOf(line.value) : []));
-const stationsOf = (l: VzgLine) =>
-  l.tracks.flatMap((tr) =>
-    tr.points.filter((p) => (p.kind === "station" || p.kind === "halt") && p.km >= tr.kmFrom - 1),
-  );
-const pointOf = (s: Stopover) => stopPoint(allStations.value, s);
-function stopPoint(points: VzgPoint[], s: Stopover): VzgPoint | undefined {
-  const byId = points.find((p) => p.uic === s.stop.id);
-  if (byId) return byId;
-  if (s.stop.lat === undefined || s.stop.lon === undefined) return undefined;
-  let best: { p: VzgPoint; d: number } | undefined;
-  for (const p of points) {
-    if (!p.pos) continue;
-    const dy = (p.pos[0] - s.stop.lat) * 111.2;
-    const dx = (p.pos[1] - s.stop.lon) * 111.2 * Math.cos((s.stop.lat * Math.PI) / 180);
-    const d = Math.hypot(dx, dy);
-    if (d < 0.4 && (!best || d < best.d)) best = { p, d };
-  }
-  return best?.p;
-}
-const onLine = computed(() =>
-  (trip.value?.stopovers ?? []).flatMap((s) => {
-    const p = pointOf(s);
-    return p && !s.cancelled ? [{ s, label: p.label!, km: p.km }] : [];
-  }),
-);
-const increasing = computed(() => {
-  const o = onLine.value;
-  return o.length < 2 || o.at(-1)!.km >= o[0]!.km;
-});
-/** the track in the direction of travel (Regelgleis: 1 towards increasing km, 2 towards decreasing) */
-const track = computed(() => {
-  const ts = line.value?.tracks ?? [];
-  return ts.find((x) => x.track === (increasing.value ? "1" : "2")) ?? ts[0];
-});
-/** the train's stops on this track, km on it (by name: the km differ slightly between tracks) */
-const stops = computed(() => {
-  const tr = track.value;
-  if (!tr) return [];
-  return onLine.value.map((o) => {
-    const p = tr.points.find(
-      (q) => (q.kind === "station" || q.kind === "halt") && q.label === o.label,
-    );
-    return { ...o, km: p?.km ?? o.km };
-  });
-});
-const domain = computed(() => {
-  const st = stops.value;
-  if (st.length < 2) return undefined;
-  return { from: st[0]!.km, to: st.at(-1)!.km };
-});
-
-// ---- where the train comes from and goes on: the line at a junction (the line's connections,
-// from the train's first/last stop here outwards) that has the train's previous/next stop
-type Neighbour = { id: string; text: string; station: string };
-const neighbours = shallowRef<{ prev?: Neighbour; next?: Neighbour }>({});
-async function neighbour(dir: 1 | -1): Promise<Neighbour | undefined> {
-  const l = line.value;
-  const all = trip.value?.stopovers ?? [];
-  const on = onLine.value;
-  if (!l || on.length < 2) return undefined;
-  const edge = dir > 0 ? on.at(-1)! : on[0]!;
-  const other = all[all.indexOf(edge.s) + dir];
-  if (!other) return undefined;
-  // km direction away from the train's run on this line
-  const out = dir > 0 === increasing.value ? 1 : -1;
-  const junctions = (l.connections ?? [])
-    .filter((c) => out * (c.km - edge.km) >= -0.5)
-    .sort((a, b) => out * (a.km - b.km));
-  for (const c of junctions)
-    for (const o of c.lines) {
-      const ol = o.id === l.id ? undefined : await vzgLine<VzgLine>(o.id);
-      if (ol && stopPoint(stationsOf(ol), other))
-        return { id: o.id, text: [o.ref, o.name].filter(Boolean).join(" "), station: c.station };
-    }
-  return undefined;
-}
-watch(
-  () => [line.value?.id, onLine.value.map((o) => o.s.stop.id).join()],
-  async () => {
-    const [prev, next] = await Promise.all([neighbour(-1), neighbour(1)]);
-    neighbours.value = { ...(prev ? { prev } : {}), ...(next ? { next } : {}) };
-  },
-);
-const lineLink = (id: string) => ({ path: route.path, query: { ...route.query, line: id } });
-
-// ---- times: plan, and (Live) the forecast; along the line from the running-time model
+// ---- times: plan and (Live) forecast, per chain: running-time model stretched to the stops
 const VMAX: Record<string, number> = { rjx: 230, rj: 230, ice: 230, nj: 200, ec: 200, ic: 200 };
 const vmax = computed(() => VMAX[trip.value?.line.category.toLowerCase() ?? ""] ?? 160);
-const profile = computed(() => {
-  const d = domain.value;
-  const tr = track.value;
-  if (!d || !tr) return undefined;
-  return runProfile(
-    tr.speeds,
-    d.from,
-    d.to,
-    stops.value.map((s) => s.km),
-    vmax.value,
+const profiles = computed(() => {
+  const sh = sheet.value;
+  if (!sh) return [];
+  return sh.chains.map((c) =>
+    c.stops.length > 1
+      ? runProfile(
+          sh.speeds,
+          c.s0,
+          c.s1,
+          c.stops.map((x) => x.s),
+          vmax.value,
+        )
+      : undefined,
   );
 });
-function runStops(actual: boolean): RunStop[] {
-  return stops.value.map(({ s, km }, i, all) => {
-    const arr = i > 0 ? ms(actual ? (s.arr?.actual ?? s.arr?.planned) : s.arr?.planned) : NaN;
+function runStops(stops: { i: number; s: number }[], actual: boolean): RunStop[] {
+  const sts = trip.value?.stopovers ?? [];
+  return stops.map(({ i, s }, k) => {
+    const st = sts[i]!;
+    const arr = k > 0 ? ms(actual ? (st.arr?.actual ?? st.arr?.planned) : st.arr?.planned) : NaN;
     const dep =
-      i < all.length - 1 ? ms(actual ? (s.dep?.actual ?? s.dep?.planned) : s.dep?.planned) : NaN;
+      k < stops.length - 1
+        ? ms(actual ? (st.dep?.actual ?? st.dep?.planned) : st.dep?.planned)
+        : NaN;
     return {
-      km,
+      km: s,
       ...(Number.isFinite(arr) ? { arr } : {}),
       ...(Number.isFinite(dep) ? { dep } : {}),
     };
   });
 }
-const planned = computed(() =>
-  profile.value ? runTimes(profile.value, runStops(false)) : undefined,
-);
-const forecast = computed(() =>
-  profile.value && liveMode.value ? runTimes(profile.value, runStops(true)) : undefined,
-);
+function timesOf(actual: boolean) {
+  const sh = sheet.value;
+  if (!sh || !trip.value) return [];
+  return sh.chains.flatMap((c, k) => {
+    const p = profiles.value[k];
+    return p ? [{ c, r: runTimes(p, runStops(c.stops, actual)) }] : [];
+  });
+}
+const planned = computed(() => timesOf(false));
+const forecast = computed(() => (liveMode.value ? timesOf(true) : []));
+const timeAt = (ts: typeof planned.value, s: number) => {
+  const c = ts.find((x) => s >= x.c.s0 - 1e-6 && s <= x.c.s1 + 1e-6);
+  return c?.r.timeAt(s);
+};
 /** the train now: on the forecast (Live) or the plan */
-const position = computed(() => (forecast.value ?? planned.value)?.at(now.value));
+const position = computed(() => {
+  for (const x of liveMode.value ? forecast.value : planned.value) {
+    const p = x.r.at(now.value);
+    if (p) return { ...p, s: p.km };
+  }
+  return undefined;
+});
 const status = computed(() => {
-  const st = stops.value;
-  if (!st.length || position.value) return undefined;
-  const r = runStops(liveMode.value);
-  return now.value < (r[0]?.dep ?? 0) ? "before" : "after";
+  const sh = sheet.value;
+  if (!sh?.chains.length || position.value) return undefined;
+  const all = sh.chains.flatMap((c) => runStops(c.stops, liveMode.value));
+  if (now.value < (all[0]?.dep ?? 0)) return "before";
+  if (now.value > (all.at(-1)?.arr ?? Infinity)) return "after";
+  return "outside";
 });
 
 // ---- layout
@@ -226,40 +197,30 @@ const COL = {
   dep: 624,
   fc: 700,
 };
-const ZOOMS = [40, 100];
-const z = computed(() => (Number(route.query.z) === 100 ? 100 : 40));
-const lo = computed(() => Math.min(domain.value?.from ?? 0, domain.value?.to ?? 0));
-const hi = computed(() => Math.max(domain.value?.from ?? 0, domain.value?.to ?? 0));
-const H = computed(() => TOP + BOTTOM + (hi.value - lo.value) * z.value);
-const y = (km: number) => TOP + (increasing.value ? km - lo.value : hi.value - km) * z.value;
+const ZOOMS = [25, 40, 100];
+const z = computed(() => (ZOOMS.includes(Number(route.query.z)) ? Number(route.query.z) : 40));
+const H = computed(() => TOP + BOTTOM + (sheet.value?.length ?? 0) * z.value);
+const y = (s: number) => TOP + s * z.value;
 
 const kmText = (km: number, d = 1) =>
   (Math.round(km * 10 ** d) === 0 ? 0 : km).toLocaleString(locale.value, {
     minimumFractionDigits: d,
     maximumFractionDigits: d,
   });
-const kmTicks = computed(() => {
-  const out: number[] = [];
-  for (let k = Math.ceil(lo.value); k <= hi.value; k++) out.push(k);
-  return out;
+/** whole km labelled where there is room */
+const ticks = computed(() => {
+  const every = z.value >= 40 ? 1 : 2;
+  return (sheet.value?.ticks ?? []).map((k) => ({ ...k, label: k.km % every === 0 }));
 });
 
-// speeds in the direction of travel, clipped to the train's run
-/** speed axis up to the line's top speed on the run (not the train's) */
+// permitted speed in the direction of travel
+const sections = computed(() => (sheet.value?.speeds ?? []).map(([a, b, v]) => ({ a, b, v })));
+/** speed axis up to the top speed on the route (not the train's) */
 const vScale = computed(() => {
   const top = Math.max(0, ...sections.value.map((s) => s.v ?? 0));
   return Math.max(100, Math.ceil(Math.min(top, vmax.value) / 20) * 20);
 });
 const vx = (v: number) => COL.v0 + (Math.min(v, vScale.value) / vScale.value) * (COL.v1 - COL.v0);
-const sections = computed(() =>
-  (track.value?.speeds ?? [])
-    .filter((s) => s[1] >= lo.value && s[0] <= hi.value)
-    .map(([a, b, up, down]) => ({
-      a: Math.max(a, lo.value),
-      b: Math.min(b, hi.value),
-      v: increasing.value ? up : down,
-    })),
-);
 const speedPath = computed(() => {
   let d = "";
   let lastB = Number.NaN;
@@ -273,93 +234,65 @@ const speedPath = computed(() => {
   }
   return d;
 });
-/** new permitted speed where it changes (direction of travel), the Buchfahrplan's column 2 */
+/** new permitted speed where it changes, the Buchfahrplan's column 2 */
 const changes = computed(() => {
-  const secs = increasing.value ? sections.value : [...sections.value].reverse();
-  const out: { km: number; v: number }[] = [];
+  const out: { s: number; v: number }[] = [];
   let prev: number | null | undefined;
-  for (const s of secs) {
-    if (s.v !== prev && s.v !== null) out.push({ km: increasing.value ? s.a : s.b, v: s.v });
-    prev = s.v;
+  for (const x of sections.value) {
+    if (x.v !== prev && x.v !== null) out.push({ s: x.a, v: x.v });
+    prev = x.v;
   }
   // close together (a short slow stretch): the later one, what the driver must keep to
-  return out.filter((c, i) => !out[i + 1] || Math.abs(y(out[i + 1]!.km) - y(c.km)) >= 11);
+  return out.filter((c, i) => !out[i + 1] || Math.abs(y(out[i + 1]!.s) - y(c.s)) >= 11);
 });
 
-const structures = computed(() =>
-  (track.value?.structures ?? []).filter((s) => s.kmTo >= lo.value && s.kmFrom <= hi.value),
-);
 const structTip = (s: VzgStructure): TipContent => ({
   title: s.name ?? t(s.kind === "bridge" ? "vzg.bandBridge" : "vzg.bandTunnel"),
   lines: [`${s.length} m`, `km ${kmText(s.kmFrom, 3)} – ${kmText(s.kmTo, 3)}`],
 });
 
-/** rows: stations and halts (stop or pass), main signals for the direction of travel */
-type Row = {
-  km: number;
-  label: string;
-  kind: "station" | "halt" | "signal";
-  stop?: Stopover;
-};
-const rows = computed<Row[]>(() => {
-  const tr = track.value;
-  if (!tr) return [];
-  const stopAt = new Map(stops.value.map((s) => [s.label, s.s]));
-  const out: Row[] = [];
-  const seen = new Set<string>();
-  for (const p of tr.points) {
-    if (p.km < lo.value - 0.05 || p.km > hi.value + 0.05 || !p.label) continue;
-    if (p.kind === "station" || p.kind === "halt") {
-      if (seen.has(p.label)) continue;
-      seen.add(p.label);
-      const s = stopAt.get(p.label);
-      out.push({ km: p.km, label: p.label, kind: p.kind, ...(s ? { stop: s } : {}) });
-    } else if (
-      p.kind === "signal" &&
-      /(^|,)main/.test(p.signal ?? "") &&
-      (p.dir === undefined || p.dir === (increasing.value ? 1 : -1))
-    )
-      out.push({ km: p.km, label: p.label, kind: "signal" });
-  }
-  return out;
-});
 /** signals only where they don't crowd the stations */
 const shown = computed(() => {
+  const rows = sheet.value?.rows ?? [];
   const taken: number[] = [];
-  const keep = new Set<Row>();
+  const keep = new Set<SheetRow>();
   for (const r of [
-    ...rows.value.filter((r) => r.kind !== "signal"),
-    ...rows.value.filter((r) => r.kind === "signal"),
+    ...rows.filter((r) => r.kind !== "signal"),
+    ...rows.filter((r) => r.kind === "signal"),
   ]) {
-    const yy = y(r.km);
+    const yy = y(r.s);
     if (r.kind === "signal" && taken.some((v) => Math.abs(v - yy) < 12)) continue;
     taken.push(yy);
     keep.add(r);
   }
-  return rows.value.filter((r) => keep.has(r));
+  return rows.filter((r) => keep.has(r));
 });
+const stopOf = (r: SheetRow) => (r.stop === undefined ? undefined : trip.value?.stopovers[r.stop]);
 
 /** "14:23" at a stop; passing times with tenths of a minute ("14:31.4"), as in the Buchfahrplan */
-const clockText = (t: number) =>
-  Temporal.Instant.fromEpochMilliseconds(t)
-    .toZonedDateTimeISO("Europe/Vienna")
-    .toPlainTime()
-    .toString()
-    .slice(0, 5);
+const zoned = (t: number) =>
+  Temporal.Instant.fromEpochMilliseconds(t).toZonedDateTimeISO("Europe/Vienna");
+const two = (n: number) => String(n).padStart(2, "0");
 function passText(t: number) {
-  const z = Temporal.Instant.fromEpochMilliseconds(Math.round(t / 6000) * 6000).toZonedDateTimeISO(
-    "Europe/Vienna",
-  );
-  return `${String(z.hour).padStart(2, "0")}:${String(z.minute).padStart(2, "0")}.${Math.floor(z.second / 6)}`;
+  const x = zoned(Math.round(t / 6000) * 6000);
+  return `${two(x.hour)}:${two(x.minute)}.${Math.floor(x.second / 6)}`;
 }
 const delayMin = (planned?: string, actual?: string) =>
   planned && actual ? Math.round((ms(actual) - ms(planned)) / 60_000) : undefined;
 
 const nowText = computed(() => {
   const p = position.value;
-  if (!p) return "";
-  return `${clockText(now.value)}:${String(new Date(now.value).getSeconds()).padStart(2, "0")} · km ${kmText(p.km)} · ${p.stopped ? t("bfp.stopped") : `${Math.round(p.v)} km/h`}`;
+  const sh = sheet.value;
+  if (!p || !sh) return "";
+  const x = zoned(now.value);
+  const at = legAt(sh, p.s);
+  const where = at ? `${at.leg.line.ref ?? ""} km ${kmText(at.km)}`.trim() : "";
+  return `${two(x.hour)}:${two(x.minute)}:${two(x.second)} · ${where} · ${p.stopped ? t("bfp.stopped") : `${Math.round(p.v)} km/h`}`;
 });
+const lineText = (l: VzgLine) => {
+  const n = l.ref && l.name?.startsWith(l.ref) ? l.name.slice(l.ref.length).trim() : l.name;
+  return [l.ref, n].filter(Boolean).join(" ");
+};
 
 // ---- follow the train: keep the red line a quarter down the window; scrolling by hand stops it
 const chart = ref<SVGSVGElement>();
@@ -368,12 +301,12 @@ function scrollToTrain() {
   const p = position.value;
   const el = chart.value;
   if (!el) return;
-  const target = p ? y(p.km) : status.value === "after" ? H.value : 0;
+  const target = p ? y(p.s) : status.value === "after" ? H.value : 0;
   const top = el.getBoundingClientRect().top + scrollY + target - innerHeight / 4;
   scrollTo({ top: Math.max(0, top), behavior: "smooth" });
 }
 watch(
-  [() => position.value?.km, chart],
+  [() => position.value?.s, chart],
   async () => {
     if (!follow.value) return;
     await nextTick();
@@ -398,6 +331,13 @@ function setQuery(patch: Record<string, string | undefined>) {
     if (typeof v === "string") q[k] = v;
   void router.replace({ query: q });
 }
+function openLine(to: string, e: MouseEvent) {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+  e.preventDefault();
+  void router.push(to);
+}
+const vzgHref = (l: { line: VzgLine; track: { track: string }; from: number; dir: number }) =>
+  `/vzg/${l.line.id}?km=${Math.round(l.from * 10) / 10}${l.track.track !== l.line.tracks[0]?.track ? `&t=${l.track.track}` : ""}${(l.track.track === "2") === l.dir > 0 ? "&rev=1" : ""}`;
 </script>
 
 <template>
@@ -426,11 +366,14 @@ function setQuery(patch: Record<string, string | undefined>) {
       </span>
     </div>
     <p class="muted my-1 text-xs">
-      <template v-if="line">
-        <RouterLink :to="`/vzg/${line.id}`"
-          ><span class="mono">{{ line.ref }}</span> {{ line.name }}</RouterLink
+      <template v-if="sheet?.legs.length">
+        <template v-for="(l, i) in sheet.legs" :key="i"
+          >{{ i ? " → " : ""
+          }}<RouterLink :to="vzgHref(l)"
+            ><span class="mono">{{ l.line.ref ?? l.line.id }}</span></RouterLink
+          ></template
         >
-        · {{ $t("vzg.track") }} {{ track?.track }} ·
+        ·
       </template>
       {{ liveMode ? $t("bfp.live") : $t("bfp.plan") }}
       <template v-if="simStart">
@@ -442,20 +385,17 @@ function setQuery(patch: Record<string, string | undefined>) {
       · {{ $t("bfp.legend") }}
     </p>
     <p v-if="error" class="text-[var(--bad)]">{{ error }}</p>
-    <p v-else-if="loading && !trip" class="muted">{{ $t("common.loading") }}</p>
-    <p v-else-if="trip && line && !domain" class="muted">
-      {{ $t("bfp.notOnLine", { train: name, line: line.name ?? line.id }) }}
+    <p v-else-if="(loading && !trip) || (trip && !sheet)" class="muted">
+      {{ $t("common.loading") }}
     </p>
-    <p v-if="status && domain" class="muted text-sm">
-      {{ status === "before" ? $t("bfp.before") : $t("bfp.after") }}
+    <p v-else-if="sheet && !sheet.legs.length" class="muted">
+      {{ $t("bfp.noRoute", { train: name }) }}
+    </p>
+    <p v-if="status && sheet?.legs.length" class="muted text-sm">
+      {{ $t(`bfp.${status}`) }}
     </p>
 
-    <p v-if="neighbours.prev" class="my-1 text-sm">
-      ↑ {{ $t("bfp.comesFrom") }}
-      <RouterLink :to="lineLink(neighbours.prev.id)">{{ neighbours.prev.text }}</RouterLink>
-      ({{ neighbours.prev.station }})
-    </p>
-    <div v-if="domain && track" class="overflow-x-auto">
+    <div v-if="sheet?.legs.length" class="overflow-x-auto">
       <svg
         ref="chart"
         :viewBox="`0 0 ${W} ${H}`"
@@ -471,7 +411,9 @@ function setQuery(patch: Record<string, string | undefined>) {
           <text :x="COL.name" y="14">{{ $t("vzg.stations") }}</text>
           <text :x="COL.arr" y="14" text-anchor="end">{{ $t("bfp.arr") }}</text>
           <text :x="COL.dep" y="14" text-anchor="end">{{ $t("bfp.dep") }}</text>
-          <text v-if="liveMode" :x="COL.fc" y="14" text-anchor="end">{{ $t("bfp.forecast") }}</text>
+          <text v-if="liveMode" :x="COL.fc" y="14" text-anchor="end">
+            {{ $t("bfp.forecast") }}
+          </text>
           <text
             v-for="v in [0, vScale / 2, vScale]"
             :key="v"
@@ -484,11 +426,26 @@ function setQuery(patch: Record<string, string | undefined>) {
           </text>
         </g>
         <line :x1="0" :x2="W" :y1="TOP - 6" :y2="TOP - 6" class="rule" />
-        <!-- km axis -->
+        <!-- the lines: a band where each begins, linking to its VzG chart -->
+        <g font-size="10">
+          <a
+            v-for="(l, i) in sheet.legs"
+            :key="`l${i}`"
+            :href="vzgHref(l)"
+            class="leg"
+            @click="openLine(vzgHref(l), $event)"
+          >
+            <line :x1="0" :x2="W" :y1="y(l.s0)" :y2="y(l.s0)" class="leg-line" />
+            <text :x="W - 4" :y="y(l.s0) + 11" text-anchor="end">
+              {{ lineText(l.line) }} · {{ $t("vzg.track") }} {{ l.track.track }}
+            </text>
+          </a>
+        </g>
+        <!-- km axis (each line's own km) -->
         <g font-size="10" class="mono">
-          <template v-for="k in kmTicks" :key="k">
-            <line :x1="COL.km + 4" :x2="COL.km + 10" :y1="y(k)" :y2="y(k)" class="tick" />
-            <text :x="COL.km" :y="y(k) + 3.5" text-anchor="end">{{ k }}</text>
+          <template v-for="k in ticks" :key="`k${k.s}`">
+            <line :x1="COL.km + 4" :x2="COL.km + 10" :y1="y(k.s)" :y2="y(k.s)" class="tick" />
+            <text v-if="k.label" :x="COL.km" :y="y(k.s) + 3.5" text-anchor="end">{{ k.km }}</text>
           </template>
         </g>
         <!-- permitted speed: diagram and the new speed where it changes -->
@@ -497,9 +454,9 @@ function setQuery(patch: Record<string, string | undefined>) {
         <g font-size="10" class="mono">
           <text
             v-for="c in changes"
-            :key="`c${c.km}`"
+            :key="`c${c.s}`"
             :x="COL.vnum"
-            :y="y(c.km) + 3.5"
+            :y="y(c.s) + 3.5"
             text-anchor="end"
             class="vnum"
           >
@@ -508,7 +465,7 @@ function setQuery(patch: Record<string, string | undefined>) {
         </g>
         <!-- bridges and tunnels -->
         <g
-          v-for="(s, i) in structures"
+          v-for="(s, i) in sheet.structures"
           :key="`s${i}`"
           v-tip="structTip(s)"
           class="hit"
@@ -516,121 +473,131 @@ function setQuery(patch: Record<string, string | undefined>) {
         >
           <rect
             :x="COL.st - 3"
-            :y="Math.min(y(s.kmFrom), y(s.kmTo)) - 2"
+            :y="y(s.a) - 2"
             width="12"
-            :height="Math.abs(y(s.kmTo) - y(s.kmFrom)) + 4"
+            :height="y(s.b) - y(s.a) + 4"
             fill="transparent"
           />
           <rect
             v-if="s.kind === 'tunnel'"
             :x="COL.st"
-            :y="Math.min(y(s.kmFrom), y(s.kmTo))"
+            :y="y(s.a)"
             width="6"
-            :height="Math.max(1.5, Math.abs(y(s.kmTo) - y(s.kmFrom)))"
+            :height="Math.max(1.5, y(s.b) - y(s.a))"
           />
           <path
             v-else
-            :d="`M${COL.st},${Math.min(y(s.kmFrom), y(s.kmTo))}v${Math.max(1.5, Math.abs(y(s.kmTo) - y(s.kmFrom)))}M${COL.st + 6},${Math.min(y(s.kmFrom), y(s.kmTo))}v${Math.max(1.5, Math.abs(y(s.kmTo) - y(s.kmFrom)))}`"
+            :d="`M${COL.st},${y(s.a)}v${Math.max(1.5, y(s.b) - y(s.a))}M${COL.st + 6},${y(s.a)}v${Math.max(1.5, y(s.b) - y(s.a))}`"
           />
         </g>
         <!-- stations, halts, main signals; times -->
         <g font-size="11">
-          <g v-for="r in shown" :key="`${r.kind}${r.km}${r.label}`">
+          <g v-for="r in shown" :key="`${r.kind}${r.s}${r.label}`">
             <line
               v-if="r.kind !== 'signal'"
               :x1="COL.sym"
               :x2="W"
-              :y1="y(r.km)"
-              :y2="y(r.km)"
+              :y1="y(r.s)"
+              :y2="y(r.s)"
               class="row-line"
-              :class="r.stop && 'row-stop'"
+              :class="r.stop !== undefined && 'row-stop'"
             />
             <rect
               v-if="r.kind === 'station'"
               :x="COL.sym - 4"
-              :y="y(r.km) - 4"
+              :y="y(r.s) - 4"
               width="8"
               height="8"
               class="station"
             />
-            <circle
-              v-else-if="r.kind === 'halt'"
-              :cx="COL.sym"
-              :cy="y(r.km)"
-              r="3.5"
-              class="halt"
-            />
-            <path v-else :d="`M${COL.sym - 6},${y(r.km)}h6`" class="signal" />
+            <circle v-else-if="r.kind === 'halt'" :cx="COL.sym" :cy="y(r.s)" r="3.5" class="halt" />
+            <path v-else :d="`M${COL.sym - 6},${y(r.s)}h6`" class="signal" />
             <text
               :x="COL.name"
-              :y="y(r.km) - 2"
-              :class="r.kind === 'signal' ? 'sig mono' : r.stop ? 'name stop' : 'name'"
+              :y="y(r.s) - 2"
+              :class="
+                r.kind === 'signal' ? 'sig mono' : r.stop !== undefined ? 'name stop' : 'name'
+              "
             >
               {{ r.label }}
             </text>
-            <!-- stop: arrival, departure, forecast; passing: modelled time (plan) -->
-            <template v-if="r.stop">
-              <text :x="COL.arr" :y="y(r.km) - 2" text-anchor="end" class="mono">
-                {{ hhmm(r.stop.arr?.planned) }}
+            <!-- stop: arrival, departure, forecast; passing: modelled time -->
+            <template v-if="stopOf(r)">
+              <text :x="COL.arr" :y="y(r.s) - 2" text-anchor="end" class="mono">
+                {{ hhmm(stopOf(r)!.arr?.planned) }}
               </text>
-              <text :x="COL.dep" :y="y(r.km) - 2" text-anchor="end" class="mono strong">
-                {{ hhmm(r.stop.dep?.planned) }}
+              <text :x="COL.dep" :y="y(r.s) - 2" text-anchor="end" class="mono strong">
+                {{ hhmm(stopOf(r)!.dep?.planned) }}
               </text>
               <text
-                v-if="liveMode && (r.stop.dep?.actual ?? r.stop.arr?.actual)"
+                v-if="liveMode && (stopOf(r)!.dep?.actual ?? stopOf(r)!.arr?.actual)"
                 :x="COL.fc"
-                :y="y(r.km) - 2"
+                :y="y(r.s) - 2"
                 text-anchor="end"
                 class="mono"
                 :fill="
                   delayColor(
                     delayMin(
-                      r.stop.dep?.planned ?? r.stop.arr?.planned,
-                      r.stop.dep?.actual ?? r.stop.arr?.actual,
+                      stopOf(r)!.dep?.planned ?? stopOf(r)!.arr?.planned,
+                      stopOf(r)!.dep?.actual ?? stopOf(r)!.arr?.actual,
                     ),
                   )
                 "
               >
-                {{ hhmm(r.stop.dep?.actual ?? r.stop.arr?.actual) }}
+                {{ hhmm(stopOf(r)!.dep?.actual ?? stopOf(r)!.arr?.actual) }}
                 {{
                   fmtSignedDelay(
                     delayMin(
-                      r.stop.dep?.planned ?? r.stop.arr?.planned,
-                      r.stop.dep?.actual ?? r.stop.arr?.actual,
+                      stopOf(r)!.dep?.planned ?? stopOf(r)!.arr?.planned,
+                      stopOf(r)!.dep?.actual ?? stopOf(r)!.arr?.actual,
                     ) ?? 0,
                   )
                 }}
               </text>
             </template>
-            <template v-else-if="r.kind !== 'signal' && planned?.timeAt(r.km) !== undefined">
-              <text :x="COL.dep" :y="y(r.km) - 2" text-anchor="end" class="mono pass">
-                {{ passText(planned.timeAt(r.km)!) }}
+            <template v-else-if="r.kind !== 'signal' && timeAt(planned, r.s) !== undefined">
+              <text :x="COL.dep" :y="y(r.s) - 2" text-anchor="end" class="mono pass">
+                {{ passText(timeAt(planned, r.s)!) }}
               </text>
               <text
-                v-if="forecast?.timeAt(r.km) !== undefined"
+                v-if="timeAt(forecast, r.s) !== undefined"
                 :x="COL.fc"
-                :y="y(r.km) - 2"
+                :y="y(r.s) - 2"
                 text-anchor="end"
                 class="mono pass"
               >
-                {{ passText(forecast.timeAt(r.km)!) }}
+                {{ passText(timeAt(forecast, r.s)!) }}
               </text>
             </template>
           </g>
         </g>
+        <!-- where the route leaves the data (abroad): a break -->
+        <g font-size="10">
+          <template v-for="(c, i) in sheet.chains.slice(1)" :key="`g${i}`">
+            <rect
+              :x="0"
+              :y="y(sheet.chains[i]!.s1)"
+              :width="W"
+              :height="y(c.s0) - y(sheet.chains[i]!.s1)"
+              class="gap"
+            />
+            <text
+              :x="W / 2"
+              :y="(y(sheet.chains[i]!.s1) + y(c.s0)) / 2 + 3.5"
+              text-anchor="middle"
+              class="muted-text"
+            >
+              {{ $t("bfp.gap") }}
+            </text>
+          </template>
+        </g>
         <!-- where the train is now: the run behind it greyed, a red line -->
         <template v-if="position">
-          <rect
-            :x="0"
-            :y="increasing ? TOP - 6 : y(position.km)"
-            :width="W"
-            :height="increasing ? y(position.km) - TOP + 6 : H - BOTTOM - y(position.km)"
-            class="past"
-          />
-          <line :x1="0" :x2="W" :y1="y(position.km)" :y2="y(position.km)" class="now" />
+          <rect :x="0" :y="TOP - 6" :width="W" :height="y(position.s) - TOP + 6" class="past" />
+          <line :x1="0" :x2="W" :y1="y(position.s)" :y2="y(position.s)" class="now" />
           <text
             :x="W - 4"
-            :y="y(position.km) + 13"
+            :y="y(position.s) + 13"
             text-anchor="end"
             font-size="11"
             class="now-text mono"
@@ -640,11 +607,6 @@ function setQuery(patch: Record<string, string | undefined>) {
         </template>
       </svg>
     </div>
-    <p v-if="neighbours.next" class="my-2 text-sm">
-      ↓ {{ $t("bfp.goesOn") }}
-      <RouterLink :to="lineLink(neighbours.next.id)">{{ neighbours.next.text }}</RouterLink>
-      ({{ neighbours.next.station }})
-    </p>
   </section>
 </template>
 
@@ -720,6 +682,23 @@ function setQuery(patch: Record<string, string | undefined>) {
 .bfp .past {
   fill: var(--bg);
   fill-opacity: 0.55;
+}
+.bfp .leg-line {
+  stroke: var(--link);
+  stroke-width: 1;
+}
+.bfp .leg text {
+  fill: var(--link);
+}
+.bfp .leg:hover text {
+  text-decoration: underline;
+}
+.bfp .gap {
+  fill: var(--line);
+  fill-opacity: 0.4;
+}
+.bfp .muted-text {
+  fill: var(--muted);
 }
 .bfp .now {
   stroke: var(--bad);

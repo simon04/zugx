@@ -409,8 +409,11 @@ export default {
     liveAt: "realtime at {n} stations, last {station} {time}",
   },
   bfp: {
-    comesFrom: "comes from",
-    goesOn: "continues on",
+    trainTip:
+      "The train's run in Austria as a driver's timetable: line km, permitted speeds, passing times, where it is now",
+    noRoute: "No route over the VzG lines found for {train}.",
+    outside: "The train is outside the lines shown (abroad).",
+    gap: "… outside the data (abroad) …",
     title: "Driver's timetable",
     follow: "Follow",
     live: "Live: realtime forecast",
@@ -419,7 +422,6 @@ export default {
     legend:
       "red line: the train now (between stops estimated from permitted speeds); italic: passing times",
     notFound: "{train} not found",
-    notOnLine: "{train} doesn't stop on {line} at two stations",
     before: "The train hasn't reached this line yet.",
     after: "The train has left this line.",
     stopped: "at the stop",

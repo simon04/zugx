@@ -415,8 +415,11 @@ export default {
     liveAt: "Echtzeit an {n} Bahnhöfen, zuletzt {station} {time}",
   },
   bfp: {
-    comesFrom: "kommt von",
-    goesOn: "weiter auf",
+    trainTip:
+      "Der Lauf des Zuges in Österreich als Buchfahrplan: Streckenkilometer, zulässige Geschwindigkeiten, Durchfahrzeiten, wo er gerade ist",
+    noRoute: "Kein Weg über die VzG-Strecken für {train} gefunden.",
+    outside: "Der Zug ist außerhalb der gezeigten Strecken (Ausland).",
+    gap: "… außerhalb der Daten (Ausland) …",
     title: "Buchfahrplan",
     follow: "Mitfahren",
     live: "Live: Prognose",
@@ -425,7 +428,6 @@ export default {
     legend:
       "rote Linie: der Zug jetzt (zwischen den Halten aus den zulässigen Geschwindigkeiten geschätzt); kursiv: Durchfahrzeiten",
     notFound: "{train} nicht gefunden",
-    notOnLine: "{train} hält auf {line} nicht an zwei Bahnhöfen",
     before: "Der Zug hat diese Strecke noch nicht erreicht.",
     after: "Der Zug hat diese Strecke verlassen.",
     stopped: "am Halt",

@@ -415,8 +415,11 @@ export default {
     liveAt: "tempo reale in {n} stazioni, ultima {station} {time}",
   },
   bfp: {
-    comesFrom: "proviene da",
-    goesOn: "prosegue su",
+    trainTip:
+      "La corsa del treno in Austria come fascicolo orario: km di linea, velocità ammesse, orari di transito, dove si trova ora",
+    noRoute: "Nessun percorso sulle linee VzG trovato per {train}.",
+    outside: "Il treno è fuori dalle linee mostrate (all'estero).",
+    gap: "… fuori dai dati (estero) …",
     title: "Fascicolo orario",
     follow: "Segui",
     live: "Live: previsione",
@@ -425,7 +428,6 @@ export default {
     legend:
       "linea rossa: il treno ora (tra le fermate stimato dalle velocità ammesse); corsivo: orari di transito",
     notFound: "{train} non trovato",
-    notOnLine: "{train} non ferma in due stazioni di {line}",
     before: "Il treno non ha ancora raggiunto questa linea.",
     after: "Il treno ha lasciato questa linea.",
     stopped: "in fermata",

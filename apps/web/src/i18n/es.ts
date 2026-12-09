@@ -414,8 +414,11 @@ export default {
     liveAt: "tiempo real en {n} estaciones, última {station} {time}",
   },
   bfp: {
-    comesFrom: "viene de",
-    goesOn: "continúa por",
+    trainTip:
+      "El recorrido del tren en Austria como libro horario: PK de la línea, velocidades permitidas, horas de paso, dónde está ahora",
+    noRoute: "No se encontró recorrido por las líneas VzG para {train}.",
+    outside: "El tren está fuera de las líneas mostradas (en el extranjero).",
+    gap: "… fuera de los datos (extranjero) …",
     title: "Libro horario",
     follow: "Seguir",
     live: "En vivo: previsión",
@@ -424,7 +427,6 @@ export default {
     legend:
       "línea roja: el tren ahora (entre paradas estimado a partir de las velocidades permitidas); cursiva: horas de paso",
     notFound: "{train} no encontrado",
-    notOnLine: "{train} no para en dos estaciones de {line}",
     before: "El tren aún no ha llegado a esta línea.",
     after: "El tren ha salido de esta línea.",
     stopped: "en la parada",
