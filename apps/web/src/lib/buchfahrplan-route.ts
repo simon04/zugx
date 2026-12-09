@@ -118,7 +118,26 @@ export function path(
 
 /** the train's stops → chains of legs over the lines */
 export function routeStops(lines: RoutingLine[], stops: StopRef[]): Chain[] {
-  const byId = new Map(lines.map((l) => [l.id, l]));
+  // the national lines first, then the other standard-gauge ones: narrow-gauge lines, trams and
+  // U-Bahn meeting a main line twice are no shortcuts (only between stops with no other way, e.g.
+  // a Pinzgauer Lokalbahn train)
+  const tiers = [
+    lines.filter((l) => !l.gauge && !l.minor),
+    lines.filter((l) => !l.gauge),
+    lines,
+  ].map((ls) => new Map(ls.map((l) => [l.id, l])));
+  const way = (ca: Cand[], cb: Cand[], max: number) => {
+    for (const t of tiers) {
+      const legs = path(
+        t,
+        ca.filter((x) => t.has(x.line)),
+        cb.filter((x) => t.has(x.line)),
+        max,
+      );
+      if (legs) return legs;
+    }
+    return undefined;
+  };
   const cands = stops.map((s) => candidates(lines, s));
   const chains: Chain[] = [];
   let cur: Chain | undefined;
@@ -127,10 +146,10 @@ export function routeStops(lines: RoutingLine[], stops: StopRef[]): Chain[] {
     const b = stops[i + 1]!;
     const crow =
       a.lat !== undefined && b.lat !== undefined ? distKm([a.lat, a.lon!], [b.lat, b.lon!]) : 50;
-    const legs =
-      cands[i]!.length && cands[i + 1]!.length
-        ? path(byId, cands[i]!, cands[i + 1]!, crow * 3 + 30)
-        : undefined;
+    const max = crow * 3 + 30;
+    const ca = cands[i]!;
+    const cb = cands[i + 1]!;
+    const legs = ca.length && cb.length ? way(ca, cb, max) : undefined;
     if (!legs) {
       cur = undefined;
       continue;
