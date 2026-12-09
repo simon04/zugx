@@ -687,7 +687,7 @@ test("station board: Later appends the next departures and keeps the shown ones"
   await rows.first().waitFor();
   const n = await rows.count();
   const first = (await rows.first().textContent()) ?? "";
-  await page.getByRole("button", { name: /^(Later|Später|Dopo)/ }).click();
+  await page.getByRole("button", { name: /^▼ (Later|Später|Dopo)/ }).click();
   await expect(rows).toHaveCount(2 * n);
   await expect(rows.first()).toHaveText(first);
   await expect(page).not.toHaveURL(/[?&]t=/);
@@ -847,7 +847,7 @@ test("VzG chart exports a standalone SVG with caption and data sources", async (
   await page.locator("svg.vzg").waitFor();
   const [dl] = await Promise.all([
     page.waitForEvent("download"),
-    page.getByRole("button", { name: /SVG/ }).click(),
+    page.getByRole("button", { name: /SVG/ }).first().click(), // the view's own (the elevation diagram has one, too)
   ]);
   expect(dl.suggestedFilename()).toMatch(/^zugx_VzG_101_01_Westbahn_.+_2\.svg$/);
   const svg = await new Promise<string>((resolve) => {
@@ -917,7 +917,7 @@ test("VzG line map: drawn from the line's geometry, exportable as SVG", async ({
   await expect(svg.locator("text", { hasText: "OpenStreetMap" })).toBeVisible();
   const [dl] = await Promise.all([
     page.waitForEvent("download"),
-    page.getByRole("button", { name: /SVG/ }).click(),
+    page.getByRole("button", { name: /SVG/ }).first().click(), // the view's own (the elevation diagram has one, too)
   ]);
   expect(dl.suggestedFilename()).toMatch(/^zugx_.*101_03.*\.svg$/);
   const file = await new Promise<string>((resolve) => {
@@ -949,7 +949,7 @@ async function svgSnapshot(page: import("@playwright/test").Page, url: string, f
   await page.waitForTimeout(300); // station links (station index) are resolved asynchronously
   const [dl] = await Promise.all([
     page.waitForEvent("download"),
-    page.getByRole("button", { name: /SVG/ }).click(),
+    page.getByRole("button", { name: /SVG/ }).first().click(), // the view's own (the elevation diagram has one, too)
   ]);
   const svg = await new Promise<string>((resolve) => {
     void dl.createReadStream().then((st) => {
