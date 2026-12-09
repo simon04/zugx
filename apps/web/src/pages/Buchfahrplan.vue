@@ -5,7 +5,8 @@
 // stations and main signals, and the train's times — at its stops from HAFAS (realtime forecast
 // with Live on), at the stations it passes from a running-time model (lib/buchfahrplan.ts). A red
 // line marks where the train is now; the page scrolls along with it. ?at=HH:MM (simulated clock,
-// ?x= time-lapse factor) for trying it out when the train isn't running.
+// ?x= time-lapse factor) for trying it out when the train isn't running; ?d=YYYY-MM-DD another
+// day's run (the train page passes its date).
 import type { Trip } from "@zugx/hafas";
 import type { VzgLine, VzgStructure } from "@zugx/vzg";
 import type { Routing } from "@zugx/vzg/routing";
@@ -59,7 +60,11 @@ let routing: Promise<Routing | undefined> | undefined;
 async function loadTrip(background = false) {
   loading.value = true;
   try {
-    const when = Temporal.Instant.fromEpochMilliseconds(now.value);
+    // the run of ?d= (from the train page), else today's
+    const day = typeof route.query.d === "string" ? route.query.d : undefined;
+    const when =
+      (day && !simStart.value && fromLocalInput(`${day}T12:00`)) ||
+      Temporal.Instant.fromEpochMilliseconds(now.value);
     const found = await findTrains(name.value, when, "at");
     if (!found.length) {
       error.value = t("bfp.notFound", { train: name.value });
@@ -73,7 +78,7 @@ async function loadTrip(background = false) {
     loading.value = false;
   }
 }
-watch([name, simStart], () => loadTrip(), { immediate: true });
+watch([name, simStart, () => route.query.d], () => loadTrip(), { immediate: true });
 useAutoRefresh(() => {
   if (trip.value && liveMode.value) void loadTrip(true);
 }, 30_000);

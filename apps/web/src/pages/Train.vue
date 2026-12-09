@@ -201,7 +201,10 @@ function goDay(delta: number) {
           }}</RouterLink>
           <RouterLink
             v-if="inAustria && !fromTimetable"
-            :to="`/buchfahrplan/${trainSlug(trainName)}`"
+            :to="{
+              path: `/buchfahrplan/${trainSlug(trainName)}`,
+              query: tripDate ? { d: tripDate } : {},
+            }"
             class="btn"
             v-tip="$t('bfp.trainTip')"
             >{{ $t("bfp.title") }}</RouterLink

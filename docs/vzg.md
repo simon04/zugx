@@ -36,7 +36,7 @@ Limits: OSM has no braking distances, gradients (estimated from a terrain model 
 
 ## Buchfahrplan
 
-`/buchfahrplan/<train>`, e.g. `/buchfahrplan/RJ-113` (also linked from the train page for trains with two or more stops in Austria); `?at=HH:MM` simulates the clock (`&x=20` twenty times as fast), `?z=` px per km.
+`/buchfahrplan/<train>`, e.g. `/buchfahrplan/RJ-113` (also linked from the train page for trains with two or more stops in Austria); `?d=YYYY-MM-DD` another day's run (the train page passes its date), `?at=HH:MM` simulates the clock (`&x=20` twenty times as fast), `?z=` px per km.
 
 A train's run through the Austrian VzG lines as a driver's timetable: one continuous strip, line after line, with each line's km, the permitted speed (and the new one where it changes), bridges and tunnels, stations, halts and main signals for the direction of travel; the times at the stops (HAFAS; with Live the realtime forecast too) and at the stations passed. A red line marks the train now, the page scrolls along (until scrolled by hand; _Follow_ resumes).
 
