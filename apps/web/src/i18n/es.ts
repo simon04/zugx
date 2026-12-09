@@ -413,6 +413,23 @@ export default {
     legendHafasOnly: "programado, no figura en los datos del horario (solo Scotty)",
     liveAt: "tiempo real en {n} estaciones, última {station} {time}",
   },
+  bfp: {
+    title: "Libro horario",
+    follow: "Seguir",
+    live: "En vivo: previsión",
+    plan: "Horario",
+    simulated: "reloj simulado desde las {at} (×{x})",
+    legend:
+      "línea roja: el tren ahora (entre paradas estimado a partir de las velocidades permitidas); cursiva: horas de paso",
+    notFound: "{train} no encontrado",
+    notOnLine: "{train} no para en dos estaciones de {line}",
+    before: "El tren aún no ha llegado a esta línea.",
+    after: "El tren ha salido de esta línea.",
+    stopped: "en la parada",
+    arr: "lleg",
+    dep: "sal",
+    forecast: "previsión",
+  },
   vzg: {
     netRegion: "Región",
     profSpeedValueSlow: "máx. {max} km/h, media {avg} km/h",

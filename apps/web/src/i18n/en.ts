@@ -408,6 +408,23 @@ export default {
     legendHafasOnly: "planned, not in the timetable data (Scotty only)",
     liveAt: "realtime at {n} stations, last {station} {time}",
   },
+  bfp: {
+    title: "Driver's timetable",
+    follow: "Follow",
+    live: "Live: realtime forecast",
+    plan: "Timetable",
+    simulated: "simulated clock from {at} (×{x})",
+    legend:
+      "red line: the train now (between stops estimated from permitted speeds); italic: passing times",
+    notFound: "{train} not found",
+    notOnLine: "{train} doesn't stop on {line} at two stations",
+    before: "The train hasn't reached this line yet.",
+    after: "The train has left this line.",
+    stopped: "at the stop",
+    arr: "arr",
+    dep: "dep",
+    forecast: "forecast",
+  },
   vzg: {
     netRegion: "Region",
     profSpeedValueSlow: "max. {max} km/h, average {avg} km/h",

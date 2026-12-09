@@ -411,6 +411,23 @@ export default {
     legendHafasOnly: "načrtovano, ni v podatkih voznega reda (samo Scotty)",
     liveAt: "realni čas na {n} postajah, zadnja {station} {time}",
   },
+  bfp: {
+    title: "Vozni red za strojevodjo",
+    follow: "Sledi",
+    live: "V živo: napoved",
+    plan: "Vozni red",
+    simulated: "simulirana ura od {at} (×{x})",
+    legend:
+      "rdeča črta: vlak zdaj (med postajami ocenjeno iz dovoljenih hitrosti); ležeče: časi prevoza",
+    notFound: "{train} ni najden",
+    notOnLine: "{train} na progi {line} ne ustavlja na dveh postajah",
+    before: "Vlak še ni dosegel te proge.",
+    after: "Vlak je zapustil to progo.",
+    stopped: "na postaji",
+    arr: "prih",
+    dep: "odh",
+    forecast: "napoved",
+  },
   vzg: {
     netRegion: "Regija",
     profSpeedValueSlow: "največ {max} km/h, povprečno {avg} km/h",

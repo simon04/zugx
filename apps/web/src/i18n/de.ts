@@ -414,6 +414,23 @@ export default {
     legendHafasOnly: "Plan, nicht in den Fahrplandaten (nur Scotty)",
     liveAt: "Echtzeit an {n} Bahnhöfen, zuletzt {station} {time}",
   },
+  bfp: {
+    title: "Buchfahrplan",
+    follow: "Mitfahren",
+    live: "Live: Prognose",
+    plan: "Fahrplan",
+    simulated: "simulierte Uhr ab {at} (×{x})",
+    legend:
+      "rote Linie: der Zug jetzt (zwischen den Halten aus den zulässigen Geschwindigkeiten geschätzt); kursiv: Durchfahrzeiten",
+    notFound: "{train} nicht gefunden",
+    notOnLine: "{train} hält auf {line} nicht an zwei Bahnhöfen",
+    before: "Der Zug hat diese Strecke noch nicht erreicht.",
+    after: "Der Zug hat diese Strecke verlassen.",
+    stopped: "am Halt",
+    arr: "an",
+    dep: "ab",
+    forecast: "Prognose",
+  },
   vzg: {
     netRegion: "Region",
     profSpeedValueSlow: "höchstens {max} km/h, im Mittel {avg} km/h",

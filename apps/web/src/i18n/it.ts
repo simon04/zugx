@@ -414,6 +414,23 @@ export default {
     legendHafasOnly: "programmato, non nei dati orari (solo Scotty)",
     liveAt: "tempo reale in {n} stazioni, ultima {station} {time}",
   },
+  bfp: {
+    title: "Fascicolo orario",
+    follow: "Segui",
+    live: "Live: previsione",
+    plan: "Orario",
+    simulated: "orologio simulato dalle {at} (×{x})",
+    legend:
+      "linea rossa: il treno ora (tra le fermate stimato dalle velocità ammesse); corsivo: orari di transito",
+    notFound: "{train} non trovato",
+    notOnLine: "{train} non ferma in due stazioni di {line}",
+    before: "Il treno non ha ancora raggiunto questa linea.",
+    after: "Il treno ha lasciato questa linea.",
+    stopped: "in fermata",
+    arr: "arr",
+    dep: "part",
+    forecast: "previsione",
+  },
   vzg: {
     netRegion: "Regione",
     profSpeedValueSlow: "max. {max} km/h, media {avg} km/h",
