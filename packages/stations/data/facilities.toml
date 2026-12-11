@@ -1,0 +1,975 @@
+from = "2026-12-13"
+to = "2027-12-11"
+source = "ÖBB-Infrastruktur AG, NeTEx (CC BY 3.0 AT)"
+
+[stations]
+1132425 = { code = "RW", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 49 }
+8100001 = { code = "K", wheelchair = "yes", platforms = ["1/21/11", "2/3", "12/13", "22"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi"], parking = 104, parkingDisabled = 2 }
+8100002 = { code = "SB", wheelchair = "yes", platforms = ["1", "2/3", "4/5", "6/7", "8/9"], has = ["assistance", "lift", "escalator", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"] }
+8100003 = { code = "WS", wheelchair = "yes", platforms = ["1", "2/3", "4/5", "6/7", "8/9", "10/11"], has = ["assistance", "lift", "escalator", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"] }
+8100005 = { code = "LOSH1", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "wheelchairLift", "ticketMachine", "wifi"] }
+8100006 = { code = "POE", wheelchair = "yes", platforms = ["1", "2/3", "4/5"], has = ["lift", "wheelchairLift", "ticketMachine", "wifi"], parking = 375, parkingDisabled = 11 }
+8100007 = { code = "Y", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketMachine"], parking = 513, parkingDisabled = 6 }
+8100008 = { code = "PB", wheelchair = "yes", platforms = ["1/11", "2/3", "4/5", "6/7", "12/13"], has = ["assistance", "lift", "escalator", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 1191, parkingDisabled = 23 }
+8100009 = { code = "SV", wheelchair = "yes", platforms = ["1", "1/11", "2/3", "4/5", "6/7", "12"], has = ["lift", "wheelchairLift", "ticketMachine", "wifi", "carHire"] }
+8100010 = { code = "STB", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 190 }
+8100011 = { code = "ENS", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 173, parkingDisabled = 4 }
+8100012 = { code = "AMS", wheelchair = "yes", platforms = ["1", "2/3", "4/5", "4/11"], has = ["lift", "wheelchairLift", "ticketMachine", "wifi", "carHire"], parking = 52, parkingDisabled = 2 }
+8100013 = { code = "LZ", wheelchair = "yes", platforms = ["1/2", "3/4", "5/6", "7/8", "9/10", "11/12", "21/22"], has = ["assistance", "lift", "escalator", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"] }
+8100014 = { code = "WE", wheelchair = "yes", platforms = ["1", "2/3", "4/5", "6/7a/7b/8", "11", "12"], has = ["lift", "escalator", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 617, parkingDisabled = 22, parkingCharging = 4 }
+8100015 = { code = "LA", wheelchair = "partial", platforms = ["1", "2/3", "11", "12", "13"], has = ["lift", "ticketMachine"], parking = 148, parkingDisabled = 4 }
+8100016 = { code = "SAS", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 82, parkingDisabled = 2 }
+8100017 = { code = "AT", wheelchair = "yes", platforms = ["1", "2/3", "4/5"], has = ["lift", "escalator", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"] }
+8100018 = { code = "FM", wheelchair = "yes", platforms = ["1", "2/3"], has = ["wheelchairLift", "ticketMachine"], parking = 94, parkingDisabled = 4 }
+8100019 = { code = "STW", wheelchair = "partial", platforms = ["1", "2", "3"], has = ["ticketMachine"], parking = 137, parkingDisabled = 2 }
+8100020 = { code = "NST", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 142 }
+8100021 = { code = "WA", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "wheelchairLift", "ticketMachine"], parking = 131, parkingDisabled = 3 }
+8100022 = { code = "GK", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine"], parking = 109, parkingDisabled = 4 }
+8100023 = { code = "NEU", wheelchair = "yes", platforms = ["1", "2/3", "4/5", "11"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine"], parking = 258, parkingDisabled = 3, parkingCharging = 4 }
+8100024 = { code = "SCH", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketMachine"], parking = 291, parkingDisabled = 10 }
+8100025 = { code = "BFH1", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketOffice", "wifi", "carHire"], parking = 79 }
+8100026 = { code = "GLO", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 182, parkingDisabled = 3 }
+8100027 = { code = "PR", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 130, parkingDisabled = 3 }
+8100028 = { code = "SEM", wheelchair = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 22 }
+8100029 = { code = "MZ", wheelchair = "yes", platforms = ["2/3", "4/5"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine"], parking = 428, parkingDisabled = 8, parkingCharging = 2 }
+8100030 = { code = "KI", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 62, parkingDisabled = 2 }
+8100031 = { code = "KA", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine", "wifi", "carHire"], parking = 149, parkingDisabled = 2, parkingCharging = 4 }
+8100032 = { code = "BM", wheelchair = "yes", platforms = ["1", "2/3", "4/5", "6/26"], has = ["assistance", "lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 278, parkingDisabled = 8, parkingCharging = 2 }
+8100033 = { code = "FRO", wheelchair = "yes", platforms = ["2/1", "3"], has = ["lift", "ticketMachine", "wifi"], parking = 192, parkingDisabled = 4, parkingCharging = 4 }
+8100034 = { code = "PG", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 80, parkingDisabled = 2 }
+8100035 = { code = "LEI", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi"], parking = 489, parkingDisabled = 12, parkingCharging = 6 }
+8100036 = { code = "SAF", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"] }
+8100037 = { code = "OI", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 18 }
+8100038 = { code = "SOS", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"] }
+8100039 = { code = "FEL", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 116, parkingDisabled = 4 }
+8100040 = { code = "HL", wheelchair = "yes", platforms = ["1", "2/3", "4"], has = ["lift", "wheelchairLift", "ticketMachine", "wifi"] }
+8100041 = { code = "GG", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "wifi", "carHire"], parking = 204, parkingDisabled = 2 }
+8100042 = { code = "BO", wheelchair = "yes", platforms = ["1", "2/3", "4/5", "6/7"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 115, parkingCharging = 2 }
+8100043 = { code = "JP", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["wheelchairLift", "carHire"], parking = 136, parkingDisabled = 3 }
+8100044 = { code = "SWA", wheelchair = "yes", platforms = ["1", "2/3", "4/5"], has = ["lift", "wheelchairLift", "ticketMachine", "wifi"] }
+8100045 = { code = "LD", wheelchair = "yes", platforms = ["1/2"], has = ["lift"], parking = 37, parkingDisabled = 2 }
+8100046 = { code = "TA", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "wheelchairLift"], parking = 50, parkingDisabled = 2 }
+8100047 = { code = "BRF", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "wheelchairLift", "ticketMachine"], parking = 93, parkingDisabled = 4 }
+8100048 = { code = "Z", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi"], parking = 50, parkingCharging = 2 }
+8100049 = { code = "SAA", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketMachine"], parking = 92 }
+8100050 = { code = "ZK1", wheelchair = "yes", platforms = ["1", "2"], has = ["lift"], parking = 33, parkingDisabled = 1 }
+8100051 = { code = "SAAH2", wheelchair = "no", mobility = "partial", platforms = ["1/2"], parking = 10 }
+8100052 = { code = "HCH", wheelchair = "no", mobility = "partial", platforms = ["1/2", "3/4"], has = ["ticketMachine"], parking = 6 }
+8100053 = { code = "HCHH2", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 90, parkingDisabled = 1 }
+8100054 = { code = "JTI", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["lift", "wheelchairLift", "ticketMachine"], parking = 31 }
+8100055 = { code = "KZB", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine"], parking = 63, parkingDisabled = 2 }
+8100056 = { code = "DR", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 30, parkingDisabled = 2 }
+8100057 = { code = "KIT", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 27, parkingDisabled = 1 }
+8100058 = { code = "KITH1H", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 54, parkingDisabled = 2 }
+8100059 = { code = "HP", wheelchair = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 18 }
+8100060 = { code = "TS", wheelchair = "yes", platforms = ["1/11", "2"], has = ["lift", "ticketMachine", "wifi"], parking = 295, parkingDisabled = 15 }
+8100061 = { code = "OZ", wheelchair = "no", mobility = "partial", platforms = ["1/2", "3/4"], has = ["wheelchairLift", "ticketMachine"], parking = 225, parkingDisabled = 3 }
+8100062 = { code = "IM", wheelchair = "partial", platforms = ["1", "2/3"], has = ["wheelchairLift", "ticketMachine", "wifi"], parking = 273, parkingDisabled = 2 }
+8100063 = { code = "LE", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 237, parkingDisabled = 5 }
+8100064 = { code = "AO", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["lift", "wheelchairLift", "ticketMachine", "carHire"], parking = 55, parkingDisabled = 2 }
+8100065 = { code = "LAN", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "wheelchairLift", "ticketMachine"], parking = 20 }
+8100066 = { code = "LT", wheelchair = "yes", platforms = ["1/2", "3"], has = ["ticketMachine"], parking = 21, parkingDisabled = 1 }
+8100067 = { code = "B", wheelchair = "yes", platforms = ["1/11/21", "2/3", "4/5"], has = ["lift", "wheelchairLift", "ticketMachine", "wifi", "carHire"], parking = 83, parkingDisabled = 4 }
+8100068 = { code = "LTK1", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 119, parkingDisabled = 2 }
+8100069 = { code = "FA", wheelchair = "no", mobility = "partial", platforms = ["1/3", "2"], has = ["ticketMachine"], parking = 69, parkingDisabled = 3 }
+8100070 = { code = "LEB", wheelchair = "yes", platforms = ["1", "2/3", "4/5"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 338, parkingDisabled = 7 }
+8100071 = { code = "M", wheelchair = "no", mobility = "partial", platforms = ["1/11", "2/3"], has = ["ticketMachine"], parking = 38, parkingDisabled = 1 }
+8100072 = { code = "KD", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "carHire"], parking = 86, parkingDisabled = 2 }
+8100073 = { code = "JG", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 104, parkingDisabled = 3 }
+8100074 = { code = "UM", wheelchair = "yes", platforms = ["1/21", "2/3"], has = ["lift", "wheelchairLift", "ticketMachine"], parking = 102 }
+8100075 = { code = "NES", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 29, parkingDisabled = 1 }
+8100076 = { code = "FI", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketMachine"], parking = 97 }
+8100077 = { code = "LAD", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 66 }
+8100078 = { code = "VPS", wheelchair = "yes", platforms = ["1", "2/3", "4/5"], has = ["lift", "wheelchairLift", "ticketMachine"], parking = 177, parkingDisabled = 2, parkingCharging = 2 }
+8100079 = { code = "KRD", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine", "wifi"], parking = 62, parkingDisabled = 2 }
+8100080 = { code = "POW", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "wheelchairLift", "ticketMachine", "wifi"], parking = 45, parkingDisabled = 3, parkingCharging = 2 }
+8100081 = { code = "VEL", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "wheelchairLift", "ticketMachine", "wifi"], parking = 95, parkingDisabled = 3, parkingCharging = 2 }
+8100082 = { code = "SD", wheelchair = "partial", platforms = ["1", "2/3", "4/5"], has = ["ticketMachine"], parking = 164, parkingDisabled = 2 }
+8100083 = { code = "RN", wheelchair = "no", mobility = "partial", platforms = ["2/3"], has = ["ticketMachine"], parking = 36 }
+8100084 = { code = "FAS", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 11, parkingDisabled = 1 }
+8100085 = { code = "KT", wheelchair = "yes", platforms = ["1/21", "2/3", "4/5", "11"], has = ["assistance", "lift", "escalator", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 89, parkingDisabled = 2, parkingCharging = 2 }
+8100086 = { code = "PFH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 55, parkingDisabled = 2 }
+8100087 = { code = "KLH1", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 10 }
+8100088 = { code = "SNZ", wheelchair = "partial", platforms = ["1/2"], parking = 7 }
+8100090 = { code = "BG", wheelchair = "yes", platforms = ["1", "2/3", "4/5"], has = ["assistance", "lift", "escalator", "wheelchairLift", "ticketOffice", "ticketMachine", "carHire"], parking = 41 }
+8100091 = { code = "KL", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 12 }
+8100092 = { code = "STT", wheelchair = "yes", platforms = ["1", "2/3", "4/5"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 307, parkingDisabled = 3, parkingCharging = 2 }
+8100093 = { code = "MA", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketOffice", "ticketMachine"], parking = 94, parkingDisabled = 1 }
+8100094 = { code = "BS", wheelchair = "no", mobility = "partial", platforms = ["1", "1 AST", "1 Rampe", "2/3"], has = ["ticketOffice"], parking = 8 }
+8100095 = { code = "BAG", wheelchair = "yes", has = ["lift", "wheelchairLift"], parking = 45, parkingDisabled = 2 }
+8100096 = { code = "TR", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketMachine"], parking = 43, parkingCharging = 1 }
+8100097 = { code = "HG", wheelchair = "no", mobility = "partial", has = ["lift", "wheelchairLift"], parking = 20 }
+8100098 = { code = "DG", wheelchair = "no", mobility = "partial", has = ["lift"], parking = 23 }
+8100099 = { code = "W", wheelchair = "yes", platforms = ["1/11", "2/3", "4/5", "6/7", "12/13"], has = ["assistance", "lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 290, parkingDisabled = 2 }
+8100101 = { code = "BRI", wheelchair = "yes", platforms = ["1/2"], has = ["lift"], parking = 234, parkingDisabled = 2, parkingCharging = 7 }
+8100102 = { code = "JB", wheelchair = "yes", platforms = ["1", "2/3", "4"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 450 }
+8100103 = { code = "SW", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketMachine", "wifi"], parking = 2, parkingDisabled = 2 }
+8100104 = { code = "FW", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["lift", "ticketMachine", "wifi"] }
+8100105 = { code = "H", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine", "wifi"], parking = 79, parkingDisabled = 1 }
+8100106 = { code = "MEI", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 177, parkingDisabled = 9, parkingCharging = 2 }
+8100107 = { code = "STI", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 122, parkingDisabled = 4 }
+8100108 = { code = "I", wheelchair = "yes", platforms = ["1/21", "2/3/31", "4/5/41", "6/7", "22"], has = ["assistance", "lift", "escalator", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"] }
+8100109 = { code = "WT", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine", "wifi"] }
+8100110 = { code = "IH", wheelchair = "partial", platforms = ["1/2"], parking = 5, parkingDisabled = 1 }
+8100111 = { code = "HOL", wheelchair = "no", mobility = "partial", platforms = ["1", "2"] }
+8100112 = { code = "RE", wheelchair = "partial", platforms = ["1/2"], parking = 10 }
+8100113 = { code = "SET", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "wheelchairLift", "ticketMachine", "wifi"] }
+8100119 = { code = "RK", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine", "wifi"], parking = 76, parkingDisabled = 3, parkingCharging = 2 }
+8100120 = { code = "GOT", wheelchair = "yes", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 84, parkingDisabled = 1 }
+8100121 = { code = "HOS", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketMachine"], parking = 52, parkingDisabled = 2, parkingCharging = 2 }
+8100122 = { code = "DO", wheelchair = "yes", platforms = ["1", "2/3"], has = ["assistance", "lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 141, parkingDisabled = 3, parkingCharging = 2 }
+8100123 = { code = "US", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine", "wifi"], parking = 31, parkingDisabled = 2 }
+8100124 = { code = "LC", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 132, parkingDisabled = 6 }
+8100125 = { code = "MU", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 41, parkingDisabled = 1 }
+8100126 = { code = "KAG", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 26 }
+8100127 = { code = "WAS", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 9 }
+8100128 = { code = "TB", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 14 }
+8100130 = { code = "NH", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 322, parkingDisabled = 4 }
+8100131 = { code = "LN", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketMachine", "carHire"], parking = 70, parkingDisabled = 2 }
+8100132 = { code = "RG", wheelchair = "yes", platforms = ["1", "2/3", "4/5"], has = ["lift", "wheelchairLift", "ticketMachine", "carHire"], parking = 108, parkingDisabled = 3 }
+8100133 = { code = "OEB", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 14 }
+8100134 = { code = "NSK", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"] }
+8100135 = { code = "GRB", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 40 }
+8100136 = { code = "HAU", wheelchair = "yes", has = ["ticketMachine"], parking = 26, parkingDisabled = 1 }
+8100137 = { code = "SDG", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "carHire"], parking = 91, parkingDisabled = 2 }
+8100138 = { code = "RAD", wheelchair = "no", mobility = "partial", platforms = ["1", "2", "3"], has = ["ticketMachine"], parking = 24 }
+8100139 = { code = "RADK1", wheelchair = "partial", platforms = ["1"], parking = 10 }
+8100140 = { code = "EBN", wheelchair = "yes", platforms = ["1/2"], parking = 24 }
+8100141 = { code = "LIE", wheelchair = "yes", platforms = ["1", "2/3", "4"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 154, parkingDisabled = 5, parkingCharging = 4 }
+8100142 = { code = "SIL", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 35, parkingDisabled = 2 }
+8100143 = { code = "DOE", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 12, parkingDisabled = 2 }
+8100144 = { code = "OD", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 46, parkingDisabled = 1 }
+8100145 = { code = "DE", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 25 }
+8100146 = { code = "GRE", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 31 }
+8100147 = { code = "VB", wheelchair = "yes", platforms = ["1", "2/3", "4/5", "6/7", "8"], has = ["assistance", "lift", "escalator", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 187, parkingDisabled = 2 }
+8100148 = { code = "VF", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 28, parkingDisabled = 2 }
+8100149 = { code = "STD", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 20 }
+8100150 = { code = "SL", wheelchair = "yes", platforms = ["1/21/11", "2/12/22"], has = ["lift", "wheelchairLift", "ticketMachine", "carHire"], parking = 35, parkingDisabled = 1 }
+8100151 = { code = "GZ", wheelchair = "yes", platforms = ["1/2"], has = ["wheelchairLift", "ticketOffice", "ticketMachine"], parking = 145, parkingDisabled = 3 }
+8100152 = { code = "ER", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 19, parkingDisabled = 1 }
+8100153 = { code = "TK", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 21, parkingDisabled = 1 }
+8100154 = { code = "OBH2", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 5 }
+8100155 = { code = "EN", wheelchair = "partial", platforms = ["1", "2", "3"], has = ["ticketMachine"], parking = 35 }
+8100156 = { code = "KG", wheelchair = "yes", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 20 }
+8100157 = { code = "IL", wheelchair = "partial", platforms = ["1", "2"], has = ["wheelchairLift", "ticketOffice", "ticketMachine", "carHire"], parking = 35 }
+8100158 = { code = "HI", wheelchair = "yes", platforms = ["1/2"], parking = 25 }
+8100159 = { code = "GB", wheelchair = "partial", platforms = ["1"], parking = 20 }
+8100160 = { code = "STGH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 82, parkingDisabled = 2 }
+8100161 = { code = "AD", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], parking = 12 }
+8100162 = { code = "STG", wheelchair = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 19 }
+8100163 = { code = "OA", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 29, parkingDisabled = 2 }
+8100164 = { code = "AU", wheelchair = "yes", platforms = ["1/2"], has = ["wheelchairLift", "ticketMachine"], parking = 45, parkingDisabled = 2 }
+8100165 = { code = "BAM", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"] }
+8100166 = { code = "KU", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"] }
+8100167 = { code = "RR", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 250, parkingDisabled = 2, parkingCharging = 4 }
+8100169 = { code = "KRE", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 150, parkingDisabled = 3, parkingCharging = 4 }
+8100170 = { code = "KIK", wheelchair = "yes", platforms = ["1", "2/3"], has = ["wheelchairLift", "ticketMachine"], parking = 137, parkingDisabled = 3 }
+8100171 = { code = "KUS", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], parking = 18 }
+8100172 = { code = "HST", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], parking = 13 }
+8100173 = { code = "G", wheelchair = "yes", platforms = ["1", "2/3", "4/5", "6/7", "8/9", "21"], has = ["assistance", "lift", "escalator", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"] }
+8100175 = { code = "FB", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketOffice", "ticketMachine"], parking = 384, parkingDisabled = 12 }
+8100176 = { code = "FEG", wheelchair = "yes", platforms = ["1_", "3/2"], has = ["lift", "ticketMachine", "wifi"], parking = 284, parkingDisabled = 6, parkingCharging = 2 }
+8100177 = { code = "FUE", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 45 }
+8100178 = { code = "BIB", wheelchair = "no", mobility = "partial", platforms = ["1/2"], parking = 4 }
+8100179 = { code = "SEB", wheelchair = "no", mobility = "partial", platforms = ["1/2"], parking = 4 }
+8100180 = { code = "HAR", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 53, parkingDisabled = 2 }
+8100181 = { code = "GDH1", wheelchair = "yes", platforms = ["1"], parking = 8, parkingDisabled = 1 }
+8100182 = { code = "GD", wheelchair = "yes", platforms = ["1/2"], parking = 5 }
+8100183 = { code = "RVH1", wheelchair = "yes", platforms = ["1/2"], parking = 20, parkingDisabled = 1 }
+8100185 = { code = "FD", wheelchair = "yes", platforms = ["1/2", "3"], has = ["wheelchairLift", "ticketMachine"], parking = 119, parkingDisabled = 2 }
+8100186 = { code = "TAUH1", wheelchair = "yes", platforms = ["1"], parking = 32 }
+8100187 = { code = "TAU", wheelchair = "no", mobility = "partial", platforms = ["1/2"], parking = 8 }
+8100188 = { code = "AP", wheelchair = "partial", platforms = ["1", "2/3"], parking = 135 }
+8100189 = { code = "EDL", wheelchair = "partial", platforms = ["1/2"], parking = 165, parkingDisabled = 4 }
+8100190 = { code = "SES", wheelchair = "yes", platforms = ["1/2"], parking = 33 }
+8100191 = { code = "PTT", wheelchair = "yes", platforms = ["1/2"], parking = 41, parkingDisabled = 1 }
+8100192 = { code = "ELA", wheelchair = "yes", platforms = ["1/2"], parking = 125, parkingDisabled = 3 }
+8100193 = { code = "MRA", wheelchair = "yes", platforms = ["1"], has = ["lift", "ticketMachine"], parking = 19 }
+8100194 = { code = "LAH", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 61, parkingDisabled = 2 }
+8100195 = { code = "GLD", wheelchair = "partial", platforms = ["1", "2/3/4"], has = ["lift", "wheelchairLift", "ticketMachine"], parking = 396, parkingDisabled = 8, parkingCharging = 4 }
+8100196 = { code = "STU", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 223, parkingDisabled = 5 }
+8100197 = { code = "FK", wheelchair = "yes", platforms = ["1", "2/3", "4/5"], has = ["assistance", "lift", "wheelchairLift", "ticketMachine", "wifi", "carHire"], parking = 98 }
+8100198 = { code = "BL", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["lift", "ticketMachine", "wifi"], parking = 648, parkingDisabled = 16, parkingCharging = 2 }
+8100199 = { code = "SWU", wheelchair = "partial", platforms = ["1/2", "11", "21"], has = ["ticketMachine"], parking = 49, parkingDisabled = 2 }
+8100200 = { code = "GF", wheelchair = "partial", platforms = ["1/2"], has = ["ticketOffice"], parking = 170, parkingDisabled = 2 }
+8100201 = { code = "EGG", wheelchair = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 184, parkingDisabled = 2 }
+8100202 = { code = "AH", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["lift", "ticketMachine", "wifi"], parking = 265, parkingDisabled = 5, parkingCharging = 2 }
+8100203 = { code = "TU", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 740, parkingDisabled = 6, parkingCharging = 3 }
+8100204 = { code = "ABFH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 9, parkingDisabled = 1 }
+8100205 = { code = "ACH", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["lift", "ticketMachine"], parking = 37, parkingDisabled = 1, parkingCharging = 2 }
+8100208 = { code = "AI", wheelchair = "yes", platforms = ["1"], parking = 30 }
+8100210 = { code = "ALL", wheelchair = "partial", platforms = ["1/2"], has = ["ticketOffice", "ticketMachine"], parking = 7, parkingDisabled = 1 }
+8100211 = { code = "AF", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 175, parkingDisabled = 6 }
+8100213 = { code = "SAFH1", wheelchair = "no", mobility = "partial", platforms = ["1_"], has = ["ticketMachine"] }
+8100215 = { code = "ANT", wheelchair = "partial", platforms = ["1", "2"], parking = 4 }
+8100219 = { code = "SAGH2", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 50, parkingDisabled = 1 }
+8100221 = { code = "DRG", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 148, parkingDisabled = 4 }
+8100225 = { code = "EF", wheelchair = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 215, parkingDisabled = 3 }
+8100226 = { code = "EBR", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine", "wifi"], parking = 599, parkingDisabled = 9, parkingCharging = 4 }
+8100231 = { code = "E", wheelchair = "partial", platforms = ["1", "2/3"], has = ["ticketOffice", "wifi", "carHire"], parking = 51, parkingDisabled = 1 }
+8100235 = { code = "FAM", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 106, parkingDisabled = 2 }
+8100236 = { code = "F", wheelchair = "yes", platforms = ["1/2", "3/4", "5"], has = ["assistance", "lift", "escalator", "ticketOffice", "ticketMachine", "wifi"] }
+8100239 = { code = "FR", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 73, parkingDisabled = 2 }
+8100241 = { code = "NSF", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 99, parkingDisabled = 3 }
+8100244 = { code = "FHH1", wheelchair = "yes", platforms = ["1_"] }
+8100245 = { code = "GAE", wheelchair = "yes", platforms = ["1/2/11", "3/4/21"], has = ["lift", "ticketMachine", "wifi"], parking = 737, parkingDisabled = 14 }
+8100246 = { code = "GA", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 37, parkingDisabled = 1 }
+8100247 = { code = "GAS", wheelchair = "yes", platforms = ["1/2"], parking = 28 }
+8100248 = { code = "GST", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 115, parkingDisabled = 3 }
+8100249 = { code = "HTH3", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine", "wifi"] }
+8100254 = { code = "GOE", wheelchair = "no", mobility = "partial", platforms = ["1/2", "3/4"], has = ["ticketMachine"], parking = 232, parkingDisabled = 3 }
+8100256 = { code = "GRA", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 78, parkingDisabled = 4, parkingCharging = 2 }
+8100257 = { code = "KZH2", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8100258 = { code = "STIK1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8100259 = { code = "GS", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 408, parkingDisabled = 5, parkingCharging = 4 }
+8100261 = { code = "GUE", wheelchair = "yes", platforms = ["1"], parking = 16 }
+8100263 = { code = "GUR", wheelchair = "yes", platforms = ["1/2"], parking = 11 }
+8100264 = { code = "HFA", wheelchair = "yes", platforms = ["1", "2/3", "4"], has = ["lift", "ticketMachine", "wifi"], parking = 355, parkingDisabled = 2, parkingCharging = 2 }
+8100265 = { code = "HAD", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 53, parkingDisabled = 3 }
+8100266 = { code = "HAIH1", wheelchair = "no", mobility = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8100268 = { code = "SOUH2", wheelchair = "yes", platforms = ["1"], parking = 16, parkingDisabled = 1 }
+8100269 = { code = "HT", wheelchair = "yes", platforms = ["1", "2/3", "4(C)", "4/A/B", "5"], has = ["lift", "escalator", "ticketOffice", "ticketMachine", "wifi"] }
+8100270 = { code = "HER", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 70, parkingDisabled = 2, parkingCharging = 2 }
+8100271 = { code = "HNS", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketOffice"] }
+8100272 = { code = "HO", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketOffice"], parking = 76 }
+8100273 = { code = "HGR", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 62, parkingDisabled = 2 }
+8100274 = { code = "OH", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine", "wifi"], parking = 708, parkingDisabled = 8 }
+8100276 = { code = "OTGH2", wheelchair = "no", mobility = "partial", platforms = ["1"], parking = 4 }
+8100277 = { code = "HNA", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 74 }
+8100280 = { code = "PURH3H", wheelchair = "yes", mobility = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8100283 = { code = "KMS", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 32 }
+8100288 = { code = "KCH", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine", "wifi"], parking = 349, parkingDisabled = 4 }
+8100290 = { code = "KIR", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 36 }
+8100293 = { code = "KO", wheelchair = "yes", platforms = ["1/2", "11"], has = ["lift", "ticketOffice", "carHire"] }
+8100295 = { code = "KR", wheelchair = "yes", platforms = ["1/11/21", "2/3"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 601, parkingDisabled = 5 }
+8100297 = { code = "HTH2", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine", "wifi"] }
+8100299 = { code = "LIS", wheelchair = "yes", platforms = ["1/2"], parking = 14, parkingDisabled = 1 }
+8100302 = { code = "LAT", wheelchair = "yes", platforms = ["1/3", "2"], has = ["lift", "ticketMachine"], parking = 24, parkingDisabled = 2 }
+8100305 = { code = "VSH2", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 29 }
+8100306 = { code = "SPI", wheelchair = "yes", platforms = ["1/2"], parking = 12 }
+8100309 = { code = "RMS", wheelchair = "yes", platforms = ["1/2"], has = ["wheelchairLift", "ticketMachine"], parking = 52 }
+8100310 = { code = "SNSH1", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 20, parkingDisabled = 1 }
+8100311 = { code = "STF", wheelchair = "no", mobility = "partial", platforms = ["1/2"], parking = 24, parkingDisabled = 2 }
+8100315 = { code = "ANTH2", wheelchair = "no", mobility = "partial", platforms = ["1"], parking = 28 }
+8100316 = { code = "SMR", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 57, parkingDisabled = 1 }
+8100318 = { code = "TAK", wheelchair = "yes", platforms = ["2/1"], parking = 64, parkingDisabled = 2 }
+8100320 = { code = "TP", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 66, parkingDisabled = 4 }
+8100322 = { code = "TE", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 17, parkingDisabled = 2 }
+8100323 = { code = "SWH2", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 68, parkingDisabled = 2, parkingCharging = 2 }
+8100324 = { code = "TL", wheelchair = "yes", platforms = ["1/2"], parking = 17, parkingDisabled = 1 }
+8100325 = { code = "TRA", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 64, parkingDisabled = 2 }
+8100331 = { code = "EFH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 15 }
+8100332 = { code = "GTT", wheelchair = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 54, parkingDisabled = 1 }
+8100333 = { code = "MHOH2", wheelchair = "no", mobility = "partial", platforms = ["1"], parking = 10 }
+8100335 = { code = "VIT", wheelchair = "partial", platforms = ["1/2"], has = ["ticketOffice"], parking = 35, parkingDisabled = 1 }
+8100336 = { code = "KHD", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 231, parkingDisabled = 5, parkingCharging = 6 }
+8100337 = { code = "FWH1", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 26, parkingDisabled = 1 }
+8100342 = { code = "WP", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["lift", "ticketOffice", "wifi"], parking = 67, parkingDisabled = 2 }
+8100347 = { code = "WEF", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 52, parkingDisabled = 2, parkingCharging = 2 }
+8100349 = { code = "NW", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["assistance", "lift", "escalator", "ticketOffice", "ticketMachine", "wifi", "carHire"] }
+8100353 = { code = "FWS", wheelchair = "yes", platforms = ["1/2", "3"], has = ["lift", "escalator", "wheelchairLift", "ticketOffice", "wifi"] }
+8100355 = { code = "WIE", wheelchair = "yes", platforms = ["1/2"], parking = 102, parkingDisabled = 3 }
+8100356 = { code = "SAUH1", wheelchair = "yes", platforms = ["1"], parking = 151, parkingDisabled = 3 }
+8100359 = { code = "WOG", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketOffice", "ticketMachine", "wifi"], parking = 166, parkingDisabled = 7, parkingCharging = 4 }
+8100360 = { code = "WOF", wheelchair = "no", mobility = "partial", platforms = ["1", "2", "3"], has = ["ticketMachine", "wifi"], parking = 59, parkingDisabled = 2 }
+8100363 = { code = "ZD", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine", "wifi"], parking = 117, parkingDisabled = 2 }
+8100365 = { code = "BRU", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi"], parking = 161, parkingDisabled = 6, parkingCharging = 8 }
+8100366 = { code = "KITH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 16, parkingDisabled = 1 }
+8100368 = { code = "FN", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 7, parkingDisabled = 1 }
+8100369 = { code = "GN", wheelchair = "yes", platforms = ["1", "2/3", "4/5"], has = ["lift", "ticketMachine", "wifi"], parking = 640, parkingDisabled = 12, parkingCharging = 2 }
+8100370 = { code = "GW", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 169, parkingDisabled = 2 }
+8100371 = { code = "GOB", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 27 }
+8100372 = { code = "GUKH1", wheelchair = "yes", platforms = ["1"], parking = 8, parkingDisabled = 1 }
+8100373 = { code = "KTT", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 103, parkingDisabled = 1 }
+8100374 = { code = "KLS", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 200 }
+8100376 = { code = "MOS", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 33, parkingDisabled = 2 }
+8100382 = { code = "VFH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 7 }
+8100383 = { code = "WAR", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 18, parkingDisabled = 1 }
+8100388 = { code = "PARH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 39, parkingDisabled = 1 }
+8100389 = { code = "WO", wheelchair = "yes", has = ["lift", "ticketMachine"] }
+8100393 = { code = "BLE", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 101, parkingDisabled = 2, parkingCharging = 2 }
+8100395 = { code = "OKH1", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"] }
+8100396 = { code = "UF", wheelchair = "partial", platforms = ["1", "1/2"], has = ["ticketMachine"], parking = 1, parkingDisabled = 1 }
+8100397 = { code = "PURH1H", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8100398 = { code = "LS", wheelchair = "yes", platforms = ["1/2"], parking = 64 }
+8100399 = { code = "IRN", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 95, parkingDisabled = 1 }
+8100405 = { code = "RD", wheelchair = "no", mobility = "partial", platforms = ["1", "2", "3", "4", "5"], has = ["ticketMachine", "wifi"], parking = 70 }
+8100407 = { code = "RI", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 70, parkingDisabled = 4 }
+8100408 = { code = "MR", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketOffice"], parking = 286, parkingDisabled = 6 }
+8100409 = { code = "MHO", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine", "wifi"], parking = 59, parkingDisabled = 2 }
+8100410 = { code = "MAU", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 40, parkingDisabled = 2 }
+8100411 = { code = "HNAH1", wheelchair = "yes", platforms = ["1"], parking = 5 }
+8100412 = { code = "MID", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 60, parkingDisabled = 2 }
+8100413 = { code = "MH", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 30 }
+8100416 = { code = "SAD", wheelchair = "partial", platforms = ["1", "2"], parking = 12 }
+8100417 = { code = "ABFK1", wheelchair = "yes", platforms = ["1"], parking = 14, parkingDisabled = 1 }
+8100418 = { code = "BLEH2", wheelchair = "yes", has = ["ticketMachine"], parking = 38, parkingDisabled = 2 }
+8100419 = { code = "SSN", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 31, parkingDisabled = 2 }
+8100420 = { code = "SSM", wheelchair = "partial", platforms = ["1", "2"], parking = 16 }
+8100422 = { code = "SAG", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 37 }
+8100423 = { code = "MUE", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["lift", "ticketMachine"], parking = 50, parkingDisabled = 1, parkingCharging = 4 }
+8100426 = { code = "SEE", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine", "wifi"], parking = 143, parkingDisabled = 3 }
+8100429 = { code = "SOU", wheelchair = "no", mobility = "partial", platforms = ["1/2"], parking = 10 }
+8100430 = { code = "NEF", wheelchair = "partial", platforms = ["1/2"], parking = 4 }
+8100432 = { code = "AW", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine", "wifi"], parking = 155, parkingDisabled = 3 }
+8100434 = { code = "NS", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine", "wifi"], parking = 290, parkingDisabled = 5 }
+8100437 = { code = "MN", wheelchair = "partial", platforms = ["1", "2"], parking = 15 }
+8100439 = { code = "ED", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 16, parkingDisabled = 1 }
+8100440 = { code = "SSL", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 23, parkingDisabled = 1 }
+8100441 = { code = "HTH1", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"] }
+8100442 = { code = "ATH", wheelchair = "partial", platforms = ["1/2"], parking = 25 }
+8100445 = { code = "WH", wheelchair = "yes", platforms = ["1/2"], has = ["wheelchairLift", "ticketMachine"], parking = 94, parkingDisabled = 4 }
+8100446 = { code = "WF", wheelchair = "yes", platforms = ["1/2", "3/4", "5"], has = ["assistance", "ticketMachine", "wifi"] }
+8100447 = { code = "HF", wheelchair = "yes", platforms = ["1", "3/4", "5/6", "11"], has = ["lift", "escalator", "ticketMachine", "wifi"], parking = 20 }
+8100450 = { code = "PZ", wheelchair = "yes", platforms = ["1", "2/3", "4"], has = ["lift", "ticketMachine", "wifi", "carHire"], parking = 32 }
+8100451 = { code = "ZL", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 48, parkingDisabled = 2 }
+8100455 = { code = "SEBH1", wheelchair = "partial", platforms = ["1"], parking = 11 }
+8100457 = { code = "BEH", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 73, parkingDisabled = 1 }
+8100460 = { code = "KENH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"] }
+8100463 = { code = "LON", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 15 }
+8100465 = { code = "RDFH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 35, parkingDisabled = 2 }
+8100466 = { code = "MAC", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 166, parkingDisabled = 3, parkingCharging = 2 }
+8100469 = { code = "R", wheelchair = "yes", platforms = ["1/2", "11/21"], has = ["ticketMachine", "wifi"], parking = 298, parkingDisabled = 7, parkingCharging = 2 }
+8100470 = { code = "MRN", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 30, parkingDisabled = 2 }
+8100472 = { code = "MRH1", wheelchair = "yes", mobility = "partial", platforms = ["1"], parking = 38 }
+8100473 = { code = "LATH1", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine", "wifi"] }
+8100474 = { code = "ROB", wheelchair = "yes", platforms = ["1"], parking = 2 }
+8100476 = { code = "ROG", wheelchair = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 94 }
+8100477 = { code = "HH2", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine", "wifi"] }
+8100478 = { code = "MIG", wheelchair = "partial", platforms = ["1/2"], parking = 14 }
+8100481 = { code = "SAU", wheelchair = "partial", platforms = ["1/2"], parking = 68 }
+8100482 = { code = "NDH1H", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8100483 = { code = "KH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 9 }
+8100485 = { code = "SBS", wheelchair = "yes", platforms = ["1"], parking = 91, parkingDisabled = 2 }
+8100487 = { code = "SBK", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], parking = 5, parkingDisabled = 1 }
+8100488 = { code = "BRIH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 6 }
+8100489 = { code = "MUN", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 57, parkingDisabled = 2, parkingCharging = 4 }
+8100491 = { code = "MUG", wheelchair = "yes", platforms = ["1/2"], parking = 12 }
+8100493 = { code = "SH", wheelchair = "yes", mobility = "partial", platforms = ["1", "2/3", "21/3"], has = ["lift", "ticketMachine"], parking = 231, parkingDisabled = 2 }
+8100496 = { code = "AN", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 15, parkingDisabled = 2 }
+8100499 = { code = "NIF", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 64, parkingDisabled = 2 }
+8100501 = { code = "LAV", wheelchair = "yes", platforms = ["1/2", "2/3"], has = ["lift", "ticketOffice", "ticketMachine"], parking = 288, parkingDisabled = 5, parkingCharging = 4 }
+8100502 = { code = "SMS", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8100503 = { code = "NK", wheelchair = "yes", platforms = ["1"], parking = 24 }
+8100506 = { code = "OIH1", wheelchair = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8100507 = { code = "VK", wheelchair = "yes", platforms = ["1/21", "2/3"], has = ["lift", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"] }
+8100508 = { code = "VM", wheelchair = "yes", platforms = ["1", "2/3"], has = ["wheelchairLift", "ticketMachine"], parking = 119, parkingDisabled = 1 }
+8100511 = { code = "WEY", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 20 }
+8100512 = { code = "OK", wheelchair = "yes", platforms = ["1a", "1b", "2a", "2b"], has = ["lift", "ticketMachine", "wifi"] }
+8100513 = { code = "OTT", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 95 }
+8100514 = { code = "MI", wheelchair = "yes", platforms = ["1/2", "3/4", "5/6", "7/8"], has = ["assistance", "lift", "escalator", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi"] }
+8100515 = { code = "APOH1, PAR", wheelchair = "yes", platforms = ["1", "2", "2/3", "3"], has = ["lift", "ticketMachine", "wifi"], parking = 499, parkingDisabled = 10, parkingCharging = 2 }
+8100516 = { code = "NB", wheelchair = "yes", platforms = ["1/21", "2/3", "4/5", "6/7", "8/9"], has = ["assistance", "lift", "escalator", "wheelchairLift", "ticketOffice", "ticketMachine", "wifi", "carHire"], parking = 42 }
+8100517 = { code = "WIN", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 15 }
+8100518 = { code = "ZG", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 89, parkingDisabled = 3, parkingCharging = 2 }
+8100520 = { code = "PET", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 47 }
+8100521 = { code = "PEB", wheelchair = "yes", platforms = ["1/2"], parking = 23, parkingDisabled = 2 }
+8100524 = { code = "SWH1H", wheelchair = "yes", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 80, parkingDisabled = 2 }
+8100525 = { code = "WPH1", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 129 }
+8100526 = { code = "PRA", wheelchair = "partial", platforms = ["1/2"], parking = 25 }
+8100528 = { code = "PRE", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 197, parkingDisabled = 3, parkingCharging = 4 }
+8100529 = { code = "SSVH2", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 10, parkingDisabled = 1 }
+8100531 = { code = "PUE", wheelchair = "partial", platforms = ["1/2"], has = ["ticketOffice"], parking = 21, parkingDisabled = 1 }
+8100532 = { code = "PUR", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 34 }
+8100534 = { code = "SU", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["lift", "ticketMachine", "wifi"], parking = 290, parkingDisabled = 3 }
+8100536 = { code = "KF", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 59, parkingDisabled = 2 }
+8100537 = { code = "MAE", wheelchair = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 42, parkingDisabled = 1 }
+8100538 = { code = "BDE", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 108, parkingDisabled = 1 }
+8100539 = { code = "RF", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 100, parkingDisabled = 2, parkingCharging = 2 }
+8100543 = { code = "GTTH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 51, parkingDisabled = 1 }
+8100544 = { code = "SCHH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 50, parkingDisabled = 3 }
+8100546 = { code = "HLH5", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 88, parkingDisabled = 2, parkingCharging = 2 }
+8100548 = { code = "IHH1", wheelchair = "partial", platforms = ["1"] }
+8100549 = { code = "SETK1", wheelchair = "yes", mobility = "partial" }
+8100551 = { code = "IHH2", wheelchair = "no", mobility = "partial", platforms = ["1"] }
+8100554 = { code = "HOLH1", wheelchair = "partial" }
+8100559 = { code = "SRH1", wheelchair = "yes", platforms = ["1/2"], has = ["lift"] }
+8100568 = { code = "FS", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 126, parkingDisabled = 3 }
+8100570 = { code = "GDF", wheelchair = "yes", platforms = ["1"], parking = 8 }
+8100571 = { code = "GT", wheelchair = "yes", mobility = "partial", platforms = ["1/2"], parking = 20, parkingDisabled = 1 }
+8100573 = { code = "FIH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8100576 = { code = "LILH1", wheelchair = "no", mobility = "partial", platforms = ["1"] }
+8100579 = { code = "OED", wheelchair = "yes", platforms = ["1/2"] }
+8100580 = { code = "P", wheelchair = "yes", platforms = ["1/2"], has = ["wheelchairLift", "ticketMachine"], parking = 57, parkingDisabled = 2 }
+8100582 = { code = "RGH1K", wheelchair = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8100584 = { code = "WAH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 46, parkingDisabled = 2, parkingCharging = 1 }
+8100585 = { code = "GAH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 12 }
+8100586 = { code = "SIZ", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 28 }
+8100587 = { code = "GLOH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 27 }
+8100589 = { code = "STS", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 38, parkingDisabled = 1 }
+8100590 = { code = "PGH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 138, parkingDisabled = 3 }
+8100591 = { code = "STRH1", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 144, parkingDisabled = 2 }
+8100593 = { code = "WR", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 208, parkingDisabled = 3, parkingCharging = 2 }
+8100594 = { code = "NSTH1", wheelchair = "yes", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 35 }
+8100597 = { code = "GRBH2", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8100600 = { code = "AMSH2", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 50 }
+8100602 = { code = "NSTH4H", wheelchair = "yes", platforms = ["1"], parking = 15 }
+8100609 = { code = "PH1", wheelchair = "yes", platforms = ["1"], parking = 12, parkingDisabled = 2 }
+8100611 = { code = "WIA", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 41, parkingDisabled = 4 }
+8100613 = { code = "KIH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 25, parkingDisabled = 1 }
+8100619 = { code = "AG", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 82, parkingDisabled = 2 }
+8100622 = { code = "ARB", wheelchair = "yes", platforms = ["1/2"], parking = 7 }
+8100623 = { code = "AR", wheelchair = "yes", platforms = ["1"], parking = 15 }
+8100626 = { code = "TH1", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 250 }
+8100630 = { code = "GOTH1", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine", "wifi"], parking = 13, parkingDisabled = 1 }
+8100634 = { code = "LGA", wheelchair = "yes", platforms = ["1/3", "2"], has = ["lift", "ticketMachine", "wifi"] }
+8100635 = { code = "FKH1N", wheelchair = "yes", mobility = "partial", platforms = ["1"] }
+8100637 = { code = "TFDH2", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 12, parkingDisabled = 1 }
+8100638 = { code = "RDH2M", wheelchair = "partial", platforms = ["1_"] }
+8100639 = { code = "AK", wheelchair = "no", mobility = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8100642 = { code = "AUZ", wheelchair = "partial", platforms = ["1/2"], parking = 10 }
+8100650 = { code = "TF", wheelchair = "yes", platforms = ["1/2"] }
+8100652 = { code = "TFH1", wheelchair = "yes", platforms = ["1"] }
+8100653 = { code = "FIB", wheelchair = "partial", platforms = ["1", "2/3"], parking = 8 }
+8100655 = { code = "FWAH1", wheelchair = "partial", platforms = ["1"] }
+8100656 = { code = "BB", wheelchair = "yes", platforms = ["1/2"], parking = 29 }
+8100657 = { code = "DEH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 34 }
+8100661 = { code = "BH", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 221, parkingDisabled = 1, parkingCharging = 2 }
+8100663 = { code = "SEBH3", wheelchair = "yes", platforms = ["1"], parking = 10 }
+8100668 = { code = "BLG", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 44, parkingDisabled = 2 }
+8100669 = { code = "KARH2", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 65, parkingDisabled = 2 }
+8100672 = { code = "BAMH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 49 }
+8100677 = { code = "RA", wheelchair = "yes", platforms = ["1/2"], parking = 24 }
+8100678 = { code = "RDH1M", wheelchair = "yes", platforms = ["1"] }
+8100681 = { code = "OTGH1", wheelchair = "yes", platforms = ["1"] }
+8100682 = { code = "SHH1H", wheelchair = "no", mobility = "partial", platforms = ["1"] }
+8100692 = { code = "BT", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 10 }
+8100693 = { code = "SFLH1", wheelchair = "yes", platforms = ["1"], has = ["lift", "ticketMachine"], parking = 15, parkingDisabled = 1 }
+8100695 = { code = "BRE", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 50 }
+8100698 = { code = "BU", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 184, parkingDisabled = 3, parkingCharging = 2 }
+8100705 = { code = "ELAH1", wheelchair = "yes", platforms = ["1"], parking = 5 }
+8100706 = { code = "FIBH1", wheelchair = "yes", platforms = ["1"] }
+8100708 = { code = "BVS", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 404, parkingDisabled = 5, parkingCharging = 4 }
+8100710 = { code = "GRH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8100713 = { code = "HKH3", wheelchair = "partial", platforms = ["1"], has = ["ticketOffice"], parking = 15 }
+8100716 = { code = "ERNH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 8 }
+8100719 = { code = "DK", wheelchair = "yes", mobility = "partial", platforms = ["1", "2"], parking = 138, parkingDisabled = 2 }
+8100721 = { code = "WG", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 660, parkingDisabled = 12 }
+8100722 = { code = "FDH1H", wheelchair = "yes", platforms = ["1"], parking = 12, parkingDisabled = 1 }
+8100724 = { code = "DUE", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 217, parkingDisabled = 3 }
+8100727 = { code = "GBKH1", wheelchair = "yes", platforms = ["1"] }
+8100728 = { code = "HOSH2", wheelchair = "yes", platforms = ["1_", "2_"], has = ["lift", "ticketMachine"], parking = 30 }
+8100731 = { code = "PIEH1", wheelchair = "partial", platforms = ["1"] }
+8100732 = { code = "ANTH1", wheelchair = "no", mobility = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8100733 = { code = "LFH1", wheelchair = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8100734 = { code = "PUWH1", wheelchair = "partial", platforms = ["1"] }
+8100735 = { code = "PMH2", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8100736 = { code = "EIB", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 5 }
+8100740 = { code = "OTGH4", wheelchair = "yes", platforms = ["1"], parking = 12 }
+8100745 = { code = "NOEH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 10 }
+8100746 = { code = "EDO", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 36, parkingDisabled = 1 }
+8100747 = { code = "ERN", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketOffice"], parking = 10 }
+8100749 = { code = "RWH1", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 264, parkingDisabled = 6 }
+8100757 = { code = "EZ", wheelchair = "yes", platforms = ["1/2"], parking = 11, parkingDisabled = 1 }
+8100759 = { code = "SVH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"] }
+8100763 = { code = "RZNH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 109, parkingDisabled = 6 }
+8100764 = { code = "ERF", wheelchair = "partial", platforms = ["1/2"], parking = 20 }
+8100766 = { code = "ENH1", wheelchair = "yes", platforms = ["1"], has = ["wheelchairLift", "ticketMachine"] }
+8100772 = { code = "AJH2", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"] }
+8100773 = { code = "ESU", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8100774 = { code = "SEEH2", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8100775 = { code = "ENZ", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 37, parkingDisabled = 1 }
+8100780 = { code = "FLD", wheelchair = "yes", platforms = ["1/21", "2/3"], has = ["lift", "ticketMachine"], parking = 545, parkingDisabled = 7, parkingCharging = 4 }
+8100781 = { code = "ROH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 12 }
+8100783 = { code = "FES", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 15 }
+8100784 = { code = "FWA", wheelchair = "partial", platforms = ["1/2"] }
+8100788 = { code = "VUH2", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 10 }
+8100795 = { code = "ZLK1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 82, parkingDisabled = 2 }
+8100796 = { code = "FH1", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 135 }
+8100797 = { code = "FOE", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 62, parkingDisabled = 2 }
+8100807 = { code = "LFS", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"] }
+8100808 = { code = "FT", wheelchair = "yes", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 104, parkingDisabled = 2 }
+8100813 = { code = "FH", wheelchair = "no", mobility = "partial", platforms = ["1/2"], parking = 48 }
+8100819 = { code = "GAI", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 12 }
+8100823 = { code = "HUIH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 3 }
+8100826 = { code = "GBK", platforms = ["1/2"], parking = 27 }
+8100827 = { code = "GR", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 26, parkingDisabled = 1 }
+8100828 = { code = "HFAH1H", wheelchair = "yes", platforms = ["1"], has = ["ticketOffice"] }
+8100830 = { code = "GURH1", wheelchair = "yes", platforms = ["1"], parking = 3 }
+8100831 = { code = "MOSH3", wheelchair = "partial", platforms = ["1"], has = ["ticketMachine"], parking = 8 }
+8100834 = { code = "TRAH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 9 }
+8100836 = { code = "AMSH1U", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8100842 = { code = "FKH2N", wheelchair = "yes", platforms = ["1"], parking = 4 }
+8100845 = { code = "GUN", wheelchair = "yes", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 72 }
+8100846 = { code = "MDH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 20 }
+8100847 = { code = "GRUH2", wheelchair = "partial", platforms = ["1"] }
+8100849 = { code = "VPSH1", wheelchair = "yes", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 10 }
+8100850 = { code = "GLA", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 5 }
+8100851 = { code = "SESH1", wheelchair = "yes", platforms = ["1"] }
+8100852 = { code = "RAFH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8100857 = { code = "STUH2", wheelchair = "yes", platforms = ["1"], parking = 35 }
+8100859 = { code = "LISH1", wheelchair = "yes", platforms = ["1_"] }
+8100861 = { code = "VUH1", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 26 }
+8100862 = { code = "SSVH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 12, parkingDisabled = 1 }
+8100863 = { code = "GJ", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"] }
+8100864 = { code = "ANTH3", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 6 }
+8100867 = { code = "MDH2", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 48, parkingCharging = 2 }
+8100869 = { code = "GEF", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine", "wifi"] }
+8100876 = { code = "REIH2", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 47 }
+8100878 = { code = "ROGH2", wheelchair = "no", mobility = "partial", platforms = ["1"], parking = 59, parkingDisabled = 1 }
+8100882 = { code = "GRU", wheelchair = "partial", platforms = ["1/2"], parking = 10 }
+8100886 = { code = "GOF", wheelchair = "yes", platforms = ["1"], parking = 21 }
+8100890 = { code = "SIE", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 6 }
+8100892 = { code = "TAH1", wheelchair = "yes", mobility = "partial", platforms = ["1", "2"] }
+8100894 = { code = "GUD", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 184 }
+8100906 = { code = "WK", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 108, parkingDisabled = 2 }
+8100907 = { code = "HCHH3", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], parking = 2 }
+8100914 = { code = "MIGH1", wheelchair = "no", mobility = "partial", platforms = ["1"], parking = 2 }
+8100916 = { code = "HAL", wheelchair = "yes", platforms = ["1"], parking = 18 }
+8100918 = { code = "STC", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"] }
+8100920 = { code = "WBFH2", wheelchair = "yes", platforms = ["1", "2"] }
+8100921 = { code = "HOSH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 20, parkingDisabled = 1 }
+8100922 = { code = "HFH2", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 132, parkingDisabled = 4 }
+8100925 = { code = "HND", wheelchair = "yes", platforms = ["1/2", "3"], has = ["lift", "ticketMachine"], parking = 75, parkingDisabled = 2, parkingCharging = 4 }
+8100926 = { code = "OAH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8100928 = { code = "WGH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine", "wifi"], parking = 179, parkingDisabled = 4 }
+8100929 = { code = "HW", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 46, parkingDisabled = 2 }
+8100935 = { code = "HET", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine", "wifi"] }
+8100936 = { code = "HM", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine", "wifi"], parking = 340, parkingDisabled = 6, parkingCharging = 2 }
+8100939 = { code = "KITH3", wheelchair = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8100945 = { code = "FEGH1", wheelchair = "yes", platforms = ["1"], parking = 4 }
+8100948 = { code = "MNH1", wheelchair = "partial", platforms = ["1"] }
+8100949 = { code = "HK", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"] }
+8100953 = { code = "VITH1", wheelchair = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8100956 = { code = "SIZH1", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 39 }
+8100957 = { code = "HN", wheelchair = "yes", platforms = ["1/2"], parking = 17, parkingDisabled = 1 }
+8100958 = { code = "HAI", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 91 }
+8100959 = { code = "HAIH2", wheelchair = "yes", platforms = ["1"], has = ["ticketOffice"] }
+8100961 = { code = "KZH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 17 }
+8100962 = { code = "SIH1", wheelchair = "yes", platforms = ["1"], parking = 9, parkingDisabled = 1 }
+8100970 = { code = "MBH3", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8100974 = { code = "HOE", wheelchair = "yes", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 48 }
+8100976 = { code = "HAH", wheelchair = "partial", platforms = ["1/2"], parking = 20 }
+8100980 = { code = "OTGH3", wheelchair = "no", mobility = "partial", platforms = ["1"], parking = 20 }
+8100981 = { code = "DOH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 17, parkingDisabled = 1 }
+8100983 = { code = "EZH1", wheelchair = "partial", platforms = ["1"] }
+8100984 = { code = "SNBH1", wheelchair = "yes", platforms = ["1"], parking = 12, parkingDisabled = 1 }
+8100986 = { code = "ZLH2", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 20, parkingDisabled = 1 }
+8100990 = { code = "HUI", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 8 }
+8100993 = { code = "HUEH1", wheelchair = "yes", platforms = ["1/2"], parking = 23, parkingDisabled = 1 }
+8100995 = { code = "SVH1E", wheelchair = "no", mobility = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8100996 = { code = "TRAH2", wheelchair = "no", mobility = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8100997 = { code = "STFH1", wheelchair = "no", mobility = "partial", platforms = ["1"] }
+8100999 = { code = "NEFH2", wheelchair = "yes", platforms = ["1"] }
+8101000 = { code = "IMH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 5 }
+8101003 = { code = "ID", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 66 }
+8101005 = { code = "ODH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 36, parkingDisabled = 1 }
+8101007 = { code = "ZLH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 67, parkingDisabled = 1 }
+8101010 = { code = "JD", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 27, parkingDisabled = 1 }
+8101011 = { code = "GWH1", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 189, parkingDisabled = 3 }
+8101012 = { code = "DUEH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 13 }
+8101014 = { code = "GBH1", wheelchair = "partial", platforms = ["1"] }
+8101019 = { code = "KAL", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 124, parkingDisabled = 5 }
+8101020 = { code = "GEFH1", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 12 }
+8101024 = { code = "HNAH3", wheelchair = "partial", platforms = ["1"] }
+8101025 = { code = "KAI", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"] }
+8101029 = { code = "LUH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 31, parkingDisabled = 1 }
+8101032 = { code = "MASH1H", wheelchair = "partial", platforms = ["1", "2"] }
+8101033 = { code = "BVSH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 60, parkingDisabled = 2 }
+8101036 = { code = "KEK", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 34, parkingDisabled = 2 }
+8101038 = { code = "VLH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 64, parkingDisabled = 1 }
+8101044 = { code = "KZBH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101045 = { code = "NEUH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 8 }
+8101048 = { code = "KRT", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 71, parkingDisabled = 2 }
+8101050 = { code = "EIBH1", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"] }
+8101051 = { code = "ZA", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 14, parkingDisabled = 1 }
+8101055 = { code = "KEL", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 9 }
+8101061 = { code = "SEIH1", wheelchair = "no", mobility = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 15, parkingDisabled = 1 }
+8101063 = { code = "NEUH2", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 14 }
+8101065 = { code = "ENZH1", wheelchair = "yes", platforms = ["1"], has = ["ticketOffice"] }
+8101071 = { code = "SSMH1", wheelchair = "partial", platforms = ["1"] }
+8101075 = { code = "TRH1", wheelchair = "partial", platforms = ["1a", "1b", "2a", "2b"], has = ["ticketMachine"], parking = 5 }
+8101076 = { code = "KRA", wheelchair = "no", mobility = "partial", platforms = ["2", "3"], has = ["ticketMachine"], parking = 11 }
+8101077 = { code = "TRNH3", wheelchair = "yes", platforms = ["1"], parking = 12 }
+8101079 = { code = "WEYH1", wheelchair = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 9 }
+8101080 = { code = "KE", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 28 }
+8101081 = { code = "ULH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101083 = { code = "POEH1", wheelchair = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101084 = { code = "KZ", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 113, parkingDisabled = 4, parkingCharging = 2 }
+8101085 = { code = "AMSH3", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"] }
+8101090 = { code = "MALH1", wheelchair = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 16 }
+8101091 = { code = "GRAH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 12, parkingDisabled = 2 }
+8101093 = { code = "KTH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 5 }
+8101094 = { code = "KTO", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 35 }
+8101097 = { code = "PRH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101099 = { code = "REIH3", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 4 }
+8101100 = { code = "RKH2", wheelchair = "yes", has = ["lift", "ticketMachine"], parking = 41, parkingDisabled = 1 }
+8101101 = { code = "KEN", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 15 }
+8101104 = { code = "KW", wheelchair = "partial", platforms = ["1/2"], parking = 10 }
+8101106 = { code = "NENH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 76 }
+8101110 = { code = "ROGH1", wheelchair = "yes", platforms = ["1"], parking = 33 }
+8101111 = { code = "LDF", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 115, parkingDisabled = 2 }
+8101118 = { code = "LF", wheelchair = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 4 }
+8101119 = { code = "ATH1", wheelchair = "yes", platforms = ["1"] }
+8101120 = { code = "GJH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101122 = { code = "LX", wheelchair = "no", mobility = "partial", platforms = ["1"] }
+8101124 = { code = "KOH1", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 118, parkingDisabled = 2 }
+8101126 = { code = "SSNH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 14, parkingDisabled = 1 }
+8101127 = { code = "ASTH2", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 35 }
+8101135 = { code = "LNGH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101137 = { code = "WIH1", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 110, parkingDisabled = 3, parkingCharging = 2 }
+8101141 = { code = "LNG", wheelchair = "partial", platforms = ["1"], has = ["ticketMachine"], parking = 12 }
+8101146 = { code = "SAAH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"] }
+8101148 = { code = "SDH2", wheelchair = "partial", platforms = ["1"] }
+8101150 = { code = "LG", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine", "wifi"], parking = 320 }
+8101153 = { code = "LIL", wheelchair = "yes", platforms = ["1/2"], parking = 54, parkingDisabled = 2 }
+8101154 = { code = "LIM", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 124, parkingDisabled = 1 }
+8101157 = { code = "VELH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 10 }
+8101159 = { code = "AWH3", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 12, parkingDisabled = 1 }
+8101161 = { code = "LAZ", wheelchair = "yes", platforms = ["2/1"], parking = 20, parkingDisabled = 1 }
+8101163 = { code = "LB", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["lift", "ticketMachine"], parking = 18, parkingDisabled = 8, parkingCharging = 2 }
+8101164 = { code = "FBH1", wheelchair = "yes", platforms = ["1"], parking = 22, parkingDisabled = 1 }
+8101165 = { code = "LZH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101169 = { code = "LOS", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 393, parkingDisabled = 6 }
+8101173 = { code = "ZS", wheelchair = "yes", platforms = ["1_", "2_"], has = ["ticketMachine"], parking = 53, parkingDisabled = 1 }
+8101178 = { code = "KFH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 39, parkingDisabled = 1 }
+8101180 = { code = "LAA", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 178, parkingDisabled = 3 }
+8101185 = { code = "LU", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 129, parkingDisabled = 4, parkingCharging = 2 }
+8101190 = { code = "MZH2", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 20 }
+8101193 = { code = "LZH1W", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"] }
+8101195 = { code = "WD", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 30 }
+8101197 = { code = "HUH2", wheelchair = "yes", has = ["lift", "ticketMachine"], parking = 70, parkingDisabled = 2, parkingCharging = 4 }
+8101202 = { code = "MDG", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], parking = 8 }
+8101203 = { code = "PDH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 20 }
+8101204 = { code = "MAK", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine", "wifi"], parking = 224, parkingDisabled = 6, parkingCharging = 3 }
+8101205 = { code = "GLAH1", wheelchair = "no", mobility = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8101210 = { code = "MX", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 19 }
+8101217 = { code = "TFDH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 36, parkingDisabled = 2 }
+8101218 = { code = "OEDH1", wheelchair = "partial", platforms = ["1"], parking = 15 }
+8101219 = { code = "BOH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"] }
+8101221 = { code = "MV", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 44 }
+8101223 = { code = "LAH1", wheelchair = "partial", platforms = ["1"], has = ["ticketMachine"], parking = 28 }
+8101224 = { code = "MAR", wheelchair = "no", mobility = "partial", platforms = ["1/2"] }
+8101225 = { code = "WIEH1", wheelchair = "yes", platforms = ["1"] }
+8101227 = { code = "WBFH1S", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "escalator", "ticketMachine", "wifi"] }
+8101228 = { code = "AMSH1", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"] }
+8101229 = { code = "GUKH2", wheelchair = "yes", platforms = ["1"] }
+8101230 = { code = "MD", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["lift", "ticketMachine", "wifi"], parking = 621, parkingDisabled = 13, parkingCharging = 4 }
+8101231 = { code = "MOG", wheelchair = "yes", platforms = ["1"], parking = 6 }
+8101237 = { code = "STSH1", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 41 }
+8101238 = { code = "ROH2", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 3 }
+8101239 = { code = "MAL", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 12 }
+8101241 = { code = "KELH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 32 }
+8101243 = { code = "MAS", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 17 }
+8101244 = { code = "MAH", wheelchair = "partial", platforms = ["1", "2", "3"], has = ["ticketMachine"], parking = 15 }
+8101245 = { code = "MB", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine", "carHire"], parking = 699, parkingDisabled = 16 }
+8101247 = { code = "AWH2", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 54, parkingDisabled = 2 }
+8101248 = { code = "ATHH1", wheelchair = "yes", platforms = ["1"] }
+8101255 = { code = "NKR", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 120, parkingDisabled = 2, parkingCharging = 2 }
+8101260 = { code = "TMH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 5 }
+8101261 = { code = "N", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 20, parkingDisabled = 1 }
+8101262 = { code = "ND", wheelchair = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101265 = { code = "NET", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 8 }
+8101267 = { code = "FNH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 13, parkingDisabled = 1 }
+8101272 = { code = "SNBH2", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 39, parkingDisabled = 1 }
+8101273 = { code = "MAGH1", wheelchair = "partial", platforms = ["1"], has = ["ticketMachine"], parking = 10 }
+8101274 = { code = "DOEH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 8, parkingDisabled = 1 }
+8101275 = { code = "NI", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 36, parkingDisabled = 1 }
+8101278 = { code = "LAH2", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 26 }
+8101279 = { code = "NL", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 52 }
+8101280 = { code = "HUH4", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine", "wifi"], parking = 394, parkingDisabled = 8, parkingCharging = 4 }
+8101282 = { code = "NEN", wheelchair = "partial", platforms = ["1/2"], parking = 43 }
+8101283 = { code = "NETH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 116, parkingDisabled = 4 }
+8101284 = { code = "NOE", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 30, parkingDisabled = 2 }
+8101287 = { code = "EBNH1", wheelchair = "no", mobility = "partial", platforms = ["1"] }
+8101288 = { code = "RDH3", wheelchair = "yes", platforms = ["1"], parking = 5 }
+8101289 = { code = "BH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 9 }
+8101290 = { code = "NF", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"] }
+8101292 = { code = "WAKH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 13, parkingDisabled = 1 }
+8101293 = { code = "KARH1", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 49, parkingDisabled = 1 }
+8101295 = { code = "OTGH5", wheelchair = "yes", platforms = ["1"] }
+8101299 = { code = "STHH1", wheelchair = "partial", platforms = ["1"] }
+8101306 = { code = "OEP", wheelchair = "yes", platforms = ["1"], parking = 29, parkingDisabled = 2 }
+8101308 = { code = "HOEH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 33 }
+8101311 = { code = "AUH1", wheelchair = "yes", platforms = ["1"] }
+8101312 = { code = "NLH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101313 = { code = "OBH1H", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 1, parkingDisabled = 1 }
+8101315 = { code = "SUH1", wheelchair = "yes", platforms = ["1"], parking = 10 }
+8101316 = { code = "OP", wheelchair = "no", mobility = "partial", platforms = ["1/2"], parking = 21 }
+8101317 = { code = "GEFH3", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 247, parkingDisabled = 5 }
+8101319 = { code = "HOH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101320 = { code = "ORT", wheelchair = "yes", platforms = ["1"] }
+8101322 = { code = "OAH2", wheelchair = "no", mobility = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8101324 = { code = "VKH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101327 = { code = "OTG", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], parking = 12 }
+8101328 = { code = "TIH1", wheelchair = "no", mobility = "partial", platforms = ["1"] }
+8101329 = { code = "ON", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101332 = { code = "EDBH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 25, parkingDisabled = 2 }
+8101336 = { code = "LDFH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 21 }
+8101338 = { code = "PAU", wheelchair = "yes", platforms = ["1/2"], parking = 17, parkingDisabled = 1 }
+8101342 = { code = "HFH4", wheelchair = "partial", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 11 }
+8101345 = { code = "WST", wheelchair = "yes", platforms = ["1", "2/3", "4"], has = ["lift", "wheelchairLift", "ticketMachine", "carHire"], parking = 449, parkingDisabled = 10, parkingCharging = 14 }
+8101346 = { code = "LGH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 64, parkingDisabled = 2 }
+8101347 = { code = "SGKH1", wheelchair = "partial", mobility = "yes", platforms = ["1"] }
+8101349 = { code = "GRUH3", wheelchair = "yes", platforms = ["1"], parking = 8, parkingDisabled = 1 }
+8101351 = { code = "HCHH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"] }
+8101352 = { code = "BF", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 24 }
+8101353 = { code = "RFH1", wheelchair = "yes", platforms = ["1", "2"], parking = 7, parkingDisabled = 1 }
+8101356 = { code = "PIC", wheelchair = "yes", platforms = ["1", "2"] }
+8101358 = { code = "ASTH1", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"] }
+8101361 = { code = "GZH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 60, parkingDisabled = 2 }
+8101363 = { code = "PLK", wheelchair = "partial", platforms = ["1"], parking = 24 }
+8101367 = { code = "GUDH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 207, parkingDisabled = 2 }
+8101369 = { code = "PEM", wheelchair = "yes", platforms = ["1/2"], parking = 32 }
+8101370 = { code = "PN", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 15, parkingDisabled = 1 }
+8101373 = { code = "UZ", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 15 }
+8101374 = { code = "PL", wheelchair = "yes", platforms = ["1/2"] }
+8101375 = { code = "VWH1", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 10, parkingDisabled = 1 }
+8101376 = { code = "PH", wheelchair = "partial", platforms = ["1"] }
+8101377 = { code = "FMH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 20 }
+8101381 = { code = "PMH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 35 }
+8101383 = { code = "WOGH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 38, parkingDisabled = 2, parkingCharging = 2 }
+8101386 = { code = "GRBH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101387 = { code = "PD", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 68, parkingDisabled = 2 }
+8101389 = { code = "LZH2", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 5 }
+8101390 = { code = "TNH1", wheelchair = "yes", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 110, parkingDisabled = 2 }
+8101391 = { code = "PUS", wheelchair = "partial", platforms = ["1", "2"], parking = 28 }
+8101393 = { code = "TRH2", wheelchair = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 3 }
+8101394 = { code = "PIE", wheelchair = "partial", platforms = ["1/2"], parking = 18 }
+8101395 = { code = "KRDH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 8 }
+8101396 = { code = "WGM", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 41, parkingDisabled = 2 }
+8101398 = { code = "PU", wheelchair = "yes", platforms = ["2/1", "3/4"], has = ["lift", "ticketMachine", "wifi"] }
+8101399 = { code = "PRAH2", wheelchair = "yes", platforms = ["1"], parking = 3 }
+8101401 = { code = "PT", wheelchair = "yes", platforms = ["1/2"], parking = 7 }
+8101402 = { code = "UFH1", wheelchair = "yes", platforms = ["1"] }
+8101403 = { code = "PUB", wheelchair = "partial", platforms = ["1", "2/3"], parking = 78, parkingDisabled = 2 }
+8101404 = { code = "UPZ", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 193, parkingDisabled = 1, parkingCharging = 2 }
+8101405 = { code = "SYH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 61, parkingDisabled = 1 }
+8101406 = { code = "AJH4", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 49, parkingDisabled = 2 }
+8101408 = { code = "GOFH3", wheelchair = "yes", platforms = ["1"], parking = 20 }
+8101409 = { code = "PUW", wheelchair = "yes", platforms = ["1", "2"] }
+8101414 = { code = "ERFH1", wheelchair = "yes", mobility = "partial", platforms = ["1"] }
+8101415 = { code = "RAF", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 69, parkingDisabled = 4 }
+8101416 = { code = "NHH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 27 }
+8101419 = { code = "RH", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 11 }
+8101421 = { code = "BRH1", wheelchair = "yes", platforms = ["1"], parking = 5 }
+8101428 = { code = "RZ", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 17 }
+8101430 = { code = "REG", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 40 }
+8101431 = { code = "REI", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 5, parkingDisabled = 1 }
+8101439 = { code = "HNH1", wheelchair = "yes", platforms = ["1"] }
+8101447 = { code = "RO", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 14 }
+8101448 = { code = "ROP", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 5 }
+8101449 = { code = "HKH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101450 = { code = "PIVH1", wheelchair = "yes", platforms = ["1"], parking = 30, parkingDisabled = 1 }
+8101453 = { code = "HFAH1", wheelchair = "partial", platforms = ["1", "1b"], has = ["ticketMachine"], parking = 4 }
+8101454 = { code = "STUH1", wheelchair = "yes", platforms = ["1"], parking = 33 }
+8101457 = { code = "TSH1", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 24 }
+8101463 = { code = "PUSH2", wheelchair = "yes", mobility = "partial", platforms = ["1"] }
+8101467 = { code = "GOEH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 13 }
+8101468 = { code = "POEH2", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101469 = { code = "AX", wheelchair = "yes", platforms = ["1/2"] }
+8101470 = { code = "AJ", wheelchair = "no", mobility = "partial", platforms = ["1", "2"] }
+8101471 = { code = "BLEH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 44 }
+8101473 = { code = "WWB", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine", "wifi"] }
+8101477 = { code = "SBL", wheelchair = "yes", platforms = ["2/3"], has = ["lift", "ticketMachine"], parking = 213, parkingDisabled = 3 }
+8101478 = { code = "LNGH2", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101480 = { code = "WIEH3", wheelchair = "partial", platforms = ["1"] }
+8101481 = { code = "SRH2", wheelchair = "yes", platforms = ["1", "2"] }
+8101489 = { code = "NBH1S", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 146, parkingDisabled = 3 }
+8101494 = { code = "OEBH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 6 }
+8101496 = { code = "FOEH1", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 29, parkingDisabled = 1 }
+8101498 = { code = "GEFH2", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 6 }
+8101500 = { code = "PLKH2", wheelchair = "no", mobility = "partial", platforms = ["1"] }
+8101501 = { code = "SGE", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketOffice"], parking = 93, parkingDisabled = 3 }
+8101502 = { code = "SGEH1", wheelchair = "yes", platforms = ["1_"], has = ["ticketMachine"], parking = 29, parkingDisabled = 1 }
+8101504 = { code = "TELH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 7 }
+8101505 = { code = "LADH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 4 }
+8101506 = { code = "MAUH1", wheelchair = "no", mobility = "partial", platforms = ["1"], parking = 5 }
+8101510 = { code = "WMH1", wheelchair = "yes", platforms = ["1"], parking = 3, parkingDisabled = 1 }
+8101514 = { code = "SPWH2", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"] }
+8101516 = { code = "OEPH1", wheelchair = "yes", platforms = ["1"] }
+8101520 = { code = "SEMH1", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"] }
+8101521 = { code = "STH", wheelchair = "partial", platforms = ["1", "2"], parking = 34, parkingDisabled = 2 }
+8101522 = { code = "SI", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 35, parkingDisabled = 2 }
+8101523 = { code = "MBH2H", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101524 = { code = "DUEH2", wheelchair = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 13 }
+8101529 = { code = "STIH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101530 = { code = "SPWH1", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 12 }
+8101534 = { code = "LAWH2", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 10, parkingDisabled = 1 }
+8101535 = { code = "SNB", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 114, parkingDisabled = 3, parkingCharging = 4 }
+8101536 = { code = "AGH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 16 }
+8101538 = { code = "SF", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 12, parkingDisabled = 1 }
+8101539 = { code = "ELH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101540 = { code = "SRB", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 43, parkingDisabled = 3 }
+8101543 = { code = "LTH2", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 10 }
+8101545 = { code = "SFL", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 154, parkingDisabled = 3 }
+8101546 = { code = "SGK", wheelchair = "partial", platforms = ["1/2"], parking = 18 }
+8101548 = { code = "SIH2", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 10 }
+8101553 = { code = "WBFH1", wheelchair = "yes", platforms = ["1/2"], has = ["escalator", "ticketMachine", "wifi"] }
+8101555 = { code = "SAHH1", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"] }
+8101556 = { code = "SG", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "wifi"] }
+8101558 = { code = "HWH1", wheelchair = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101567 = { code = "LBH1", wheelchair = "no", mobility = "partial", platforms = ["1/2", "3"], has = ["ticketMachine"], parking = 61 }
+8101571 = { code = "HPH1", wheelchair = "yes", platforms = ["1", "2"] }
+8101573 = { code = "HKH2", wheelchair = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8101578 = { code = "KOH2", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 36, parkingDisabled = 2 }
+8101579 = { code = "MHH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101585 = { code = "RKH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 18, parkingDisabled = 1 }
+8101586 = { code = "SHR", wheelchair = "partial", platforms = ["1"] }
+8101587 = { code = "MOSH2H", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 48, parkingDisabled = 2 }
+8101592 = { code = "RU", wheelchair = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 5, parkingDisabled = 1 }
+8101593 = { code = "KZBH2", wheelchair = "yes", has = ["ticketMachine"] }
+8101595 = { code = "SHF", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 359, parkingDisabled = 8, parkingCharging = 4 }
+8101596 = { code = "SPS", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 10 }
+8101597 = { code = "SP", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "wheelchairLift", "ticketMachine"], parking = 102, parkingDisabled = 4 }
+8101598 = { code = "SSV", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 10, parkingDisabled = 1 }
+8101600 = { code = "ENZK1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 119, parkingDisabled = 3 }
+8101601 = { code = "SWB", wheelchair = "partial", platforms = ["1/2"], parking = 30 }
+8101605 = { code = "SHRH1", wheelchair = "no", mobility = "partial", platforms = ["1"] }
+8101609 = { code = "SBWH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 26 }
+8101611 = { code = "PTTH1", wheelchair = "yes", platforms = ["1"] }
+8101612 = { code = "SBB", wheelchair = "no", mobility = "partial", platforms = ["1"], parking = 10 }
+8101614 = { code = "SY", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 59, parkingDisabled = 1 }
+8101617 = { code = "SAGH1", wheelchair = "yes", platforms = ["1"], has = ["ticketOffice"] }
+8101619 = { code = "SUE", wheelchair = "yes", platforms = ["1/2", "3/4"], has = ["lift", "ticketMachine", "wifi"] }
+8101622 = { code = "BRH2", wheelchair = "yes", platforms = ["1"], parking = 11, parkingDisabled = 1 }
+8101623 = { code = "EZH2", wheelchair = "yes", platforms = ["1"], parking = 5, parkingDisabled = 1 }
+8101629 = { code = "SS", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 19, parkingDisabled = 1 }
+8101634 = { code = "DOH2", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 41 }
+8101635 = { code = "WHH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101640 = { code = "TI", wheelchair = "partial", platforms = ["1/2", "1/3"], parking = 29, parkingDisabled = 1 }
+8101641 = { code = "NWH1", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "escalator", "ticketMachine", "wifi"] }
+8101643 = { code = "TRN", wheelchair = "yes", platforms = ["1/2"], parking = 13, parkingDisabled = 1 }
+8101644 = { code = "GAEH2", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 14 }
+8101645 = { code = "LILH2", wheelchair = "yes", platforms = ["1"] }
+8101646 = { code = "SILH2", wheelchair = "yes", platforms = ["1"], parking = 18, parkingDisabled = 1 }
+8101647 = { code = "TAT", wheelchair = "no", mobility = "partial", platforms = ["1/2"] }
+8101650 = { code = "PM", wheelchair = "yes", platforms = ["1/2", "11"], has = ["lift", "ticketMachine", "wifi"], parking = 226, parkingDisabled = 2, parkingCharging = 2 }
+8101651 = { code = "MOSH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 6 }
+8101652 = { code = "LIFH1", wheelchair = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8101653 = { code = "GOEH1A", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 64 }
+8101656 = { code = "TATH1", wheelchair = "no", mobility = "partial", platforms = ["1"] }
+8101658 = { code = "NSTH3H", wheelchair = "yes", platforms = ["1"], parking = 19 }
+8101661 = { code = "TN", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine", "wifi"], parking = 246, parkingDisabled = 5, parkingCharging = 4 }
+8101664 = { code = "FLDH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 4 }
+8101669 = { code = "FELH1", wheelchair = "partial", platforms = ["1"], has = ["ticketMachine"] }
+8101670 = { code = "TM", wheelchair = "no", mobility = "partial", platforms = ["2", "3", "4", "5"], has = ["ticketMachine"], parking = 32 }
+8101674 = { code = "ENH2", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 6 }
+8101675 = { code = "TH", wheelchair = "yes", platforms = ["1"] }
+8101676 = { code = "POWH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 3, parkingDisabled = 1 }
+8101678 = { code = "TEL", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 16, parkingDisabled = 1 }
+8101682 = { code = "TIK1", wheelchair = "partial", platforms = ["1"] }
+8101684 = { code = "TX", wheelchair = "partial", platforms = ["1"], parking = 10 }
+8101686 = { code = "TEH1", wheelchair = "no", mobility = "partial", platforms = ["1"], has = ["ticketMachine"], parking = 4 }
+8101690 = { code = "T", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 64, parkingDisabled = 2 }
+8101692 = { code = "TUS", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"] }
+8101694 = { code = "FUEH1", wheelchair = "partial", platforms = ["1"], parking = 3, parkingDisabled = 1 }
+8101695 = { code = "UL", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 40, parkingDisabled = 2 }
+8101696 = { code = "WILH1", wheelchair = "yes", platforms = ["1"], parking = 6 }
+8101697 = { code = "WOLH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 13, parkingDisabled = 1 }
+8101700 = { code = "UH", wheelchair = "yes", platforms = ["1"] }
+8101701 = { code = "SBLH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 49, parkingDisabled = 1 }
+8101702 = { code = "KENH2", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 17 }
+8101706 = { code = "HOR", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101709 = { code = "UP", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 9, parkingDisabled = 1 }
+8101711 = { code = "WZH1", wheelchair = "partial", platforms = ["1"] }
+8101713 = { code = "UPH2", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101716 = { code = "VIW", wheelchair = "partial", platforms = ["1"], parking = 10 }
+8101717 = { code = "VN", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 8, parkingDisabled = 1 }
+8101718 = { code = "HLH2A", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 61, parkingDisabled = 3, parkingCharging = 1 }
+8101720 = { code = "SSVH3", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 9, parkingDisabled = 1 }
+8101723 = { code = "VOI", wheelchair = "partial", platforms = ["1", "2"], parking = 6 }
+8101728 = { code = "VL", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 12 }
+8101736 = { code = "AKH1", wheelchair = "yes", platforms = ["1"], parking = 3 }
+8101742 = { code = "WAK", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 87 }
+8101745 = { code = "WAG", wheelchair = "yes", platforms = ["1/2"], parking = 18 }
+8101747 = { code = "OTTH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 126, parkingDisabled = 2 }
+8101748 = { code = "GAEH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101752 = { code = "WEM", wheelchair = "yes", platforms = ["1"], parking = 4 }
+8101754 = { code = "WL", wheelchair = "yes", platforms = ["1/2"] }
+8101755 = { code = "WEB", wheelchair = "yes", platforms = ["1/2"], parking = 10 }
+8101760 = { code = "HFH3", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 12 }
+8101764 = { code = "FSH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 59, parkingDisabled = 2 }
+8101768 = { code = "WM", wheelchair = "yes", platforms = ["1/2"], parking = 8 }
+8101769 = { code = "WIL", wheelchair = "partial", platforms = ["1/2"], parking = 8 }
+8101771 = { code = "GOEH2", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 63, parkingDisabled = 2 }
+8101774 = { code = "WI", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"], parking = 165, parkingDisabled = 3 }
+8101776 = { code = "KITH2", wheelchair = "partial", platforms = ["1", "2"] }
+8101778 = { code = "GDFH1", wheelchair = "partial", platforms = ["1"] }
+8101781 = { code = "WZ", wheelchair = "partial", platforms = ["1/2"], parking = 29 }
+8101783 = { code = "PFH2", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 23, parkingDisabled = 2 }
+8101784 = { code = "SCH3", wheelchair = "yes", platforms = ["1"], parking = 11, parkingDisabled = 1 }
+8101785 = { code = "NEUH1P", wheelchair = "yes", platforms = ["1"] }
+8101787 = { code = "REGH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101788 = { code = "WIT", wheelchair = "yes", platforms = ["1/2"] }
+8101789 = { code = "EDH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 21, parkingDisabled = 1 }
+8101791 = { code = "FLDH2", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101792 = { code = "JTIH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"], parking = 3 }
+8101793 = { code = "WOL", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"], parking = 852, parkingDisabled = 14, parkingCharging = 2 }
+8101794 = { code = "ATH2", wheelchair = "partial", platforms = ["1"] }
+8101795 = { code = "BTH1", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101796 = { code = "WOE", wheelchair = "partial", platforms = ["1/2"], parking = 15 }
+8101797 = { code = "OPH1", wheelchair = "partial", platforms = ["1"] }
+8101803 = { code = "NSTH2", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101806 = { code = "WEG", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 6 }
+8101810 = { code = "WULH1H", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8101819 = { code = "RIH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 18, parkingDisabled = 3 }
+8101820 = { code = "CF", wheelchair = "yes", platforms = ["1/2"], has = ["lift"] }
+8101822 = { code = "ZF", wheelchair = "no", mobility = "partial", platforms = ["1/2"], has = ["ticketMachine"], parking = 360, parkingDisabled = 4 }
+8101825 = { code = "AWH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 30, parkingDisabled = 1 }
+8101826 = { code = "SBKH1", wheelchair = "partial", platforms = ["1"] }
+8101829 = { code = "ZU", wheelchair = "no", mobility = "partial", platforms = ["1", "2/3"], has = ["ticketMachine"], parking = 72 }
+8101837 = { code = "GRUH1", wheelchair = "yes", platforms = ["1"] }
+8101841 = { code = "WIEH2", wheelchair = "partial", platforms = ["1"] }
+8101845 = { code = "SPRH2", wheelchair = "yes", platforms = ["1"], parking = 76 }
+8101851 = { code = "PUSH1", wheelchair = "yes", platforms = ["1"] }
+8101852 = { code = "SCB", wheelchair = "partial", platforms = ["1"], parking = 5 }
+8101857 = { code = "VOIH2", wheelchair = "partial", platforms = ["1"], parking = 5 }
+8101858 = { code = "ORTH1", wheelchair = "partial", platforms = ["1"], parking = 26 }
+8101863 = { code = "PLKH1", wheelchair = "yes", platforms = ["1"], parking = 3 }
+8101871 = { code = "MSW", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8101877 = { code = "PFH3", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 15 }
+8101898 = { code = "NDH1", wheelchair = "no", mobility = "partial", platforms = ["1"] }
+8101917 = { code = "AJH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 33, parkingDisabled = 1 }
+8101918 = { code = "WIH2", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 263, parkingDisabled = 5, parkingCharging = 3 }
+8101934 = { code = "NWH2, HAK", wheelchair = "yes", platforms = ["1", "2", "11/12"], has = ["lift", "escalator", "ticketMachine", "wifi"] }
+8101937 = { code = "WFH1", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "escalator", "ticketMachine", "wifi"] }
+8101946 = { code = "WLH1", wheelchair = "yes", platforms = ["1"] }
+8101950 = { code = "BGH1", wheelchair = "yes", platforms = ["1/2"], has = ["ticketMachine"] }
+8101955 = { code = "PUWH1A", wheelchair = "yes", platforms = ["1"] }
+8101973 = { code = "WILH1A", wheelchair = "yes", platforms = ["1"] }
+8101974 = { code = "WOEH2", wheelchair = "yes", platforms = ["1"] }
+8101975 = { code = "PEMH1", wheelchair = "yes", platforms = ["1"] }
+8101988 = { code = "WAGH1", wheelchair = "yes", platforms = ["1"] }
+8101990 = { code = "VNH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 37, parkingDisabled = 1 }
+8102006 = { code = "AJH5", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"], parking = 38, parkingDisabled = 4 }
+8102007 = { code = "MBH1H", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8102009 = { code = "NSTH2H", wheelchair = "yes", platforms = ["1"], parking = 16, parkingDisabled = 1 }
+8102016 = { code = "ARBH1", wheelchair = "yes", platforms = ["1"], parking = 47, parkingDisabled = 2 }
+8102017 = { code = "NBH1A", wheelchair = "yes", platforms = ["1"] }
+8102042 = { code = "LIEH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 6, parkingDisabled = 1 }
+8102045 = { code = "SBE", wheelchair = "yes", platforms = ["1", "2/3"], has = ["lift", "ticketMachine"] }
+8102046 = { code = "ENSH1", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"], parking = 86, parkingDisabled = 3 }
+8102047 = { code = "HLH3", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 40, parkingDisabled = 4 }
+8102048 = { code = "SBA", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "escalator", "ticketMachine"] }
+8102049 = { code = "HLH1A", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"] }
+8102050 = { code = "MESH2", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 56, parkingDisabled = 2 }
+8102052 = { code = "SBJ", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"] }
+8102053 = { code = "ZLH3", wheelchair = "no", mobility = "partial", platforms = ["1", "2"], has = ["ticketMachine"] }
+8102054 = { code = "AJH3A", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 16, parkingDisabled = 2 }
+8102055 = { code = "SBMH1", wheelchair = "yes", platforms = ["1", "2"], has = ["lift"] }
+8102056 = { code = "RH1H", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8102057 = { code = "HFH1", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 127, parkingDisabled = 3 }
+8102058 = { code = "WOEH1A", wheelchair = "partial", platforms = ["1"] }
+8102059 = { code = "TFD", wheelchair = "yes", platforms = ["1/2", "3/4", "5"], has = ["lift", "wheelchairLift", "ticketMachine", "wifi", "carHire"], parking = 1572, parkingDisabled = 22, parkingCharging = 4 }
+8102062 = { code = "NSW", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8102063 = { code = "LFG", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"] }
+8102068 = { code = "MUNH1", wheelchair = "yes", platforms = ["1"] }
+8102105 = { code = "HH1", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"] }
+8102149 = { code = "FASH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 31, parkingDisabled = 2 }
+8102888 = { code = "STY", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine", "wifi"] }
+8103000 = { code = "WSP, WBF", wheelchair = "yes", platforms = ["1", "2", "3/4", "5/6", "7/8", "9/10", "11/12"], has = ["lift", "escalator", "wifi"] }
+8103174 = { code = "PUH1A", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"], parking = 53, parkingDisabled = 2 }
+8103487 = { code = "GOBH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8103490 = { code = "GDB", wheelchair = "yes", platforms = ["1", "2/3", "4/5", "6"], has = ["lift"] }
+8103644 = { code = "KTH2", wheelchair = "yes", platforms = ["1", "2"], has = ["ticketMachine"] }
+8103840 = { code = "KTH1A", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 22, parkingDisabled = 2 }
+8103842 = { code = "KTS", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"] }
+8104229 = { code = "ELH3", wheelchair = "yes", platforms = ["1/2"], has = ["lift", "ticketMachine"] }
+8105481 = { code = "LWA", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketOffice"] }
+8105979 = { code = "RUH1", wheelchair = "yes", platforms = ["1"], has = ["ticketMachine"], parking = 4 }
+8105982 = { code = "SILH1H", wheelchair = "yes", platforms = ["1"], parking = 11, parkingDisabled = 1 }
+8105987 = { code = "HH3", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine", "wifi"] }
+8106002 = { code = "NIH1", wheelchair = "yes", has = ["ticketMachine"] }
+8106003 = { code = "SPRH3", wheelchair = "yes", platforms = ["1"], has = ["carHire"] }
+8110427 = { code = "SEEH1H", wheelchair = "yes", platforms = ["1", "2"], has = ["lift", "ticketMachine"] }

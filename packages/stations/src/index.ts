@@ -37,3 +37,56 @@ export interface GtfsHafasEntry {
 }
 
 export type GtfsHafasMap = Record<string, GtfsHafasEntry>;
+
+/** can be used independently: yes, partly, no */
+export type Access = "yes" | "partial" | "no";
+
+export type Facility =
+  | "assistance"
+  | "lift"
+  | "escalator"
+  | "wheelchairLift"
+  | "ticketOffice"
+  | "ticketMachine"
+  | "wifi"
+  | "carHire";
+
+/** a station in data/facilities.toml (src/infra.ts, ÖBB-Infrastruktur); unknown: left out */
+export interface StationFacilities {
+  /** operating-point code as published, upper case ("KT", "RUH1") */
+  code?: string;
+  /** independent use with a wheelchair */
+  wheelchair?: Access;
+  /** independent use for people with reduced mobility, if it differs */
+  mobility?: Access;
+  /** platforms: "1", "2/3" */
+  platforms?: string[];
+  has?: Facility[];
+  /** park and ride spaces (needs a rail ticket), of these for disabled people / with a charger */
+  parking?: number;
+  parkingDisabled?: number;
+  parkingCharging?: number;
+}
+
+/** data/facilities.toml by HAFAS station id */
+export interface FacilitiesFile {
+  /** timetable period it is valid for (ISO) */
+  from: string | null;
+  to: string | null;
+  source: string;
+  stations: Record<string, StationFacilities>;
+}
+
+/**
+ * minimum change times of a station in minutes: the usual one, then the pairs of tracks with
+ * another one, as "2-3:4"
+ */
+export type ChangeTimes = [usual: number, ...pairs: string[]];
+
+/** data/change-times.toml by HAFAS station id */
+export interface ChangeTimesFile {
+  from: string | null;
+  to: string | null;
+  source: string;
+  stations: Record<string, ChangeTimes>;
+}

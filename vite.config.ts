@@ -71,6 +71,8 @@ export default defineConfig({
       "db:build": { command: "vpx packages/db/src/build.ts", cache: false },
       "stations:build": { command: "vpx packages/stations/src/build.ts", cache: false },
       "stations:abbr": { command: "vpx packages/stations/src/abbr.ts", cache: false },
+      // ÖBB-Infrastruktur NeTEx zip (download to .cache/ first) → facilities and change times
+      "stations:infra": { command: "vpx packages/stations/src/infra.ts", cache: false },
       "trains:build": { command: "vpx packages/trains/src/build.ts", cache: false },
       // ÖBB-Infrastruktur "Zugfahrten" zip (download to .cache/ first) → data/punctuality-<year>
       "trains:punctuality": { command: "vpx packages/trains/src/punctuality.ts", cache: false },
