@@ -20,6 +20,16 @@ test("station board lists departures with delays", async ({ page }) => {
   await expect(page.locator("sup").first()).toBeVisible();
 });
 
+test("station and train page show ÖBB-Infrastruktur data", async ({ page }) => {
+  await page.goto("/station/8103000");
+  const infra = page.locator("details", { hasText: "ÖBB-Infrastruktur AG" });
+  await expect(infra).toContainText("3/4, 5/6"); // platforms of Wien Hbf
+  await page.goto("/train/RJX-162");
+  await expect(page.locator("section.card", { hasText: "ÖBB-Infrastruktur AG" })).toContainText(
+    /\d+ % /,
+  );
+});
+
 test("journeys render timeline and details", async ({ page }) => {
   await page.goto("/j/8103000/8100173");
   await expect(page.locator("svg[aria-label=timeline]")).toBeVisible();
