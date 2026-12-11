@@ -132,6 +132,16 @@ export default {
     notFound: "Zug nicht gefunden.",
     pickDate: "Datum",
     delayProfile: "Verspätung entlang der Strecke",
+    punctuality: {
+      title: "Pünktlichkeit",
+      onTime: "{share} % pünktlich",
+      onTimeTip: "Weniger als 5:30 Minuten verspätet am letzten Messpunkt des Zuges in Österreich",
+      typical: "typisch {delay}",
+      p90: "9 von 10 Fahrten höchstens {delay}",
+      cancelled: "{n} von {total} ausgefallen",
+      basis:
+        "Am letzten Messpunkt in Österreich, {runs} Fahrten im Fahrplan {year} ({from} – {to})",
+    },
   },
   him: {
     kinds: "Art der Meldung",
@@ -633,6 +643,7 @@ export default {
     cached: "Cache",
   },
   common: {
+    dataSource: "Datenquelle",
     skip: "Zum Inhalt springen",
     imprint: "Impressum",
     privacy: "Datenschutz",
@@ -681,6 +692,7 @@ export default {
     osm: "Strecken, Gleise, Geschwindigkeiten, Signale, Bahnsteige, Betriebsstellenabkürzungen",
     osmBy: "© OpenStreetMap-Mitwirkende, über Geofabrik",
     wikidata: "Wikidata-Objekte der Strecken",
+    punctuality: "Österreich: Pünktlichkeit der Züge",
     coast: "Küstenlinie der Infrastrukturnetzkarte",
     terrain: "Höhenprofile der Strecken (Geländemodell)",
     publicDomain: "gemeinfrei",

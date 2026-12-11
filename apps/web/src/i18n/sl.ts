@@ -130,6 +130,16 @@ export default {
     notFound: "Vlak ni najden.",
     pickDate: "Datum",
     delayProfile: "Zamuda vzdolž poti",
+    punctuality: {
+      title: "Točnost",
+      onTime: "{share} % točnih",
+      onTimeTip: "Manj kot 5:30 minute zamude na zadnji merilni točki vlaka v Avstriji",
+      typical: "običajno {delay}",
+      p90: "9 od 10 voženj največ {delay}",
+      cancelled: "odpovedanih {n} od {total}",
+      basis:
+        "Na zadnji merilni točki v Avstriji, število voženj v voznem redu {year}: {runs} ({from} – {to})",
+    },
   },
   him: {
     kinds: "Vrsta sporočila",
@@ -632,6 +642,7 @@ export default {
     cached: "iz predpomnilnika",
   },
   common: {
+    dataSource: "Vir podatkov",
     skip: "Preskoči na vsebino",
     imprint: "Kolofon",
     privacy: "Zasebnost",
@@ -680,6 +691,7 @@ export default {
     osm: "Proge, tiri, hitrosti, signali, perroni, okrajšave postaj",
     osmBy: "© sodelavci OpenStreetMap, prek Geofabrik",
     wikidata: "Elementi Wikidata prog",
+    punctuality: "Avstrija: točnost vlakov",
     coast: "Obala na zemljevidu omrežja",
     terrain: "Višinski profili prog (model terena)",
     publicDomain: "javna domena",

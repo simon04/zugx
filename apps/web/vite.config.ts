@@ -99,10 +99,12 @@ export default defineConfig({
           "**/dep-*.js",
           "**/runs-*.js",
           "**/trains-*.full-*.js",
+          "**/punctuality-2*.js",
         ],
         runtimeCaching: [
           {
-            urlPattern: /\/assets\/(corridor-|vzg-|dep-|runs-|trains-\d{4}\.full-)[^/]+\.js$/,
+            urlPattern:
+              /\/assets\/(corridor-|vzg-|dep-|runs-|trains-\d{4}\.full-|punctuality-\d{4}-)[^/]+\.js$/,
             handler: "CacheFirst",
             options: { cacheName: "zugx-data", expiration: { maxEntries: 40 } },
           },

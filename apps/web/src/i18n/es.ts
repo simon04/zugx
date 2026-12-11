@@ -132,6 +132,17 @@ export default {
     notFound: "Tren no encontrado.",
     pickDate: "Fecha",
     delayProfile: "Retraso a lo largo del recorrido",
+    punctuality: {
+      title: "Puntualidad",
+      onTime: "{share} % puntual",
+      onTimeTip:
+        "Menos de 5:30 minutos de retraso en el último punto de medición del tren en Austria",
+      typical: "normalmente {delay}",
+      p90: "9 de cada 10 viajes como máximo {delay}",
+      cancelled: "{n} de {total} suprimidos",
+      basis:
+        "En su último punto de medición en Austria, {runs} viajes en el horario {year} ({from} – {to})",
+    },
   },
   him: {
     kinds: "Tipo de aviso",
@@ -635,6 +646,7 @@ export default {
     cached: "en caché",
   },
   common: {
+    dataSource: "Fuente de los datos",
     skip: "Saltar al contenido",
     imprint: "Aviso legal",
     privacy: "Privacidad",
@@ -684,6 +696,7 @@ export default {
     osm: "Líneas, vías, velocidades, señales, andenes, abreviaturas de estaciones",
     osmBy: "© colaboradores de OpenStreetMap, vía Geofabrik",
     wikidata: "Elementos de Wikidata de las líneas",
+    punctuality: "Austria: puntualidad de los trenes",
     coast: "Línea de costa del mapa de la red",
     terrain: "Perfiles de altitud de las líneas (modelo del terreno)",
     publicDomain: "dominio público",

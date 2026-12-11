@@ -11,6 +11,7 @@
 
 - **Stop list**: arrival and departure times with delays, platform; cancelled stops struck through, additional stops marked `+`. Stops already passed are faded; the current position is the filled dot (pulsing while the train stands at a station) — computed from realtime times vs. now.
 - **Delay profile**: delay per stop (departure delay, else arrival delay) as a line; dots in the same delay colours.
+- **Punctuality** (trains in Austria): share of runs less than 5:30 min late (as ÖBB counts), median delay, the delay 9 of 10 runs stay within, and cancelled runs, per train number and timetable year. Measured by ÖBB-Infrastruktur at the train's **last point in Austria**: usually a signal or yard just before or after the final station; for a train going abroad it is the border, not the destination. Only trains with at least 20 measured runs; a day in a new timetable without statistics shows the previous timetable's, with its period. Built by `vp run trains:punctuality`.
 - **Map**: HAFAS route polyline (falls back to straight lines between stops); stops as markers coloured by their delay with the same scale as the radar (7 classes from green (or dark blue) to red: on time / 1–2′ / 3–5′ / 6–9′ / 10–19′ / 20–59′ / ≥ 60′ (finer than vonatinfo in the low range), grey = no realtime data), stops still ahead slightly larger; tooltip with time and delay.
 - **Running days**: HAFAS' own text (e.g. "not every day: 13 Nov until 12 Dec 2026").
 - **Operator**: see [station-board.md](station-board.md) for the "Nahreisezug" placeholder.

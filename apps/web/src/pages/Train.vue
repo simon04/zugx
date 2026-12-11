@@ -7,6 +7,7 @@ import { useRoute, useRouter } from "vue-router";
 import LineBadge from "../components/LineBadge.vue";
 import Remarks from "../components/Remarks.vue";
 import TrainParts from "../components/TrainParts.vue";
+import TrainPunctuality from "../components/TrainPunctuality.vue";
 import TripStops from "../components/TripStops.vue";
 import Status from "../components/Status.vue";
 import { api } from "../lib/api.ts";
@@ -124,7 +125,7 @@ const trainName = computed(() => {
   return l.trainNumber ? `${l.category.toUpperCase()} ${l.trainNumber}` : l.name;
 });
 
-/** the Buchfahrplan covers the Austrian lines: two stops in Austria (IBNR 81…) */
+/** the Buchfahrplan and the punctuality cover the Austrian lines: two stops in Austria (IBNR 81…) */
 const inAustria = computed(
   () => (trip.value?.stopovers ?? []).filter((s) => s.stop.id.startsWith("81")).length >= 2,
 );
@@ -216,6 +217,12 @@ function goDay(delta: number) {
       </p>
       <Remarks :remarks="trip.remarks" class="my-2" />
       <TrainParts :trip="trip" class="card my-2 p-2" />
+      <TrainPunctuality
+        v-if="inAustria && tripDate"
+        :nr="trip.line.trainNumber ?? trip.line.number"
+        :day="tripDate"
+        class="card my-2 p-2"
+      />
 
       <div class="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div class="card p-3">
