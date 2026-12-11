@@ -134,7 +134,9 @@ export default {
     table: "Tabella",
     transfer: "Cambio {min} min",
     walk: "A piedi {min} min",
-    tight: "stretto",
+    tight: "stretto, servono almeno {min} min",
+    tightTip:
+      "Tempo minimo di cambio tra questi binari (ÖBB-Infrastruktur), se noto; altrimenti 5 minuti",
     missed: "E se lo perdo?",
     alternatives: "Alternative da {station}",
     empty: "Nessun collegamento trovato.",

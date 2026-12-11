@@ -131,7 +131,9 @@ export default {
     table: "Table",
     transfer: "Transfer {min} min",
     walk: "Walk {min} min",
-    tight: "tight",
+    tight: "tight, at least {min} min needed",
+    tightTip:
+      "Minimum change time between these platforms (ÖBB-Infrastruktur), where known; otherwise 5 minutes",
     missed: "What if I miss it?",
     alternatives: "Alternatives from {station}",
     empty: "No connections found.",

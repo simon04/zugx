@@ -6,6 +6,8 @@ import type {
   FacilitiesFile,
   StationFacilities,
 } from "@zugx/stations";
+import type { Leg } from "@zugx/hafas";
+import { shallowRef } from "vue";
 
 /** minimum change time where the station's isn't known (abroad, other networks), minutes */
 export const DEFAULT_CHANGE = 5;
@@ -44,4 +46,26 @@ export function changeTime(t: ChangeTimes, from?: string, to?: string): number {
   if (!a || !b) return usual;
   if (a === b) return Math.min(usual, ...at.values());
   return at.get(`${a}-${b}`) ?? at.get(`${b}-${a}`) ?? usual;
+}
+
+/** the loaded change times, for {@link neededChange} in templates (empty until loaded) */
+const loaded = shallowRef<ChangeTimesFile["stations"]>({});
+
+/**
+ * minimum change time between two trains of a journey, by the platforms known now (reactive: the
+ * default until the data has loaded). Changing between two stations: the default.
+ */
+export function neededChange(from: Leg, to: Leg): number {
+  const t = from.destination.id === to.origin.id ? loaded.value[from.destination.id] : undefined;
+  return t ? changeTime(t, from.arr.platform, to.dep.platform) : DEFAULT_CHANGE;
+}
+
+/** load the data for {@link neededChange}; without it the default applies */
+export function useChangeTimes() {
+  void loadChangeTimes().then(
+    (t) => (loaded.value = t),
+    () => {
+      times = undefined; // offline: try again next time
+    },
+  );
 }

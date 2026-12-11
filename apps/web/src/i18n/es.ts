@@ -133,7 +133,9 @@ export default {
     table: "Tabla",
     transfer: "Transbordo {min} min",
     walk: "A pie {min} min",
-    tight: "justo",
+    tight: "justo, se necesitan al menos {min} min",
+    tightTip:
+      "Tiempo mínimo de transbordo entre estos andenes (ÖBB-Infrastruktur), si se conoce; si no, 5 minutos",
     missed: "¿Y si lo pierdo?",
     alternatives: "Alternativas desde {station}",
     empty: "No se han encontrado conexiones.",

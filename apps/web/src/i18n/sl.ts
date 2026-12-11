@@ -131,7 +131,9 @@ export default {
     table: "Tabela",
     transfer: "Prestop {min} min",
     walk: "Hoja {min} min",
-    tight: "tesno",
+    tight: "tesno, potrebnih je vsaj {min} min",
+    tightTip:
+      "Najkrajši čas prestopa med tema peronoma (ÖBB-Infrastruktur), če je znan; sicer 5 minut",
     missed: "Kaj če zamudim?",
     alternatives: "Druge možnosti iz postaje {station}",
     empty: "Ni najdenih povezav.",

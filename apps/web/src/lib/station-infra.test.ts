@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vite-plus/test";
-import { changeTime, facilitiesOf, loadChangeTimes } from "./station-infra.ts";
+import type { Leg } from "@zugx/hafas";
+import {
+  changeTime,
+  facilitiesOf,
+  loadChangeTimes,
+  neededChange,
+  useChangeTimes,
+} from "./station-infra.ts";
 
 describe("minimum change times", () => {
   it("looks up the pair of tracks in either direction, without sections", () => {
@@ -18,5 +25,22 @@ describe("minimum change times", () => {
     expect((await loadChangeTimes())["8100002"]?.[0]).toBeGreaterThan(3);
     expect((await facilitiesOf("8100002"))?.wheelchair).toBe("yes");
     expect(await facilitiesOf("8000261")).toBeUndefined();
+  });
+
+  it("judges a change by its station and platforms", async () => {
+    const leg = (id: string, platform: string) =>
+      ({
+        origin: { id },
+        destination: { id },
+        arr: { platform },
+        dep: { platform },
+      }) as unknown as Leg;
+    expect(neededChange(leg("8100002", "1"), leg("8100002", "4"))).toBe(5); // not loaded yet
+    useChangeTimes();
+    await loadChangeTimes();
+    expect(neededChange(leg("8100002", "1"), leg("8100002", "4C-F"))).toBe(7);
+    expect(neededChange(leg("8100002", "2"), leg("8100002", "3"))).toBe(3);
+    expect(neededChange(leg("8100002", "2"), leg("8100003", "3"))).toBe(5);
+    expect(neededChange(leg("8000261", "2"), leg("8000261", "3"))).toBe(5);
   });
 });

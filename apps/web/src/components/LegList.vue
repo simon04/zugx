@@ -1,8 +1,9 @@
 <script setup lang="ts">
 // Vertical leg list for one journey: legs, transfers, collapsible stopovers.
 import type { Journey, Leg } from "@zugx/hafas";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { fmtDuration, ms } from "../lib/format.ts";
+import { neededChange, useChangeTimes } from "../lib/station-infra.ts";
 import EventTime from "./EventTime.vue";
 import LineBadge from "./LineBadge.vue";
 import { trainSlug } from "../lib/url.ts";
@@ -20,46 +21,58 @@ function toggle(i: number) {
   openStops.value = s;
 }
 
-function transferBefore(i: number): number | undefined {
-  const legs = props.journey.legs;
-  const cur = legs[i];
-  if (!cur || cur.kind !== "journey") return undefined;
-  for (let k = i - 1; k >= 0; k--) {
-    const p = legs[k]!;
-    if (p.kind === "journey") {
-      return Math.round(
-        (ms(cur.dep.actual ?? cur.dep.planned) - ms(p.arr.actual ?? p.arr.planned)) / 60_000,
-      );
-    }
-  }
-  return undefined;
-}
+useChangeTimes();
+
+/** HAFAS also gives a change within a station as a "walk" from the station to itself */
+const isChangeWalk = (i: number) => {
+  const [a, l, b] = [props.journey.legs[i - 1], props.journey.legs[i], props.journey.legs[i + 1]];
+  return (
+    !!l &&
+    l.kind !== "journey" &&
+    l.origin.id === l.destination.id &&
+    a?.kind === "journey" &&
+    b?.kind === "journey"
+  );
+};
+
+/**
+ * the change before leg i from the train before it (none if one walks to another station):
+ * minutes, and how many the station needs between the two platforms
+ */
+const changes = computed(() =>
+  props.journey.legs.map((cur, i, legs) => {
+    const prev = legs[isChangeWalk(i - 1) ? i - 2 : i - 1];
+    if (cur.kind !== "journey" || prev?.kind !== "journey") return undefined;
+    const min = Math.round(
+      (ms(cur.dep.actual ?? cur.dep.planned) - ms(prev.arr.actual ?? prev.arr.planned)) / 60_000,
+    );
+    const needed = neededChange(prev, cur);
+    return { min, needed, tight: min < needed, broken: min < 0 };
+  }),
+);
 </script>
 
 <template>
   <ol class="m-0 list-none p-0">
     <li v-for="(l, i) in journey.legs" :key="i" class="relative">
-      <div
-        v-if="transferBefore(i) !== undefined && journey.legs[i - 1]?.kind === 'journey'"
-        class="muted my-1 pl-24 text-xs"
-      >
+      <div v-if="changes[i]" class="muted my-1 pl-24 text-xs">
         <span
           :class="
-            (transferBefore(i) ?? 99) < 0
-              ? 'text-[var(--bad)]'
-              : (transferBefore(i) ?? 99) < 5
-                ? 'text-[var(--warn)]'
-                : ''
+            changes[i]!.broken ? 'text-[var(--bad)]' : changes[i]!.tight ? 'text-[var(--warn)]' : ''
           "
         >
-          ⇄ {{ $t("journeys.transfer", { min: transferBefore(i) }) }}
-          <template v-if="(transferBefore(i) ?? 99) < 5"> · {{ $t("journeys.tight") }}</template>
+          ⇄ {{ $t("journeys.transfer", { min: changes[i]!.min }) }}
+          <span v-if="changes[i]!.tight" v-tip="$t('journeys.tightTip')">
+            · {{ $t("journeys.tight", { min: changes[i]!.needed }) }}</span
+          >
         </span>
         <button class="btn ml-2 py-0 text-[0.6875rem]" @click="emit('missed', l, i)">
           {{ $t("journeys.missed") }}
         </button>
       </div>
-      <div v-if="l.kind !== 'journey'" class="muted my-1 pl-24 text-xs">
+      <!-- a change within the station is shown with the next train -->
+      <template v-if="isChangeWalk(i)" />
+      <div v-else-if="l.kind !== 'journey'" class="muted my-1 pl-24 text-xs">
         🚶 {{ $t("journeys.walk", { min: l.duration ?? 0 }) }} · {{ l.origin.name }}
         <template v-if="l.destination.id !== l.origin.id"> → {{ l.destination.name }}</template>
       </div>

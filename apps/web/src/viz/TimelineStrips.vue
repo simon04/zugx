@@ -6,7 +6,9 @@ import { useResizeObserver } from "@vueuse/core";
 import { computed, ref } from "vue";
 import { fmtDuration, hhmm, ms, VIENNA } from "../lib/format.ts";
 import { lineColor } from "../lib/products.ts";
+import { neededChange, useChangeTimes } from "../lib/station-infra.ts";
 
+useChangeTimes();
 const props = defineProps<{ journeys: Journey[]; selected?: number }>();
 const emit = defineEmits<{ select: [number] }>();
 
@@ -99,7 +101,13 @@ const rows = computed(() =>
       const a = vehicle[i - 1]!;
       const b = vehicle[i]!;
       const min = Math.round((t(b.dep) - t(a.arr)) / 60_000);
-      gaps.push({ x1: x(t(a.arr)), x2: x(t(b.dep)), min, tight: min < 5, broken: min < 0 });
+      gaps.push({
+        x1: x(t(a.arr)),
+        x2: x(t(b.dep)),
+        min,
+        tight: min < neededChange(a, b),
+        broken: min < 0,
+      });
     }
     // stable key: new rows (paging) fade in instead of every row re-rendering
     const key = j.legs.map((l) => `${l.journeyId ?? ""}${l.dep.planned}`).join("|");

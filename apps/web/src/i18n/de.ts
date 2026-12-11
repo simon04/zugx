@@ -134,7 +134,9 @@ export default {
     table: "Tabelle",
     transfer: "Umstieg {min} min",
     walk: "Fußweg {min} min",
-    tight: "knapp",
+    tight: "knapp, mindestens {min} min nötig",
+    tightTip:
+      "Mindestübergangszeit zwischen diesen Bahnsteigen (ÖBB-Infrastruktur), soweit bekannt; sonst 5 Minuten",
     missed: "Was, wenn ich ihn verpasse?",
     alternatives: "Alternativen ab {station}",
     empty: "Keine Verbindungen gefunden.",
