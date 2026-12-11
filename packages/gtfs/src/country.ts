@@ -149,3 +149,18 @@ export function osmRailPath(c: Country = currentCountry()): string {
 export function sourceLabel(year: number | string, c: Country = currentCountry()): string {
   return `${c.licence.source} ${year} (${c.licence.name})`;
 }
+
+/**
+ * the newest file in .cache whose name matches (last in name order, so dated names sort), for
+ * sources that are downloaded by hand
+ */
+export function newestInCache(re: RegExp, what: string): string {
+  const f = existsSync(CACHE_DIR)
+    ? readdirSync(CACHE_DIR)
+        .filter((n) => re.test(n))
+        .sort()
+        .at(-1)
+    : undefined;
+  if (!f) throw new Error(`${what} not found: put it into ${CACHE_DIR} (${re}) or pass its path`);
+  return join(CACHE_DIR, f);
+}

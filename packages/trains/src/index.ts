@@ -132,3 +132,28 @@ export interface RunsFile {
 }
 /** the runs file of a train number: its last two digits ("19799" → "99", "7" → "07") */
 export const runsBucket = (nr: string) => nr.replace(/\D/g, "").padStart(2, "0").slice(-2);
+
+/**
+ * punctuality of one train at its last point in Austria: measured runs, share of them less than
+ * 5:30 min late (%), median delay, delay not exceeded by 9 of 10 runs (whole minutes), cancelled
+ * runs (not among the measured ones)
+ */
+export type PunctualityRow = [
+  runs: number,
+  onTime: number,
+  median: number,
+  p90: number,
+  cancelled: number,
+];
+
+/** data/punctuality-<year>.toml (src/punctuality.ts), by train number */
+export interface PunctualityFile {
+  /** timetable year */
+  year: number;
+  /** first / last day with data (ISO) and the number of days */
+  from: string;
+  to: string;
+  days: number;
+  source: string;
+  trains: Record<string, PunctualityRow>;
+}

@@ -72,6 +72,8 @@ export default defineConfig({
       "stations:build": { command: "vpx packages/stations/src/build.ts", cache: false },
       "stations:abbr": { command: "vpx packages/stations/src/abbr.ts", cache: false },
       "trains:build": { command: "vpx packages/trains/src/build.ts", cache: false },
+      // ÖBB-Infrastruktur "Zugfahrten" zip (download to .cache/ first) → data/punctuality-<year>
+      "trains:punctuality": { command: "vpx packages/trains/src/punctuality.ts", cache: false },
       "departures:build": { command: "vpx packages/trains/src/departures.ts", cache: false },
       "lines:build": { command: "vpx packages/trains/src/lines.ts", cache: false },
       // routing input per country (committed) from the SQLite → routing data from it (CI, deploy)
@@ -86,9 +88,9 @@ export default defineConfig({
       // borders of Austria and the federal states for the network map (rarely needed)
       "vzg:boundaries": { command: "vpx packages/vzg/scripts/extract-boundaries.ts", cache: false },
       "vzg:platforms": { command: "vpx packages/vzg/scripts/extract-platforms.ts", cache: false },
-      // terrain along the lines (Mapterhorn tiles, cached in .cache/mapterhorn) → data/elevation
       // stations and junctions per line from the line files (vzg:build writes it too)
       "vzg:routing": { command: "vpx packages/vzg/scripts/routing.ts", cache: false },
+      // terrain along the lines (Mapterhorn tiles, cached in .cache/mapterhorn) → data/elevation
       "vzg:elevation": { command: "vpx packages/vzg/scripts/elevation.ts", cache: false },
       "hafas:canary": { command: "vpx packages/hafas/scripts/canary.ts", cache: false },
       "hafas:record": { command: "vpx packages/hafas/scripts/record-fixtures.ts", cache: false },
