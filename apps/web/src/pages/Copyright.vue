@@ -67,6 +67,11 @@ const HR_NOTICE =
         <a href="https://creativecommons.org/licenses/by/3.0/at/" rel="license">CC BY 3.0 AT</a>
       </li>
       <li>
+        {{ t("copyright.stationInfra") }}: {{ t("common.dataSource") }}:
+        <a href="http://infrastruktur.oebb.at/de/">ÖBB-Infrastruktur AG</a>,
+        <a href="https://creativecommons.org/licenses/by/3.0/at/" rel="license">CC BY 3.0 AT</a>
+      </li>
+      <li>
         {{ t("copyright.osm") }}:
         <a href="https://www.openstreetmap.org/copyright">{{ t("copyright.osmBy") }}</a>
         (<template v-for="(g, id, k) in GEOFABRIK" :key="id"

@@ -9,6 +9,7 @@ import LineBadge from "../components/LineBadge.vue";
 import Platform from "../components/Platform.vue";
 import Remarks from "../components/Remarks.vue";
 import SortHeader from "../components/SortHeader.vue";
+import StationFacilities from "../components/StationFacilities.vue";
 import Status from "../components/Status.vue";
 import { api } from "../lib/api.ts";
 import { useAsync } from "../lib/async.ts";
@@ -255,6 +256,8 @@ watch(sel, (i) =>
         </button>
       </div>
     </div>
+
+    <StationFacilities :id="id" />
 
     <div class="my-2 flex flex-wrap items-center gap-1 text-xs">
       <span class="chips flex flex-wrap gap-1">

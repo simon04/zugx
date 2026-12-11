@@ -72,6 +72,38 @@ export default {
   board: {
     wikidataTip: "Dieser Bahnhof auf Wikidata (DinoData)",
     stationMap: "Bahnhofsplan",
+    infra: {
+      title: "Zugang und Ausstattung",
+      accessTip: "Ob der Bahnhof ohne fremde Hilfe benutzbar ist",
+      wheelchair: {
+        yes: "Rollstuhlgerecht",
+        partial: "Teilweise rollstuhlgerecht",
+        no: "Nicht rollstuhlgerecht",
+      },
+      mobility: {
+        yes: "Barrierefrei bei eingeschränkter Mobilität",
+        partial: "Teilweise barrierefrei bei eingeschränkter Mobilität",
+        no: "Nicht barrierefrei bei eingeschränkter Mobilität",
+      },
+      has: {
+        assistance: "Hilfeleistung",
+        lift: "Aufzug",
+        escalator: "Fahrtreppe",
+        wheelchairLift: "Rollstuhl-Hebelift",
+        ticketOffice: "Fahrkartenschalter",
+        ticketMachine: "Fahrkartenautomat",
+        wifi: "WLAN",
+        carHire: "Mietauto (Rail&Drive)",
+      },
+      platforms: "Bahnsteige",
+      change: "Mindestübergangszeit",
+      changeTip:
+        "Aus den Schienennetz-Nutzungsbedingungen der ÖBB-Infrastruktur; hängt von den beiden Bahnsteigen ab",
+      parking: "Park-and-ride-Plätze",
+      parkingDisabled: "{n} für Menschen mit Behinderung",
+      parkingCharging: "{n} mit Ladestation",
+      code: "Kürzel",
+    },
     departures: "Abfahrten",
     arrivals: "Ankünfte",
     time: "Zeit",
@@ -693,6 +725,8 @@ export default {
     osmBy: "© OpenStreetMap-Mitwirkende, über Geofabrik",
     wikidata: "Wikidata-Objekte der Strecken",
     punctuality: "Österreich: Pünktlichkeit der Züge",
+    stationInfra:
+      "Österreich: Barrierefreiheit, Ausstattung und Mindestübergangszeiten der Bahnhöfe",
     coast: "Küstenlinie der Infrastrukturnetzkarte",
     terrain: "Höhenprofile der Strecken (Geländemodell)",
     publicDomain: "gemeinfrei",
