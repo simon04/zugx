@@ -649,6 +649,8 @@ export default {
     weekday: "lun–vie",
     saturday: "sáb",
     sunday: "dom/festivo",
+    region: "Estado federado",
+    allAustria: "Toda Austria",
     dayType: "Tipo de día",
     title: "Netzgrafik",
     subtitle: "Horario cadenciado integrado (ITF), reconstruido a partir del horario",

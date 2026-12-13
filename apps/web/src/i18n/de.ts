@@ -650,6 +650,8 @@ export default {
     weekday: "Mo–Fr",
     saturday: "Sa",
     sunday: "So/Feiertag",
+    region: "Bundesland",
+    allAustria: "Ganz Österreich",
     dayType: "Tagesart",
     title: "Netzgrafik",
     subtitle: "Integrierter Taktfahrplan (ITF), rekonstruiert aus dem Fahrplan",

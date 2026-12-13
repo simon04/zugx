@@ -645,6 +645,8 @@ export default {
     weekday: "Pon–pet",
     saturday: "Sob",
     sunday: "Ned/praznik",
+    region: "Zvezna dežela",
+    allAustria: "Vsa Avstrija",
     dayType: "Vrsta dneva",
     title: "Netzgrafik",
     subtitle: "Integriran taktni vozni red (ITF), rekonstruiran iz voznega reda",

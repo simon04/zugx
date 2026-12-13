@@ -643,6 +643,8 @@ export default {
     weekday: "Mon–Fri",
     saturday: "Sat",
     sunday: "Sun/holiday",
+    region: "Federal state",
+    allAustria: "All of Austria",
     dayType: "Day type",
     title: "Netzgrafik",
     subtitle: "Integrated interval timetable (ITF), reconstructed from the timetable",

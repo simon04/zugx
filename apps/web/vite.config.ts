@@ -100,11 +100,14 @@ export default defineConfig({
           "**/runs-*.js",
           "**/trains-*.full-*.js",
           "**/punctuality-2*.js",
+          // the federal states' Netzgrafiks and all Netzgrafik-Editor exports
+          "**/netzr-*.js",
+          "**/nge-*.json",
         ],
         runtimeCaching: [
           {
             urlPattern:
-              /\/assets\/(corridor-|vzg-|dep-|runs-|trains-\d{4}\.full-|punctuality-\d{4}-)[^/]+\.js$/,
+              /\/assets\/((corridor-|vzg-|dep-|runs-|netzr-|trains-\d{4}\.full-|punctuality-\d{4}-)[^/]+\.js|nge-[^/]+\.json)$/,
             handler: "CacheFirst",
             options: { cacheName: "zugx-data", expiration: { maxEntries: 40 } },
           },
@@ -143,6 +146,7 @@ export default defineConfig({
           if (/\/netz\/data\/(?:[a-z]{2}\/)?corridors\//.test(id))
             return "assets/corridor-[name]-[hash].js";
           if (id.includes("/vzg/data/")) return "assets/vzg-[name]-[hash].js";
+          if (id.includes("/netz/data/regions/")) return "assets/netzr-[name]-[hash].js";
           if (/\/trains\/data\/(?:[a-z]{2}\/)?departures\//.test(id))
             return "assets/dep-[name]-[hash].js";
           // stops and times of trains HAFAS doesn't know (runs-<year>/<nn>.toml)

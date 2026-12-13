@@ -651,6 +651,8 @@ export default {
     weekday: "lun–ven",
     saturday: "sab",
     sunday: "dom/festivi",
+    region: "Stato federato",
+    allAustria: "Tutta l'Austria",
     dayType: "Tipo di giorno",
     title: "Grafico di rete",
     subtitle: "Orario cadenzato integrato, ricostruito dall'orario",

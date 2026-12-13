@@ -1,29 +1,39 @@
 <script setup lang="ts">
 // Read-only Netzgrafik: nodes (Knoten) + line sections with departure/arrival minutes at both ends.
 import { country } from "../lib/country.ts";
-import type { NetzModel, NetzNode, Trainrun, TrainrunSection } from "@zugx/netz";
+import type { NetzModel, NetzNode, RegionIndex, Trainrun, TrainrunSection } from "@zugx/netz";
 import { computed, onMounted, ref, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { NGE_APP, ngeLink } from "../lib/nge.ts";
 import { categoryColor } from "../lib/products.ts";
+import regionIndex from "../../../../packages/netz/data/regions/index.toml";
 
-// one model per day type: netz.toml (Mon–Fri), netz-saturday.toml, netz-sunday.toml
-const files = import.meta.glob<{ default: NetzModel }>("../../../../packages/netz/data/netz*.toml");
-const ngeUrls = import.meta.glob<string>("../../../../packages/netz/data/nge*.json", {
-  query: "?url",
-  import: "default",
-  eager: true,
-});
+// one model per day type: netz.toml (Mon–Fri), netz-saturday.toml, netz-sunday.toml; Austria's in
+// data/, each federal state's in data/regions/<code>/
+const files = import.meta.glob<{ default: NetzModel }>([
+  "../../../../packages/netz/data/netz*.toml",
+  "../../../../packages/netz/data/regions/*/netz*.toml",
+]);
+const ngeUrls = import.meta.glob<string>(
+  [
+    "../../../../packages/netz/data/nge*.json",
+    "../../../../packages/netz/data/regions/*/nge*.json",
+  ],
+  { query: "?url", import: "default", eager: true },
+);
 const DAY_TYPES = [
   { id: "weekday", suffix: "" },
   { id: "saturday", suffix: "-saturday" },
   { id: "sunday", suffix: "-sunday" },
 ] as const;
 type DayType = (typeof DAY_TYPES)[number]["id"];
-const pathFor = (prefix: "netz" | "nge", t: DayType, keys: string[]) => {
+const pathFor = (prefix: "netz" | "nge", t: DayType, keys: string[], region = "") => {
   const suffix = DAY_TYPES.find((d) => d.id === t)!.suffix;
+  const dir = region ? `/data/regions/${region.toLowerCase()}/` : "/data/";
   // models are TOML, the Netzgrafik-Editor exports stay JSON (the editor's import format)
-  return keys.find((k) => k.endsWith(`/${prefix}${suffix}.${prefix === "nge" ? "json" : "toml"}`));
+  return keys.find((k) =>
+    k.endsWith(`${dir}${prefix}${suffix}.${prefix === "nge" ? "json" : "toml"}`),
+  );
 };
 
 const netz = shallowRef<NetzModel>();
@@ -38,12 +48,20 @@ const router = useRouter();
 const dayType = computed<DayType>(() =>
   route.query.day === "saturday" || route.query.day === "sunday" ? route.query.day : "weekday",
 );
+// a federal state ("AT-7" Tirol, ?region=AT-7) or all of Austria; the states with a model
+const regions = (regionIndex as unknown as RegionIndex).regions;
+const region = computed(() => {
+  const r = String(route.query.region ?? "").toUpperCase();
+  return regions.some((x) => x.code === r) ? r : "";
+});
+const setRegion = (r: string) =>
+  void router.replace({ query: { ...route.query, region: r || undefined } });
 const availableTypes = computed(() =>
-  DAY_TYPES.filter((d) => pathFor("netz", d.id, Object.keys(files))),
+  DAY_TYPES.filter((d) => pathFor("netz", d.id, Object.keys(files), region.value)),
 );
 
 const ngeUrl = computed(() => {
-  const p = pathFor("nge", dayType.value, Object.keys(ngeUrls));
+  const p = pathFor("nge", dayType.value, Object.keys(ngeUrls), region.value);
   return p ? ngeUrls[p] : undefined;
 });
 
@@ -67,16 +85,16 @@ async function openNge(e: MouseEvent) {
 
 async function load() {
   loading.value = true;
-  const p = pathFor("netz", dayType.value, Object.keys(files));
+  const p = pathFor("netz", dayType.value, Object.keys(files), region.value);
   const loader = p ? files[p] : undefined;
   netz.value = loader ? (await loader()).default : undefined;
   selLine.value = undefined;
   loading.value = false;
 }
 onMounted(load);
-watch(dayType, load);
+watch([dayType, region], load);
 const setDayType = (t: DayType) =>
-  void router.replace({ query: t === "weekday" ? {} : { day: t } });
+  void router.replace({ query: { ...route.query, day: t === "weekday" ? undefined : t } });
 
 // schematic x/y (km) from the build, fitted to the viewBox
 const W = 1200;
@@ -202,10 +220,20 @@ const lineWidth = (l: Trainrun) =>
           {{ $t(`netz.${d.id}`) }}
         </button>
       </span>
+      <select
+        :value="region"
+        class="btn chip py-0.5 text-xs"
+        :class="region && 'btn-on'"
+        :aria-label="$t('netz.region')"
+        @change="setRegion(($event.target as HTMLSelectElement).value)"
+      >
+        <option value="">{{ $t("netz.allAustria") }}</option>
+        <option v-for="r in regions" :key="r.code" :value="r.code">{{ r.name }}</option>
+      </select>
       <a
         v-if="ngeUrl"
         :href="ngeUrl"
-        :download="`zugx-netzgrafik-${dayType}-nge.json`"
+        :download="`zugx-netzgrafik-${region ? `${region.toLowerCase()}-` : ''}${dayType}-nge.json`"
         class="btn ml-auto text-xs"
         >⤓ {{ $t("netz.export") }}</a
       >

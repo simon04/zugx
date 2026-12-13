@@ -99,6 +99,23 @@ test("bildfahrplan and netzgrafik render", async ({ page }) => {
   await expect(page.locator("svg text", { hasText: "Salzburg Hbf" }).first()).toBeVisible();
 });
 
+test("netzgrafik of a federal state: select, own data and export", async ({ page }) => {
+  await page.goto("/netz");
+  await page.getByRole("combobox", { name: /Federal state|Bundesland/ }).selectOption("AT-7");
+  await expect(page).toHaveURL(/region=AT-7/);
+  // Tirol's own nodes (Seefeld, Reutte via the German feed), not Austria's
+  await expect(page.locator("svg text", { hasText: "Seefeld in Tirol" }).first()).toBeVisible();
+  await expect(page.locator("svg text", { hasText: "Reutte in Tirol" }).first()).toBeVisible();
+  const download = page.getByRole("link", { name: /NGE JSON/ });
+  await expect(download).toHaveAttribute("download", "zugx-netzgrafik-at-7-weekday-nge.json");
+  const nge = await (await page.request.get((await download.getAttribute("href"))!)).json();
+  expect(nge.freeFloatingTexts[0].title).toMatch(/^zugx Netzgrafik Tirol /);
+  // the day type switch keeps the region
+  await page.getByRole("button", { name: /^(Sat|Sa)$/ }).click();
+  await expect(page).toHaveURL(/region=AT-7/);
+  await expect(page).toHaveURL(/day=saturday/);
+});
+
 test("train index search matches intermediate stops", async ({ page }) => {
   await page.goto("/trains?q=zell%20am%20see");
   await expect(page.getByText("EC 164").first()).toBeVisible();
