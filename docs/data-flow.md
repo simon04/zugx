@@ -237,6 +237,7 @@ flowchart LR
   end
   subgraph OUT_NETZ["packages/netz/data"]
     netzToml["netz.toml, netz-saturday.toml, netz-sunday.toml<br/>Netzgrafik (+ nge*.json)"]
+    netzRegions["regions/&lt;code&gt;/netz*.toml + nge*.json<br/>Netzgrafik per Bundesland"]
     corrToml["corridors/&lt;sheet&gt;.toml<br/>Bildfahrplan: stations, trains with<br/>times + running days, passing points, tracks"]
     corrIndex["corridors/index.toml<br/>sheets, categories, VzG lines"]
     density["density.toml<br/>trains per day per km"]
@@ -274,7 +275,8 @@ flowchart LR
   lineToml -- "speeds → passing times,<br/>lines through each sheet" --> nb
   netToml -- "track count (fallback)" --> nb
   railjson -- "preferred_direction → single/double track" --> nb
-  nb --> netzToml & corrToml & corrIndex & density
+  boundToml -- "federal states" --> nb
+  nb --> netzToml & netzRegions & corrToml & corrIndex & density
 ```
 
 ## What comes from where
