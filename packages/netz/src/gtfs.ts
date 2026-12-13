@@ -105,6 +105,7 @@ export function shortStationName(name: string): string {
       .replace(/ Hauptbahnhof$/, " Hbf")
       .replace(/ Bahnhof$/, "")
       .replace(/ Bahnhst$/, "")
+      .replace(/ Haltestelle$/, "")
       // DELFI "Werdohl, Bahnhof" → "Werdohl"
       .replace(/,$/, "")
       .trim()

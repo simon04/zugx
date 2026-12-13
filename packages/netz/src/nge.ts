@@ -306,7 +306,15 @@ function frequencyId(dir: TrainrunDirection): number {
   }
 }
 
-export function toNge(model: NetzModel, layout?: SchematicOptions): NgeDto {
+/**
+ * The model as Netzgrafik-Editor JSON. `fixed`: node positions (NGE pixels) by node id that win
+ * over the schematic layout (a layout arranged by hand, packages/netz/layouts/).
+ */
+export function toNge(
+  model: NetzModel,
+  layout?: SchematicOptions,
+  fixed?: Map<string, { x: number; y: number }>,
+): NgeDto {
   const nodeIndex = new Map(model.nodes.map((n, i) => [n.id, i]));
   const nodes: NgeNodeDto[] = model.nodes.map((n, i) => ({
     id: i,
@@ -437,8 +445,9 @@ export function toNge(model: NetzModel, layout?: SchematicOptions): NgeDto {
   }
   const pos = schematicLayout(model.nodes, [...pairs.values()], layout).nodes;
   nodes.forEach((n, i) => {
-    n.positionX = pos[i]!.x;
-    n.positionY = pos[i]!.y;
+    const f = fixed?.get(model.nodes[i]!.id);
+    n.positionX = f?.x ?? pos[i]!.x;
+    n.positionY = f?.y ?? pos[i]!.y;
   });
 
   const minX = Math.min(...nodes.map((n) => n.positionX));
@@ -475,8 +484,8 @@ export function toNge(model: NetzModel, layout?: SchematicOptions): NgeDto {
         y: minY - 192,
         width: 384,
         height: 96,
-        title: `zugx Netzgrafik ${model.day}`,
-        text: `Reconstructed from ${model.source}. Lines: ${model.trainruns.length}, categories ${model.categories.join(", ")}.`,
+        title: `zugx Netzgrafik ${model.region ? `${model.region.name} ` : ""}${model.day}`,
+        text: `Reconstructed from ${model.source}. Lines: ${model.trainruns.length}, categories ${model.categories.join(", ")}.${model.region ? " Node codes: OpenStreetMap railway:ref (© OpenStreetMap contributors, ODbL) where mapped." : ""}`,
         backgroundColor: "#FFFFFF",
         textColor: "#000000",
         labelIds: [],

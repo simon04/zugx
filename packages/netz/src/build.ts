@@ -10,7 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { currentCountry, dataDir, osmRailPath, sourceLabel } from "@zugx/gtfs/country";
+import { COUNTRIES, currentCountry, dataDir, osmRailPath, sourceLabel } from "@zugx/gtfs/country";
 import { readToml, toToml } from "@zugx/toml";
 import { linesThrough, signalLookup, speedLookup } from "@zugx/vzg/speed";
 import type { VzgLine } from "@zugx/vzg";
@@ -35,6 +35,7 @@ import {
   type RailWays,
 } from "./tracks.ts";
 import { toNge } from "./nge.ts";
+import { buildRegions } from "./build-regions.ts";
 import { nodeCandidates, NODES } from "./nodes.ts";
 import type { CorridorIndex } from "./types.ts";
 
@@ -94,6 +95,28 @@ function loadHafasNames(): Map<string, string> {
   );
 }
 
+/**
+ * GTFS station id → operating-point abbreviation (stations data abbr.toml via the HAFAS id), from
+ * Austria's and Germany's stations data (regional Netzgrafiks reach into Bavaria)
+ */
+function loadAbbr(): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const c of [COUNTRY, COUNTRIES.de!]) {
+    const dir = dataDir("stations", c);
+    const map = join(dir, "gtfs-hafas-map.toml");
+    const ab = join(dir, "abbr.toml");
+    if (!existsSync(map) || !existsSync(ab)) continue;
+    const codes = readToml<Record<string, string>>(ab, {});
+    for (const [k, v] of Object.entries(readToml<Record<string, { id?: string }>>(map, {}))) {
+      const code = v?.id ? codes[v.id] : undefined;
+      // the regional models use parent ids (`at:47:2251` in DELFI → `Pat:47:2251`)
+      const id = /^[a-z]{2}:[^:]+:[^:]+$/.test(k) ? `P${k}` : k;
+      if (code && !out.has(id)) out.set(id, code);
+    }
+  }
+  return out;
+}
+
 /** top speed per category (km/h) for the passing-time weighting: assumptions, see docs */
 const VMAX: Record<string, number> = {
   RJX: 230,
@@ -143,6 +166,10 @@ async function main() {
       day: { type: "string", default: DAY },
       cats: { type: "string", default: DEFAULT_CATS.join(",") },
       candidates: { type: "boolean", default: false },
+      // only the Netzgrafik models (no corridors, density): quick rebuild
+      "netz-only": { type: "boolean", default: false },
+      // federal states to rebuild (AT-7,AT-8), default all; "none" skips them
+      regions: { type: "string" },
     },
   });
   const day = values.day;
@@ -173,6 +200,20 @@ async function main() {
       `netz${dt.suffix}.toml (${dt.type} ${d}): ${model.nodes.length} nodes, ${model.trainruns.length} lines, ${model.edges.length} edges (+ nge${dt.suffix}.json)`,
     );
   }
+
+  if (COUNTRY.id === "at" && values.regions !== "none") {
+    const abbr = loadAbbr();
+    buildRegions({
+      src,
+      types: DAY_TYPES.map((dt) => (dt.type === "weekday" ? { ...dt, day } : dt)),
+      out,
+      hafas,
+      names: loadHafasNames(),
+      abbr,
+      ...(values.regions ? { only: new Set(values.regions.split(",")) } : {}),
+    });
+  }
+  if (values["netz-only"]) return;
 
   const names = new Map(NODES.filter((n) => n.name).map((n) => [n.id, n.name!]));
   if (COUNTRY.hafasNames) for (const [id, name] of loadHafasNames()) names.set(id, name);

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 import { buildNetz } from "../src/netz.ts";
@@ -275,5 +275,17 @@ describe("NGE export", () => {
   const generated = join(import.meta.dirname, "..", "data", "nge.json");
   it.skipIf(!existsSync(generated))("validates the generated data/nge.json", () => {
     validateNge(JSON.parse(readFileSync(generated, "utf8")) as NgeDto);
+  });
+
+  // the federal states' exports (data/regions/<code>/nge*.json)
+  const regions = join(import.meta.dirname, "..", "data", "regions");
+  const regionFiles = existsSync(regions)
+    ? readdirSync(regions, { recursive: true, encoding: "utf8" }).filter((f) =>
+        /nge[^/]*\.json$/.test(f),
+      )
+    : [];
+  it.skipIf(!regionFiles.length)("validates the generated regional exports", () => {
+    for (const f of regionFiles)
+      validateNge(JSON.parse(readFileSync(join(regions, f), "utf8")) as NgeDto);
   });
 });

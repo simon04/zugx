@@ -141,12 +141,22 @@ export interface NetzEdge {
 export interface NetzModel {
   /** reference day YYYY-MM-DD */
   day: string;
+  /** the federal state of a regional Netzgrafik (data/regions/<code>/), absent for all of Austria */
+  region?: { code: string; name: string };
   source: string;
   /** categories considered */
   categories: string[];
   nodes: NetzNode[];
   trainruns: Trainrun[];
   edges: NetzEdge[];
+}
+
+/** data/regions/index.toml: the federal states with a Netzgrafik */
+export interface RegionIndex {
+  /** reference day of the weekday models */
+  day: string;
+  source: string;
+  regions: { code: string; name: string; day: string; nodes: number; trainruns: number }[];
 }
 
 /** A station on a Bildfahrplan corridor. */

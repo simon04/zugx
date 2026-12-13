@@ -1,0 +1,640 @@
+day = "2026-03-10"
+source = "ÖBB GTFS 2026 (CC BY 4.0)"
+categories = ["D", "R", "REX", "S"]
+region = { code = "AT-1", name = "Burgenland" }
+
+[[nodes]]
+id = "Pat:43:3209"
+code = "Bl"
+name = "Bruck/Leitha"
+lat = 48.01903
+lon = 16.78072
+x = 261.3
+y = -46.3
+hafasId = "8100198"
+trainruns = 16
+nodeTimes = { arr = [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], minutes = [15, 45], type = "quarter", share = 0.57 }
+
+[[nodes]]
+id = "Pat:41:4473"
+code = "ParO"
+name = "Parndorf Ort"
+lat = 47.99203
+lon = 16.85142
+x = 266.6
+y = -43.3
+hafasId = "8100515"
+trainruns = 14
+nodeTimes = { arr = [0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.44 }
+
+[[nodes]]
+id = "Pat:41:4469"
+code = "Par"
+name = "Parndorf"
+lat = 47.98697
+lon = 16.87034
+x = 268
+y = -42.8
+hafasId = "8101335"
+trainruns = 7
+nodeTimes = { arr = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.33 }
+
+[[nodes]]
+id = "Pat:41:5286"
+code = "Wul"
+name = "Wulkaprodersdorf"
+lat = 47.78937
+lon = 16.49063
+x = 239.5
+y = -20.9
+hafasId = "8100361"
+trainruns = 3
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.33 }
+
+[[nodes]]
+id = "Pat:41:3351"
+code = "Eis"
+name = "Eisenstadt"
+lat = 47.83978
+lon = 16.52985
+x = 242.4
+y = -26.5
+hafasId = "8100231"
+trainruns = 5
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.43 }
+
+[[nodes]]
+id = "Pat:41:3490"
+code = "Esu"
+name = "Eisenstadt Schulzentrum"
+lat = 47.84382
+lon = 16.53655
+x = 242.9
+y = -27
+hafasId = "8100773"
+trainruns = 4
+nodeTimes = { arr = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], minutes = [0, 30], type = "full", share = 0.5 }
+
+[[nodes]]
+id = "Pat:41:4351"
+code = "Ns"
+name = "Neusiedl am See"
+lat = 47.95583
+lon = 16.82379
+x = 264.5
+y = -39.3
+hafasId = "8100434"
+trainruns = 7
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3, 0], dep = [0, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [0, 30], type = "full", share = 1 }
+
+[[nodes]]
+id = "Pat:41:4464"
+code = "Pam"
+name = "Pamhagen"
+lat = 47.7042
+lon = 16.90356
+x = 270.5
+y = -11.5
+hafasId = "8100448"
+trainruns = 3
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 1 }
+
+[[nodes]]
+id = "Pat:43:3895"
+code = "Za"
+name = "Kledering"
+lat = 48.13245
+lon = 16.43973
+x = 235.7
+y = -58.9
+hafasId = "8101051"
+trainruns = 2
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2], dep = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], minutes = [0, 30], type = "full", share = 0.75 }
+
+[[nodes]]
+id = "Psk:56:2"
+code = "BraP"
+name = "Bratislava-Petrzalka"
+lat = 48.12148
+lon = 17.09895
+x = 285.2
+y = -57.7
+hafasId = "5600582"
+trainruns = 2
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 1 }
+
+[[nodes]]
+id = "Pat:43:3318"
+code = "Ef"
+name = "Ebenfurth"
+lat = 47.87757
+lon = 16.36185
+x = 229.8
+y = -30.7
+hafasId = "8100225"
+trainruns = 2
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [15, 45], type = "quarter", share = 1 }
+
+[[nodes]]
+id = "Phu:15343:27001902"
+code = "Fer"
+name = "Fertöszentmiklós"
+lat = 47.59961
+lon = 16.8599
+x = 267.2
+y = 0
+hafasId = "5500032"
+trainruns = 1
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0 }
+
+[[nodes]]
+id = "Phu:08518:27001898"
+code = "Sop"
+name = "Sopron"
+lat = 47.67797
+lon = 16.58721
+x = 246.7
+y = -8.6
+hafasId = "5501494"
+trainruns = 1
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 1 }
+
+[[nodes]]
+id = "Phu:17905:27000493"
+code = "Heg"
+name = "Hegyeshalom"
+lat = 47.91383
+lon = 17.14732
+x = 288.8
+y = -34.7
+hafasId = "5500017"
+trainruns = 5
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 1 }
+
+[[trainruns]]
+id = "D-hegyeshalom-bruck-leitha"
+category = "D"
+name = "Hegyeshalom – Bruck/Leitha"
+frequency = ""
+symmetry = ""
+
+[trainruns.fwd]
+to = "Wien Westbahnhof"
+frequency = ""
+trips = 3
+numbers = "D 346, 40007, 40749"
+first = "08:02"
+last = "08:02"
+stops = [
+  { node = "Phu:17905:27000493", arr = "", dep = 2 },
+  { node = "Pat:41:4469", arr = 19, dep = 19, nonStop = true },
+  { node = "Pat:41:4473", arr = 20, dep = 20, nonStop = true },
+  { node = "Pat:43:3209", arr = 25, dep = "" },
+]
+travel = [17, 1, 5]
+
+[[trainruns]]
+id = "R-hegyeshalom-bruck-leitha"
+category = "R"
+name = "Hegyeshalom – Bruck/Leitha"
+frequency = ""
+symmetry = -0.5
+
+[trainruns.fwd]
+to = "Bruck/Leitha"
+frequency = ""
+trips = 7
+numbers = "R 9400, 9408, 9428, 9432, 9440, …"
+first = "04:13"
+last = "20:45"
+stops = [
+  { node = "Phu:17905:27000493", arr = "", dep = 45 },
+  { node = "Pat:41:4469", arr = 1, dep = 2 },
+  { node = "Pat:41:4473", arr = 3, dep = 4 },
+  { node = "Pat:43:3209", arr = 9, dep = "" },
+]
+travel = [16, 1, 5]
+halts = [2, 0, 0]
+
+[trainruns.back]
+to = "Hegyeshalom pályaudvar"
+frequency = ""
+trips = 7
+numbers = "R 9401–9405, 9413, 9435, 9449–9451"
+first = "06:12"
+last = "21:50"
+stops = [
+  { node = "Pat:43:3209", arr = "", dep = 50 },
+  { node = "Pat:41:4473", arr = 55, dep = 55 },
+  { node = "Pat:41:4469", arr = 57, dep = 58 },
+  { node = "Phu:17905:27000493", arr = 15, dep = "" },
+]
+travel = [5, 2, 17]
+halts = [0, 0, 2]
+
+[[trainruns]]
+id = "REX-bruck-leitha-fertoszentmiklos"
+category = "REX"
+name = "Bruck/Leitha – Fertöszentmiklós"
+frequency = ""
+symmetry = ""
+
+[trainruns.fwd]
+to = "Fertőszentmiklós pályaudvar"
+frequency = ""
+trips = 2
+numbers = "REX 7915, 7923"
+first = "07:47"
+last = "09:47"
+stops = [
+  { node = "Pat:43:3209", arr = "", dep = 47 },
+  { node = "Pat:41:4473", arr = 51, dep = 52 },
+  { node = "Pat:41:4351", arr = 58, dep = 3 },
+  { node = "Pat:41:4464", arr = 39, dep = 39 },
+  { node = "Phu:15343:27001902", arr = 50, dep = "" },
+]
+travel = [4, 6, 36, 11]
+halts = [0, 0, 7, 0]
+
+[[trainruns]]
+id = "REX-bruck-leitha-wulkaprodersdorf"
+category = "REX"
+name = "Bruck/Leitha – Wulkaprodersdorf"
+frequency = 60
+symmetry = -0.5
+
+[trainruns.fwd]
+to = "Wulkaprodersdorf"
+frequency = 60
+trips = 27
+numbers = "REX 2605, 2609, 2613, 2617, 2641, …"
+first = "05:17"
+last = "19:17"
+stops = [
+  { node = "Pat:43:3209", arr = "", dep = 17 },
+  { node = "Pat:41:4473", arr = 21, dep = 22 },
+  { node = "Pat:41:4351", arr = 28, dep = 31 },
+  { node = "Pat:41:3490", arr = 4, dep = 5 },
+  { node = "Pat:41:3351", arr = 6, dep = 10 },
+  { node = "Pat:41:5286", arr = 16, dep = "" },
+]
+travel = [4, 6, 33, 1, 6]
+halts = [0, 0, 7, 0, 1]
+
+[trainruns.back]
+to = "Eisenstadt Schule"
+frequency = 60
+trips = 19
+numbers = "REX 2608, 2612, 2616, 2640, 2644, …"
+first = "05:42"
+last = "23:42"
+stops = [
+  { node = "Pat:41:5286", arr = "", dep = 42 },
+  { node = "Pat:41:3351", arr = 49, dep = 53 },
+  { node = "Pat:41:3490", arr = 54, dep = 54 },
+  { node = "Pat:41:4351", arr = 28, dep = 32 },
+  { node = "Pat:41:4473", arr = 38, dep = 39 },
+  { node = "Pat:43:3209", arr = 43, dep = "" },
+]
+travel = [7, 1, 34, 6, 4]
+halts = [1, 0, 7, 0, 0]
+
+[[trainruns]]
+id = "REX-eisenstadt-bruck-leitha"
+category = "REX"
+name = "Eisenstadt – Bruck/Leitha"
+frequency = 60
+symmetry = 0
+
+[trainruns.fwd]
+to = "Wien Hbf"
+frequency = 60
+trips = 20
+numbers = "REX 2600–2602, 2606, 2610, 2614, 2618, …"
+first = "04:30"
+last = "22:30"
+stops = [
+  { node = "Pat:41:3351", arr = "", dep = 30 },
+  { node = "Pat:41:3490", arr = 31, dep = 31 },
+  { node = "Pat:41:4351", arr = 58, dep = 2 },
+  { node = "Pat:41:4473", arr = 8, dep = 9 },
+  { node = "Pat:43:3209", arr = 13, dep = "" },
+]
+travel = [1, 27, 6, 4]
+halts = [0, 7, 0, 0]
+
+[trainruns.back]
+to = "Eisenstadt"
+frequency = 60
+trips = 19
+numbers = "REX 2607, 2611, 2615, 2619, 2623, …"
+first = "05:47"
+last = "23:47"
+stops = [
+  { node = "Pat:43:3209", arr = "", dep = 47 },
+  { node = "Pat:41:4473", arr = 51, dep = 52 },
+  { node = "Pat:41:4351", arr = 58, dep = 1 },
+  { node = "Pat:41:3490", arr = 25, dep = 26 },
+  { node = "Pat:41:3351", arr = 27, dep = "" },
+]
+travel = [4, 6, 24, 1]
+halts = [0, 0, 7, 0]
+
+[[trainruns]]
+id = "REX-hegyeshalom-bruck-leitha"
+category = "REX"
+name = "Hegyeshalom – Bruck/Leitha"
+frequency = 120
+symmetry = -6
+
+[trainruns.fwd]
+to = "Wien Hbf"
+frequency = 120
+trips = 8
+numbers = "REX 9402–9406, 9410, 9424, 9430, 9436, …"
+first = "12:45"
+last = "16:45"
+stops = [
+  { node = "Phu:17905:27000493", arr = "", dep = 45 },
+  { node = "Pat:41:4469", arr = 1, dep = 2 },
+  { node = "Pat:41:4473", arr = 3, dep = 4 },
+  { node = "Pat:43:3209", arr = 9, dep = "" },
+]
+travel = [16, 1, 5]
+halts = [2, 0, 0]
+
+[trainruns.back]
+to = "Győr pályaudvar"
+frequency = ""
+trips = 7
+numbers = "REX 9407–9411, 9415, 9421–9423, 9457"
+first = "07:39"
+last = "18:39"
+stops = [
+  { node = "Pat:43:3209", arr = "", dep = 39 },
+  { node = "Pat:41:4473", arr = 43, dep = 44 },
+  { node = "Pat:41:4469", arr = 46, dep = 47 },
+  { node = "Phu:17905:27000493", arr = 4, dep = "" },
+]
+travel = [4, 2, 17]
+halts = [0, 0, 2]
+
+[[trainruns]]
+id = "REX-pamhagen-bruck-leitha"
+category = "REX"
+name = "Pamhagen – Bruck/Leitha"
+frequency = 60
+symmetry = 0
+
+[trainruns.fwd]
+to = "Wien Hbf"
+frequency = 60
+trips = 23
+numbers = "REX 7900–7902, 7906–7912, 7916–7918, 7922, 7926, …"
+first = "04:21"
+last = "22:21"
+stops = [
+  { node = "Pat:41:4464", arr = "", dep = 21 },
+  { node = "Pat:41:4351", arr = 56, dep = 2 },
+  { node = "Pat:41:4473", arr = 8, dep = 9 },
+  { node = "Pat:43:3209", arr = 13, dep = "" },
+]
+travel = [35, 6, 4]
+halts = [7, 0, 0]
+
+[trainruns.back]
+to = "Pamhagen"
+frequency = 60
+trips = 23
+numbers = "REX 7905, 7909, 7913, 7919, 7927, …"
+first = "08:47"
+last = "23:47"
+stops = [
+  { node = "Pat:43:3209", arr = "", dep = 47 },
+  { node = "Pat:41:4473", arr = 51, dep = 52 },
+  { node = "Pat:41:4351", arr = 58, dep = 3 },
+  { node = "Pat:41:4464", arr = 38, dep = "" },
+]
+travel = [4, 6, 35]
+halts = [0, 0, 7]
+
+[[trainruns]]
+id = "REX-sopron-bratislava-petrzalka"
+category = "REX"
+name = "Sopron – Bratislava-Petrzalka"
+frequency = 60
+symmetry = 0
+
+[trainruns.fwd]
+to = "Bratislava-Petržalka stanica"
+frequency = 60
+trips = 24
+numbers = "REX 7701, 7705–7709, 7713, 7717, 7721, …"
+first = "06:23"
+last = "20:23"
+stops = [
+  { node = "Phu:08518:27001898", arr = "", dep = 23 },
+  { node = "Pat:43:3209", arr = 12, dep = 13 },
+  { node = "Pat:41:4473", arr = 18, dep = 18 },
+  { node = "Pat:41:4469", arr = 20, dep = 21 },
+  { node = "Psk:56:2", arr = 44, dep = "" },
+]
+travel = [109, 5, 2, 23]
+halts = [3, 0, 0, 5]
+
+[trainruns.back]
+to = "Wien Hbf"
+frequency = 60
+trips = 23
+numbers = "REX 7700–7712, 7716, 7720, 7724, 7728, …"
+first = "04:16"
+last = "23:16"
+stops = [
+  { node = "Psk:56:2", arr = "", dep = 16 },
+  { node = "Pat:41:4469", arr = 38, dep = 39 },
+  { node = "Pat:41:4473", arr = 42, dep = 42 },
+  { node = "Pat:43:3209", arr = 46, dep = "" },
+]
+travel = [22, 3, 4]
+halts = [5, 0, 0]
+
+[[trainruns]]
+id = "REX-wulkaprodersdorf-eisenstadt"
+category = "REX"
+name = "Wulkaprodersdorf – Eisenstadt"
+frequency = 60
+symmetry = ""
+
+[trainruns.fwd]
+to = "Eisenstadt"
+frequency = 60
+trips = 4
+numbers = "REX 7868, 7872, 7876, 7880"
+first = "16:00"
+last = "19:00"
+stops = [
+  { node = "Pat:41:5286", arr = "", dep = 0 },
+  { node = "Pat:41:3351", arr = 7, dep = "" },
+]
+travel = [7]
+halts = [1]
+
+[[trainruns]]
+id = "S-bruck-leitha-ebenfurth"
+category = "S"
+name = "Bruck/Leitha – Ebenfurth"
+frequency = 30
+symmetry = -0.5
+
+[trainruns.fwd]
+to = "Wiener Neustadt Hbf"
+frequency = 30
+trips = 36
+numbers = "S 26010–26074, 26078, 26082, 26086"
+first = "04:29"
+last = "23:29"
+stops = [
+  { node = "Pat:43:3209", arr = "", dep = 29 },
+  { node = "Pat:43:3895", arr = 29, dep = 0 },
+  { node = "Pat:43:3318", arr = 10, dep = "" },
+]
+travel = [30, 70]
+halts = [6, 10]
+
+[trainruns.back]
+to = "Bruck/Leitha"
+frequency = 30
+trips = 35
+numbers = "S 26011–26073, 26077, 26081, 26085"
+first = "04:49"
+last = "22:49"
+stops = [
+  { node = "Pat:43:3318", arr = "", dep = 19 },
+  { node = "Pat:43:3895", arr = 29, dep = 29 },
+  { node = "Pat:43:3209", arr = 1, dep = "" },
+]
+travel = [70, 32]
+halts = [10, 6]
+
+[[edges]]
+source = "Pat:41:3351"
+target = "Pat:41:3490"
+km = 0.7
+sections = [
+  { trainrun = "REX-bruck-leitha-wulkaprodersdorf", sourceDeparture = 53, targetArrival = 54, targetDeparture = 5, sourceArrival = 6, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "REX-eisenstadt-bruck-leitha", sourceDeparture = 30, targetArrival = 31, targetDeparture = 26, sourceArrival = 27, travelTime = 1, backwardTravelTime = 1 },
+]
+
+[[edges]]
+source = "Pat:41:3351"
+target = "Pat:41:5286"
+km = 6.6
+sections = [
+  { trainrun = "REX-bruck-leitha-wulkaprodersdorf", sourceDeparture = 10, targetArrival = 16, targetDeparture = 42, sourceArrival = 49, travelTime = 6, backwardTravelTime = 7 },
+  { trainrun = "REX-wulkaprodersdorf-eisenstadt", sourceDeparture = "", targetArrival = "", targetDeparture = 0, sourceArrival = 7, travelTime = "", backwardTravelTime = 7 },
+]
+
+[[edges]]
+source = "Pat:41:3490"
+target = "Pat:41:4351"
+km = 27.3
+sections = [
+  { trainrun = "REX-bruck-leitha-wulkaprodersdorf", sourceDeparture = 54, targetArrival = 28, targetDeparture = 31, sourceArrival = 4, travelTime = 34, backwardTravelTime = 33 },
+  { trainrun = "REX-eisenstadt-bruck-leitha", sourceDeparture = 31, targetArrival = 58, targetDeparture = 1, sourceArrival = 25, travelTime = 27, backwardTravelTime = 24 },
+]
+
+[[edges]]
+source = "Pat:41:4351"
+target = "Pat:41:4464"
+km = 36.1
+sections = [
+  { trainrun = "REX-bruck-leitha-fertoszentmiklos", sourceDeparture = 3, targetArrival = 39, targetDeparture = "", sourceArrival = "", travelTime = 36, backwardTravelTime = "" },
+  { trainrun = "REX-pamhagen-bruck-leitha", sourceDeparture = 3, targetArrival = 38, targetDeparture = 21, sourceArrival = 56, travelTime = 35, backwardTravelTime = 35 },
+]
+
+[[edges]]
+source = "Pat:41:4351"
+target = "Pat:41:4473"
+km = 5.3
+sections = [
+  { trainrun = "REX-bruck-leitha-fertoszentmiklos", sourceDeparture = "", targetArrival = "", targetDeparture = 52, sourceArrival = 58, travelTime = "", backwardTravelTime = 6 },
+  { trainrun = "REX-bruck-leitha-wulkaprodersdorf", sourceDeparture = 32, targetArrival = 38, targetDeparture = 22, sourceArrival = 28, travelTime = 6, backwardTravelTime = 6 },
+  { trainrun = "REX-eisenstadt-bruck-leitha", sourceDeparture = 2, targetArrival = 8, targetDeparture = 52, sourceArrival = 58, travelTime = 6, backwardTravelTime = 6 },
+  { trainrun = "REX-pamhagen-bruck-leitha", sourceDeparture = 2, targetArrival = 8, targetDeparture = 52, sourceArrival = 58, travelTime = 6, backwardTravelTime = 6 },
+]
+
+[[edges]]
+source = "Pat:41:4464"
+target = "Phu:15343:27001902"
+km = 13.1
+sections = [
+  { trainrun = "REX-bruck-leitha-fertoszentmiklos", sourceDeparture = 39, targetArrival = 50, targetDeparture = "", sourceArrival = "", travelTime = 11, backwardTravelTime = "" },
+]
+
+[[edges]]
+source = "Pat:41:4469"
+target = "Pat:41:4473"
+km = 1.6
+sections = [
+  { trainrun = "D-hegyeshalom-bruck-leitha", sourceDeparture = 19, targetArrival = 20, targetDeparture = "", sourceArrival = "", travelTime = 1, backwardTravelTime = "" },
+  { trainrun = "R-hegyeshalom-bruck-leitha", sourceDeparture = 2, targetArrival = 3, targetDeparture = 55, sourceArrival = 57, travelTime = 1, backwardTravelTime = 2 },
+  { trainrun = "REX-hegyeshalom-bruck-leitha", sourceDeparture = 2, targetArrival = 3, targetDeparture = 44, sourceArrival = 46, travelTime = 1, backwardTravelTime = 2 },
+  { trainrun = "REX-sopron-bratislava-petrzalka", sourceDeparture = 39, targetArrival = 42, targetDeparture = 18, sourceArrival = 20, travelTime = 3, backwardTravelTime = 2 },
+]
+
+[[edges]]
+source = "Pat:41:4469"
+target = "Phu:17905:27000493"
+km = 22.9
+sections = [
+  { trainrun = "D-hegyeshalom-bruck-leitha", sourceDeparture = "", targetArrival = "", targetDeparture = 2, sourceArrival = 19, travelTime = "", backwardTravelTime = 17 },
+  { trainrun = "R-hegyeshalom-bruck-leitha", sourceDeparture = 58, targetArrival = 15, targetDeparture = 45, sourceArrival = 1, travelTime = 17, backwardTravelTime = 16 },
+  { trainrun = "REX-hegyeshalom-bruck-leitha", sourceDeparture = 47, targetArrival = 4, targetDeparture = 45, sourceArrival = 1, travelTime = 17, backwardTravelTime = 16 },
+]
+
+[[edges]]
+source = "Pat:41:4469"
+target = "Psk:56:2"
+km = 24.6
+sections = [
+  { trainrun = "REX-sopron-bratislava-petrzalka", sourceDeparture = 21, targetArrival = 44, targetDeparture = 16, sourceArrival = 38, travelTime = 23, backwardTravelTime = 22 },
+]
+
+[[edges]]
+source = "Pat:41:4473"
+target = "Pat:43:3209"
+km = 6.2
+sections = [
+  { trainrun = "D-hegyeshalom-bruck-leitha", sourceDeparture = 20, targetArrival = 25, targetDeparture = "", sourceArrival = "", travelTime = 5, backwardTravelTime = "" },
+  { trainrun = "R-hegyeshalom-bruck-leitha", sourceDeparture = 4, targetArrival = 9, targetDeparture = 50, sourceArrival = 55, travelTime = 5, backwardTravelTime = 5 },
+  { trainrun = "REX-bruck-leitha-fertoszentmiklos", sourceDeparture = "", targetArrival = "", targetDeparture = 47, sourceArrival = 51, travelTime = "", backwardTravelTime = 4 },
+  { trainrun = "REX-bruck-leitha-wulkaprodersdorf", sourceDeparture = 39, targetArrival = 43, targetDeparture = 17, sourceArrival = 21, travelTime = 4, backwardTravelTime = 4 },
+  { trainrun = "REX-eisenstadt-bruck-leitha", sourceDeparture = 9, targetArrival = 13, targetDeparture = 47, sourceArrival = 51, travelTime = 4, backwardTravelTime = 4 },
+  { trainrun = "REX-hegyeshalom-bruck-leitha", sourceDeparture = 4, targetArrival = 9, targetDeparture = 39, sourceArrival = 43, travelTime = 5, backwardTravelTime = 4 },
+  { trainrun = "REX-pamhagen-bruck-leitha", sourceDeparture = 9, targetArrival = 13, targetDeparture = 47, sourceArrival = 51, travelTime = 4, backwardTravelTime = 4 },
+  { trainrun = "REX-sopron-bratislava-petrzalka", sourceDeparture = 42, targetArrival = 46, targetDeparture = 13, sourceArrival = 18, travelTime = 4, backwardTravelTime = 5 },
+]
+
+[[edges]]
+source = "Pat:43:3209"
+target = "Pat:43:3895"
+km = 34
+sections = [
+  { trainrun = "S-bruck-leitha-ebenfurth", sourceDeparture = 29, targetArrival = 29, targetDeparture = 29, sourceArrival = 1, travelTime = 30, backwardTravelTime = 32 },
+]
+
+[[edges]]
+source = "Pat:43:3209"
+target = "Phu:08518:27001898"
+km = 115.6
+sections = [
+  { trainrun = "REX-sopron-bratislava-petrzalka", sourceDeparture = "", targetArrival = "", targetDeparture = 23, sourceArrival = 12, travelTime = "", backwardTravelTime = 109 },
+]
+
+[[edges]]
+source = "Pat:43:3318"
+target = "Pat:43:3895"
+km = 49.2
+sections = [
+  { trainrun = "S-bruck-leitha-ebenfurth", sourceDeparture = 19, targetArrival = 29, targetDeparture = 0, sourceArrival = 10, travelTime = 70, backwardTravelTime = 70 },
+]

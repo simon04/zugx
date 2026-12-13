@@ -144,6 +144,9 @@ The UI imports the types from `@zugx/netz` (`src/types.ts`).
    ÖBB Takt lines come out at 0 or −0.5).
 7. Edges collect the per-line minutes at both ends; nodes get the Knotenzeiten summary.
 
+Stops at stations that are no node are counted per segment (`halts`, the NGE's `numberOfStops`).
+A trip coming back to a node is split there (NGE trainruns don't revisit nodes).
+
 Names follow the Netzgrafik-Editor (trainrun, trainrun section, source/target, frequency, non-stop);
 see PLAN.md "Adopt the Netzgrafik-Editor's terminology".
 
@@ -182,6 +185,35 @@ and select `packages/netz/data/nge.json`. NGE logs "3rd party import" and routes
 `test/nge.test.ts` validates the DTO structurally (required fields of nodes, trainruns,
 sections, metadata; references; unique `betriebspunktName`; section chains; time consistency)
 for a synthetic model and for the generated file.
+
+## Federal states (`data/regions/`)
+
+`src/build-regions.ts` (called by the build for Austria) writes one model per Bundesland and day
+type: `data/regions/<code>/netz{,-saturday,-sunday}.toml` + `nge*.json`, and
+`data/regions/index.toml` (code, name, reference day, node and trainrun counts) for the page's
+select. Boundaries: `packages/vzg/data/boundaries.toml`. Per state (`REGIONS`, `src/regions.ts`):
+
+1. **Trains**: the ÖBB trains of the reference day; pieces of one train (same number, sharing a
+   station at about the same time, or one starting ≤ 45' after the other ended at the same station
+   or ≤ 3 km away) are joined (`stitch`): the first piece extended before its first / after its
+   last stop, track positions continued at the joining station. `foreign: ["de"]` adds the
+   country's trains (its SQLite, only trips with a stop in the state's bounding box + 0.7°, station
+   ids in parent form `Pde:…`): pieces of ÖBB trains, and whole trains serving ≥ 2 nodes of which
+   one is never reached by the ÖBB feed. The foreign feed's days: the same day types in the
+   nearest whole week it covers (`coveredDays`).
+2. **Categories**: all but night trains (NJ, EN); only trains stopping at a node inside the state.
+3. **Nodes**: curated, or `autoNodes`: station graph from consecutive stops (median track km),
+   nonstop hops dropped where a chain of shorter hops is as long (±8 %, `compositeEdges`), then
+   stations with ≠ 2 neighbours, ≥ 6 trips starting/ending or ≥ 20 long-distance stops inside the
+   state, plus per line leaving it the next such station outside (≤ 60 km). Technical border
+   points (`TP …`, `…(Gr)`) are no stations.
+4. **Codes** (`nodeCodes`): given, else the OSM operating-point abbreviation
+   (`packages/stations/data[/de]/abbr.toml` via the HAFAS id), else letters of the name.
+5. Then `buildNetz` / `toNge` as for Austria; `layouts/<code>.json` (an NGE export, matched by
+   code) or `layouts/<code>.toml` (id = `[x, y]`) fix node positions in the export.
+
+Only the Netzgrafiks: `vpx packages/netz/src/build.ts --netz-only [--regions=AT-7,AT-8]`
+(`--regions=none` skips the states).
 
 ## Bildfahrplan corridors (`corridors/*.toml`)
 
