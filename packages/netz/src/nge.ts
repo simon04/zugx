@@ -414,7 +414,7 @@ export function toNge(model: NetzModel, layout?: SchematicOptions): NgeDto {
         // travel times are durations (not minutes of the hour)
         travelTime: { time: s.travel, consecutiveTime: s.travel, lock: true },
         backwardTravelTime: { time: b.travel, consecutiveTime: b.travel, lock: true },
-        numberOfStops: 0,
+        numberOfStops: run.fwd.halts?.[i] ?? 0,
         trainrunId: trId,
         resourceId: 0,
         specificTrainrunSectionFrequencyId: null,

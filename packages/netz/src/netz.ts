@@ -34,6 +34,8 @@ export interface NodePoint {
   /** metres along the trip (NaN if unknown) */
   dist: number;
   pass?: boolean;
+  /** track positions (metres, NaN if unknown) of the stops between the previous point and this one */
+  inner?: number[];
 }
 
 export interface NodeTrip {
@@ -68,14 +70,28 @@ export function projectTrips(trips: Trip[], nodeIds: Set<string>): NodeTrip[] {
   const out: NodeTrip[] = [];
   for (const trip of trips) {
     const pts: NodePoint[] = [];
+    let inner: number[] = [];
     for (const s of trip.stops) {
-      if (!nodeIds.has(s.st)) continue;
+      if (!nodeIds.has(s.st)) {
+        // stops between two nodes (the Netzgrafik's "Zwischenhalte"); before the first node
+        // they don't count
+        if (pts.length && !s.pass) inner.push(s.dist);
+        continue;
+      }
       const last = pts[pts.length - 1];
       if (last?.node === s.st) {
         last.dep = s.dep;
+        inner = [];
         continue;
       }
-      pts.push({ node: s.st, arr: s.arr, dep: s.dep, dist: s.dist });
+      pts.push({
+        node: s.st,
+        arr: s.arr,
+        dep: s.dep,
+        dist: s.dist,
+        ...(inner.length ? { inner } : {}),
+      });
+      inner = [];
     }
     if (pts.length >= 2) out.push({ trip, pts });
   }
@@ -195,11 +211,26 @@ export function insertPassThroughs(
         const legs = nodes.slice(1).map((n, j) => km.get(pairKey(nodes[j]!, n)) ?? 0);
         const total = legs.reduce((s, x) => s + x, 0) || 1;
         let acc = 0;
+        // the stops in between go to the piece they lie on (by track position; unknown: the last)
+        let rest = c.inner ?? [];
         chain.forEach((n, j) => {
           acc += legs[j]!;
           const tt = Math.round(a.dep + ((c.arr - a.dep) * acc) / total);
-          pts.push({ node: n, arr: tt, dep: tt, dist: a.dist + acc * 1000, pass: true });
+          const at = a.dist + acc * 1000;
+          const inner = rest.filter((d) => d < at);
+          rest = rest.filter((d) => !(d < at));
+          pts.push({
+            node: n,
+            arr: tt,
+            dep: tt,
+            dist: at,
+            pass: true,
+            ...(inner.length ? { inner } : {}),
+          });
         });
+        const { inner: _, ...last } = c;
+        pts.push(rest.length ? { ...last, inner: rest } : last);
+        continue;
       }
       pts.push(c);
     }
@@ -383,13 +414,25 @@ export function patternDirections(
         rep = t;
       }
     }
+    // intermediate stops per segment: the median over the basis trains
+    const halts = seq.slice(1).map((_, j) => {
+      const i = j + lo;
+      const xs: number[] = [];
+      for (const t of basis)
+        if (t.nt.pts[i - t.offset] && t.nt.pts[i + 1 - t.offset])
+          xs.push(t.nt.pts[i + 1 - t.offset]!.inner?.length ?? 0);
+      return xs.length ? Math.round(median(xs)) : 0;
+    });
     if (rep) {
       const r = rep;
       stops.forEach((s, j) => {
         const p = r.nt.pts[j + lo - r.offset]!;
         if (s.arr !== null) s.arr = mod(p.arr, M);
         if (s.dep !== null) s.dep = mod(p.dep, M);
-        if (j > 0) travel[j - 1] = p.arr - r.nt.pts[j - 1 + lo - r.offset]!.dep;
+        if (j > 0) {
+          travel[j - 1] = p.arr - r.nt.pts[j - 1 + lo - r.offset]!.dep;
+          halts[j - 1] = p.inner?.length ?? 0;
+        }
       });
     }
     // first/last departure at the first stop (extrapolated for partial runs)
@@ -416,6 +459,7 @@ export function patternDirections(
         last: hhmm(Math.max(...firstTimes)),
         stops,
         travel,
+        ...(halts.some((h) => h > 0) ? { halts } : {}),
       },
     });
   }

@@ -88,6 +88,8 @@ export interface TrainrunDirection {
   stops: TrainrunStop[];
   /** travel time (minutes) between consecutive stops, `travel[i]` = stops[i] → stops[i+1] */
   travel: number[];
+  /** intermediate stops (stations that are no node) per segment, like `travel`; absent if none */
+  halts?: number[];
 }
 
 /** A line pattern: trips of one category serving the same node sequence. */
