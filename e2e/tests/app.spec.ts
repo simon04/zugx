@@ -770,6 +770,9 @@ test("VzG index filters by line number and station, opens a line", async ({ page
 test("bildfahrplan live overlay: only for today, follows the global Live switch", async ({
   page,
 }) => {
+  // "today" must lie in the sheet's timetable period (else the page shows the reference day,
+  // where Live is off): a fixed day of the committed data, independent of the real date
+  await page.clock.setFixedTime(new Date("2026-11-10T10:00:00+01:00"));
   await page.goto("/bf/westbahn?from=7&h=2&d=2026-03-10");
   const live = page.locator("main").getByRole("button", { name: /Live|Echtzeit|Tempo reale/ });
   await expect(live).toBeDisabled();
