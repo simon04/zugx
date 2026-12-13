@@ -241,6 +241,12 @@ interface Timed {
   travel: number;
 }
 
+/** consistent section times; a section of 0' (stations a minute apart) arrives a minute later */
+function timed(dep: number, arr: number, travel: number): Timed {
+  const t = consistentTravel(dep, arr, travel);
+  return { dep, arr: mod(dep + t - arr, 60) ? mod(dep + t, 60) : arr, travel: t };
+}
+
 /** Forward minutes per segment of `stops` (missing values filled from neighbours). */
 function segmentTimes(dir: TrainrunDirection): Timed[] {
   const out: Timed[] = [];
@@ -250,7 +256,7 @@ function segmentTimes(dir: TrainrunDirection): Timed[] {
     const travel = dir.travel[i] ?? 0;
     const dep = a.dep ?? (b.arr !== null ? b.arr - travel : 0);
     const arr = b.arr ?? dep + travel;
-    out.push({ dep, arr, travel: consistentTravel(dep, arr, travel) });
+    out.push(timed(dep, arr, travel));
   }
   return out;
 }
@@ -267,9 +273,7 @@ function backTimes(fwd: TrainrunStop[], back: TrainrunDirection | undefined, seg
         const dep = back.stops[bi]!.dep;
         const arr = back.stops[bj]!.arr;
         const travel = back.travel[bi];
-        if (dep !== null && arr !== null && travel !== undefined) {
-          return { dep, arr, travel: consistentTravel(dep, arr, travel) };
-        }
+        if (dep !== null && arr !== null && travel !== undefined) return timed(dep, arr, travel);
       }
     }
     // no (matching) opposite direction: mirror symmetrically around :00

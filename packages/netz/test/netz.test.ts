@@ -6,6 +6,7 @@ import {
   groupPatterns,
   insertPassThroughs,
   projectTrips,
+  splitRevisits,
 } from "../src/netz.ts";
 import type { Trip } from "../src/gtfs.ts";
 import { feed, lineStations, trip } from "./helpers.ts";
@@ -150,5 +151,21 @@ describe("intermediate stops", () => {
     expect(nt[0]!.pts.map((p) => p.inner?.length ?? 0)).toEqual([0, 2, 1]);
     const m = buildNetz(feed(st, trips), { day: "d", source: "s", cats: ["R"], nodes });
     expect(m.trainruns[0]!.fwd.halts).toEqual([2, 1]);
+  });
+});
+
+describe("splitRevisits", () => {
+  it("continues a trip that comes back to a node as a new one from the previous node", () => {
+    const t = trip("S", "1", [
+      ["X", 0, 0, 0],
+      ["Y", 10, 12, 10],
+      ["X", 22, 22, 20],
+      ["Z", 40, 40, 40],
+    ]);
+    const parts = splitRevisits(projectTrips([t], new Set(["X", "Y", "Z"])));
+    expect(parts.map((p) => p.pts.map((x) => x.node))).toEqual([
+      ["X", "Y"],
+      ["Y", "X", "Z"],
+    ]);
   });
 });

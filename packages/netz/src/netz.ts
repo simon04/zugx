@@ -189,13 +189,18 @@ export function insertPassThroughs(
   km: Map<string, number>,
 ) {
   // expand recursively: hops of a chain may be composite themselves
-  const expand = (a: string, c: string, depth = 0): string[] => {
+  // (never through a node already on the way: close nodes such as Tulln / Tulln Stadt would
+  // otherwise expand into each other)
+  const expand = (a: string, c: string, seen = new Set([a, c]), depth = 0): string[] => {
     const chain = composite.get(`${a}>${c}`);
-    if (!chain || depth > 8) return [];
+    if (!chain || depth > 8 || chain.some((n) => seen.has(n))) return [];
     const nodes = [a, ...chain, c];
+    const inner = new Set([...seen, ...chain]);
     const out: string[] = [];
     for (let j = 1; j < nodes.length; j++) {
-      out.push(...expand(nodes[j - 1]!, nodes[j]!, depth + 1));
+      const sub = expand(nodes[j - 1]!, nodes[j]!, inner, depth + 1);
+      for (const n of sub) inner.add(n);
+      out.push(...sub);
       if (j < nodes.length - 1) out.push(nodes[j]!);
     }
     return out;
@@ -236,6 +241,27 @@ export function insertPassThroughs(
     }
     t.pts = pts;
   }
+}
+
+/**
+ * A node visited again (loops, reversing trains, pass-throughs): the Netzgrafik's trainruns don't
+ * revisit nodes, so the trip continues as a new one from the previous node.
+ */
+export function splitRevisits(trips: NodeTrip[]): NodeTrip[] {
+  return trips.flatMap(({ trip, pts }) => {
+    const out: NodeTrip[] = [];
+    let cur: NodePoint[] = [];
+    for (const p of pts) {
+      if (cur.some((q) => q.node === p.node)) {
+        if (cur.length >= 2) out.push({ trip, pts: cur });
+        const { inner: _, ...prev } = cur.at(-1)!;
+        cur = [prev];
+      }
+      cur.push(p);
+    }
+    if (cur.length >= 2) out.push({ trip, pts: cur });
+    return out;
+  });
 }
 
 interface Group {
@@ -395,7 +421,9 @@ export function patternDirections(
         const b = t.nt.pts[i + 1 - t.offset];
         if (a && b) xs.push(b.arr - a.dep);
       }
-      return Math.round(median(xs));
+      // no basis train runs both ends (families of partial runs): from the median offsets
+      const v = xs.length ? median(xs) : rel[i + 1]! - rel[i]!;
+      return Number.isFinite(v) ? Math.round(v) : 0;
     });
     // Medoid: the through train closest to the per-stop medians defines the
     // published minutes, so that arr/dep/travel stay mutually consistent even
@@ -562,13 +590,14 @@ export function buildNetz(feed: Feed, opts: NetzOptions): NetzModel {
   const cats = new Set(opts.cats);
   const nameOf = (id: string) => nodeDefs.get(id)?.name ?? feed.stations.get(id)?.name ?? id;
 
-  const nodeTrips = projectTrips(
+  let nodeTrips = projectTrips(
     feed.trips.filter((t) => cats.has(t.cat)),
     new Set(nodeDefs.keys()),
   );
   const km = edgeKm(nodeTrips, feed.stations);
   const composite = compositeEdges(km);
   insertPassThroughs(nodeTrips, composite, km);
+  nodeTrips = splitRevisits(nodeTrips);
   // recompute km after pass-throughs (direct composite pairs disappear)
   const km2 = edgeKm(nodeTrips, feed.stations);
 
