@@ -369,6 +369,8 @@ test("route chunk missing after a deploy: one full load instead of a blank page"
 });
 
 test("departure poster: all departures of a day from the timetable, by hour", async ({ page }) => {
+  // Linz has the Linzer Lokalbahn's departures too since 2027: two big days on a loaded runner
+  test.slow();
   await page.goto("/station/8100013");
   await page
     .getByRole("link", { name: /^(Abfahrtsplan|Departure poster|Orario partenze)$/ })
