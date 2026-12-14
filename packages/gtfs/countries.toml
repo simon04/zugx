@@ -727,7 +727,9 @@ lineRef = '^\d{1,2}$'
 # the timetable (trainRuns)
 hafasNumbers = { fallback = "route_time" }
 trainRuns = true
-day = "2026-12-09"
+# reference day: a Tuesday in January (the feed has the lines east of Tallinn only until
+# January 2027 so far)
+day = "2027-01-12"
 licence = { name = "open data, free use", url = "https://www.agri.ee/avaandmed", source = "Regionaal- ja Põllumajandusministeerium (peatus.ee)", page = "https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed" }
 fixups = [
   # a stop per platform and direction without parent stations (Narva: 8): the stops of a name
