@@ -1,6 +1,6 @@
 day = "2027-03-09"
 source = "Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at, modified by zugx 2027 (Datenlizenz Mobilitätsverbünde Österreich)"
-categories = ["CJX", "D", "EC", "IC", "ICE", "R", "REX", "RJ", "RJX", "S", "WB"]
+categories = ["CJX", "D", "EC", "IC", "ICE", "R", "REX", "RJ", "RJX", "S", "WB", "WLB"]
 region = { code = "AT-3", name = "Niederösterreich" }
 
 [[nodes]]
@@ -12,8 +12,8 @@ lon = 15.62404
 x = 174.5
 y = -67.2
 hafasId = "8100008"
-trainruns = 30
-nodeTimes = { arr = [0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 3, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4, 1, 0, 3, 1, 0], dep = [0, 0, 1, 2, 0, 0, 4, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 2, 0, 0, 2, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 3], minutes = [0, 30], type = "full", share = 0.63 }
+trainruns = 33
+nodeTimes = { arr = [0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 3, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 4, 1, 0, 3, 1, 0], dep = [0, 0, 1, 2, 0, 0, 4, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 3, 1, 0, 2, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 3], minutes = [0, 30], type = "full", share = 0.67 }
 
 [[nodes]]
 id = "Pat:43:5759"
@@ -24,8 +24,8 @@ lon = 15.99673
 x = 202.4
 y = -76.9
 hafasId = "8102059"
-trainruns = 13
-nodeTimes = { arr = [0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], minutes = [15, 45], type = "quarter", share = 0.61 }
+trainruns = 14
+nodeTimes = { arr = [0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0], minutes = [15, 45], type = "quarter", share = 0.6 }
 
 [[nodes]]
 id = "Pat:49:1015"
@@ -36,8 +36,8 @@ lon = 16.3319
 x = 227.6
 y = -63.5
 hafasId = "8100514"
-trainruns = 54
-nodeTimes = { arr = [2, 0, 1, 0, 2, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 2, 1, 0, 1, 2, 0, 1, 0, 5, 1, 0, 0, 2, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 2, 0, 1, 1, 1, 1, 1, 0], dep = [1, 0, 1, 0, 2, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 2, 0, 0, 2, 2, 0, 0, 2, 1, 0, 0, 5, 0, 0, 1, 3, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 2, 1, 0, 1, 2, 0], minutes = [], type = "", share = 0.47 }
+trainruns = 63
+nodeTimes = { arr = [2, 0, 1, 0, 3, 1, 2, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 3, 1, 0, 1, 2, 1, 1, 0, 6, 1, 0, 0, 2, 2, 1, 2, 0, 1, 1, 0, 2, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 2, 0, 1, 1, 2, 1, 1, 1], dep = [1, 0, 1, 0, 3, 1, 2, 1, 1, 1, 1, 1, 0, 0, 2, 0, 0, 1, 0, 2, 2, 1, 0, 2, 2, 0, 1, 2, 1, 1, 0, 5, 0, 0, 2, 3, 1, 1, 1, 1, 1, 1, 0, 1, 2, 0, 0, 1, 0, 2, 1, 1, 0, 0, 2, 1, 1, 1, 2, 1], minutes = [], type = "", share = 0.43 }
 
 [[nodes]]
 id = "Pat:43:7234"
@@ -48,8 +48,8 @@ lon = 14.87854
 x = 118.5
 y = -57.7
 hafasId = "8100012"
-trainruns = 18
-nodeTimes = { arr = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1], dep = [1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], minutes = [0, 30], type = "full", share = 0.74 }
+trainruns = 19
+nodeTimes = { arr = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1], dep = [1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], minutes = [0, 30], type = "full", share = 0.7 }
 
 [[nodes]]
 id = "Pat:43:7242"
@@ -96,8 +96,8 @@ lon = 16.33765
 x = 228
 y = -66
 hafasId = "8100003"
-trainruns = 16
-nodeTimes = { arr = [1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], dep = [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0], minutes = [], type = "", share = 0.35 }
+trainruns = 17
+nodeTimes = { arr = [1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], dep = [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0], minutes = [], type = "", share = 0.38 }
 
 [[nodes]]
 id = "Pat:43:5210"
@@ -170,6 +170,18 @@ y = -72.6
 hafasId = "8100236"
 trainruns = 23
 nodeTimes = { arr = [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 2, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 0], dep = [1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 2, 1, 0, 0, 1, 2, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0], minutes = [], type = "", share = 0.42 }
+
+[[nodes]]
+id = "Pat:49:849"
+code = "WieMP"
+name = "Wien Matzleinsdorfer Platz"
+lat = 48.18042
+lon = 16.35882
+x = 229.6
+y = -64.2
+hafasId = "8101227"
+trainruns = 59
+nodeTimes = { arr = [1, 3, 0, 0, 0, 1, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 1, 2, 0, 1, 1, 0, 0, 1, 3, 0, 0, 0, 1, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 1, 2, 0, 1, 1, 0, 0], dep = [0, 4, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 2, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 2, 0, 0], minutes = [], type = "", share = 0.44 }
 
 [[nodes]]
 id = "Pat:49:769"
@@ -269,10 +281,10 @@ nodeTimes = { arr = [0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,
 
 [[nodes]]
 id = "Pat:43:4656"
-code = "Ret"
+code = "R"
 name = "Retz"
-lat = 48.75293
-lon = 15.95653
+lat = 48.75354
+lon = 15.95683
 x = 199.4
 y = -127.5
 hafasId = "8100469"
@@ -305,9 +317,9 @@ nodeTimes = { arr = [0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:43:3430"
-code = "Fis"
+code = "Fam"
 name = "Fischamend"
-lat = 48.11637
+lat = 48.11636
 lon = 16.61554
 x = 248.9
 y = -57.1
@@ -329,10 +341,10 @@ nodeTimes = { arr = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:43:5271"
-code = "Wol"
+code = "Wof"
 name = "Wolfsthal"
-lat = 48.13551
-lon = 17.00645
+lat = 48.13547
+lon = 17.00641
 x = 278.2
 y = -59.2
 hafasId = "8100360"
@@ -341,7 +353,7 @@ nodeTimes = { arr = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:43:5274"
-code = "Wol2"
+code = "Wol"
 name = "Wolkersdorf im Weinviertel"
 lat = 48.37843
 lon = 16.51267
@@ -365,12 +377,12 @@ nodeTimes = { arr = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:43:4015"
-code = "LaaT"
+code = "Laa"
 name = "Laa/Thaya"
-lat = 48.72413
-lon = 16.40243
+lat = 48.72367
+lon = 16.40258
 x = 232.9
-y = -124.3
+y = -124.2
 hafasId = "8101180"
 trainruns = 5
 nodeTimes = { arr = [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [0], type = "full", share = 0.5 }
@@ -504,7 +516,7 @@ lon = 16.30533
 x = 225.6
 y = -65.5
 hafasId = "8100450"
-trainruns = 15
+trainruns = 16
 nodeTimes = { arr = [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 2, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 2], dep = [2, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 2, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 2, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 2, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.4 }
 
 [[nodes]]
@@ -516,8 +528,8 @@ lon = 16.26107
 x = 222.3
 y = -66.1
 hafasId = "8100447"
-trainruns = 15
-nodeTimes = { arr = [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1], dep = [2, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 2, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 2, 0, 0, 0, 2, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 2, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0], minutes = [], type = "", share = 0.38 }
+trainruns = 16
+nodeTimes = { arr = [1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1], dep = [2, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 2, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 2, 0, 0, 0, 2, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 2, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0], minutes = [], type = "", share = 0.39 }
 
 [[nodes]]
 id = "Pat:43:3004"
@@ -629,10 +641,10 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:43:3318"
-code = "Ebe"
+code = "Ef"
 name = "Ebenfurth"
-lat = 47.8777
-lon = 16.36279
+lat = 47.87761
+lon = 16.3624
 x = 229.9
 y = -30.7
 hafasId = "8100225"
@@ -665,10 +677,10 @@ nodeTimes = { arr = [0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:43:7169"
-code = "Gmü"
-name = "Gmünd"
-lat = 48.76433
-lon = 14.98514
+code = "Gm"
+name = "Gmünd NÖ"
+lat = 48.76421
+lon = 14.98558
 x = 126.5
 y = -128.7
 hafasId = "8100129"
@@ -701,12 +713,12 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:43:3784"
-code = "Hor"
-name = "Horn"
-lat = 48.66586
+code = "Hna"
+name = "Horn NÖ"
+lat = 48.66584
 lon = 15.67266
 x = 178.1
-y = -117.9
+y = -117.8
 hafasId = "8100277"
 trainruns = 9
 nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1], minutes = [0], type = "full", share = 0.5 }
@@ -724,8 +736,68 @@ trainruns = 7
 nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 2], dep = [1, 1, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [0, 30], type = "full", share = 1 }
 
 [[nodes]]
+id = "Pat:49:975"
+code = "WieOKRL"
+name = "Wien Oper (Kärntner Ring/Lokalbahn)"
+lat = 48.20206
+lon = 16.37046
+x = 230.5
+y = -66.6
+hafasId = "901084"
+trainruns = 5
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1], dep = [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0], minutes = [], type = "", share = 0.38 }
+
+[[nodes]]
+id = "Pat:49:1094"
+code = "WieR"
+name = "Wien Resselgasse"
+lat = 48.19878
+lon = 16.36773
+x = 230.3
+y = -66.2
+hafasId = "1390464"
+trainruns = 5
+nodeTimes = { arr = [1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], dep = [1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0], minutes = [], type = "", share = 0.38 }
+
+[[nodes]]
+id = "Pat:49:103"
+code = "WieAF"
+name = "Wien Aßmayergasse (Flurschützstraße)"
+lat = 48.17866
+lon = 16.33796
+x = 228
+y = -64
+hafasId = "912012"
+trainruns = 63
+nodeTimes = { arr = [1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0], dep = [1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.44 }
+
+[[nodes]]
+id = "Pat:49:585"
+code = "WieILBB"
+name = "Wien Inzersdorf Lokalbahn (Badner Bahn)"
+lat = 48.14977
+lon = 16.33425
+x = 227.8
+y = -60.8
+hafasId = "923187"
+trainruns = 5
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1], dep = [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1], minutes = [], type = "", share = 0.38 }
+
+[[nodes]]
+id = "Pat:43:5201"
+code = "WrNBBB"
+name = "Wr.Neudorf Bahnhof (Badner Bahn)"
+lat = 48.08701
+lon = 16.31405
+x = 226.2
+y = -53.8
+hafasId = "317390"
+trainruns = 5
+nodeTimes = { arr = [0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0], dep = [0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0], minutes = [], type = "", share = 0.31 }
+
+[[nodes]]
 id = "Pat:43:7450"
-code = "Sch"
+code = "Sbs"
 name = "Scheibbs"
 lat = 48.00527
 lon = 15.16433
@@ -740,7 +812,7 @@ id = "Pat:43:7443"
 code = "Wie"
 name = "Wieselburg"
 lat = 48.13217
-lon = 15.14253
+lon = 15.14255
 x = 138.3
 y = -58.8
 hafasId = "8100355"
@@ -756,8 +828,8 @@ lon = 15.21649
 x = 143.9
 y = -67.2
 hafasId = "8100006"
-trainruns = 20
-nodeTimes = { arr = [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0], minutes = [], type = "", share = 0.42 }
+trainruns = 21
+nodeTimes = { arr = [0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], dep = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0], minutes = [], type = "", share = 0.43 }
 
 [[nodes]]
 id = "Pat:43:7041"
@@ -773,10 +845,10 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
 
 [[nodes]]
 id = "Pat:43:7105"
-code = "Gut"
+code = "Gt"
 name = "Gutenstein"
-lat = 47.87707
-lon = 15.911
+lat = 47.87705
+lon = 15.91102
 x = 196
 y = -30.6
 hafasId = "8100571"
@@ -821,10 +893,10 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:43:7403"
-code = "Hai"
-name = "Hainfeld"
-lat = 48.03985
-lon = 15.76731
+code = "Hn"
+name = "Hainfeld NÖ"
+lat = 48.03972
+lon = 15.76759
 x = 185.2
 y = -48.6
 hafasId = "8100957"
@@ -832,11 +904,23 @@ trainruns = 2
 nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 1 }
 
 [[nodes]]
+id = "Pat:43:7371"
+code = "Pl"
+name = "St.Pölten Alpenbahnhof-Kaiserwald (Traisentalbahn)"
+lat = 48.19827
+lon = 15.6129
+x = 173.6
+y = -66.2
+hafasId = "8101374"
+trainruns = 6
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], minutes = [15, 45], type = "quarter", share = 0.5 }
+
+[[nodes]]
 id = "Pat:43:7381"
-code = "Tra"
-name = "Traisen"
-lat = 48.05635
-lon = 15.61329
+code = "Trn"
+name = "Traisen NÖ"
+lat = 48.05647
+lon = 15.61292
 x = 173.6
 y = -50.5
 hafasId = "8101643"
@@ -845,22 +929,22 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:43:7386"
-code = "Sch2"
+code = "Shr"
 name = "Schrambach"
-lat = 48.00219
-lon = 15.57547
-x = 170.8
-y = -44.5
+lat = 48.00139
+lon = 15.57451
+x = 170.7
+y = -44.4
 hafasId = "8101586"
 trainruns = 2
 nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0 }
 
 [[nodes]]
 id = "Pat:43:7900"
-code = "WaiY"
+code = "Wh"
 name = "Waidhofen/Ybbs"
-lat = 47.96816
-lon = 14.76536
+lat = 47.96815
+lon = 14.76561
 x = 110
 y = -40.7
 hafasId = "8100445"
@@ -871,8 +955,8 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 id = "Pat:43:8769"
 code = "Sem"
 name = "Semmering"
-lat = 47.64017
-lon = 15.831
+lat = 47.63981
+lon = 15.83076
 x = 190
 y = -4.4
 hafasId = "8100028"
@@ -893,8 +977,8 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:43:5195"
-code = "WeiN"
-name = "Weissenbach-Neuhaus"
+code = "Web"
+name = "Weissenbach/Triesting-Neuhaus"
 lat = 47.98426
 lon = 16.04648
 x = 206.2
@@ -905,10 +989,10 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:43:7091"
-code = "BadFB"
-name = "Bad Fischau-Brunn"
-lat = 47.82661
-lon = 16.17359
+code = "Fib"
+name = "Bad Fischau-Brunn/Schneebergbahn"
+lat = 47.82657
+lon = 16.17354
 x = 215.7
 y = -25.1
 hafasId = "8100653"
@@ -917,7 +1001,7 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:43:7120"
-code = "PucS"
+code = "Pub"
 name = "Puchberg am Schneeberg"
 lat = 47.79043
 lon = 15.91074
@@ -926,6 +1010,54 @@ y = -21.1
 hafasId = "8101403"
 trainruns = 2
 nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 1 }
+
+[[nodes]]
+id = "Pat:43:6055"
+code = "BadLBB"
+name = "Baden b.Wien Landesklinikum (Badner Bahn)"
+lat = 47.99944
+lon = 16.25571
+x = 221.9
+y = -44.2
+hafasId = "396425"
+trainruns = 5
+nodeTimes = { arr = [0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1], dep = [0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1], minutes = [], type = "", share = 0.31 }
+
+[[nodes]]
+id = "Pat:43:3121"
+code = "BadJBB"
+name = "Baden b.Wien Josefsplatz (Badner Bahn)"
+lat = 48.00585
+lon = 16.23355
+x = 220.2
+y = -44.9
+hafasId = "396411"
+trainruns = 5
+nodeTimes = { arr = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], dep = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.38 }
+
+[[nodes]]
+id = "Pat:43:7427"
+code = "Lau"
+name = "Laubenbachmühle"
+lat = 47.95125
+lon = 15.28642
+x = 149.1
+y = -38.8
+hafasId = "8100301"
+trainruns = 2
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [15, 45], type = "quarter", share = 0.5 }
+
+[[nodes]]
+id = "Pat:43:7421"
+code = "KirP"
+name = "Kirchberg/Pielach"
+lat = 48.0243
+lon = 15.43279
+x = 160.1
+y = -46.9
+hafasId = "8100289"
+trainruns = 2
+nodeTimes = { arr = [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], minutes = [0, 30], type = "full", share = 0.5 }
 
 [[nodes]]
 id = "Pat:44:41164"
@@ -1058,10 +1190,10 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:46:7543"
-code = "Fri"
-name = "Friedberg"
-lat = 47.43456
-lon = 16.05354
+code = "Fd"
+name = "Friedberg in Stmk"
+lat = 47.43457
+lon = 16.05353
 x = 206.7
 y = 18.3
 hafasId = "8100185"
@@ -1115,33 +1247,143 @@ hafasId = "8100408"
 trainruns = 5
 nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0], dep = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [0], type = "full", share = 0.5 }
 
+[[nodes]]
+id = "Pat:46:6625"
+code = "Mar"
+name = "Mariazell"
+lat = 47.78312
+lon = 15.30764
+x = 150.7
+y = -20.2
+hafasId = "8100471"
+trainruns = 2
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [0, 30], type = "full", share = 1 }
+
 [[trainruns]]
 id = "CJX-amstetten-no-wien-westbahnhof"
 category = "CJX"
 name = "Amstetten NÖ – Wien Westbahnhof"
 frequency = 60
-symmetry = 0
+symmetry = ""
 
 [trainruns.fwd]
 to = "Wien Westbahnhof"
 frequency = 60
-trips = 30
-numbers = "CJX 1901–1949, 9101–9107, 9113"
-first = "04:07"
-last = "23:10"
+trips = 6
+numbers = "CJX 1903, 1907, 1911, 9103, 9107, …"
+first = "04:41"
+last = "06:46"
 stops = [
-  { node = "Pat:43:7234", arr = "", dep = 10 },
-  { node = "Pat:43:7227", arr = 32, dep = 34 },
-  { node = "Pat:43:4848", arr = 58, dep = 6 },
-  { node = "Pat:43:5759", arr = 19, dep = 20 },
-  { node = "Pat:49:560", arr = 34, dep = 35 },
-  { node = "Pat:49:1003", arr = 39, dep = 39, nonStop = true },
-  { node = "Pat:49:1468", arr = 42, dep = "" },
+  { node = "Pat:43:7234", arr = "", dep = 41 },
+  { node = "Pat:43:7227", arr = 3, dep = 4 },
+  { node = "Pat:43:4848", arr = 27, dep = 36 },
+  { node = "Pat:43:5759", arr = 49, dep = 50 },
+  { node = "Pat:49:560", arr = 4, dep = 5 },
+  { node = "Pat:49:1003", arr = 9, dep = 9, nonStop = true },
+  { node = "Pat:49:1468", arr = 12, dep = "" },
 ]
-travel = [22, 24, 13, 14, 4, 3]
+travel = [22, 23, 13, 14, 4, 3]
 halts = [4, 3, 0, 0, 0, 0]
 
+[[trainruns]]
+id = "CJX-payerbach-reichenau-an-der-rax-wien-hbf"
+category = "CJX"
+name = "Payerbach-Reichenau an der Rax – Wien Hbf"
+frequency = 30
+symmetry = -1
+
+[trainruns.fwd]
+to = "Wien Hbf"
+frequency = 30
+trips = 32
+numbers = "CJX 22900–22912, 22916–22920, 22924–22928, 22932–22960, 22964, …"
+first = "04:57"
+last = "22:57"
+stops = [
+  { node = "Pat:43:8763", arr = "", dep = 27 },
+  { node = "Pat:43:5210", arr = 26, dep = 2 },
+  { node = "Pat:43:3101", arr = 12, dep = 13 },
+  { node = "Pat:43:4239", arr = 20, dep = 20, nonStop = true },
+  { node = "Pat:49:788", arr = 23, dep = 23, nonStop = true },
+  { node = "Pat:49:1015", arr = 27, dep = 28 },
+  { node = "Pat:49:103", arr = 29, dep = 29, nonStop = true },
+  { node = "Pat:49:849", arr = 0, dep = 1 },
+  { node = "Pat:49:1349", arr = 3, dep = "" },
+]
+travel = [29, 10, 7, 3, 4, 1, 1, 2]
+halts = [6, 0, 0, 0, 0, 0, 0, 0]
+
 [trainruns.back]
+to = "Payerbach-Reichenau"
+frequency = 60
+trips = 19
+numbers = "CJX 22903, 22907, 22911, 22915, 22919, …"
+first = "04:55"
+last = "23:55"
+stops = [
+  { node = "Pat:49:1349", arr = "", dep = 55 },
+  { node = "Pat:49:849", arr = 57, dep = 57 },
+  { node = "Pat:49:103", arr = 59, dep = 59, nonStop = true },
+  { node = "Pat:49:1015", arr = 0, dep = 4 },
+  { node = "Pat:49:788", arr = 7, dep = 7, nonStop = true },
+  { node = "Pat:43:4239", arr = 10, dep = 10, nonStop = true },
+  { node = "Pat:43:3101", arr = 16, dep = 16 },
+  { node = "Pat:43:5210", arr = 28, dep = 32 },
+  { node = "Pat:43:8763", arr = 1, dep = "" },
+]
+travel = [2, 2, 1, 3, 3, 6, 12, 29]
+halts = [0, 0, 0, 0, 0, 0, 0, 6]
+
+[[trainruns]]
+id = "CJX-wien-hbf-payerbach-reichenau-an-der-rax"
+category = "CJX"
+name = "Wien Hbf – Payerbach-Reichenau an der Rax"
+frequency = 60
+symmetry = 0.5
+
+[trainruns.fwd]
+to = "Payerbach-Reichenau"
+frequency = 60
+trips = 17
+numbers = "CJX 22901, 22905, 22909, 22913, 22917, …"
+first = "05:25"
+last = "19:25"
+stops = [
+  { node = "Pat:49:1349", arr = "", dep = 25 },
+  { node = "Pat:49:849", arr = 27, dep = 27 },
+  { node = "Pat:49:103", arr = 29, dep = 29, nonStop = true },
+  { node = "Pat:49:1015", arr = 30, dep = 34 },
+  { node = "Pat:49:788", arr = 37, dep = 37, nonStop = true },
+  { node = "Pat:43:4239", arr = 40, dep = 40, nonStop = true },
+  { node = "Pat:43:3101", arr = 46, dep = 46 },
+  { node = "Pat:43:5210", arr = 58, dep = 6 },
+  { node = "Pat:43:8763", arr = 35, dep = "" },
+]
+travel = [2, 2, 1, 3, 3, 6, 12, 29]
+halts = [0, 0, 0, 0, 0, 0, 0, 6]
+
+[trainruns.back]
+to = "Wiener Neustadt Hbf"
+frequency = 120
+trips = 4
+numbers = "CJX 22914, 22922, 22930, 22962"
+first = "08:25"
+last = "20:25"
+stops = [
+  { node = "Pat:43:8763", arr = "", dep = 25 },
+  { node = "Pat:43:5210", arr = 55, dep = "" },
+]
+travel = [30]
+halts = [6]
+
+[[trainruns]]
+id = "CJX-wien-westbahnhof-amstetten-no"
+category = "CJX"
+name = "Wien Westbahnhof – Amstetten NÖ"
+frequency = 30
+symmetry = 0
+
+[trainruns.fwd]
 to = "Amstetten"
 frequency = 30
 trips = 28
@@ -1160,90 +1402,24 @@ stops = [
 travel = [3, 3, 13, 14, 25, 22]
 halts = [0, 0, 0, 0, 3, 4]
 
-[[trainruns]]
-id = "CJX-payerbach-reichenau-an-der-rax-wien-hbf"
-category = "CJX"
-name = "Payerbach-Reichenau an der Rax – Wien Hbf"
-frequency = 30
-symmetry = 0
-
-[trainruns.fwd]
-to = "Wien Hbf"
-frequency = 30
-trips = 32
-numbers = "CJX 22900–22912, 22916–22920, 22924–22928, 22932–22960, 22964, …"
-first = "04:57"
-last = "22:57"
-stops = [
-  { node = "Pat:43:8763", arr = "", dep = 27 },
-  { node = "Pat:43:5210", arr = 26, dep = 2 },
-  { node = "Pat:43:3101", arr = 12, dep = 13 },
-  { node = "Pat:43:4239", arr = 20, dep = 20, nonStop = true },
-  { node = "Pat:49:788", arr = 23, dep = 23, nonStop = true },
-  { node = "Pat:49:1015", arr = 27, dep = 28 },
-  { node = "Pat:49:1349", arr = 3, dep = "" },
-]
-travel = [29, 10, 7, 3, 4, 5]
-halts = [6, 0, 0, 0, 0, 1]
-
 [trainruns.back]
-to = "Payerbach-Reichenau"
+to = "Wien Westbahnhof"
 frequency = 60
-trips = 19
-numbers = "CJX 22903, 22907, 22911, 22915, 22919, …"
-first = "04:55"
-last = "23:55"
+trips = 23
+numbers = "CJX 1901, 1905, 1909, 1913–1933, 1937–1949, …"
+first = "04:07"
+last = "23:10"
 stops = [
-  { node = "Pat:49:1349", arr = "", dep = 55 },
-  { node = "Pat:49:1015", arr = 0, dep = 4 },
-  { node = "Pat:49:788", arr = 7, dep = 7, nonStop = true },
-  { node = "Pat:43:4239", arr = 10, dep = 10, nonStop = true },
-  { node = "Pat:43:3101", arr = 16, dep = 16 },
-  { node = "Pat:43:5210", arr = 28, dep = 32 },
-  { node = "Pat:43:8763", arr = 1, dep = "" },
+  { node = "Pat:43:7234", arr = "", dep = 10 },
+  { node = "Pat:43:7227", arr = 32, dep = 34 },
+  { node = "Pat:43:4848", arr = 58, dep = 6 },
+  { node = "Pat:43:5759", arr = 19, dep = 20 },
+  { node = "Pat:49:560", arr = 34, dep = 35 },
+  { node = "Pat:49:1003", arr = 39, dep = 39, nonStop = true },
+  { node = "Pat:49:1468", arr = 42, dep = "" },
 ]
-travel = [5, 3, 3, 6, 12, 29]
-halts = [1, 0, 0, 0, 0, 6]
-
-[[trainruns]]
-id = "CJX-wien-hbf-payerbach-reichenau-an-der-rax"
-category = "CJX"
-name = "Wien Hbf – Payerbach-Reichenau an der Rax"
-frequency = 60
-symmetry = 0.5
-
-[trainruns.fwd]
-to = "Payerbach-Reichenau"
-frequency = 60
-trips = 17
-numbers = "CJX 22901, 22905, 22909, 22913, 22917, …"
-first = "05:25"
-last = "19:25"
-stops = [
-  { node = "Pat:49:1349", arr = "", dep = 25 },
-  { node = "Pat:49:1015", arr = 30, dep = 34 },
-  { node = "Pat:49:788", arr = 37, dep = 37, nonStop = true },
-  { node = "Pat:43:4239", arr = 40, dep = 40, nonStop = true },
-  { node = "Pat:43:3101", arr = 46, dep = 46 },
-  { node = "Pat:43:5210", arr = 58, dep = 6 },
-  { node = "Pat:43:8763", arr = 35, dep = "" },
-]
-travel = [5, 3, 3, 6, 12, 29]
-halts = [1, 0, 0, 0, 0, 6]
-
-[trainruns.back]
-to = "Wiener Neustadt Hbf"
-frequency = 120
-trips = 4
-numbers = "CJX 22914, 22922, 22930, 22962"
-first = "08:25"
-last = "20:25"
-stops = [
-  { node = "Pat:43:8763", arr = "", dep = 25 },
-  { node = "Pat:43:5210", arr = 55, dep = "" },
-]
-travel = [30]
-halts = [6]
+travel = [22, 24, 13, 14, 4, 3]
+halts = [4, 3, 0, 0, 0, 0]
 
 [[trainruns]]
 id = "D-wien-westbahnhof-hegyeshalom"
@@ -1262,10 +1438,12 @@ last = "18:30"
 stops = [
   { node = "Pat:49:1468", arr = "", dep = 30 },
   { node = "Pat:49:1015", arr = 51, dep = 53 },
+  { node = "Pat:49:103", arr = 54, dep = 54, nonStop = true },
+  { node = "Pat:49:849", arr = 56, dep = 56, nonStop = true },
   { node = "Pat:49:1349", arr = 58, dep = 58 },
   { node = "Phu:17905:27000493", arr = 51, dep = "" },
 ]
-travel = [21, 5, 53]
+travel = [21, 1, 2, 2, 53]
 
 [trainruns.back]
 to = "Wien Westbahnhof"
@@ -1277,10 +1455,12 @@ last = "08:37"
 stops = [
   { node = "Phu:17905:27000493", arr = "", dep = 37 },
   { node = "Pat:49:1349", arr = 24, dep = 30 },
+  { node = "Pat:49:849", arr = 32, dep = 32, nonStop = true },
+  { node = "Pat:49:103", arr = 35, dep = 35, nonStop = true },
   { node = "Pat:49:1015", arr = 36, dep = 38 },
   { node = "Pat:49:1468", arr = 0, dep = "" },
 ]
-travel = [47, 6, 22]
+travel = [47, 2, 3, 1, 22]
 
 [[trainruns]]
 id = "EC-breclav-wien-westbahnhof"
@@ -1299,10 +1479,12 @@ last = "20:55"
 stops = [
   { node = "Pcz:0:5433425", arr = "", dep = 55 },
   { node = "Pat:49:1349", arr = 49, dep = 0 },
+  { node = "Pat:49:849", arr = 2, dep = 2, nonStop = true },
+  { node = "Pat:49:103", arr = 5, dep = 5, nonStop = true },
   { node = "Pat:49:1015", arr = 6, dep = 8 },
   { node = "Pat:49:1468", arr = 30, dep = "" },
 ]
-travel = [54, 6, 22]
+travel = [54, 2, 3, 1, 22]
 
 [[trainruns]]
 id = "EC-bruck-mur-wien-hbf"
@@ -1327,9 +1509,11 @@ stops = [
   { node = "Pat:43:4239", arr = 52, dep = 52, nonStop = true },
   { node = "Pat:49:788", arr = 56, dep = 56, nonStop = true },
   { node = "Pat:49:1015", arr = 0, dep = 2 },
+  { node = "Pat:49:103", arr = 3, dep = 3, nonStop = true },
+  { node = "Pat:49:849", arr = 5, dep = 5, nonStop = true },
   { node = "Pat:49:1349", arr = 7, dep = "" },
 ]
-travel = [47, 24, 8, 6, 8, 4, 4, 5]
+travel = [47, 24, 8, 6, 8, 4, 4, 1, 2, 2]
 
 [trainruns.back]
 to = "Zagreb Glavni kolodvor"
@@ -1340,6 +1524,8 @@ first = "07:53"
 last = "15:53"
 stops = [
   { node = "Pat:49:1349", arr = "", dep = 53 },
+  { node = "Pat:49:849", arr = 55, dep = 55, nonStop = true },
+  { node = "Pat:49:103", arr = 57, dep = 57, nonStop = true },
   { node = "Pat:49:1015", arr = 58, dep = 0 },
   { node = "Pat:49:788", arr = 4, dep = 4, nonStop = true },
   { node = "Pat:43:4239", arr = 8, dep = 8, nonStop = true },
@@ -1349,7 +1535,7 @@ stops = [
   { node = "Pat:43:8763", arr = 54, dep = 54, nonStop = true },
   { node = "Pat:46:2065", arr = 41, dep = "" },
 ]
-travel = [5, 4, 4, 8, 6, 8, 24, 47]
+travel = [2, 2, 1, 4, 4, 8, 6, 8, 24, 47]
 
 [[trainruns]]
 id = "EC-hegyeshalom-wien-westbahnhof"
@@ -1368,10 +1554,12 @@ last = "20:29"
 stops = [
   { node = "Phu:17905:27000493", arr = "", dep = 29 },
   { node = "Pat:49:1349", arr = 20, dep = 30 },
+  { node = "Pat:49:849", arr = 32, dep = 32, nonStop = true },
+  { node = "Pat:49:103", arr = 35, dep = 35, nonStop = true },
   { node = "Pat:49:1015", arr = 36, dep = 38 },
   { node = "Pat:49:1468", arr = 0, dep = "" },
 ]
-travel = [51, 6, 22]
+travel = [51, 2, 3, 1, 22]
 
 [trainruns.back]
 to = "Budapest-Keleti"
@@ -1383,10 +1571,12 @@ last = "20:00"
 stops = [
   { node = "Pat:49:1468", arr = "", dep = 0 },
   { node = "Pat:49:1015", arr = 21, dep = 23 },
+  { node = "Pat:49:103", arr = 24, dep = 24, nonStop = true },
+  { node = "Pat:49:849", arr = 26, dep = 26, nonStop = true },
   { node = "Pat:49:1349", arr = 28, dep = 42 },
   { node = "Phu:17905:27000493", arr = 25, dep = "" },
 ]
-travel = [21, 5, 43]
+travel = [21, 1, 2, 2, 43]
 
 [[trainruns]]
 id = "EC-wien-westbahnhof-bratislava-hl-st"
@@ -1405,14 +1595,16 @@ last = "17:00"
 stops = [
   { node = "Pat:49:1468", arr = "", dep = 0 },
   { node = "Pat:49:1015", arr = 21, dep = 23 },
+  { node = "Pat:49:103", arr = 24, dep = 24, nonStop = true },
+  { node = "Pat:49:849", arr = 26, dep = 26, nonStop = true },
   { node = "Pat:49:1349", arr = 28, dep = 42 },
   { node = "Pat:49:1299", arr = 48, dep = 48, nonStop = true },
   { node = "Pat:49:910", arr = 51, dep = 51, nonStop = true },
   { node = "Pat:43:4132", arr = 9, dep = 12 },
   { node = "Psk:56:1", arr = 41, dep = "" },
 ]
-travel = [21, 5, 6, 3, 18, 29]
-halts = [0, 0, 0, 0, 0, 1]
+travel = [21, 1, 2, 2, 6, 3, 18, 29]
+halts = [0, 0, 0, 0, 0, 0, 0, 1]
 
 [trainruns.back]
 to = "Wien Westbahnhof"
@@ -1427,11 +1619,13 @@ stops = [
   { node = "Pat:49:910", arr = 9, dep = 9, nonStop = true },
   { node = "Pat:49:1299", arr = 12, dep = 12, nonStop = true },
   { node = "Pat:49:1349", arr = 18, dep = 30 },
+  { node = "Pat:49:849", arr = 32, dep = 32, nonStop = true },
+  { node = "Pat:49:103", arr = 35, dep = 35, nonStop = true },
   { node = "Pat:49:1015", arr = 36, dep = 38 },
   { node = "Pat:49:1468", arr = 0, dep = "" },
 ]
-travel = [17, 18, 3, 6, 6, 22]
-halts = [1, 0, 0, 0, 0, 0]
+travel = [17, 18, 3, 6, 2, 3, 1, 22]
+halts = [1, 0, 0, 0, 0, 0, 0, 0]
 
 [[trainruns]]
 id = "IC-bruck-mur-wien-hbf"
@@ -1458,10 +1652,12 @@ stops = [
   { node = "Pat:43:4239", arr = 22, dep = 22, nonStop = true },
   { node = "Pat:49:788", arr = 26, dep = 26, nonStop = true },
   { node = "Pat:49:1015", arr = 29, dep = 31 },
+  { node = "Pat:49:103", arr = 32, dep = 32, nonStop = true },
+  { node = "Pat:49:849", arr = 34, dep = 34, nonStop = true },
   { node = "Pat:49:1349", arr = 36, dep = "" },
 ]
-travel = [27, 12, 17, 26, 7, 4, 6, 4, 3, 5]
-halts = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+travel = [27, 12, 17, 26, 7, 4, 6, 4, 3, 1, 2, 2]
+halts = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 [trainruns.back]
 to = "Villach Hbf"
@@ -1472,6 +1668,8 @@ first = "06:24"
 last = "22:24"
 stops = [
   { node = "Pat:49:1349", arr = "", dep = 24 },
+  { node = "Pat:49:849", arr = 26, dep = 26, nonStop = true },
+  { node = "Pat:49:103", arr = 28, dep = 28, nonStop = true },
   { node = "Pat:49:1015", arr = 29, dep = 31 },
   { node = "Pat:49:788", arr = 34, dep = 34, nonStop = true },
   { node = "Pat:43:4239", arr = 38, dep = 38, nonStop = true },
@@ -1483,8 +1681,8 @@ stops = [
   { node = "Pat:46:7426", arr = 53, dep = 54 },
   { node = "Pat:46:2065", arr = 23, dep = "" },
 ]
-travel = [5, 3, 4, 6, 4, 7, 26, 16, 13, 29]
-halts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+travel = [2, 2, 1, 3, 4, 6, 4, 7, 26, 16, 13, 29]
+halts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
 
 [[trainruns]]
 id = "IC-linz-donau-hbf-flughafen-wien"
@@ -1508,10 +1706,12 @@ stops = [
   { node = "Pat:43:4848", arr = 29, dep = 30 },
   { node = "Pat:43:5759", arr = 42, dep = 43 },
   { node = "Pat:49:1015", arr = 56, dep = 58 },
+  { node = "Pat:49:103", arr = 59, dep = 59, nonStop = true },
+  { node = "Pat:49:849", arr = 1, dep = 1, nonStop = true },
   { node = "Pat:49:1349", arr = 3, dep = 13 },
   { node = "Pat:43:4708", arr = 27, dep = "" },
 ]
-travel = [13, 15, 11, 12, 12, 13, 5, 14]
+travel = [13, 15, 11, 12, 12, 13, 1, 2, 2, 14]
 
 [trainruns.back]
 to = "Salzburg Hbf"
@@ -1523,6 +1723,8 @@ last = "20:34"
 stops = [
   { node = "Pat:43:4708", arr = "", dep = 34 },
   { node = "Pat:49:1349", arr = 48, dep = 57 },
+  { node = "Pat:49:849", arr = 59, dep = 59, nonStop = true },
+  { node = "Pat:49:103", arr = 1, dep = 1, nonStop = true },
   { node = "Pat:49:1015", arr = 2, dep = 4 },
   { node = "Pat:43:5759", arr = 17, dep = 18 },
   { node = "Pat:43:4848", arr = 30, dep = 31 },
@@ -1531,7 +1733,7 @@ stops = [
   { node = "Pat:43:7242", arr = 10, dep = 15 },
   { node = "Pat:44:41164", arr = 28, dep = "" },
 ]
-travel = [14, 5, 13, 12, 12, 11, 15, 13]
+travel = [14, 2, 2, 1, 13, 12, 12, 11, 15, 13]
 
 [[trainruns]]
 id = "IC-wien-hbf-leoben-hbf"
@@ -1549,6 +1751,8 @@ first = "08:05"
 last = "16:05"
 stops = [
   { node = "Pat:49:1349", arr = "", dep = 5 },
+  { node = "Pat:49:849", arr = 7, dep = 7, nonStop = true },
+  { node = "Pat:49:103", arr = 9, dep = 9, nonStop = true },
   { node = "Pat:49:1015", arr = 10, dep = 12 },
   { node = "Pat:49:788", arr = 16, dep = 16, nonStop = true },
   { node = "Pat:43:4239", arr = 20, dep = 20, nonStop = true },
@@ -1557,14 +1761,14 @@ stops = [
   { node = "Pat:43:5210", arr = 41, dep = 43 },
   { node = "Pat:46:6344", arr = 15, dep = "" },
 ]
-travel = [5, 4, 4, 7, 6, 8, 92]
+travel = [2, 2, 1, 4, 4, 7, 6, 8, 92]
 
 [[trainruns]]
 id = "ICE-wien-hbf-linz-donau-hbf"
 category = "ICE"
 name = "Wien Hbf – Linz/Donau Hbf"
 frequency = 120
-symmetry = 0
+symmetry = 0.5
 
 [trainruns.fwd]
 to = "Dortmund Hbf"
@@ -1575,6 +1779,8 @@ first = "07:13"
 last = "19:13"
 stops = [
   { node = "Pat:49:1349", arr = "", dep = 13 },
+  { node = "Pat:49:849", arr = 15, dep = 15, nonStop = true },
+  { node = "Pat:49:103", arr = 17, dep = 17, nonStop = true },
   { node = "Pat:49:1015", arr = 18, dep = 20 },
   { node = "Pat:43:5759", arr = 32, dep = 32, nonStop = true },
   { node = "Pat:43:4848", arr = 44, dep = 46 },
@@ -1583,7 +1789,7 @@ stops = [
   { node = "Pat:43:7242", arr = 23, dep = 23, nonStop = true },
   { node = "Pat:44:41164", arr = 32, dep = "" },
 ]
-travel = [5, 12, 12, 12, 11, 14, 9]
+travel = [2, 2, 1, 12, 12, 12, 11, 14, 9]
 
 [trainruns.back]
 to = "Wien Hbf"
@@ -1600,9 +1806,11 @@ stops = [
   { node = "Pat:43:4848", arr = 14, dep = 16 },
   { node = "Pat:43:5759", arr = 29, dep = 29, nonStop = true },
   { node = "Pat:49:1015", arr = 41, dep = 43 },
+  { node = "Pat:49:103", arr = 44, dep = 44, nonStop = true },
+  { node = "Pat:49:849", arr = 46, dep = 46, nonStop = true },
   { node = "Pat:49:1349", arr = 48, dep = "" },
 ]
-travel = [9, 14, 11, 12, 13, 12, 5]
+travel = [9, 14, 11, 12, 13, 12, 1, 2, 2]
 
 [[trainruns]]
 id = "R-aspang-markt-wr-neustadt-hbf"
@@ -1641,9 +1849,9 @@ travel = [40, 24]
 halts = [10, 3]
 
 [[trainruns]]
-id = "R-friedberg-wr-neustadt-hbf"
+id = "R-friedberg-in-stmk-wr-neustadt-hbf"
 category = "R"
-name = "Friedberg – Wr.Neustadt Hbf"
+name = "Friedberg in Stmk – Wr.Neustadt Hbf"
 frequency = ""
 symmetry = ""
 
@@ -1685,11 +1893,11 @@ travel = [42, 12]
 halts = [0, 17]
 
 [[trainruns]]
-id = "R-hainfeld-st-polten-hbf"
+id = "R-hainfeld-no-st-polten-hbf"
 category = "R"
-name = "Hainfeld – St.Pölten Hbf"
+name = "Hainfeld NÖ – St.Pölten Hbf"
 frequency = 30
-symmetry = -4.5
+symmetry = -6.5
 
 [trainruns.fwd]
 to = "St. Pölten Hbf"
@@ -1701,10 +1909,11 @@ last = "08:08"
 stops = [
   { node = "Pat:43:7403", arr = "", dep = 8 },
   { node = "Pat:43:7381", arr = 26, dep = 0 },
+  { node = "Pat:43:7371", arr = 21, dep = 22 },
   { node = "Pat:43:4848", arr = 25, dep = "" },
 ]
-travel = [18, 25]
-halts = [4, 6]
+travel = [18, 21, 3]
+halts = [4, 5, 0]
 
 [trainruns.back]
 to = "Hainfeld"
@@ -1715,16 +1924,17 @@ first = "04:51"
 last = "08:06"
 stops = [
   { node = "Pat:43:4848", arr = "", dep = 51 },
+  { node = "Pat:43:7371", arr = 53, dep = 54 },
   { node = "Pat:43:7381", arr = 17, dep = 28 },
   { node = "Pat:43:7403", arr = 49, dep = "" },
 ]
-travel = [26, 21]
-halts = [5, 4]
+travel = [2, 23, 21]
+halts = [0, 4, 4]
 
 [[trainruns]]
-id = "R-horn-krems-donau"
+id = "R-horn-no-krems-donau"
 category = "R"
-name = "Horn – Krems/Donau"
+name = "Horn NÖ – Krems/Donau"
 frequency = 120
 symmetry = ""
 
@@ -1744,9 +1954,9 @@ travel = [51, 11]
 halts = [10, 2]
 
 [[trainruns]]
-id = "R-horn-sigmundsherberg"
+id = "R-horn-no-sigmundsherberg"
 category = "R"
-name = "Horn – Sigmundsherberg"
+name = "Horn NÖ – Sigmundsherberg"
 frequency = 120
 symmetry = 14.5
 
@@ -1783,9 +1993,9 @@ travel = [12, 49, 11, 26, 8]
 halts = [0, 10, 1, 5, 0]
 
 [[trainruns]]
-id = "R-horn-sigmundsherberg-2"
+id = "R-horn-no-sigmundsherberg-2"
 category = "R"
-name = "Horn – Sigmundsherberg"
+name = "Horn NÖ – Sigmundsherberg"
 frequency = 120
 symmetry = ""
 
@@ -1841,9 +2051,9 @@ travel = [24, 21]
 halts = [7, 4]
 
 [[trainruns]]
-id = "R-leobersdorf-weissenbach-neuhaus"
+id = "R-leobersdorf-weissenbach-triesting-neuhaus"
 category = "R"
-name = "Leobersdorf – Weissenbach-Neuhaus"
+name = "Leobersdorf – Weissenbach/Triesting-Neuhaus"
 frequency = 60
 symmetry = 0
 
@@ -1876,9 +2086,9 @@ travel = [28]
 halts = [7]
 
 [[trainruns]]
-id = "R-leobersdorf-weissenbach-neuhaus-2"
+id = "R-leobersdorf-weissenbach-triesting-neuhaus-2"
 category = "R"
-name = "Leobersdorf – Weissenbach-Neuhaus"
+name = "Leobersdorf – Weissenbach/Triesting-Neuhaus"
 frequency = 60
 symmetry = 2.5
 
@@ -2107,7 +2317,7 @@ id = "R-schrambach-st-polten-hbf"
 category = "R"
 name = "Schrambach – St.Pölten Hbf"
 frequency = ""
-symmetry = 7
+symmetry = 6
 
 [trainruns.fwd]
 to = "Traisen"
@@ -2119,10 +2329,11 @@ last = "07:12"
 stops = [
   { node = "Pat:43:7386", arr = "", dep = 12 },
   { node = "Pat:43:7381", arr = 28, dep = 31 },
+  { node = "Pat:43:7371", arr = 50, dep = 51 },
   { node = "Pat:43:4848", arr = 54, dep = "" },
 ]
-travel = [16, 23]
-halts = [4, 6]
+travel = [16, 19, 3]
+halts = [4, 5, 0]
 
 [trainruns.back]
 to = "Schrambach"
@@ -2133,16 +2344,17 @@ first = "04:17"
 last = "06:47"
 stops = [
   { node = "Pat:43:4848", arr = "", dep = 17 },
+  { node = "Pat:43:7371", arr = 20, dep = 20 },
   { node = "Pat:43:7381", arr = 42, dep = 47 },
   { node = "Pat:43:7386", arr = 2, dep = "" },
 ]
-travel = [25, 15]
-halts = [6, 4]
+travel = [3, 22, 15]
+halts = [0, 5, 4]
 
 [[trainruns]]
-id = "R-sigmundsherberg-horn"
+id = "R-sigmundsherberg-horn-no"
 category = "R"
-name = "Sigmundsherberg – Horn"
+name = "Sigmundsherberg – Horn NÖ"
 frequency = 120
 symmetry = -2.5
 
@@ -2212,9 +2424,9 @@ travel = [5, 20]
 halts = [1, 4]
 
 [[trainruns]]
-id = "R-st-polten-hbf-horn"
+id = "R-st-polten-hbf-horn-no"
 category = "R"
-name = "St.Pölten Hbf – Horn"
+name = "St.Pölten Hbf – Horn NÖ"
 frequency = 60
 symmetry = 0
 
@@ -2251,6 +2463,47 @@ stops = [
 ]
 travel = [51, 11, 26, 8]
 halts = [10, 2, 5, 0]
+
+[[trainruns]]
+id = "R-st-polten-hbf-mariazell"
+category = "R"
+name = "St.Pölten Hbf – Mariazell"
+frequency = 30
+symmetry = -1
+
+[trainruns.fwd]
+to = "Laubenbachmühle"
+frequency = 30
+trips = 26
+numbers = "R 6734, 6803–6825, 6853–6865, 6869–6879"
+first = "05:37"
+last = "22:37"
+stops = [
+  { node = "Pat:43:4848", arr = "", dep = 7 },
+  { node = "Pat:43:7371", arr = 10, dep = 11 },
+  { node = "Pat:43:7421", arr = 22, dep = 23 },
+  { node = "Pat:43:7427", arr = 19, dep = 21 },
+  { node = "Pat:46:6625", arr = 23, dep = "" },
+]
+travel = [3, 41, 26, 62]
+halts = [0, 9, 5, 7]
+
+[trainruns.back]
+to = "St. Pölten Hbf"
+frequency = 30
+trips = 26
+numbers = "R 6802–6826, 6850–6874"
+first = "09:06"
+last = "19:06"
+stops = [
+  { node = "Pat:46:6625", arr = "", dep = 6 },
+  { node = "Pat:43:7427", arr = 7, dep = 9 },
+  { node = "Pat:43:7421", arr = 5, dep = 5 },
+  { node = "Pat:43:7371", arr = 16, dep = 17 },
+  { node = "Pat:43:4848", arr = 22, dep = "" },
+]
+travel = [61, 26, 41, 5]
+halts = [7, 5, 9, 0]
 
 [[trainruns]]
 id = "R-st-polten-hbf-pochlarn"
@@ -2360,9 +2613,9 @@ travel = [2, 22]
 halts = [0, 4]
 
 [[trainruns]]
-id = "R-weissenbach-neuhaus-wr-neustadt-hbf"
+id = "R-weissenbach-triesting-neuhaus-wr-neustadt-hbf"
 category = "R"
-name = "Weissenbach-Neuhaus – Wr.Neustadt Hbf"
+name = "Weissenbach/Triesting-Neuhaus – Wr.Neustadt Hbf"
 frequency = ""
 symmetry = ""
 
@@ -2654,10 +2907,12 @@ stops = [
   { node = "Pat:43:4239", arr = 12, dep = 13 },
   { node = "Pat:49:788", arr = 18, dep = 24 },
   { node = "Pat:49:1015", arr = 32, dep = 33 },
+  { node = "Pat:49:103", arr = 34, dep = 34, nonStop = true },
+  { node = "Pat:49:849", arr = 35, dep = 37 },
   { node = "Pat:49:1349", arr = 39, dep = "" },
 ]
-travel = [10, 2, 4, 8, 11, 5, 8, 6]
-halts = [2, 0, 0, 2, 3, 0, 2, 1]
+travel = [10, 2, 4, 8, 11, 5, 8, 1, 1, 2]
+halts = [2, 0, 0, 2, 3, 0, 2, 0, 0, 0]
 
 [[trainruns]]
 id = "REX-bratislava-hl-st-wien-hbf"
@@ -2721,6 +2976,8 @@ stops = [
   { node = "Pat:43:3279", arr = 25, dep = 26 },
   { node = "Pat:49:1299", arr = 14, dep = 15 },
   { node = "Pat:49:1349", arr = 26, dep = 29 },
+  { node = "Pat:49:849", arr = 1, dep = 1 },
+  { node = "Pat:49:103", arr = 3, dep = 3, nonStop = true },
   { node = "Pat:49:1015", arr = 4, dep = 7 },
   { node = "Pat:49:788", arr = 13, dep = 14 },
   { node = "Pat:43:4239", arr = 18, dep = 19 },
@@ -2730,8 +2987,8 @@ stops = [
   { node = "Pat:43:3415", arr = 10, dep = 11 },
   { node = "Pat:43:5210", arr = 18, dep = "" },
 ]
-travel = [6, 39, 9, 18, 11, 5, 6, 4, 7, 8, 3, 1, 7]
-halts = [0, 10, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0]
+travel = [6, 39, 9, 18, 11, 2, 2, 1, 6, 4, 7, 8, 3, 1, 7]
+halts = [0, 10, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
 
 [trainruns.back]
 to = "Břeclav"
@@ -2749,6 +3006,8 @@ stops = [
   { node = "Pat:43:4239", arr = 9, dep = 10 },
   { node = "Pat:49:788", arr = 15, dep = 16 },
   { node = "Pat:49:1015", arr = 22, dep = 24 },
+  { node = "Pat:49:103", arr = 25, dep = 25, nonStop = true },
+  { node = "Pat:49:849", arr = 26, dep = 27 },
   { node = "Pat:49:1349", arr = 0, dep = 2 },
   { node = "Pat:49:1299", arr = 15, dep = 20 },
   { node = "Pat:43:3279", arr = 2, dep = 3 },
@@ -2756,8 +3015,8 @@ stops = [
   { node = "Pat:43:3162", arr = 22, dep = 23 },
   { node = "Pcz:0:5433425", arr = 29, dep = "" },
 ]
-travel = [6, 1, 3, 9, 6, 5, 6, 6, 13, 12, 8, 40, 6]
-halts = [0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 10, 0]
+travel = [6, 1, 3, 9, 6, 5, 6, 1, 1, 3, 13, 12, 8, 40, 6]
+halts = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 10, 0]
 
 [[trainruns]]
 id = "REX-ceske-velenice-wien-franz-josefs-bahnhof"
@@ -2787,9 +3046,9 @@ travel = [7, 59, 38, 8, 8, 12, 6]
 halts = [1, 8, 4, 0, 0, 0, 1]
 
 [[trainruns]]
-id = "REX-friedberg-wien-hbf"
+id = "REX-friedberg-in-stmk-wien-hbf"
 category = "REX"
-name = "Friedberg – Wien Hbf"
+name = "Friedberg in Stmk – Wien Hbf"
 frequency = ""
 symmetry = ""
 
@@ -2808,10 +3067,12 @@ stops = [
   { node = "Pat:43:4239", arr = 37, dep = 37, nonStop = true },
   { node = "Pat:49:788", arr = 41, dep = 41, nonStop = true },
   { node = "Pat:49:1015", arr = 46, dep = 48 },
+  { node = "Pat:49:103", arr = 49, dep = 49, nonStop = true },
+  { node = "Pat:49:849", arr = 51, dep = 51, nonStop = true },
   { node = "Pat:49:1349", arr = 53, dep = "" },
 ]
-travel = [27, 35, 15, 9, 4, 5, 5]
-halts = [3, 5, 0, 0, 0, 0, 0]
+travel = [27, 35, 15, 9, 4, 5, 1, 2, 2]
+halts = [3, 5, 0, 0, 0, 0, 0, 0, 0]
 
 [[trainruns]]
 id = "REX-ganserndorf-wien-leopoldau"
@@ -3114,9 +3375,11 @@ stops = [
   { node = "Pat:43:4239", arr = 7, dep = 7, nonStop = true },
   { node = "Pat:49:788", arr = 11, dep = 11, nonStop = true },
   { node = "Pat:49:1015", arr = 16, dep = 18 },
+  { node = "Pat:49:103", arr = 19, dep = 19, nonStop = true },
+  { node = "Pat:49:849", arr = 21, dep = 21, nonStop = true },
   { node = "Pat:49:1349", arr = 23, dep = "" },
 ]
-travel = [13, 15, 9, 4, 5, 5]
+travel = [13, 15, 9, 4, 5, 1, 2, 2]
 
 [[trainruns]]
 id = "REX-modling-wolfsthal"
@@ -3136,14 +3399,16 @@ stops = [
   { node = "Pat:43:4239", arr = "", dep = 22 },
   { node = "Pat:49:788", arr = 29, dep = 30 },
   { node = "Pat:49:1015", arr = 38, dep = 40 },
+  { node = "Pat:49:103", arr = 41, dep = 41, nonStop = true },
+  { node = "Pat:49:849", arr = 43, dep = 43, nonStop = true },
   { node = "Pat:49:1349", arr = 45, dep = 45 },
   { node = "Pat:49:1780", arr = 5, dep = 6 },
   { node = "Pat:43:4708", arr = 15, dep = 16 },
   { node = "Pat:43:3430", arr = 21, dep = 23 },
   { node = "Pat:43:5271", arr = 0, dep = "" },
 ]
-travel = [7, 8, 5, 20, 9, 5, 37]
-halts = [2, 2, 0, 0, 1, 0, 6]
+travel = [7, 8, 1, 2, 2, 20, 9, 5, 37]
+halts = [2, 2, 0, 0, 0, 0, 1, 0, 6]
 
 [[trainruns]]
 id = "REX-payerbach-reichenau-an-der-rax-breclav"
@@ -3169,6 +3434,8 @@ stops = [
   { node = "Pat:43:4239", arr = 44, dep = 45 },
   { node = "Pat:49:788", arr = 50, dep = 50, nonStop = true },
   { node = "Pat:49:1015", arr = 56, dep = 57 },
+  { node = "Pat:49:103", arr = 58, dep = 58, nonStop = true },
+  { node = "Pat:49:849", arr = 59, dep = 0 },
   { node = "Pat:49:1349", arr = 2, dep = 4 },
   { node = "Pat:49:1299", arr = 15, dep = 20 },
   { node = "Pat:43:3279", arr = 32, dep = 33 },
@@ -3176,8 +3443,8 @@ stops = [
   { node = "Pat:43:3162", arr = 22, dep = 23 },
   { node = "Pcz:0:5433425", arr = 29, dep = "" },
 ]
-travel = [29, 7, 1, 3, 9, 6, 5, 6, 5, 11, 12, 8, 40, 6]
-halts = [6, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 10, 0]
+travel = [29, 7, 1, 3, 9, 6, 5, 6, 1, 1, 2, 11, 12, 8, 40, 6]
+halts = [6, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 10, 0]
 
 [[trainruns]]
 id = "REX-satov-zeleznicni-stanice-wien-praterstern"
@@ -3252,9 +3519,9 @@ travel = [24, 16, 27]
 halts = [6, 2, 3]
 
 [[trainruns]]
-id = "REX-st-polten-hbf-horn"
+id = "REX-st-polten-hbf-horn-no"
 category = "REX"
-name = "St.Pölten Hbf – Horn"
+name = "St.Pölten Hbf – Horn NÖ"
 frequency = 60
 symmetry = 10
 
@@ -3300,8 +3567,8 @@ symmetry = 0
 [trainruns.fwd]
 to = "Wien Westbahnhof"
 frequency = 30
-trips = 41
-numbers = "REX 1601–1667, 1671, 1675, 1679, 2081–2087"
+trips = 40
+numbers = "REX 1601–1641, 1645–1667, 1671, 1675, 1679, …"
 first = "00:09"
 last = "23:06"
 stops = [
@@ -3500,13 +3767,15 @@ first = "05:23"
 last = "23:23"
 stops = [
   { node = "Pat:49:1349", arr = "", dep = 23 },
+  { node = "Pat:49:849", arr = 25, dep = 25, nonStop = true },
+  { node = "Pat:49:103", arr = 28, dep = 28, nonStop = true },
   { node = "Pat:49:1015", arr = 29, dep = 31 },
   { node = "Pat:43:3653", arr = 46, dep = 46 },
   { node = "Pat:43:3318", arr = 55, dep = 1 },
   { node = "Pat:41:5286", arr = 16, dep = "" },
 ]
-travel = [6, 15, 9, 15]
-halts = [0, 0, 0, 2]
+travel = [2, 3, 1, 15, 9, 15]
+halts = [0, 0, 0, 0, 0, 2]
 
 [trainruns.back]
 to = "Wien Hbf"
@@ -3520,10 +3789,12 @@ stops = [
   { node = "Pat:43:3318", arr = 59, dep = 5 },
   { node = "Pat:43:3653", arr = 13, dep = 13 },
   { node = "Pat:49:1015", arr = 29, dep = 31 },
+  { node = "Pat:49:103", arr = 32, dep = 32, nonStop = true },
+  { node = "Pat:49:849", arr = 35, dep = 35, nonStop = true },
   { node = "Pat:49:1349", arr = 37, dep = "" },
 ]
-travel = [16, 8, 16, 6]
-halts = [2, 0, 0, 0]
+travel = [16, 8, 16, 1, 3, 2]
+halts = [2, 0, 0, 0, 0, 0]
 
 [[trainruns]]
 id = "REX-wien-hbf-wulkaprodersdorf-via-wien-grillgasse"
@@ -3569,11 +3840,11 @@ travel = [62, 7, 4, 11, 3]
 halts = [12, 0, 0, 0, 0]
 
 [[trainruns]]
-id = "REX-wien-hbf-wulkaprodersdorf-via-wien-meidling"
+id = "REX-wien-hbf-wulkaprodersdorf-via-wien-matzleinsdorfer-platz"
 category = "REX"
-name = "Wien Hbf – Wulkaprodersdorf (via Wien Meidling)"
+name = "Wien Hbf – Wulkaprodersdorf (via Wien Matzleinsdorfer Platz)"
 frequency = 60
-symmetry = -1
+symmetry = -0.5
 
 [trainruns.fwd]
 to = "Deutschkreutz"
@@ -3584,13 +3855,15 @@ first = "13:59"
 last = "18:59"
 stops = [
   { node = "Pat:49:1349", arr = "", dep = 59 },
+  { node = "Pat:49:849", arr = 1, dep = 1, nonStop = true },
+  { node = "Pat:49:103", arr = 3, dep = 3, nonStop = true },
   { node = "Pat:49:1015", arr = 4, dep = 6 },
   { node = "Pat:43:3653", arr = 21, dep = 21 },
   { node = "Pat:43:3318", arr = 31, dep = 37 },
   { node = "Pat:41:5286", arr = 52, dep = "" },
 ]
-travel = [5, 15, 10, 15]
-halts = [0, 0, 1, 2]
+travel = [2, 2, 1, 15, 10, 15]
+halts = [0, 0, 0, 0, 1, 2]
 
 [trainruns.back]
 to = "Wien Hbf"
@@ -3604,10 +3877,12 @@ stops = [
   { node = "Pat:43:3318", arr = 21, dep = 27 },
   { node = "Pat:43:3653", arr = 37, dep = 37 },
   { node = "Pat:49:1015", arr = 52, dep = 55 },
+  { node = "Pat:49:103", arr = 56, dep = 56, nonStop = true },
+  { node = "Pat:49:849", arr = 58, dep = 58, nonStop = true },
   { node = "Pat:49:1349", arr = 0, dep = "" },
 ]
-travel = [16, 10, 15, 5]
-halts = [2, 1, 0, 0]
+travel = [16, 10, 15, 1, 2, 2]
+halts = [2, 1, 0, 0, 0, 0]
 
 [[trainruns]]
 id = "REX-wien-praterstern-retz"
@@ -3681,12 +3956,14 @@ stops = [
   { node = "Pat:43:4708", arr = 44, dep = 46 },
   { node = "Pat:49:1780", arr = 55, dep = 56 },
   { node = "Pat:49:1349", arr = 12, dep = 12 },
+  { node = "Pat:49:849", arr = 14, dep = 14, nonStop = true },
+  { node = "Pat:49:103", arr = 16, dep = 16, nonStop = true },
   { node = "Pat:49:1015", arr = 17, dep = 19 },
   { node = "Pat:49:788", arr = 27, dep = 28 },
   { node = "Pat:43:4239", arr = 35, dep = "" },
 ]
-travel = [39, 5, 9, 16, 5, 8, 7]
-halts = [9, 0, 1, 0, 0, 2, 2]
+travel = [39, 5, 9, 16, 2, 2, 1, 8, 7]
+halts = [9, 0, 1, 0, 0, 0, 0, 2, 2]
 
 [trainruns.back]
 to = "Wolfsthal"
@@ -3699,19 +3976,21 @@ stops = [
   { node = "Pat:43:4239", arr = "", dep = 52 },
   { node = "Pat:49:788", arr = 59, dep = 0 },
   { node = "Pat:49:1015", arr = 8, dep = 10 },
+  { node = "Pat:49:103", arr = 11, dep = 11, nonStop = true },
+  { node = "Pat:49:849", arr = 13, dep = 13, nonStop = true },
   { node = "Pat:49:1349", arr = 15, dep = 15 },
   { node = "Pat:49:1780", arr = 35, dep = 36 },
   { node = "Pat:43:4708", arr = 45, dep = 46 },
   { node = "Pat:43:3430", arr = 51, dep = 53 },
   { node = "Pat:43:5271", arr = 34, dep = "" },
 ]
-travel = [7, 8, 5, 20, 9, 5, 41]
-halts = [2, 2, 0, 0, 1, 0, 9]
+travel = [7, 8, 1, 2, 2, 20, 9, 5, 41]
+halts = [2, 2, 0, 0, 0, 0, 1, 0, 9]
 
 [[trainruns]]
-id = "REX-wr-neustadt-hbf-friedberg"
+id = "REX-wr-neustadt-hbf-friedberg-in-stmk"
 category = "REX"
-name = "Wr.Neustadt Hbf – Friedberg"
+name = "Wr.Neustadt Hbf – Friedberg in Stmk"
 frequency = 60
 symmetry = 0
 
@@ -3787,7 +4066,7 @@ id = "REX-wr-neustadt-hbf-wien-hbf"
 category = "REX"
 name = "Wr.Neustadt Hbf – Wien Hbf"
 frequency = ""
-symmetry = -12
+symmetry = -11.5
 
 [trainruns.fwd]
 to = "Wien Hbf"
@@ -3803,9 +4082,11 @@ stops = [
   { node = "Pat:43:4239", arr = 29, dep = 30 },
   { node = "Pat:49:788", arr = 35, dep = 36 },
   { node = "Pat:49:1015", arr = 44, dep = 45 },
+  { node = "Pat:49:103", arr = 46, dep = 46, nonStop = true },
+  { node = "Pat:49:849", arr = 48, dep = 48, nonStop = true },
   { node = "Pat:49:1349", arr = 50, dep = "" },
 ]
-travel = [8, 5, 6, 5, 8, 5]
+travel = [8, 5, 6, 5, 8, 1, 2, 2]
 
 [trainruns.back]
 to = "Deutschkreutz"
@@ -3816,6 +4097,8 @@ first = "14:50"
 last = "17:50"
 stops = [
   { node = "Pat:49:1349", arr = "", dep = 50 },
+  { node = "Pat:49:849", arr = 52, dep = 52, nonStop = true },
+  { node = "Pat:49:103", arr = 54, dep = 54, nonStop = true },
   { node = "Pat:49:1015", arr = 55, dep = 57 },
   { node = "Pat:49:788", arr = 1, dep = 1, nonStop = true },
   { node = "Pat:43:4239", arr = 5, dep = 5, nonStop = true },
@@ -3824,7 +4107,7 @@ stops = [
   { node = "Pat:43:5210", arr = 27, dep = 31 },
   { node = "Pat:41:4177", arr = 44, dep = "" },
 ]
-travel = [5, 4, 4, 8, 6, 8, 13]
+travel = [2, 2, 1, 4, 4, 8, 6, 8, 13]
 
 [[trainruns]]
 id = "REX-wulkaprodersdorf-wien-hbf"
@@ -3844,9 +4127,11 @@ stops = [
   { node = "Pat:41:5286", arr = "", dep = 20 },
   { node = "Pat:43:3318", arr = 33, dep = 38 },
   { node = "Pat:49:1015", arr = 1, dep = 3 },
+  { node = "Pat:49:103", arr = 4, dep = 4, nonStop = true },
+  { node = "Pat:49:849", arr = 7, dep = 7, nonStop = true },
   { node = "Pat:49:1349", arr = 9, dep = "" },
 ]
-travel = [13, 23, 6]
+travel = [13, 23, 1, 3, 2]
 
 [[trainruns]]
 id = "RJ-breclav-wien-hbf"
@@ -3906,10 +4191,12 @@ stops = [
   { node = "Pat:43:4239", arr = 22, dep = 22, nonStop = true },
   { node = "Pat:49:788", arr = 26, dep = 26, nonStop = true },
   { node = "Pat:49:1015", arr = 29, dep = 31 },
+  { node = "Pat:49:103", arr = 32, dep = 32, nonStop = true },
+  { node = "Pat:49:849", arr = 34, dep = 34, nonStop = true },
   { node = "Pat:49:1349", arr = 36, dep = "" },
 ]
-travel = [27, 12, 17, 26, 7, 4, 6, 4, 3, 5]
-halts = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+travel = [27, 12, 17, 26, 7, 4, 6, 4, 3, 1, 2, 2]
+halts = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 [[trainruns]]
 id = "RJ-flughafen-wien-bruck-mur"
@@ -3928,6 +4215,8 @@ last = "23:02"
 stops = [
   { node = "Pat:43:4708", arr = "", dep = 2 },
   { node = "Pat:49:1349", arr = 17, dep = 24 },
+  { node = "Pat:49:849", arr = 26, dep = 26, nonStop = true },
+  { node = "Pat:49:103", arr = 28, dep = 28, nonStop = true },
   { node = "Pat:49:1015", arr = 29, dep = 31 },
   { node = "Pat:49:788", arr = 34, dep = 34, nonStop = true },
   { node = "Pat:43:4239", arr = 38, dep = 38, nonStop = true },
@@ -3939,8 +4228,8 @@ stops = [
   { node = "Pat:46:7426", arr = 53, dep = 54 },
   { node = "Pat:46:2065", arr = 23, dep = "" },
 ]
-travel = [15, 5, 3, 4, 6, 4, 7, 26, 16, 13, 29]
-halts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+travel = [15, 2, 2, 1, 3, 4, 6, 4, 7, 26, 16, 13, 29]
+halts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
 
 [trainruns.back]
 to = "Flughafen Wien"
@@ -3960,11 +4249,13 @@ stops = [
   { node = "Pat:43:4239", arr = 22, dep = 22, nonStop = true },
   { node = "Pat:49:788", arr = 26, dep = 26, nonStop = true },
   { node = "Pat:49:1015", arr = 29, dep = 31 },
+  { node = "Pat:49:103", arr = 32, dep = 32, nonStop = true },
+  { node = "Pat:49:849", arr = 34, dep = 34, nonStop = true },
   { node = "Pat:49:1349", arr = 36, dep = 40 },
   { node = "Pat:43:4708", arr = 57, dep = "" },
 ]
-travel = [27, 11, 18, 28, 7, 4, 6, 4, 3, 5, 17]
-halts = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+travel = [27, 11, 18, 28, 7, 4, 6, 4, 3, 1, 2, 2, 17]
+halts = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 [[trainruns]]
 id = "RJX-bruck-mur-breclav"
@@ -3989,10 +4280,12 @@ stops = [
   { node = "Pat:43:4239", arr = 52, dep = 52, nonStop = true },
   { node = "Pat:49:788", arr = 56, dep = 56, nonStop = true },
   { node = "Pat:49:1015", arr = 0, dep = 2 },
+  { node = "Pat:49:103", arr = 3, dep = 3, nonStop = true },
+  { node = "Pat:49:849", arr = 5, dep = 5, nonStop = true },
   { node = "Pat:49:1349", arr = 7, dep = 10 },
   { node = "Pcz:0:5433425", arr = 4, dep = "" },
 ]
-travel = [47, 24, 8, 6, 8, 4, 4, 5, 54]
+travel = [47, 24, 8, 6, 8, 4, 4, 1, 2, 2, 54]
 
 [trainruns.back]
 to = "Villach Hbf"
@@ -4003,6 +4296,8 @@ first = "06:53"
 last = "18:53"
 stops = [
   { node = "Pat:49:1349", arr = "", dep = 53 },
+  { node = "Pat:49:849", arr = 55, dep = 55, nonStop = true },
+  { node = "Pat:49:103", arr = 57, dep = 57, nonStop = true },
   { node = "Pat:49:1015", arr = 58, dep = 0 },
   { node = "Pat:49:788", arr = 4, dep = 4, nonStop = true },
   { node = "Pat:43:4239", arr = 8, dep = 8, nonStop = true },
@@ -4012,7 +4307,7 @@ stops = [
   { node = "Pat:43:8763", arr = 54, dep = 54, nonStop = true },
   { node = "Pat:46:2065", arr = 41, dep = "" },
 ]
-travel = [5, 4, 4, 8, 6, 8, 24, 47]
+travel = [2, 2, 1, 4, 4, 8, 6, 8, 24, 47]
 
 [[trainruns]]
 id = "RJX-flughafen-wien-linz-donau-hbf"
@@ -4031,6 +4326,8 @@ last = "21:02"
 stops = [
   { node = "Pat:43:4708", arr = "", dep = 2 },
   { node = "Pat:49:1349", arr = 17, dep = 28 },
+  { node = "Pat:49:849", arr = 30, dep = 30, nonStop = true },
+  { node = "Pat:49:103", arr = 32, dep = 32, nonStop = true },
   { node = "Pat:49:1015", arr = 33, dep = 35 },
   { node = "Pat:43:5759", arr = 46, dep = 46, nonStop = true },
   { node = "Pat:43:4848", arr = 57, dep = 59 },
@@ -4039,7 +4336,7 @@ stops = [
   { node = "Pat:43:7242", arr = 34, dep = 34, nonStop = true },
   { node = "Pat:44:41164", arr = 43, dep = "" },
 ]
-travel = [15, 5, 11, 11, 12, 10, 13, 9]
+travel = [15, 2, 2, 1, 11, 11, 12, 10, 13, 9]
 
 [trainruns.back]
 to = "Flughafen Wien"
@@ -4056,10 +4353,12 @@ stops = [
   { node = "Pat:43:4848", arr = 1, dep = 3 },
   { node = "Pat:43:5759", arr = 14, dep = 14, nonStop = true },
   { node = "Pat:49:1015", arr = 25, dep = 27 },
+  { node = "Pat:49:103", arr = 28, dep = 28, nonStop = true },
+  { node = "Pat:49:849", arr = 30, dep = 30, nonStop = true },
   { node = "Pat:49:1349", arr = 32, dep = 42 },
   { node = "Pat:43:4708", arr = 57, dep = "" },
 ]
-travel = [9, 13, 10, 12, 11, 11, 5, 15]
+travel = [9, 13, 10, 12, 11, 11, 1, 2, 2, 15]
 
 [[trainruns]]
 id = "RJX-hegyeshalom-linz-donau-hbf"
@@ -4078,6 +4377,8 @@ last = "19:29"
 stops = [
   { node = "Phu:17905:27000493", arr = "", dep = 32 },
   { node = "Pat:49:1349", arr = 20, dep = 28 },
+  { node = "Pat:49:849", arr = 30, dep = 30, nonStop = true },
+  { node = "Pat:49:103", arr = 32, dep = 32, nonStop = true },
   { node = "Pat:49:1015", arr = 33, dep = 35 },
   { node = "Pat:43:5759", arr = 46, dep = 46, nonStop = true },
   { node = "Pat:43:4848", arr = 57, dep = 59 },
@@ -4086,7 +4387,7 @@ stops = [
   { node = "Pat:43:7242", arr = 34, dep = 34, nonStop = true },
   { node = "Pat:44:41164", arr = 43, dep = "" },
 ]
-travel = [48, 5, 11, 11, 12, 10, 13, 9]
+travel = [48, 2, 2, 1, 11, 11, 12, 10, 13, 9]
 
 [trainruns.back]
 to = "Budapest-Keleti"
@@ -4103,10 +4404,12 @@ stops = [
   { node = "Pat:43:4848", arr = 57, dep = 59 },
   { node = "Pat:43:5759", arr = 10, dep = 10, nonStop = true },
   { node = "Pat:49:1015", arr = 21, dep = 23 },
+  { node = "Pat:49:103", arr = 24, dep = 24, nonStop = true },
+  { node = "Pat:49:849", arr = 26, dep = 26, nonStop = true },
   { node = "Pat:49:1349", arr = 28, dep = 40 },
   { node = "Phu:17905:27000493", arr = 27, dep = "" },
 ]
-travel = [9, 13, 10, 12, 11, 11, 5, 47]
+travel = [9, 13, 10, 12, 11, 11, 1, 2, 2, 47]
 
 [[trainruns]]
 id = "RJX-linz-donau-hbf-wien-hbf"
@@ -4130,16 +4433,18 @@ stops = [
   { node = "Pat:43:4848", arr = 1, dep = 3 },
   { node = "Pat:43:5759", arr = 14, dep = 14, nonStop = true },
   { node = "Pat:49:1015", arr = 25, dep = 27 },
+  { node = "Pat:49:103", arr = 28, dep = 28, nonStop = true },
+  { node = "Pat:49:849", arr = 30, dep = 30, nonStop = true },
   { node = "Pat:49:1349", arr = 32, dep = "" },
 ]
-travel = [9, 13, 10, 12, 11, 11, 5]
+travel = [9, 13, 10, 12, 11, 11, 1, 2, 2]
 
 [[trainruns]]
 id = "S-bruck-leitha-ebreichsdorf"
 category = "S"
 name = "Bruck/Leitha – Ebreichsdorf"
 frequency = 30
-symmetry = -0.5
+symmetry = 0
 
 [trainruns.fwd]
 to = "Ebreichsdorf"
@@ -4155,11 +4460,13 @@ stops = [
   { node = "Pat:43:3895", arr = 29, dep = 0 },
   { node = "Pat:49:1257", arr = 4, dep = 5 },
   { node = "Pat:49:1349", arr = 9, dep = 11 },
+  { node = "Pat:49:849", arr = 13, dep = 13, nonStop = true },
+  { node = "Pat:49:103", arr = 15, dep = 15, nonStop = true },
   { node = "Pat:49:1015", arr = 16, dep = 17 },
   { node = "Pat:43:3653", arr = 12, dep = "" },
 ]
-travel = [14, 4, 10, 4, 4, 5, 25]
-halts = [3, 0, 2, 0, 0, 0, 4]
+travel = [14, 4, 10, 4, 4, 2, 2, 1, 25]
+halts = [3, 0, 2, 0, 0, 0, 0, 0, 4]
 
 [trainruns.back]
 to = "Bruck/Leitha"
@@ -4171,6 +4478,8 @@ last = "23:17"
 stops = [
   { node = "Pat:43:3653", arr = "", dep = 17 },
   { node = "Pat:49:1015", arr = 13, dep = 14 },
+  { node = "Pat:49:103", arr = 15, dep = 15, nonStop = true },
+  { node = "Pat:49:849", arr = 17, dep = 17, nonStop = true },
   { node = "Pat:49:1349", arr = 19, dep = 21 },
   { node = "Pat:49:1257", arr = 24, dep = 25 },
   { node = "Pat:43:3895", arr = 29, dep = 29 },
@@ -4178,8 +4487,8 @@ stops = [
   { node = "Pat:43:3655", arr = 15, dep = 16 },
   { node = "Pat:43:3209", arr = 1, dep = "" },
 ]
-travel = [26, 5, 3, 4, 11, 4, 15]
-halts = [4, 0, 0, 0, 2, 0, 3]
+travel = [26, 1, 2, 2, 3, 4, 11, 4, 15]
+halts = [4, 0, 0, 0, 0, 0, 2, 0, 3]
 
 [[trainruns]]
 id = "S-flughafen-wien-wien-st-marx"
@@ -4386,13 +4695,15 @@ stops = [
   { node = "Pat:43:4239", arr = "", dep = 22 },
   { node = "Pat:49:788", arr = 29, dep = 30 },
   { node = "Pat:49:1015", arr = 38, dep = 40 },
+  { node = "Pat:49:103", arr = 41, dep = 41, nonStop = true },
+  { node = "Pat:49:849", arr = 43, dep = 43, nonStop = true },
   { node = "Pat:49:1349", arr = 45, dep = 45 },
   { node = "Pat:49:1780", arr = 5, dep = 6 },
   { node = "Pat:43:4708", arr = 15, dep = 16 },
   { node = "Pat:43:3430", arr = 21, dep = "" },
 ]
-travel = [7, 8, 5, 20, 9, 5]
-halts = [2, 2, 0, 0, 1, 0]
+travel = [7, 8, 1, 2, 2, 20, 9, 5]
+halts = [2, 2, 0, 0, 0, 0, 1, 0]
 
 [trainruns.back]
 to = "Mödling"
@@ -4406,12 +4717,14 @@ stops = [
   { node = "Pat:43:4708", arr = 14, dep = 16 },
   { node = "Pat:49:1780", arr = 25, dep = 26 },
   { node = "Pat:49:1349", arr = 42, dep = 42 },
+  { node = "Pat:49:849", arr = 44, dep = 44, nonStop = true },
+  { node = "Pat:49:103", arr = 46, dep = 46, nonStop = true },
   { node = "Pat:49:1015", arr = 47, dep = 49 },
   { node = "Pat:49:788", arr = 57, dep = 58 },
   { node = "Pat:43:4239", arr = 5, dep = "" },
 ]
-travel = [5, 9, 16, 5, 8, 7]
-halts = [0, 1, 0, 0, 2, 2]
+travel = [5, 9, 16, 2, 2, 1, 8, 7]
+halts = [0, 1, 0, 0, 0, 0, 2, 2]
 
 [[trainruns]]
 id = "S-st-polten-hbf-wien-franz-josefs-bahnhof"
@@ -4478,6 +4791,8 @@ stops = [
   { node = "Pat:49:910", arr = "", dep = 10 },
   { node = "Pat:49:1299", arr = 2, dep = 4 },
   { node = "Pat:49:1349", arr = 1, dep = 3 },
+  { node = "Pat:49:849", arr = 5, dep = 5 },
+  { node = "Pat:49:103", arr = 8, dep = 8, nonStop = true },
   { node = "Pat:49:1015", arr = 9, dep = 9 },
   { node = "Pat:49:788", arr = 2, dep = 3 },
   { node = "Pat:43:4239", arr = 10, dep = 0 },
@@ -4487,8 +4802,8 @@ stops = [
   { node = "Pat:43:3415", arr = 5, dep = 6 },
   { node = "Pat:43:5210", arr = 1, dep = "" },
 ]
-travel = [7, 12, 6, 8, 7, 20, 9, 4, 2, 10]
-halts = [2, 3, 1, 2, 2, 3, 2, 0, 0, 2]
+travel = [7, 12, 2, 3, 1, 8, 7, 20, 9, 4, 2, 10]
+halts = [2, 3, 0, 0, 0, 2, 2, 3, 2, 0, 0, 2]
 
 [trainruns.back]
 to = "Wien Aspern Nord"
@@ -4506,12 +4821,14 @@ stops = [
   { node = "Pat:43:4239", arr = 12, dep = 3 },
   { node = "Pat:49:788", arr = 11, dep = 11 },
   { node = "Pat:49:1015", arr = 5, dep = 5 },
+  { node = "Pat:49:103", arr = 6, dep = 6, nonStop = true },
+  { node = "Pat:49:849", arr = 8, dep = 9 },
   { node = "Pat:49:1349", arr = 11, dep = 13 },
   { node = "Pat:49:1299", arr = 11, dep = 12 },
   { node = "Pat:49:910", arr = 5, dep = "" },
 ]
-travel = [9, 2, 4, 9, 19, 8, 9, 6, 13, 8]
-halts = [2, 0, 0, 2, 3, 2, 2, 1, 3, 2]
+travel = [9, 2, 4, 9, 19, 8, 9, 1, 2, 2, 13, 8]
+halts = [2, 0, 0, 2, 3, 2, 2, 0, 0, 0, 3, 2]
 
 [[trainruns]]
 id = "S-wien-handelskai-wien-hutteldorf"
@@ -4911,6 +5228,61 @@ id = "WB-bruck-mur-wien-hbf"
 category = "WB"
 name = "Bruck/Mur – Wien Hbf"
 frequency = ""
+symmetry = 0
+
+[trainruns.fwd]
+to = "Wien Hbf"
+frequency = ""
+trips = 3
+numbers = "WB 1002, 1006–1008"
+first = "09:52"
+last = "19:52"
+stops = [
+  { node = "Pat:46:2065", arr = "", dep = 52 },
+  { node = "Pat:46:7426", arr = 19, dep = 19, nonStop = true },
+  { node = "Pat:43:8769", arr = 28, dep = 29 },
+  { node = "Pat:43:8763", arr = 45, dep = 45, nonStop = true },
+  { node = "Pat:43:5210", arr = 10, dep = 12 },
+  { node = "Pat:43:4084", arr = 19, dep = 19, nonStop = true },
+  { node = "Pat:43:3101", arr = 24, dep = 24, nonStop = true },
+  { node = "Pat:43:4239", arr = 31, dep = 31, nonStop = true },
+  { node = "Pat:49:788", arr = 34, dep = 34, nonStop = true },
+  { node = "Pat:49:1015", arr = 38, dep = 40 },
+  { node = "Pat:49:103", arr = 41, dep = 41, nonStop = true },
+  { node = "Pat:49:849", arr = 43, dep = 43, nonStop = true },
+  { node = "Pat:49:1349", arr = 45, dep = "" },
+]
+travel = [27, 9, 16, 25, 7, 5, 7, 3, 4, 1, 2, 2]
+
+[trainruns.back]
+to = "Spittal-Millstätter See"
+frequency = ""
+trips = 3
+numbers = "WB 1001, 1005–1007"
+first = "07:15"
+last = "16:15"
+stops = [
+  { node = "Pat:49:1349", arr = "", dep = 15 },
+  { node = "Pat:49:849", arr = 17, dep = 17, nonStop = true },
+  { node = "Pat:49:103", arr = 19, dep = 19, nonStop = true },
+  { node = "Pat:49:1015", arr = 20, dep = 22 },
+  { node = "Pat:49:788", arr = 26, dep = 26, nonStop = true },
+  { node = "Pat:43:4239", arr = 30, dep = 30, nonStop = true },
+  { node = "Pat:43:3101", arr = 37, dep = 37, nonStop = true },
+  { node = "Pat:43:4084", arr = 42, dep = 42, nonStop = true },
+  { node = "Pat:43:5210", arr = 50, dep = 51 },
+  { node = "Pat:43:8763", arr = 16, dep = 16, nonStop = true },
+  { node = "Pat:43:8769", arr = 32, dep = 32 },
+  { node = "Pat:46:7426", arr = 41, dep = 41, nonStop = true },
+  { node = "Pat:46:2065", arr = 8, dep = "" },
+]
+travel = [2, 2, 1, 4, 4, 7, 5, 8, 25, 16, 9, 27]
+
+[[trainruns]]
+id = "WB-bruck-mur-wien-hbf-via-payerbach-reichenau-an-der-rax"
+category = "WB"
+name = "Bruck/Mur – Wien Hbf (via Payerbach-Reichenau an der Rax)"
+frequency = ""
 symmetry = ""
 
 [trainruns.fwd]
@@ -4929,9 +5301,11 @@ stops = [
   { node = "Pat:43:4239", arr = 31, dep = 31, nonStop = true },
   { node = "Pat:49:788", arr = 34, dep = 34, nonStop = true },
   { node = "Pat:49:1015", arr = 38, dep = 40 },
+  { node = "Pat:49:103", arr = 41, dep = 41, nonStop = true },
+  { node = "Pat:49:849", arr = 43, dep = 43, nonStop = true },
   { node = "Pat:49:1349", arr = 45, dep = "" },
 ]
-travel = [59, 19, 7, 5, 7, 3, 4, 5]
+travel = [59, 19, 7, 5, 7, 3, 4, 1, 2, 2]
 
 [[trainruns]]
 id = "WB-linz-donau-hbf-wien-westbahnhof"
@@ -4979,55 +5353,200 @@ stops = [
 travel = [3, 3, 20, 12, 11, 15, 9]
 
 [[trainruns]]
-id = "WB-wien-hbf-bruck-mur"
-category = "WB"
-name = "Wien Hbf – Bruck/Mur"
-frequency = ""
-symmetry = 0.5
+id = "WLB-baden-b-wien-josefsplatz-badner-bahn-wien-a-mayergasse-flurschutzstra-e"
+category = "WLB"
+name = "Baden b.Wien Josefsplatz (Badner Bahn) – Wien Aßmayergasse (Flurschützstraße)"
+frequency = 15
+symmetry = -1.5
 
 [trainruns.fwd]
-to = "Spittal-Millstätter See"
-frequency = ""
-trips = 4
-numbers = "WB 1001–1007"
-first = "07:15"
-last = "16:15"
+to = "Wien Oper/Karlsplatz"
+frequency = 15
+trips = 90
+numbers = "WLB 439, 445, 450, 500, 509, …"
+first = "04:45"
+last = "01:33"
 stops = [
-  { node = "Pat:49:1349", arr = "", dep = 15 },
-  { node = "Pat:49:1015", arr = 20, dep = 22 },
-  { node = "Pat:49:788", arr = 26, dep = 26, nonStop = true },
-  { node = "Pat:43:4239", arr = 30, dep = 30, nonStop = true },
-  { node = "Pat:43:3101", arr = 37, dep = 37, nonStop = true },
-  { node = "Pat:43:4084", arr = 42, dep = 42, nonStop = true },
-  { node = "Pat:43:5210", arr = 50, dep = 51 },
-  { node = "Pat:43:8763", arr = 16, dep = 16, nonStop = true },
-  { node = "Pat:43:8769", arr = 32, dep = 32 },
-  { node = "Pat:46:7426", arr = 41, dep = 41, nonStop = true },
-  { node = "Pat:46:2065", arr = 8, dep = "" },
+  { node = "Pat:43:3121", arr = "", dep = 0 },
+  { node = "Pat:43:6055", arr = 5, dep = 5 },
+  { node = "Pat:43:5201", arr = 10, dep = 11 },
+  { node = "Pat:49:585", arr = 7, dep = 7 },
+  { node = "Pat:49:1015", arr = 14, dep = 14 },
+  { node = "Pat:49:103", arr = 2, dep = "" },
 ]
-travel = [5, 4, 4, 7, 5, 8, 25, 16, 9, 27]
+travel = [5, 20, 11, 7, 3]
+halts = [2, 9, 5, 3, 1]
 
 [trainruns.back]
-to = "Wien Hbf"
-frequency = ""
-trips = 3
-numbers = "WB 1002, 1006–1008"
-first = "09:52"
-last = "19:52"
+to = "Baden Josefsplatz"
+frequency = 15
+trips = 86
+numbers = "WLB 435, 441, 450, 454, 505, …"
+first = "04:54"
+last = "00:39"
 stops = [
-  { node = "Pat:46:2065", arr = "", dep = 52 },
-  { node = "Pat:46:7426", arr = 19, dep = 19, nonStop = true },
-  { node = "Pat:43:8769", arr = 28, dep = 29 },
-  { node = "Pat:43:8763", arr = 45, dep = 45, nonStop = true },
-  { node = "Pat:43:5210", arr = 10, dep = 12 },
-  { node = "Pat:43:4084", arr = 19, dep = 19, nonStop = true },
-  { node = "Pat:43:3101", arr = 24, dep = 24, nonStop = true },
-  { node = "Pat:43:4239", arr = 31, dep = 31, nonStop = true },
-  { node = "Pat:49:788", arr = 34, dep = 34, nonStop = true },
-  { node = "Pat:49:1015", arr = 38, dep = 40 },
-  { node = "Pat:49:1349", arr = 45, dep = "" },
+  { node = "Pat:49:103", arr = "", dep = 7 },
+  { node = "Pat:49:1015", arr = 11, dep = 11 },
+  { node = "Pat:49:585", arr = 6, dep = 6 },
+  { node = "Pat:43:5201", arr = 1, dep = 1 },
+  { node = "Pat:43:6055", arr = 7, dep = 7 },
+  { node = "Pat:43:3121", arr = 12, dep = "" },
 ]
-travel = [27, 9, 16, 25, 7, 5, 7, 3, 4, 5]
+travel = [4, 10, 10, 21, 5]
+halts = [1, 3, 5, 9, 2]
+
+[[trainruns]]
+id = "WLB-wien-a-mayergasse-flurschutzstra-e-baden-b-wien-josefsplatz-badner-bahn"
+category = "WLB"
+name = "Wien Aßmayergasse (Flurschützstraße) – Baden b.Wien Josefsplatz (Badner Bahn)"
+frequency = 15
+symmetry = -2
+
+[trainruns.fwd]
+to = "Wiener Neudorf"
+frequency = 15
+trips = 69
+numbers = "WLB 514, 542, 545, 612, 628, …"
+first = "05:45"
+last = "01:01"
+stops = [
+  { node = "Pat:49:103", arr = "", dep = 0 },
+  { node = "Pat:49:1015", arr = 4, dep = 4 },
+  { node = "Pat:49:585", arr = 13, dep = 13 },
+  { node = "Pat:43:5201", arr = 8, dep = 8 },
+  { node = "Pat:43:6055", arr = 14, dep = 14 },
+  { node = "Pat:43:3121", arr = 4, dep = "" },
+]
+travel = [4, 9, 10, 21, 5]
+halts = [1, 3, 5, 9, 2]
+
+[trainruns.back]
+to = "Wien Oper/Karlsplatz"
+frequency = 15
+trips = 69
+numbers = "WLB 431, 444, 457–459, 502, 512–513, …"
+first = "06:22"
+last = "07:23"
+stops = [
+  { node = "Pat:43:3121", arr = "", dep = 7 },
+  { node = "Pat:43:6055", arr = 12, dep = 12 },
+  { node = "Pat:43:5201", arr = 2, dep = 3 },
+  { node = "Pat:49:585", arr = 14, dep = 14 },
+  { node = "Pat:49:1015", arr = 6, dep = 6 },
+  { node = "Pat:49:103", arr = 9, dep = "" },
+]
+travel = [5, 20, 11, 7, 3]
+halts = [2, 9, 5, 3, 1]
+
+[[trainruns]]
+id = "WLB-wien-a-mayergasse-flurschutzstra-e-wien-oper-karntner-ring-lokalbahn"
+category = "WLB"
+name = "Wien Aßmayergasse (Flurschützstraße) – Wien Oper (Kärntner Ring/Lokalbahn)"
+frequency = 15
+symmetry = -2.5
+
+[trainruns.fwd]
+to = "Wien Oper/Karlsplatz"
+frequency = 15
+trips = 79
+numbers = "WLB 439, 445, 450, 500, 509, …"
+first = "04:49"
+last = "00:01"
+stops = [
+  { node = "Pat:49:103", arr = "", dep = 2 },
+  { node = "Pat:49:1015", arr = 4, dep = 4, nonStop = true },
+  { node = "Pat:49:849", arr = 9, dep = 9 },
+  { node = "Pat:49:1094", arr = 4, dep = 4 },
+  { node = "Pat:49:975", arr = 7, dep = "" },
+]
+travel = [2, 5, 10, 3]
+halts = [2, 1, 5, 1]
+
+[trainruns.back]
+to = "Baden Josefsplatz"
+frequency = 15
+trips = 76
+numbers = "WLB 534, 552, 605, 620, 635, …"
+first = "05:34"
+last = "00:23"
+stops = [
+  { node = "Pat:49:975", arr = "", dep = 5 },
+  { node = "Pat:49:1094", arr = 7, dep = 7 },
+  { node = "Pat:49:849", arr = 1, dep = 1 },
+  { node = "Pat:49:1015", arr = 5, dep = 5, nonStop = true },
+  { node = "Pat:49:103", arr = 7, dep = "" },
+]
+travel = [2, 9, 4, 2]
+halts = [0, 5, 3, 0]
+
+[[trainruns]]
+id = "WLB-wien-oper-karntner-ring-lokalbahn-baden-b-wien-josefsplatz-badner-bahn"
+category = "WLB"
+name = "Wien Oper (Kärntner Ring/Lokalbahn) – Baden b.Wien Josefsplatz (Badner Bahn)"
+frequency = ""
+symmetry = ""
+
+[trainruns.fwd]
+to = "Baden Josefsplatz"
+frequency = ""
+trips = 2
+numbers = "WLB 509, 512"
+first = "05:39"
+last = "06:14"
+stops = [
+  { node = "Pat:49:975", arr = "", dep = 14 },
+  { node = "Pat:49:1094", arr = 14, dep = 14, nonStop = true },
+  { node = "Pat:49:849", arr = 14, dep = 14, nonStop = true },
+  { node = "Pat:49:103", arr = 15, dep = 15, nonStop = true },
+  { node = "Pat:49:1015", arr = 15, dep = 15, nonStop = true },
+  { node = "Pat:49:585", arr = 15, dep = 15, nonStop = true },
+  { node = "Pat:43:5201", arr = 17, dep = 17, nonStop = true },
+  { node = "Pat:43:6055", arr = 19, dep = 19 },
+  { node = "Pat:43:3121", arr = 19, dep = "" },
+]
+travel = [0, 0, 1, 0, 0, 2, 2, 0]
+halts = [0, 0, 0, 0, 0, 0, 0, 2]
+
+[[trainruns]]
+id = "WLB-wien-oper-karntner-ring-lokalbahn-wien-a-mayergasse-flurschutzstra-e"
+category = "WLB"
+name = "Wien Oper (Kärntner Ring/Lokalbahn) – Wien Aßmayergasse (Flurschützstraße)"
+frequency = 15
+symmetry = -2.5
+
+[trainruns.fwd]
+to = "Wiener Neudorf"
+frequency = 15
+trips = 65
+numbers = "WLB 524, 542, 612, 628, 643, …"
+first = "05:42"
+last = "21:58"
+stops = [
+  { node = "Pat:49:975", arr = "", dep = 13 },
+  { node = "Pat:49:1094", arr = 0, dep = 0 },
+  { node = "Pat:49:849", arr = 9, dep = 9 },
+  { node = "Pat:49:1015", arr = 13, dep = 13, nonStop = true },
+  { node = "Pat:49:103", arr = 0, dep = "" },
+]
+travel = [2, 9, 4, 2]
+halts = [0, 5, 3, 0]
+
+[trainruns.back]
+to = "Wien Oper/Karlsplatz"
+frequency = 15
+trips = 63
+numbers = "WLB 457, 502, 512, 618, 622, …"
+first = "05:12"
+last = "21:39"
+stops = [
+  { node = "Pat:49:103", arr = "", dep = 9 },
+  { node = "Pat:49:1015", arr = 11, dep = 11, nonStop = true },
+  { node = "Pat:49:849", arr = 1, dep = 1 },
+  { node = "Pat:49:1094", arr = 11, dep = 11 },
+  { node = "Pat:49:975", arr = 14, dep = "" },
+]
+travel = [2, 5, 10, 3]
+halts = [2, 1, 5, 1]
 
 [[edges]]
 source = "Pat:41:4177"
@@ -5054,7 +5573,7 @@ target = "Pat:43:3318"
 km = 15.6
 sections = [
   { trainrun = "REX-wien-hbf-wulkaprodersdorf", sourceDeparture = 43, targetArrival = 59, targetDeparture = 1, sourceArrival = 16, travelTime = 16, backwardTravelTime = 15 },
-  { trainrun = "REX-wien-hbf-wulkaprodersdorf-via-wien-meidling", sourceDeparture = 5, targetArrival = 21, targetDeparture = 37, sourceArrival = 52, travelTime = 16, backwardTravelTime = 15 },
+  { trainrun = "REX-wien-hbf-wulkaprodersdorf-via-wien-matzleinsdorfer-platz", sourceDeparture = 5, targetArrival = 21, targetDeparture = 37, sourceArrival = 52, travelTime = 16, backwardTravelTime = 15 },
   { trainrun = "REX-wulkaprodersdorf-wien-hbf", sourceDeparture = 20, targetArrival = 33, targetDeparture = "", sourceArrival = "", travelTime = 13, backwardTravelTime = "" },
 ]
 
@@ -5126,8 +5645,8 @@ sections = [
   { trainrun = "RJ-flughafen-wien-bruck-mur", sourceDeparture = 44, targetArrival = 48, targetDeparture = 12, sourceArrival = 16, travelTime = 4, backwardTravelTime = 4 },
   { trainrun = "RJX-bruck-mur-breclav", sourceDeparture = 16, targetArrival = 22, targetDeparture = 38, sourceArrival = 44, travelTime = 6, backwardTravelTime = 6 },
   { trainrun = "S-wien-aspern-nord-wr-neustadt-hbf", sourceDeparture = 5, targetArrival = 14, targetDeparture = 13, sourceArrival = 7, travelTime = 9, backwardTravelTime = 9 },
-  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 19, sourceArrival = 24, travelTime = "", backwardTravelTime = 5 },
-  { trainrun = "WB-wien-hbf-bruck-mur", sourceDeparture = 37, targetArrival = 42, targetDeparture = 19, sourceArrival = 24, travelTime = 5, backwardTravelTime = 5 },
+  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 37, targetArrival = 42, targetDeparture = 19, sourceArrival = 24, travelTime = 5, backwardTravelTime = 5 },
+  { trainrun = "WB-bruck-mur-wien-hbf-via-payerbach-reichenau-an-der-rax", sourceDeparture = "", targetArrival = "", targetDeparture = 19, sourceArrival = 24, travelTime = "", backwardTravelTime = 5 },
 ]
 
 [[edges]]
@@ -5142,7 +5661,7 @@ sections = [
   { trainrun = "IC-wien-hbf-leoben-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 20, sourceArrival = 27, travelTime = "", backwardTravelTime = 7 },
   { trainrun = "R-wr-neustadt-hbf-wien-hbf", sourceDeparture = 1, targetArrival = 12, targetDeparture = "", sourceArrival = "", travelTime = 11, backwardTravelTime = "" },
   { trainrun = "REX-breclav-wr-neustadt-hbf", sourceDeparture = 3, targetArrival = 9, targetDeparture = 19, sourceArrival = 26, travelTime = 6, backwardTravelTime = 7 },
-  { trainrun = "REX-friedberg-wien-hbf", sourceDeparture = 28, targetArrival = 37, targetDeparture = "", sourceArrival = "", travelTime = 9, backwardTravelTime = "" },
+  { trainrun = "REX-friedberg-in-stmk-wien-hbf", sourceDeparture = 28, targetArrival = 37, targetDeparture = "", sourceArrival = "", travelTime = 9, backwardTravelTime = "" },
   { trainrun = "REX-mattersburg-wien-hbf", sourceDeparture = 58, targetArrival = 7, targetDeparture = "", sourceArrival = "", travelTime = 9, backwardTravelTime = "" },
   { trainrun = "REX-payerbach-reichenau-an-der-rax-breclav", sourceDeparture = 38, targetArrival = 44, targetDeparture = "", sourceArrival = "", travelTime = 6, backwardTravelTime = "" },
   { trainrun = "REX-wr-neustadt-hbf-wien-hbf", sourceDeparture = 23, targetArrival = 29, targetDeparture = 5, sourceArrival = 13, travelTime = 6, backwardTravelTime = 8 },
@@ -5150,8 +5669,8 @@ sections = [
   { trainrun = "RJ-flughafen-wien-bruck-mur", sourceDeparture = 16, targetArrival = 22, targetDeparture = 38, sourceArrival = 44, travelTime = 6, backwardTravelTime = 6 },
   { trainrun = "RJX-bruck-mur-breclav", sourceDeparture = 44, targetArrival = 52, targetDeparture = 8, sourceArrival = 16, travelTime = 8, backwardTravelTime = 8 },
   { trainrun = "S-wien-aspern-nord-wr-neustadt-hbf", sourceDeparture = 8, targetArrival = 12, targetDeparture = 0, sourceArrival = 5, travelTime = 19, backwardTravelTime = 20 },
-  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 24, targetArrival = 31, targetDeparture = "", sourceArrival = "", travelTime = 7, backwardTravelTime = "" },
-  { trainrun = "WB-wien-hbf-bruck-mur", sourceDeparture = 24, targetArrival = 31, targetDeparture = 30, sourceArrival = 37, travelTime = 7, backwardTravelTime = 7 },
+  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 24, targetArrival = 31, targetDeparture = 30, sourceArrival = 37, travelTime = 7, backwardTravelTime = 7 },
+  { trainrun = "WB-bruck-mur-wien-hbf-via-payerbach-reichenau-an-der-rax", sourceDeparture = 24, targetArrival = 31, targetDeparture = "", sourceArrival = "", travelTime = 7, backwardTravelTime = "" },
 ]
 
 [[edges]]
@@ -5161,8 +5680,18 @@ km = 22.2
 sections = [
   { trainrun = "CJX-payerbach-reichenau-an-der-rax-wien-hbf", sourceDeparture = 16, targetArrival = 28, targetDeparture = 2, sourceArrival = 12, travelTime = 12, backwardTravelTime = 10 },
   { trainrun = "CJX-wien-hbf-payerbach-reichenau-an-der-rax", sourceDeparture = 46, targetArrival = 58, targetDeparture = "", sourceArrival = "", travelTime = 12, backwardTravelTime = "" },
-  { trainrun = "REX-friedberg-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 12, sourceArrival = 27, travelTime = "", backwardTravelTime = 15 },
+  { trainrun = "REX-friedberg-in-stmk-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 12, sourceArrival = 27, travelTime = "", backwardTravelTime = 15 },
   { trainrun = "REX-mattersburg-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 42, sourceArrival = 57, travelTime = "", backwardTravelTime = 15 },
+]
+
+[[edges]]
+source = "Pat:43:3121"
+target = "Pat:43:6055"
+km = 1.9
+sections = [
+  { trainrun = "WLB-baden-b-wien-josefsplatz-badner-bahn-wien-a-mayergasse-flurschutzstra-e", sourceDeparture = 0, targetArrival = 5, targetDeparture = 7, sourceArrival = 12, travelTime = 5, backwardTravelTime = 5 },
+  { trainrun = "WLB-wien-a-mayergasse-flurschutzstra-e-baden-b-wien-josefsplatz-badner-bahn", sourceDeparture = 7, targetArrival = 12, targetDeparture = 14, sourceArrival = 4, travelTime = 5, backwardTravelTime = 5 },
+  { trainrun = "WLB-wien-oper-karntner-ring-lokalbahn-baden-b-wien-josefsplatz-badner-bahn", sourceDeparture = "", targetArrival = "", targetDeparture = 19, sourceArrival = 19, travelTime = "", backwardTravelTime = 0 },
 ]
 
 [[edges]]
@@ -5243,7 +5772,7 @@ target = "Pat:43:3653"
 km = 11.1
 sections = [
   { trainrun = "REX-wien-hbf-wulkaprodersdorf", sourceDeparture = 5, targetArrival = 13, targetDeparture = 46, sourceArrival = 55, travelTime = 8, backwardTravelTime = 9 },
-  { trainrun = "REX-wien-hbf-wulkaprodersdorf-via-wien-meidling", sourceDeparture = 27, targetArrival = 37, targetDeparture = 21, sourceArrival = 31, travelTime = 10, backwardTravelTime = 10 },
+  { trainrun = "REX-wien-hbf-wulkaprodersdorf-via-wien-matzleinsdorfer-platz", sourceDeparture = 27, targetArrival = 37, targetDeparture = 21, sourceArrival = 31, travelTime = 10, backwardTravelTime = 10 },
 ]
 
 [[edges]]
@@ -5358,7 +5887,7 @@ target = "Pat:49:1015"
 km = 28.3
 sections = [
   { trainrun = "REX-wien-hbf-wulkaprodersdorf", sourceDeparture = 13, targetArrival = 29, targetDeparture = 31, sourceArrival = 46, travelTime = 16, backwardTravelTime = 15 },
-  { trainrun = "REX-wien-hbf-wulkaprodersdorf-via-wien-meidling", sourceDeparture = 37, targetArrival = 52, targetDeparture = 6, sourceArrival = 21, travelTime = 15, backwardTravelTime = 15 },
+  { trainrun = "REX-wien-hbf-wulkaprodersdorf-via-wien-matzleinsdorfer-platz", sourceDeparture = 37, targetArrival = 52, targetDeparture = 6, sourceArrival = 21, travelTime = 15, backwardTravelTime = 15 },
   { trainrun = "S-bruck-leitha-ebreichsdorf", sourceDeparture = 17, targetArrival = 13, targetDeparture = 17, sourceArrival = 12, travelTime = 26, backwardTravelTime = 25 },
 ]
 
@@ -5383,10 +5912,10 @@ source = "Pat:43:3660"
 target = "Pat:43:3784"
 km = 29.5
 sections = [
-  { trainrun = "R-horn-krems-donau", sourceDeparture = "", targetArrival = "", targetDeparture = 6, sourceArrival = 57, travelTime = "", backwardTravelTime = 51 },
-  { trainrun = "R-horn-sigmundsherberg", sourceDeparture = "", targetArrival = "", targetDeparture = 6, sourceArrival = 55, travelTime = "", backwardTravelTime = 49 },
-  { trainrun = "R-st-polten-hbf-horn", sourceDeparture = 5, targetArrival = 53, targetDeparture = 6, sourceArrival = 57, travelTime = 48, backwardTravelTime = 51 },
-  { trainrun = "REX-st-polten-hbf-horn", sourceDeparture = 32, targetArrival = 37, targetDeparture = "", sourceArrival = "", travelTime = 65, backwardTravelTime = "" },
+  { trainrun = "R-horn-no-krems-donau", sourceDeparture = "", targetArrival = "", targetDeparture = 6, sourceArrival = 57, travelTime = "", backwardTravelTime = 51 },
+  { trainrun = "R-horn-no-sigmundsherberg", sourceDeparture = "", targetArrival = "", targetDeparture = 6, sourceArrival = 55, travelTime = "", backwardTravelTime = 49 },
+  { trainrun = "R-st-polten-hbf-horn-no", sourceDeparture = 5, targetArrival = 53, targetDeparture = 6, sourceArrival = 57, travelTime = 48, backwardTravelTime = 51 },
+  { trainrun = "REX-st-polten-hbf-horn-no", sourceDeparture = 32, targetArrival = 37, targetDeparture = "", sourceArrival = "", travelTime = 65, backwardTravelTime = "" },
 ]
 
 [[edges]]
@@ -5394,17 +5923,17 @@ source = "Pat:43:3660"
 target = "Pat:43:3993"
 km = 10.9
 sections = [
-  { trainrun = "R-horn-krems-donau", sourceDeparture = 3, targetArrival = 14, targetDeparture = "", sourceArrival = "", travelTime = 11, backwardTravelTime = "" },
-  { trainrun = "R-horn-sigmundsherberg", sourceDeparture = 3, targetArrival = 14, targetDeparture = "", sourceArrival = "", travelTime = 11, backwardTravelTime = "" },
-  { trainrun = "R-st-polten-hbf-horn", sourceDeparture = 3, targetArrival = 14, targetDeparture = 46, sourceArrival = 56, travelTime = 11, backwardTravelTime = 10 },
+  { trainrun = "R-horn-no-krems-donau", sourceDeparture = 3, targetArrival = 14, targetDeparture = "", sourceArrival = "", travelTime = 11, backwardTravelTime = "" },
+  { trainrun = "R-horn-no-sigmundsherberg", sourceDeparture = 3, targetArrival = 14, targetDeparture = "", sourceArrival = "", travelTime = 11, backwardTravelTime = "" },
+  { trainrun = "R-st-polten-hbf-horn-no", sourceDeparture = 3, targetArrival = 14, targetDeparture = 46, sourceArrival = 56, travelTime = 11, backwardTravelTime = 10 },
   { trainrun = "REX-krems-donau-wien-franz-josefs-bahnhof", sourceDeparture = 0, targetArrival = 8, targetDeparture = 22, sourceArrival = 29, travelTime = 8, backwardTravelTime = 7 },
-  { trainrun = "REX-st-polten-hbf-horn", sourceDeparture = "", targetArrival = "", targetDeparture = 16, sourceArrival = 26, travelTime = "", backwardTravelTime = 10 },
+  { trainrun = "REX-st-polten-hbf-horn-no", sourceDeparture = "", targetArrival = "", targetDeparture = 16, sourceArrival = 26, travelTime = "", backwardTravelTime = 10 },
 ]
 
 [[edges]]
 source = "Pat:43:3780"
 target = "Pat:43:4656"
-km = 27.3
+km = 27.4
 sections = [
   { trainrun = "R-wien-floridsdorf-korneuburg", sourceDeparture = "", targetArrival = "", targetDeparture = 34, sourceArrival = 0, travelTime = "", backwardTravelTime = 26 },
   { trainrun = "REX-satov-zeleznicni-stanice-wien-praterstern", sourceDeparture = 45, targetArrival = 12, targetDeparture = 16, sourceArrival = 43, travelTime = 27, backwardTravelTime = 27 },
@@ -5427,9 +5956,9 @@ source = "Pat:43:3784"
 target = "Pat:43:4789"
 km = 6.9
 sections = [
-  { trainrun = "R-horn-sigmundsherberg", sourceDeparture = 26, targetArrival = 37, targetDeparture = 51, sourceArrival = 3, travelTime = 11, backwardTravelTime = 12 },
-  { trainrun = "R-horn-sigmundsherberg-2", sourceDeparture = 55, targetArrival = 6, targetDeparture = "", sourceArrival = "", travelTime = 11, backwardTravelTime = "" },
-  { trainrun = "R-sigmundsherberg-horn", sourceDeparture = 59, targetArrival = 11, targetDeparture = 44, sourceArrival = 55, travelTime = 12, backwardTravelTime = 11 },
+  { trainrun = "R-horn-no-sigmundsherberg", sourceDeparture = 26, targetArrival = 37, targetDeparture = 51, sourceArrival = 3, travelTime = 11, backwardTravelTime = 12 },
+  { trainrun = "R-horn-no-sigmundsherberg-2", sourceDeparture = 55, targetArrival = 6, targetDeparture = "", sourceArrival = "", travelTime = 11, backwardTravelTime = "" },
+  { trainrun = "R-sigmundsherberg-horn-no", sourceDeparture = 59, targetArrival = 11, targetDeparture = 44, sourceArrival = 55, travelTime = 12, backwardTravelTime = 11 },
 ]
 
 [[edges]]
@@ -5480,9 +6009,9 @@ source = "Pat:43:3993"
 target = "Pat:43:8003"
 km = 19.5
 sections = [
-  { trainrun = "R-horn-sigmundsherberg", sourceDeparture = 19, targetArrival = 45, targetDeparture = "", sourceArrival = "", travelTime = 26, backwardTravelTime = "" },
-  { trainrun = "R-st-polten-hbf-horn", sourceDeparture = 19, targetArrival = 45, targetDeparture = 14, sourceArrival = 41, travelTime = 26, backwardTravelTime = 27 },
-  { trainrun = "REX-st-polten-hbf-horn", sourceDeparture = 7, targetArrival = 32, targetDeparture = 47, sourceArrival = 13, travelTime = 25, backwardTravelTime = 26 },
+  { trainrun = "R-horn-no-sigmundsherberg", sourceDeparture = 19, targetArrival = 45, targetDeparture = "", sourceArrival = "", travelTime = 26, backwardTravelTime = "" },
+  { trainrun = "R-st-polten-hbf-horn-no", sourceDeparture = 19, targetArrival = 45, targetDeparture = 14, sourceArrival = 41, travelTime = 26, backwardTravelTime = 27 },
+  { trainrun = "REX-st-polten-hbf-horn-no", sourceDeparture = 7, targetArrival = 32, targetDeparture = 47, sourceArrival = 13, travelTime = 25, backwardTravelTime = 26 },
 ]
 
 [[edges]]
@@ -5512,9 +6041,9 @@ source = "Pat:43:4084"
 target = "Pat:43:5195"
 km = 17.6
 sections = [
-  { trainrun = "R-leobersdorf-weissenbach-neuhaus", sourceDeparture = 14, targetArrival = 42, targetDeparture = 18, sourceArrival = 46, travelTime = 28, backwardTravelTime = 28 },
-  { trainrun = "R-leobersdorf-weissenbach-neuhaus-2", sourceDeparture = 38, targetArrival = 6, targetDeparture = 55, sourceArrival = 30, travelTime = 28, backwardTravelTime = 35 },
-  { trainrun = "R-weissenbach-neuhaus-wr-neustadt-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 20, sourceArrival = 49, travelTime = "", backwardTravelTime = 29 },
+  { trainrun = "R-leobersdorf-weissenbach-triesting-neuhaus", sourceDeparture = 14, targetArrival = 42, targetDeparture = 18, sourceArrival = 46, travelTime = 28, backwardTravelTime = 28 },
+  { trainrun = "R-leobersdorf-weissenbach-triesting-neuhaus-2", sourceDeparture = 38, targetArrival = 6, targetDeparture = 55, sourceArrival = 30, travelTime = 28, backwardTravelTime = 35 },
+  { trainrun = "R-weissenbach-triesting-neuhaus-wr-neustadt-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 20, sourceArrival = 49, travelTime = "", backwardTravelTime = 29 },
 ]
 
 [[edges]]
@@ -5525,13 +6054,13 @@ sections = [
   { trainrun = "EC-bruck-mur-wien-hbf", sourceDeparture = 22, targetArrival = 30, targetDeparture = 30, sourceArrival = 38, travelTime = 8, backwardTravelTime = 8 },
   { trainrun = "IC-bruck-mur-wien-hbf", sourceDeparture = 48, targetArrival = 55, targetDeparture = 5, sourceArrival = 12, travelTime = 7, backwardTravelTime = 7 },
   { trainrun = "IC-wien-hbf-leoben-hbf", sourceDeparture = 33, targetArrival = 41, targetDeparture = "", sourceArrival = "", travelTime = 8, backwardTravelTime = "" },
-  { trainrun = "R-weissenbach-neuhaus-wr-neustadt-hbf", sourceDeparture = 57, targetArrival = 10, targetDeparture = "", sourceArrival = "", travelTime = 13, backwardTravelTime = "" },
+  { trainrun = "R-weissenbach-triesting-neuhaus-wr-neustadt-hbf", sourceDeparture = 57, targetArrival = 10, targetDeparture = "", sourceArrival = "", travelTime = 13, backwardTravelTime = "" },
   { trainrun = "REX-wr-neustadt-hbf-wien-hbf", sourceDeparture = 19, targetArrival = 27, targetDeparture = 8, sourceArrival = 16, travelTime = 8, backwardTravelTime = 8 },
   { trainrun = "RJ-bruck-mur-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 5, sourceArrival = 12, travelTime = "", backwardTravelTime = 7 },
   { trainrun = "RJ-flughafen-wien-bruck-mur", sourceDeparture = 48, targetArrival = 55, targetDeparture = 5, sourceArrival = 12, travelTime = 7, backwardTravelTime = 7 },
   { trainrun = "RJX-bruck-mur-breclav", sourceDeparture = 22, targetArrival = 30, targetDeparture = 30, sourceArrival = 38, travelTime = 8, backwardTravelTime = 8 },
-  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 12, sourceArrival = 19, travelTime = "", backwardTravelTime = 7 },
-  { trainrun = "WB-wien-hbf-bruck-mur", sourceDeparture = 42, targetArrival = 50, targetDeparture = 12, sourceArrival = 19, travelTime = 8, backwardTravelTime = 7 },
+  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 42, targetArrival = 50, targetDeparture = 12, sourceArrival = 19, travelTime = 8, backwardTravelTime = 7 },
+  { trainrun = "WB-bruck-mur-wien-hbf-via-payerbach-reichenau-an-der-rax", sourceDeparture = "", targetArrival = "", targetDeparture = 12, sourceArrival = 19, travelTime = "", backwardTravelTime = 7 },
 ]
 
 [[edges]]
@@ -5577,7 +6106,7 @@ sections = [
   { trainrun = "IC-wien-hbf-leoben-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 16, sourceArrival = 20, travelTime = "", backwardTravelTime = 4 },
   { trainrun = "R-wr-neustadt-hbf-wien-hbf", sourceDeparture = 13, targetArrival = 18, targetDeparture = "", sourceArrival = "", travelTime = 5, backwardTravelTime = "" },
   { trainrun = "REX-breclav-wr-neustadt-hbf", sourceDeparture = 10, targetArrival = 15, targetDeparture = 14, sourceArrival = 18, travelTime = 5, backwardTravelTime = 4 },
-  { trainrun = "REX-friedberg-wien-hbf", sourceDeparture = 37, targetArrival = 41, targetDeparture = "", sourceArrival = "", travelTime = 4, backwardTravelTime = "" },
+  { trainrun = "REX-friedberg-in-stmk-wien-hbf", sourceDeparture = 37, targetArrival = 41, targetDeparture = "", sourceArrival = "", travelTime = 4, backwardTravelTime = "" },
   { trainrun = "REX-mattersburg-wien-hbf", sourceDeparture = 7, targetArrival = 11, targetDeparture = "", sourceArrival = "", travelTime = 4, backwardTravelTime = "" },
   { trainrun = "REX-modling-wolfsthal", sourceDeparture = 22, targetArrival = 29, targetDeparture = "", sourceArrival = "", travelTime = 7, backwardTravelTime = "" },
   { trainrun = "REX-payerbach-reichenau-an-der-rax-breclav", sourceDeparture = 45, targetArrival = 50, targetDeparture = "", sourceArrival = "", travelTime = 5, backwardTravelTime = "" },
@@ -5588,8 +6117,8 @@ sections = [
   { trainrun = "RJX-bruck-mur-breclav", sourceDeparture = 52, targetArrival = 56, targetDeparture = 4, sourceArrival = 8, travelTime = 4, backwardTravelTime = 4 },
   { trainrun = "S-modling-fischamend", sourceDeparture = 22, targetArrival = 29, targetDeparture = 58, sourceArrival = 5, travelTime = 7, backwardTravelTime = 7 },
   { trainrun = "S-wien-aspern-nord-wr-neustadt-hbf", sourceDeparture = 3, targetArrival = 11, targetDeparture = 3, sourceArrival = 10, travelTime = 8, backwardTravelTime = 7 },
-  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 31, targetArrival = 34, targetDeparture = "", sourceArrival = "", travelTime = 3, backwardTravelTime = "" },
-  { trainrun = "WB-wien-hbf-bruck-mur", sourceDeparture = 31, targetArrival = 34, targetDeparture = 26, sourceArrival = 30, travelTime = 3, backwardTravelTime = 4 },
+  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 31, targetArrival = 34, targetDeparture = 26, sourceArrival = 30, travelTime = 3, backwardTravelTime = 4 },
+  { trainrun = "WB-bruck-mur-wien-hbf-via-payerbach-reichenau-an-der-rax", sourceDeparture = 31, targetArrival = 34, targetDeparture = "", sourceArrival = "", travelTime = 3, backwardTravelTime = "" },
 ]
 
 [[edges]]
@@ -5637,7 +6166,7 @@ sections = [
 [[edges]]
 source = "Pat:43:4789"
 target = "Pat:43:7169"
-km = 67.7
+km = 67.6
 sections = [
   { trainrun = "REX-ceske-velenice-wien-franz-josefs-bahnhof", sourceDeparture = "", targetArrival = "", targetDeparture = 9, sourceArrival = 8, travelTime = "", backwardTravelTime = 59 },
   { trainrun = "REX-wien-franz-josefs-bahnhof-ceske-velenice", sourceDeparture = 42, targetArrival = 42, targetDeparture = 11, sourceArrival = 13, travelTime = 60, backwardTravelTime = 62 },
@@ -5679,7 +6208,8 @@ source = "Pat:43:4848"
 target = "Pat:43:5759"
 km = 30.5
 sections = [
-  { trainrun = "CJX-amstetten-no-wien-westbahnhof", sourceDeparture = 6, targetArrival = 19, targetDeparture = 10, sourceArrival = 24, travelTime = 13, backwardTravelTime = 14 },
+  { trainrun = "CJX-amstetten-no-wien-westbahnhof", sourceDeparture = 36, targetArrival = 49, targetDeparture = "", sourceArrival = "", travelTime = 13, backwardTravelTime = "" },
+  { trainrun = "CJX-wien-westbahnhof-amstetten-no", sourceDeparture = 6, targetArrival = 19, targetDeparture = 10, sourceArrival = 24, travelTime = 13, backwardTravelTime = 14 },
   { trainrun = "IC-linz-donau-hbf-flughafen-wien", sourceDeparture = 30, targetArrival = 42, targetDeparture = 18, sourceArrival = 30, travelTime = 12, backwardTravelTime = 12 },
   { trainrun = "ICE-wien-hbf-linz-donau-hbf", sourceDeparture = 16, targetArrival = 29, targetDeparture = 32, sourceArrival = 44, travelTime = 13, backwardTravelTime = 12 },
   { trainrun = "RJX-flughafen-wien-linz-donau-hbf", sourceDeparture = 3, targetArrival = 14, targetDeparture = 46, sourceArrival = 57, travelTime = 11, backwardTravelTime = 11 },
@@ -5692,7 +6222,8 @@ source = "Pat:43:4848"
 target = "Pat:43:7227"
 km = 32.8
 sections = [
-  { trainrun = "CJX-amstetten-no-wien-westbahnhof", sourceDeparture = 2, targetArrival = 27, targetDeparture = 34, sourceArrival = 58, travelTime = 25, backwardTravelTime = 24 },
+  { trainrun = "CJX-amstetten-no-wien-westbahnhof", sourceDeparture = "", targetArrival = "", targetDeparture = 4, sourceArrival = 27, travelTime = "", backwardTravelTime = 23 },
+  { trainrun = "CJX-wien-westbahnhof-amstetten-no", sourceDeparture = 2, targetArrival = 27, targetDeparture = 34, sourceArrival = 58, travelTime = 25, backwardTravelTime = 24 },
   { trainrun = "IC-linz-donau-hbf-flughafen-wien", sourceDeparture = 31, targetArrival = 43, targetDeparture = 17, sourceArrival = 29, travelTime = 12, backwardTravelTime = 12 },
   { trainrun = "ICE-wien-hbf-linz-donau-hbf", sourceDeparture = 46, targetArrival = 58, targetDeparture = 2, sourceArrival = 14, travelTime = 12, backwardTravelTime = 12 },
   { trainrun = "R-st-polten-hbf-pochlarn", sourceDeparture = 39, targetArrival = 5, targetDeparture = 55, sourceArrival = 21, travelTime = 26, backwardTravelTime = 26 },
@@ -5705,11 +6236,12 @@ sections = [
 
 [[edges]]
 source = "Pat:43:4848"
-target = "Pat:43:7381"
-km = 20.3
+target = "Pat:43:7371"
+km = 1.8
 sections = [
-  { trainrun = "R-hainfeld-st-polten-hbf", sourceDeparture = 51, targetArrival = 17, targetDeparture = 0, sourceArrival = 25, travelTime = 26, backwardTravelTime = 25 },
-  { trainrun = "R-schrambach-st-polten-hbf", sourceDeparture = 17, targetArrival = 42, targetDeparture = 31, sourceArrival = 54, travelTime = 25, backwardTravelTime = 23 },
+  { trainrun = "R-hainfeld-no-st-polten-hbf", sourceDeparture = 51, targetArrival = 53, targetDeparture = 22, sourceArrival = 25, travelTime = 2, backwardTravelTime = 3 },
+  { trainrun = "R-schrambach-st-polten-hbf", sourceDeparture = 17, targetArrival = 20, targetDeparture = 51, sourceArrival = 54, travelTime = 3, backwardTravelTime = 3 },
+  { trainrun = "R-st-polten-hbf-mariazell", sourceDeparture = 7, targetArrival = 10, targetDeparture = 17, sourceArrival = 22, travelTime = 3, backwardTravelTime = 5 },
 ]
 
 [[edges]]
@@ -5717,9 +6249,9 @@ source = "Pat:43:4848"
 target = "Pat:43:8003"
 km = 11.1
 sections = [
-  { trainrun = "R-horn-sigmundsherberg", sourceDeparture = "", targetArrival = "", targetDeparture = 46, sourceArrival = 54, travelTime = "", backwardTravelTime = 8 },
-  { trainrun = "R-st-polten-hbf-horn", sourceDeparture = 6, targetArrival = 13, targetDeparture = 46, sourceArrival = 54, travelTime = 7, backwardTravelTime = 8 },
-  { trainrun = "REX-st-polten-hbf-horn", sourceDeparture = 39, targetArrival = 46, targetDeparture = 33, sourceArrival = 41, travelTime = 7, backwardTravelTime = 8 },
+  { trainrun = "R-horn-no-sigmundsherberg", sourceDeparture = "", targetArrival = "", targetDeparture = 46, sourceArrival = 54, travelTime = "", backwardTravelTime = 8 },
+  { trainrun = "R-st-polten-hbf-horn-no", sourceDeparture = 6, targetArrival = 13, targetDeparture = 46, sourceArrival = 54, travelTime = 7, backwardTravelTime = 8 },
+  { trainrun = "REX-st-polten-hbf-horn-no", sourceDeparture = 39, targetArrival = 46, targetDeparture = 33, sourceArrival = 41, travelTime = 7, backwardTravelTime = 8 },
   { trainrun = "S-st-polten-hbf-wien-franz-josefs-bahnhof", sourceDeparture = 12, targetArrival = 29, targetDeparture = 0, sourceArrival = 15, travelTime = 17, backwardTravelTime = 15 },
 ]
 
@@ -5748,14 +6280,34 @@ sections = [
 ]
 
 [[edges]]
+source = "Pat:43:5201"
+target = "Pat:43:6055"
+km = 12.4
+sections = [
+  { trainrun = "WLB-baden-b-wien-josefsplatz-badner-bahn-wien-a-mayergasse-flurschutzstra-e", sourceDeparture = 1, targetArrival = 7, targetDeparture = 5, sourceArrival = 10, travelTime = 21, backwardTravelTime = 20 },
+  { trainrun = "WLB-wien-a-mayergasse-flurschutzstra-e-baden-b-wien-josefsplatz-badner-bahn", sourceDeparture = 8, targetArrival = 14, targetDeparture = 12, sourceArrival = 2, travelTime = 21, backwardTravelTime = 20 },
+  { trainrun = "WLB-wien-oper-karntner-ring-lokalbahn-baden-b-wien-josefsplatz-badner-bahn", sourceDeparture = 17, targetArrival = 19, targetDeparture = "", sourceArrival = "", travelTime = 2, backwardTravelTime = "" },
+]
+
+[[edges]]
+source = "Pat:43:5201"
+target = "Pat:49:585"
+km = 7.2
+sections = [
+  { trainrun = "WLB-baden-b-wien-josefsplatz-badner-bahn-wien-a-mayergasse-flurschutzstra-e", sourceDeparture = 11, targetArrival = 7, targetDeparture = 6, sourceArrival = 1, travelTime = 11, backwardTravelTime = 10 },
+  { trainrun = "WLB-wien-a-mayergasse-flurschutzstra-e-baden-b-wien-josefsplatz-badner-bahn", sourceDeparture = 3, targetArrival = 14, targetDeparture = 13, sourceArrival = 8, travelTime = 11, backwardTravelTime = 10 },
+  { trainrun = "WLB-wien-oper-karntner-ring-lokalbahn-baden-b-wien-josefsplatz-badner-bahn", sourceDeparture = "", targetArrival = "", targetDeparture = 15, sourceArrival = 17, travelTime = "", backwardTravelTime = 2 },
+]
+
+[[edges]]
 source = "Pat:43:5210"
 target = "Pat:43:7041"
 km = 33.9
 sections = [
   { trainrun = "R-aspang-markt-wr-neustadt-hbf", sourceDeparture = 39, targetArrival = 19, targetDeparture = 40, sourceArrival = 22, travelTime = 40, backwardTravelTime = 42 },
-  { trainrun = "R-friedberg-wr-neustadt-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 14, sourceArrival = 53, travelTime = "", backwardTravelTime = 39 },
-  { trainrun = "REX-friedberg-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 36, sourceArrival = 11, travelTime = "", backwardTravelTime = 35 },
-  { trainrun = "REX-wr-neustadt-hbf-friedberg", sourceDeparture = 3, targetArrival = 30, targetDeparture = 30, sourceArrival = 57, travelTime = 27, backwardTravelTime = 27 },
+  { trainrun = "R-friedberg-in-stmk-wr-neustadt-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 14, sourceArrival = 53, travelTime = "", backwardTravelTime = 39 },
+  { trainrun = "REX-friedberg-in-stmk-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 36, sourceArrival = 11, travelTime = "", backwardTravelTime = 35 },
+  { trainrun = "REX-wr-neustadt-hbf-friedberg-in-stmk", sourceDeparture = 3, targetArrival = 30, targetDeparture = 30, sourceArrival = 57, travelTime = 27, backwardTravelTime = 27 },
 ]
 
 [[edges]]
@@ -5782,8 +6334,8 @@ sections = [
   { trainrun = "RJ-bruck-mur-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 37, sourceArrival = 3, travelTime = "", backwardTravelTime = 26 },
   { trainrun = "RJ-flughafen-wien-bruck-mur", sourceDeparture = 57, targetArrival = 23, targetDeparture = 35, sourceArrival = 3, travelTime = 26, backwardTravelTime = 28 },
   { trainrun = "RJX-bruck-mur-breclav", sourceDeparture = 30, targetArrival = 54, targetDeparture = 6, sourceArrival = 30, travelTime = 24, backwardTravelTime = 24 },
-  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 51, sourceArrival = 10, travelTime = "", backwardTravelTime = 19 },
-  { trainrun = "WB-wien-hbf-bruck-mur", sourceDeparture = 51, targetArrival = 16, targetDeparture = 45, sourceArrival = 10, travelTime = 25, backwardTravelTime = 25 },
+  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 51, targetArrival = 16, targetDeparture = 45, sourceArrival = 10, travelTime = 25, backwardTravelTime = 25 },
+  { trainrun = "WB-bruck-mur-wien-hbf-via-payerbach-reichenau-an-der-rax", sourceDeparture = "", targetArrival = "", targetDeparture = 51, sourceArrival = 10, travelTime = "", backwardTravelTime = 19 },
 ]
 
 [[edges]]
@@ -5831,7 +6383,8 @@ source = "Pat:43:5759"
 target = "Pat:49:560"
 km = 23.3
 sections = [
-  { trainrun = "CJX-amstetten-no-wien-westbahnhof", sourceDeparture = 20, targetArrival = 34, targetDeparture = 26, sourceArrival = 9, travelTime = 14, backwardTravelTime = 13 },
+  { trainrun = "CJX-amstetten-no-wien-westbahnhof", sourceDeparture = 50, targetArrival = 4, targetDeparture = "", sourceArrival = "", travelTime = 14, backwardTravelTime = "" },
+  { trainrun = "CJX-wien-westbahnhof-amstetten-no", sourceDeparture = 20, targetArrival = 34, targetDeparture = 26, sourceArrival = 9, travelTime = 14, backwardTravelTime = 13 },
 ]
 
 [[edges]]
@@ -5840,9 +6393,9 @@ target = "Pat:46:7543"
 km = 21.4
 sections = [
   { trainrun = "R-aspang-markt-wr-neustadt-hbf", sourceDeparture = 22, targetArrival = 46, targetDeparture = "", sourceArrival = "", travelTime = 24, backwardTravelTime = "" },
-  { trainrun = "R-friedberg-wr-neustadt-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 48, sourceArrival = 13, travelTime = "", backwardTravelTime = 25 },
-  { trainrun = "REX-friedberg-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 8, sourceArrival = 35, travelTime = "", backwardTravelTime = 27 },
-  { trainrun = "REX-wr-neustadt-hbf-friedberg", sourceDeparture = 31, targetArrival = 58, targetDeparture = 2, sourceArrival = 29, travelTime = 27, backwardTravelTime = 27 },
+  { trainrun = "R-friedberg-in-stmk-wr-neustadt-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 48, sourceArrival = 13, travelTime = "", backwardTravelTime = 25 },
+  { trainrun = "REX-friedberg-in-stmk-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 8, sourceArrival = 35, travelTime = "", backwardTravelTime = 27 },
+  { trainrun = "REX-wr-neustadt-hbf-friedberg-in-stmk", sourceDeparture = 31, targetArrival = 58, targetDeparture = 2, sourceArrival = 29, travelTime = 27, backwardTravelTime = 27 },
 ]
 
 [[edges]]
@@ -5902,7 +6455,8 @@ source = "Pat:43:7227"
 target = "Pat:43:7234"
 km = 30.6
 sections = [
-  { trainrun = "CJX-amstetten-no-wien-westbahnhof", sourceDeparture = 28, targetArrival = 20, targetDeparture = 10, sourceArrival = 32, travelTime = 22, backwardTravelTime = 22 },
+  { trainrun = "CJX-amstetten-no-wien-westbahnhof", sourceDeparture = "", targetArrival = "", targetDeparture = 41, sourceArrival = 3, travelTime = "", backwardTravelTime = 22 },
+  { trainrun = "CJX-wien-westbahnhof-amstetten-no", sourceDeparture = 28, targetArrival = 20, targetDeparture = 10, sourceArrival = 32, travelTime = 22, backwardTravelTime = 22 },
   { trainrun = "IC-linz-donau-hbf-flughafen-wien", sourceDeparture = 43, targetArrival = 54, targetDeparture = 6, sourceArrival = 17, travelTime = 11, backwardTravelTime = 11 },
   { trainrun = "ICE-wien-hbf-linz-donau-hbf", sourceDeparture = 58, targetArrival = 9, targetDeparture = 51, sourceArrival = 2, travelTime = 11, backwardTravelTime = 11 },
   { trainrun = "RJX-flughafen-wien-linz-donau-hbf", sourceDeparture = 11, targetArrival = 21, targetDeparture = 39, sourceArrival = 49, travelTime = 10, backwardTravelTime = 10 },
@@ -5994,9 +6548,26 @@ sections = [
 ]
 
 [[edges]]
+source = "Pat:43:7371"
+target = "Pat:43:7381"
+km = 18.9
+sections = [
+  { trainrun = "R-hainfeld-no-st-polten-hbf", sourceDeparture = 54, targetArrival = 17, targetDeparture = 0, sourceArrival = 21, travelTime = 23, backwardTravelTime = 21 },
+  { trainrun = "R-schrambach-st-polten-hbf", sourceDeparture = 20, targetArrival = 42, targetDeparture = 31, sourceArrival = 50, travelTime = 22, backwardTravelTime = 19 },
+]
+
+[[edges]]
+source = "Pat:43:7371"
+target = "Pat:43:7421"
+km = 29
+sections = [
+  { trainrun = "R-st-polten-hbf-mariazell", sourceDeparture = 11, targetArrival = 22, targetDeparture = 5, sourceArrival = 16, travelTime = 41, backwardTravelTime = 41 },
+]
+
+[[edges]]
 source = "Pat:43:7381"
 target = "Pat:43:7386"
-km = 8
+km = 8.1
 sections = [
   { trainrun = "R-schrambach-st-polten-hbf", sourceDeparture = 47, targetArrival = 2, targetDeparture = 12, sourceArrival = 28, travelTime = 15, backwardTravelTime = 16 },
 ]
@@ -6004,9 +6575,25 @@ sections = [
 [[edges]]
 source = "Pat:43:7381"
 target = "Pat:43:7403"
-km = 13.9
+km = 14
 sections = [
-  { trainrun = "R-hainfeld-st-polten-hbf", sourceDeparture = 28, targetArrival = 49, targetDeparture = 8, sourceArrival = 26, travelTime = 21, backwardTravelTime = 18 },
+  { trainrun = "R-hainfeld-no-st-polten-hbf", sourceDeparture = 28, targetArrival = 49, targetDeparture = 8, sourceArrival = 26, travelTime = 21, backwardTravelTime = 18 },
+]
+
+[[edges]]
+source = "Pat:43:7421"
+target = "Pat:43:7427"
+km = 17.1
+sections = [
+  { trainrun = "R-st-polten-hbf-mariazell", sourceDeparture = 23, targetArrival = 19, targetDeparture = 9, sourceArrival = 5, travelTime = 26, backwardTravelTime = 26 },
+]
+
+[[edges]]
+source = "Pat:43:7427"
+target = "Pat:46:6625"
+km = 35.8
+sections = [
+  { trainrun = "R-st-polten-hbf-mariazell", sourceDeparture = 21, targetArrival = 23, targetDeparture = 6, sourceArrival = 7, travelTime = 62, backwardTravelTime = 61 },
 ]
 
 [[edges]]
@@ -6035,7 +6622,7 @@ sections = [
   { trainrun = "R-murzzuschlag-payerbach-reichenau-an-der-rax", sourceDeparture = 7, targetArrival = 33, targetDeparture = 24, sourceArrival = 51, travelTime = 26, backwardTravelTime = 27 },
   { trainrun = "RJ-bruck-mur-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 20, sourceArrival = 37, travelTime = "", backwardTravelTime = 17 },
   { trainrun = "RJ-flughafen-wien-bruck-mur", sourceDeparture = 23, targetArrival = 39, targetDeparture = 17, sourceArrival = 35, travelTime = 16, backwardTravelTime = 18 },
-  { trainrun = "WB-wien-hbf-bruck-mur", sourceDeparture = 16, targetArrival = 32, targetDeparture = 29, sourceArrival = 45, travelTime = 16, backwardTravelTime = 16 },
+  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 16, targetArrival = 32, targetDeparture = 29, sourceArrival = 45, travelTime = 16, backwardTravelTime = 16 },
 ]
 
 [[edges]]
@@ -6045,7 +6632,7 @@ km = 64.7
 sections = [
   { trainrun = "EC-bruck-mur-wien-hbf", sourceDeparture = 54, targetArrival = 41, targetDeparture = 19, sourceArrival = 6, travelTime = 47, backwardTravelTime = 47 },
   { trainrun = "RJX-bruck-mur-breclav", sourceDeparture = 54, targetArrival = 41, targetDeparture = 19, sourceArrival = 6, travelTime = 47, backwardTravelTime = 47 },
-  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 52, sourceArrival = 51, travelTime = "", backwardTravelTime = 59 },
+  { trainrun = "WB-bruck-mur-wien-hbf-via-payerbach-reichenau-an-der-rax", sourceDeparture = "", targetArrival = "", targetDeparture = 52, sourceArrival = 51, travelTime = "", backwardTravelTime = 59 },
 ]
 
 [[edges]]
@@ -6057,7 +6644,7 @@ sections = [
   { trainrun = "R-murzzuschlag-payerbach-reichenau-an-der-rax", sourceDeparture = 34, targetArrival = 48, targetDeparture = 9, sourceArrival = 24, travelTime = 14, backwardTravelTime = 15 },
   { trainrun = "RJ-bruck-mur-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 6, sourceArrival = 18, travelTime = "", backwardTravelTime = 12 },
   { trainrun = "RJ-flughafen-wien-bruck-mur", sourceDeparture = 40, targetArrival = 53, targetDeparture = 6, sourceArrival = 17, travelTime = 13, backwardTravelTime = 11 },
-  { trainrun = "WB-wien-hbf-bruck-mur", sourceDeparture = 32, targetArrival = 41, targetDeparture = 19, sourceArrival = 28, travelTime = 9, backwardTravelTime = 9 },
+  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 32, targetArrival = 41, targetDeparture = 19, sourceArrival = 28, travelTime = 9, backwardTravelTime = 9 },
 ]
 
 [[edges]]
@@ -6078,7 +6665,7 @@ sections = [
   { trainrun = "IC-bruck-mur-wien-hbf", sourceDeparture = 37, targetArrival = 4, targetDeparture = 54, sourceArrival = 23, travelTime = 27, backwardTravelTime = 29 },
   { trainrun = "RJ-bruck-mur-wien-hbf", sourceDeparture = 37, targetArrival = 4, targetDeparture = "", sourceArrival = "", travelTime = 27, backwardTravelTime = "" },
   { trainrun = "RJ-flughafen-wien-bruck-mur", sourceDeparture = 37, targetArrival = 4, targetDeparture = 54, sourceArrival = 23, travelTime = 27, backwardTravelTime = 29 },
-  { trainrun = "WB-wien-hbf-bruck-mur", sourceDeparture = 52, targetArrival = 19, targetDeparture = 41, sourceArrival = 8, travelTime = 27, backwardTravelTime = 27 },
+  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 52, targetArrival = 19, targetDeparture = 41, sourceArrival = 8, travelTime = 27, backwardTravelTime = 27 },
 ]
 
 [[edges]]
@@ -6086,7 +6673,8 @@ source = "Pat:49:1003"
 target = "Pat:49:1468"
 km = 2.4
 sections = [
-  { trainrun = "CJX-amstetten-no-wien-westbahnhof", sourceDeparture = 39, targetArrival = 42, targetDeparture = 18, sourceArrival = 21, travelTime = 3, backwardTravelTime = 3 },
+  { trainrun = "CJX-amstetten-no-wien-westbahnhof", sourceDeparture = 9, targetArrival = 12, targetDeparture = "", sourceArrival = "", travelTime = 3, backwardTravelTime = "" },
+  { trainrun = "CJX-wien-westbahnhof-amstetten-no", sourceDeparture = 39, targetArrival = 42, targetDeparture = 18, sourceArrival = 21, travelTime = 3, backwardTravelTime = 3 },
   { trainrun = "REX-st-polten-hbf-wien-westbahnhof", sourceDeparture = 4, targetArrival = 7, targetDeparture = 23, sourceArrival = 26, travelTime = 3, backwardTravelTime = 3 },
   { trainrun = "REX-wien-westbahnhof-st-polten-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 15, sourceArrival = 18, travelTime = "", backwardTravelTime = 3 },
   { trainrun = "S-wien-westbahnhof-eichgraben-no-altlengbach", sourceDeparture = 0, targetArrival = 3, targetDeparture = 11, sourceArrival = 14, travelTime = 3, backwardTravelTime = 3 },
@@ -6108,7 +6696,8 @@ source = "Pat:49:1003"
 target = "Pat:49:560"
 km = 3.3
 sections = [
-  { trainrun = "CJX-amstetten-no-wien-westbahnhof", sourceDeparture = 21, targetArrival = 24, targetDeparture = 35, sourceArrival = 39, travelTime = 3, backwardTravelTime = 4 },
+  { trainrun = "CJX-amstetten-no-wien-westbahnhof", sourceDeparture = "", targetArrival = "", targetDeparture = 5, sourceArrival = 9, travelTime = "", backwardTravelTime = 4 },
+  { trainrun = "CJX-wien-westbahnhof-amstetten-no", sourceDeparture = 21, targetArrival = 24, targetDeparture = 35, sourceArrival = 39, travelTime = 3, backwardTravelTime = 4 },
   { trainrun = "REX-st-polten-hbf-wien-westbahnhof", sourceDeparture = 26, targetArrival = 29, targetDeparture = 1, sourceArrival = 4, travelTime = 3, backwardTravelTime = 3 },
   { trainrun = "REX-wien-westbahnhof-st-polten-hbf", sourceDeparture = 18, targetArrival = 21, targetDeparture = "", sourceArrival = "", travelTime = 3, backwardTravelTime = "" },
   { trainrun = "S-wien-handelskai-wien-hutteldorf", sourceDeparture = 12, targetArrival = 16, targetDeparture = 10, sourceArrival = 14, travelTime = 4, backwardTravelTime = 4 },
@@ -6120,42 +6709,47 @@ sections = [
 
 [[edges]]
 source = "Pat:49:1015"
-target = "Pat:49:1349"
-km = 3.6
+target = "Pat:49:103"
+km = 0.9
 sections = [
-  { trainrun = "CJX-payerbach-reichenau-an-der-rax-wien-hbf", sourceDeparture = 28, targetArrival = 3, targetDeparture = 55, sourceArrival = 0, travelTime = 5, backwardTravelTime = 5 },
-  { trainrun = "CJX-wien-hbf-payerbach-reichenau-an-der-rax", sourceDeparture = "", targetArrival = "", targetDeparture = 25, sourceArrival = 30, travelTime = "", backwardTravelTime = 5 },
-  { trainrun = "D-wien-westbahnhof-hegyeshalom", sourceDeparture = 53, targetArrival = 58, targetDeparture = 30, sourceArrival = 36, travelTime = 5, backwardTravelTime = 6 },
-  { trainrun = "EC-breclav-wien-westbahnhof", sourceDeparture = "", targetArrival = "", targetDeparture = 0, sourceArrival = 6, travelTime = "", backwardTravelTime = 6 },
-  { trainrun = "EC-bruck-mur-wien-hbf", sourceDeparture = 2, targetArrival = 7, targetDeparture = 53, sourceArrival = 58, travelTime = 5, backwardTravelTime = 5 },
-  { trainrun = "EC-hegyeshalom-wien-westbahnhof", sourceDeparture = 23, targetArrival = 28, targetDeparture = 30, sourceArrival = 36, travelTime = 5, backwardTravelTime = 6 },
-  { trainrun = "EC-wien-westbahnhof-bratislava-hl-st", sourceDeparture = 23, targetArrival = 28, targetDeparture = 30, sourceArrival = 36, travelTime = 5, backwardTravelTime = 6 },
-  { trainrun = "IC-bruck-mur-wien-hbf", sourceDeparture = 31, targetArrival = 36, targetDeparture = 24, sourceArrival = 29, travelTime = 5, backwardTravelTime = 5 },
-  { trainrun = "IC-linz-donau-hbf-flughafen-wien", sourceDeparture = 58, targetArrival = 3, targetDeparture = 57, sourceArrival = 2, travelTime = 5, backwardTravelTime = 5 },
-  { trainrun = "IC-wien-hbf-leoben-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 5, sourceArrival = 10, travelTime = "", backwardTravelTime = 5 },
-  { trainrun = "ICE-wien-hbf-linz-donau-hbf", sourceDeparture = 43, targetArrival = 48, targetDeparture = 13, sourceArrival = 18, travelTime = 5, backwardTravelTime = 5 },
-  { trainrun = "R-wr-neustadt-hbf-wien-hbf", sourceDeparture = 33, targetArrival = 39, targetDeparture = "", sourceArrival = "", travelTime = 6, backwardTravelTime = "" },
-  { trainrun = "REX-breclav-wr-neustadt-hbf", sourceDeparture = 24, targetArrival = 0, targetDeparture = 29, sourceArrival = 4, travelTime = 6, backwardTravelTime = 5 },
-  { trainrun = "REX-friedberg-wien-hbf", sourceDeparture = 48, targetArrival = 53, targetDeparture = "", sourceArrival = "", travelTime = 5, backwardTravelTime = "" },
-  { trainrun = "REX-mattersburg-wien-hbf", sourceDeparture = 18, targetArrival = 23, targetDeparture = "", sourceArrival = "", travelTime = 5, backwardTravelTime = "" },
-  { trainrun = "REX-modling-wolfsthal", sourceDeparture = 40, targetArrival = 45, targetDeparture = "", sourceArrival = "", travelTime = 5, backwardTravelTime = "" },
-  { trainrun = "REX-payerbach-reichenau-an-der-rax-breclav", sourceDeparture = 57, targetArrival = 2, targetDeparture = "", sourceArrival = "", travelTime = 5, backwardTravelTime = "" },
-  { trainrun = "REX-wien-hbf-wulkaprodersdorf", sourceDeparture = 31, targetArrival = 37, targetDeparture = 23, sourceArrival = 29, travelTime = 6, backwardTravelTime = 6 },
-  { trainrun = "REX-wien-hbf-wulkaprodersdorf-via-wien-meidling", sourceDeparture = 55, targetArrival = 0, targetDeparture = 59, sourceArrival = 4, travelTime = 5, backwardTravelTime = 5 },
-  { trainrun = "REX-wolfsthal-modling", sourceDeparture = 10, targetArrival = 15, targetDeparture = 12, sourceArrival = 17, travelTime = 5, backwardTravelTime = 5 },
-  { trainrun = "REX-wr-neustadt-hbf-wien-hbf", sourceDeparture = 45, targetArrival = 50, targetDeparture = 50, sourceArrival = 55, travelTime = 5, backwardTravelTime = 5 },
-  { trainrun = "REX-wulkaprodersdorf-wien-hbf", sourceDeparture = 3, targetArrival = 9, targetDeparture = "", sourceArrival = "", travelTime = 6, backwardTravelTime = "" },
-  { trainrun = "RJ-bruck-mur-wien-hbf", sourceDeparture = 31, targetArrival = 36, targetDeparture = "", sourceArrival = "", travelTime = 5, backwardTravelTime = "" },
-  { trainrun = "RJ-flughafen-wien-bruck-mur", sourceDeparture = 31, targetArrival = 36, targetDeparture = 24, sourceArrival = 29, travelTime = 5, backwardTravelTime = 5 },
-  { trainrun = "RJX-bruck-mur-breclav", sourceDeparture = 2, targetArrival = 7, targetDeparture = 53, sourceArrival = 58, travelTime = 5, backwardTravelTime = 5 },
-  { trainrun = "RJX-flughafen-wien-linz-donau-hbf", sourceDeparture = 27, targetArrival = 32, targetDeparture = 28, sourceArrival = 33, travelTime = 5, backwardTravelTime = 5 },
-  { trainrun = "RJX-hegyeshalom-linz-donau-hbf", sourceDeparture = 23, targetArrival = 28, targetDeparture = 28, sourceArrival = 33, travelTime = 5, backwardTravelTime = 5 },
-  { trainrun = "RJX-linz-donau-hbf-wien-hbf", sourceDeparture = 27, targetArrival = 32, targetDeparture = "", sourceArrival = "", travelTime = 5, backwardTravelTime = "" },
-  { trainrun = "S-bruck-leitha-ebreichsdorf", sourceDeparture = 14, targetArrival = 19, targetDeparture = 11, sourceArrival = 16, travelTime = 5, backwardTravelTime = 5 },
-  { trainrun = "S-modling-fischamend", sourceDeparture = 40, targetArrival = 45, targetDeparture = 42, sourceArrival = 47, travelTime = 5, backwardTravelTime = 5 },
-  { trainrun = "S-wien-aspern-nord-wr-neustadt-hbf", sourceDeparture = 5, targetArrival = 11, targetDeparture = 3, sourceArrival = 9, travelTime = 6, backwardTravelTime = 6 },
-  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 40, targetArrival = 45, targetDeparture = "", sourceArrival = "", travelTime = 5, backwardTravelTime = "" },
-  { trainrun = "WB-wien-hbf-bruck-mur", sourceDeparture = 40, targetArrival = 45, targetDeparture = 15, sourceArrival = 20, travelTime = 5, backwardTravelTime = 5 },
+  { trainrun = "CJX-payerbach-reichenau-an-der-rax-wien-hbf", sourceDeparture = 28, targetArrival = 29, targetDeparture = 59, sourceArrival = 0, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "CJX-wien-hbf-payerbach-reichenau-an-der-rax", sourceDeparture = "", targetArrival = "", targetDeparture = 29, sourceArrival = 30, travelTime = "", backwardTravelTime = 1 },
+  { trainrun = "D-wien-westbahnhof-hegyeshalom", sourceDeparture = 53, targetArrival = 54, targetDeparture = 35, sourceArrival = 36, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "EC-breclav-wien-westbahnhof", sourceDeparture = "", targetArrival = "", targetDeparture = 5, sourceArrival = 6, travelTime = "", backwardTravelTime = 1 },
+  { trainrun = "EC-bruck-mur-wien-hbf", sourceDeparture = 2, targetArrival = 3, targetDeparture = 57, sourceArrival = 58, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "EC-hegyeshalom-wien-westbahnhof", sourceDeparture = 23, targetArrival = 24, targetDeparture = 35, sourceArrival = 36, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "EC-wien-westbahnhof-bratislava-hl-st", sourceDeparture = 23, targetArrival = 24, targetDeparture = 35, sourceArrival = 36, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "IC-bruck-mur-wien-hbf", sourceDeparture = 31, targetArrival = 32, targetDeparture = 28, sourceArrival = 29, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "IC-linz-donau-hbf-flughafen-wien", sourceDeparture = 58, targetArrival = 59, targetDeparture = 1, sourceArrival = 2, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "IC-wien-hbf-leoben-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 9, sourceArrival = 10, travelTime = "", backwardTravelTime = 1 },
+  { trainrun = "ICE-wien-hbf-linz-donau-hbf", sourceDeparture = 43, targetArrival = 44, targetDeparture = 17, sourceArrival = 18, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "R-wr-neustadt-hbf-wien-hbf", sourceDeparture = 33, targetArrival = 34, targetDeparture = "", sourceArrival = "", travelTime = 1, backwardTravelTime = "" },
+  { trainrun = "REX-breclav-wr-neustadt-hbf", sourceDeparture = 24, targetArrival = 25, targetDeparture = 3, sourceArrival = 4, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "REX-friedberg-in-stmk-wien-hbf", sourceDeparture = 48, targetArrival = 49, targetDeparture = "", sourceArrival = "", travelTime = 1, backwardTravelTime = "" },
+  { trainrun = "REX-mattersburg-wien-hbf", sourceDeparture = 18, targetArrival = 19, targetDeparture = "", sourceArrival = "", travelTime = 1, backwardTravelTime = "" },
+  { trainrun = "REX-modling-wolfsthal", sourceDeparture = 40, targetArrival = 41, targetDeparture = "", sourceArrival = "", travelTime = 1, backwardTravelTime = "" },
+  { trainrun = "REX-payerbach-reichenau-an-der-rax-breclav", sourceDeparture = 57, targetArrival = 58, targetDeparture = "", sourceArrival = "", travelTime = 1, backwardTravelTime = "" },
+  { trainrun = "REX-wien-hbf-wulkaprodersdorf", sourceDeparture = 31, targetArrival = 32, targetDeparture = 28, sourceArrival = 29, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "REX-wien-hbf-wulkaprodersdorf-via-wien-matzleinsdorfer-platz", sourceDeparture = 55, targetArrival = 56, targetDeparture = 3, sourceArrival = 4, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "REX-wolfsthal-modling", sourceDeparture = 10, targetArrival = 11, targetDeparture = 16, sourceArrival = 17, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "REX-wr-neustadt-hbf-wien-hbf", sourceDeparture = 45, targetArrival = 46, targetDeparture = 54, sourceArrival = 55, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "REX-wulkaprodersdorf-wien-hbf", sourceDeparture = 3, targetArrival = 4, targetDeparture = "", sourceArrival = "", travelTime = 1, backwardTravelTime = "" },
+  { trainrun = "RJ-bruck-mur-wien-hbf", sourceDeparture = 31, targetArrival = 32, targetDeparture = "", sourceArrival = "", travelTime = 1, backwardTravelTime = "" },
+  { trainrun = "RJ-flughafen-wien-bruck-mur", sourceDeparture = 31, targetArrival = 32, targetDeparture = 28, sourceArrival = 29, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "RJX-bruck-mur-breclav", sourceDeparture = 2, targetArrival = 3, targetDeparture = 57, sourceArrival = 58, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "RJX-flughafen-wien-linz-donau-hbf", sourceDeparture = 27, targetArrival = 28, targetDeparture = 32, sourceArrival = 33, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "RJX-hegyeshalom-linz-donau-hbf", sourceDeparture = 23, targetArrival = 24, targetDeparture = 32, sourceArrival = 33, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "RJX-linz-donau-hbf-wien-hbf", sourceDeparture = 27, targetArrival = 28, targetDeparture = "", sourceArrival = "", travelTime = 1, backwardTravelTime = "" },
+  { trainrun = "S-bruck-leitha-ebreichsdorf", sourceDeparture = 14, targetArrival = 15, targetDeparture = 15, sourceArrival = 16, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "S-modling-fischamend", sourceDeparture = 40, targetArrival = 41, targetDeparture = 46, sourceArrival = 47, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "S-wien-aspern-nord-wr-neustadt-hbf", sourceDeparture = 5, targetArrival = 6, targetDeparture = 8, sourceArrival = 9, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 40, targetArrival = 41, targetDeparture = 19, sourceArrival = 20, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "WB-bruck-mur-wien-hbf-via-payerbach-reichenau-an-der-rax", sourceDeparture = 40, targetArrival = 41, targetDeparture = "", sourceArrival = "", travelTime = 1, backwardTravelTime = "" },
+  { trainrun = "WLB-baden-b-wien-josefsplatz-badner-bahn-wien-a-mayergasse-flurschutzstra-e", sourceDeparture = 14, targetArrival = 2, targetDeparture = 7, sourceArrival = 11, travelTime = 3, backwardTravelTime = 4 },
+  { trainrun = "WLB-wien-a-mayergasse-flurschutzstra-e-baden-b-wien-josefsplatz-badner-bahn", sourceDeparture = 6, targetArrival = 9, targetDeparture = 0, sourceArrival = 4, travelTime = 3, backwardTravelTime = 4 },
+  { trainrun = "WLB-wien-a-mayergasse-flurschutzstra-e-wien-oper-karntner-ring-lokalbahn", sourceDeparture = 5, targetArrival = 7, targetDeparture = 2, sourceArrival = 4, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "WLB-wien-oper-karntner-ring-lokalbahn-baden-b-wien-josefsplatz-badner-bahn", sourceDeparture = "", targetArrival = "", targetDeparture = 15, sourceArrival = 15, travelTime = "", backwardTravelTime = 0 },
+  { trainrun = "WLB-wien-oper-karntner-ring-lokalbahn-wien-a-mayergasse-flurschutzstra-e", sourceDeparture = 13, targetArrival = 0, targetDeparture = 9, sourceArrival = 11, travelTime = 2, backwardTravelTime = 2 },
 ]
 
 [[edges]]
@@ -6171,6 +6765,16 @@ sections = [
 
 [[edges]]
 source = "Pat:49:1015"
+target = "Pat:49:585"
+km = 3.3
+sections = [
+  { trainrun = "WLB-baden-b-wien-josefsplatz-badner-bahn-wien-a-mayergasse-flurschutzstra-e", sourceDeparture = 11, targetArrival = 6, targetDeparture = 7, sourceArrival = 14, travelTime = 10, backwardTravelTime = 7 },
+  { trainrun = "WLB-wien-a-mayergasse-flurschutzstra-e-baden-b-wien-josefsplatz-badner-bahn", sourceDeparture = 4, targetArrival = 13, targetDeparture = 14, sourceArrival = 6, travelTime = 9, backwardTravelTime = 7 },
+  { trainrun = "WLB-wien-oper-karntner-ring-lokalbahn-baden-b-wien-josefsplatz-badner-bahn", sourceDeparture = 15, targetArrival = 15, targetDeparture = "", sourceArrival = "", travelTime = 0, backwardTravelTime = "" },
+]
+
+[[edges]]
+source = "Pat:49:1015"
 target = "Pat:49:788"
 km = 6.1
 sections = [
@@ -6181,7 +6785,7 @@ sections = [
   { trainrun = "IC-wien-hbf-leoben-hbf", sourceDeparture = 12, targetArrival = 16, targetDeparture = "", sourceArrival = "", travelTime = 4, backwardTravelTime = "" },
   { trainrun = "R-wr-neustadt-hbf-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 24, sourceArrival = 32, travelTime = "", backwardTravelTime = 8 },
   { trainrun = "REX-breclav-wr-neustadt-hbf", sourceDeparture = 7, targetArrival = 13, targetDeparture = 16, sourceArrival = 22, travelTime = 6, backwardTravelTime = 6 },
-  { trainrun = "REX-friedberg-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 41, sourceArrival = 46, travelTime = "", backwardTravelTime = 5 },
+  { trainrun = "REX-friedberg-in-stmk-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 41, sourceArrival = 46, travelTime = "", backwardTravelTime = 5 },
   { trainrun = "REX-mattersburg-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 11, sourceArrival = 16, travelTime = "", backwardTravelTime = 5 },
   { trainrun = "REX-modling-wolfsthal", sourceDeparture = "", targetArrival = "", targetDeparture = 30, sourceArrival = 38, travelTime = "", backwardTravelTime = 8 },
   { trainrun = "REX-payerbach-reichenau-an-der-rax-breclav", sourceDeparture = "", targetArrival = "", targetDeparture = 50, sourceArrival = 56, travelTime = "", backwardTravelTime = 6 },
@@ -6192,8 +6796,58 @@ sections = [
   { trainrun = "RJX-bruck-mur-breclav", sourceDeparture = 0, targetArrival = 4, targetDeparture = 56, sourceArrival = 0, travelTime = 4, backwardTravelTime = 4 },
   { trainrun = "S-modling-fischamend", sourceDeparture = 49, targetArrival = 57, targetDeparture = 30, sourceArrival = 38, travelTime = 8, backwardTravelTime = 8 },
   { trainrun = "S-wien-aspern-nord-wr-neustadt-hbf", sourceDeparture = 9, targetArrival = 2, targetDeparture = 11, sourceArrival = 5, travelTime = 8, backwardTravelTime = 9 },
-  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 34, sourceArrival = 38, travelTime = "", backwardTravelTime = 4 },
-  { trainrun = "WB-wien-hbf-bruck-mur", sourceDeparture = 22, targetArrival = 26, targetDeparture = 34, sourceArrival = 38, travelTime = 4, backwardTravelTime = 4 },
+  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 22, targetArrival = 26, targetDeparture = 34, sourceArrival = 38, travelTime = 4, backwardTravelTime = 4 },
+  { trainrun = "WB-bruck-mur-wien-hbf-via-payerbach-reichenau-an-der-rax", sourceDeparture = "", targetArrival = "", targetDeparture = 34, sourceArrival = 38, travelTime = "", backwardTravelTime = 4 },
+]
+
+[[edges]]
+source = "Pat:49:1015"
+target = "Pat:49:849"
+km = 1.9
+sections = [
+  { trainrun = "WLB-wien-a-mayergasse-flurschutzstra-e-wien-oper-karntner-ring-lokalbahn", sourceDeparture = 4, targetArrival = 9, targetDeparture = 1, sourceArrival = 5, travelTime = 5, backwardTravelTime = 4 },
+  { trainrun = "WLB-wien-oper-karntner-ring-lokalbahn-wien-a-mayergasse-flurschutzstra-e", sourceDeparture = 11, targetArrival = 1, targetDeparture = 9, sourceArrival = 13, travelTime = 5, backwardTravelTime = 4 },
+]
+
+[[edges]]
+source = "Pat:49:103"
+target = "Pat:49:849"
+km = 1.7
+sections = [
+  { trainrun = "CJX-payerbach-reichenau-an-der-rax-wien-hbf", sourceDeparture = 29, targetArrival = 0, targetDeparture = 57, sourceArrival = 59, travelTime = 1, backwardTravelTime = 2 },
+  { trainrun = "CJX-wien-hbf-payerbach-reichenau-an-der-rax", sourceDeparture = "", targetArrival = "", targetDeparture = 27, sourceArrival = 29, travelTime = "", backwardTravelTime = 2 },
+  { trainrun = "D-wien-westbahnhof-hegyeshalom", sourceDeparture = 54, targetArrival = 56, targetDeparture = 32, sourceArrival = 35, travelTime = 2, backwardTravelTime = 3 },
+  { trainrun = "EC-breclav-wien-westbahnhof", sourceDeparture = "", targetArrival = "", targetDeparture = 2, sourceArrival = 5, travelTime = "", backwardTravelTime = 3 },
+  { trainrun = "EC-bruck-mur-wien-hbf", sourceDeparture = 3, targetArrival = 5, targetDeparture = 55, sourceArrival = 57, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "EC-hegyeshalom-wien-westbahnhof", sourceDeparture = 24, targetArrival = 26, targetDeparture = 32, sourceArrival = 35, travelTime = 2, backwardTravelTime = 3 },
+  { trainrun = "EC-wien-westbahnhof-bratislava-hl-st", sourceDeparture = 24, targetArrival = 26, targetDeparture = 32, sourceArrival = 35, travelTime = 2, backwardTravelTime = 3 },
+  { trainrun = "IC-bruck-mur-wien-hbf", sourceDeparture = 32, targetArrival = 34, targetDeparture = 26, sourceArrival = 28, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "IC-linz-donau-hbf-flughafen-wien", sourceDeparture = 59, targetArrival = 1, targetDeparture = 59, sourceArrival = 1, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "IC-wien-hbf-leoben-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 7, sourceArrival = 9, travelTime = "", backwardTravelTime = 2 },
+  { trainrun = "ICE-wien-hbf-linz-donau-hbf", sourceDeparture = 44, targetArrival = 46, targetDeparture = 15, sourceArrival = 17, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "R-wr-neustadt-hbf-wien-hbf", sourceDeparture = 34, targetArrival = 35, targetDeparture = "", sourceArrival = "", travelTime = 1, backwardTravelTime = "" },
+  { trainrun = "REX-breclav-wr-neustadt-hbf", sourceDeparture = 25, targetArrival = 26, targetDeparture = 1, sourceArrival = 3, travelTime = 1, backwardTravelTime = 2 },
+  { trainrun = "REX-friedberg-in-stmk-wien-hbf", sourceDeparture = 49, targetArrival = 51, targetDeparture = "", sourceArrival = "", travelTime = 2, backwardTravelTime = "" },
+  { trainrun = "REX-mattersburg-wien-hbf", sourceDeparture = 19, targetArrival = 21, targetDeparture = "", sourceArrival = "", travelTime = 2, backwardTravelTime = "" },
+  { trainrun = "REX-modling-wolfsthal", sourceDeparture = 41, targetArrival = 43, targetDeparture = "", sourceArrival = "", travelTime = 2, backwardTravelTime = "" },
+  { trainrun = "REX-payerbach-reichenau-an-der-rax-breclav", sourceDeparture = 58, targetArrival = 59, targetDeparture = "", sourceArrival = "", travelTime = 1, backwardTravelTime = "" },
+  { trainrun = "REX-wien-hbf-wulkaprodersdorf", sourceDeparture = 32, targetArrival = 35, targetDeparture = 25, sourceArrival = 28, travelTime = 3, backwardTravelTime = 3 },
+  { trainrun = "REX-wien-hbf-wulkaprodersdorf-via-wien-matzleinsdorfer-platz", sourceDeparture = 56, targetArrival = 58, targetDeparture = 1, sourceArrival = 3, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "REX-wolfsthal-modling", sourceDeparture = 11, targetArrival = 13, targetDeparture = 14, sourceArrival = 16, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "REX-wr-neustadt-hbf-wien-hbf", sourceDeparture = 46, targetArrival = 48, targetDeparture = 52, sourceArrival = 54, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "REX-wulkaprodersdorf-wien-hbf", sourceDeparture = 4, targetArrival = 7, targetDeparture = "", sourceArrival = "", travelTime = 3, backwardTravelTime = "" },
+  { trainrun = "RJ-bruck-mur-wien-hbf", sourceDeparture = 32, targetArrival = 34, targetDeparture = "", sourceArrival = "", travelTime = 2, backwardTravelTime = "" },
+  { trainrun = "RJ-flughafen-wien-bruck-mur", sourceDeparture = 32, targetArrival = 34, targetDeparture = 26, sourceArrival = 28, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "RJX-bruck-mur-breclav", sourceDeparture = 3, targetArrival = 5, targetDeparture = 55, sourceArrival = 57, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "RJX-flughafen-wien-linz-donau-hbf", sourceDeparture = 28, targetArrival = 30, targetDeparture = 30, sourceArrival = 32, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "RJX-hegyeshalom-linz-donau-hbf", sourceDeparture = 24, targetArrival = 26, targetDeparture = 30, sourceArrival = 32, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "RJX-linz-donau-hbf-wien-hbf", sourceDeparture = 28, targetArrival = 30, targetDeparture = "", sourceArrival = "", travelTime = 2, backwardTravelTime = "" },
+  { trainrun = "S-bruck-leitha-ebreichsdorf", sourceDeparture = 15, targetArrival = 17, targetDeparture = 13, sourceArrival = 15, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "S-modling-fischamend", sourceDeparture = 41, targetArrival = 43, targetDeparture = 44, sourceArrival = 46, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "S-wien-aspern-nord-wr-neustadt-hbf", sourceDeparture = 6, targetArrival = 8, targetDeparture = 5, sourceArrival = 8, travelTime = 2, backwardTravelTime = 3 },
+  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 41, targetArrival = 43, targetDeparture = 17, sourceArrival = 19, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "WB-bruck-mur-wien-hbf-via-payerbach-reichenau-an-der-rax", sourceDeparture = 41, targetArrival = 43, targetDeparture = "", sourceArrival = "", travelTime = 2, backwardTravelTime = "" },
+  { trainrun = "WLB-wien-oper-karntner-ring-lokalbahn-baden-b-wien-josefsplatz-badner-bahn", sourceDeparture = "", targetArrival = "", targetDeparture = 14, sourceArrival = 15, travelTime = "", backwardTravelTime = 1 },
 ]
 
 [[edges]]
@@ -6213,6 +6867,26 @@ sections = [
   { trainrun = "S-wien-praterstern-marchegg", sourceDeparture = 20, targetArrival = 24, targetDeparture = 3, sourceArrival = 7, travelTime = 4, backwardTravelTime = 4 },
   { trainrun = "S-wien-praterstern-stockerau", sourceDeparture = 20, targetArrival = 24, targetDeparture = 15, sourceArrival = 20, travelTime = 4, backwardTravelTime = 5 },
   { trainrun = "S-wien-praterstern-wolkersdorf-im-weinviertel", sourceDeparture = 14, targetArrival = 18, targetDeparture = 39, sourceArrival = 44, travelTime = 4, backwardTravelTime = 5 },
+]
+
+[[edges]]
+source = "Pat:49:1094"
+target = "Pat:49:849"
+km = 2.4
+sections = [
+  { trainrun = "WLB-wien-a-mayergasse-flurschutzstra-e-wien-oper-karntner-ring-lokalbahn", sourceDeparture = 7, targetArrival = 1, targetDeparture = 9, sourceArrival = 4, travelTime = 9, backwardTravelTime = 10 },
+  { trainrun = "WLB-wien-oper-karntner-ring-lokalbahn-baden-b-wien-josefsplatz-badner-bahn", sourceDeparture = 14, targetArrival = 14, targetDeparture = "", sourceArrival = "", travelTime = 0, backwardTravelTime = "" },
+  { trainrun = "WLB-wien-oper-karntner-ring-lokalbahn-wien-a-mayergasse-flurschutzstra-e", sourceDeparture = 0, targetArrival = 9, targetDeparture = 1, sourceArrival = 11, travelTime = 9, backwardTravelTime = 10 },
+]
+
+[[edges]]
+source = "Pat:49:1094"
+target = "Pat:49:975"
+km = 0.5
+sections = [
+  { trainrun = "WLB-wien-a-mayergasse-flurschutzstra-e-wien-oper-karntner-ring-lokalbahn", sourceDeparture = 4, targetArrival = 7, targetDeparture = 5, sourceArrival = 7, travelTime = 3, backwardTravelTime = 2 },
+  { trainrun = "WLB-wien-oper-karntner-ring-lokalbahn-baden-b-wien-josefsplatz-badner-bahn", sourceDeparture = "", targetArrival = "", targetDeparture = 14, sourceArrival = 14, travelTime = "", backwardTravelTime = 0 },
+  { trainrun = "WLB-wien-oper-karntner-ring-lokalbahn-wien-a-mayergasse-flurschutzstra-e", sourceDeparture = 11, targetArrival = 14, targetDeparture = 13, sourceArrival = 0, travelTime = 3, backwardTravelTime = 2 },
 ]
 
 [[edges]]
@@ -6260,6 +6934,46 @@ sections = [
   { trainrun = "REX-modling-wolfsthal", sourceDeparture = 45, targetArrival = 5, targetDeparture = "", sourceArrival = "", travelTime = 20, backwardTravelTime = "" },
   { trainrun = "REX-wolfsthal-modling", sourceDeparture = 15, targetArrival = 35, targetDeparture = 56, sourceArrival = 12, travelTime = 20, backwardTravelTime = 16 },
   { trainrun = "S-modling-fischamend", sourceDeparture = 45, targetArrival = 5, targetDeparture = 26, sourceArrival = 42, travelTime = 20, backwardTravelTime = 16 },
+]
+
+[[edges]]
+source = "Pat:49:1349"
+target = "Pat:49:849"
+km = 1.7
+sections = [
+  { trainrun = "CJX-payerbach-reichenau-an-der-rax-wien-hbf", sourceDeparture = 55, targetArrival = 57, targetDeparture = 1, sourceArrival = 3, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "CJX-wien-hbf-payerbach-reichenau-an-der-rax", sourceDeparture = 25, targetArrival = 27, targetDeparture = "", sourceArrival = "", travelTime = 2, backwardTravelTime = "" },
+  { trainrun = "D-wien-westbahnhof-hegyeshalom", sourceDeparture = 30, targetArrival = 32, targetDeparture = 56, sourceArrival = 58, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "EC-breclav-wien-westbahnhof", sourceDeparture = 0, targetArrival = 2, targetDeparture = "", sourceArrival = "", travelTime = 2, backwardTravelTime = "" },
+  { trainrun = "EC-bruck-mur-wien-hbf", sourceDeparture = 53, targetArrival = 55, targetDeparture = 5, sourceArrival = 7, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "EC-hegyeshalom-wien-westbahnhof", sourceDeparture = 30, targetArrival = 32, targetDeparture = 26, sourceArrival = 28, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "EC-wien-westbahnhof-bratislava-hl-st", sourceDeparture = 30, targetArrival = 32, targetDeparture = 26, sourceArrival = 28, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "IC-bruck-mur-wien-hbf", sourceDeparture = 24, targetArrival = 26, targetDeparture = 34, sourceArrival = 36, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "IC-linz-donau-hbf-flughafen-wien", sourceDeparture = 57, targetArrival = 59, targetDeparture = 1, sourceArrival = 3, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "IC-wien-hbf-leoben-hbf", sourceDeparture = 5, targetArrival = 7, targetDeparture = "", sourceArrival = "", travelTime = 2, backwardTravelTime = "" },
+  { trainrun = "ICE-wien-hbf-linz-donau-hbf", sourceDeparture = 13, targetArrival = 15, targetDeparture = 46, sourceArrival = 48, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "R-wr-neustadt-hbf-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 37, sourceArrival = 39, travelTime = "", backwardTravelTime = 2 },
+  { trainrun = "REX-breclav-wr-neustadt-hbf", sourceDeparture = 29, targetArrival = 1, targetDeparture = 27, sourceArrival = 0, travelTime = 2, backwardTravelTime = 3 },
+  { trainrun = "REX-friedberg-in-stmk-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 51, sourceArrival = 53, travelTime = "", backwardTravelTime = 2 },
+  { trainrun = "REX-mattersburg-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 21, sourceArrival = 23, travelTime = "", backwardTravelTime = 2 },
+  { trainrun = "REX-modling-wolfsthal", sourceDeparture = "", targetArrival = "", targetDeparture = 43, sourceArrival = 45, travelTime = "", backwardTravelTime = 2 },
+  { trainrun = "REX-payerbach-reichenau-an-der-rax-breclav", sourceDeparture = "", targetArrival = "", targetDeparture = 0, sourceArrival = 2, travelTime = "", backwardTravelTime = 2 },
+  { trainrun = "REX-wien-hbf-wulkaprodersdorf", sourceDeparture = 23, targetArrival = 25, targetDeparture = 35, sourceArrival = 37, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "REX-wien-hbf-wulkaprodersdorf-via-wien-matzleinsdorfer-platz", sourceDeparture = 59, targetArrival = 1, targetDeparture = 58, sourceArrival = 0, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "REX-wolfsthal-modling", sourceDeparture = 12, targetArrival = 14, targetDeparture = 13, sourceArrival = 15, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "REX-wr-neustadt-hbf-wien-hbf", sourceDeparture = 50, targetArrival = 52, targetDeparture = 48, sourceArrival = 50, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "REX-wulkaprodersdorf-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 7, sourceArrival = 9, travelTime = "", backwardTravelTime = 2 },
+  { trainrun = "RJ-bruck-mur-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 34, sourceArrival = 36, travelTime = "", backwardTravelTime = 2 },
+  { trainrun = "RJ-flughafen-wien-bruck-mur", sourceDeparture = 24, targetArrival = 26, targetDeparture = 34, sourceArrival = 36, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "RJX-bruck-mur-breclav", sourceDeparture = 53, targetArrival = 55, targetDeparture = 5, sourceArrival = 7, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "RJX-flughafen-wien-linz-donau-hbf", sourceDeparture = 28, targetArrival = 30, targetDeparture = 30, sourceArrival = 32, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "RJX-hegyeshalom-linz-donau-hbf", sourceDeparture = 28, targetArrival = 30, targetDeparture = 26, sourceArrival = 28, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "RJX-linz-donau-hbf-wien-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 30, sourceArrival = 32, travelTime = "", backwardTravelTime = 2 },
+  { trainrun = "S-bruck-leitha-ebreichsdorf", sourceDeparture = 11, targetArrival = 13, targetDeparture = 17, sourceArrival = 19, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "S-modling-fischamend", sourceDeparture = 42, targetArrival = 44, targetDeparture = 43, sourceArrival = 45, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "S-wien-aspern-nord-wr-neustadt-hbf", sourceDeparture = 3, targetArrival = 5, targetDeparture = 9, sourceArrival = 11, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "WB-bruck-mur-wien-hbf", sourceDeparture = 15, targetArrival = 17, targetDeparture = 43, sourceArrival = 45, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "WB-bruck-mur-wien-hbf-via-payerbach-reichenau-an-der-rax", sourceDeparture = "", targetArrival = "", targetDeparture = 43, sourceArrival = 45, travelTime = "", backwardTravelTime = 2 },
 ]
 
 [[edges]]

@@ -1,0 +1,36 @@
+id = "gleichenberg"
+name = "Feldbach – Bad Gleichenberg"
+day = "2027-03-09"
+begin = "2026-12-13"
+end = "2027-12-11"
+source = "Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at, modified by zugx 2027 (Datenlizenz Mobilitätsverbünde Österreich)"
+stations = [
+  { id = "Pat:46:1923", name = "Feldbach", km = 0, major = true, hafasId = "8100175" },
+  { id = "Pat:46:331", name = "Feldbach Landesbahn", km = 1.6, major = false, hafasId = "8100793" },
+  { id = "Pat:46:393", name = "Oedt bei Feldbach Siedlung", km = 3.3, major = false, hafasId = "8101307" },
+  { id = "Pat:46:333", name = "Oedt bei Feldbach", km = 4.3, major = false, hafasId = "8101305" },
+  { id = "Pat:46:334", name = "Prädiberg", km = 7.3, major = false, hafasId = "8101380" },
+  { id = "Pat:46:335", name = "Fischa STB", km = 9.6, major = false, hafasId = "8100790" },
+  { id = "Pat:46:336", name = "Burgfried", km = 11, major = false, hafasId = "8100697" },
+  { id = "Pat:46:337", name = "Gnas STB", km = 12.3, major = false, hafasId = "8100856" },
+  { id = "Pat:46:338", name = "Katzendorf", km = 14.5, major = false, hafasId = "8101105" },
+  { id = "Pat:46:339", name = "Maierdorf STB", km = 15.1, major = false, hafasId = "8101199" },
+  { id = "Pat:46:340", name = "Hofstätten", km = 17.3, major = false, hafasId = "8100979" },
+  { id = "Pat:46:341", name = "Trautmannsdorf", km = 19.6, major = false, hafasId = "8101654" },
+  { id = "Pat:46:1939", name = "Bad Gleichenberg", km = 21.1, major = true, hafasId = "8100174" },
+]
+blocks = { up = [1.854, 11.993, 14.913, 20.789], down = [12.532, 15.316], known = [[1.6, 3.3], [3.3, 4.3], [4.3, 7.3], [7.3, 9.6], [9.6, 11], [11, 12.3], [12.3, 14.5], [14.5, 15.1], [15.1, 17.3], [17.3, 19.6], [19.6, 21.1]] }
+minRun = { R = [["", ""], [2.5, 2.5], [1.5, 1.5], [4.5, 5.5], [3.5, 3.5], [2.3, 2.1], [2.1, 2], [4.2, 3.3], [0.9, 0.9], [3.3, 4.2], [4.1, 3.5], [2.5, 2.6]] }
+format = 2
+texts = ["Feldbach", "Bad Gleichenberg"]
+calendars = ["gx48gAAAAAAAAAAAYOGDBgwYsHDFgwYMGDBgwYMGDBgwYMGDBgwYNGAAAAAAAA==", "Ax48gAAAAAAAAAAAYOGDBgwYsHDFgwYMGDBgwYMGDBgwYMGDBgwYNGAAAAAAAA==", "gw48gAAAAAAAAAAAYOGDBgwYsHDFgwYMGDBgwYMGDBgwYMGDBgwYNGAAAAAAAA=="]
+trains = [
+  ["R", "8603", 1, 0, 1, 0, "0,,558 1,3,0 1,3,0 1,2,0 1,5,0 1,3,0 1,3,0 1,3,0 1,4,0 1,2,0 1,3,0 1,5,0 1,3,"],
+  ["R", "8604", -1, 1, 0, 0, "12,,607 -1,2,0 -1,4,0 -1,5,0 -1,1,0 -1,4,0 -1,2,0 -1,2,0 -1,3,0 -1,7,0 -1,2,0 -1,3,0 -1,3,"],
+  ["R", "8605", 1, 0, 1, 1, "0,,738 1,3,0 1,3,0 1,2,0 1,5,0 1,3,0 1,3,0 1,3,0 1,4,0 1,2,0 1,3,0 1,5,0 1,3,"],
+  ["R", "8606", -1, 1, 0, 1, "12,,787 -1,2,0 -1,4,0 -1,5,0 -1,1,0 -1,4,0 -1,2,0 -1,2,0 -1,3,0 -1,7,0 -1,2,0 -1,3,0 -1,3,"],
+  ["R", "8607", 1, 0, 1, 0, "0,,918 1,3,0 1,3,0 1,2,0 1,5,0 1,3,0 1,3,0 1,3,0 1,4,0 1,2,0 1,3,0 1,5,0 1,3,"],
+  ["R", "8608", -1, 1, 0, 0, "12,,967 -1,2,0 -1,4,0 -1,5,0 -1,1,0 -1,4,0 -1,2,0 -1,2,0 -1,3,0 -1,7,0 -1,2,0 -1,3,0 -1,3,"],
+  ["R", "8609", 1, 0, 1, 2, "0,,1098 1,3,0 1,3,0 1,2,0 1,5,0 1,3,0 1,3,0 1,3,0 1,4,0 1,2,0 1,3,0 1,5,0 1,3,"],
+  ["R", "8610", -1, 1, 0, 2, "12,,1147 -1,2,0 -1,4,0 -1,5,0 -1,1,0 -1,4,0 -1,2,0 -1,2,0 -1,3,0 -1,7,0 -1,2,0 -1,3,0 -1,3,"],
+]

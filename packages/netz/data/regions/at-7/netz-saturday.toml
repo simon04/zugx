@@ -1,6 +1,6 @@
 day = "2027-03-13"
 source = "Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at, modified by zugx 2027 (Datenlizenz Mobilitätsverbünde Österreich); DELFI e.V. (opendata-oepnv.de) 2027 (CC BY 4.0)"
-categories = ["CJX", "D", "EC", "IC", "ICE", "IR", "REX", "RJ", "RJX", "S", "WB"]
+categories = ["CJX", "D", "EC", "IC", "ICE", "IR", "R", "REX", "RJ", "RJX", "S", "STB", "WB"]
 region = { code = "AT-7", name = "Tirol" }
 
 [[nodes]]
@@ -49,10 +49,10 @@ nodeTimes = { arr = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:47:2231"
-code = "Sch"
+code = "Snz"
 name = "Scharnitz"
-lat = 47.39218
-lon = 11.26695
+lat = 47.39219
+lon = 11.26692
 x = -152.6
 y = 23
 hafasId = "8100088"
@@ -97,11 +97,11 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:47:1206"
-code = "ImsP"
+code = "Im"
 name = "Imst-Pitztal"
-lat = 47.21884
-lon = 10.76295
-x = -190.4
+lat = 47.21897
+lon = 10.76228
+x = -190.5
 y = 42.1
 hafasId = "8100062"
 trainruns = 13
@@ -116,7 +116,7 @@ lon = 10.85928
 x = -183.2
 y = 40
 hafasId = "8100061"
-trainruns = 8
+trainruns = 11
 nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1], dep = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], minutes = [], type = "", share = 0.43 }
 
 [[nodes]]
@@ -128,7 +128,7 @@ lon = 11.079
 x = -166.7
 y = 33.1
 hafasId = "8100060"
-trainruns = 12
+trainruns = 15
 nodeTimes = { arr = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], dep = [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.25 }
 
 [[nodes]]
@@ -140,8 +140,8 @@ lon = 11.39189
 x = -143.2
 y = 38.1
 hafasId = "8100109"
-trainruns = 25
-nodeTimes = { arr = [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0], minutes = [], type = "", share = 0.27 }
+trainruns = 20
+nodeTimes = { arr = [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0], dep = [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 2, 1, 0, 0, 0], minutes = [], type = "", share = 0.33 }
 
 [[nodes]]
 id = "Pat:47:1187"
@@ -153,7 +153,7 @@ x = -142.6
 y = 37.2
 hafasId = "8100108"
 trainruns = 39
-nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0], dep = [0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1], minutes = [], type = "", share = 0.41 }
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0], dep = [0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1], minutes = [], type = "", share = 0.48 }
 
 [[nodes]]
 id = "Pat:47:1184"
@@ -188,8 +188,8 @@ lon = 11.77791
 x = -114.3
 y = 23.4
 hafasId = "8100102"
-trainruns = 20
-nodeTimes = { arr = [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1], dep = [2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1], minutes = [15, 45], type = "quarter", share = 0.5 }
+trainruns = 22
+nodeTimes = { arr = [1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1], dep = [2, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1], minutes = [15, 45], type = "quarter", share = 0.5 }
 
 [[nodes]]
 id = "Pat:47:1170"
@@ -205,12 +205,12 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:47:2184"
-code = "Kuf"
+code = "K"
 name = "Kufstein"
-lat = 47.58156
-lon = 12.16556
-x = -85.2
-y = 2
+lat = 47.58302
+lon = 12.16567
+x = -85.1
+y = 1.9
 hafasId = "8100001"
 trainruns = 17
 nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.4 }
@@ -286,6 +286,30 @@ hafasId = "8100044"
 trainruns = 8
 nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], minutes = [], type = "", share = 0.33 }
 
+[[nodes]]
+id = "Pat:47:65344"
+code = "Ful"
+name = "Fulpmes"
+lat = 47.1557
+lon = 11.35249
+x = -146.2
+y = 49.1
+hafasId = "793098"
+trainruns = 2
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [0, 30], type = "full", share = 0.5 }
+
+[[nodes]]
+id = "Pat:47:2217"
+code = "May"
+name = "Mayrhofen"
+lat = 47.16952
+lon = 11.86266
+x = -107.9
+y = 47.6
+hafasId = "8100541"
+trainruns = 2
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [0, 30], type = "full", share = 0.5 }
+
 [[trainruns]]
 id = "CJX-kufstein-innsbruck-hbf"
 category = "CJX"
@@ -342,13 +366,14 @@ last = "18:27"
 stops = [
   { node = "Pat:47:1212", arr = "", dep = 27 },
   { node = "Pat:47:1206", arr = 38, dep = 40 },
-  { node = "Pat:47:1189", arr = 11, dep = 11, nonStop = true },
+  { node = "Pat:47:1204", arr = 45, dep = 45, nonStop = true },
+  { node = "Pat:47:1198", arr = 56, dep = 56, nonStop = true },
   { node = "Pat:47:1187", arr = 12, dep = 14 },
   { node = "Pat:47:61321", arr = 31, dep = 32 },
   { node = "Pat:47:1170", arr = 44, dep = 46 },
   { node = "Pat:47:2184", arr = 54, dep = "" },
 ]
-travel = [11, 31, 1, 17, 12, 8]
+travel = [11, 5, 11, 16, 17, 12, 8]
 
 [trainruns.back]
 to = "Bregenz"
@@ -362,11 +387,12 @@ stops = [
   { node = "Pat:47:1170", arr = 12, dep = 14 },
   { node = "Pat:47:61321", arr = 26, dep = 27 },
   { node = "Pat:47:1187", arr = 44, dep = 46 },
-  { node = "Pat:47:1189", arr = 47, dep = 47, nonStop = true },
+  { node = "Pat:47:1198", arr = 1, dep = 1, nonStop = true },
+  { node = "Pat:47:1204", arr = 12, dep = 12, nonStop = true },
   { node = "Pat:47:1206", arr = 17, dep = 19 },
   { node = "Pat:47:1212", arr = 31, dep = "" },
 ]
-travel = [8, 12, 17, 1, 30, 12]
+travel = [8, 12, 17, 15, 11, 5, 12]
 
 [[trainruns]]
 id = "EC-munchen-hbf-schwarzach-st-veit"
@@ -412,13 +438,32 @@ travel = [45, 33, 32, 19, 63]
 halts = [1, 2, 1, 0, 2]
 
 [[trainruns]]
-id = "IC-kufstein-landeck-zams"
+id = "IC-landeck-zams-kufstein"
 category = "IC"
-name = "Kufstein – Landeck-Zams"
+name = "Landeck-Zams – Kufstein"
 frequency = ""
 symmetry = -1
 
 [trainruns.fwd]
+to = "Kufstein"
+frequency = ""
+trips = 4
+numbers = "IC 15661, 15665, 15863, 15867"
+first = "08:27"
+last = "20:27"
+stops = [
+  { node = "Pat:47:1212", arr = "", dep = 27 },
+  { node = "Pat:47:1206", arr = 38, dep = 40 },
+  { node = "Pat:47:1204", arr = 45, dep = 45, nonStop = true },
+  { node = "Pat:47:1198", arr = 56, dep = 56, nonStop = true },
+  { node = "Pat:47:1187", arr = 12, dep = 14 },
+  { node = "Pat:47:61321", arr = 30, dep = 32 },
+  { node = "Pat:47:1170", arr = 44, dep = 46 },
+  { node = "Pat:47:2184", arr = 54, dep = "" },
+]
+travel = [11, 5, 11, 16, 16, 12, 8]
+
+[trainruns.back]
 to = "Bregenz"
 frequency = ""
 trips = 3
@@ -430,29 +475,12 @@ stops = [
   { node = "Pat:47:1170", arr = 12, dep = 14 },
   { node = "Pat:47:61321", arr = 26, dep = 28 },
   { node = "Pat:47:1187", arr = 44, dep = 46 },
-  { node = "Pat:47:1189", arr = 47, dep = 47, nonStop = true },
+  { node = "Pat:47:1198", arr = 1, dep = 1, nonStop = true },
+  { node = "Pat:47:1204", arr = 12, dep = 12, nonStop = true },
   { node = "Pat:47:1206", arr = 17, dep = 19 },
   { node = "Pat:47:1212", arr = 31, dep = "" },
 ]
-travel = [8, 12, 16, 1, 30, 12]
-
-[trainruns.back]
-to = "Kufstein"
-frequency = ""
-trips = 3
-numbers = "IC 15661, 15863, 15867"
-first = "08:27"
-last = "16:27"
-stops = [
-  { node = "Pat:47:1212", arr = "", dep = 27 },
-  { node = "Pat:47:1206", arr = 38, dep = 40 },
-  { node = "Pat:47:1189", arr = 11, dep = 11, nonStop = true },
-  { node = "Pat:47:1187", arr = 12, dep = 14 },
-  { node = "Pat:47:61321", arr = 30, dep = 32 },
-  { node = "Pat:47:1170", arr = 44, dep = 46 },
-  { node = "Pat:47:2184", arr = 54, dep = "" },
-]
-travel = [11, 31, 1, 16, 12, 8]
+travel = [8, 12, 16, 15, 11, 5, 12]
 
 [[trainruns]]
 id = "IR-schwarzach-st-veit-innsbruck-hbf"
@@ -537,6 +565,41 @@ stops = [
 ]
 travel = [61, 58, 21, 35]
 halts = [7, 6, 2, 5]
+
+[[trainruns]]
+id = "R-jenbach-mayrhofen"
+category = "R"
+name = "Jenbach – Mayrhofen"
+frequency = 30
+symmetry = -6.5
+
+[trainruns.fwd]
+to = "Mayrhofen"
+frequency = 30
+trips = 27
+numbers = "R 119–171"
+first = "08:09"
+last = "19:09"
+stops = [
+  { node = "Pat:47:61321", arr = "", dep = 9 },
+  { node = "Pat:47:2217", arr = 29, dep = "" },
+]
+travel = [50]
+halts = [16]
+
+[trainruns.back]
+to = "Jenbach"
+frequency = 30
+trips = 27
+numbers = "R 118–170"
+first = "05:44"
+last = "19:47"
+stops = [
+  { node = "Pat:47:2217", arr = "", dep = 17 },
+  { node = "Pat:47:61321", arr = 8, dep = "" },
+]
+travel = [51]
+halts = [16]
 
 [[trainruns]]
 id = "REX-hochfilzen-worgl-hbf"
@@ -728,11 +791,12 @@ stops = [
   { node = "Pat:47:1170", arr = 12, dep = 14 },
   { node = "Pat:47:61321", arr = 26, dep = 28 },
   { node = "Pat:47:1187", arr = 44, dep = 46 },
-  { node = "Pat:47:1189", arr = 47, dep = 47, nonStop = true },
+  { node = "Pat:47:1198", arr = 1, dep = 1, nonStop = true },
+  { node = "Pat:47:1204", arr = 12, dep = 12, nonStop = true },
   { node = "Pat:47:1206", arr = 17, dep = 19 },
   { node = "Pat:47:1212", arr = 31, dep = "" },
 ]
-travel = [8, 12, 16, 1, 30, 12]
+travel = [8, 12, 16, 15, 11, 5, 12]
 
 [[trainruns]]
 id = "RJX-salzburg-hbf-st-anton-am-arlberg"
@@ -1023,13 +1087,13 @@ first = "00:08"
 last = "03:08"
 stops = [
   { node = "Pat:47:1189", arr = "", dep = 8 },
-  { node = "Pat:47:1187", arr = 9, dep = 9, nonStop = true },
+  { node = "Pat:47:1187", arr = 10, dep = 10, nonStop = true },
   { node = "Pat:47:1198", arr = 34, dep = 34 },
   { node = "Pat:47:1204", arr = 53, dep = 55 },
   { node = "Pat:47:1206", arr = 5, dep = 6 },
   { node = "Pat:47:1212", arr = 20, dep = "" },
 ]
-travel = [1, 25, 19, 10, 14]
+travel = [2, 24, 19, 10, 14]
 halts = [0, 7, 5, 1, 2]
 
 [trainruns.back]
@@ -1044,10 +1108,10 @@ stops = [
   { node = "Pat:47:1206", arr = 55, dep = 56 },
   { node = "Pat:47:1204", arr = 6, dep = 8 },
   { node = "Pat:47:1198", arr = 26, dep = 27 },
-  { node = "Pat:47:1187", arr = 50, dep = 50, nonStop = true },
+  { node = "Pat:47:1187", arr = 49, dep = 49, nonStop = true },
   { node = "Pat:47:1189", arr = 51, dep = "" },
 ]
-travel = [13, 10, 18, 23, 1]
+travel = [13, 10, 18, 22, 2]
 halts = [2, 1, 5, 0, 7]
 
 [[trainruns]]
@@ -1066,25 +1130,25 @@ first = "04:08"
 last = "21:07"
 stops = [
   { node = "Pat:47:1189", arr = "", dep = 7 },
-  { node = "Pat:47:1187", arr = 8, dep = 8, nonStop = true },
+  { node = "Pat:47:1187", arr = 9, dep = 9, nonStop = true },
   { node = "Pat:47:1198", arr = 32, dep = "" },
 ]
-travel = [1, 24]
+travel = [2, 23]
 halts = [0, 7]
 
 [trainruns.back]
 to = "Jenbach"
 frequency = 60
-trips = 15
-numbers = "S 5167–5193, 5200"
+trips = 14
+numbers = "S 5167–5193"
 first = "08:28"
 last = "21:28"
 stops = [
   { node = "Pat:47:1198", arr = "", dep = 28 },
-  { node = "Pat:47:1187", arr = 52, dep = 52, nonStop = true },
+  { node = "Pat:47:1187", arr = 51, dep = 51, nonStop = true },
   { node = "Pat:47:1189", arr = 53, dep = "" },
 ]
-travel = [24, 1]
+travel = [23, 2]
 halts = [0, 7]
 
 [[trainruns]]
@@ -1177,16 +1241,16 @@ symmetry = -0.5
 [trainruns.fwd]
 to = "Jenbach"
 frequency = 60
-trips = 28
-numbers = "S 5100–5106, 5111–5145, 5148, 5161–5165, 5195"
+trips = 29
+numbers = "S 5100–5106, 5111–5145, 5148, 5161–5165, 5195, …"
 first = "05:03"
 last = "22:03"
 stops = [
   { node = "Pat:47:1198", arr = "", dep = 3 },
-  { node = "Pat:47:1187", arr = 26, dep = 26, nonStop = true },
+  { node = "Pat:47:1187", arr = 25, dep = 25, nonStop = true },
   { node = "Pat:47:1189", arr = 27, dep = "" },
 ]
-travel = [23, 1]
+travel = [22, 2]
 halts = [0, 7]
 
 [trainruns.back]
@@ -1198,34 +1262,74 @@ first = "05:32"
 last = "21:32"
 stops = [
   { node = "Pat:47:1189", arr = "", dep = 32 },
-  { node = "Pat:47:1187", arr = 33, dep = 33, nonStop = true },
+  { node = "Pat:47:1187", arr = 34, dep = 34, nonStop = true },
   { node = "Pat:47:1198", arr = 57, dep = "" },
 ]
-travel = [1, 24]
+travel = [2, 23]
 halts = [0, 7]
 
 [[trainruns]]
-id = "WB-innsbruck-westbahnhof-kufstein"
+id = "STB-innsbruck-hbf-fulpmes"
+category = "STB"
+name = "Innsbruck Hbf – Fulpmes"
+frequency = 30
+symmetry = -4
+
+[trainruns.fwd]
+to = "Mutters Kreith"
+frequency = 30
+trips = 33
+numbers = "STB 647, 717, 747, 817, 847, …"
+first = "06:47"
+last = "23:18"
+stops = [
+  { node = "Pat:47:1187", arr = "", dep = 17 },
+  { node = "Pat:47:1189", arr = 26, dep = 26 },
+  { node = "Pat:47:65344", arr = 20, dep = "" },
+]
+travel = [9, 54]
+halts = [4, 19]
+
+[trainruns.back]
+to = "Innsbruck Hbf"
+frequency = 30
+trips = 33
+numbers = "STB 535, 623, 632, 720, 732, …"
+first = "05:35"
+last = "20:32"
+stops = [
+  { node = "Pat:47:65344", arr = "", dep = 2 },
+  { node = "Pat:47:1189", arr = 25, dep = 25 },
+  { node = "Pat:47:1187", arr = 8, dep = "" },
+]
+travel = [53, 13]
+halts = [19, 7]
+
+[[trainruns]]
+id = "WB-st-anton-am-arlberg-kufstein"
 category = "WB"
-name = "Innsbruck Westbahnhof – Kufstein"
+name = "St. Anton am Arlberg – Kufstein"
 frequency = ""
-symmetry = 0
+symmetry = -0.5
 
 [trainruns.fwd]
 to = "Kufstein"
 frequency = ""
 trips = 2
 numbers = "WB 735, 15973"
-first = "08:18"
-last = "18:18"
+first = "07:07"
+last = "17:08"
 stops = [
-  { node = "Pat:47:1189", arr = "", dep = 18 },
+  { node = "Pat:47:1222", arr = "", dep = 7 },
+  { node = "Pat:47:1212", arr = 30, dep = 31 },
+  { node = "Pat:47:1206", arr = 43, dep = 45 },
+  { node = "Pat:47:1189", arr = 17, dep = 18 },
   { node = "Pat:47:1187", arr = 21, dep = 26 },
   { node = "Pat:47:61321", arr = 41, dep = 42 },
   { node = "Pat:47:1170", arr = 59, dep = 1 },
   { node = "Pat:47:2184", arr = 9, dep = "" },
 ]
-travel = [3, 15, 17, 8]
+travel = [23, 12, 32, 3, 15, 17, 8]
 
 [trainruns.back]
 to = "Bregenz"
@@ -1239,52 +1343,12 @@ stops = [
   { node = "Pat:47:1170", arr = 59, dep = 1 },
   { node = "Pat:47:61321", arr = 16, dep = 17 },
   { node = "Pat:47:1187", arr = 34, dep = 39 },
-  { node = "Pat:47:1189", arr = 42, dep = "" },
-]
-travel = [8, 15, 17, 3]
-
-[[trainruns]]
-id = "WB-st-anton-am-arlberg-innsbruck-westbahnhof"
-category = "WB"
-name = "St. Anton am Arlberg – Innsbruck Westbahnhof"
-frequency = ""
-symmetry = -1
-
-[trainruns.fwd]
-to = "Kufstein"
-frequency = ""
-trips = 2
-numbers = "WB 735, 15973"
-first = "07:07"
-last = "17:08"
-stops = [
-  { node = "Pat:47:1222", arr = "", dep = 7 },
-  { node = "Pat:47:1212", arr = 30, dep = 31 },
-  { node = "Pat:47:1206", arr = 43, dep = 45 },
-  { node = "Pat:47:1204", arr = 50, dep = 50, nonStop = true },
-  { node = "Pat:47:1198", arr = 1, dep = 1, nonStop = true },
-  { node = "Pat:47:1187", arr = 16, dep = 16, nonStop = true },
-  { node = "Pat:47:1189", arr = 17, dep = "" },
-]
-travel = [23, 12, 5, 11, 15, 1]
-
-[trainruns.back]
-to = "Bregenz"
-frequency = ""
-trips = 2
-numbers = "WB 734, 15976"
-first = "11:43"
-last = "20:43"
-stops = [
-  { node = "Pat:47:1189", arr = "", dep = 43 },
-  { node = "Pat:47:1187", arr = 44, dep = 44, nonStop = true },
-  { node = "Pat:47:1198", arr = 58, dep = 58, nonStop = true },
-  { node = "Pat:47:1204", arr = 8, dep = 8, nonStop = true },
+  { node = "Pat:47:1189", arr = 42, dep = 43 },
   { node = "Pat:47:1206", arr = 13, dep = 14 },
   { node = "Pat:47:1212", arr = 26, dep = 27 },
   { node = "Pat:47:1222", arr = 48, dep = "" },
 ]
-travel = [1, 14, 10, 5, 12, 21]
+travel = [8, 15, 17, 3, 30, 12, 21]
 
 [[edges]]
 source = "Pat:45:50002"
@@ -1353,12 +1417,12 @@ sections = [
   { trainrun = "CJX-kufstein-innsbruck-hbf", sourceDeparture = 16, targetArrival = 26, targetDeparture = 33, sourceArrival = 42, travelTime = 10, backwardTravelTime = 9 },
   { trainrun = "D-landeck-zams-kufstein", sourceDeparture = 46, targetArrival = 54, targetDeparture = 4, sourceArrival = 12, travelTime = 8, backwardTravelTime = 8 },
   { trainrun = "EC-munchen-hbf-schwarzach-st-veit", sourceDeparture = 10, targetArrival = 29, targetDeparture = 26, sourceArrival = 35, travelTime = 19, backwardTravelTime = 9 },
-  { trainrun = "IC-kufstein-landeck-zams", sourceDeparture = 46, targetArrival = 54, targetDeparture = 4, sourceArrival = 12, travelTime = 8, backwardTravelTime = 8 },
+  { trainrun = "IC-landeck-zams-kufstein", sourceDeparture = 46, targetArrival = 54, targetDeparture = 4, sourceArrival = 12, travelTime = 8, backwardTravelTime = 8 },
   { trainrun = "REX-kufstein-innsbruck-hbf", sourceDeparture = 6, targetArrival = 18, targetDeparture = 12, sourceArrival = 22, travelTime = 12, backwardTravelTime = 10 },
   { trainrun = "RJ-brennero-brenner-munchen-hbf", sourceDeparture = 16, targetArrival = 24, targetDeparture = 36, sourceArrival = 44, travelTime = 8, backwardTravelTime = 8 },
   { trainrun = "RJ-kufstein-landeck-zams", sourceDeparture = "", targetArrival = "", targetDeparture = 4, sourceArrival = 12, travelTime = "", backwardTravelTime = 8 },
   { trainrun = "S-innsbruck-hbf-kufstein", sourceDeparture = 2, targetArrival = 13, targetDeparture = 47, sourceArrival = 58, travelTime = 11, backwardTravelTime = 11 },
-  { trainrun = "WB-innsbruck-westbahnhof-kufstein", sourceDeparture = 1, targetArrival = 9, targetDeparture = 51, sourceArrival = 59, travelTime = 8, backwardTravelTime = 8 },
+  { trainrun = "WB-st-anton-am-arlberg-kufstein", sourceDeparture = 1, targetArrival = 9, targetDeparture = 51, sourceArrival = 59, travelTime = 8, backwardTravelTime = 8 },
 ]
 
 [[edges]]
@@ -1368,13 +1432,13 @@ km = 24.9
 sections = [
   { trainrun = "CJX-kufstein-innsbruck-hbf", sourceDeparture = 45, targetArrival = 58, targetDeparture = 0, sourceArrival = 12, travelTime = 13, backwardTravelTime = 12 },
   { trainrun = "D-landeck-zams-kufstein", sourceDeparture = 14, targetArrival = 26, targetDeparture = 32, sourceArrival = 44, travelTime = 12, backwardTravelTime = 12 },
-  { trainrun = "IC-kufstein-landeck-zams", sourceDeparture = 14, targetArrival = 26, targetDeparture = 32, sourceArrival = 44, travelTime = 12, backwardTravelTime = 12 },
+  { trainrun = "IC-landeck-zams-kufstein", sourceDeparture = 14, targetArrival = 26, targetDeparture = 32, sourceArrival = 44, travelTime = 12, backwardTravelTime = 12 },
   { trainrun = "IR-schwarzach-st-veit-innsbruck-hbf", sourceDeparture = 10, targetArrival = 23, targetDeparture = 36, sourceArrival = 49, travelTime = 13, backwardTravelTime = 13 },
   { trainrun = "REX-kufstein-innsbruck-hbf", sourceDeparture = 23, targetArrival = 13, targetDeparture = 15, sourceArrival = 5, travelTime = 20, backwardTravelTime = 20 },
   { trainrun = "RJ-brennero-brenner-munchen-hbf", sourceDeparture = 46, targetArrival = 58, targetDeparture = 2, sourceArrival = 14, travelTime = 12, backwardTravelTime = 12 },
   { trainrun = "RJ-kufstein-landeck-zams", sourceDeparture = 14, targetArrival = 26, targetDeparture = "", sourceArrival = "", travelTime = 12, backwardTravelTime = "" },
   { trainrun = "S-innsbruck-hbf-kufstein", sourceDeparture = 59, targetArrival = 19, targetDeparture = 39, sourceArrival = 1, travelTime = 20, backwardTravelTime = 22 },
-  { trainrun = "WB-innsbruck-westbahnhof-kufstein", sourceDeparture = 1, targetArrival = 16, targetDeparture = 42, sourceArrival = 59, travelTime = 15, backwardTravelTime = 17 },
+  { trainrun = "WB-st-anton-am-arlberg-kufstein", sourceDeparture = 1, targetArrival = 16, targetDeparture = 42, sourceArrival = 59, travelTime = 15, backwardTravelTime = 17 },
 ]
 
 [[edges]]
@@ -1419,22 +1483,19 @@ sections = [
 [[edges]]
 source = "Pat:47:1187"
 target = "Pat:47:1189"
-km = 1.3
+km = 2.2
 sections = [
-  { trainrun = "D-landeck-zams-kufstein", sourceDeparture = 46, targetArrival = 47, targetDeparture = 11, sourceArrival = 12, travelTime = 1, backwardTravelTime = 1 },
-  { trainrun = "IC-kufstein-landeck-zams", sourceDeparture = 46, targetArrival = 47, targetDeparture = 11, sourceArrival = 12, travelTime = 1, backwardTravelTime = 1 },
   { trainrun = "REX-innsbruck-westbahnhof-innsbruck-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 4, sourceArrival = 6, travelTime = "", backwardTravelTime = 2 },
   { trainrun = "REX-landeck-zams-innsbruck-westbahnhof", sourceDeparture = 4, targetArrival = 5, targetDeparture = 25, sourceArrival = 26, travelTime = 1, backwardTravelTime = 1 },
-  { trainrun = "RJ-kufstein-landeck-zams", sourceDeparture = 46, targetArrival = 47, targetDeparture = "", sourceArrival = "", travelTime = 1, backwardTravelTime = "" },
   { trainrun = "S-garmisch-partenkirchen-innsbruck-hbf", sourceDeparture = 8, targetArrival = 11, targetDeparture = 49, sourceArrival = 53, travelTime = 3, backwardTravelTime = 4 },
   { trainrun = "S-innsbruck-hbf-munchen-hbf", sourceDeparture = 38, targetArrival = 41, targetDeparture = 19, sourceArrival = 23, travelTime = 3, backwardTravelTime = 4 },
   { trainrun = "S-innsbruck-westbahnhof-jenbach", sourceDeparture = "", targetArrival = "", targetDeparture = 54, sourceArrival = 57, travelTime = "", backwardTravelTime = 3 },
-  { trainrun = "S-innsbruck-westbahnhof-landeck-zams", sourceDeparture = 50, targetArrival = 51, targetDeparture = 8, sourceArrival = 9, travelTime = 1, backwardTravelTime = 1 },
-  { trainrun = "S-innsbruck-westbahnhof-telfs-pfaffenhofen", sourceDeparture = 52, targetArrival = 53, targetDeparture = 7, sourceArrival = 8, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "S-innsbruck-westbahnhof-landeck-zams", sourceDeparture = 49, targetArrival = 51, targetDeparture = 8, sourceArrival = 10, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "S-innsbruck-westbahnhof-telfs-pfaffenhofen", sourceDeparture = 51, targetArrival = 53, targetDeparture = 7, sourceArrival = 9, travelTime = 2, backwardTravelTime = 2 },
   { trainrun = "S-jenbach-innsbruck-westbahnhof", sourceDeparture = 29, targetArrival = 2, targetDeparture = 28, sourceArrival = 31, travelTime = 3, backwardTravelTime = 3 },
-  { trainrun = "S-telfs-pfaffenhofen-innsbruck-westbahnhof", sourceDeparture = 26, targetArrival = 27, targetDeparture = 32, sourceArrival = 33, travelTime = 1, backwardTravelTime = 1 },
-  { trainrun = "WB-innsbruck-westbahnhof-kufstein", sourceDeparture = 39, targetArrival = 42, targetDeparture = 18, sourceArrival = 21, travelTime = 3, backwardTravelTime = 3 },
-  { trainrun = "WB-st-anton-am-arlberg-innsbruck-westbahnhof", sourceDeparture = 16, targetArrival = 17, targetDeparture = 43, sourceArrival = 44, travelTime = 1, backwardTravelTime = 1 },
+  { trainrun = "S-telfs-pfaffenhofen-innsbruck-westbahnhof", sourceDeparture = 25, targetArrival = 27, targetDeparture = 32, sourceArrival = 34, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "STB-innsbruck-hbf-fulpmes", sourceDeparture = 17, targetArrival = 26, targetDeparture = 25, sourceArrival = 8, travelTime = 9, backwardTravelTime = 13 },
+  { trainrun = "WB-st-anton-am-arlberg-kufstein", sourceDeparture = 39, targetArrival = 42, targetDeparture = 18, sourceArrival = 21, travelTime = 3, backwardTravelTime = 3 },
 ]
 
 [[edges]]
@@ -1442,12 +1503,14 @@ source = "Pat:47:1187"
 target = "Pat:47:1198"
 km = 26.8
 sections = [
+  { trainrun = "D-landeck-zams-kufstein", sourceDeparture = 46, targetArrival = 1, targetDeparture = 56, sourceArrival = 12, travelTime = 15, backwardTravelTime = 16 },
+  { trainrun = "IC-landeck-zams-kufstein", sourceDeparture = 46, targetArrival = 1, targetDeparture = 56, sourceArrival = 12, travelTime = 15, backwardTravelTime = 16 },
   { trainrun = "REX-landeck-zams-innsbruck-westbahnhof", sourceDeparture = 26, targetArrival = 11, targetDeparture = 2, sourceArrival = 4, travelTime = 15, backwardTravelTime = 17 },
+  { trainrun = "RJ-kufstein-landeck-zams", sourceDeparture = 46, targetArrival = 1, targetDeparture = "", sourceArrival = "", travelTime = 15, backwardTravelTime = "" },
   { trainrun = "RJX-salzburg-hbf-st-anton-am-arlberg", sourceDeparture = 46, targetArrival = 0, targetDeparture = 58, sourceArrival = 12, travelTime = 14, backwardTravelTime = 14 },
-  { trainrun = "S-innsbruck-westbahnhof-landeck-zams", sourceDeparture = 9, targetArrival = 34, targetDeparture = 27, sourceArrival = 50, travelTime = 25, backwardTravelTime = 23 },
-  { trainrun = "S-innsbruck-westbahnhof-telfs-pfaffenhofen", sourceDeparture = 8, targetArrival = 32, targetDeparture = 28, sourceArrival = 52, travelTime = 24, backwardTravelTime = 24 },
-  { trainrun = "S-telfs-pfaffenhofen-innsbruck-westbahnhof", sourceDeparture = 33, targetArrival = 57, targetDeparture = 3, sourceArrival = 26, travelTime = 24, backwardTravelTime = 23 },
-  { trainrun = "WB-st-anton-am-arlberg-innsbruck-westbahnhof", sourceDeparture = 44, targetArrival = 58, targetDeparture = 1, sourceArrival = 16, travelTime = 14, backwardTravelTime = 15 },
+  { trainrun = "S-innsbruck-westbahnhof-landeck-zams", sourceDeparture = 10, targetArrival = 34, targetDeparture = 27, sourceArrival = 49, travelTime = 24, backwardTravelTime = 22 },
+  { trainrun = "S-innsbruck-westbahnhof-telfs-pfaffenhofen", sourceDeparture = 9, targetArrival = 32, targetDeparture = 28, sourceArrival = 51, travelTime = 23, backwardTravelTime = 23 },
+  { trainrun = "S-telfs-pfaffenhofen-innsbruck-westbahnhof", sourceDeparture = 34, targetArrival = 57, targetDeparture = 3, sourceArrival = 25, travelTime = 23, backwardTravelTime = 22 },
 ]
 
 [[edges]]
@@ -1466,21 +1529,19 @@ km = 34.1
 sections = [
   { trainrun = "CJX-kufstein-innsbruck-hbf", sourceDeparture = 40, targetArrival = 59, targetDeparture = 59, sourceArrival = 18, travelTime = 19, backwardTravelTime = 19 },
   { trainrun = "D-landeck-zams-kufstein", sourceDeparture = 14, targetArrival = 31, targetDeparture = 27, sourceArrival = 44, travelTime = 17, backwardTravelTime = 17 },
-  { trainrun = "IC-kufstein-landeck-zams", sourceDeparture = 14, targetArrival = 30, targetDeparture = 28, sourceArrival = 44, travelTime = 16, backwardTravelTime = 16 },
+  { trainrun = "IC-landeck-zams-kufstein", sourceDeparture = 14, targetArrival = 30, targetDeparture = 28, sourceArrival = 44, travelTime = 16, backwardTravelTime = 16 },
   { trainrun = "IR-schwarzach-st-veit-innsbruck-hbf", sourceDeparture = 16, targetArrival = 35, targetDeparture = 25, sourceArrival = 44, travelTime = 19, backwardTravelTime = 19 },
   { trainrun = "RJ-brennero-brenner-munchen-hbf", sourceDeparture = 42, targetArrival = 0, targetDeparture = 0, sourceArrival = 18, travelTime = 18, backwardTravelTime = 18 },
   { trainrun = "RJ-kufstein-landeck-zams", sourceDeparture = "", targetArrival = "", targetDeparture = 28, sourceArrival = 44, travelTime = "", backwardTravelTime = 16 },
-  { trainrun = "WB-innsbruck-westbahnhof-kufstein", sourceDeparture = 26, targetArrival = 41, targetDeparture = 17, sourceArrival = 34, travelTime = 15, backwardTravelTime = 17 },
+  { trainrun = "WB-st-anton-am-arlberg-kufstein", sourceDeparture = 26, targetArrival = 41, targetDeparture = 17, sourceArrival = 34, travelTime = 15, backwardTravelTime = 17 },
 ]
 
 [[edges]]
 source = "Pat:47:1189"
 target = "Pat:47:1206"
-km = 53.2
+km = 52.9
 sections = [
-  { trainrun = "D-landeck-zams-kufstein", sourceDeparture = 47, targetArrival = 17, targetDeparture = 40, sourceArrival = 11, travelTime = 30, backwardTravelTime = 31 },
-  { trainrun = "IC-kufstein-landeck-zams", sourceDeparture = 47, targetArrival = 17, targetDeparture = 40, sourceArrival = 11, travelTime = 30, backwardTravelTime = 31 },
-  { trainrun = "RJ-kufstein-landeck-zams", sourceDeparture = 47, targetArrival = 17, targetDeparture = "", sourceArrival = "", travelTime = 30, backwardTravelTime = "" },
+  { trainrun = "WB-st-anton-am-arlberg-kufstein", sourceDeparture = 43, targetArrival = 13, targetDeparture = 45, sourceArrival = 17, travelTime = 30, backwardTravelTime = 32 },
 ]
 
 [[edges]]
@@ -1493,14 +1554,24 @@ sections = [
 ]
 
 [[edges]]
+source = "Pat:47:1189"
+target = "Pat:47:65344"
+km = 18.6
+sections = [
+  { trainrun = "STB-innsbruck-hbf-fulpmes", sourceDeparture = 26, targetArrival = 20, targetDeparture = 2, sourceArrival = 25, travelTime = 54, backwardTravelTime = 53 },
+]
+
+[[edges]]
 source = "Pat:47:1198"
 target = "Pat:47:1204"
 km = 18.6
 sections = [
+  { trainrun = "D-landeck-zams-kufstein", sourceDeparture = 1, targetArrival = 12, targetDeparture = 45, sourceArrival = 56, travelTime = 11, backwardTravelTime = 11 },
+  { trainrun = "IC-landeck-zams-kufstein", sourceDeparture = 1, targetArrival = 12, targetDeparture = 45, sourceArrival = 56, travelTime = 11, backwardTravelTime = 11 },
   { trainrun = "REX-landeck-zams-innsbruck-westbahnhof", sourceDeparture = 12, targetArrival = 29, targetDeparture = 14, sourceArrival = 1, travelTime = 17, backwardTravelTime = 17 },
+  { trainrun = "RJ-kufstein-landeck-zams", sourceDeparture = 1, targetArrival = 12, targetDeparture = "", sourceArrival = "", travelTime = 11, backwardTravelTime = "" },
   { trainrun = "RJX-salzburg-hbf-st-anton-am-arlberg", sourceDeparture = 0, targetArrival = 10, targetDeparture = 48, sourceArrival = 58, travelTime = 10, backwardTravelTime = 10 },
   { trainrun = "S-innsbruck-westbahnhof-landeck-zams", sourceDeparture = 34, targetArrival = 53, targetDeparture = 8, sourceArrival = 26, travelTime = 19, backwardTravelTime = 18 },
-  { trainrun = "WB-st-anton-am-arlberg-innsbruck-westbahnhof", sourceDeparture = 58, targetArrival = 8, targetDeparture = 50, sourceArrival = 1, travelTime = 10, backwardTravelTime = 11 },
 ]
 
 [[edges]]
@@ -1508,10 +1579,12 @@ source = "Pat:47:1204"
 target = "Pat:47:1206"
 km = 9.1
 sections = [
+  { trainrun = "D-landeck-zams-kufstein", sourceDeparture = 12, targetArrival = 17, targetDeparture = 40, sourceArrival = 45, travelTime = 5, backwardTravelTime = 5 },
+  { trainrun = "IC-landeck-zams-kufstein", sourceDeparture = 12, targetArrival = 17, targetDeparture = 40, sourceArrival = 45, travelTime = 5, backwardTravelTime = 5 },
   { trainrun = "REX-landeck-zams-innsbruck-westbahnhof", sourceDeparture = 0, targetArrival = 9, targetDeparture = 4, sourceArrival = 13, travelTime = 9, backwardTravelTime = 9 },
+  { trainrun = "RJ-kufstein-landeck-zams", sourceDeparture = 12, targetArrival = 17, targetDeparture = "", sourceArrival = "", travelTime = 5, backwardTravelTime = "" },
   { trainrun = "RJX-salzburg-hbf-st-anton-am-arlberg", sourceDeparture = 12, targetArrival = 19, targetDeparture = 39, sourceArrival = 46, travelTime = 7, backwardTravelTime = 7 },
   { trainrun = "S-innsbruck-westbahnhof-landeck-zams", sourceDeparture = 55, targetArrival = 5, targetDeparture = 56, sourceArrival = 6, travelTime = 10, backwardTravelTime = 10 },
-  { trainrun = "WB-st-anton-am-arlberg-innsbruck-westbahnhof", sourceDeparture = 8, targetArrival = 13, targetDeparture = 45, sourceArrival = 50, travelTime = 5, backwardTravelTime = 5 },
 ]
 
 [[edges]]
@@ -1520,12 +1593,12 @@ target = "Pat:47:1212"
 km = 16.9
 sections = [
   { trainrun = "D-landeck-zams-kufstein", sourceDeparture = 19, targetArrival = 31, targetDeparture = 27, sourceArrival = 38, travelTime = 12, backwardTravelTime = 11 },
-  { trainrun = "IC-kufstein-landeck-zams", sourceDeparture = 19, targetArrival = 31, targetDeparture = 27, sourceArrival = 38, travelTime = 12, backwardTravelTime = 11 },
+  { trainrun = "IC-landeck-zams-kufstein", sourceDeparture = 19, targetArrival = 31, targetDeparture = 27, sourceArrival = 38, travelTime = 12, backwardTravelTime = 11 },
   { trainrun = "REX-landeck-zams-innsbruck-westbahnhof", sourceDeparture = 10, targetArrival = 24, targetDeparture = 4, sourceArrival = 3, travelTime = 14, backwardTravelTime = 14 },
   { trainrun = "RJ-kufstein-landeck-zams", sourceDeparture = 19, targetArrival = 31, targetDeparture = "", sourceArrival = "", travelTime = 12, backwardTravelTime = "" },
   { trainrun = "RJX-salzburg-hbf-st-anton-am-arlberg", sourceDeparture = 19, targetArrival = 31, targetDeparture = 27, sourceArrival = 39, travelTime = 12, backwardTravelTime = 12 },
   { trainrun = "S-innsbruck-westbahnhof-landeck-zams", sourceDeparture = 6, targetArrival = 20, targetDeparture = 42, sourceArrival = 55, travelTime = 14, backwardTravelTime = 13 },
-  { trainrun = "WB-st-anton-am-arlberg-innsbruck-westbahnhof", sourceDeparture = 14, targetArrival = 26, targetDeparture = 31, sourceArrival = 43, travelTime = 12, backwardTravelTime = 12 },
+  { trainrun = "WB-st-anton-am-arlberg-kufstein", sourceDeparture = 14, targetArrival = 26, targetDeparture = 31, sourceArrival = 43, travelTime = 12, backwardTravelTime = 12 },
 ]
 
 [[edges]]
@@ -1534,16 +1607,24 @@ target = "Pat:47:1222"
 km = 27.4
 sections = [
   { trainrun = "RJX-salzburg-hbf-st-anton-am-arlberg", sourceDeparture = 33, targetArrival = 55, targetDeparture = 3, sourceArrival = 25, travelTime = 22, backwardTravelTime = 22 },
-  { trainrun = "WB-st-anton-am-arlberg-innsbruck-westbahnhof", sourceDeparture = 27, targetArrival = 48, targetDeparture = 7, sourceArrival = 30, travelTime = 21, backwardTravelTime = 23 },
+  { trainrun = "WB-st-anton-am-arlberg-kufstein", sourceDeparture = 27, targetArrival = 48, targetDeparture = 7, sourceArrival = 30, travelTime = 21, backwardTravelTime = 23 },
 ]
 
 [[edges]]
 source = "Pat:47:2184"
 target = "Pde:09162:100"
-km = 92.3
+km = 92.1
 sections = [
   { trainrun = "EC-munchen-hbf-schwarzach-st-veit", sourceDeparture = 29, targetArrival = 32, targetDeparture = 23, sourceArrival = 26, travelTime = 63, backwardTravelTime = 63 },
   { trainrun = "RJ-brennero-brenner-munchen-hbf", sourceDeparture = 24, targetArrival = 27, targetDeparture = 32, sourceArrival = 36, travelTime = 63, backwardTravelTime = 64 },
+]
+
+[[edges]]
+source = "Pat:47:2217"
+target = "Pat:47:61321"
+km = 31.6
+sections = [
+  { trainrun = "R-jenbach-mayrhofen", sourceDeparture = 17, targetArrival = 8, targetDeparture = 9, sourceArrival = 29, travelTime = 51, backwardTravelTime = 50 },
 ]
 
 [[edges]]

@@ -1,0 +1,27 @@
+id = "waldviertelbahn"
+name = "Waldviertelbahn Alt-Nagelberg – Heidenreichstein"
+day = "2027-03-09"
+begin = "2026-12-13"
+end = "2027-12-11"
+source = "Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at, modified by zugx 2027 (Datenlizenz Mobilitätsverbünde Österreich)"
+stations = [
+  { id = "Pat:43:71982", name = "Alt-Nagelberg", km = 0, major = true, hafasId = "8169949" },
+  { id = "Pat:43:18450", name = "Alt-Nagelberg Firma Ergo", km = 1.7, major = false, hafasId = "8102023" },
+  { id = "Pat:43:71985", name = "Langegg", km = 6.6, major = false, hafasId = "8136306" },
+  { id = "Pat:43:71984", name = "Aalfang", km = 8.1, major = false, hafasId = "8128381" },
+  { id = "Pat:43:70031", name = "Heidenreichstein", km = 13, major = true, hafasId = "8117109" },
+]
+blocks = { up = [], down = [0.252], known = [[0, 1.7]] }
+minRun = { R = [[3.1, 3.1], ["", ""], ["", ""], ["", ""]] }
+format = 2
+texts = ["Heidenreichstein", "Alt-Nagelberg"]
+calendars = ["AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACZMmTJkyAAAAAAAAAAAAAAAAAA==", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYMGDBgwAAAAAAAAAAAAAAAAAA==", "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACBAgQIECAAAAAAAAAAAAAAAAAA=="]
+trains = [
+  ["R", "1", -1, 0, 1, 0, "4,,585 -1,15,0 -1,5,0 -1,15,0 -1,5,"],
+  ["R", "2", 1, 1, 0, 0, "0,,630 1,5,0 1,15,0 1,5,0 1,15,"],
+  ["R", "3", -1, 0, 1, 1, "4,,765 -1,15,0 -1,5,0 -1,15,0 -1,5,"],
+  ["R", "13", -1, 0, 1, 2, "4,,825 -1,15,0 -1,5,0 -1,15,0 -1,5,"],
+  ["R", "4", 1, 1, 0, 0, "0,,900 1,5,0 1,15,0 1,5,0 1,15,"],
+  ["R", "5", -1, 0, 1, 0, "4,,945 -1,15,0 -1,5,0 -1,15,0 -1,5,"],
+  ["R", "6", 1, 1, 0, 0, "0,,1020 1,5,0 1,15,0 1,5,0 1,15,"],
+]

@@ -65,9 +65,9 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:42:3870"
-code = "Obe"
+code = "Od"
 name = "Oberdrauburg"
-lat = 46.74633
+lat = 46.7463
 lon = 12.97444
 x = -24.4
 y = 94.4
@@ -364,10 +364,10 @@ nodeTimes = { arr = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:46:7474"
-code = "Neu"
-name = "Neumarkt"
+code = "Nes"
+name = "Neumarkt in der Stmk"
 lat = 47.07347
-lon = 14.41497
+lon = 14.41499
 x = 83.7
 y = 58.2
 hafasId = "8100075"
@@ -460,9 +460,9 @@ travel = [11, 10, 5]
 halts = [1, 1, 0]
 
 [[trainruns]]
-id = "IC-villach-hbf-neumarkt"
+id = "IC-villach-hbf-neumarkt-in-der-stmk"
 category = "IC"
-name = "Villach Hbf – Neumarkt"
+name = "Villach Hbf – Neumarkt in der Stmk"
 frequency = ""
 symmetry = 0
 
@@ -550,9 +550,9 @@ travel = [22, 76]
 halts = [0, 1]
 
 [[trainruns]]
-id = "IR-neumarkt-klagenfurt-hbf"
+id = "IR-neumarkt-in-der-stmk-klagenfurt-hbf"
 category = "IR"
-name = "Neumarkt – Klagenfurt Hbf"
+name = "Neumarkt in der Stmk – Klagenfurt Hbf"
 frequency = 60
 symmetry = -0.5
 
@@ -1229,8 +1229,8 @@ source = "Pat:42:3625"
 target = "Pat:42:3626"
 km = 4.8
 sections = [
-  { trainrun = "IC-villach-hbf-neumarkt", sourceDeparture = 39, targetArrival = 43, targetDeparture = 17, sourceArrival = 21, travelTime = 4, backwardTravelTime = 4 },
-  { trainrun = "IR-neumarkt-klagenfurt-hbf", sourceDeparture = 4, targetArrival = 7, targetDeparture = 52, sourceArrival = 55, travelTime = 3, backwardTravelTime = 3 },
+  { trainrun = "IC-villach-hbf-neumarkt-in-der-stmk", sourceDeparture = 39, targetArrival = 43, targetDeparture = 17, sourceArrival = 21, travelTime = 4, backwardTravelTime = 4 },
+  { trainrun = "IR-neumarkt-in-der-stmk-klagenfurt-hbf", sourceDeparture = 4, targetArrival = 7, targetDeparture = 52, sourceArrival = 55, travelTime = 3, backwardTravelTime = 3 },
   { trainrun = "S-klagenfurt-hbf-friesach-in-ktn", sourceDeparture = 34, targetArrival = 37, targetDeparture = 23, sourceArrival = 27, travelTime = 3, backwardTravelTime = 4 },
 ]
 
@@ -1239,8 +1239,8 @@ source = "Pat:42:3625"
 target = "Pat:46:7474"
 km = 16.4
 sections = [
-  { trainrun = "IC-villach-hbf-neumarkt", sourceDeparture = 22, targetArrival = 36, targetDeparture = 24, sourceArrival = 37, travelTime = 14, backwardTravelTime = 13 },
-  { trainrun = "IR-neumarkt-klagenfurt-hbf", sourceDeparture = 56, targetArrival = 10, targetDeparture = 50, sourceArrival = 3, travelTime = 14, backwardTravelTime = 13 },
+  { trainrun = "IC-villach-hbf-neumarkt-in-der-stmk", sourceDeparture = 22, targetArrival = 36, targetDeparture = 24, sourceArrival = 37, travelTime = 14, backwardTravelTime = 13 },
+  { trainrun = "IR-neumarkt-in-der-stmk-klagenfurt-hbf", sourceDeparture = 56, targetArrival = 10, targetDeparture = 50, sourceArrival = 3, travelTime = 14, backwardTravelTime = 13 },
 ]
 
 [[edges]]
@@ -1248,8 +1248,8 @@ source = "Pat:42:3626"
 target = "Pat:42:3627"
 km = 6.1
 sections = [
-  { trainrun = "IC-villach-hbf-neumarkt", sourceDeparture = 43, targetArrival = 47, targetDeparture = 13, sourceArrival = 17, travelTime = 4, backwardTravelTime = 4 },
-  { trainrun = "IR-neumarkt-klagenfurt-hbf", sourceDeparture = 8, targetArrival = 13, targetDeparture = 46, sourceArrival = 51, travelTime = 5, backwardTravelTime = 5 },
+  { trainrun = "IC-villach-hbf-neumarkt-in-der-stmk", sourceDeparture = 43, targetArrival = 47, targetDeparture = 13, sourceArrival = 17, travelTime = 4, backwardTravelTime = 4 },
+  { trainrun = "IR-neumarkt-in-der-stmk-klagenfurt-hbf", sourceDeparture = 8, targetArrival = 13, targetDeparture = 46, sourceArrival = 51, travelTime = 5, backwardTravelTime = 5 },
   { trainrun = "S-klagenfurt-hbf-friesach-in-ktn", sourceDeparture = 37, targetArrival = 43, targetDeparture = 18, sourceArrival = 23, travelTime = 6, backwardTravelTime = 5 },
 ]
 
@@ -1258,8 +1258,8 @@ source = "Pat:42:3627"
 target = "Pat:42:3628"
 km = 3.6
 sections = [
-  { trainrun = "IC-villach-hbf-neumarkt", sourceDeparture = 48, targetArrival = 51, targetDeparture = 10, sourceArrival = 12, travelTime = 3, backwardTravelTime = 2 },
-  { trainrun = "IR-neumarkt-klagenfurt-hbf", sourceDeparture = 14, targetArrival = 17, targetDeparture = 42, sourceArrival = 45, travelTime = 3, backwardTravelTime = 3 },
+  { trainrun = "IC-villach-hbf-neumarkt-in-der-stmk", sourceDeparture = 48, targetArrival = 51, targetDeparture = 10, sourceArrival = 12, travelTime = 3, backwardTravelTime = 2 },
+  { trainrun = "IR-neumarkt-in-der-stmk-klagenfurt-hbf", sourceDeparture = 14, targetArrival = 17, targetDeparture = 42, sourceArrival = 45, travelTime = 3, backwardTravelTime = 3 },
   { trainrun = "S-klagenfurt-hbf-friesach-in-ktn", sourceDeparture = 44, targetArrival = 46, targetDeparture = 14, sourceArrival = 17, travelTime = 2, backwardTravelTime = 3 },
 ]
 
@@ -1268,8 +1268,8 @@ source = "Pat:42:3628"
 target = "Pat:42:3629"
 km = 4.2
 sections = [
-  { trainrun = "IC-villach-hbf-neumarkt", sourceDeparture = 51, targetArrival = 54, targetDeparture = 7, sourceArrival = 10, travelTime = 3, backwardTravelTime = 3 },
-  { trainrun = "IR-neumarkt-klagenfurt-hbf", sourceDeparture = 17, targetArrival = 21, targetDeparture = 38, sourceArrival = 42, travelTime = 4, backwardTravelTime = 4 },
+  { trainrun = "IC-villach-hbf-neumarkt-in-der-stmk", sourceDeparture = 51, targetArrival = 54, targetDeparture = 7, sourceArrival = 10, travelTime = 3, backwardTravelTime = 3 },
+  { trainrun = "IR-neumarkt-in-der-stmk-klagenfurt-hbf", sourceDeparture = 17, targetArrival = 21, targetDeparture = 38, sourceArrival = 42, travelTime = 4, backwardTravelTime = 4 },
   { trainrun = "S-klagenfurt-hbf-friesach-in-ktn", sourceDeparture = 47, targetArrival = 50, targetDeparture = 10, sourceArrival = 14, travelTime = 3, backwardTravelTime = 4 },
 ]
 
@@ -1278,8 +1278,8 @@ source = "Pat:42:3629"
 target = "Pat:42:3631"
 km = 5.6
 sections = [
-  { trainrun = "IC-villach-hbf-neumarkt", sourceDeparture = 54, targetArrival = 58, targetDeparture = 3, sourceArrival = 7, travelTime = 4, backwardTravelTime = 4 },
-  { trainrun = "IR-neumarkt-klagenfurt-hbf", sourceDeparture = 21, targetArrival = 26, targetDeparture = 33, sourceArrival = 38, travelTime = 5, backwardTravelTime = 5 },
+  { trainrun = "IC-villach-hbf-neumarkt-in-der-stmk", sourceDeparture = 54, targetArrival = 58, targetDeparture = 3, sourceArrival = 7, travelTime = 4, backwardTravelTime = 4 },
+  { trainrun = "IR-neumarkt-in-der-stmk-klagenfurt-hbf", sourceDeparture = 21, targetArrival = 26, targetDeparture = 33, sourceArrival = 38, travelTime = 5, backwardTravelTime = 5 },
   { trainrun = "S-klagenfurt-hbf-friesach-in-ktn", sourceDeparture = 51, targetArrival = 56, targetDeparture = 5, sourceArrival = 10, travelTime = 5, backwardTravelTime = 5 },
 ]
 
@@ -1288,8 +1288,8 @@ source = "Pat:42:3631"
 target = "Pat:42:3632"
 km = 2.7
 sections = [
-  { trainrun = "IC-villach-hbf-neumarkt", sourceDeparture = 58, targetArrival = 0, targetDeparture = 1, sourceArrival = 3, travelTime = 2, backwardTravelTime = 2 },
-  { trainrun = "IR-neumarkt-klagenfurt-hbf", sourceDeparture = 27, targetArrival = 29, targetDeparture = 30, sourceArrival = 32, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "IC-villach-hbf-neumarkt-in-der-stmk", sourceDeparture = 58, targetArrival = 0, targetDeparture = 1, sourceArrival = 3, travelTime = 2, backwardTravelTime = 2 },
+  { trainrun = "IR-neumarkt-in-der-stmk-klagenfurt-hbf", sourceDeparture = 27, targetArrival = 29, targetDeparture = 30, sourceArrival = 32, travelTime = 2, backwardTravelTime = 2 },
   { trainrun = "S-klagenfurt-hbf-friesach-in-ktn", sourceDeparture = 57, targetArrival = 59, targetDeparture = 2, sourceArrival = 5, travelTime = 2, backwardTravelTime = 3 },
 ]
 
@@ -1298,8 +1298,8 @@ source = "Pat:42:3632"
 target = "Pat:42:3633"
 km = 5.7
 sections = [
-  { trainrun = "IC-villach-hbf-neumarkt", sourceDeparture = 0, targetArrival = 4, targetDeparture = 57, sourceArrival = 1, travelTime = 4, backwardTravelTime = 4 },
-  { trainrun = "IR-neumarkt-klagenfurt-hbf", sourceDeparture = 30, targetArrival = 35, targetDeparture = 24, sourceArrival = 29, travelTime = 5, backwardTravelTime = 5 },
+  { trainrun = "IC-villach-hbf-neumarkt-in-der-stmk", sourceDeparture = 0, targetArrival = 4, targetDeparture = 57, sourceArrival = 1, travelTime = 4, backwardTravelTime = 4 },
+  { trainrun = "IR-neumarkt-in-der-stmk-klagenfurt-hbf", sourceDeparture = 30, targetArrival = 35, targetDeparture = 24, sourceArrival = 29, travelTime = 5, backwardTravelTime = 5 },
   { trainrun = "S-klagenfurt-hbf-friesach-in-ktn", sourceDeparture = 0, targetArrival = 6, targetDeparture = 57, sourceArrival = 2, travelTime = 6, backwardTravelTime = 5 },
 ]
 
@@ -1308,7 +1308,7 @@ source = "Pat:42:3633"
 target = "Pat:42:3640"
 km = 15.7
 sections = [
-  { trainrun = "IR-neumarkt-klagenfurt-hbf", sourceDeparture = 36, targetArrival = 44, targetDeparture = 15, sourceArrival = 23, travelTime = 8, backwardTravelTime = 8 },
+  { trainrun = "IR-neumarkt-in-der-stmk-klagenfurt-hbf", sourceDeparture = 36, targetArrival = 44, targetDeparture = 15, sourceArrival = 23, travelTime = 8, backwardTravelTime = 8 },
   { trainrun = "S-hermagor-st-veit-glan", sourceDeparture = 49, targetArrival = 1, targetDeparture = 58, sourceArrival = 12, travelTime = 12, backwardTravelTime = 14 },
   { trainrun = "S-klagenfurt-hbf-friesach-in-ktn", sourceDeparture = 7, targetArrival = 19, targetDeparture = 40, sourceArrival = 54, travelTime = 12, backwardTravelTime = 14 },
   { trainrun = "S-klagenfurt-hbf-villach-hbf", sourceDeparture = 7, targetArrival = 19, targetDeparture = 40, sourceArrival = 54, travelTime = 12, backwardTravelTime = 14 },
@@ -1319,7 +1319,7 @@ source = "Pat:42:3633"
 target = "Pat:42:3807"
 km = 25.3
 sections = [
-  { trainrun = "IC-villach-hbf-neumarkt", sourceDeparture = 15, targetArrival = 42, targetDeparture = 16, sourceArrival = 43, travelTime = 27, backwardTravelTime = 27 },
+  { trainrun = "IC-villach-hbf-neumarkt-in-der-stmk", sourceDeparture = 15, targetArrival = 42, targetDeparture = 16, sourceArrival = 43, travelTime = 27, backwardTravelTime = 27 },
   { trainrun = "S-klagenfurt-hbf-villach-hbf", sourceDeparture = 0, targetArrival = 29, targetDeparture = 29, sourceArrival = 59, travelTime = 29, backwardTravelTime = 30 },
   { trainrun = "S-st-veit-glan-arnoldstein", sourceDeparture = 43, targetArrival = 12, targetDeparture = "", sourceArrival = "", travelTime = 29, backwardTravelTime = "" },
 ]
@@ -1329,7 +1329,7 @@ source = "Pat:42:3640"
 target = "Pat:42:3642"
 km = 4.2
 sections = [
-  { trainrun = "IR-neumarkt-klagenfurt-hbf", sourceDeparture = 45, targetArrival = 49, targetDeparture = 11, sourceArrival = 14, travelTime = 4, backwardTravelTime = 3 },
+  { trainrun = "IR-neumarkt-in-der-stmk-klagenfurt-hbf", sourceDeparture = 45, targetArrival = 49, targetDeparture = 11, sourceArrival = 14, travelTime = 4, backwardTravelTime = 3 },
   { trainrun = "S-hermagor-st-veit-glan", sourceDeparture = 2, targetArrival = 7, targetDeparture = 53, sourceArrival = 58, travelTime = 5, backwardTravelTime = 5 },
   { trainrun = "S-klagenfurt-hbf-friesach-in-ktn", sourceDeparture = 20, targetArrival = 25, targetDeparture = 35, sourceArrival = 40, travelTime = 5, backwardTravelTime = 5 },
   { trainrun = "S-klagenfurt-hbf-villach-hbf", sourceDeparture = 20, targetArrival = 25, targetDeparture = 35, sourceArrival = 40, travelTime = 5, backwardTravelTime = 5 },
@@ -1407,7 +1407,7 @@ source = "Pat:42:3654"
 target = "Pat:42:3807"
 km = 18.3
 sections = [
-  { trainrun = "IC-villach-hbf-neumarkt", sourceDeparture = 41, targetArrival = 15, targetDeparture = 45, sourceArrival = 19, travelTime = 34, backwardTravelTime = 34 },
+  { trainrun = "IC-villach-hbf-neumarkt-in-der-stmk", sourceDeparture = 41, targetArrival = 15, targetDeparture = 45, sourceArrival = 19, travelTime = 34, backwardTravelTime = 34 },
   { trainrun = "S-klagenfurt-hbf-villach-hbf", sourceDeparture = 53, targetArrival = 27, targetDeparture = 32, sourceArrival = 6, travelTime = 34, backwardTravelTime = 34 },
   { trainrun = "S-st-veit-glan-arnoldstein", sourceDeparture = "", targetArrival = "", targetDeparture = 15, sourceArrival = 49, travelTime = "", backwardTravelTime = 34 },
 ]

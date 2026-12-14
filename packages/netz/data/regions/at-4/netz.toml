@@ -1,6 +1,6 @@
 day = "2027-03-09"
 source = "Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at, modified by zugx 2027 (Datenlizenz Mobilitätsverbünde Österreich)"
-categories = ["EC", "IC", "ICE", "IR", "R", "REX", "RJ", "RJX", "S", "WB"]
+categories = ["EC", "IC", "ICE", "IR", "R", "REX", "RJ", "RJX", "S", "SLB", "WB"]
 region = { code = "AT-4", name = "Oberösterreich" }
 
 [[nodes]]
@@ -12,8 +12,8 @@ lon = 14.29117
 x = 74.4
 y = -76.4
 hafasId = "8100013"
-trainruns = 48
-nodeTimes = { arr = [1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0], dep = [1, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0], minutes = [], type = "", share = 0.45 }
+trainruns = 55
+nodeTimes = { arr = [1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 3, 0, 2, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 2, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0], dep = [1, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0], minutes = [], type = "", share = 0.41 }
 
 [[nodes]]
 id = "Pat:44:45090"
@@ -60,7 +60,7 @@ lon = 13.72098
 x = 31.6
 y = -45.6
 hafasId = "8100017"
-trainruns = 20
+trainruns = 22
 nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 2, 0, 0, 2, 0, 1, 0, 0, 1, 1], dep = [1, 1, 0, 0, 0, 0, 0, 2, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 1, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.36 }
 
 [[nodes]]
@@ -108,8 +108,8 @@ lon = 13.78388
 x = 36.3
 y = -36
 hafasId = "8100151"
-trainruns = 5
-nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [30], type = "half", share = 0.5 }
+trainruns = 7
+nodeTimes = { arr = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], minutes = [], type = "", share = 0.25 }
 
 [[nodes]]
 id = "Pat:44:46940"
@@ -168,8 +168,8 @@ lon = 13.72473
 x = 31.9
 y = -74.3
 hafasId = "8100023"
-trainruns = 13
-nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.33 }
+trainruns = 15
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.27 }
 
 [[nodes]]
 id = "Pat:44:48171"
@@ -194,6 +194,30 @@ y = -95.5
 hafasId = "8100024"
 trainruns = 13
 nodeTimes = { arr = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.33 }
+
+[[nodes]]
+id = "Pat:44:42790"
+code = "La"
+name = "Lambach OÖ"
+lat = 48.09381
+lon = 13.8886
+x = 44.2
+y = -54.6
+hafasId = "8100015"
+trainruns = 13
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0], minutes = [15, 45], type = "quarter", share = 0.53 }
+
+[[nodes]]
+id = "Pat:44:47860"
+code = "Vm"
+name = "Vöcklamarkt"
+lat = 47.99814
+lon = 13.48927
+x = 14.2
+y = -44
+hafasId = "8100508"
+trainruns = 6
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [30], type = "half", share = 0.83 }
 
 [[nodes]]
 id = "Pat:44:41740"
@@ -412,6 +436,102 @@ trainruns = 3
 nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 1 }
 
 [[nodes]]
+id = "Pat:44:47634"
+code = "Ost"
+name = "Ostermiething"
+lat = 48.04426
+lon = 12.84591
+x = -34.1
+y = -49.1
+hafasId = "8102067"
+trainruns = 5
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], dep = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [0, 30], type = "full", share = 0.5 }
+
+[[nodes]]
+id = "Pat:44:47570"
+code = "Wai"
+name = "Waizenkirchen"
+lat = 48.33049
+lon = 13.85283
+x = 41.5
+y = -80.8
+hafasId = "8100339"
+trainruns = 4
+nodeTimes = { arr = [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], dep = [3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [0, 30], type = "full", share = 1 }
+
+[[nodes]]
+id = "Pat:44:47675"
+code = "Nie"
+name = "Niederspaching"
+lat = 48.32306
+lon = 13.80989
+x = 38.3
+y = -79.9
+hafasId = "8100438"
+trainruns = 7
+nodeTimes = { arr = [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0], minutes = [], type = "", share = 0.45 }
+
+[[nodes]]
+id = "Pat:44:42505"
+code = "Efe"
+name = "Eferding"
+lat = 48.3035
+lon = 14.016
+x = 53.7
+y = -77.8
+hafasId = "8100227"
+trainruns = 5
+nodeTimes = { arr = [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [0, 30], type = "full", share = 0.56 }
+
+[[nodes]]
+id = "Pat:44:47680"
+code = "Peu"
+name = "Peuerbach"
+lat = 48.33781
+lon = 13.77044
+x = 35.3
+y = -81.6
+hafasId = "8100522"
+trainruns = 5
+nodeTimes = { arr = [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [15, 45], type = "quarter", share = 0.8 }
+
+[[nodes]]
+id = "Pat:44:46264"
+code = "VorE"
+name = "Vorchdorf-Eggenberg"
+lat = 47.9989
+lon = 13.92081
+x = 46.6
+y = -44.1
+hafasId = "8100338"
+trainruns = 7
+nodeTimes = { arr = [0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.46 }
+
+[[nodes]]
+id = "Pat:44:46002"
+code = "GmuE"
+name = "Gmunden Engelhof"
+lat = 47.92349
+lon = 13.81887
+x = 38.9
+y = -35.8
+hafasId = "8100753"
+trainruns = 2
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0], dep = [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [0, 30], type = "full", share = 0.5 }
+
+[[nodes]]
+id = "Pat:44:47360"
+code = "AttA"
+name = "Attersee/Attersee"
+lat = 47.91441
+lon = 13.53459
+x = 17.6
+y = -34.8
+hafasId = "8100454"
+trainruns = 2
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], dep = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 1 }
+
+[[nodes]]
 id = "Pat:49:1015"
 code = "Mi"
 name = "Wien Meidling"
@@ -420,7 +540,7 @@ lon = 16.3319
 x = 227.6
 y = -63.5
 hafasId = "8100514"
-trainruns = 9
+trainruns = 11
 nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], dep = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [0, 30], type = "full", share = 0.71 }
 
 [[nodes]]
@@ -460,10 +580,10 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:46:7456"
-code = "WeiS"
-name = "Weißenbach-St.Gallen"
-lat = 47.71401
-lon = 14.63535
+code = "Weg"
+name = "Weißenbach/Enns-St.Gallen"
+lat = 47.71417
+lon = 14.63547
 x = 100.2
 y = -12.6
 hafasId = "8101806"
@@ -479,7 +599,7 @@ lon = 14.52204
 x = 91.7
 y = -64
 hafasId = "8100009"
-trainruns = 17
+trainruns = 19
 nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [15, 45], type = "quarter", share = 0.71 }
 
 [[nodes]]
@@ -530,10 +650,10 @@ nodeTimes = { arr = [0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:46:7063"
-code = "BadA"
+code = "Au"
 name = "Bad Aussee"
-lat = 47.59908
-lon = 13.7768
+lat = 47.59911
+lon = 13.77679
 x = 35.8
 y = 0.1
 hafasId = "8100164"
@@ -542,15 +662,27 @@ nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
 
 [[nodes]]
 id = "Pat:43:7900"
-code = "WaiY"
+code = "Wh"
 name = "Waidhofen/Ybbs"
-lat = 47.96816
-lon = 14.76536
+lat = 47.96815
+lon = 14.76561
 x = 110
 y = -40.7
 hafasId = "8100445"
 trainruns = 2
 nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 1 }
+
+[[nodes]]
+id = "Pat:45:50077"
+code = "Bür"
+name = "Bürmoos"
+lat = 47.98224
+lon = 12.92552
+x = -28.1
+y = -42.3
+hafasId = "8100217"
+trainruns = 5
+nodeTimes = { arr = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], minutes = [], type = "", share = 0 }
 
 [[trainruns]]
 id = "EC-linz-donau-hbf-ceske-budejovice"
@@ -601,8 +733,8 @@ symmetry = 0
 [trainruns.fwd]
 to = "Flughafen Wien"
 frequency = 60
-trips = 21
-numbers = "IC 406, 416, 541–549, 641–649, 741–749, …"
+trips = 19
+numbers = "IC 541–549, 641–649, 741–749, 841, 11663, …"
 first = "06:30"
 last = "22:30"
 stops = [
@@ -620,8 +752,8 @@ halts = [0, 0, 0, 0, 0, 3]
 [trainruns.back]
 to = "Salzburg Hbf"
 frequency = 60
-trips = 21
-numbers = "IC 407, 417, 540–548, 640–648, 740–748, …"
+trips = 19
+numbers = "IC 540–548, 640–648, 740–748, 840, 848, …"
 first = "06:04"
 last = "21:04"
 stops = [
@@ -635,6 +767,45 @@ stops = [
 ]
 travel = [66, 13, 14, 12, 4, 24]
 halts = [3, 0, 0, 0, 0, 0]
+
+[[trainruns]]
+id = "IC-wien-meidling-attnang-puchheim"
+category = "IC"
+name = "Wien Meidling – Attnang-Puchheim"
+frequency = ""
+symmetry = -1
+
+[trainruns.fwd]
+to = "München Hbf"
+frequency = ""
+trips = 2
+numbers = "IC 407, 417"
+first = "05:45"
+last = "05:45"
+stops = [
+  { node = "Pat:49:1015", arr = "", dep = 45 },
+  { node = "Pat:43:7242", arr = 1, dep = 1, nonStop = true },
+  { node = "Pat:44:41164", arr = 13, dep = 15 },
+  { node = "Pat:44:47200", arr = 41, dep = "" },
+]
+travel = [76, 12, 26]
+halts = [1, 0, 0]
+
+[trainruns.back]
+to = "Przemysl Główny"
+frequency = ""
+trips = 2
+numbers = "IC 406, 416"
+first = "21:17"
+last = "21:17"
+stops = [
+  { node = "Pat:44:47200", arr = "", dep = 17 },
+  { node = "Pat:44:41164", arr = 44, dep = 46 },
+  { node = "Pat:43:7242", arr = 57, dep = 57, nonStop = true },
+  { node = "Pat:49:1015", arr = 9, dep = "" },
+]
+travel = [27, 11, 72]
+halts = [0, 0, 1]
 
 [[trainruns]]
 id = "ICE-passau-hbf-wien-meidling"
@@ -974,6 +1145,76 @@ travel = [21, 4]
 halts = [4, 0]
 
 [[trainruns]]
+id = "R-lambach-oo-vorchdorf-eggenberg"
+category = "R"
+name = "Lambach OÖ – Vorchdorf-Eggenberg"
+frequency = 60
+symmetry = -0.5
+
+[trainruns.fwd]
+to = "Vorchdorf-Eggenberg"
+frequency = 60
+trips = 19
+numbers = "R 8201, 8205–8207, 8211–8241"
+first = "07:40"
+last = "22:40"
+stops = [
+  { node = "Pat:44:42790", arr = "", dep = 40 },
+  { node = "Pat:44:46264", arr = 5, dep = "" },
+]
+travel = [25]
+halts = [11]
+
+[trainruns.back]
+to = "Lambach OÖ"
+frequency = 120
+trips = 17
+numbers = "R 8200–8210, 8214–8222, 8226, 8230, 8234–8240"
+first = "06:56"
+last = "20:54"
+stops = [
+  { node = "Pat:44:46264", arr = "", dep = 54 },
+  { node = "Pat:44:42790", arr = 19, dep = "" },
+]
+travel = [25]
+halts = [11]
+
+[[trainruns]]
+id = "R-lambach-oo-vorchdorf-eggenberg-2"
+category = "R"
+name = "Lambach OÖ – Vorchdorf-Eggenberg"
+frequency = 120
+symmetry = 10.5
+
+[trainruns.fwd]
+to = "Vorchdorf-Eggenberg"
+frequency = 120
+trips = 4
+numbers = "R 8203, 8253, 8257, 8261"
+first = "05:54"
+last = "17:53"
+stops = [
+  { node = "Pat:44:42790", arr = "", dep = 53 },
+  { node = "Pat:44:46264", arr = 17, dep = "" },
+]
+travel = [24]
+halts = [11]
+
+[trainruns.back]
+to = "Lambach OÖ"
+frequency = 120
+trips = 3
+numbers = "R 8254, 8258, 8262"
+first = "14:04"
+last = "18:04"
+stops = [
+  { node = "Pat:44:46264", arr = "", dep = 4 },
+  { node = "Pat:44:42790", arr = 28, dep = "" },
+]
+travel = [24]
+halts = [11]
+
+[[trainruns]]
 id = "R-linz-donau-hbf-neumarkt-wallersee"
 category = "R"
 name = "Linz/Donau Hbf – Neumarkt/Wallersee"
@@ -990,12 +1231,14 @@ last = "23:00"
 stops = [
   { node = "Pat:44:41164", arr = "", dep = 0 },
   { node = "Pat:44:42107", arr = 22, dep = 22 },
+  { node = "Pat:44:42790", arr = 32, dep = 33 },
   { node = "Pat:44:47200", arr = 50, dep = 51 },
   { node = "Pat:44:47000", arr = 55, dep = 15 },
+  { node = "Pat:44:47860", arr = 30, dep = 31 },
   { node = "Pat:45:50273", arr = 59, dep = "" },
 ]
-travel = [22, 28, 4, 44]
-halts = [5, 6, 0, 8]
+travel = [22, 10, 17, 4, 15, 28]
+halts = [5, 1, 4, 0, 3, 4]
 
 [trainruns.back]
 to = "Linz/Donau Hbf"
@@ -1006,13 +1249,15 @@ first = "07:59"
 last = "19:59"
 stops = [
   { node = "Pat:45:50273", arr = "", dep = 59 },
+  { node = "Pat:44:47860", arr = 26, dep = 27 },
   { node = "Pat:44:47000", arr = 42, dep = 42 },
   { node = "Pat:44:47200", arr = 47, dep = 10 },
+  { node = "Pat:44:42790", arr = 26, dep = 27 },
   { node = "Pat:44:42107", arr = 37, dep = 37 },
   { node = "Pat:44:41164", arr = 0, dep = "" },
 ]
-travel = [43, 5, 27, 23]
-halts = [8, 0, 6, 5]
+travel = [27, 15, 5, 16, 10, 23]
+halts = [4, 3, 0, 4, 1, 5]
 
 [[trainruns]]
 id = "R-linz-donau-hbf-passau-hbf"
@@ -1058,9 +1303,9 @@ travel = [11, 19, 11, 29, 17]
 halts = [1, 3, 2, 5, 1]
 
 [[trainruns]]
-id = "R-linz-donau-hbf-wei-enbach-st-gallen"
+id = "R-linz-donau-hbf-wei-enbach-enns-st-gallen"
 category = "R"
-name = "Linz/Donau Hbf – Weißenbach-St.Gallen"
+name = "Linz/Donau Hbf – Weißenbach/Enns-St.Gallen"
 frequency = ""
 symmetry = 3
 
@@ -1140,6 +1385,47 @@ travel = [71, 21]
 halts = [10, 6]
 
 [[trainruns]]
+id = "R-neumarkt-im-hausruckkreis-kallham-linz-donau-hbf"
+category = "R"
+name = "Neumarkt im Hausruckkreis-Kallham – Linz/Donau Hbf"
+frequency = 60
+symmetry = 0
+
+[trainruns.fwd]
+to = "Linz/Donau Hbf"
+frequency = 60
+trips = 16
+numbers = "R 8102–8108, 8112, 8116–8134, 8194"
+first = "08:40"
+last = "19:40"
+stops = [
+  { node = "Pat:44:40156", arr = "", dep = 40 },
+  { node = "Pat:44:47675", arr = 54, dep = 55 },
+  { node = "Pat:44:47570", arr = 0, dep = 0 },
+  { node = "Pat:44:42505", arr = 28, dep = 28 },
+  { node = "Pat:44:41164", arr = 12, dep = "" },
+]
+travel = [14, 5, 28, 44]
+halts = [7, 1, 10, 17]
+
+[trainruns.back]
+to = "Neumarkt-Kallham"
+frequency = 60
+trips = 15
+numbers = "R 8101–8107, 8111, 8115–8133"
+first = "11:48"
+last = "17:48"
+stops = [
+  { node = "Pat:44:41164", arr = "", dep = 48 },
+  { node = "Pat:44:42505", arr = 32, dep = 32 },
+  { node = "Pat:44:47570", arr = 59, dep = 0 },
+  { node = "Pat:44:47675", arr = 5, dep = 6 },
+  { node = "Pat:44:40156", arr = 20, dep = "" },
+]
+travel = [44, 27, 5, 14]
+halts = [17, 10, 1, 7]
+
+[[trainruns]]
 id = "R-neumarkt-im-hausruckkreis-kallham-simbach-inn"
 category = "R"
 name = "Neumarkt im Hausruckkreis-Kallham – Simbach (Inn)"
@@ -1163,6 +1449,59 @@ travel = [19, 40, 3]
 halts = [3, 7, 0]
 
 [[trainruns]]
+id = "R-niederspaching-peuerbach"
+category = "R"
+name = "Niederspaching – Peuerbach"
+frequency = 60
+symmetry = -0.5
+
+[trainruns.fwd]
+to = "Peuerbach"
+frequency = 60
+trips = 11
+numbers = "R 8151, 8161, 8167, 8171, 8175, …"
+first = "13:06"
+last = "19:06"
+stops = [
+  { node = "Pat:44:47675", arr = "", dep = 6 },
+  { node = "Pat:44:47680", arr = 11, dep = "" },
+]
+travel = [5]
+
+[trainruns.back]
+to = "Niederspaching Lokalbahn"
+frequency = 60
+trips = 10
+numbers = "R 8150–8152, 8162, 8168, 8172, 8176, …"
+first = "13:48"
+last = "19:48"
+stops = [
+  { node = "Pat:44:47680", arr = "", dep = 48 },
+  { node = "Pat:44:47675", arr = 53, dep = "" },
+]
+travel = [5]
+
+[[trainruns]]
+id = "R-niederspaching-peuerbach-2"
+category = "R"
+name = "Niederspaching – Peuerbach"
+frequency = 120
+symmetry = ""
+
+[trainruns.fwd]
+to = "Peuerbach"
+frequency = 120
+trips = 3
+numbers = "R 8177, 8185, 8193"
+first = "15:57"
+last = "19:57"
+stops = [
+  { node = "Pat:44:47675", arr = "", dep = 57 },
+  { node = "Pat:44:47680", arr = 2, dep = "" },
+]
+travel = [5]
+
+[[trainruns]]
 id = "R-obertraun-dachsteinhohlen-linz-donau-hbf"
 category = "R"
 name = "Obertraun Dachsteinhöhlen – Linz/Donau Hbf"
@@ -1180,11 +1519,12 @@ stops = [
   { node = "Pat:44:46640", arr = "", dep = 3 },
   { node = "Pat:44:46010", arr = 35, dep = 36 },
   { node = "Pat:44:47200", arr = 53, dep = 53 },
+  { node = "Pat:44:42790", arr = 7, dep = 15 },
   { node = "Pat:44:42107", arr = 24, dep = 25 },
   { node = "Pat:44:41164", arr = 41, dep = "" },
 ]
-travel = [92, 17, 31, 16]
-halts = [13, 3, 4, 1]
+travel = [92, 17, 14, 9, 16]
+halts = [13, 3, 2, 1, 1]
 
 [trainruns.back]
 to = "Obertraun-Dachsteinhöhlen"
@@ -1196,12 +1536,13 @@ last = "17:18"
 stops = [
   { node = "Pat:44:41164", arr = "", dep = 18 },
   { node = "Pat:44:42107", arr = 34, dep = 35 },
+  { node = "Pat:44:42790", arr = 44, dep = 53 },
   { node = "Pat:44:47200", arr = 7, dep = 7 },
   { node = "Pat:44:46010", arr = 23, dep = 24 },
   { node = "Pat:44:46640", arr = 52, dep = "" },
 ]
-travel = [16, 32, 16, 88]
-halts = [1, 4, 3, 13]
+travel = [16, 9, 14, 16, 88]
+halts = [1, 1, 2, 3, 13]
 
 [[trainruns]]
 id = "R-rottenegg-oo-linz-donau-urfahr"
@@ -1352,6 +1693,99 @@ travel = [15]
 halts = [4]
 
 [[trainruns]]
+id = "R-vocklamarkt-attersee-attersee"
+category = "R"
+name = "Vöcklamarkt – Attersee/Attersee"
+frequency = 60
+symmetry = -1
+
+[trainruns.fwd]
+to = "Attersee"
+frequency = 60
+trips = 19
+numbers = "R 8302–8304, 8308–8310, 8316–8324, 8330–8348"
+first = "08:34"
+last = "21:34"
+stops = [
+  { node = "Pat:44:47860", arr = "", dep = 34 },
+  { node = "Pat:44:47360", arr = 57, dep = "" },
+]
+travel = [23]
+halts = [12]
+
+[trainruns.back]
+to = "Vöcklamarkt"
+frequency = 60
+trips = 19
+numbers = "R 8301–8303, 8309–8311, 8315–8323, 8327–8329, 8333–8347"
+first = "08:01"
+last = "22:01"
+stops = [
+  { node = "Pat:44:47360", arr = "", dep = 1 },
+  { node = "Pat:44:47860", arr = 24, dep = "" },
+]
+travel = [23]
+halts = [12]
+
+[[trainruns]]
+id = "R-vorchdorf-eggenberg-gmunden"
+category = "R"
+name = "Vorchdorf-Eggenberg – Gmunden"
+frequency = 15
+symmetry = -0.5
+
+[trainruns.fwd]
+to = "Gmunden"
+frequency = 15
+trips = 67
+numbers = "R 301–309, 313–371, 401–409, 413–465"
+first = "04:21"
+last = "21:37"
+stops = [
+  { node = "Pat:44:46264", arr = "", dep = 7 },
+  { node = "Pat:44:46002", arr = 13, dep = 0 },
+  { node = "Pat:44:46010", arr = 3, dep = "" },
+]
+travel = [21, 18]
+halts = [13, 11]
+
+[trainruns.back]
+to = "Vorchdorf-Eggenberg"
+frequency = 15
+trips = 67
+numbers = "R 302–306, 310–370, 402–404, 408–468"
+first = "05:10"
+last = "23:26"
+stops = [
+  { node = "Pat:44:46010", arr = "", dep = 11 },
+  { node = "Pat:44:46002", arr = 13, dep = 0 },
+  { node = "Pat:44:46264", arr = 7, dep = "" },
+]
+travel = [17, 22]
+halts = [11, 13]
+
+[[trainruns]]
+id = "R-vorchdorf-eggenberg-lambach-oo"
+category = "R"
+name = "Vorchdorf-Eggenberg – Lambach OÖ"
+frequency = 120
+symmetry = ""
+
+[trainruns.fwd]
+to = "Lambach OÖ"
+frequency = 120
+trips = 3
+numbers = "R 8252, 8256, 8260"
+first = "13:24"
+last = "17:24"
+stops = [
+  { node = "Pat:44:46264", arr = "", dep = 24 },
+  { node = "Pat:44:42790", arr = 49, dep = "" },
+]
+travel = [25]
+halts = [11]
+
+[[trainruns]]
 id = "R-wels-hbf-sattledt"
 category = "R"
 name = "Wels Hbf – Sattledt"
@@ -1397,9 +1831,9 @@ travel = [70, 19]
 halts = [10, 2]
 
 [[trainruns]]
-id = "REX-linz-donau-hbf-wei-enbach-st-gallen"
+id = "REX-linz-donau-hbf-wei-enbach-enns-st-gallen"
 category = "REX"
-name = "Linz/Donau Hbf – Weißenbach-St.Gallen"
+name = "Linz/Donau Hbf – Weißenbach/Enns-St.Gallen"
 frequency = 120
 symmetry = 0
 
@@ -1487,7 +1921,7 @@ id = "REX-neumarkt-wallersee-linz-donau-hbf"
 category = "REX"
 name = "Neumarkt/Wallersee – Linz/Donau Hbf"
 frequency = ""
-symmetry = -0.5
+symmetry = -1
 
 [trainruns.fwd]
 to = "Linz/Donau Hbf"
@@ -1498,13 +1932,15 @@ first = "05:30"
 last = "05:56"
 stops = [
   { node = "Pat:45:50273", arr = "", dep = 30 },
+  { node = "Pat:44:47860", arr = 56, dep = 56 },
   { node = "Pat:44:47000", arr = 11, dep = 12 },
   { node = "Pat:44:47200", arr = 15, dep = 16 },
+  { node = "Pat:44:42790", arr = 29, dep = 30 },
   { node = "Pat:44:42107", arr = 38, dep = 41 },
   { node = "Pat:44:41164", arr = 57, dep = "" },
 ]
-travel = [41, 3, 22, 16]
-halts = [8, 0, 3, 1]
+travel = [26, 15, 3, 13, 8, 16]
+halts = [4, 3, 0, 1, 1, 1]
 
 [trainruns.back]
 to = "Freilassing"
@@ -1516,12 +1952,14 @@ last = "06:19"
 stops = [
   { node = "Pat:44:41164", arr = "", dep = 3 },
   { node = "Pat:44:42107", arr = 19, dep = 20 },
+  { node = "Pat:44:42790", arr = 27, dep = 28 },
   { node = "Pat:44:47200", arr = 40, dep = 44 },
   { node = "Pat:44:47000", arr = 47, dep = 48 },
+  { node = "Pat:44:47860", arr = 58, dep = 59 },
   { node = "Pat:45:50273", arr = 20, dep = "" },
 ]
-travel = [16, 20, 3, 32]
-halts = [1, 2, 0, 4]
+travel = [16, 7, 12, 3, 10, 21]
+halts = [1, 0, 1, 0, 0, 3]
 
 [[trainruns]]
 id = "REX-passau-hbf-linz-donau-hbf"
@@ -1586,11 +2024,12 @@ stops = [
   { node = "Pat:44:46640", arr = 28, dep = 28 },
   { node = "Pat:44:46010", arr = 35, dep = 36 },
   { node = "Pat:44:47200", arr = 50, dep = 53 },
+  { node = "Pat:44:42790", arr = 7, dep = 15 },
   { node = "Pat:44:42107", arr = 24, dep = 25 },
   { node = "Pat:44:41164", arr = 41, dep = "" },
 ]
-travel = [59, 12, 67, 14, 31, 16]
-halts = [8, 1, 8, 1, 4, 1]
+travel = [59, 12, 67, 14, 14, 9, 16]
+halts = [8, 1, 8, 1, 2, 1, 1]
 
 [trainruns.back]
 to = "Selzthal"
@@ -1602,14 +2041,15 @@ last = "18:18"
 stops = [
   { node = "Pat:44:41164", arr = "", dep = 18 },
   { node = "Pat:44:42107", arr = 34, dep = 35 },
+  { node = "Pat:44:42790", arr = 44, dep = 53 },
   { node = "Pat:44:47200", arr = 7, dep = 8 },
   { node = "Pat:44:46010", arr = 23, dep = 24 },
   { node = "Pat:44:46640", arr = 28, dep = 28 },
   { node = "Pat:46:7063", arr = 41, dep = 42 },
   { node = "Pat:46:6938", arr = 43, dep = "" },
 ]
-travel = [16, 32, 15, 64, 13, 61]
-halts = [1, 4, 2, 8, 1, 8]
+travel = [16, 9, 14, 15, 64, 13, 61]
+halts = [1, 1, 2, 2, 8, 1, 8]
 
 [[trainruns]]
 id = "REX-selzthal-linz-donau-hbf-via-micheldorf-in-oo"
@@ -1829,6 +2269,27 @@ travel = [62, 30, 38, 4]
 halts = [3, 3, 8, 0]
 
 [[trainruns]]
+id = "S-eferding-linz-donau-hbf"
+category = "S"
+name = "Eferding – Linz/Donau Hbf"
+frequency = 60
+symmetry = ""
+
+[trainruns.fwd]
+to = "Linz/Donau Hbf"
+frequency = 60
+trips = 25
+numbers = "S 8002, 8006–8010, 8014, 8018, 8022, …"
+first = "05:00"
+last = "22:02"
+stops = [
+  { node = "Pat:44:42505", arr = "", dep = 2 },
+  { node = "Pat:44:41164", arr = 42, dep = "" },
+]
+travel = [40]
+halts = [17]
+
+[[trainruns]]
 id = "S-linz-donau-hbf-garsten"
 category = "S"
 name = "Linz/Donau Hbf – Garsten"
@@ -1907,6 +2368,47 @@ travel = [45, 5, 10]
 halts = [9, 1, 3]
 
 [[trainruns]]
+id = "S-linz-donau-hbf-peuerbach"
+category = "S"
+name = "Linz/Donau Hbf – Peuerbach"
+frequency = 60
+symmetry = -15
+
+[trainruns.fwd]
+to = "Peuerbach"
+frequency = 60
+trips = 34
+numbers = "S 8001–8025, 8029, 8033, 8037, 8041, …"
+first = "05:15"
+last = "22:18"
+stops = [
+  { node = "Pat:44:41164", arr = "", dep = 18 },
+  { node = "Pat:44:42505", arr = 2, dep = 2 },
+  { node = "Pat:44:47570", arr = 29, dep = 30 },
+  { node = "Pat:44:47675", arr = 35, dep = 35 },
+  { node = "Pat:44:47680", arr = 40, dep = "" },
+]
+travel = [44, 27, 5, 5]
+halts = [17, 10, 1, 0]
+
+[trainruns.back]
+to = "Linz/Donau Hbf"
+frequency = 60
+trips = 9
+numbers = "S 8000, 8004, 8012, 8016, 8020, …"
+first = "04:50"
+last = "12:50"
+stops = [
+  { node = "Pat:44:47680", arr = "", dep = 50 },
+  { node = "Pat:44:47675", arr = 55, dep = 55 },
+  { node = "Pat:44:47570", arr = 0, dep = 0 },
+  { node = "Pat:44:42505", arr = 28, dep = 28 },
+  { node = "Pat:44:41164", arr = 12, dep = "" },
+]
+travel = [5, 5, 28, 44]
+halts = [0, 1, 10, 17]
+
+[[trainruns]]
 id = "S-linz-donau-hbf-summerau"
 category = "S"
 name = "Linz/Donau Hbf – Summerau"
@@ -1982,6 +2484,97 @@ stops = [
 ]
 travel = [4, 37, 30, 66]
 halts = [0, 8, 3, 3]
+
+[[trainruns]]
+id = "SLB-burmoos-ostermiething"
+category = "SLB"
+name = "Bürmoos – Ostermiething"
+frequency = 60
+symmetry = -6.5
+
+[trainruns.fwd]
+to = "S-Bahn"
+frequency = 60
+trips = 12
+numbers = "SLB 805, 809, 813, 817, 821, …"
+first = "05:43"
+last = "23:43"
+stops = [
+  { node = "Pat:45:50077", arr = "", dep = 43 },
+  { node = "Pat:44:47634", arr = 57, dep = "" },
+]
+travel = [14]
+halts = [8]
+
+[trainruns.back]
+to = "Hauptbahnhof"
+frequency = 30
+trips = 8
+numbers = "SLB 102–116"
+first = "04:49"
+last = "08:19"
+stops = [
+  { node = "Pat:44:47634", arr = "", dep = 19 },
+  { node = "Pat:45:50077", arr = 4, dep = "" },
+]
+travel = [15]
+halts = [8]
+
+[[trainruns]]
+id = "SLB-burmoos-ostermiething-2"
+category = "SLB"
+name = "Bürmoos – Ostermiething"
+frequency = 60
+symmetry = ""
+
+[trainruns.fwd]
+to = "S-Bahn"
+frequency = 60
+trips = 4
+numbers = "SLB 803, 807, 811, 815"
+first = "05:13"
+last = "08:13"
+stops = [
+  { node = "Pat:45:50077", arr = "", dep = 13 },
+  { node = "Pat:44:47634", arr = 27, dep = "" },
+]
+travel = [14]
+halts = [8]
+
+[[trainruns]]
+id = "SLB-ostermiething-burmoos"
+category = "SLB"
+name = "Ostermiething – Bürmoos"
+frequency = 30
+symmetry = 7
+
+[trainruns.fwd]
+to = "S-Bahn"
+frequency = 30
+trips = 22
+numbers = "SLB 818, 822, 826, 830, 834–862, …"
+first = "09:03"
+last = "23:03"
+stops = [
+  { node = "Pat:44:47634", arr = "", dep = 3 },
+  { node = "Pat:45:50077", arr = 18, dep = "" },
+]
+travel = [15]
+halts = [8]
+
+[trainruns.back]
+to = "S-Bahn"
+frequency = 30
+trips = 14
+numbers = "SLB 135–159, 835"
+first = "13:26"
+last = "19:56"
+stops = [
+  { node = "Pat:45:50077", arr = "", dep = 26 },
+  { node = "Pat:44:47634", arr = 10, dep = "" },
+]
+travel = [14]
+halts = [8]
 
 [[trainruns]]
 id = "WB-linz-donau-hbf-passau-hbf"
@@ -2091,8 +2684,8 @@ source = "Pat:43:7242"
 target = "Pat:43:7243"
 km = 5.5
 sections = [
-  { trainrun = "R-linz-donau-hbf-wei-enbach-st-gallen", sourceDeparture = 41, targetArrival = 44, targetDeparture = 10, sourceArrival = 13, travelTime = 3, backwardTravelTime = 3 },
-  { trainrun = "REX-linz-donau-hbf-wei-enbach-st-gallen", sourceDeparture = 11, targetArrival = 14, targetDeparture = 44, sourceArrival = 47, travelTime = 3, backwardTravelTime = 3 },
+  { trainrun = "R-linz-donau-hbf-wei-enbach-enns-st-gallen", sourceDeparture = 41, targetArrival = 44, targetDeparture = 10, sourceArrival = 13, travelTime = 3, backwardTravelTime = 3 },
+  { trainrun = "REX-linz-donau-hbf-wei-enbach-enns-st-gallen", sourceDeparture = 11, targetArrival = 14, targetDeparture = 44, sourceArrival = 47, travelTime = 3, backwardTravelTime = 3 },
   { trainrun = "S-linz-donau-hbf-garsten", sourceDeparture = 41, targetArrival = 44, targetDeparture = 14, sourceArrival = 17, travelTime = 3, backwardTravelTime = 3 },
 ]
 
@@ -2102,6 +2695,7 @@ target = "Pat:44:41164"
 km = 24.2
 sections = [
   { trainrun = "IC-neumarkt-wallersee-wien-meidling", sourceDeparture = 15, targetArrival = 28, targetDeparture = 32, sourceArrival = 45, travelTime = 13, backwardTravelTime = 13 },
+  { trainrun = "IC-wien-meidling-attnang-puchheim", sourceDeparture = 1, targetArrival = 13, targetDeparture = 46, sourceArrival = 57, travelTime = 12, backwardTravelTime = 11 },
   { trainrun = "ICE-passau-hbf-wien-meidling", sourceDeparture = 22, targetArrival = 32, targetDeparture = 28, sourceArrival = 38, travelTime = 10, backwardTravelTime = 10 },
   { trainrun = "RJX-attnang-puchheim-wien-meidling", sourceDeparture = "", targetArrival = "", targetDeparture = 17, sourceArrival = 26, travelTime = "", backwardTravelTime = 9 },
   { trainrun = "RJX-wels-hbf-wien-meidling", sourceDeparture = 34, targetArrival = 43, targetDeparture = 20, sourceArrival = 29, travelTime = 9, backwardTravelTime = 9 },
@@ -2113,8 +2707,8 @@ source = "Pat:43:7242"
 target = "Pat:44:43900"
 km = 23.1
 sections = [
-  { trainrun = "R-linz-donau-hbf-wei-enbach-st-gallen", sourceDeparture = 21, targetArrival = 57, targetDeparture = 9, sourceArrival = 37, travelTime = 36, backwardTravelTime = 28 },
-  { trainrun = "REX-linz-donau-hbf-wei-enbach-st-gallen", sourceDeparture = 47, targetArrival = 15, targetDeparture = 43, sourceArrival = 11, travelTime = 28, backwardTravelTime = 28 },
+  { trainrun = "R-linz-donau-hbf-wei-enbach-enns-st-gallen", sourceDeparture = 21, targetArrival = 57, targetDeparture = 9, sourceArrival = 37, travelTime = 36, backwardTravelTime = 28 },
+  { trainrun = "REX-linz-donau-hbf-wei-enbach-enns-st-gallen", sourceDeparture = 47, targetArrival = 15, targetDeparture = 43, sourceArrival = 11, travelTime = 28, backwardTravelTime = 28 },
   { trainrun = "S-linz-donau-hbf-garsten", sourceDeparture = 21, targetArrival = 49, targetDeparture = 9, sourceArrival = 37, travelTime = 28, backwardTravelTime = 28 },
 ]
 
@@ -2124,6 +2718,7 @@ target = "Pat:49:1015"
 km = 158.5
 sections = [
   { trainrun = "IC-neumarkt-wallersee-wien-meidling", sourceDeparture = 50, targetArrival = 56, targetDeparture = 4, sourceArrival = 10, travelTime = 66, backwardTravelTime = 66 },
+  { trainrun = "IC-wien-meidling-attnang-puchheim", sourceDeparture = 57, targetArrival = 9, targetDeparture = 45, sourceArrival = 1, travelTime = 72, backwardTravelTime = 76 },
   { trainrun = "ICE-passau-hbf-wien-meidling", sourceDeparture = 38, targetArrival = 41, targetDeparture = 20, sourceArrival = 22, travelTime = 63, backwardTravelTime = 62 },
   { trainrun = "RJX-attnang-puchheim-wien-meidling", sourceDeparture = 26, targetArrival = 25, targetDeparture = "", sourceArrival = "", travelTime = 59, backwardTravelTime = "" },
   { trainrun = "RJX-wels-hbf-wien-meidling", sourceDeparture = 29, targetArrival = 28, targetDeparture = 35, sourceArrival = 34, travelTime = 59, backwardTravelTime = 59 },
@@ -2135,8 +2730,8 @@ source = "Pat:43:7243"
 target = "Pat:44:41164"
 km = 20.7
 sections = [
-  { trainrun = "R-linz-donau-hbf-wei-enbach-st-gallen", sourceDeparture = 44, targetArrival = 4, targetDeparture = 49, sourceArrival = 9, travelTime = 20, backwardTravelTime = 20 },
-  { trainrun = "REX-linz-donau-hbf-wei-enbach-st-gallen", sourceDeparture = 15, targetArrival = 39, targetDeparture = 23, sourceArrival = 43, travelTime = 24, backwardTravelTime = 20 },
+  { trainrun = "R-linz-donau-hbf-wei-enbach-enns-st-gallen", sourceDeparture = 44, targetArrival = 4, targetDeparture = 49, sourceArrival = 9, travelTime = 20, backwardTravelTime = 20 },
+  { trainrun = "REX-linz-donau-hbf-wei-enbach-enns-st-gallen", sourceDeparture = 15, targetArrival = 39, targetDeparture = 23, sourceArrival = 43, travelTime = 24, backwardTravelTime = 20 },
   { trainrun = "REX-st-nikola-struden-linz-donau-hbf", sourceDeparture = 5, targetArrival = 25, targetDeparture = 39, sourceArrival = 55, travelTime = 20, backwardTravelTime = 16 },
   { trainrun = "S-linz-donau-hbf-garsten", sourceDeparture = 44, targetArrival = 4, targetDeparture = 53, sourceArrival = 13, travelTime = 20, backwardTravelTime = 20 },
 ]
@@ -2160,6 +2755,14 @@ sections = [
   { trainrun = "REX-passau-hbf-linz-donau-hbf", sourceDeparture = 27, targetArrival = 50, targetDeparture = 57, sourceArrival = 18, travelTime = 23, backwardTravelTime = 21 },
   { trainrun = "RJX-wien-meidling-passau-hbf", sourceDeparture = 39, targetArrival = 56, targetDeparture = 3, sourceArrival = 21, travelTime = 17, backwardTravelTime = 18 },
   { trainrun = "WB-linz-donau-hbf-passau-hbf", sourceDeparture = 4, targetArrival = 23, targetDeparture = 43, sourceArrival = 59, travelTime = 19, backwardTravelTime = 16 },
+]
+
+[[edges]]
+source = "Pat:44:40156"
+target = "Pat:44:47675"
+km = 9.2
+sections = [
+  { trainrun = "R-neumarkt-im-hausruckkreis-kallham-linz-donau-hbf", sourceDeparture = 40, targetArrival = 54, targetDeparture = 6, sourceArrival = 20, travelTime = 14, backwardTravelTime = 14 },
 ]
 
 [[edges]]
@@ -2254,10 +2857,28 @@ sections = [
 
 [[edges]]
 source = "Pat:44:41164"
+target = "Pat:44:42505"
+km = 24.2
+sections = [
+  { trainrun = "R-neumarkt-im-hausruckkreis-kallham-linz-donau-hbf", sourceDeparture = 48, targetArrival = 32, targetDeparture = 28, sourceArrival = 12, travelTime = 44, backwardTravelTime = 44 },
+  { trainrun = "S-eferding-linz-donau-hbf", sourceDeparture = "", targetArrival = "", targetDeparture = 2, sourceArrival = 42, travelTime = "", backwardTravelTime = 40 },
+  { trainrun = "S-linz-donau-hbf-peuerbach", sourceDeparture = 18, targetArrival = 2, targetDeparture = 28, sourceArrival = 12, travelTime = 44, backwardTravelTime = 44 },
+]
+
+[[edges]]
+source = "Pat:44:41164"
 target = "Pat:44:45090"
 km = 32.3
 sections = [
   { trainrun = "EC-linz-donau-hbf-ceske-budejovice", sourceDeparture = 54, targetArrival = 23, targetDeparture = 37, sourceArrival = 6, travelTime = 29, backwardTravelTime = 29 },
+]
+
+[[edges]]
+source = "Pat:44:41164"
+target = "Pat:44:47200"
+km = 54.3
+sections = [
+  { trainrun = "IC-wien-meidling-attnang-puchheim", sourceDeparture = 15, targetArrival = 41, targetDeparture = 17, sourceArrival = 44, travelTime = 26, backwardTravelTime = 27 },
 ]
 
 [[edges]]
@@ -2306,14 +2927,21 @@ sections = [
 
 [[edges]]
 source = "Pat:44:42107"
+target = "Pat:44:42790"
+km = 13.2
+sections = [
+  { trainrun = "R-linz-donau-hbf-neumarkt-wallersee", sourceDeparture = 22, targetArrival = 32, targetDeparture = 27, sourceArrival = 37, travelTime = 10, backwardTravelTime = 10 },
+  { trainrun = "R-obertraun-dachsteinhohlen-linz-donau-hbf", sourceDeparture = 35, targetArrival = 44, targetDeparture = 15, sourceArrival = 24, travelTime = 9, backwardTravelTime = 9 },
+  { trainrun = "REX-neumarkt-wallersee-linz-donau-hbf", sourceDeparture = 20, targetArrival = 27, targetDeparture = 30, sourceArrival = 38, travelTime = 7, backwardTravelTime = 8 },
+  { trainrun = "REX-selzthal-linz-donau-hbf", sourceDeparture = 35, targetArrival = 44, targetDeparture = 15, sourceArrival = 24, travelTime = 9, backwardTravelTime = 9 },
+]
+
+[[edges]]
+source = "Pat:44:42107"
 target = "Pat:44:47200"
 km = 29.8
 sections = [
   { trainrun = "IC-neumarkt-wallersee-wien-meidling", sourceDeparture = 46, targetArrival = 58, targetDeparture = 1, sourceArrival = 14, travelTime = 12, backwardTravelTime = 13 },
-  { trainrun = "R-linz-donau-hbf-neumarkt-wallersee", sourceDeparture = 22, targetArrival = 50, targetDeparture = 10, sourceArrival = 37, travelTime = 28, backwardTravelTime = 27 },
-  { trainrun = "R-obertraun-dachsteinhohlen-linz-donau-hbf", sourceDeparture = 35, targetArrival = 7, targetDeparture = 53, sourceArrival = 24, travelTime = 32, backwardTravelTime = 31 },
-  { trainrun = "REX-neumarkt-wallersee-linz-donau-hbf", sourceDeparture = 20, targetArrival = 40, targetDeparture = 16, sourceArrival = 38, travelTime = 20, backwardTravelTime = 22 },
-  { trainrun = "REX-selzthal-linz-donau-hbf", sourceDeparture = 35, targetArrival = 7, targetDeparture = 53, sourceArrival = 24, travelTime = 32, backwardTravelTime = 31 },
   { trainrun = "RJX-attnang-puchheim-wien-meidling", sourceDeparture = "", targetArrival = "", targetDeparture = 46, sourceArrival = 59, travelTime = "", backwardTravelTime = 13 },
   { trainrun = "RJX-wels-hbf-wien-meidling", sourceDeparture = 2, targetArrival = 15, targetDeparture = "", sourceArrival = "", travelTime = 13, backwardTravelTime = "" },
   { trainrun = "WB-linz-donau-hbf-vocklabruck", sourceDeparture = 11, targetArrival = 23, targetDeparture = 7, sourceArrival = 19, travelTime = 12, backwardTravelTime = 12 },
@@ -2346,6 +2974,36 @@ sections = [
 ]
 
 [[edges]]
+source = "Pat:44:42505"
+target = "Pat:44:47570"
+km = 17.9
+sections = [
+  { trainrun = "R-neumarkt-im-hausruckkreis-kallham-linz-donau-hbf", sourceDeparture = 32, targetArrival = 59, targetDeparture = 0, sourceArrival = 28, travelTime = 27, backwardTravelTime = 28 },
+  { trainrun = "S-linz-donau-hbf-peuerbach", sourceDeparture = 2, targetArrival = 29, targetDeparture = 0, sourceArrival = 28, travelTime = 27, backwardTravelTime = 28 },
+]
+
+[[edges]]
+source = "Pat:44:42790"
+target = "Pat:44:46264"
+km = 14.6
+sections = [
+  { trainrun = "R-lambach-oo-vorchdorf-eggenberg", sourceDeparture = 40, targetArrival = 5, targetDeparture = 54, sourceArrival = 19, travelTime = 25, backwardTravelTime = 25 },
+  { trainrun = "R-lambach-oo-vorchdorf-eggenberg-2", sourceDeparture = 53, targetArrival = 17, targetDeparture = 4, sourceArrival = 28, travelTime = 24, backwardTravelTime = 24 },
+  { trainrun = "R-vorchdorf-eggenberg-lambach-oo", sourceDeparture = "", targetArrival = "", targetDeparture = 24, sourceArrival = 49, travelTime = "", backwardTravelTime = 25 },
+]
+
+[[edges]]
+source = "Pat:44:42790"
+target = "Pat:44:47200"
+km = 11.1
+sections = [
+  { trainrun = "R-linz-donau-hbf-neumarkt-wallersee", sourceDeparture = 33, targetArrival = 50, targetDeparture = 10, sourceArrival = 26, travelTime = 17, backwardTravelTime = 16 },
+  { trainrun = "R-obertraun-dachsteinhohlen-linz-donau-hbf", sourceDeparture = 53, targetArrival = 7, targetDeparture = 53, sourceArrival = 7, travelTime = 14, backwardTravelTime = 14 },
+  { trainrun = "REX-neumarkt-wallersee-linz-donau-hbf", sourceDeparture = 28, targetArrival = 40, targetDeparture = 16, sourceArrival = 29, travelTime = 12, backwardTravelTime = 13 },
+  { trainrun = "REX-selzthal-linz-donau-hbf", sourceDeparture = 53, targetArrival = 7, targetDeparture = 53, sourceArrival = 7, travelTime = 14, backwardTravelTime = 14 },
+]
+
+[[edges]]
 source = "Pat:44:43510"
 target = "Pat:46:6938"
 km = 45.7
@@ -2359,8 +3017,8 @@ source = "Pat:44:43900"
 target = "Pat:44:46940"
 km = 31
 sections = [
-  { trainrun = "R-linz-donau-hbf-wei-enbach-st-gallen", sourceDeparture = 57, targetArrival = 48, targetDeparture = 22, sourceArrival = 9, travelTime = 51, backwardTravelTime = 47 },
-  { trainrun = "REX-linz-donau-hbf-wei-enbach-st-gallen", sourceDeparture = 16, targetArrival = 4, targetDeparture = 58, sourceArrival = 43, travelTime = 48, backwardTravelTime = 45 },
+  { trainrun = "R-linz-donau-hbf-wei-enbach-enns-st-gallen", sourceDeparture = 57, targetArrival = 48, targetDeparture = 22, sourceArrival = 9, travelTime = 51, backwardTravelTime = 47 },
+  { trainrun = "REX-linz-donau-hbf-wei-enbach-enns-st-gallen", sourceDeparture = 16, targetArrival = 4, targetDeparture = 58, sourceArrival = 43, travelTime = 48, backwardTravelTime = 45 },
 ]
 
 [[edges]]
@@ -2412,6 +3070,22 @@ sections = [
 ]
 
 [[edges]]
+source = "Pat:44:46002"
+target = "Pat:44:46010"
+km = 4.8
+sections = [
+  { trainrun = "R-vorchdorf-eggenberg-gmunden", sourceDeparture = 0, targetArrival = 3, targetDeparture = 11, sourceArrival = 13, travelTime = 18, backwardTravelTime = 17 },
+]
+
+[[edges]]
+source = "Pat:44:46002"
+target = "Pat:44:46264"
+km = 12.7
+sections = [
+  { trainrun = "R-vorchdorf-eggenberg-gmunden", sourceDeparture = 0, targetArrival = 7, targetDeparture = 7, sourceArrival = 13, travelTime = 22, backwardTravelTime = 21 },
+]
+
+[[edges]]
 source = "Pat:44:46010"
 target = "Pat:44:46640"
 km = 54.3
@@ -2446,8 +3120,8 @@ target = "Pat:44:46950"
 km = 3.2
 sections = [
   { trainrun = "R-kleinreifling-waidhofen-ybbs", sourceDeparture = 52, targetArrival = 56, targetDeparture = 4, sourceArrival = 7, travelTime = 4, backwardTravelTime = 3 },
-  { trainrun = "R-linz-donau-hbf-wei-enbach-st-gallen", sourceDeparture = 48, targetArrival = 52, targetDeparture = 18, sourceArrival = 21, travelTime = 4, backwardTravelTime = 3 },
-  { trainrun = "REX-linz-donau-hbf-wei-enbach-st-gallen", sourceDeparture = 4, targetArrival = 8, targetDeparture = 54, sourceArrival = 57, travelTime = 4, backwardTravelTime = 3 },
+  { trainrun = "R-linz-donau-hbf-wei-enbach-enns-st-gallen", sourceDeparture = 48, targetArrival = 52, targetDeparture = 18, sourceArrival = 21, travelTime = 4, backwardTravelTime = 3 },
+  { trainrun = "REX-linz-donau-hbf-wei-enbach-enns-st-gallen", sourceDeparture = 4, targetArrival = 8, targetDeparture = 54, sourceArrival = 57, travelTime = 4, backwardTravelTime = 3 },
 ]
 
 [[edges]]
@@ -2455,8 +3129,8 @@ source = "Pat:44:46950"
 target = "Pat:46:7456"
 km = 14.7
 sections = [
-  { trainrun = "R-linz-donau-hbf-wei-enbach-st-gallen", sourceDeparture = 53, targetArrival = 7, targetDeparture = 3, sourceArrival = 17, travelTime = 14, backwardTravelTime = 14 },
-  { trainrun = "REX-linz-donau-hbf-wei-enbach-st-gallen", sourceDeparture = 9, targetArrival = 23, targetDeparture = 38, sourceArrival = 52, travelTime = 14, backwardTravelTime = 14 },
+  { trainrun = "R-linz-donau-hbf-wei-enbach-enns-st-gallen", sourceDeparture = 53, targetArrival = 7, targetDeparture = 3, sourceArrival = 17, travelTime = 14, backwardTravelTime = 14 },
+  { trainrun = "REX-linz-donau-hbf-wei-enbach-enns-st-gallen", sourceDeparture = 9, targetArrival = 23, targetDeparture = 38, sourceArrival = 52, travelTime = 14, backwardTravelTime = 14 },
 ]
 
 [[edges]]
@@ -2482,12 +3156,19 @@ sections = [
 
 [[edges]]
 source = "Pat:44:47000"
+target = "Pat:44:47860"
+km = 12.6
+sections = [
+  { trainrun = "R-linz-donau-hbf-neumarkt-wallersee", sourceDeparture = 15, targetArrival = 30, targetDeparture = 27, sourceArrival = 42, travelTime = 15, backwardTravelTime = 15 },
+  { trainrun = "REX-neumarkt-wallersee-linz-donau-hbf", sourceDeparture = 48, targetArrival = 58, targetDeparture = 56, sourceArrival = 11, travelTime = 10, backwardTravelTime = 15 },
+]
+
+[[edges]]
+source = "Pat:44:47000"
 target = "Pat:45:50273"
 km = 41
 sections = [
   { trainrun = "IC-neumarkt-wallersee-wien-meidling", sourceDeparture = 6, targetArrival = 30, targetDeparture = 30, sourceArrival = 54, travelTime = 24, backwardTravelTime = 24 },
-  { trainrun = "R-linz-donau-hbf-neumarkt-wallersee", sourceDeparture = 15, targetArrival = 59, targetDeparture = 59, sourceArrival = 42, travelTime = 44, backwardTravelTime = 43 },
-  { trainrun = "REX-neumarkt-wallersee-linz-donau-hbf", sourceDeparture = 48, targetArrival = 20, targetDeparture = 30, sourceArrival = 11, travelTime = 32, backwardTravelTime = 41 },
 ]
 
 [[edges]]
@@ -2497,6 +3178,52 @@ km = 32.6
 sections = [
   { trainrun = "R-attnang-puchheim-scharding", sourceDeparture = 16, targetArrival = 56, targetDeparture = 1, sourceArrival = 42, travelTime = 40, backwardTravelTime = 41 },
   { trainrun = "R-scharding-attnang-puchheim", sourceDeparture = "", targetArrival = "", targetDeparture = 10, sourceArrival = 49, travelTime = "", backwardTravelTime = 39 },
+]
+
+[[edges]]
+source = "Pat:44:47360"
+target = "Pat:44:47860"
+km = 13.4
+sections = [
+  { trainrun = "R-vocklamarkt-attersee-attersee", sourceDeparture = 1, targetArrival = 24, targetDeparture = 34, sourceArrival = 57, travelTime = 23, backwardTravelTime = 23 },
+]
+
+[[edges]]
+source = "Pat:44:47570"
+target = "Pat:44:47675"
+km = 3.4
+sections = [
+  { trainrun = "R-neumarkt-im-hausruckkreis-kallham-linz-donau-hbf", sourceDeparture = 0, targetArrival = 5, targetDeparture = 55, sourceArrival = 0, travelTime = 5, backwardTravelTime = 5 },
+  { trainrun = "S-linz-donau-hbf-peuerbach", sourceDeparture = 30, targetArrival = 35, targetDeparture = 55, sourceArrival = 0, travelTime = 5, backwardTravelTime = 5 },
+]
+
+[[edges]]
+source = "Pat:44:47634"
+target = "Pat:45:50077"
+km = 11.5
+sections = [
+  { trainrun = "SLB-burmoos-ostermiething", sourceDeparture = 19, targetArrival = 4, targetDeparture = 43, sourceArrival = 57, travelTime = 15, backwardTravelTime = 14 },
+  { trainrun = "SLB-burmoos-ostermiething-2", sourceDeparture = "", targetArrival = "", targetDeparture = 13, sourceArrival = 27, travelTime = "", backwardTravelTime = 14 },
+  { trainrun = "SLB-ostermiething-burmoos", sourceDeparture = 3, targetArrival = 18, targetDeparture = 26, sourceArrival = 10, travelTime = 15, backwardTravelTime = 14 },
+]
+
+[[edges]]
+source = "Pat:44:47675"
+target = "Pat:44:47680"
+km = 3.6
+sections = [
+  { trainrun = "R-niederspaching-peuerbach", sourceDeparture = 6, targetArrival = 11, targetDeparture = 48, sourceArrival = 53, travelTime = 5, backwardTravelTime = 5 },
+  { trainrun = "R-niederspaching-peuerbach-2", sourceDeparture = 57, targetArrival = 2, targetDeparture = "", sourceArrival = "", travelTime = 5, backwardTravelTime = "" },
+  { trainrun = "S-linz-donau-hbf-peuerbach", sourceDeparture = 35, targetArrival = 40, targetDeparture = 50, sourceArrival = 55, travelTime = 5, backwardTravelTime = 5 },
+]
+
+[[edges]]
+source = "Pat:44:47860"
+target = "Pat:45:50273"
+km = 24.9
+sections = [
+  { trainrun = "R-linz-donau-hbf-neumarkt-wallersee", sourceDeparture = 31, targetArrival = 59, targetDeparture = 59, sourceArrival = 26, travelTime = 28, backwardTravelTime = 27 },
+  { trainrun = "REX-neumarkt-wallersee-linz-donau-hbf", sourceDeparture = 59, targetArrival = 20, targetDeparture = 30, sourceArrival = 56, travelTime = 21, backwardTravelTime = 26 },
 ]
 
 [[edges]]
