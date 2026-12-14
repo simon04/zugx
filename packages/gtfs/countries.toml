@@ -45,6 +45,8 @@ licence = { name = "Datenlizenz Mobilitätsverbünde Österreich", url = "https:
 #   and trains are built
 # - the Stubaitalbahn, the Badner Bahn and the Wachaubahn run without train numbers: "STB 0548",
 #   "WLB 0548", "WHB 0915" from the first departure
+# - a train is cut into pieces at Kufstein, Wien Meidling, borders (RJX 160 Wien – Kufstein,
+#   Kufstein – Buchs): joined again into one trip, with the pieces' shapes and their offsets ("a@0|b@81234", loadShapes)
 fixups = [
   "delete from trips where route_id in (select route_id from routes where agency_id not like '%:%' and agency_id not in ('01', '02', '03', '08', '10'))",
   "delete from routes where agency_id not like '%:%' and agency_id not in ('01', '02', '03', '08', '10')",
@@ -72,6 +74,66 @@ fixups = [
   where coalesce(trip_short_name, '') = ''
     and route_id in (select route_id from routes where route_short_name in ('STB', 'BB', 'WHB'))
   """,
+  # joined trains: pieces of one train (same number and calendar, the next leaving the station
+  # the last one ends at within 30 minutes)
+  """
+  create temp table tx as
+  select t.trip_id, t.trip_short_name as n, t.service_id as sv, g.a as fseq, g.b as lseq,
+    coalesce(fs.parent_station, fs.stop_id) as fst, coalesce(ls.parent_station, ls.stop_id) as lst,
+    cast(substr(f.departure_time, 1, 2) as int) * 60 + cast(substr(f.departure_time, 4, 2) as int) as fm,
+    cast(substr(l.arrival_time, 1, 2) as int) * 60 + cast(substr(l.arrival_time, 4, 2) as int) as lm,
+    f.shape_dist_traveled as fd, l.shape_dist_traveled as ld
+  from trips t
+  join (select trip_id, min(stop_sequence) as a, max(stop_sequence) as b from stop_times group by trip_id) g
+    on g.trip_id = t.trip_id
+  join stop_times f on f.trip_id = t.trip_id and f.stop_sequence = g.a
+  join stop_times l on l.trip_id = t.trip_id and l.stop_sequence = g.b
+  join stops fs on fs.stop_id = f.stop_id
+  join stops ls on ls.stop_id = l.stop_id
+  where coalesce(t.trip_short_name, '') <> ''
+  """,
+  """
+  create temp table nx as
+  select a.trip_id as a, b.trip_id as b, a.lseq, b.fseq, a.ld, b.fd
+  from tx a join tx b on a.n = b.n and a.sv = b.sv and a.trip_id <> b.trip_id and a.lst = b.fst
+    and b.fm between a.lm and a.lm + 30
+  """,
+  "delete from nx where a in (select a from nx group by a having count(*) > 1) or b in (select b from nx group by b having count(*) > 1)",
+  """
+  create temp table ch as
+  with recursive c(head, trip, k, off) as (
+    select a, a, 0, 0.0 from nx where a not in (select b from nx)
+    union all
+    select c.head, nx.b, c.k + 1, c.off + coalesce(nx.ld, 0) - coalesce(nx.fd, 0) from c join nx on nx.a = c.trip
+  )
+  select * from c
+  """,
+  """
+  update stop_times set
+    departure_time = (select f.departure_time from nx join stop_times f on f.trip_id = nx.b and f.stop_sequence = nx.fseq
+      where nx.a = stop_times.trip_id),
+    pickup_type = (select f.pickup_type from nx join stop_times f on f.trip_id = nx.b and f.stop_sequence = nx.fseq
+      where nx.a = stop_times.trip_id)
+  where exists (select 1 from nx where nx.a = stop_times.trip_id and nx.lseq = stop_times.stop_sequence)
+  """,
+  "delete from stop_times where exists (select 1 from nx where nx.b = stop_times.trip_id and nx.fseq = stop_times.stop_sequence)",
+  """
+  update stop_times set
+    stop_sequence = stop_sequence + (select k from ch where ch.trip = stop_times.trip_id) * 100000,
+    shape_dist_traveled = shape_dist_traveled + (select off from ch where ch.trip = stop_times.trip_id),
+    trip_id = (select head from ch where ch.trip = stop_times.trip_id)
+  where trip_id in (select trip from ch where k > 0)
+  """,
+  """
+  update trips set
+    trip_headsign = (select t2.trip_headsign from ch join trips t2 on t2.trip_id = ch.trip
+      where ch.head = trips.trip_id order by ch.k desc limit 1),
+    shape_id = (select group_concat(p.shape_id || '@' || p.off, '|')
+      from (select t2.shape_id, ch.off from ch join trips t2 on t2.trip_id = ch.trip
+        where ch.head = trips.trip_id and t2.shape_id is not null order by ch.k) p)
+  where trip_id in (select head from ch where k > 0)
+  """,
+  "delete from trips where trip_id in (select trip from ch where k > 0)",
 ]
 
 [de]

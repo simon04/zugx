@@ -279,7 +279,19 @@ export interface Shape {
  * Loads the given shapes from `shapes.txt`, streamed (the ÖBB file is ~600 MB uncompressed):
  * env GTFS_DIR (unzipped) or the zip of {@link feedZip}.
  */
-export async function loadShapes(ids: Set<string>): Promise<Map<string, Shape>> {
+export async function loadShapes(wanted: Set<string>): Promise<Map<string, Shape>> {
+  // a joined trip's shape is its pieces' shapes with the offset of their shape_dist_traveled,
+  // "a@0|b@81234" (MVO cuts trains at Kufstein, Wien Meidling, borders: the db fix-up joins them;
+  // a piece without a shape leaves a gap)
+  const piece = (x: string) => {
+    const at = x.lastIndexOf("@");
+    return { id: x.slice(0, at), off: Number(x.slice(at + 1)) || 0 };
+  };
+  const joinedIds = [...wanted].filter((id) => id.includes("@"));
+  const ids = new Set([
+    ...[...wanted].filter((id) => !id.includes("@")),
+    ...joinedIds.flatMap((id) => id.split("|").map((x) => piece(x).id)),
+  ]);
   const pts = new Map<string, { seq: number[]; lat: number[]; lon: number[]; dist: number[] }>();
   let rest = "";
   let header: string[] | undefined;
@@ -344,6 +356,24 @@ export async function loadShapes(ids: Set<string>): Promise<Map<string, Shape>> 
       lat: Float32Array.from(order, (i) => p.lat[i]!),
       lon: Float32Array.from(order, (i) => p.lon[i]!),
       dist: Float32Array.from(order, (i) => p.dist[i]!),
+    });
+  }
+  for (const id of joinedIds) {
+    const joined = { lat: [] as number[], lon: [] as number[], dist: [] as number[] };
+    for (const { id: part, off } of id.split("|").map(piece)) {
+      const sh = out.get(part);
+      if (!sh) continue;
+      for (let i = 0; i < sh.lat.length; i++) {
+        joined.lat.push(sh.lat[i]!);
+        joined.lon.push(sh.lon[i]!);
+        joined.dist.push(sh.dist[i]! + off);
+      }
+    }
+    if (!joined.lat.length) continue;
+    out.set(id, {
+      lat: Float32Array.from(joined.lat),
+      lon: Float32Array.from(joined.lon),
+      dist: Float32Array.from(joined.dist),
     });
   }
   return out;
