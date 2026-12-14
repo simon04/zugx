@@ -62,3 +62,33 @@ Datenquelle dokumentieren können. Für Rückfragen stehe ich gerne zur Verfügu
 Mit freundlichen Grüßen
 Simon Legner
 zugx – https://zugx.legner.me
+
+---
+
+## Reply
+
+### MVO, 2026-12-14
+
+Reply from an MVO staff member, Mon, 14 Dec 2026, 21:27, Cc services@ and office@, subject "AW:
+Frage zur Datenlizenz Mobilitätsverbünde Österreich (Fahrplandaten Eisenbahn, GTFS)":
+
+> Vielen Dank für Ihre Anfrage und für die Verwendung unser Daten in Ihrer Anwendung.
+>
+> Ihre Fragen darf ich wie folgt beantworten:
+>
+> 1. Der Gültigkeitszeitraum der Datensätze nach Abschnitt 6(a) bzw. 7(d) bezieht sich auf das
+>    Fahrplanjahr.
+> 2. Es ist zulässig, dass ältere Stände der abgeleiteten Dateien in der Versionsgeschichte des
+>    öffentlichen Repositorys erhalten bleiben. Die Daten dürfen allerdings nicht mehr für die
+>    Anzeige aktueller Routing- und Auskunftsergebnisse herangezogen werden.
+> 3. Die Vertragsstrafe nach Abschnitt 7(d) gilt nicht bei nicht-kommerzieller Nutzung, sondern
+>    nur bei kommerzieller Nutzung und gleichzeitigen groben Verstößen wie angeführt.
+> 4. Die Quellenangabe ist wie angeführt ausreichend.
+> 5. Ein täglicher automatisierter Download ist zulässig, die Datensätze werden auch nicht öfter
+>    als täglich aktualisiert.
+
+In short: validity means the timetable year (a superseded upload does not expire); old derived
+files may stay in git history but must not feed current routing or information; no penalty for
+non-commercial use; the planned attribution ("Datenquelle: Mobilitätsverbünde Österreich OG –
+data.mobilitaetsverbuende.at", modification note, licence link) is enough; a daily automated
+download is allowed (the data changes at most daily).
