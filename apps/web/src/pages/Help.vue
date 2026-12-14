@@ -316,8 +316,9 @@ const { locale } = useI18n();
             >Mobilitätsverbünde Österreich (GTFS)</a
           >, Datenlizenz Mobilitätsverbünde Österreich (bis Fahrplanjahr 2026:
           <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~">ÖBB Open Data</a>, CC BY
-          4.0); ÖBB, WESTbahn, Raaberbahn, CAT und Montafonerbahn – nicht GKB, StH u. a. Deutschland
-          – DELFI e.V. (<a href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
+          4.0); ÖBB, WESTbahn, Raaberbahn, CAT, Montafonerbahn, ab 2027 auch die Privatbahnen (GKB,
+          StH, Stubaitalbahn, Zillertalbahn u. a.). Deutschland – DELFI e.V. (<a
+            href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
             >opendata-oepnv.de</a
           >), CC BY 4.0. Schweiz – Quelle: opentransportdata.swiss (<a
             href="https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
@@ -701,8 +702,9 @@ const { locale } = useI18n();
             >Mobilitätsverbünde Österreich (GTFS)</a
           >, Datenlizenz Mobilitätsverbünde Österreich (do voznega reda 2026:
           <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~">odprti podatki ÖBB</a>,
-          CC BY 4.0); ÖBB, WESTbahn, Raaberbahn, CAT in Montafonerbahn – ne GKB, StH ipd. Nemčija –
-          DELFI e.V. (<a href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
+          CC BY 4.0); ÖBB, WESTbahn, Raaberbahn, CAT, Montafonerbahn, od leta 2027 tudi zasebne
+          železnice (GKB, StH, Stubaitalbahn, Zillertalbahn ipd.). Nemčija – DELFI e.V. (<a
+            href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
             >opendata-oepnv.de</a
           >), CC BY 4.0. Švica – vir: opentransportdata.swiss (<a
             href="https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
@@ -1104,9 +1106,9 @@ const { locale } = useI18n();
             >Mobilitätsverbünde Österreich (GTFS)</a
           >, Datenlizenz Mobilitätsverbünde Österreich (hasta el horario 2026:
           <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~">datos abiertos de ÖBB</a
-          >, CC BY 4.0); ÖBB, WESTbahn, Raaberbahn, CAT y Montafonerbahn – no GKB, StH, etc.
-          Alemania – DELFI e.V. (<a
-            href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
+          >, CC BY 4.0); ÖBB, WESTbahn, Raaberbahn, CAT, Montafonerbahn y, desde 2027, los
+          ferrocarriles privados (GKB, StH, Stubaitalbahn, Zillertalbahn, etc.). Alemania – DELFI
+          e.V. (<a href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
             >opendata-oepnv.de</a
           >), CC BY 4.0. Suiza – fuente: opentransportdata.swiss (<a
             href="https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
@@ -1482,8 +1484,9 @@ const { locale } = useI18n();
             >Mobilitätsverbünde Österreich (GTFS)</a
           >, Datenlizenz Mobilitätsverbünde Österreich (up to the 2026 timetable:
           <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~">ÖBB open data</a>, CC BY
-          4.0); ÖBB, WESTbahn, Raaberbahn, CAT and Montafonerbahn – not GKB, StH etc. Germany –
-          DELFI e.V. (<a href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
+          4.0); ÖBB, WESTbahn, Raaberbahn, CAT, Montafonerbahn and, from 2027, the private railways
+          (GKB, StH, Stubaitalbahn, Zillertalbahn etc.). Germany – DELFI e.V. (<a
+            href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
             >opendata-oepnv.de</a
           >), CC BY 4.0. Switzerland – source: opentransportdata.swiss (<a
             href="https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"

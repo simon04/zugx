@@ -13,7 +13,20 @@ timezone = "Europe/Vienna"
 # downloads need an account: unzip the file by hand into .cache/at-mvo-2027). The ÖBB GTFS 2027
 # (static.web.oebb.at, CC BY 4.0) was not published by the timetable change. Licence check and MVO's
 # written answer: docs/licence-requests/at-mvo.md. The 2026 files stay from the ÖBB GTFS 2026.
-feeds = [".cache/at-mvo-2027"]
+# The private railways come from MVO's Verbund GTFS (datasets 52 VOR, 53 Steiermark, 54 Salzburg,
+# 56 OÖVV, 57 Tirol; same licence), their rail part only, with prefixed ids (shared service ids
+# like "TA+hC" mean other days there):
+#   vp run gtfs:rail -- --lines=STB,BB --prefix=vvt: <…_gtfs_vvt_2027.zip> .cache/at-vb-vvt
+# (vor, vvt, verbundlinie, salzburgverkehr, ooevv; Kärnten and Vorarlberg have no railways of
+# their own). --lines keeps the Stubaitalbahn and the Badner Bahn, listed as trams.
+feeds = [
+  ".cache/at-mvo-2027",
+  ".cache/at-vb-vor",
+  ".cache/at-vb-vvt",
+  ".cache/at-vb-verbundlinie",
+  ".cache/at-vb-salzburgverkehr",
+  ".cache/at-vb-ooevv",
+]
 # MVO's licence covers the timetable year only: the app stops showing the derived timetable data
 # after this day (apps/web/src/lib/country.ts, `usable`)
 dataUntil = "2027-12-12"
@@ -22,12 +35,43 @@ osm = "austria"
 # line numbers of the national infrastructure manager in OSM (route=tracks ref; ÖBB: "101 01")
 lineRef = '^\d{3} \d{2}$'
 licence = { name = "Datenlizenz Mobilitätsverbünde Österreich", url = "https://data.mobilitaetsverbuende.at/api/public/v1/licenses/1/versions/2/files/de", source = "Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at, modified by zugx", page = "https://data.mobilitaetsverbuende.at/de/data-sets" }
-# MVO lists codeshares a second time under the foreign operators (DB, ČD, PKP, SBB …): keep the
-# Austrian operators only (ÖBB 01, WESTbahn 02, Raaberbahn/GYSEV 03, CAT 08, Montafonerbahn 10)
+# MVO's quirks:
+# - the rail feed lists codeshares a second time under the foreign operators (DB, ČD, PKP, SBB …):
+#   keep the Austrian operators only (ÖBB 01, WESTbahn 02, Raaberbahn/GYSEV 03, CAT 08,
+#   Montafonerbahn 10; the Verbund feeds' agencies are prefixed, "vvt:19")
+# - the Verbund feeds have no parent stations: a platform "at:47:65344:0:3" goes to the station
+#   "Pat:47:65344", as in the rail feed (added where missing, at its platforms' mean position)
+# - the Stubaitalbahn and the Badner Bahn are listed as trams: made rail, so that their stations
+#   and trains are built
+# - the Stubaitalbahn, the Badner Bahn and the Wachaubahn run without train numbers: "STB 0548",
+#   "WLB 0548", "WHB 0915" from the first departure
 fixups = [
-  "delete from trips where route_id in (select route_id from routes where agency_id not in ('01', '02', '03', '08', '10'))",
-  "delete from routes where agency_id not in ('01', '02', '03', '08', '10')",
+  "delete from trips where route_id in (select route_id from routes where agency_id not like '%:%' and agency_id not in ('01', '02', '03', '08', '10'))",
+  "delete from routes where agency_id not like '%:%' and agency_id not in ('01', '02', '03', '08', '10')",
   "delete from stop_times where trip_id not in (select trip_id from trips)",
+  """
+  create temp table vb as
+  select stop_id, stop_name, stop_lat, stop_lon,
+    'Pat:' || substr(a, 1, instr(a, ':') - 1) || ':' || substr(b, 1, instr(b, ':') - 1) as station
+  from (select *, substr(a, instr(a, ':') + 1) as b from (
+    select *, substr(stop_id, 4) as a from stops
+     where stop_id like 'at:%:%:%:%' and coalesce(parent_station, '') = ''
+       and coalesce(location_type, 0) = 0))
+  """,
+  """
+  insert or ignore into stops (stop_id, stop_name, stop_lat, stop_lon, location_type)
+  select station, min(stop_name), avg(stop_lat), avg(stop_lon), 1 from vb group by station
+  """,
+  "update stops set parent_station = (select station from vb where vb.stop_id = stops.stop_id) where stop_id in (select stop_id from vb)",
+  "update routes set route_type = 2 where route_short_name in ('STB', 'BB') and agency_id like '%:%'",
+  """
+  update trips set trip_short_name = (
+    select case r.route_short_name when 'BB' then 'WLB' else r.route_short_name end || ' ' ||
+      (select replace(substr(min(departure_time), 1, 5), ':', '') from stop_times st where st.trip_id = trips.trip_id)
+    from routes r where r.route_id = trips.route_id)
+  where coalesce(trip_short_name, '') = ''
+    and route_id in (select route_id from routes where route_short_name in ('STB', 'BB', 'WHB'))
+  """,
 ]
 
 [de]
@@ -114,6 +158,7 @@ fixups = [
   from trips t join routes r using (route_id)
   where coalesce(t.trip_short_name, '') glob '[0-9]*'
   """,
+  "update routes set route_type = 2 where route_short_name in ('STB', 'BB') and agency_id like '%:%'",
   """
   update trips set trip_short_name = (select cat || ' ' || nr from de_cat where de_cat.trip_id = trips.trip_id)
   where trip_id in (select trip_id from de_cat)
@@ -202,6 +247,7 @@ day = "2026-12-15"
 licence = { name = "opentransportdata.swiss terms of use", url = "https://opentransportdata.swiss/en/terms-of-use/", source = "opentransportdata.swiss", page = "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020" }
 # the category is the route's description ("IC", "S", "PE", "TER"), the number is trip_short_name
 fixups = [
+  "update routes set route_type = 2 where route_short_name in ('STB', 'BB') and agency_id like '%:%'",
   """
   update trips set trip_short_name = (select route_desc from routes r where r.route_id = trips.route_id) || ' ' || ltrim(trim(trip_short_name), '0')
   where (select route_desc from routes r where r.route_id = trips.route_id) is not null
@@ -246,6 +292,7 @@ licence = { name = "CC BY-SA 4.0", url = "https://creativecommons.org/licenses/b
 # SŽ (agency 1161) has one route per train, named "Ž<number>"; the feed has no train category and
 # no headsigns: the train is "SŽ <number>", its headsign the name of its last stop
 fixups = [
+  "update routes set route_type = 2 where route_short_name in ('STB', 'BB') and agency_id like '%:%'",
   """
   update trips set trip_short_name = 'SŽ ' || (
     select substr(r.route_short_name, 2) from routes r where r.route_id = trips.route_id)
@@ -296,6 +343,7 @@ fixups = [
   "update trips set trip_id = trim(trip_id), route_id = trim(route_id), service_id = trim(service_id), block_id = trim(block_id), trip_headsign = trim(trip_headsign), shape_id = trim(shape_id)",
   "update stop_times set trip_id = trim(trip_id), stop_id = trim(stop_id) where trip_id <> trim(trip_id) or stop_id <> trim(stop_id)",
   "update stops set stop_id = trim(stop_id), stop_name = trim(stop_name)",
+  "update routes set route_type = 2 where route_short_name in ('STB', 'BB') and agency_id like '%:%'",
   """
   update trips set trip_short_name = (
     select case r.route_short_name
@@ -305,6 +353,7 @@ fixups = [
     from routes r where r.route_id = trips.route_id) || ' ' || ltrim(trip_short_name, '0')
   where trip_short_name glob '[0-9]*'
   """,
+  "update routes set route_type = 2 where route_short_name in ('STB', 'BB') and agency_id like '%:%'",
   """
   update trips set trip_short_name = 'C ' || ltrim(substr(block_id, length(service_id) + 1), '0')
   where coalesce(trip_short_name, '') = '' and block_id like service_id || '%'
@@ -495,6 +544,7 @@ fixups = [
   # share their numbers (train 1 runs as either) → IC; commuter trains "A (HL 8192)" → S by their
   # HL number (the line letter stays the route's short name); local trains H, HDM → R; night
   # trains PYO → EN
+  "update routes set route_type = 2 where route_short_name in ('STB', 'BB') and agency_id like '%:%'",
   """
   update trips set trip_short_name = case
     when trip_short_name like '% (HL %)' then 'S ' || trim(replace(substr(trip_short_name, instr(trip_short_name, '(HL ') + 4), ')', ''))
@@ -553,6 +603,7 @@ fixups = [
   # empty, the same for trains); the category from the route type and operator: high-speed (SJ Snabbtåg, MTR) X,
   # Arlanda Express AEX, long-distance and SJ/Snälltåget/Vy trains IC, night trains EN, SL's
   # pendeltåg S, the regional trains (Västtågen, Pågatåg, Mälartåg, Öresundståg …) R
+  "update routes set route_type = 2 where route_short_name in ('STB', 'BB') and agency_id like '%:%'",
   """
   update trips set trip_short_name = (
     select case
