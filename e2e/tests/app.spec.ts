@@ -202,7 +202,7 @@ test("start page: the radar if it was used more recently than the search", async
 });
 
 test("bildfahrplan section and direction are adjustable", async ({ page }) => {
-  await page.goto("/bf/101?from=7&h=2&d=2026-03-10");
+  await page.goto("/bf/101?from=7&h=2&d=2027-03-09");
   await page.locator("svg[role=img] path").first().waitFor();
   const pickers = page.locator("select.input.max-w-56");
   await pickers.nth(0).selectOption({ label: "Attnang-Puchheim" });
@@ -218,7 +218,7 @@ test("bildfahrplan section and direction are adjustable", async ({ page }) => {
 
 test("bildfahrplan: time under the mouse on the time axis", async ({ page, isMobile }) => {
   test.skip(isMobile, "needs a mouse");
-  await page.goto("/bf/westbahn?from=7&h=2&d=2026-03-10");
+  await page.goto("/bf/westbahn?from=7&h=2&d=2027-03-09");
   const svg = page.locator("svg[role=img]").first();
   const box = (await svg.boundingBox())!;
   // halfway down the plot of a 07:00–09:00 window: about 08:00
@@ -236,7 +236,7 @@ test("bildfahrplan: mouse wheel moves the time only when switched on", async ({
   isMobile,
 }) => {
   test.skip(isMobile, "needs a mouse");
-  await page.goto("/bf/westbahn?from=7&h=2&d=2026-03-10");
+  await page.goto("/bf/westbahn?from=7&h=2&d=2027-03-09");
   const svg = page.locator("svg[role=img]").first();
   const box = (await svg.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + 300);
@@ -250,7 +250,7 @@ test("bildfahrplan: mouse wheel moves the time only when switched on", async ({
 });
 
 test("bildfahrplan: one direction only", async ({ page }) => {
-  await page.goto("/bf/westbahn?from=7&h=2&d=2026-03-10&transpose=1");
+  await page.goto("/bf/westbahn?from=7&h=2&d=2027-03-09&transpose=1");
   const lines = page.locator("g.cursor-pointer[clip-path], g[clip-path] > g.cursor-pointer");
   await expect(page.locator(".bf-table h2")).toHaveCount(2);
   const all = await lines.count();
@@ -265,7 +265,7 @@ test("bildfahrplan: one direction only", async ({ page }) => {
 });
 
 test("bildfahrplan: timetable tables below the chart, both directions", async ({ page }) => {
-  await page.goto("/bf/westbahn?from=7&h=2&d=2026-03-10");
+  await page.goto("/bf/westbahn?from=7&h=2&d=2027-03-09");
   // single/double track along the top edge (Westbahn: double track)
   await expect(page.locator(".bf-tracks g").first()).toBeAttached();
   expect(await page.locator(".bf-tracks line").count()).toBeGreaterThan(
@@ -309,7 +309,7 @@ test("bildfahrplan: timetable tables below the chart, both directions", async ({
 });
 
 test("bildfahrplan planning: node — Taktknoten and transfers", async ({ page }) => {
-  await page.goto("/bf/101?from=6&h=3&d=2026-03-10");
+  await page.goto("/bf/101?from=6&h=3&d=2027-03-09");
   await page.getByRole("button", { name: /^(Knoten|Node|Nodo)$/ }).click();
   await expect(page).toHaveURL(/plan=knoten/);
   const panel = page.locator(".bf-plan");
@@ -335,7 +335,7 @@ test("bildfahrplan planning: node — Taktknoten and transfers", async ({ page }
 });
 
 test("bildfahrplan planning: crossings on single track", async ({ page }) => {
-  await page.goto("/bf/170?from=6&h=4&d=2026-03-10&plan=kreuzung");
+  await page.goto("/bf/170?from=6&h=4&d=2027-03-09&plan=kreuzung");
   const panel = page.locator(".bf-plan");
   await expect(panel.locator("tbody")).toContainText("Altmünster/Traunsee");
   expect(await panel.locator("tbody tr").count()).toBeGreaterThan(5);
@@ -374,7 +374,7 @@ test("departure poster: all departures of a day from the timetable, by hour", as
     .getByRole("link", { name: /^(Abfahrtsplan|Departure poster|Orario partenze)$/ })
     .click();
   await expect(page).toHaveURL(/\/station\/8100013\/plan/);
-  await page.goto("/station/8100013/plan?d=2026-03-10");
+  await page.goto("/station/8100013/plan?d=2027-03-09");
   // the departure plans are a big data chunk: slow on a loaded CI runner
   await expect(page.locator("h1")).toHaveText(/Linz/, { timeout: 15_000 });
   expect(await page.locator(".dep").count()).toBeGreaterThan(200);
@@ -382,7 +382,7 @@ test("departure poster: all departures of a day from the timetable, by hour", as
   // a train links to its run on that day, stations to their plans
   await expect(page.locator(".dep .train").first()).toHaveAttribute(
     "href",
-    /\/train\/.*d=2026-03-10/,
+    /\/train\/.*d=2027-03-09/,
   );
   await expect(page.locator(".dep .dest-name").first()).toHaveAttribute(
     "href",
@@ -390,11 +390,11 @@ test("departure poster: all departures of a day from the timetable, by hour", as
   );
   // next day
   await page.keyboard.press("ArrowRight");
-  await expect(page).toHaveURL(/d=2026-03-11/);
+  await expect(page).toHaveURL(/d=2027-03-10/);
 });
 
 test("document titles: view · selection · zugx", async ({ page }) => {
-  await page.goto("/bf/400?from=7&d=2026-03-10");
+  await page.goto("/bf/400?from=7&d=2027-03-09");
   await expect(page).toHaveTitle(/^[^·]+ · 400 .+ · zugx$/);
   await page.keyboard.press("ArrowRight"); // query change keeps the title
   await expect(page).toHaveTitle(/^[^·]+ · 400 .+ · zugx$/);
@@ -408,7 +408,7 @@ test("document titles: view · selection · zugx", async ({ page }) => {
 
 test("bildfahrplan planning: running-time reserve", async ({ page }) => {
   // a smaller sheet than the Westbahn: loads quickly also on slow CI runners
-  await page.goto("/bf/101?from=6&h=4&d=2026-03-10&plan=reserve");
+  await page.goto("/bf/101?from=6&h=4&d=2027-03-09&plan=reserve");
   const panel = page.locator(".bf-plan");
   await expect(panel.locator("tbody")).toContainText("Wels Hbf – Gunskirchen", { timeout: 15_000 });
   await expect(panel).toContainText(/ R \d+ %/);
@@ -437,19 +437,19 @@ test("bildfahrplan planning: punctuality from collected live data", async ({ pag
       "zugx:bf-punct",
       JSON.stringify({
         westbahn: {
-          "2026-03-09": {
+          "2027-03-08": {
             "RJX 1": [
               [0, 2, 3],
               [2, 2, 1],
             ],
             "RJX 3": [[0, 2, 1]],
           },
-          "2026-03-10": { "RJX 5": [[0, 2, 2]] },
+          "2027-03-09": { "RJX 5": [[0, 2, 2]] },
         },
       }),
     ),
   );
-  await page.goto("/bf/westbahn?from=6&h=4&d=2026-03-10&plan=puenktlichkeit");
+  await page.goto("/bf/westbahn?from=6&h=4&d=2027-03-09&plan=puenktlichkeit");
   const panel = page.locator(".bf-plan");
   await expect(panel).toContainText(/3 (Fahrten|runs)/, { timeout: 15_000 });
   const first = panel.locator("tbody tr").first();
@@ -459,7 +459,7 @@ test("bildfahrplan planning: punctuality from collected live data", async ({ pag
 });
 
 test("bildfahrplan planning: capacity — blocking times per block section", async ({ page }) => {
-  await page.goto("/bf/170?from=6&h=3&d=2026-03-10&plan=kapazitaet");
+  await page.goto("/bf/170?from=6&h=3&d=2027-03-09&plan=kapazitaet");
   const panel = page.locator(".bf-plan");
   await expect(panel).toContainText(/Engpass|Bottleneck|Collo/, { timeout: 15_000 });
   expect(await panel.locator("tbody tr").count()).toBeGreaterThan(10);
@@ -476,7 +476,7 @@ test("bildfahrplan planning: capacity — blocking times per block section", asy
 });
 
 test("bildfahrplan: table in a second window, view and hover in sync", async ({ page }) => {
-  await page.goto("/bf/westbahn?from=7&h=2&d=2026-03-10");
+  await page.goto("/bf/westbahn?from=7&h=2&d=2027-03-09");
   const [popup] = await Promise.all([
     page.waitForEvent("popup"),
     page
@@ -509,14 +509,14 @@ test("bildfahrplan index keeps its sort order after visiting a corridor", async 
   await page.goto("/bf");
   await page.getByRole("columnheader", { name: /^km/ }).click();
   await expect(page).toHaveURL(/sort=km/);
-  const first = (
-    await page.locator("tbody tr").first().getByRole("link").nth(1).innerText()
-  ).trim();
-  await page.locator("tbody tr").first().getByRole("link").nth(1).click();
+  // the name links to the sheet (the number links to ÖBB, and only for ÖBB's own sheets)
+  const name = page.locator("tbody tr").first().locator("td").nth(1).getByRole("link");
+  const first = (await name.innerText()).trim();
+  await name.click();
   await expect(page).toHaveURL(/\/bf\/[^?]/);
   await page.goBack();
   await expect(page).toHaveURL(/sort=km/);
-  await expect(page.locator("tbody tr").first().getByRole("link").nth(1)).toHaveText(first);
+  await expect(name).toHaveText(first);
 });
 
 test("station board columns are sortable", async ({ page }) => {
@@ -647,7 +647,7 @@ test("footer links the copyright page listing every data source", async ({ page 
     .click();
   await expect(page).toHaveURL(/\/copyright$/);
   const items = page.locator("article ol > li");
-  await expect(items.filter({ hasText: "ÖBB GTFS" })).toHaveCount(1);
+  await expect(items.filter({ hasText: "Mobilitätsverbünde Österreich" })).toHaveCount(1);
   await expect(items.filter({ hasText: "opentransportdata.swiss" })).toHaveCount(2);
   await expect(items.filter({ hasText: "ODbL" }).first()).toBeVisible();
   // the footer itself names no data source any more
@@ -657,7 +657,7 @@ test("footer links the copyright page listing every data source", async ({ page 
 test("bildfahrplan hover tooltip shows train, departure station and destination", async ({
   page,
 }) => {
-  await page.goto("/bf/westbahn?from=7&h=2&d=2026-03-10");
+  await page.goto("/bf/westbahn?from=7&h=2&d=2027-03-09");
   const train = page.locator("svg[role=img] g.cursor-pointer").first();
   await train.waitFor({ state: "attached" });
   // the first run may lie partly outside the clipped plot: synthetic mouse hover
@@ -723,7 +723,7 @@ test("station board: Later appends the next departures and keeps the shown ones"
 test("bildfahrplan: station name opens its departure board; VzG railway lines", async ({
   page,
 }) => {
-  await page.goto("/bf/500?from=14&h=2&d=2026-03-10");
+  await page.goto("/bf/500?from=14&h=2&d=2027-03-09");
   await page.locator("svg[role=img] path").first().waitFor();
   // sheet lines: the VzG lines through its stations (build time), linked to the VzG chart
   await expect(page.getByRole("link", { name: /^105 01/ })).toHaveAttribute("href", "/vzg/105-01");
@@ -772,8 +772,8 @@ test("bildfahrplan live overlay: only for today, follows the global Live switch"
 }) => {
   // "today" must lie in the sheet's timetable period (else the page shows the reference day,
   // where Live is off): a fixed day of the committed data, independent of the real date
-  await page.clock.setFixedTime(new Date("2026-11-10T10:00:00+01:00"));
-  await page.goto("/bf/westbahn?from=7&h=2&d=2026-03-10");
+  await page.clock.setFixedTime(new Date("2027-11-09T10:00:00+01:00"));
+  await page.goto("/bf/westbahn?from=7&h=2&d=2027-03-09");
   const live = page.locator("main").getByRole("button", { name: /Live|Echtzeit|Tempo reale/ });
   await expect(live).toBeDisabled();
   // today: on by default (the global Live switch); the button switches it off and on again
@@ -800,25 +800,25 @@ test("VzG also lists railways without an ÖBB line number", async ({ page }) => 
 test("bildfahrplan keeps date and time window when switching sheets via the index", async ({
   page,
 }) => {
-  await page.goto("/bf/westbahn?from=7&h=2&d=2026-03-10");
-  await expect(page).toHaveURL(/\/bf\/[^?]+\?.*d=2026-03-10/);
+  await page.goto("/bf/westbahn?from=7&h=2&d=2027-03-09");
+  await expect(page).toHaveURL(/\/bf\/[^?]+\?.*d=2027-03-09/);
   await page.locator("svg[role=img] path").first().waitFor(); // mounted (and remembered)
   await page.goto("/bf");
   await page.locator("tbody tr td:nth-child(2) a").nth(3).click();
   await expect(page).toHaveURL(/\/bf\/[^?]+\?/);
-  await expect(page).toHaveURL(/d=2026-03-10/);
+  await expect(page).toHaveURL(/d=2027-03-09/);
   await expect(page).toHaveURL(/from=7/);
   await expect(page).toHaveURL(/h=2/);
 });
 
 test("bildfahrplan: arrow keys zap through days and hours", async ({ page }) => {
-  await page.goto("/bf/westbahn?from=7&h=2&d=2026-03-10");
+  await page.goto("/bf/westbahn?from=7&h=2&d=2027-03-09");
   await page.locator("svg[role=img] path").first().waitFor();
   await page.keyboard.press("ArrowRight");
-  await expect(page).toHaveURL(/d=2026-03-11/);
+  await expect(page).toHaveURL(/d=2027-03-10/);
   await page.keyboard.press("ArrowLeft");
   await page.keyboard.press("ArrowLeft");
-  await expect(page).toHaveURL(/d=2026-03-09/);
+  await expect(page).toHaveURL(/d=2027-03-08/);
   await page.keyboard.press("ArrowDown");
   await expect(page).toHaveURL(/from=9/);
   await page.keyboard.press("Shift+ArrowDown");
@@ -897,7 +897,8 @@ test("VzG chart exports a standalone SVG with caption and data sources", async (
 });
 
 test("VzG line profile: key figures of the line", async ({ page }) => {
-  await page.goto("/vzg/174-01");
+  // a line with trains on the reference day (MVO: the Kamptalbahn trips have no shapes)
+  await page.goto("/vzg/462-01");
   const prof = page
     .locator("section section")
     .filter({ has: page.getByRole("heading", { name: /Line profile|Streckenprofil|Profilo/ }) });
