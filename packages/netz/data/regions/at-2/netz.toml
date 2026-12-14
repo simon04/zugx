@@ -217,7 +217,7 @@ x = 76
 y = 108.8
 hafasId = "8100085"
 trainruns = 23
-nodeTimes = { arr = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0], dep = [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1], minutes = [0, 30], type = "full", share = 0.5 }
+nodeTimes = { arr = [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0], dep = [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1], minutes = [0, 30], type = "full", share = 0.5 }
 
 [[nodes]]
 id = "Pat:42:3640"
@@ -732,7 +732,7 @@ id = "RJX-tarvisio-boscoverde-klagenfurt-hbf"
 category = "RJX"
 name = "Tarvisio Boscoverde – Klagenfurt Hbf"
 frequency = 120
-symmetry = 0.5
+symmetry = 0
 
 [trainruns.fwd]
 to = "Wien Hbf"
@@ -744,10 +744,10 @@ last = "16:57"
 stops = [
   { node = "Pit:22095:7068", arr = "", dep = 57 },
   { node = "Pat:42:3654", arr = 19, dep = 33 },
-  { node = "Pat:42:3650", arr = 43, dep = 43, nonStop = true },
-  { node = "Pat:42:3642", arr = 56, dep = "" },
+  { node = "Pat:42:3650", arr = 42, dep = 42, nonStop = true },
+  { node = "Pat:42:3642", arr = 54, dep = "" },
 ]
-travel = [22, 10, 13]
+travel = [22, 9, 12]
 
 [trainruns.back]
 to = "Villach Hbf"
@@ -1203,7 +1203,7 @@ sections = [
 [[edges]]
 source = "Pat:42:2143"
 target = "Pat:42:3654"
-km = 19.7
+km = 20.7
 sections = [
   { trainrun = "IR-ljubljana-villach-hbf", sourceDeparture = 0, targetArrival = 22, targetDeparture = 38, sourceArrival = 0, travelTime = 22, backwardTravelTime = 22 },
 ]
@@ -1342,7 +1342,7 @@ km = 22
 sections = [
   { trainrun = "RJ-weststeiermark-lienz-in-osttirol", sourceDeparture = 59, targetArrival = 12, targetDeparture = 48, sourceArrival = 0, travelTime = 13, backwardTravelTime = 12 },
   { trainrun = "RJ-weststeiermark-spittal-drau-millstatter-see", sourceDeparture = 59, targetArrival = 11, targetDeparture = 47, sourceArrival = 0, travelTime = 12, backwardTravelTime = 13 },
-  { trainrun = "RJX-tarvisio-boscoverde-klagenfurt-hbf", sourceDeparture = 5, targetArrival = 18, targetDeparture = 43, sourceArrival = 56, travelTime = 13, backwardTravelTime = 13 },
+  { trainrun = "RJX-tarvisio-boscoverde-klagenfurt-hbf", sourceDeparture = 5, targetArrival = 18, targetDeparture = 42, sourceArrival = 54, travelTime = 13, backwardTravelTime = 12 },
   { trainrun = "S-hermagor-st-veit-glan", sourceDeparture = 10, targetArrival = 26, targetDeparture = 25, sourceArrival = 42, travelTime = 16, backwardTravelTime = 17 },
   { trainrun = "S-lienz-in-osttirol-wolfsberg-in-ktn", sourceDeparture = "", targetArrival = "", targetDeparture = 12, sourceArrival = 34, travelTime = "", backwardTravelTime = 22 },
   { trainrun = "S-pusarnitz-wolfsberg-in-ktn", sourceDeparture = 34, targetArrival = 55, targetDeparture = 3, sourceArrival = 25, travelTime = 21, backwardTravelTime = 22 },
@@ -1384,7 +1384,7 @@ km = 16.2
 sections = [
   { trainrun = "RJ-weststeiermark-lienz-in-osttirol", sourceDeparture = 12, targetArrival = 21, targetDeparture = 39, sourceArrival = 48, travelTime = 9, backwardTravelTime = 9 },
   { trainrun = "RJ-weststeiermark-spittal-drau-millstatter-see", sourceDeparture = 13, targetArrival = 24, targetDeparture = 36, sourceArrival = 45, travelTime = 11, backwardTravelTime = 9 },
-  { trainrun = "RJX-tarvisio-boscoverde-klagenfurt-hbf", sourceDeparture = 18, targetArrival = 27, targetDeparture = 33, sourceArrival = 43, travelTime = 9, backwardTravelTime = 10 },
+  { trainrun = "RJX-tarvisio-boscoverde-klagenfurt-hbf", sourceDeparture = 18, targetArrival = 27, targetDeparture = 33, sourceArrival = 42, travelTime = 9, backwardTravelTime = 9 },
   { trainrun = "S-hermagor-st-veit-glan", sourceDeparture = 26, targetArrival = 38, targetDeparture = 13, sourceArrival = 25, travelTime = 12, backwardTravelTime = 12 },
   { trainrun = "S-lienz-in-osttirol-wolfsberg-in-ktn", sourceDeparture = "", targetArrival = "", targetDeparture = 59, sourceArrival = 11, travelTime = "", backwardTravelTime = 12 },
   { trainrun = "S-pusarnitz-wolfsberg-in-ktn", sourceDeparture = 56, targetArrival = 11, targetDeparture = 49, sourceArrival = 2, travelTime = 15, backwardTravelTime = 13 },

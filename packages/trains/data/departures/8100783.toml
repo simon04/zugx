@@ -4,14 +4,15 @@ year = 2027
 begin = "2026-12-13"
 end = "2027-12-11"
 source = "Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at, modified by zugx (Datenlizenz Mobilitätsverbünde Österreich)"
-days = ["fvHrd+/fv379+/fv359+/fvnb8+7fv379+/fv379+/fv379+/fv368+/fv37cA==", "////////////////////////////////////////////////////////////8A==", "fPHjZ8+fPnz58+fPnx58+fPnT486fPnz58+fPnz58+fPnz58+fPny48+fPnzYA==", "/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv34A==", "gw4cmDBgwYMGDBgwYOGDBgwYsHDFgwYMGDBgwYMGDBgwYMGDBgwYNHDBgwYMkA=="]
+days = ["fvHrd+/fv379+/fv359+/fvnb8+7fv379+/fv379+/fv379+/fv368+/fv37cA==", "////////////////////////////////////////////////////////////8A==", "fPHjZ8+fPnz58+fPnx58+fPnT486fPnz58+fPnz58+fPnz58+fPny48+fPnzYA==", "gw4cmDBgwYMGDBgwYOGDBgwYsHDFgwYMGDBgwYMGDBgwYMGDBgwYNHDBgwYMkA==", "/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv34A=="]
 deps = [
   [270,"S","4150","8100032",["8101076","8100071","8100070","8106002","8101275"],0,""],
-  [305,"REX","1994","8100032",["8101076","8100070"],1,""],
+  [305,"REX","1994","8100032",["8101076","8100070"],3,""],
+  [305,"REX","1994","8100029",["8101076","8100070","8100032","8100031","8101032","8101243","8100613","8100030"],2,""],
   [325,"S","4151","8100073",["8100072","8100518"],0,""],
   [330,"S","4152","8100032",["8101076","8100071","8100070","8106002","8101275"],0,""],
   [365,"REX","1996","8100032",["8101076","8100070"],0,""],
-  [382,"S","4153","8100073",["8100072","8100518"],4,""],
+  [382,"S","4153","8100073",["8100072","8100518"],3,""],
   [382,"S","4153","8100074",["8100072","8100518","8100073","8101678","8101504"],2,""],
   [395,"S","4154","8100032",["8101076","8100071","8100070","8106002","8101275"],1,""],
   [409,"S","4190","8100071",["8101076"],2,""],
@@ -44,10 +45,31 @@ deps = [
   [1175,"S","4180","8100032",["8101076","8100071","8100070","8106002","8101275"],1,""],
   [1227,"S","4181","8100073",["8100072","8100518"],1,""],
   [1235,"S","4182","8100032",["8101076","8100071","8100070","8106002","8101275"],1,""],
-  [1287,"S","4183","8100074",["8100072","8100518","8100073","8101678","8101504"],3,""],
+  [1287,"S","4183","8100074",["8100072","8100518","8100073","8101678","8101504"],4,""],
   [1295,"S","4184","8100032",["8101076","8100071","8100070","8106002","8101275"],1,""],
   [1317,"REX","1995","8100075",["8100072","8100518","8100073","8101678","8101504","8100074","8101538","8101244"],1,""],
   [1407,"S","4187","8100074",["8100072","8100518","8100073","8101678","8101504"],1,""],
 ]
 
-names = { 8100032 = "Bruck/Mur Bahnhof", 8100070 = "Leoben Hbf", 8100071 = "St.Michael in Oberstmk Bahnhof", 8100072 = "Knittelfeld Bahnhof", 8100073 = "Judenburg Bahnhof", 8100074 = "Unzmarkt Bahnhof", 8100075 = "Neumarkt in der Stmk Bahnhof", 8100518 = "Zeltweg Bahnhof", 8101076 = "Kraubath/Mur Bahnhof", 8101244 = "Mariahof-St.Lambrecht Bahnhof", 8101275 = "Niklasdorf Bahnhof", 8101504 = "St.Georgen ob Judenburg Bahnhst", 8101538 = "Scheifling in der Stmk Bahnhof", 8101678 = "Thalheim/Mur-Pöls Bahnhof", 8106002 = "Leoben Lerchenfeld Bahnhst" }
+[names]
+8100029 = "Mürzzuschlag Bahnhof"
+8100030 = "Kindberg Bahnhof"
+8100031 = "Kapfenberg Bahnhof"
+8100032 = "Bruck/Mur Bahnhof"
+8100070 = "Leoben Hbf"
+8100071 = "St.Michael in Oberstmk Bahnhof"
+8100072 = "Knittelfeld Bahnhof"
+8100073 = "Judenburg Bahnhof"
+8100074 = "Unzmarkt Bahnhof"
+8100075 = "Neumarkt in der Stmk Bahnhof"
+8100518 = "Zeltweg Bahnhof"
+8100613 = "Allerheiligen im Mürztal-Mürzhofen Bahnhst"
+8101032 = "Kapfenberg Fachhochschule Bahnhst"
+8101076 = "Kraubath/Mur Bahnhof"
+8101243 = "St.Marein im Mürztal-St.Lorenzen im Mürztal Bahnhst"
+8101244 = "Mariahof-St.Lambrecht Bahnhof"
+8101275 = "Niklasdorf Bahnhof"
+8101504 = "St.Georgen ob Judenburg Bahnhst"
+8101538 = "Scheifling in der Stmk Bahnhof"
+8101678 = "Thalheim/Mur-Pöls Bahnhof"
+8106002 = "Leoben Lerchenfeld Bahnhst"

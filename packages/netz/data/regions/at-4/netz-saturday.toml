@@ -775,14 +775,14 @@ last = "05:45"
 stops = [
   { node = "Pat:49:1015", arr = "", dep = 45 },
   { node = "Pat:43:7242", arr = 1, dep = 1, nonStop = true },
-  { node = "Pat:44:41164", arr = 13, dep = 13 },
-  { node = "Pat:44:42107", arr = 30, dep = 30, nonStop = true },
-  { node = "Pat:44:40156", arr = 51, dep = 51, nonStop = true },
-  { node = "Pat:44:48171", arr = 57, dep = 57, nonStop = true },
+  { node = "Pat:44:41164", arr = 13, dep = 15 },
+  { node = "Pat:44:42107", arr = 31, dep = 31, nonStop = true },
+  { node = "Pat:44:40156", arr = 52, dep = 52, nonStop = true },
+  { node = "Pat:44:48171", arr = 58, dep = 58, nonStop = true },
   { node = "Pat:44:48500", arr = 16, dep = 16, nonStop = true },
   { node = "Pde:09262:156", arr = 26, dep = "" },
 ]
-travel = [76, 12, 17, 21, 6, 19, 10]
+travel = [76, 12, 16, 21, 6, 18, 10]
 halts = [1, 0, 0, 0, 0, 0, 0]
 
 [trainruns.back]
@@ -2258,7 +2258,7 @@ source = "Pat:44:40156"
 target = "Pat:44:42107"
 km = 30.3
 sections = [
-  { trainrun = "IC-wien-meidling-passau-hbf", sourceDeparture = 9, targetArrival = 28, targetDeparture = 30, sourceArrival = 51, travelTime = 19, backwardTravelTime = 21 },
+  { trainrun = "IC-wien-meidling-passau-hbf", sourceDeparture = 9, targetArrival = 28, targetDeparture = 31, sourceArrival = 52, travelTime = 19, backwardTravelTime = 21 },
   { trainrun = "ICE-wien-meidling-passau-hbf", sourceDeparture = 57, targetArrival = 13, targetDeparture = 47, sourceArrival = 3, travelTime = 16, backwardTravelTime = 16 },
   { trainrun = "R-linz-donau-hbf-passau-hbf", sourceDeparture = 24, targetArrival = 53, targetDeparture = 7, sourceArrival = 35, travelTime = 29, backwardTravelTime = 28 },
   { trainrun = "R-simbach-inn-linz-donau-hbf", sourceDeparture = 24, targetArrival = 53, targetDeparture = 7, sourceArrival = 36, travelTime = 29, backwardTravelTime = 29 },
@@ -2289,7 +2289,7 @@ source = "Pat:44:40156"
 target = "Pat:44:48171"
 km = 9.7
 sections = [
-  { trainrun = "IC-wien-meidling-passau-hbf", sourceDeparture = 51, targetArrival = 57, targetDeparture = 3, sourceArrival = 9, travelTime = 6, backwardTravelTime = 6 },
+  { trainrun = "IC-wien-meidling-passau-hbf", sourceDeparture = 52, targetArrival = 58, targetDeparture = 3, sourceArrival = 9, travelTime = 6, backwardTravelTime = 6 },
   { trainrun = "ICE-wien-meidling-passau-hbf", sourceDeparture = 3, targetArrival = 9, targetDeparture = 51, sourceArrival = 57, travelTime = 6, backwardTravelTime = 6 },
   { trainrun = "R-linz-donau-hbf-passau-hbf", sourceDeparture = 36, targetArrival = 48, targetDeparture = 11, sourceArrival = 22, travelTime = 12, backwardTravelTime = 11 },
   { trainrun = "REX-passau-hbf-linz-donau-hbf", sourceDeparture = 24, targetArrival = 31, targetDeparture = 19, sourceArrival = 26, travelTime = 7, backwardTravelTime = 7 },
@@ -2313,7 +2313,7 @@ target = "Pat:44:42107"
 km = 24.4
 sections = [
   { trainrun = "IC-neumarkt-wallersee-wien-meidling", sourceDeparture = 30, targetArrival = 44, targetDeparture = 16, sourceArrival = 30, travelTime = 14, backwardTravelTime = 14 },
-  { trainrun = "IC-wien-meidling-passau-hbf", sourceDeparture = 13, targetArrival = 30, targetDeparture = 28, sourceArrival = 44, travelTime = 17, backwardTravelTime = 16 },
+  { trainrun = "IC-wien-meidling-passau-hbf", sourceDeparture = 15, targetArrival = 31, targetDeparture = 28, sourceArrival = 44, travelTime = 16, backwardTravelTime = 16 },
   { trainrun = "ICE-wien-meidling-passau-hbf", sourceDeparture = 34, targetArrival = 47, targetDeparture = 13, sourceArrival = 26, travelTime = 13, backwardTravelTime = 13 },
   { trainrun = "R-linz-donau-hbf-passau-hbf", sourceDeparture = 50, targetArrival = 7, targetDeparture = 53, sourceArrival = 10, travelTime = 17, backwardTravelTime = 17 },
   { trainrun = "R-neumarkt-wallersee-linz-donau-hbf", sourceDeparture = 0, targetArrival = 22, targetDeparture = 37, sourceArrival = 0, travelTime = 22, backwardTravelTime = 23 },
@@ -2721,7 +2721,7 @@ source = "Pat:44:48171"
 target = "Pat:44:48500"
 km = 26.8
 sections = [
-  { trainrun = "IC-wien-meidling-passau-hbf", sourceDeparture = 57, targetArrival = 16, targetDeparture = 45, sourceArrival = 3, travelTime = 19, backwardTravelTime = 18 },
+  { trainrun = "IC-wien-meidling-passau-hbf", sourceDeparture = 58, targetArrival = 16, targetDeparture = 45, sourceArrival = 3, travelTime = 18, backwardTravelTime = 18 },
   { trainrun = "ICE-wien-meidling-passau-hbf", sourceDeparture = 9, targetArrival = 23, targetDeparture = 37, sourceArrival = 51, travelTime = 14, backwardTravelTime = 14 },
   { trainrun = "R-linz-donau-hbf-passau-hbf", sourceDeparture = 48, targetArrival = 7, targetDeparture = 52, sourceArrival = 11, travelTime = 19, backwardTravelTime = 19 },
   { trainrun = "REX-passau-hbf-linz-donau-hbf", sourceDeparture = 31, targetArrival = 48, targetDeparture = 1, sourceArrival = 18, travelTime = 17, backwardTravelTime = 17 },
@@ -2732,7 +2732,7 @@ sections = [
 [[edges]]
 source = "Pat:44:48500"
 target = "Pde:09262:156"
-km = 14.5
+km = 14.7
 sections = [
   { trainrun = "IC-wien-meidling-passau-hbf", sourceDeparture = 16, targetArrival = 26, targetDeparture = 36, sourceArrival = 45, travelTime = 10, backwardTravelTime = 9 },
   { trainrun = "ICE-wien-meidling-passau-hbf", sourceDeparture = 23, targetArrival = 31, targetDeparture = 29, sourceArrival = 37, travelTime = 8, backwardTravelTime = 8 },

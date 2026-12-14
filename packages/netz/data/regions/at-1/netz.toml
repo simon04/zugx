@@ -190,7 +190,7 @@ x = 246.7
 y = -8.6
 hafasId = "5501494"
 trainruns = 7
-nodeTimes = { arr = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.3 }
+nodeTimes = { arr = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0.4 }
 
 [[nodes]]
 id = "Pat:43:5210"
@@ -401,11 +401,11 @@ first = "04:13"
 last = "22:13"
 stops = [
   { node = "Pat:41:3294", arr = "", dep = 13 },
-  { node = "Phu:08518:27001898", arr = 22, dep = 22 },
+  { node = "Phu:08518:27001898", arr = 22, dep = 23 },
   { node = "Pat:41:5286", arr = 39, dep = 43 },
   { node = "Pat:43:3318", arr = 59, dep = "" },
 ]
-travel = [9, 17, 16]
+travel = [9, 16, 16]
 halts = [0, 2, 2]
 
 [trainruns.back]
@@ -418,10 +418,10 @@ last = "00:01"
 stops = [
   { node = "Pat:43:3318", arr = "", dep = 1 },
   { node = "Pat:41:5286", arr = 16, dep = 20 },
-  { node = "Phu:08518:27001898", arr = 38, dep = 38 },
+  { node = "Phu:08518:27001898", arr = 37, dep = 38 },
   { node = "Pat:41:3294", arr = 47, dep = "" },
 ]
-travel = [15, 18, 9]
+travel = [15, 17, 9]
 halts = [2, 2, 0]
 
 [[trainruns]]
@@ -441,10 +441,10 @@ last = "19:37"
 stops = [
   { node = "Pat:43:3318", arr = "", dep = 37 },
   { node = "Pat:41:5286", arr = 52, dep = 53 },
-  { node = "Phu:08518:27001898", arr = 11, dep = 11 },
+  { node = "Phu:08518:27001898", arr = 10, dep = 11 },
   { node = "Pat:41:3294", arr = 22, dep = "" },
 ]
-travel = [15, 18, 11]
+travel = [15, 17, 11]
 halts = [2, 2, 0]
 
 [[trainruns]]
@@ -624,10 +624,10 @@ last = "19:31"
 stops = [
   { node = "Pat:43:5210", arr = "", dep = 31 },
   { node = "Pat:41:4177", arr = 44, dep = 44 },
-  { node = "Phu:08518:27001898", arr = 1, dep = 1 },
+  { node = "Phu:08518:27001898", arr = 0, dep = 1 },
   { node = "Pat:41:3294", arr = 10, dep = "" },
 ]
-travel = [13, 17, 9]
+travel = [13, 16, 9]
 halts = [0, 2, 0]
 
 [trainruns.back]
@@ -639,11 +639,11 @@ first = "04:59"
 last = "06:59"
 stops = [
   { node = "Pat:41:3294", arr = "", dep = 59 },
-  { node = "Phu:08518:27001898", arr = 8, dep = 8 },
+  { node = "Phu:08518:27001898", arr = 8, dep = 9 },
   { node = "Pat:41:4177", arr = 25, dep = 26 },
   { node = "Pat:43:5210", arr = 39, dep = "" },
 ]
-travel = [9, 17, 13]
+travel = [9, 16, 13]
 halts = [0, 2, 0]
 
 [[trainruns]]
@@ -756,7 +756,7 @@ target = "Phu:08518:27001898"
 km = 2.5
 sections = [
   { trainrun = "R-wr-neustadt-hbf-sopron", sourceDeparture = 1, targetArrival = 17, targetDeparture = 44, sourceArrival = 1, travelTime = 16, backwardTravelTime = 17 },
-  { trainrun = "REX-wr-neustadt-hbf-deutschkreutz", sourceDeparture = 44, targetArrival = 1, targetDeparture = 8, sourceArrival = 25, travelTime = 17, backwardTravelTime = 17 },
+  { trainrun = "REX-wr-neustadt-hbf-deutschkreutz", sourceDeparture = 44, targetArrival = 0, targetDeparture = 9, sourceArrival = 25, travelTime = 16, backwardTravelTime = 16 },
 ]
 
 [[edges]]
@@ -840,8 +840,8 @@ source = "Pat:41:5286"
 target = "Phu:08518:27001898"
 km = 16.8
 sections = [
-  { trainrun = "REX-deutschkreutz-ebenfurth", sourceDeparture = 20, targetArrival = 38, targetDeparture = 22, sourceArrival = 39, travelTime = 18, backwardTravelTime = 17 },
-  { trainrun = "REX-ebenfurth-deutschkreutz", sourceDeparture = 53, targetArrival = 11, targetDeparture = "", sourceArrival = "", travelTime = 18, backwardTravelTime = "" },
+  { trainrun = "REX-deutschkreutz-ebenfurth", sourceDeparture = 20, targetArrival = 37, targetDeparture = 23, sourceArrival = 39, travelTime = 17, backwardTravelTime = 16 },
+  { trainrun = "REX-ebenfurth-deutschkreutz", sourceDeparture = 53, targetArrival = 10, targetDeparture = "", sourceArrival = "", travelTime = 17, backwardTravelTime = "" },
 ]
 
 [[edges]]
