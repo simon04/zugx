@@ -60,6 +60,12 @@ export interface CorridorDef {
    * like detours)
    */
   detourStopping?: boolean;
+  /**
+   * only trains of these categories: a light railway whose stop shares its station with the main
+   * line's (the Stubaitalbahn at Innsbruck Westbahnhof) would get every main-line train between
+   * the two otherwise
+   */
+  categories?: string[];
 }
 
 /** Corridors spanning several Fahrplanbilder (or none), defined by zugx. */
@@ -150,6 +156,181 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
       "Pat:49:1346", // Wien Quartier Belvedere
       "Pat:49:1349", // Wien Hbf
       "Pat:49:1015", // Wien Meidling
+    ],
+  },
+  // private railways (MVO's Verbund feeds): no ÖBB Fahrplanbild of their own here
+  {
+    id: "stubaitalbahn",
+    name: "Stubaitalbahn Innsbruck – Fulpmes",
+    categories: ["STB"],
+    anchors: [
+      "Pat:47:1187", // Innsbruck Hbf
+      "Pat:47:65419", // Mutters Kreith
+      "Pat:47:65344", // Fulpmes
+    ],
+  },
+  {
+    id: "zillertalbahn",
+    name: "Zillertalbahn Jenbach – Mayrhofen",
+    anchors: [
+      "Pat:47:61321", // Jenbach
+      "Pat:47:2217", // Mayrhofen
+    ],
+  },
+  {
+    id: "mariazellerbahn",
+    name: "Mariazellerbahn St. Pölten – Mariazell",
+    anchors: [
+      "Pat:43:4848", // St. Pölten Hbf
+      "Pat:43:7421", // Kirchberg an der Pielach
+      "Pat:43:7427", // Laubenbachmühle
+      "Pat:46:6625", // Mariazell
+    ],
+  },
+  {
+    id: "wachaubahn",
+    name: "Wachaubahn Krems – Emmersdorf",
+    anchors: [
+      "Pat:43:3993", // Krems
+      "Pat:43:7186", // Spitz/Donau
+      "Pat:43:7191", // Emmersdorf/Donau
+      "Pat:43:7192", // Weitenegg
+    ],
+  },
+  {
+    id: "waldviertelbahn",
+    name: "Waldviertelbahn Alt-Nagelberg – Heidenreichstein",
+    anchors: [
+      "Pat:43:71982", // Alt-Nagelberg
+      "Pat:43:70031", // Heidenreichstein
+    ],
+  },
+  {
+    id: "badner-bahn",
+    name: "Badner Bahn Wien Oper – Baden",
+    categories: ["WLB"],
+    anchors: [
+      "Pat:49:975", // Wien Oper
+      "Pat:49:585", // Inzersdorf Lokalbahn
+      "Pat:43:5201", // Wiener Neudorf
+      "Pat:43:3121", // Baden Josefsplatz
+    ],
+  },
+  {
+    id: "gkb-koeflach",
+    name: "GKB Graz – Lieboch – Köflach",
+    anchors: [
+      "Pat:46:3040", // Graz Hbf
+      "Pat:46:1278", // Lieboch
+      "Pat:46:498", // Köflach
+    ],
+  },
+  {
+    id: "gkb-wies",
+    name: "GKB Graz – Deutschlandsberg – Wies-Eibiswald",
+    anchors: [
+      "Pat:46:3040", // Graz Hbf
+      "Pat:46:3146", // Wettmannstätten
+      "Pat:46:1497", // Deutschlandsberg Stadt
+      "Pat:46:1291", // Wies-Eibiswald
+    ],
+  },
+  {
+    id: "weiz",
+    name: "Gleisdorf – Weiz",
+    anchors: [
+      "Pat:46:28", // Gleisdorf
+      "Pat:46:46", // Weiz
+      "Pat:46:30088", // Weiz Nord
+    ],
+  },
+  {
+    id: "uebelbach",
+    name: "Peggau-Deutschfeistritz – Übelbach",
+    anchors: [
+      "Pat:46:1760", // Peggau-Deutschfeistritz
+      "Pat:46:351", // Übelbach
+    ],
+  },
+  {
+    id: "gleichenberg",
+    name: "Feldbach – Bad Gleichenberg",
+    anchors: [
+      "Pat:46:1923", // Feldbach
+      "Pat:46:1939", // Bad Gleichenberg
+    ],
+  },
+  {
+    id: "murtalbahn",
+    name: "Murtalbahn Unzmarkt – Murau – Tamsweg",
+    anchors: [
+      "Pat:46:5511", // Unzmarkt
+      "Pat:46:5540", // Murau
+      "Pat:45:56001", // Tamsweg
+    ],
+  },
+  {
+    id: "slb-lamprechtshausen",
+    name: "Salzburger Lokalbahn Salzburg – Lamprechtshausen",
+    anchors: [
+      "Pat:45:50002", // Salzburg Hbf
+      "Pat:45:50077", // Bürmoos
+      "Pat:45:56481", // Lamprechtshausen
+    ],
+  },
+  {
+    id: "slb-ostermiething",
+    name: "Salzburger Lokalbahn Salzburg – Bürmoos – Ostermiething",
+    anchors: [
+      "Pat:45:50002", // Salzburg Hbf
+      "Pat:45:50077", // Bürmoos
+      "Pat:44:47634", // Ostermiething
+    ],
+  },
+  {
+    id: "pinzgauer",
+    name: "Pinzgauer Lokalbahn Zell am See – Mittersill",
+    anchors: [
+      "Pat:45:54104", // Zell am See
+      "Pat:45:54359", // Niedernsill
+      "Pat:45:56676", // Mittersill
+    ],
+  },
+  {
+    id: "lilo",
+    name: "Linzer Lokalbahn Linz – Eferding – Peuerbach",
+    anchors: [
+      "Pat:44:41164", // Linz Hbf
+      "Pat:44:42505", // Eferding
+      "Pat:44:47570", // Waizenkirchen
+      "Pat:44:47675", // Niederspaching
+      "Pat:44:47680", // Peuerbach
+    ],
+  },
+  {
+    id: "lilo-neumarkt",
+    name: "Linzer Lokalbahn Neumarkt-Kallham – Niederspaching",
+    anchors: [
+      "Pat:44:40156", // Neumarkt-Kallham
+      "Pat:44:47675", // Niederspaching
+    ],
+  },
+  {
+    id: "traunseetram",
+    name: "Vorchdorfer Bahn und Traunseetram Lambach – Vorchdorf – Gmunden",
+    anchors: [
+      "Pat:44:42790", // Lambach
+      "Pat:44:46264", // Vorchdorf-Eggenberg
+      "Pat:44:46002", // Gmunden Engelhof
+      "Pat:44:46010", // Gmunden Bahnhof
+    ],
+  },
+  {
+    id: "atterseebahn",
+    name: "Atterseebahn Vöcklamarkt – Attersee",
+    anchors: [
+      "Pat:44:47860", // Vöcklamarkt
+      "Pat:44:47360", // Attersee
     ],
   },
 ];
@@ -1336,6 +1517,12 @@ export function buildCorridor(
   /** km: a skipped station's distance from the shape still on the line, a passed one's (coarse shapes) */
   tolerance?: { line?: number; passing?: number },
 ): Corridor {
+  if (def.categories) {
+    const cats = new Set(def.categories);
+    const only = (f: Feed): Feed => ({ ...f, trips: f.trips.filter((t) => cats.has(t.cat)) });
+    feed = only(feed);
+    if (year) year = { ...year, feed: only(year.feed) };
+  }
   const stations = corridorStations(feed, def, names, year?.feed);
   const idx = new Map(stations.map((s, i) => [s.id, i]));
   const onLine = shapes

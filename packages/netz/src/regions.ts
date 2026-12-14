@@ -28,7 +28,7 @@ export const REGIONS: RegionDef[] = [
   { code: "AT-6" },
   {
     code: "AT-7",
-    // the Stubaitalbahn (Fulpmes) and Zillertalbahn (Mayrhofen) are in neither feed
+    // the Stubaitalbahn (Fulpmes) and Zillertalbahn (Mayrhofen) come from MVO's VVT feed
     foreign: ["de"],
     nodes: [
       { id: "Pde:09162:100", name: "München Hbf" },
@@ -55,6 +55,8 @@ export const REGIONS: RegionDef[] = [
       { id: "Pat:47:1160", name: "Kitzbühel" },
       { id: "Pat:47:1153", name: "Hochfilzen" },
       { id: "Pat:45:52197", name: "Schwarzach-St. Veit" },
+      { id: "Pat:47:65344", name: "Fulpmes" },
+      { id: "Pat:47:2217", name: "Mayrhofen" },
     ],
   },
   { code: "AT-8" },
