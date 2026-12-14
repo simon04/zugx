@@ -1,10 +1,11 @@
-# Weekly refresh of the static data (stations + train index) from ÖBB open data GTFS.
+# Refresh of Austria's static data (stations, train index, sheets, routing input).
 # Opens a PR when packages/*/data changed; review the diff and merge.
+# Not scheduled since Austria 2027 comes from MVO (data.mobilitaetsverbuende.at): its downloads
+# need an account, so the feeds (.cache/at-mvo-2027, .cache/at-vb-*) are fetched by hand and the
+# data rebuilt locally. Runs on demand only, until the download is automated.
 name: data
 
 on:
-  schedule:
-    - cron: "17 4 * * 1" # Mondays 04:17 UTC
   workflow_dispatch:
 
 permissions:
