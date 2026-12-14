@@ -271,7 +271,7 @@ export default {
     departure: "Departure",
     live: "Live departures",
     count: "{n} departures",
-    noData: "No timetable data for this station (only stations in the ÖBB GTFS).",
+    noData: "No timetable data for this station.",
     none: "No departures on this day.",
     platform: "Platform",
     via: "via",

@@ -9,12 +9,26 @@ name = { de = "Österreich", en = "Austria", it = "Austria", sl = "Avstrija", es
 # UIC country code: station ids (HAFAS/UIC) of this country start with it
 uic = "81"
 timezone = "Europe/Vienna"
-feeds = ["https://static.web.oebb.at/open-data/soll-fahrplan-gtfs/GTFS_Fahrplan_2026.zip"]
+# 2027: MVO "Fahrplandaten Eisenbahn (GTFS) – aktuell" (data.mobilitaetsverbuende.at dataset 66;
+# downloads need an account: unzip the file by hand into .cache/at-mvo-2027). The ÖBB GTFS 2027
+# (static.web.oebb.at, CC BY 4.0) was not published by the timetable change. Licence check and MVO's
+# written answer: docs/licence-requests/at-mvo.md. The 2026 files stay from the ÖBB GTFS 2026.
+feeds = [".cache/at-mvo-2027"]
+# MVO's licence covers the timetable year only: the app stops showing the derived timetable data
+# after this day (apps/web/src/lib/country.ts, `usable`)
+dataUntil = "2027-12-12"
 # Geofabrik extract name: the newest .cache/<osm>-YYMMDD.osm.pbf is used
 osm = "austria"
 # line numbers of the national infrastructure manager in OSM (route=tracks ref; ÖBB: "101 01")
 lineRef = '^\d{3} \d{2}$'
-licence = { name = "CC BY 4.0", url = "https://creativecommons.org/licenses/by/4.0/", source = "ÖBB GTFS", page = "https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~" }
+licence = { name = "Datenlizenz Mobilitätsverbünde Österreich", url = "https://data.mobilitaetsverbuende.at/api/public/v1/licenses/1/versions/2/files/de", source = "Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at, modified by zugx", page = "https://data.mobilitaetsverbuende.at/de/data-sets" }
+# MVO lists codeshares a second time under the foreign operators (DB, ČD, PKP, SBB …): keep the
+# Austrian operators only (ÖBB 01, WESTbahn 02, Raaberbahn/GYSEV 03, CAT 08, Montafonerbahn 10)
+fixups = [
+  "delete from trips where route_id in (select route_id from routes where agency_id not in ('01', '02', '03', '08', '10'))",
+  "delete from routes where agency_id not in ('01', '02', '03', '08', '10')",
+  "delete from stop_times where trip_id not in (select trip_id from trips)",
+]
 
 [de]
 name = { de = "Deutschland", en = "Germany", it = "Germania", sl = "Nemčija", es = "Alemania" }

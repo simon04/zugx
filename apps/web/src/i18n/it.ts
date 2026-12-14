@@ -274,7 +274,7 @@ export default {
     departure: "Partenza",
     live: "Partenze in tempo reale",
     count: "{n} partenze",
-    noData: "Nessun dato d'orario per questa stazione (solo stazioni nel GTFS ÖBB).",
+    noData: "Nessun dato d'orario per questa stazione.",
     none: "Nessuna partenza in questo giorno.",
     platform: "Binario",
     via: "via",

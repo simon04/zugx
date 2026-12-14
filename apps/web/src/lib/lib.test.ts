@@ -4,7 +4,7 @@ import { fromLocalInput, toLocalInput, viennaDate, viennaMinutes } from "./forma
 import { normalize, searchKeys } from "./normalize.ts";
 import { categoryBadgeColor } from "./products.ts";
 import countriesToml from "@zugx/gtfs/countries.toml";
-import { COUNTRIES, completeCountry, loadPerCountry } from "./country.ts";
+import { COUNTRIES, completeCountry, loadPerCountry, usable, usableFiles } from "./country.ts";
 import { _setStations, searchStations } from "./stations.ts";
 import { dayIndex, daysSummary, runsOnDay, type TrainEntry } from "./trains.ts";
 import { b64url, unb64url } from "./url.ts";
@@ -183,5 +183,24 @@ describe("countries are independent", () => {
     } finally {
       console.warn = warn;
     }
+  });
+});
+
+describe("time switch for licence-limited timetable data (countries.toml dataUntil)", () => {
+  const until = COUNTRIES.find((c) => c.id === "at")!.dataUntil!;
+  const next = Temporal.PlainDate.from(until).add({ days: 1 }).toString();
+  it("Austria's MVO data has an end date", () => expect(until).toMatch(/^\d{4}-12-\d{2}$/));
+  it("is usable up to and including the last day", () => {
+    expect(usable("at", until)).toBe(true);
+    expect(usable("at", next)).toBe(false);
+  });
+  it("other countries are unaffected", () => expect(usable("si", next)).toBe(true));
+  it("drops only the expired country's files", () => {
+    const files = {
+      "../../../../packages/trains/data/trains-2027.toml": 1,
+      "../../../../packages/trains/data/si/trains-2027.toml": 2,
+    };
+    expect(Object.values(usableFiles(files, until))).toEqual([1, 2]);
+    expect(Object.values(usableFiles(files, next))).toEqual([2]);
   });
 });

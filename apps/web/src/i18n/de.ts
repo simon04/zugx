@@ -275,7 +275,7 @@ export default {
     departure: "Abfahrt",
     live: "Live-Abfahrten",
     count: "{n} Abfahrten",
-    noData: "Für diesen Bahnhof gibt es keine Fahrplandaten (nur Bahnhöfe im ÖBB-GTFS).",
+    noData: "Für diesen Bahnhof gibt es keine Fahrplandaten.",
     none: "Keine Abfahrten an diesem Tag.",
     platform: "Bst.",
     via: "über",

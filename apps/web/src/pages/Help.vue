@@ -312,10 +312,12 @@ const { locale } = useI18n();
         <li>
           <strong>Jahresfahrplan</strong> (Bahnhofsverzeichnis, Zugindex, Bildfahrplan, Netzgrafik):
           Österreich –
-          <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~">ÖBB Open Data (GTFS)</a
-          >, CC BY 4.0, regelmäßig aktualisiert; nur ÖBB (und einige Partner) – nicht WESTbahn, GKB,
-          Raaberbahn u. a. Deutschland – DELFI e.V. (<a
-            href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
+          <a href="https://data.mobilitaetsverbuende.at/de/data-sets"
+            >Mobilitätsverbünde Österreich (GTFS)</a
+          >, Datenlizenz Mobilitätsverbünde Österreich (bis Fahrplanjahr 2026:
+          <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~">ÖBB Open Data</a>, CC BY
+          4.0); ÖBB, WESTbahn, Raaberbahn, CAT und Montafonerbahn – nicht GKB, StH u. a. Deutschland
+          – DELFI e.V. (<a href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
             >opendata-oepnv.de</a
           >), CC BY 4.0. Schweiz – Quelle: opentransportdata.swiss (<a
             href="https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
@@ -695,11 +697,12 @@ const { locale } = useI18n();
         <li>
           <strong>Voznoredna doba</strong> (seznam postaj, seznam vlakov, grafikon voznega reda,
           Netzgrafik): Avstrija –
-          <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~"
-            >odprti podatki ÖBB (GTFS)</a
-          >, CC BY 4.0, redno posodobljeno; samo ÖBB (in nekateri partnerji) – ne WESTbahn, GKB,
-          Raaberbahn ipd. Nemčija – DELFI e.V. (<a
-            href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
+          <a href="https://data.mobilitaetsverbuende.at/de/data-sets"
+            >Mobilitätsverbünde Österreich (GTFS)</a
+          >, Datenlizenz Mobilitätsverbünde Österreich (do voznega reda 2026:
+          <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~">odprti podatki ÖBB</a>,
+          CC BY 4.0); ÖBB, WESTbahn, Raaberbahn, CAT in Montafonerbahn – ne GKB, StH ipd. Nemčija –
+          DELFI e.V. (<a href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
             >opendata-oepnv.de</a
           >), CC BY 4.0. Švica – vir: opentransportdata.swiss (<a
             href="https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"
@@ -1097,10 +1100,12 @@ const { locale } = useI18n();
         <li>
           <strong>Año de horario</strong> (lista de estaciones, índice de trenes, gráfico de
           circulación, Netzgrafik): Austria –
-          <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~"
-            >datos abiertos de ÖBB (GTFS)</a
-          >, CC BY 4.0, actualizados periódicamente; solo ÖBB (y algunos socios) – no WESTbahn, GKB,
-          Raaberbahn, etc. Alemania – DELFI e.V. (<a
+          <a href="https://data.mobilitaetsverbuende.at/de/data-sets"
+            >Mobilitätsverbünde Österreich (GTFS)</a
+          >, Datenlizenz Mobilitätsverbünde Österreich (hasta el horario 2026:
+          <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~">datos abiertos de ÖBB</a
+          >, CC BY 4.0); ÖBB, WESTbahn, Raaberbahn, CAT y Montafonerbahn – no GKB, StH, etc.
+          Alemania – DELFI e.V. (<a
             href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
             >opendata-oepnv.de</a
           >), CC BY 4.0. Suiza – fuente: opentransportdata.swiss (<a
@@ -1473,10 +1478,12 @@ const { locale } = useI18n();
         <li>
           <strong>Timetable year</strong> (station list, train index, graphic timetable,
           Netzgrafik): Austria –
-          <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~">ÖBB open data (GTFS)</a
-          >, CC BY 4.0, updated regularly; ÖBB (and some partners) only – not WESTbahn, GKB,
-          Raaberbahn etc. Germany – DELFI e.V. (<a
-            href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
+          <a href="https://data.mobilitaetsverbuende.at/de/data-sets"
+            >Mobilitätsverbünde Österreich (GTFS)</a
+          >, Datenlizenz Mobilitätsverbünde Österreich (up to the 2026 timetable:
+          <a href="https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~">ÖBB open data</a>, CC BY
+          4.0); ÖBB, WESTbahn, Raaberbahn, CAT and Montafonerbahn – not GKB, StH etc. Germany –
+          DELFI e.V. (<a href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
             >opendata-oepnv.de</a
           >), CC BY 4.0. Switzerland – source: opentransportdata.swiss (<a
             href="https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020"

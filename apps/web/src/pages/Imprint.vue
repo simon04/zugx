@@ -28,7 +28,10 @@ const EMAIL = "simon.legner@gmail.com";
       <p>
         zugx ist kein Angebot der ÖBB-Personenverkehr AG oder anderer Verkehrsunternehmen. Die Daten
         stammen aus der Fahrplanauskunft der ÖBB (inoffizielle Schnittstelle) und aus offenen
-        Fahrplandaten (<a href="https://data.oebb.at/">data.oebb.at</a>, CC BY 4.0;
+        Fahrplandaten (<a href="https://data.mobilitaetsverbuende.at/"
+          >data.mobilitaetsverbuende.at</a
+        >, Datenlizenz Mobilitätsverbünde Österreich;
+        <a href="https://data.oebb.at/">data.oebb.at</a>, CC BY 4.0;
         <a href="https://www.nap.si/">NAP Slovenija</a>, CC BY-SA 4.0;
         <a href="https://data.renfe.com/">data.renfe.com</a>, CC BY 4.0; DELFI e.V. (<a
           href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
@@ -99,8 +102,9 @@ const EMAIL = "simon.legner@gmail.com";
       <p>
         zugx ni storitev družbe ÖBB-Personenverkehr AG, Slovenskih železnic ali drugega prevoznika.
         Podatki izvirajo iz načrtovalnika poti ÖBB (neuradni vmesnik) in iz odprtih podatkov voznega
-        reda (<a href="https://data.oebb.at/">data.oebb.at</a>, CC BY 4.0;
-        <a href="https://www.nap.si/">NAP Slovenija</a>, CC BY-SA 4.0;
+        reda (<a href="https://data.mobilitaetsverbuende.at/">data.mobilitaetsverbuende.at</a>,
+        Datenlizenz Mobilitätsverbünde Österreich; <a href="https://data.oebb.at/">data.oebb.at</a>,
+        CC BY 4.0; <a href="https://www.nap.si/">NAP Slovenija</a>, CC BY-SA 4.0;
         <a href="https://data.renfe.com/">data.renfe.com</a>, CC BY 4.0; DELFI e.V. (<a
           href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
           >opendata-oepnv.de</a
@@ -168,7 +172,10 @@ const EMAIL = "simon.legner@gmail.com";
       <p>
         zugx no es un servicio de ÖBB-Personenverkehr AG ni de ningún otro operador de transporte.
         Los datos proceden del planificador de viajes de ÖBB (interfaz no oficial) y de datos
-        abiertos de horarios (<a href="https://data.oebb.at/">data.oebb.at</a>, CC BY 4.0;
+        abiertos de horarios (<a href="https://data.mobilitaetsverbuende.at/"
+          >data.mobilitaetsverbuende.at</a
+        >, Datenlizenz Mobilitätsverbünde Österreich;
+        <a href="https://data.oebb.at/">data.oebb.at</a>, CC BY 4.0;
         <a href="https://www.nap.si/">NAP Slovenija</a>, CC BY-SA 4.0;
         <a href="https://data.renfe.com/">data.renfe.com</a>, CC BY 4.0; DELFI e.V. (<a
           href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
@@ -237,9 +244,11 @@ const EMAIL = "simon.legner@gmail.com";
       <p>
         zugx is not a service of ÖBB-Personenverkehr AG or any other transport operator. Data comes
         from the ÖBB journey planner (unofficial interface) and open timetable data (<a
-          href="https://data.oebb.at/"
-          >data.oebb.at</a
-        >, CC BY 4.0; <a href="https://www.nap.si/">NAP Slovenija</a>, CC BY-SA 4.0;
+          href="https://data.mobilitaetsverbuende.at/"
+          >data.mobilitaetsverbuende.at</a
+        >, Datenlizenz Mobilitätsverbünde Österreich;
+        <a href="https://data.oebb.at/">data.oebb.at</a>, CC BY 4.0;
+        <a href="https://www.nap.si/">NAP Slovenija</a>, CC BY-SA 4.0;
         <a href="https://data.renfe.com/">data.renfe.com</a>, CC BY 4.0; DELFI e.V. (<a
           href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite"
           >opendata-oepnv.de</a

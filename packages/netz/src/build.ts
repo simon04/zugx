@@ -40,12 +40,12 @@ import { nodeCandidates, NODES } from "./nodes.ts";
 import type { CorridorIndex } from "./types.ts";
 
 /** Regular Tuesday outside school holidays. */
-export const DEFAULT_DAY = "2026-03-10";
+export const DEFAULT_DAY = "2027-03-09";
 /** Netzgrafik day types: reference days (same week, no holidays) and output file suffixes. */
 export const DAY_TYPES = [
   { type: "weekday", day: DEFAULT_DAY, suffix: "" },
-  { type: "saturday", day: "2026-03-14", suffix: "-saturday" },
-  { type: "sunday", day: "2026-03-15", suffix: "-sunday" },
+  { type: "saturday", day: "2027-03-13", suffix: "-saturday" },
+  { type: "sunday", day: "2027-03-14", suffix: "-sunday" },
 ] as const;
 /** Takt-relevant categories (night trains and R/S are left out of the Netzgrafik). */
 export const DEFAULT_CATS = ["RJX", "RJ", "ICE", "EC", "IC", "D", "IR", "CJX", "REX"];

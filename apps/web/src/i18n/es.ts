@@ -275,7 +275,7 @@ export default {
     departure: "Salida",
     live: "Salidas en tiempo real",
     count: "{n} salidas",
-    noData: "No hay datos de horario para esta estación (solo estaciones del GTFS de ÖBB).",
+    noData: "No hay datos de horario para esta estación.",
     none: "No hay salidas este día.",
     platform: "Vía",
     via: "por",
