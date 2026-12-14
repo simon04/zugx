@@ -28,7 +28,7 @@ catalog:
   "@zugx/toml": workspace:*
   workbox-window: ^7.4.1
   # node-gtfs: GTFS → SQLite (packages/db); pinned
-  gtfs: 4.21.1
+  gtfs: 4.21.2
   # minotor: client-side transit routing (RAPTOR) on GTFS — timetable search without live data
   minotor: ^13.0.5
   polygon-clipping: ^0.15.7
@@ -39,3 +39,6 @@ overrides:
 # native builds allowed (node-gtfs → better-sqlite3)
 onlyBuiltDependencies:
   - better-sqlite3
+
+minimumReleaseAgeExclude:
+  - gtfs@4.21.2
