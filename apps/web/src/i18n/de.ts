@@ -528,7 +528,7 @@ export default {
     netPerDay: "Züge/Tag",
     netDensityNone: "keine Züge im Fahrplan",
     netDensityTip: "{n} Züge am {day}",
-    netDensitySubtitle: "Züge pro Tag am {day} (ÖBB-Fahrplandaten, CC BY 4.0)",
+    netDensitySubtitle: "Züge pro Tag am {day} (Fahrplandaten)",
     netTitle: "Infrastrukturnetzkarte",
     netSubtitle: "{n} Strecken · Daten aus OpenStreetMap · Linie anklicken für die Streckenkarte",
     netSpeed: "Geschwindigkeit",

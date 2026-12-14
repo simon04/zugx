@@ -527,7 +527,7 @@ export default {
     netPerDay: "trenes/día",
     netDensityNone: "sin trenes en el horario",
     netDensityTip: "{n} trenes el {day}",
-    netDensitySubtitle: "trenes al día el {day} (datos de horario de ÖBB, CC BY 4.0)",
+    netDensitySubtitle: "trenes al día el {day} (datos de horario)",
     netTitle: "Mapa de la red de infraestructura",
     netSubtitle: "{n} líneas · datos de OpenStreetMap · haga clic en una línea para ver su mapa",
     netSpeed: "Velocidad",
