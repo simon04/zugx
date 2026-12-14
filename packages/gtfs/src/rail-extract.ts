@@ -4,8 +4,13 @@
 // directory, which db:build imports like a zip. Streams the zip twice (trips.txt comes after
 // stop_times.txt; three times where trips.txt precedes routes.txt), never unpacking it.
 // Run: vp run gtfs:rail -- <feed.zip> <out dir>   (Germany: … .cache/de-rail)
+// Options: --lines=STB,BB also keeps the non-rail routes of these short names (light railways a
+// feed lists as trams: Stubaitalbahn, Badner Bahn); --prefix=vor: prefixes the route, trip,
+// service, shape and agency ids, for a feed merged into another one with clashing ids (Austria:
+// MVO's Verbund feeds next to its rail feed, both with service ids like "TA+hC")
 import { createWriteStream, mkdirSync, rmSync, type WriteStream } from "node:fs";
 import { join, resolve } from "node:path";
+import { parseArgs } from "node:util";
 import { CsvParser } from "./csv.ts";
 import { timer } from "./util.ts";
 import { streamZip, type EntrySink } from "./zip.ts";
@@ -45,6 +50,21 @@ function csvSink(onRow: (r: Row, raw: string[]) => void, onEnd?: () => void) {
   };
   return sink;
 }
+
+/** the id columns --prefix changes (stop ids stay: the feeds share them) */
+const PREFIXED = ["route_id", "trip_id", "service_id", "shape_id", "agency_id"];
+
+/** an edit prefixing the id columns of a row (empty values stay empty) */
+function prefixIds(prefix: string) {
+  return (raw: string[], header: string[]) =>
+    raw.map((v, i) => (v && PREFIXED.includes(header[i]!) ? prefix + v : v));
+}
+
+/** two row edits in a row */
+const both =
+  (a?: (raw: string[], h: string[]) => string[], b?: (raw: string[], h: string[]) => string[]) =>
+  (raw: string[], h: string[]) =>
+    (b ?? ((x) => x))((a ?? ((x) => x))(raw, h), h);
 
 /** a sink copying the rows `keep` accepts into out/<name>, changed by `edit` */
 function filterSink(
@@ -89,8 +109,16 @@ function tripNumber(raw: string[], header: string[]): string[] {
 }
 
 async function main() {
-  const [zipArg, outArg] = process.argv.slice(2).filter((a) => a !== "--");
-  if (!zipArg || !outArg) throw new Error("usage: gtfs:rail <feed.zip> <out dir>");
+  const { values, positionals } = parseArgs({
+    args: process.argv.slice(2).filter((a) => a !== "--"),
+    options: { lines: { type: "string" }, prefix: { type: "string" } },
+    allowPositionals: true,
+  });
+  const [zipArg, outArg] = positionals;
+  if (!zipArg || !outArg)
+    throw new Error("usage: gtfs:rail [--lines=STB,BB] [--prefix=p:] <feed.zip> <out dir>");
+  const lines = new Set((values.lines ?? "").split(",").filter(Boolean));
+  const pre = values.prefix ? prefixIds(values.prefix) : undefined;
   const zip = resolve(zipArg);
   const out = resolve(outArg);
   const t = timer();
@@ -106,7 +134,7 @@ async function main() {
   const routeRows: string[][] = [];
   let routeHeader: string[] = [];
   const routeSink = csvSink((r, raw) => {
-    if (!isRail(r("route_type"))) return;
+    if (!isRail(r("route_type")) && !lines.has(r("route_short_name"))) return;
     routes.add(r("route_id"));
     agencies.add(r("agency_id"));
     routeRows.push(raw);
@@ -122,7 +150,7 @@ async function main() {
         if (r("shape_id")) shapes.add(r("shape_id"));
         return true;
       },
-      tripNumber,
+      both(tripNumber, pre),
     );
   // routes.txt precedes trips.txt in the DELFI zip; trips are kept only once routes are known,
   // so where trips.txt comes first (Entur) it is read in a pass of its own
@@ -137,7 +165,7 @@ async function main() {
   routeHeader = routeSink.header() ?? [];
   const rw = createWriteStream(join(out, "routes.txt"));
   rw.write(routeHeader.map(cell).join(",") + "\n");
-  for (const r of routeRows) rw.write(r.map(cell).join(",") + "\n");
+  for (const r of routeRows) rw.write((pre ? pre(r, routeHeader) : r).map(cell).join(",") + "\n");
   rw.end();
   console.log(
     `rail: ${routes.size} routes, ${trips.size} trips, ${services.size} services (${t()})`,
@@ -151,16 +179,21 @@ async function main() {
   );
   const keepService = (r: Row) => services.has(r("service_id"));
   const sinks: Record<string, EntrySink> = {
-    "agency.txt": filterSink(out, "agency.txt", (r) => agencies.has(r("agency_id"))),
-    "calendar.txt": filterSink(out, "calendar.txt", keepService),
-    "calendar_dates.txt": filterSink(out, "calendar_dates.txt", keepService),
+    "agency.txt": filterSink(out, "agency.txt", (r) => agencies.has(r("agency_id")), pre),
+    "calendar.txt": filterSink(out, "calendar.txt", keepService, pre),
+    "calendar_dates.txt": filterSink(out, "calendar_dates.txt", keepService, pre),
     "feed_info.txt": filterSink(out, "feed_info.txt", () => true),
-    "shapes.txt": filterSink(out, "shapes.txt", (r) => shapes.has(r("shape_id"))),
-    "stop_times.txt": filterSink(out, "stop_times.txt", (r) => {
-      if (!trips.has(r("trip_id"))) return false;
-      usedStops.add(r("stop_id"));
-      return true;
-    }),
+    "shapes.txt": filterSink(out, "shapes.txt", (r) => shapes.has(r("shape_id")), pre),
+    "stop_times.txt": filterSink(
+      out,
+      "stop_times.txt",
+      (r) => {
+        if (!trips.has(r("trip_id"))) return false;
+        usedStops.add(r("stop_id"));
+        return true;
+      },
+      pre,
+    ),
     "stops.txt": stopSink,
   };
   await streamZip(zip, (name) => sinks[name]);
