@@ -43,11 +43,11 @@ from = "Oslo S"
 to = "Eidsvoll"
 km = 62.6
 stations = 5
-trains = 362
+trains = 372
 file = "no-gardermobanen.toml"
 major = ["Oslo S", "Lillestrøm", "Oslo Lufthavn Gardermoen", "Eidsvoll"]
 names = ["Oslo S", "Lillestrøm", "Oslo Lufthavn Gardermoen", "Eidsvoll Verk", "Eidsvoll"]
-cats = { R = 156, FLY = 118, RE = 76, F = 12 }
+cats = { R = 156, FLY = 118, RE = 76, F = 12, IC = 10 }
 lines = [
   { id = "gardermobanen", name = "Gardermobanen", stations = 4 },
 ]
@@ -76,11 +76,11 @@ from = "Eidsvoll"
 to = "Trondheim S"
 km = 484.6
 stations = 30
-trains = 100
+trains = 96
 file = "no-dovrebanen.toml"
 major = ["Eidsvoll", "Hamar", "Lillehammer", "Otta", "Dombås", "Oppdal", "Støren", "Trondheim S"]
 names = ["Eidsvoll", "Tangen", "Stange", "Hamar", "Brumunddal", "Moelv", "Lillehammer", "Hunderfossen", "Kvitfjell", "Ringebu", "Vinstra", "Kvam", "Otta", "Dovre", "Dombås", "Hjerkinn", "Kongsvoll", "Oppdal", "Berkåk", "Støren", "Hovin", "Lundamo", "Ler", "Kvål", "Melhus", "Heimdal", "Selsbakk", "Marienborg", "Skansen", "Trondheim S"]
-cats = { R = 49, RE = 39, F = 12 }
+cats = { R = 45, RE = 39, F = 12 }
 lines = [
   { id = "dovrebanen", name = "Dovrebanen", stations = 16 },
 ]
@@ -124,11 +124,11 @@ from = "Trondheim S"
 to = "Bodø"
 km = 726.9
 stations = 45
-trains = 68
+trains = 61
 file = "no-nordlandsbanen.toml"
 major = ["Trondheim S", "Stjørdal", "Steinkjer", "Grong", "Mosjøen", "Mo i Rana", "Fauske", "Bodø"]
 names = ["Trondheim S", "Lademoen (Nedre Elvehavn)", "Lilleby (Lademoen)", "Leangen", "Rotvoll", "Ranheim", "Vikhammer", "Hommelvik", "Hell", "Vaernes (Trondheim Lufthavn)", "Stjørdal", "Skatval", "Åsen", "Ronglan", "Skogn", "Levanger", "Røstad", "Bergsgrav", "Verdal", "Røra", "Sparbu", "Steinkjer", "Jørstad", "Snåsa", "Grong", "Harran", "Lassemoen", "Namsskogan", "Majvatn", "Trofors", "Mosjøen", "Drevvatn", "Bjerka", "Mo i Rana", "Skonseng", "Dunderland", "Lønsdal", "Røkland", "Rognan", "Fauske", "Valnesfjord", "Oteråga", "Tverlandet", "Mørkved", "Bodø"]
-cats = { R = 60, F = 8 }
+cats = { R = 53, F = 8 }
 
 [[corridors]]
 id = "no-meraakerbanen"
@@ -137,11 +137,11 @@ from = "Hell"
 to = "Storlien station"
 km = 74.6
 stations = 6
-trains = 4
+trains = 0
 file = "no-meraakerbanen.toml"
 major = ["Hell", "Meråker", "Storlien station"]
 names = ["Hell", "Hegra", "Gudå", "Meråker", "Kopperå", "Storlien station"]
-cats = { R = 4 }
+cats = {}
 lines = [
   { id = "merakerbanen", name = "Meråkerbanen", stations = 5 },
 ]
@@ -259,11 +259,11 @@ from = "Lillestrøm"
 to = "Charlottenberg station"
 km = 123.4
 stations = 12
-trains = 38
+trains = 48
 file = "no-kongsvingerbanen.toml"
 major = ["Lillestrøm", "Årnes", "Kongsvinger", "Charlottenberg station"]
 names = ["Lillestrøm", "Nerdrum", "Fetsund", "Sørumsand", "Blaker", "Rånåsfoss", "Auli", "Haga", "Årnes", "Skarnes", "Kongsvinger", "Charlottenberg station"]
-cats = { R = 38 }
+cats = { R = 38, IC = 10 }
 lines = [
   { id = "kongsvingerbanen", name = "Kongsvingerbanen", stations = 11 },
 ]
