@@ -974,9 +974,10 @@ export function corridorStations(
     const da = trip.stops[i]!.dist;
     for (let m = i + 1; m < j; m++) {
       const s = trip.stops[m]!;
-      let f: number;
-      if (Number.isFinite(span) && span > 0) f = (s.dist - da) / span;
-      else {
+      // by track distance; without it (no shape: MVO's Austrian feed lacks about half of them)
+      // by the straight-line distances to the hop's ends
+      let f = Number.isFinite(span) && span > 0 ? (s.dist - da) / span : NaN;
+      if (!Number.isFinite(f)) {
         const A = feed.stations.get(trip.stops[i]!.st);
         const B = feed.stations.get(trip.stops[j]!.st);
         const S = feed.stations.get(s.st);
@@ -1029,9 +1030,9 @@ export function corridorStations(
         for (let m = p + 1; m < q; m++) {
           const st = trip.stops[m]!;
           if (g.has(st.st)) continue;
-          let frac: number;
-          if (Number.isFinite(span) && span > 0) frac = (st.dist - trip.stops[p]!.dist) / span;
-          else {
+          let frac =
+            Number.isFinite(span) && span > 0 ? (st.dist - trip.stops[p]!.dist) / span : NaN;
+          if (!Number.isFinite(frac)) {
             const A = feed.stations.get(trip.stops[p]!.st);
             const B = feed.stations.get(trip.stops[q]!.st);
             const S = feed.stations.get(st.st);
@@ -1071,9 +1072,13 @@ export function corridorStations(
   }));
   for (const [id, { k, f }] of between) {
     if (anchorIdx.has(id)) continue;
+    // positions from trips without a usable shape distance come out NaN (MVO's Austrian feed
+    // lacks the shapes of about half its trips): leave them out, and the station if nothing is left
+    const fs = f.filter(Number.isFinite);
+    if (!fs.length) continue;
     const a = anchorKm[k]!;
     const b = anchorKm[k + 1]!;
-    out.push({ id, name: nameOf(id), km: a + median(f) * (b - a), major: major.has(id) });
+    out.push({ id, name: nameOf(id), km: a + median(fs) * (b - a), major: major.has(id) });
   }
   out.sort((x, y) => x.km - y.km);
   for (const s of out) s.km = Math.round(s.km * 10) / 10;
