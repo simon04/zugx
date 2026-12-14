@@ -1,7 +1,7 @@
-day = "2026-11-24"
+day = "2027-03-09"
 begin = "2025-12-29"
 end = "2028-01-02"
-source = "DUJPP via NAP Slovenija 2026 (CC BY-SA 4.0)"
+source = "DUJPP via NAP Slovenija 2027 (CC BY-SA 4.0)"
 aliases = {}
 
 [[corridors]]
@@ -11,11 +11,11 @@ from = "Dobova"
 to = "Ljubljana"
 km = 108.1
 stations = 22
-trains = 90
+trains = 94
 file = "si-10.toml"
 major = ["Dobova", "Sevnica", "Zidani Most", "Litija", "Ljubljana"]
 names = ["Dobova", "Brežice", "Libna", "Krško", "Brestanica", "Blanca", "Sevnica", "Breg", "Loka", "Radeče", "Zidani Most", "Hrastnik", "Trbovlje", "Zagorje", "Sava", "Litija", "Kresnice", "Jevnica", "Laze", "Ljubljana Zalog", "Ljubljana Polje", "Ljubljana"]
-cats = { "SŽ" = 90 }
+cats = { "SŽ" = 94 }
 lines = [
   { id = "10", ref = "10", name = "Dobova – Ljubljana", stations = 21 },
 ]
@@ -26,15 +26,15 @@ name = "Ljubljana – Kranj – Jesenice"
 from = "Ljubljana"
 to = "Jesenice"
 km = 63.5
-stations = 17
-trains = 50
+stations = 18
+trains = 52
 file = "si-20.toml"
 major = ["Ljubljana", "Kranj", "Jesenice"]
-names = ["Ljubljana", "Litostroj", "Ljubljana Stegne", "Ljubljana Vižmarje", "Medno", "Medvode", "Reteče", "Škofja Loka", "Kranj", "Podnart", "Otoče", "Globoko", "Radovljica", "Lesce-Bled", "Žirovnica", "Slovenski Javornik", "Jesenice"]
-cats = { "SŽ" = 50 }
+names = ["Ljubljana", "Ljubljana Šiška", "Litostroj", "Ljubljana Stegne", "Ljubljana Vižmarje", "Medno", "Medvode", "Reteče", "Škofja Loka", "Kranj", "Podnart", "Otoče", "Globoko", "Radovljica", "Lesce-Bled", "Žirovnica", "Slovenski Javornik", "Jesenice"]
+cats = { "SŽ" = 52 }
 lines = [
-  { id = "70", ref = "70", name = "Jesenice – Sežana", stations = 17 },
-  { id = "20", ref = "20", name = "Ljubljana - Jesenice državna meja", stations = 16 },
+  { id = "70", ref = "70", name = "Jesenice – Sežana", stations = 18 },
+  { id = "20", ref = "20", name = "Ljubljana - Jesenice državna meja", stations = 17 },
 ]
 
 [[corridors]]
@@ -60,11 +60,11 @@ from = "Zidani Most"
 to = "Šentilj"
 km = 96.7
 stations = 21
-trains = 165
+trains = 171
 file = "si-30.toml"
 major = ["Zidani Most", "Celje", "Pragersko", "Maribor", "Šentilj"]
 names = ["Zidani Most", "Rimske Toplice", "Laško", "Celje", "Štore", "Šentjur", "Grobelno", "Ponikva", "Ostrožno", "Dolga Gora", "Poljčane", "Slovenska Bistrica", "Pragersko", "Rače", "Orehova vas", "Hoče", "Maribor Tezno", "Maribor", "Pesnica", "Cirknica", "Šentilj"]
-cats = { "SŽ" = 165 }
+cats = { "SŽ" = 171 }
 lines = [
   { id = "30", ref = "30", name = "Zidani Most – Šentilj", stations = 20 },
 ]
@@ -76,11 +76,11 @@ from = "Celje"
 to = "Velenje"
 km = 22.5
 stations = 12
-trains = 28
+trains = 29
 file = "si-31.toml"
 major = ["Celje", "Velenje"]
 names = ["Celje", "Celje Lava", "Petrovče", "Žalec", "Šempeter v Savinjski dolini", "Polzela", "Šmartno ob Paki", "Paška vas", "Florjan", "Šoštanj", "Velenje Pesje", "Velenje"]
-cats = { "SŽ" = 28 }
+cats = { "SŽ" = 29 }
 lines = [
   { id = "31", ref = "31", name = "Celje – Velenje", stations = 11 },
 ]
@@ -108,11 +108,11 @@ from = "Maribor"
 to = "Prevalje"
 km = 66.6
 stations = 25
-trains = 37
+trains = 29
 file = "si-34.toml"
 major = ["Maribor", "Ruše", "Dravograd", "Prevalje"]
 names = ["Maribor", "Maribor Tabor", "Maribor Studenci", "Maribor Sokolska", "Marles", "Limbuš", "Bistrica ob Dravi", "Ruše tovarna", "Ruše", "Fala", "Ruta", "Ožbalt", "Podvelka", "Vuhred elektrarna", "Vuhred", "Sveti Vid", "Vuzenica", "Trbonjsko jezero", "Trbonje", "Sveti Danijel", "Dravograd", "Podklanc", "Dobrije", "Ravne na Koroškem", "Prevalje"]
-cats = { "SŽ" = 37 }
+cats = { "SŽ" = 29 }
 lines = [
   { id = "34", ref = "34", name = "Maribor – Prevalje", stations = 23 },
   { id = "35", ref = "35", name = "Lok Maribor Tezno – Maribor Studenci", stations = 3 },
@@ -125,11 +125,11 @@ from = "Pragersko"
 to = "Hodoš"
 km = 101.5
 stations = 27
-trains = 36
+trains = 37
 file = "si-40.toml"
 major = ["Pragersko", "Ptuj", "Ormož", "Murska Sobota", "Hodoš"]
 names = ["Pragersko", "Šikole", "Cirkovce", "Strnišče", "Kidričevo", "Hajdina", "Ptuj", "Moškanjci", "Zamušani", "Osluševci", "Velika Nedelja", "Ormož", "Pušenci", "Pavlovci", "Ivanjkovci", "Mekotnjak", "Ljutomer mesto", "Ljutomer", "Grlava", "Veržej", "Lipovci", "Murska Sobota", "Puconci", "Mačkovci", "Gornji Petrovci", "Šalovci", "Hodoš"]
-cats = { "SŽ" = 36 }
+cats = { "SŽ" = 37 }
 lines = [
   { id = "41", ref = "41", name = "Predor Stanjevci (novi)", stations = 15 },
   { id = "40", ref = "40", name = "Pragersko – Ormož", stations = 11 },
@@ -187,12 +187,12 @@ name = "Jesenice – Nova Gorica – Sežana"
 from = "Jesenice"
 to = "Sežana"
 km = 111.1
-stations = 32
-trains = 38
+stations = 31
+trains = 35
 file = "si-70.toml"
 major = ["Jesenice", "Bohinjska Bistrica", "Most na Soči", "Nova Gorica", "Sežana"]
-names = ["Jesenice", "Kočna", "Vintgar", "Podhom", "Bled Jezero", "Bohinjska Bela", "Nomenj", "Bohinjska Bistrica", "Podbrdo", "Hudajužna", "Grahovo", "Podmelec", "Most na Soči", "Avče", "Kanal", "Anhovo", "Plave", "Solkan", "Solkan", "Nova Gorica", "Šempeter pri Gorici", "Volčja Draga", "Okroglica", "Prvačina", "Dornberk", "Steske", "Branik", "Štanjel", "Kopriva", "Dutovlje", "Kreplje", "Sežana"]
-cats = { "SŽ" = 38 }
+names = ["Jesenice", "Kočna", "Vintgar", "Podhom", "Bled Jezero", "Bohinjska Bela", "Nomenj", "Bohinjska Bistrica", "Podbrdo", "Hudajužna", "Grahovo", "Podmelec", "Most na Soči", "Avče", "Kanal", "Anhovo", "Plave", "Solkan", "Nova Gorica", "Šempeter pri Gorici", "Volčja Draga", "Okroglica", "Prvačina", "Dornberk", "Steske", "Branik", "Štanjel", "Kopriva", "Dutovlje", "Kreplje", "Sežana"]
+cats = { "SŽ" = 35 }
 
 [[corridors]]
 id = "si-80"
