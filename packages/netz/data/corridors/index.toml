@@ -1,7 +1,7 @@
-day = "2026-03-10"
-begin = "2025-12-14"
-end = "2026-12-12"
-source = "ÖBB GTFS 2026 (CC BY 4.0)"
+day = "2027-03-09"
+begin = "2026-12-13"
+end = "2027-12-11"
+source = "Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at, modified by zugx 2027 (Datenlizenz Mobilitätsverbünde Österreich)"
 aliases = { brenner = "300", arlberg = "400", tauern = "220", pyhrn = "140", ennstal = "250", nordbahn = "901", ostbahn = "700", westbahn-alt = "110", summerau = "141", fjb = "800", kamptal = "820", innviertel = "150", aspang = "520" }
 
 [[corridors]]
@@ -10,16 +10,18 @@ name = "Flughafen Wien – Wien – St. Pölten – Linz"
 oebb = "100"
 from = "Flughafen Wien"
 to = "Linz Hbf"
-km = 203.8
-stations = 9
-trains = 1013
+km = 36
+stations = 37
+trains = 1611
 file = "100.toml"
 major = ["Flughafen Wien", "Wien Hbf", "St. Pölten Hbf", "Linz Hbf"]
-names = ["Flughafen Wien", "Wien Hbf", "Wien Matzleinsdorfer Platz", "Wien Meidling", "Tullnerfeld", "St. Pölten Hbf", "Amstetten", "St. Valentin", "Linz Hbf"]
-cats = { S = 472, REX = 172, CJX = 110, RJX = 77, IC = 63, RJ = 39, EC = 31, NJ = 15, R = 10, D = 8, ICE = 8, EN = 8 }
+names = ["Flughafen Wien", "Mannswörth", "Schwechat", "Wien Kaiserebersdorf", "Wien Hbf", "Wien Matzleinsdorfer Platz", "Wien Meidling", "Tullnerfeld", "Michelhausen", "Atzenbrugg", "Moosbierbaum-Heiligeneich", "Trasdorf", "Sitzenberg-Reidling", "Gemeinlebarn", "Traismauer", "Getzersdorf/Traisen", "Herzogenburg Stadt", "Herzogenburg", "Unterradlberg", "Oberradlberg", "Viehofen", "St. Pölten Traisenpark/P+R Nord", "St. Pölten Hbf", "Amstetten", "Mauer-Öhling", "Aschbach", "Krenstetten-Biberbach", "St. Peter-Seitenstetten Bhf.", "St. Johann-Weistrach", "Stadt Haag", "St. Valentin", "Ennsdorf", "Enns", "Asten-Fisching", "Linz/Donau Pichling", "Linz/Donau Ebelsberg", "Linz Hbf"]
+cats = { S = 489, REX = 340, WB = 160, RJX = 129, CJX = 118, R = 98, IC = 94, RJ = 51, ICE = 48, EC = 32, NJ = 22, EN = 20, D = 10 }
 lines = [
-  { id = "130-01", ref = "130 01", name = "Neue Westbahn", stations = 6 },
-  { id = "101-02", ref = "101 02", name = "Westbahn", stations = 3 },
+  { id = "110-01", ref = "110 01", name = "Tullnerfelder Bahn", stations = 16 },
+  { id = "130-01", ref = "130 01", name = "Neue Westbahn", stations = 15 },
+  { id = "101-02", ref = "101 02", name = "Westbahn", stations = 14 },
+  { id = "191-01", ref = "191 01", name = "Pressburger Bahn", stations = 4 },
   { id = "105-01", ref = "105 01", name = "Südbahn", stations = 3 },
   { id = "116-01", ref = "116 01", name = "Laaer Ostbahn", stations = 3 },
   { id = "122-01", ref = "122 01", name = "Verbindungsbahn", stations = 3 },
@@ -32,13 +34,13 @@ name = "Linz – Wels – Attnang-Puchheim – Salzburg"
 oebb = "101"
 from = "Linz Hbf"
 to = "Salzburg Hbf"
-km = 124.3
+km = 79
 stations = 32
-trains = 376
+trains = 665
 file = "101.toml"
 major = ["Linz Hbf", "Wels Hbf", "Attnang-Puchheim", "Salzburg Hbf"]
-names = ["Linz Hbf", "Leonding Westbahn", "Pasching b.Linz", "Hörsching", "Oftering", "Marchtrenk", "Wels Hbf", "Gunskirchen", "Lambach OÖ", "Lambach OÖ Markt", "Neukirchen b.Lambach", "Breitenschützing", "Schwanenstadt", "Attnang-Puchheim", "Vöcklabruck", "Timelkam", "Neukirchen-Gampern", "Redl-Zipf", "Vöcklamarkt", "Frankenmarkt", "Pöndorf", "Oberhofen-Zell am Moos", "Straßwalchen", "Neumarkt", "Köstendorf Weng S-Bahn", "Wallersee S-Bahn", "Seekirchen", "Seekirchen Stadt S-Bahn", "Eugendorf S-Bahn", "Hallwang-Elixhausen S-Bahn", "Salzburg Kasern S-Bahn", "Salzburg Hbf"]
-cats = { REX = 100, S = 82, R = 64, RJX = 57, IC = 40, NJ = 11, ICE = 8, EN = 8, RJ = 4, EC = 2 }
+names = ["Linz Hbf", "Leonding", "Pasching b.Linz", "Hörsching", "Oftering", "Marchtrenk", "Wels Hbf", "Gunskirchen", "Lambach OÖ", "Lambach OÖ Markt", "Neukirchen b.Lambach", "Breitenschützing", "Schwanenstadt", "Attnang-Puchheim", "Vöcklabruck", "Timelkam", "Neukirchen-Gampern", "Redl-Zipf", "Vöcklamarkt", "Frankenmarkt", "Pöndorf", "Oberhofen-Zell am Moos", "Straßwalchen", "Neumarkt", "Wallersee S-Bahn", "Köstendorf Weng S-Bahn", "Seekirchen", "Seekirchen Stadt S-Bahn", "Eugendorf S-Bahn", "Hallwang-Elixhausen S-Bahn", "Salzburg Kasern S-Bahn", "Salzburg Hbf"]
+cats = { WB = 131, S = 129, REX = 116, R = 89, RJX = 78, IC = 68, ICE = 25, EN = 14, NJ = 13, RJ = 2 }
 lines = [
   { id = "101-02", ref = "101 02", name = "Westbahn", stations = 32 },
 ]
@@ -49,13 +51,13 @@ name = "Wien Westbf – Neulengbach – St. Pölten"
 oebb = "110"
 from = "Wien Westbf"
 to = "St. Pölten Hbf"
-km = 60.3
+km = 53.5
 stations = 23
-trains = 674
+trains = 994
 file = "110.toml"
 major = ["Wien Westbf", "Neulengbach", "St. Pölten Hbf"]
-names = ["Wien Westbf", "Wien Penzing", "Wien Hütteldorf", "Wien Wolf in der Au", "Wien Hadersdorf", "Wien Weidlingau", "Purkersdorf Sanatorium Bhf.", "Unterpurkersdorf", "Purkersdorf Zentrum", "Untertullnerbach", "Tullnerbach-Pressbaum", "Pressbaum", "Dürrwien", "Rekawinkel", "Eichgraben-Altlengbach", "Maria Anzbach", "Neulengbach Stadt", "Neulengbach", "Ollersbach", "Kirchstetten", "Böheimkirchen", "Pottenbrunn", "St. Pölten Hbf"]
-cats = { S = 369, REX = 81, CJX = 58, RJX = 57, IC = 44, EC = 25, NJ = 11, ICE = 8, D = 8, EN = 8, RJ = 5 }
+names = ["Wien Westbf", "Wien Penzing", "Wien Hütteldorf", "Wien Wolf in der Au", "Wien Hadersdorf", "Wien Weidlingau", "Purkersdorf Sanatorium Bhf.", "Unterpurkersdorf", "Purkersdorf Zentrum", "Untertullnerbach", "Dürrwien", "Tullnerbach-Pressbaum", "Pressbaum", "Rekawinkel", "Maria Anzbach", "Eichgraben-Altlengbach", "Neulengbach Stadt", "Neulengbach", "Ollersbach", "Kirchstetten", "Böheimkirchen", "Pottenbrunn", "St. Pölten Hbf"]
+cats = { S = 451, REX = 271, WB = 60, CJX = 58, RJX = 53, IC = 40, EC = 19, ICE = 14, NJ = 9, EN = 8, D = 7, RJ = 4 }
 lines = [
   { id = "101-01", ref = "101 01", name = "Westbahn", stations = 22 },
   { id = "103-01", ref = "103 01", name = "Westbahn", stations = 19 },
@@ -69,16 +71,16 @@ name = "St. Pölten – Traismauer – Tullnerfeld – Tulln – Wien Franz-Jose
 oebb = "112"
 from = "St. Pölten Hbf"
 to = "Wien Franz-Josefs-Bahnhof"
-km = 79.1
-stations = 21
-trains = 470
+km = 78.5
+stations = 32
+trains = 528
 file = "112.toml"
 major = ["St. Pölten Hbf", "Traismauer", "Tullnerfeld", "Tulln", "Wien Franz-Josefs-Bahnhof"]
-names = ["St. Pölten Hbf", "St. Pölten Traisenpark/P+R Nord", "Viehofen", "Oberradlberg", "Unterradlberg", "Herzogenburg", "Herzogenburg Stadt", "Getzersdorf/Traisen", "Traismauer", "Gemeinlebarn", "Sitzenberg-Reidling", "Trasdorf", "Moosbierbaum-Heiligeneich", "Atzenbrugg", "Michelhausen", "Tullnerfeld", "Tulln Stadt", "Tulln", "Wien Heiligenstadt", "Wien Spittelau", "Wien Franz-Josefs-Bahnhof"]
-cats = { REX = 130, S = 98, CJX = 58, RJX = 57, R = 48, IC = 43, NJ = 11, ICE = 8, EN = 8, RJ = 5, EC = 2, D = 2 }
+names = ["St. Pölten Hbf", "St. Pölten Traisenpark/P+R Nord", "Viehofen", "Oberradlberg", "Unterradlberg", "Herzogenburg", "Herzogenburg Stadt", "Getzersdorf/Traisen", "Traismauer", "Gemeinlebarn", "Sitzenberg-Reidling", "Trasdorf", "Moosbierbaum-Heiligeneich", "Atzenbrugg", "Michelhausen", "Tullnerfeld", "Tulln Stadt", "Tulln", "Langenlebarn", "Muckendorf-Wipfing", "Zeiselmauer-Königstetten Bhf.", "St. Andrä-Wördern", "Greifenstein-Altenberg", "Höflein/Donau", "Kritzendorf", "Unterkritzendorf", "Klosterneuburg-Kierling Bhf.", "Klosterneuburg-Weidling Bhf.", "Wien Nußdorf", "Wien Heiligenstadt", "Wien Spittelau", "Wien Franz-Josefs-Bahnhof"]
+cats = { REX = 125, S = 90, R = 84, CJX = 58, RJX = 48, WB = 45, IC = 39, ICE = 14, NJ = 9, EN = 8, RJ = 4, D = 2, EC = 2 }
 lines = [
   { id = "110-01", ref = "110 01", name = "Tullnerfelder Bahn", stations = 18 },
-  { id = "109-01", ref = "109 01", name = "Franz-Josefs-Bahn", stations = 4 },
+  { id = "109-01", ref = "109 01", name = "Franz-Josefs-Bahn", stations = 15 },
   { id = "130-01", ref = "130 01", name = "Neue Westbahn", stations = 3 },
 ]
 
@@ -88,13 +90,13 @@ name = "St. Pölten Hbf – Traisen – Hainfeld / Lilienfeld – Schrambach"
 oebb = "113"
 from = "St. Pölten Hbf"
 to = "Schrambach"
-km = 48.5
+km = 49.9
 stations = 14
-trains = 66
+trains = 17
 file = "113.toml"
 major = ["St. Pölten Hbf", "Traisen", "Hainfeld", "Schrambach"]
 names = ["St. Pölten Hbf", "St. Pölten Alpenbahnhof-Kaiserwald", "St. Pölten Bildungscampus", "St. Pölten Porschestraße", "St. Georgen am Steinfelde", "Wilhelmsburg/Traisen", "Kreisbach", "Traisen", "Wiesenfeld-Schwarzenbach Bf.", "St. Veit an der Gölsen", "Rainfeld-Kleinzell", "Rohrbach an der Gölsen", "Hainfeld", "Schrambach"]
-cats = { R = 66 }
+cats = { R = 17 }
 lines = [
   { id = "107-01", ref = "107 01", name = "Leobersdorfer Bahn (stillgelegt)", stations = 11 },
 ]
@@ -105,7 +107,7 @@ name = "Pöchlarn – Scheibbs"
 oebb = "120"
 from = "Pöchlarn"
 to = "Scheibbs"
-km = 26.9
+km = 26.3
 stations = 11
 trains = 51
 file = "120.toml"
@@ -122,13 +124,13 @@ name = "Amstetten – Waidhofen a.d.Ybbs – Kleinreifling – Selzthal"
 oebb = "130"
 from = "Amstetten"
 to = "Selzthal"
-km = 118.8
+km = 79.4
 stations = 21
-trains = 257
+trains = 74
 file = "130.toml"
 major = ["Amstetten", "Waidhofen/Ybbs", "Kleinreifling", "Selzthal"]
 names = ["Amstetten", "Greinsfurth", "Ulmerfeld-Hausmening", "Kröllendorf", "Hilm-Kematen", "Rosenau am Sonntagberg", "Sonntagberg", "Böhlerwerk an der Ybbs", "Waidhofen/Ybbs", "Waidhofen/Ybbs Stadt", "Oberland OÖ", "Gaflenz", "Weyer/Enns", "Kastenreith", "Kleinreifling", "Weißenbach-St.Gallen", "Hieflau", "Gstatterboden", "Johnsbach", "Admont", "Selzthal"]
-cats = { R = 103, RJX = 57, IC = 43, REX = 19, NJ = 11, ICE = 8, EN = 8, RJ = 4, EC = 2, D = 2 }
+cats = { R = 56, REX = 18 }
 lines = [
   { id = "102-01", ref = "102 01", name = "Ennstalbahn", stations = 20 },
   { id = "412-01", ref = "412 01", name = "Erzbergbahn", stations = 5 },
@@ -140,13 +142,13 @@ name = "St. Valentin – Steyr – Kleinreifling – Selzthal"
 oebb = "131"
 from = "St. Valentin"
 to = "Selzthal"
-km = 138.7
+km = 98.1
 stations = 24
-trains = 91
+trains = 92
 file = "131.toml"
 major = ["St. Valentin", "Steyr", "Kleinreifling", "Selzthal"]
 names = ["St. Valentin", "Herzograd", "Ernsthofen", "Dorf an der Enns", "Ramingdorf-Haidershofen Bf.", "Steyr-Münichholz", "Steyr", "Garsten", "Lahrndorf b.Garsten", "Dürnbach/Enns", "Ternberg", "Trattenbach/Enns", "Losenstein", "Reichraming", "Großraming", "Küpfern", "Kastenreith", "Kleinreifling", "Weißenbach-St.Gallen", "Hieflau", "Gstatterboden", "Johnsbach", "Admont", "Selzthal"]
-cats = { S = 40, R = 28, REX = 23 }
+cats = { S = 40, R = 28, REX = 24 }
 lines = [
   { id = "203-01", ref = "203 01", name = "Rudolfsbahn", stations = 12 },
   { id = "102-01", ref = "102 01", name = "Ennstalbahn", stations = 8 },
@@ -159,13 +161,13 @@ name = "St. Valentin – Perg – St. Nikola-Struden"
 oebb = "133"
 from = "St. Valentin"
 to = "St.Nikola-Struden"
-km = 44.6
+km = 36.6
 stations = 14
 trains = 47
 file = "133.toml"
 major = ["St. Valentin", "Perg", "St.Nikola-Struden"]
 names = ["St. Valentin", "St. Pantaleon", "Mauthausen OÖ", "Schwertberg", "Aisthofen", "Perg", "Perg Schulzentrum", "Arbing", "Baumgartenberg", "Saxen", "Dornach b.Grein", "Grein-Bad Kreuzen", "Grein Stadt", "St.Nikola-Struden"]
-cats = { R = 30, REX = 17 }
+cats = { R = 27, REX = 20 }
 lines = [
   { id = "172-01", ref = "172 01", name = "Wachaubahn", stations = 12 },
 ]
@@ -176,13 +178,13 @@ name = "Linz Hbf – Kirchdorf a.d. Krems – Selzthal"
 oebb = "140"
 from = "Linz Hbf"
 to = "Selzthal"
-km = 103.5
+km = 82.7
 stations = 24
-trains = 88
+trains = 103
 file = "140.toml"
 major = ["Linz Hbf", "Kirchdorf/Krems", "Selzthal"]
 names = ["Linz Hbf", "Linz/Donau Oed", "Linz/Donau Wegscheid", "Traun OÖ St.Martin", "Traun OÖ", "Ansfelden", "Nettingsdorf", "Nöstlbach-St.Marien", "Neuhofen/Krems", "Kematen/Krems-Piberbach", "Rohr-Bad Hall", "Kremsmünster", "Wartberg/Krems", "Nußbach", "Schlierbach/Krems", "Kirchdorf/Krems", "Micheldorf in OÖ", "Klaus an der Pyhrnbahn", "Hinterstoder", "Roßleithen", "Windischgarsten", "Spital am Pyhrn", "Ardning", "Selzthal"]
-cats = { S = 53, IR = 18, REX = 16, R = 1 }
+cats = { S = 58, IR = 28, REX = 16, R = 1 }
 lines = [
   { id = "204-01", ref = "204 01", name = "Pyhrnbahn", stations = 24 },
 ]
@@ -193,7 +195,7 @@ name = "Linz Hbf – Pregarten – Freistadt – Summerau"
 oebb = "141"
 from = "Linz Hbf"
 to = "Summerau"
-km = 62.3
+km = 61.2
 stations = 15
 trains = 88
 file = "141.toml"
@@ -210,7 +212,7 @@ name = "Linz Urfahr – Rottenegg – Aigen-Schlägl"
 oebb = "142"
 from = "Linz/Donau Urfahr"
 to = "Aigen-Schlägl"
-km = 57.5
+km = 52.2
 stations = 19
 trains = 92
 file = "142.toml"
@@ -227,13 +229,13 @@ name = "Linz Hbf – Wels – Neumarkt-Kallham – Passau"
 oebb = "150"
 from = "Linz Hbf"
 to = "Passau Hbf"
-km = 105.5
+km = 92.2
 stations = 22
-trains = 283
+trains = 340
 file = "150.toml"
 major = ["Linz Hbf", "Wels Hbf", "Neumarkt-Kallham", "Passau Hbf"]
-names = ["Linz Hbf", "Leonding Westbahn", "Pasching b.Linz", "Hörsching", "Oftering", "Marchtrenk", "Wels Hbf", "Haiding", "Bad Schallerbach-Wallern", "Schlüßlberg", "Grieskirchen-Gallspach", "Obertrattnach-Markt Hofkirchen", "Neumarkt-Kallham", "Kimpling", "Kumpfmühl", "Riedau", "Zell/Pram", "Andorf", "Taufkirchen/Pram", "Schärding", "Wernstein/Inn", "Passau Hbf"]
-cats = { REX = 71, RJX = 57, R = 44, IC = 40, S = 38, NJ = 11, ICE = 8, EN = 8, RJ = 4, EC = 2 }
+names = ["Linz Hbf", "Leonding", "Pasching b.Linz", "Hörsching", "Oftering", "Marchtrenk", "Wels Hbf", "Haiding", "Bad Schallerbach-Wallern", "Schlüßlberg", "Grieskirchen-Gallspach", "Obertrattnach-Markt Hofkirchen", "Neumarkt-Kallham", "Kimpling", "Kumpfmühl", "Riedau", "Zell/Pram", "Andorf", "Taufkirchen/Pram", "Schärding", "Wernstein/Inn", "Passau Hbf"]
+cats = { REX = 84, RJX = 47, R = 43, IC = 41, S = 39, WB = 37, ICE = 31, NJ = 9, EN = 7, RJ = 2 }
 lines = [
   { id = "205-01", ref = "205 01", name = "Passauer Bahn", stations = 15 },
   { id = "101-02", ref = "101 02", name = "Westbahn", stations = 7 },
@@ -245,13 +247,13 @@ name = "Linz Hbf – Wels – Ried im Innkreis – Braunau – Simbach"
 oebb = "151"
 from = "Linz Hbf"
 to = "Simbach (Inn)"
-km = 114.5
+km = 104.5
 stations = 26
-trains = 317
+trains = 361
 file = "151.toml"
 major = ["Linz Hbf", "Wels Hbf", "Ried im Innkreis", "Braunau/Inn", "Simbach (Inn)"]
-names = ["Linz Hbf", "Leonding Westbahn", "Pasching b.Linz", "Hörsching", "Oftering", "Marchtrenk", "Wels Hbf", "Haiding", "Bad Schallerbach-Wallern", "Schlüßlberg", "Grieskirchen-Gallspach", "Obertrattnach-Markt Hofkirchen", "Neumarkt-Kallham", "Wendling b.Haag", "Pram-Haag", "Peterskirchen", "Ried im Innkreis", "Neuratting", "Gurten OÖ", "Geinberg", "Obernberg-Altheim", "Mühlheim/Inn", "Mining", "Hagenau im Innkreis", "Braunau/Inn", "Simbach (Inn)"]
-cats = { R = 77, REX = 72, RJX = 57, IC = 40, S = 38, NJ = 11, ICE = 8, EN = 8, RJ = 4, EC = 2 }
+names = ["Linz Hbf", "Leonding", "Pasching b.Linz", "Hörsching", "Oftering", "Marchtrenk", "Wels Hbf", "Haiding", "Bad Schallerbach-Wallern", "Schlüßlberg", "Grieskirchen-Gallspach", "Obertrattnach-Markt Hofkirchen", "Neumarkt-Kallham", "Wendling b.Haag", "Pram-Haag", "Peterskirchen", "Ried im Innkreis", "Neuratting", "Gurten OÖ", "Geinberg", "Obernberg-Altheim", "Mühlheim/Inn", "Mining", "Hagenau im Innkreis", "Braunau/Inn", "Simbach (Inn)"]
+cats = { REX = 80, R = 76, IC = 41, RJX = 40, S = 39, WB = 37, ICE = 30, NJ = 9, EN = 7, RJ = 2 }
 lines = [
   { id = "207-01", ref = "207 01", name = "Innkreisbahn", stations = 12 },
   { id = "101-02", ref = "101 02", name = "Westbahn", stations = 7 },
@@ -264,13 +266,13 @@ name = "Wels Hbf – Sattledt – Grünau im Almtal"
 oebb = "153"
 from = "Wels Hbf"
 to = "Grünau im Almtal"
-km = 42.8
+km = 41.6
 stations = 19
-trains = 34
+trains = 38
 file = "153.toml"
 major = ["Wels Hbf", "Sattledt", "Grünau im Almtal"]
 names = ["Wels Hbf", "Wels Lokalbahn", "Wels Messe", "Schauersberg", "Steinhaus b.Wels", "Oberhart b.Steinhaus", "Unterhart b.Sattledt", "Sattledt", "Großendorf", "Ried im Traunkreis Wiesmühle", "Voitsdorf", "Wilfling", "Pettenbach OÖ", "Steinbachbrücke", "Viechtwang", "Scharnstein-Mühldorf", "Kothmühle", "Traxenbichl", "Grünau im Almtal"]
-cats = { R = 34 }
+cats = { R = 38 }
 
 [[corridors]]
 id = "170"
@@ -280,11 +282,11 @@ from = "Attnang-Puchheim"
 to = "Selzthal"
 km = 125.5
 stations = 30
-trains = 96
+trains = 120
 file = "170.toml"
 major = ["Attnang-Puchheim", "Gmunden", "Bad Ischl", "Hallstatt", "Bad Aussee", "Stainach-Irdning", "Selzthal"]
 names = ["Attnang-Puchheim", "Wankham b.Attnang", "Aurachkirchen", "Pinsdorf", "Gmunden", "Altmünster/Traunsee", "Traunkirchen", "Traunkirchen Ort", "Ebensee Landungsplatz", "Ebensee", "Steinkogel", "Bad Ischl", "Lauffen b.Bad Ischl", "Bad Goisern Jodschwefelbad", "Bad Goisern", "Steeg-Gosau", "Obersee OÖ", "Hallstatt", "Obertraun-Dachsteinhöhlen", "Obertraun Koppenbrüllerhöhle", "Bad Aussee", "Kainisch", "Bad Mitterndorf-Heilbrunn", "Bad Mitterndorf", "Tauplitz", "Pürgg", "Stainach-Irdning", "Wörschach Schwefelbad", "Liezen", "Selzthal"]
-cats = { R = 53, REX = 23, IR = 16, IC = 2, EC = 2 }
+cats = { R = 59, REX = 35, IR = 12, EC = 6, EN = 4, IC = 2, NJ = 2 }
 lines = [
   { id = "206-01", ref = "206 01", name = "Salzkammergutbahn", stations = 27 },
   { id = "102-01", ref = "102 01", name = "Ennstalbahn", stations = 4 },
@@ -296,13 +298,13 @@ name = "Attnang-Puchheim – Ried im Innkreis – Schärding"
 oebb = "171"
 from = "Attnang-Puchheim"
 to = "Schärding"
-km = 66.6
+km = 65.1
 stations = 19
-trains = 89
+trains = 55
 file = "171.toml"
 major = ["Attnang-Puchheim", "Ried im Innkreis", "Schärding"]
 names = ["Attnang-Puchheim", "Lehen-Altensam", "Wolfshütte", "Ottnang-Wolfsegg", "Bergern am Hausruck", "Holzleithen am Hausruck", "Hausruck", "Eberschwang", "Oberbrunn im Innkreis", "Ried im Innkreis", "Bad Ried", "Aurolzmünster", "St.Martin im Innkreis", "Hart im Innkreis", "Antiesenhofen", "Dietrichshofen", "Suben", "Gopperding", "Schärding"]
-cats = { R = 59, REX = 17, ICE = 8, NJ = 4, RJX = 1 }
+cats = { R = 33, ICE = 17, NJ = 5 }
 lines = [
   { id = "206-02", ref = "206 02", name = "Salzkammergutbahn", stations = 17 },
 ]
@@ -313,7 +315,7 @@ name = "Vöcklabruck – Kammer-Schörfling"
 oebb = "172"
 from = "Vöcklabruck"
 to = "Kammer-Schörfling"
-km = 10.3
+km = 9.8
 stations = 6
 trains = 38
 file = "172.toml"
@@ -330,13 +332,13 @@ name = "Freilassing – Salzburg – Neumarkt am Wallersee – Steindorf – Mat
 oebb = "190"
 from = "Freilassing"
 to = "Braunau/Inn"
-km = 70.3
+km = 54.4
 stations = 27
-trains = 344
+trains = 391
 file = "190.toml"
 major = ["Freilassing", "Salzburg Hbf", "Steindorf", "Mattighofen", "Braunau/Inn"]
 names = ["Freilassing", "Salzburg Liefering S-Bahn", "Salzburg Taxham Europark S-Bahn", "Salzburg Aiglhof S-Bahn", "Salzburg Mülln-Altstadt S-Bahn", "Salzburg Hbf", "Salzburg Kasern S-Bahn", "Hallwang-Elixhausen S-Bahn", "Eugendorf S-Bahn", "Seekirchen Stadt S-Bahn", "Seekirchen", "Wallersee S-Bahn", "Köstendorf Weng S-Bahn", "Neumarkt", "Steindorf", "Straßwalchen West", "Friedburg", "Lengau", "Teichstätt", "Achenlohe", "Munderfing", "Schalchen-Mattighofen", "Mattighofen", "Uttendorf-Helpfau", "Mauerkirchen", "St.Georgen/Mattig", "Braunau/Inn"]
-cats = { S = 127, RJX = 58, R = 42, IC = 38, REX = 37, NJ = 11, RJ = 10, EN = 10, ICE = 6, EC = 5 }
+cats = { S = 127, REX = 68, R = 58, WB = 45, RJX = 39, IC = 36, EN = 8, EC = 6, NJ = 4 }
 lines = [
   { id = "261-01", ref = "261 01", name = "Mattigtalbahn", stations = 12 },
   { id = "101-02", ref = "101 02", name = "Westbahn", stations = 11 },
@@ -349,13 +351,13 @@ name = "Freilassing – Salzburg – Schwarzach-St. Veit – Saalfelden"
 oebb = "200"
 from = "Freilassing"
 to = "Saalfelden"
-km = 118
+km = 94.1
 stations = 35
-trains = 396
+trains = 422
 file = "200.toml"
 major = ["Freilassing", "Salzburg Hbf", "Schwarzach-St. Veit", "Saalfelden"]
 names = ["Freilassing", "Salzburg Liefering S-Bahn", "Salzburg Taxham Europark S-Bahn", "Salzburg Aiglhof S-Bahn", "Salzburg Mülln-Altstadt S-Bahn", "Salzburg Hbf", "Salzburg Sam S-Bahn", "Salzburg Gnigl S-Bahn", "Salzburg Parsch S-Bahn", "Salzburg Aigen S-Bahn", "Salzburg-Süd S-Bahn", "Elsbethen S-Bahn", "Puch Urstein (FH)", "Puch S-Bahn", "Oberalm S-Bahn", "Hallein", "Hallein Burgfried S-Bahn", "Bad Vigaun S-Bahn", "Kuchl Garnei S-Bahn", "Kuchl S-Bahn", "Golling-Abtenau", "Tenneck", "Werfen", "Pfarrwerfen", "Bischofshofen", "Mitterberghütten", "St.Johann", "Schwarzach-St. Veit", "Lend", "Taxenbach-Rauris", "Gries", "Bruck-Fusch", "Zell am See", "Maishofen-Saalbach", "Saalfelden"]
-cats = { S = 151, RJX = 52, REX = 45, R = 41, IR = 30, IC = 20, RJ = 13, NJ = 13, EN = 12, ICE = 9, EC = 6, D = 4 }
+cats = { S = 147, R = 75, REX = 50, RJX = 40, IR = 29, IC = 23, EC = 21, WB = 14, EN = 14, NJ = 6, D = 3 }
 lines = [
   { id = "101-03", ref = "101 03", name = "Salzburg-Tiroler-Bahn", stations = 30 },
   { id = "217-01", ref = "217 01", stations = 5 },
@@ -367,13 +369,13 @@ name = "Saalfelden – Wörgl – Innsbruck Hbf"
 oebb = "201"
 from = "Saalfelden"
 to = "Innsbruck Hbf"
-km = 138.7
+km = 90.8
 stations = 36
-trains = 312
+trains = 586
 file = "201.toml"
 major = ["Saalfelden", "Wörgl Hbf", "Innsbruck Hbf"]
-names = ["Saalfelden", "Leogang-Steinberge", "Leogang", "Hochfilzen", "Pfaffenschwendt", "Fieberbrunn", "St. Johann i. T. Grieswirt", "St. Johann i. T.", "Oberndorf i. T.", "Kitzbühel", "Kitzbühel Hahnenkamm", "Kitzbühel Schwarzsee", "Kirchberg i. T.", "Brixen i. Th.", "Westendorf", "Windau", "Hopfgarten i. Br. Berglift", "Hopfgarten i. Br.", "Wörgl Süd-Bruckhäusl", "Wörgl Hbf", "Kundl", "Rattenberg-Kramsach", "Brixlegg", "Münster-Wiesing", "Jenbach", "Stans", "Schwaz", "Pill-Vomperbach", "Terfens-Weer", "Fritzens-Wattens", "Volders-Baumkirchen", "Hall in Tirol", "Hall-Thaur", "Rum", "Innsbruck Messe", "Innsbruck Hbf"]
-cats = { S = 122, REX = 71, RJX = 39, IR = 29, CJX = 17, RJ = 13, NJ = 10, EC = 4, EN = 4, ICE = 2, D = 1 }
+names = ["Saalfelden", "Leogang-Steinberge", "Leogang", "Hochfilzen", "Pfaffenschwendt", "Fieberbrunn", "St. Johann i. T. Grieswirt", "St. Johann i. T.", "Kitzbühel Hahnenkamm", "Kitzbühel", "Oberndorf i. T.", "Kitzbühel Schwarzsee", "Kirchberg i. T.", "Brixen i. Th.", "Westendorf", "Windau", "Hopfgarten i. Br. Berglift", "Hopfgarten i. Br.", "Wörgl Süd-Bruckhäusl", "Wörgl Hbf", "Kundl", "Rattenberg-Kramsach", "Brixlegg", "Münster-Wiesing", "Jenbach", "Stans", "Schwaz", "Pill-Vomperbach", "Terfens-Weer", "Fritzens-Wattens", "Volders-Baumkirchen", "Hall in Tirol", "Hall-Thaur", "Rum", "Innsbruck Messe", "Innsbruck Hbf"]
+cats = { S = 206, REX = 105, IR = 93, RJX = 71, RJ = 23, CJX = 21, EC = 21, NJ = 21, IC = 9, EN = 6, WB = 4, D = 4, ICE = 2 }
 lines = [
   { id = "101-03", ref = "101 03", name = "Salzburg-Tiroler-Bahn", stations = 20 },
   { id = "101-04", ref = "101 04", name = "Unterinntalbahn", stations = 17 },
@@ -386,18 +388,21 @@ name = "Salzburg – Bischofshofen – Mallnitz-Obervellach – Spittal-Millstä
 oebb = "220"
 from = "Salzburg Hbf"
 to = "Graz Hbf"
-km = 345.5
-stations = 54
-trains = 451
+km = 206.3
+stations = 84
+trains = 1210
 file = "220.toml"
 major = ["Salzburg Hbf", "Bischofshofen", "Mallnitz-Obervellach", "Spittal-Millstätter See", "Villach Hbf", "Klagenfurt Hbf", "Graz Hbf"]
-names = ["Salzburg Hbf", "Salzburg Sam S-Bahn", "Salzburg Gnigl S-Bahn", "Salzburg Parsch S-Bahn", "Salzburg Aigen S-Bahn", "Salzburg-Süd S-Bahn", "Elsbethen S-Bahn", "Puch Urstein (FH)", "Puch S-Bahn", "Oberalm S-Bahn", "Hallein", "Hallein Burgfried S-Bahn", "Bad Vigaun S-Bahn", "Kuchl Garnei S-Bahn", "Kuchl S-Bahn", "Golling-Abtenau", "Tenneck", "Werfen", "Pfarrwerfen", "Bischofshofen", "Mitterberghütten", "St.Johann", "Schwarzach-St. Veit", "Dorfgastein", "Bad Hofgastein", "Bad Gastein", "Böckstein", "Mallnitz-Obervellach", "Kolbnitz", "Mühldorf-Möllbrücke", "Pusarnitz", "Spittal-Millstätter See", "Rothenthurn", "Ferndorf in Ktn", "Markt Paternion", "Paternion-Feistritz", "Weissenstein-Kellerberg", "Puch b.Villach", "Villach Hbf", "Villach Seebach", "Föderlach", "Lind-Rosegg", "Velden/Wörthersee", "Töschling", "Pörtschach/Wörthersee", "Pritschitz", "Krumpendorf/Wörthersee", "Klagenfurt West", "Klagenfurt Lend", "Klagenfurt Hbf", "Kühnsdorf-Klopeiner See", "St.Paul im Lavanttal", "Weststeiermark", "Graz Hbf"]
-cats = { S = 188, REX = 42, RJ = 41, R = 41, ATB = 36, IR = 30, RJX = 22, IC = 18, NJ = 10, ICE = 9, EC = 6, D = 4, EN = 4 }
+names = ["Salzburg Hbf", "Salzburg Sam S-Bahn", "Salzburg Gnigl S-Bahn", "Salzburg Parsch S-Bahn", "Salzburg Aigen S-Bahn", "Salzburg-Süd S-Bahn", "Elsbethen S-Bahn", "Puch Urstein (FH)", "Puch S-Bahn", "Oberalm S-Bahn", "Hallein", "Hallein Burgfried S-Bahn", "Bad Vigaun S-Bahn", "Kuchl Garnei S-Bahn", "Kuchl S-Bahn", "Golling-Abtenau", "Tenneck", "Werfen", "Pfarrwerfen", "Bischofshofen", "Mitterberghütten", "St.Johann", "Schwarzach-St. Veit", "Dorfgastein", "Bad Hofgastein", "Bad Gastein", "Mallnitz-Obervellach", "Kolbnitz", "Mühldorf-Möllbrücke", "Pusarnitz", "Spittal-Millstätter See", "Rothenthurn", "Ferndorf in Ktn", "Markt Paternion", "Paternion-Feistritz", "Weissenstein-Kellerberg", "Puch b.Villach", "Villach Hbf", "Villach Seebach", "Villach Landskron", "Villach St.Ruprecht", "Annenheim", "Sattendorf", "Föderlach", "St.Urban am Ossiacher See", "Ossiach-Bodensdorf", "Lind-Rosegg", "Steindorf am Ossiacher See", "Velden/Wörthersee", "Tiffen", "Feldkirchen in Ktn", "Töschling", "St.Martin-Sittich Bahnhst (Bundesstraße)", "Pörtschach/Wörthersee", "Mautbrücken", "Glanegg in Ktn", "Pritschitz", "Tauchendorf-Haidensee", "St.Veit/Glan", "St.Veit/Glan Westbahnhof", "Liebenfels", "Glandorf", "Krumpendorf/Wörthersee", "Maria Saal", "Klagenfurt West", "Klagenfurt Annabichl", "Klagenfurt Lend", "Klagenfurt Ostbahnhof", "Klagenfurt Hbf", "Klagenfurt Ebenthal", "Grafenstein", "Kühnsdorf-Klopeiner See", "Mittlern", "St.Michael ob Bleiburg", "Bleiburg", "Bleiburg Stadt", "Wiederndorf-Aich", "St.Paul im Lavanttal", "Weststeiermark", "Flughafen Graz-Feldkirchen", "Feldkirchen-Seiersberg", "Graz Puntigam", "Graz Don Bosco", "Graz Hbf"]
+cats = { S = 658, RJ = 116, IR = 102, R = 72, RJX = 70, REX = 69, IC = 40, WB = 40, EC = 14, EN = 13, D = 9, NJ = 7 }
 lines = [
   { id = "101-03", ref = "101 03", name = "Salzburg-Tiroler-Bahn", stations = 23 },
-  { id = "222-01", ref = "222 01", name = "Tauernbahn", stations = 17 },
-  { id = "413-01", ref = "413 01", name = "ÖBB Bruck an der Mur – Leoben", stations = 12 },
-  { id = "401-01", ref = "401 01", name = "Koralmbahn", stations = 5 },
+  { id = "413-01", ref = "413 01", name = "ÖBB Bruck an der Mur – Leoben", stations = 17 },
+  { id = "222-01", ref = "222 01", name = "Tauernbahn", stations = 16 },
+  { id = "408-01", ref = "408 01", name = "Rudolfsbahn", stations = 16 },
+  { id = "401-01", ref = "401 01", name = "Koralmbahn", stations = 13 },
+  { id = "105-01", ref = "105 01", name = "Südbahn", stations = 5 },
+  { id = "410-01", ref = "410 01", name = "Jauntalbahn", stations = 5 },
 ]
 
 [[corridors]]
@@ -405,14 +410,14 @@ id = "221"
 name = "Villach – Rosenbach – Jesenice"
 oebb = "221"
 from = "Villach Hbf"
-to = "Jesenice (SI) železniška posta"
-km = 36.3
+to = "Jesenice"
+km = 34.8
 stations = 9
-trains = 121
+trains = 111
 file = "221.toml"
-major = ["Villach Hbf", "Rosenbach", "Jesenice (SI) železniška posta"]
-names = ["Villach Hbf", "Villach Westbahnhof", "Villach Warmbad", "Gödersdorf", "Finkenstein am Faaker See", "Faak am See", "Ledenitzen", "Rosenbach", "Jesenice (SI) železniška posta"]
-cats = { S = 81, D = 18, NJ = 8, RJX = 6, EN = 4, REX = 2, EC = 2 }
+major = ["Villach Hbf", "Rosenbach", "Jesenice"]
+names = ["Villach Hbf", "Villach Westbahnhof", "Villach Warmbad", "Gödersdorf", "Finkenstein am Faaker See", "Faak am See", "Ledenitzen", "Rosenbach", "Jesenice"]
+cats = { S = 80, IR = 14, D = 6, RJX = 4, REX = 3, EC = 2, NJ = 2 }
 lines = [
   { id = "222-02", ref = "222 02", name = "ÖBB Villach – Rosenbach", stations = 5 },
   { id = "413-01", ref = "413 01", name = "ÖBB Bruck an der Mur – Leoben", stations = 3 },
@@ -425,13 +430,13 @@ name = "Spittal-Millstättersee – Lienz – Sillian – San Candido/ Innichen"
 oebb = "223"
 from = "Spittal-Millstätter See"
 to = "San Candido, Stazione di San Candido"
-km = 110.6
+km = 113.7
 stations = 24
-trains = 151
+trains = 83
 file = "223.toml"
 major = ["Spittal-Millstätter See", "Lienz", "Sillian", "San Candido, Stazione di San Candido"]
 names = ["Spittal-Millstätter See", "Lendorf im Drautal", "Möllbrücke-Sachsenburg", "Sachsenburg Markt", "Kleblach-Lind", "Steinfeld im Drautal", "Greifenburg-Weißensee", "Berg im Drautal", "Dellach im Drautal", "Irschen", "Oberdrauburg", "Nikolsdorf", "Dölsach", "Lienz-Peggetz", "Lienz", "Thal", "Mittewald", "Abfaltersbach", "Tassenbach", "Heinfels", "Sillian", "Weitlanbrunn", "Versciaco, Stazione di Versciaco - Elmo", "San Candido, Stazione di San Candido"]
-cats = { S = 97, IC = 16, RJ = 12, NJ = 8, ICE = 6, EC = 4, R = 4, EN = 4 }
+cats = { S = 72, D = 6, RJ = 5 }
 lines = [
   { id = "407-01", ref = "407 01", name = "Drautalbahn", stations = 21 },
 ]
@@ -442,13 +447,13 @@ name = "Bischofshofen – Schladming – Liezen – Selzthal – Leoben – Bruc
 oebb = "250"
 from = "Bischofshofen"
 to = "Bruck/Mur"
-km = 186.4
+km = 129.2
 stations = 33
-trains = 218
+trains = 224
 file = "250.toml"
 major = ["Bischofshofen", "Schladming", "Liezen", "Selzthal", "Leoben Hbf", "Bruck/Mur"]
-names = ["Bischofshofen", "Pöham", "Hüttau", "Niedernfritz-St.Martin", "Eben", "Altenmarkt", "Radstadt", "Mandling", "Pichl bei Schladming", "Schladming", "Haus", "Aich-Assach", "Pruggern", "Gröbming", "Stein an der Enns", "Öblarn", "Niederöblarn", "Stainach-Irdning", "Wörschach Schwefelbad", "Liezen", "Selzthal", "Rottenmann", "Trieben", "Gaishorn", "Wald am Schoberpaß", "Kalwang", "Mautern", "Kammern", "St.Michael", "Leoben Hbf", "Leoben Lerchenfeld", "Niklasdorf", "Bruck/Mur"]
-cats = { S = 81, IR = 68, R = 37, REX = 26, IC = 4, EC = 2 }
+names = ["Bischofshofen", "Pöham", "Hüttau", "Niedernfritz-St.Martin", "Eben", "Altenmarkt", "Radstadt", "Mandling", "Pichl bei Schladming", "Schladming", "Haus", "Aich-Assach", "Pruggern", "Gröbming", "Stein an der Enns", "Öblarn", "Niederöblarn", "Stainach-Irdning", "Wörschach Schwefelbad", "Liezen", "Selzthal", "Stadt Rottenmann", "Trieben", "Gaishorn", "Wald am Schoberpaß", "Kalwang", "Mautern", "Kammern", "St.Michael", "Leoben Hbf", "Leoben Lerchenfeld", "Niklasdorf", "Bruck/Mur"]
+cats = { IR = 73, S = 69, R = 38, REX = 24, EC = 11, EN = 4, NJ = 3, IC = 2 }
 lines = [
   { id = "102-01", ref = "102 01", name = "Ennstalbahn", stations = 20 },
   { id = "412-01", ref = "412 01", name = "Erzbergbahn", stations = 10 },
@@ -462,13 +467,13 @@ name = "Salzburg Hbf – Kufstein – Innsbruck Hbf – Brennero/ Brenner"
 oebb = "300"
 from = "Salzburg Hbf"
 to = "Brennero/Brenner"
-km = 229.1
+km = 181
 stations = 26
-trains = 336
+trains = 379
 file = "300.toml"
 major = ["Salzburg Hbf", "Kufstein", "Innsbruck Hbf", "Brennero/Brenner"]
 names = ["Salzburg Hbf", "Kufstein", "Schaftenau", "Kirchbichl", "Wörgl Hbf", "Kundl", "Rattenberg-Kramsach", "Brixlegg", "Münster-Wiesing", "Jenbach", "Stans", "Schwaz", "Pill-Vomperbach", "Terfens-Weer", "Fritzens-Wattens", "Volders-Baumkirchen", "Hall in Tirol", "Hall-Thaur", "Rum", "Innsbruck Messe", "Innsbruck Hbf", "Matrei a. Br.", "Steinach a. Br.", "St. Jodok a. Br.", "Gries a. Br.", "Brennero/Brenner"]
-cats = { S = 147, REX = 72, RJX = 53, CJX = 17, IR = 14, RJ = 13, NJ = 10, EC = 4, EN = 4, ICE = 2 }
+cats = { S = 151, REX = 98, RJ = 27, RJX = 22, CJX = 21, IR = 18, NJ = 10, IC = 9, EC = 7, EN = 6, WB = 4, D = 4, ICE = 2 }
 lines = [
   { id = "101-04", ref = "101 04", name = "Unterinntalbahn", stations = 17 },
   { id = "302-02", ref = "302 02", name = "Brennerbahn", stations = 5 },
@@ -482,13 +487,13 @@ name = "Innsbruck – Ötztal – Landeck-Zams – Bludenz"
 oebb = "400"
 from = "Innsbruck Hbf"
 to = "Bludenz"
-km = 135.5
+km = 135.4
 stations = 24
-trains = 237
+trains = 249
 file = "400.toml"
 major = ["Innsbruck Hbf", "Ötztal-Bahnhof", "Landeck-Zams", "Bludenz"]
 names = ["Innsbruck Hbf", "Innsbruck Westbahnhof", "Völs", "Kematen i. T.", "Zirl", "Inzing", "Hatting", "Flaurling", "Oberhofen i. I.", "Telfs-Pfaffenhofen", "Rietz", "Stams", "Mötz", "Silz", "Haiming", "Ötztal-Bahnhof", "Roppen", "Imst-Pitztal", "Imsterberg", "Schönwies", "Landeck-Zams", "St. Anton a. A.", "Langen a. A.", "Bludenz"]
-cats = { S = 128, REX = 65, RJX = 28, NJ = 6, EN = 4, RJ = 3, EC = 2, CJX = 1 }
+cats = { S = 128, REX = 66, RJX = 14, WB = 8, IC = 8, NJ = 7, RJ = 4, D = 4, EN = 4, CJX = 2, ICE = 2, EC = 2 }
 lines = [
   { id = "101-05", ref = "101 05", name = "Arlbergbahn", stations = 23 },
 ]
@@ -499,7 +504,7 @@ name = "Bludenz – Schruns"
 oebb = "420"
 from = "Bludenz"
 to = "Schruns"
-km = 12.7
+km = 13.2
 stations = 9
 trains = 68
 file = "420.toml"
@@ -516,15 +521,15 @@ name = "Wiener Neustadt Hbf – Semmering – Mürzzuschlag"
 oebb = "500"
 from = "Wiener Neustadt Hbf"
 to = "Mürzzuschlag"
-km = 68.2
-stations = 17
-trains = 167
+km = 60.9
+stations = 15
+trains = 341
 file = "500.toml"
 major = ["Wiener Neustadt Hbf", "Semmering", "Mürzzuschlag"]
-names = ["Wiener Neustadt Hbf", "St. Egyden/Stfd", "Neunkirchen", "Ternitz", "Pottschach", "Gloggnitz", "Schlöglmühl", "Payerbach-Reichenau", "Küb", "Eichberg am Semmering", "Klamm-Schottwien", "Breitenstein", "Wolfsbergkogel", "Semmering", "Steinhaus", "Spital am Semmering", "Mürzzuschlag"]
-cats = { CJX = 72, RJ = 31, RJX = 19, R = 18, IC = 15, EC = 6, NJ = 4, REX = 2 }
+names = ["Wiener Neustadt Hbf", "St. Egyden/Stfd", "Neunkirchen", "Gloggnitz", "Schlöglmühl", "Ternitz", "Payerbach-Reichenau", "Pottschach", "Klamm-Schottwien", "Breitenstein", "Wolfsbergkogel", "Semmering", "Steinhaus", "Spital am Semmering", "Mürzzuschlag"]
+cats = { CJX = 147, RJ = 92, RJX = 33, WB = 22, R = 18, IC = 16, EC = 6, REX = 4, NJ = 3 }
 lines = [
-  { id = "105-01", ref = "105 01", name = "Südbahn", stations = 17 },
+  { id = "105-01", ref = "105 01", name = "Südbahn", stations = 15 },
 ]
 
 [[corridors]]
@@ -533,17 +538,21 @@ name = "Flughafen Wien – Mürzzuschlag – Bruck/Mur – Graz – Klagenfurt �
 oebb = "501"
 from = "Flughafen Wien"
 to = "Villach Hbf"
-km = 392.6
-stations = 42
-trains = 1277
+km = 224.9
+stations = 104
+trains = 3552
 file = "501.toml"
 major = ["Flughafen Wien", "Mürzzuschlag", "Bruck/Mur", "Graz Hbf", "Klagenfurt Hbf", "Villach Hbf"]
-names = ["Flughafen Wien", "Wien Hbf", "Wien Matzleinsdorfer Platz", "Wien Meidling", "Wiener Neustadt Hbf", "Semmering", "Steinhaus", "Spital am Semmering", "Mürzzuschlag", "Langenwang", "Krieglach", "Mitterdorf-Veitsch", "Wartberg", "Kindberg", "Allerheiligen-Mürzhofen", "St.Marein-St.Lorenzen", "Kapfenberg Fachhochschule", "Kapfenberg", "Bruck/Mur", "Pernegg", "Mixnitz-Bärenschützklamm", "Frohnleiten", "Peggau-Deutschfeistritz", "Stübing", "Gratwein-Gratkorn", "Judendorf-Straßengel", "Graz Hbf", "Weststeiermark", "St.Paul im Lavanttal", "Kühnsdorf-Klopeiner See", "Klagenfurt Hbf", "Klagenfurt Lend", "Klagenfurt West", "Krumpendorf/Wörthersee", "Pritschitz", "Pörtschach/Wörthersee", "Töschling", "Velden/Wörthersee", "Lind-Rosegg", "Föderlach", "Villach Seebach", "Villach Hbf"]
-cats = { S = 659, REX = 206, RJX = 83, IC = 64, CJX = 54, IR = 54, RJ = 45, EC = 34, R = 28, ICE = 17, NJ = 17, D = 8, EN = 8 }
+names = ["Flughafen Wien", "Mannswörth", "Schwechat", "Wien Kaiserebersdorf", "Wien Hbf", "Wien Matzleinsdorfer Platz", "Wien Meidling", "Wien Hetzendorf", "Wien Atzgersdorf", "Wien Blumental", "Wien Liesing", "Perchtoldsdorf", "Hennersdorf", "Brunn-Maria Enzersdorf", "Mödling", "Achau", "Guntramsdorf Thallern", "Gumpoldskirchen", "Münchendorf", "Pfaffstätten", "Baden", "Ebreichsdorf", "Bad Vöslau", "Wampersdorf", "Kottingbrunn", "Pottendorf-Landegg", "Leobersdorf", "Ebenfurth", "Sollenau", "Felixdorf", "Untereggendorf", "Obereggendorf", "Theresienfeld", "Wiener Neustadt Civitas Nova", "Wiener Neustadt Nord", "Wiener Neustadt Hbf", "Semmering", "Steinhaus", "Spital am Semmering", "Mürzzuschlag", "Langenwang", "Krieglach", "Mitterdorf-Veitsch", "Wartberg", "Kindberg", "Allerheiligen-Mürzhofen", "St.Marein-St.Lorenzen", "Kapfenberg Fachhochschule", "Kapfenberg", "Bruck/Mur", "Pernegg", "Mixnitz-Bärenschützklamm", "Frohnleiten", "Peggau-Deutschfeistritz", "Stübing", "Gratwein-Gratkorn", "Judendorf-Straßengel", "Graz Hbf", "Graz Don Bosco", "Graz Puntigam", "Feldkirchen-Seiersberg", "Flughafen Graz-Feldkirchen", "Weststeiermark", "St.Paul im Lavanttal", "Wiederndorf-Aich", "Bleiburg Stadt", "Bleiburg", "St.Michael ob Bleiburg", "Mittlern", "Kühnsdorf-Klopeiner See", "Grafenstein", "Klagenfurt Ebenthal", "Klagenfurt Hbf", "Klagenfurt Ostbahnhof", "Klagenfurt Lend", "Klagenfurt Annabichl", "Klagenfurt West", "Maria Saal", "Krumpendorf/Wörthersee", "Glandorf", "Liebenfels", "St.Veit/Glan Westbahnhof", "St.Veit/Glan", "Tauchendorf-Haidensee", "Pritschitz", "Glanegg in Ktn", "Mautbrücken", "Pörtschach/Wörthersee", "St.Martin-Sittich Bahnhst (Bundesstraße)", "Töschling", "Feldkirchen in Ktn", "Tiffen", "Velden/Wörthersee", "Steindorf am Ossiacher See", "Lind-Rosegg", "Ossiach-Bodensdorf", "St.Urban am Ossiacher See", "Föderlach", "Sattendorf", "Annenheim", "Villach St.Ruprecht", "Villach Landskron", "Villach Seebach", "Villach Hbf"]
+cats = { S = 1266, REX = 933, CJX = 378, RJ = 329, RJX = 174, IR = 126, IC = 98, R = 63, WB = 62, EC = 47, NJ = 31, ICE = 22, EN = 15, D = 8 }
 lines = [
-  { id = "105-01", ref = "105 01", name = "Südbahn", stations = 26 },
-  { id = "413-01", ref = "413 01", name = "ÖBB Bruck an der Mur – Leoben", stations = 13 },
-  { id = "401-01", ref = "401 01", name = "Koralmbahn", stations = 5 },
+  { id = "105-01", ref = "105 01", name = "Südbahn", stations = 47 },
+  { id = "413-01", ref = "413 01", name = "ÖBB Bruck an der Mur – Leoben", stations = 18 },
+  { id = "408-01", ref = "408 01", name = "Rudolfsbahn", stations = 16 },
+  { id = "401-01", ref = "401 01", name = "Koralmbahn", stations = 13 },
+  { id = "106-01", ref = "106 01", name = "Pottendorfer Linie", stations = 12 },
+  { id = "410-01", ref = "410 01", name = "Jauntalbahn", stations = 5 },
+  { id = "191-01", ref = "191 01", name = "Pressburger Bahn", stations = 4 },
   { id = "116-01", ref = "116 01", name = "Laaer Ostbahn", stations = 3 },
   { id = "122-01", ref = "122 01", name = "Verbindungsbahn", stations = 3 },
   { id = "pottendorfer-linie-anbindung-wien-hbf", name = "Pottendorfer Linie Anbindung Wien Hbf", stations = 3 },
@@ -555,13 +564,13 @@ name = "Graz – Leibnitz – Spielfeld-Straß – Bad Radkersburg"
 oebb = "502"
 from = "Graz Hbf"
 to = "Bad Radkersburg"
-km = 77.2
+km = 41.6
 stations = 20
-trains = 297
+trains = 284
 file = "502.toml"
 major = ["Graz Hbf", "Leibnitz", "Spielfeld-Straß", "Bad Radkersburg"]
 names = ["Graz Hbf", "Graz Don Bosco", "Graz Puntigam", "Feldkirchen-Seiersberg", "Flughafen Graz-Feldkirchen", "Kalsdorf", "Werndorf", "Wildon", "Lebring", "Kaindorf", "Leibnitz", "Ehrenhausen", "Spielfeld-Straß", "Lichendorf", "Weitersfeld an der Mur", "Mureck", "Gosdorf", "Purkla", "Halbenrain", "Bad Radkersburg"]
-cats = { S = 165, IR = 42, RJ = 31, REX = 20, RJX = 19, ICE = 6, IC = 6, EC = 4, NJ = 4 }
+cats = { S = 164, IR = 50, REX = 19, RJ = 17, WB = 12, RJX = 9, IC = 4, EC = 4, EN = 4, NJ = 1 }
 lines = [
   { id = "105-01", ref = "105 01", name = "Südbahn", stations = 13 },
   { id = "462-01", ref = "462 01", name = "Radkersburger Bahn", stations = 8 },
@@ -574,13 +583,13 @@ name = "Wien – Baden – Wiener Neustadt – Payerbach-Reichenau"
 oebb = "510"
 from = "Wien Hbf"
 to = "Payerbach-Reichenau"
-km = 81.7
+km = 25.5
 stations = 28
-trains = 1018
+trains = 1055
 file = "510.toml"
 major = ["Wien Hbf", "Baden", "Wiener Neustadt Hbf", "Payerbach-Reichenau"]
 names = ["Wien Hbf", "Wien Matzleinsdorfer Platz", "Wien Meidling", "Wien Hetzendorf", "Wien Atzgersdorf", "Wien Liesing", "Perchtoldsdorf", "Brunn-Maria Enzersdorf", "Mödling", "Guntramsdorf Thallern", "Gumpoldskirchen", "Pfaffstätten", "Baden", "Bad Vöslau", "Kottingbrunn", "Leobersdorf", "Sollenau", "Felixdorf", "Theresienfeld", "Wiener Neustadt Nord", "Wiener Neustadt Hbf", "St. Egyden/Stfd", "Neunkirchen", "Ternitz", "Pottschach", "Gloggnitz", "Schlöglmühl", "Payerbach-Reichenau"]
-cats = { S = 475, REX = 173, RJX = 76, CJX = 74, IC = 57, R = 55, RJ = 36, EC = 32, NJ = 16, ICE = 8, D = 8, EN = 8 }
+cats = { S = 389, REX = 263, CJX = 78, RJX = 73, RJ = 57, IC = 49, R = 48, EC = 33, ICE = 20, WB = 14, NJ = 14, EN = 9, D = 8 }
 lines = [
   { id = "105-01", ref = "105 01", name = "Südbahn", stations = 28 },
   { id = "116-01", ref = "116 01", name = "Laaer Ostbahn", stations = 3 },
@@ -594,19 +603,16 @@ name = "Wien – Pottendorf-Landegg – Ebenfurth – Wiener Neustadt"
 oebb = "511"
 from = "Wien Hbf"
 to = "Wiener Neustadt Hbf"
-km = 54.7
-stations = 15
-trains = 942
+km = 31.1
+stations = 14
+trains = 303
 file = "511.toml"
 major = ["Wien Hbf", "Pottendorf-Landegg", "Ebenfurth", "Wiener Neustadt Hbf"]
-names = ["Wien Hbf", "Wien Matzleinsdorfer Platz", "Wien Meidling", "Wien Blumental", "Hennersdorf", "Achau", "Münchendorf", "Ebreichsdorf", "Wampersdorf", "Pottendorf-Landegg", "Ebenfurth", "Untereggendorf", "Obereggendorf", "Wiener Neustadt Civitas Nova", "Wiener Neustadt Hbf"]
-cats = { S = 472, REX = 169, RJX = 76, IC = 57, CJX = 52, RJ = 36, EC = 31, NJ = 15, R = 10, ICE = 8, D = 8, EN = 8 }
+names = ["Wien Hbf", "Wien Blumental", "Hennersdorf", "Wien Meidling", "Achau", "Münchendorf", "Ebreichsdorf", "Wampersdorf", "Pottendorf-Landegg", "Ebenfurth", "Untereggendorf", "Obereggendorf", "Wiener Neustadt Civitas Nova", "Wiener Neustadt Hbf"]
+cats = { S = 191, REX = 96, WB = 7, IC = 4, RJ = 3, D = 1, NJ = 1 }
 lines = [
   { id = "106-01", ref = "106 01", name = "Pottendorfer Linie", stations = 12 },
-  { id = "105-01", ref = "105 01", name = "Südbahn", stations = 4 },
-  { id = "116-01", ref = "116 01", name = "Laaer Ostbahn", stations = 3 },
-  { id = "122-01", ref = "122 01", name = "Verbindungsbahn", stations = 3 },
-  { id = "pottendorfer-linie-anbindung-wien-hbf", name = "Pottendorfer Linie Anbindung Wien Hbf", stations = 3 },
+  { id = "105-01", ref = "105 01", name = "Südbahn", stations = 3 },
 ]
 
 [[corridors]]
@@ -615,15 +621,16 @@ name = "Wien – Ebenfurth – Sopron – Deutschkreutz"
 oebb = "512"
 from = "Wien Hbf"
 to = "Deutschkreutz"
-km = 83.3
-stations = 13
-trains = 945
+km = 45.5
+stations = 18
+trains = 941
 file = "512.toml"
-major = ["Wien Hbf", "Ebenfurth", "Sopron pályaudvar", "Deutschkreutz"]
-names = ["Wien Hbf", "Wien Matzleinsdorfer Platz", "Wien Meidling", "Wien Blumental", "Hennersdorf", "Achau", "Münchendorf", "Ebreichsdorf", "Wampersdorf", "Pottendorf-Landegg", "Ebenfurth", "Sopron pályaudvar", "Deutschkreutz"]
-cats = { S = 472, REX = 172, RJX = 76, IC = 57, CJX = 52, RJ = 36, EC = 31, NJ = 15, R = 10, ICE = 8, D = 8, EN = 8 }
+major = ["Wien Hbf", "Ebenfurth", "Sopron", "Deutschkreutz"]
+names = ["Wien Hbf", "Wien Matzleinsdorfer Platz", "Wien Meidling", "Wien Blumental", "Hennersdorf", "Achau", "Münchendorf", "Ebreichsdorf", "Wampersdorf", "Pottendorf-Landegg", "Ebenfurth", "Neufeld an der Leitha", "Müllendorf", "Wulkaprodersdorf", "Draßburg", "Baumgarten-Schattendorf", "Sopron", "Deutschkreutz"]
+cats = { REX = 333, S = 300, RJX = 73, CJX = 60, IC = 46, RJ = 38, EC = 29, ICE = 20, NJ = 13, WB = 10, D = 8, EN = 8, R = 3 }
 lines = [
   { id = "106-01", ref = "106 01", name = "Pottendorfer Linie", stations = 9 },
+  { id = "raaberbahn", name = "Raaberbahn", stations = 5 },
   { id = "105-01", ref = "105 01", name = "Südbahn", stations = 3 },
   { id = "116-01", ref = "116 01", name = "Laaer Ostbahn", stations = 3 },
   { id = "122-01", ref = "122 01", name = "Verbindungsbahn", stations = 3 },
@@ -636,7 +643,7 @@ name = "Leobersdorf – Berndorf – Weissenbach-Neuhaus"
 oebb = "513"
 from = "Leobersdorf"
 to = "Weissenbach-Neuhaus"
-km = 19.1
+km = 17.9
 stations = 9
 trains = 51
 file = "513.toml"
@@ -650,13 +657,13 @@ name = "Wiener Neustadt Hbf – Aspang – Friedberg – Hartberg – Fehring"
 oebb = "520"
 from = "Wiener Neustadt Hbf"
 to = "Fehring"
-km = 132.5
+km = 95.1
 stations = 30
-trains = 70
+trains = 71
 file = "520.toml"
 major = ["Wiener Neustadt Hbf", "Aspang Markt", "Friedberg", "Hartberg", "Fehring"]
-names = ["Wiener Neustadt Hbf", "Lanzenkirchen", "Bad Erlach", "Brunn an der Pitten", "Pitten", "Sautern-Schiltern", "Seebenstein", "Gleißenfeld", "Scheiblingkirchen-Warth Bhf.", "Petersbaumgarten", "Edlitz-Grimmenstein", "Aspang Markt", "Ausschlag-Zöbern", "Tauchen-Schaueregg", "Pinggau Markt", "Friedberg", "Dechantskirchen", "Rohrbach-Vorau", "Grafendorf", "St.Johann in der Haide", "Hartberg", "Sebersdorf", "Bad Waltersdorf", "Bad Blumau", "Bierbaum/Safen", "Fürstenfeld", "Übersbach", "Söchau", "Hatzendorf", "Fehring"]
-cats = { R = 44, REX = 26 }
+names = ["Wiener Neustadt Hbf", "Lanzenkirchen", "Bad Erlach", "Brunn an der Pitten", "Pitten", "Sautern-Schiltern", "Seebenstein", "Gleißenfeld", "Scheiblingkirchen-Warth", "Petersbaumgarten", "Edlitz-Grimmenstein", "Aspang Markt", "Ausschlag-Zöbern", "Tauchen-Schaueregg", "Pinggau Markt", "Friedberg", "Dechantskirchen", "Rohrbach-Vorau", "Grafendorf", "St.Johann in der Haide", "Hartberg", "Sebersdorf", "Bad Waltersdorf", "Bad Blumau", "Bierbaum/Safen", "Fürstenfeld", "Übersbach", "Söchau", "Hatzendorf", "Fehring"]
+cats = { R = 44, REX = 27 }
 lines = [
   { id = "167-01", ref = "167 01", name = "Thermenbahn", stations = 29 },
 ]
@@ -667,13 +674,13 @@ name = "Wiener Neustadt Hbf – Waldegg – Gutenstein"
 oebb = "521"
 from = "Wiener Neustadt Hbf"
 to = "Gutenstein"
-km = 35.6
+km = 29.4
 stations = 21
-trains = 101
+trains = 150
 file = "521.toml"
 major = ["Wiener Neustadt Hbf", "Waldegg", "Gutenstein"]
-names = ["Wiener Neustadt Hbf", "Wiener Neustadt Anemonensee", "Bad Fischau-Brunn", "Bad Fischau", "Feuerwerksanstalt", "Wöllersdorf", "Wöllersdorf Marchgraben Bf", "Piesting Harzwerk", "Markt Piesting", "Dreistetten", "Oberpiesting", "Wopfing", "Waldegg", "Waldegg-Dürnbach", "Oed/Piesting", "Miesenbach-Waidmannsfeld Bhf.", "Pernitz Ortmann", "Pernitz Wipfelhofstraße/Bf.", "Pernitz-Muggendorf", "Pernitz Raimundviertel", "Gutenstein"]
-cats = { R = 88, REX = 13 }
+names = ["Wiener Neustadt Hbf", "Wiener Neustadt Anemonensee", "Bad Fischau-Brunn", "Feuerwerksanstalt", "Bad Fischau", "Wöllersdorf", "Wöllersdorf Marchgraben Bf", "Piesting Harzwerk", "Markt Piesting", "Dreistetten", "Oberpiesting", "Wopfing", "Waldegg", "Waldegg-Dürnbach", "Oed/Piesting", "Miesenbach-Waidmannsfeld Bhf.", "Pernitz Ortmann", "Pernitz Wipfelhofstraße/Bf.", "Pernitz-Muggendorf", "Pernitz Raimundviertel", "Gutenstein"]
+cats = { R = 132, REX = 18 }
 lines = [
   { id = "162-01", ref = "162 01", name = "Gutensteinerbahn", stations = 16 },
   { id = "163-01", ref = "163 01", name = "Schneebergbahn", stations = 3 },
@@ -688,11 +695,11 @@ from = "Wiener Neustadt Hbf"
 to = "Puchberg am Schneeberg"
 km = 29.3
 stations = 14
-trains = 102
+trains = 64
 file = "522.toml"
 major = ["Wiener Neustadt Hbf", "Grünbach/Schneeberg", "Puchberg am Schneeberg"]
 names = ["Wiener Neustadt Hbf", "Wiener Neustadt Anemonensee", "Bad Fischau-Brunn", "Brunn an der Schneebergbahn Bhf.", "Winzendorf", "Urschendorf", "Willendorf", "Rothengrub", "Unterhöflein", "Grünbach/Schneeberg", "Grünbach/Schneeberg Schule", "Grünbach/Schneeberg Kohlenwerk", "Pfennigbach", "Puchberg am Schneeberg"]
-cats = { R = 89, REX = 13 }
+cats = { R = 64 }
 lines = [
   { id = "163-01", ref = "163 01", name = "Schneebergbahn", stations = 14 },
 ]
@@ -702,14 +709,14 @@ id = "530"
 name = "Graz – Feldbach – Fehring – Szentgotthárd"
 oebb = "530"
 from = "Graz Hbf"
-to = "Szentgotthárd pályaudvar"
-km = 81.5
+to = "Szentgotthárd"
+km = 59.6
 stations = 20
-trains = 291
+trains = 248
 file = "530.toml"
-major = ["Graz Hbf", "Feldbach", "Fehring", "Szentgotthárd pályaudvar"]
-names = ["Graz Hbf", "Graz Don Bosco", "Graz Ostbahnhof", "Graz Liebenau Murpark", "Raaba", "Hart b.Graz", "Laßnitzhöhe", "Laßnitzthal", "Gleisdorf", "Takern-St.Margarethen", "Studenzen-Fladnitz", "Rohr/Raab", "Gniebing", "Feldbach", "Lödersdorf", "Fehring", "Hohenbrugg an der Raab", "Jennersdorf", "Mogersdorf", "Szentgotthárd pályaudvar"]
-cats = { S = 134, IR = 42, RJ = 31, R = 24, REX = 20, RJX = 19, IC = 7, ICE = 6, EC = 4, NJ = 4 }
+major = ["Graz Hbf", "Feldbach", "Fehring", "Szentgotthárd"]
+names = ["Graz Hbf", "Graz Don Bosco", "Graz Ostbahnhof", "Graz Liebenau Murpark", "Raaba", "Hart b.Graz", "Laßnitzhöhe", "Laßnitzthal", "Gleisdorf", "Takern-St.Margarethen", "Studenzen-Fladnitz", "Rohr/Raab", "Gniebing", "Feldbach", "Lödersdorf", "Fehring", "Hohenbrugg an der Raab", "Jennersdorf", "Mogersdorf", "Szentgotthárd"]
+cats = { S = 133, IR = 32, REX = 19, R = 18, RJ = 16, RJX = 9, IC = 7, WB = 7, EN = 4, EC = 2, NJ = 1 }
 lines = [
   { id = "414-01", ref = "414 01", name = "Steirische Ostbahn", stations = 19 },
 ]
@@ -720,13 +727,13 @@ name = "Graz – Bruck/Mur – Unzmarkt – Klagenfurt"
 oebb = "600"
 from = "Graz Hbf"
 to = "Klagenfurt Hbf"
-km = 222.7
+km = 156.3
 stations = 37
-trains = 403
+trains = 414
 file = "600.toml"
 major = ["Graz Hbf", "Bruck/Mur", "Unzmarkt", "Klagenfurt Hbf"]
-names = ["Graz Hbf", "Judendorf-Straßengel", "Gratwein-Gratkorn", "Stübing", "Peggau-Deutschfeistritz", "Frohnleiten", "Mixnitz-Bärenschützklamm", "Pernegg", "Bruck/Mur", "Niklasdorf", "Leoben Lerchenfeld", "Leoben Hbf", "St.Michael", "Kraubath an der Mur", "Fentsch-St.Lorenzen", "Knittelfeld", "Zeltweg", "Judenburg", "Thalheim-Pöls", "St.Georgen ob Judenburg", "Unzmarkt", "Scheifling", "Mariahof-St.Lambrecht", "Neumarkt", "Friesach", "Micheldorf-Hirt", "Treibach-Althofen", "Kappel am Krappfeld", "Passering", "Launsdorf-Hochosterwitz", "St.Georgen am Längsee", "St. Veit an der Glan", "Glandorf", "Maria Saal", "Klagenfurt Annabichl", "Klagenfurt Ostbahnhof", "Klagenfurt Hbf"]
-cats = { S = 233, IR = 69, RJ = 31, RJX = 19, IC = 15, REX = 14, R = 10, EC = 8, NJ = 4 }
+names = ["Graz Hbf", "Judendorf-Straßengel", "Gratwein-Gratkorn", "Stübing", "Peggau-Deutschfeistritz", "Frohnleiten", "Mixnitz-Bärenschützklamm", "Pernegg", "Bruck/Mur", "Niklasdorf", "Leoben Lerchenfeld", "Leoben Hbf", "St.Michael", "Kraubath an der Mur", "Fentsch-St.Lorenzen", "Knittelfeld", "Zeltweg", "Judenburg", "Thalheim-Pöls", "St.Georgen ob Judenburg", "Unzmarkt", "Scheifling", "Mariahof-St.Lambrecht", "Neumarkt", "Friesach", "Micheldorf-Hirt", "Treibach-Althofen", "Kappel am Krappfeld", "Passering", "Launsdorf-Hochosterwitz", "St.Georgen am Längsee", "St.Veit/Glan", "Glandorf", "Maria Saal", "Klagenfurt Annabichl", "Klagenfurt Ostbahnhof", "Klagenfurt Hbf"]
+cats = { S = 217, IR = 70, RJ = 33, R = 28, REX = 19, EC = 12, WB = 12, RJX = 9, IC = 6, NJ = 4, EN = 4 }
 lines = [
   { id = "413-01", ref = "413 01", name = "ÖBB Bruck an der Mur – Leoben", stations = 28 },
   { id = "105-01", ref = "105 01", name = "Südbahn", stations = 9 },
@@ -738,13 +745,13 @@ name = "Friesach – St. Veit a. d. Glan – Klagenfurt Hbf"
 oebb = "601"
 from = "Friesach"
 to = "Klagenfurt Hbf"
-km = 52.6
+km = 46.8
 stations = 13
-trains = 107
+trains = 164
 file = "601.toml"
-major = ["Friesach", "St. Veit an der Glan", "Klagenfurt Hbf"]
-names = ["Friesach", "Micheldorf-Hirt", "Treibach-Althofen", "Kappel am Krappfeld", "Passering", "Launsdorf-Hochosterwitz", "St.Georgen am Längsee", "St. Veit an der Glan", "Glandorf", "Maria Saal", "Klagenfurt Annabichl", "Klagenfurt Ostbahnhof", "Klagenfurt Hbf"]
-cats = { S = 65, IR = 36, IC = 4, REX = 2 }
+major = ["Friesach", "St.Veit/Glan", "Klagenfurt Hbf"]
+names = ["Friesach", "Micheldorf-Hirt", "Kappel am Krappfeld", "Treibach-Althofen", "Passering", "Launsdorf-Hochosterwitz", "St.Georgen am Längsee", "St.Veit/Glan", "Glandorf", "Maria Saal", "Klagenfurt Annabichl", "Klagenfurt Ostbahnhof", "Klagenfurt Hbf"]
+cats = { IR = 86, S = 74, IC = 2, REX = 2 }
 lines = [
   { id = "413-01", ref = "413 01", name = "ÖBB Bruck an der Mur – Leoben", stations = 13 },
 ]
@@ -755,15 +762,16 @@ name = "Pusarnitz – Spittal-Millstättersee – Villach – Klagenfurt – Ble
 oebb = "620"
 from = "Pusarnitz"
 to = "Wolfsberg"
-km = 153.8
-stations = 33
-trains = 352
+km = 108
+stations = 53
+trains = 741
 file = "620.toml"
 major = ["Pusarnitz", "Spittal-Millstätter See", "Villach Hbf", "Klagenfurt Hbf", "Bleiburg", "Wolfsberg"]
-names = ["Pusarnitz", "Spittal-Millstätter See", "Rothenthurn", "Ferndorf in Ktn", "Markt Paternion", "Paternion-Feistritz", "Weissenstein-Kellerberg", "Puch b.Villach", "Villach Hbf", "Villach Seebach", "Föderlach", "Lind-Rosegg", "Velden/Wörthersee", "Töschling", "Pörtschach/Wörthersee", "Pritschitz", "Krumpendorf/Wörthersee", "Klagenfurt West", "Klagenfurt Lend", "Klagenfurt Hbf", "Klagenfurt Ebenthal", "Grafenstein", "Kühnsdorf-Klopeiner See", "Mittlern", "St.Michael ob Bleiburg", "Bleiburg", "Bleiburg Stadt", "Wiederndorf-Aich", "St.Paul im Lavanttal", "St.Andrä", "St.Stefan", "Wolfsberg Reding", "Wolfsberg"]
-cats = { S = 128, RJ = 72, REX = 50, RJX = 41, IC = 20, ICE = 15, NJ = 14, EC = 4, R = 4, EN = 4 }
+names = ["Pusarnitz", "Spittal-Millstätter See", "Rothenthurn", "Ferndorf in Ktn", "Markt Paternion", "Paternion-Feistritz", "Weissenstein-Kellerberg", "Puch b.Villach", "Villach Hbf", "Villach Seebach", "Villach Landskron", "Villach St.Ruprecht", "Annenheim", "Sattendorf", "Föderlach", "St.Urban am Ossiacher See", "Ossiach-Bodensdorf", "Lind-Rosegg", "Steindorf am Ossiacher See", "Velden/Wörthersee", "Tiffen", "Feldkirchen in Ktn", "Töschling", "St.Martin-Sittich Bahnhst (Bundesstraße)", "Pörtschach/Wörthersee", "Mautbrücken", "Glanegg in Ktn", "Pritschitz", "Tauchendorf-Haidensee", "St.Veit/Glan", "St.Veit/Glan Westbahnhof", "Liebenfels", "Glandorf", "Krumpendorf/Wörthersee", "Maria Saal", "Klagenfurt West", "Klagenfurt Annabichl", "Klagenfurt Lend", "Klagenfurt Ostbahnhof", "Klagenfurt Hbf", "Klagenfurt Ebenthal", "Grafenstein", "Kühnsdorf-Klopeiner See", "Mittlern", "St.Michael ob Bleiburg", "Bleiburg", "Bleiburg Stadt", "Wiederndorf-Aich", "St.Paul im Lavanttal", "St.Andrä", "St.Stefan", "Wolfsberg Reding", "Wolfsberg"]
+cats = { S = 458, RJ = 97, REX = 53, RJX = 40, IR = 39, WB = 26, IC = 17, D = 6, NJ = 3, R = 2 }
 lines = [
-  { id = "413-01", ref = "413 01", name = "ÖBB Bruck an der Mur – Leoben", stations = 12 },
+  { id = "413-01", ref = "413 01", name = "ÖBB Bruck an der Mur – Leoben", stations = 17 },
+  { id = "408-01", ref = "408 01", name = "Rudolfsbahn", stations = 16 },
   { id = "222-01", ref = "222 01", name = "Tauernbahn", stations = 9 },
   { id = "401-01", ref = "401 01", name = "Koralmbahn", stations = 7 },
   { id = "410-01", ref = "410 01", name = "Jauntalbahn", stations = 5 },
@@ -774,15 +782,15 @@ lines = [
 id = "650"
 name = "St. Veit a. d. Glan – Feldkirchen in Kärnten – Villach"
 oebb = "650"
-from = "St. Veit an der Glan"
+from = "St.Veit/Glan"
 to = "Villach Hbf"
-km = 50.2
+km = 35.1
 stations = 17
-trains = 46
+trains = 45
 file = "650.toml"
-major = ["St. Veit an der Glan", "Feldkirchen in Ktn", "Villach Hbf"]
-names = ["St. Veit an der Glan", "St.Veit an der Glan Westbahnhof", "Liebenfels", "Tauchendorf-Haidensee", "Glanegg in Ktn", "Mautbrücken", "St.Martin-Sittich Bahnhst (Bundesstraße)", "Feldkirchen in Ktn", "Tiffen", "Steindorf am Ossiacher See", "Ossiach-Bodensdorf", "St.Urban/Ossiacher See", "Sattendorf", "Annenheim", "Villach St.Ruprecht", "Villach Landskron", "Villach Hbf"]
-cats = { S = 42, IC = 4 }
+major = ["St.Veit/Glan", "Feldkirchen in Ktn", "Villach Hbf"]
+names = ["St.Veit/Glan", "St.Veit/Glan Westbahnhof", "Liebenfels", "Tauchendorf-Haidensee", "Glanegg in Ktn", "Mautbrücken", "St.Martin-Sittich Bahnhst (Bundesstraße)", "Feldkirchen in Ktn", "Tiffen", "Steindorf am Ossiacher See", "Ossiach-Bodensdorf", "St.Urban am Ossiacher See", "Sattendorf", "Annenheim", "Villach St.Ruprecht", "Villach Landskron", "Villach Hbf"]
+cats = { S = 41, IC = 4 }
 lines = [
   { id = "408-01", ref = "408 01", name = "Rudolfsbahn", stations = 16 },
 ]
@@ -793,7 +801,7 @@ name = "Klagenfurt – Weizelsdorf"
 oebb = "660"
 from = "Klagenfurt Hbf"
 to = "Weizelsdorf"
-km = 12.2
+km = 5.2
 stations = 5
 trains = 42
 file = "660.toml"
@@ -810,13 +818,13 @@ name = "Villach – Arnoldstein – Hermagor/ Tarvisio"
 oebb = "670"
 from = "Villach Hbf"
 to = "Hermagor"
-km = 47.9
+km = 34.6
 stations = 14
-trains = 122
+trains = 97
 file = "670.toml"
 major = ["Villach Hbf", "Arnoldstein", "Hermagor"]
-names = ["Villach Hbf", "Villach Westbahnhof", "Villach Warmbad", "Fürnitz", "Neuhaus a.d. Gail", "Pöckau", "Arnoldstein", "Nötsch", "Emmersdorf im Gailtal", "St.Stefan-Vorderberg", "Görtschach-Förolach", "Pressegger See", "Vellach-Khünburg", "Hermagor"]
-cats = { S = 81, D = 18, NJ = 8, RJX = 6, EN = 5, REX = 2, EC = 2 }
+names = ["Villach Hbf", "Villach Westbahnhof", "Villach Warmbad", "Fürnitz", "Neuhaus a.d. Gail", "Pöckau", "Arnoldstein", "Nötsch im Gailtal", "Emmersdorf im Gailtal", "St.Stefan-Vorderberg", "Görtschach-Förolach", "Pressegger See", "Vellach-Khünburg", "Hermagor"]
+cats = { S = 81, REX = 4, D = 4, RJX = 4, NJ = 4 }
 lines = [
   { id = "413-01", ref = "413 01", name = "ÖBB Bruck an der Mur – Leoben", stations = 7 },
   { id = "451-01", ref = "451 01", name = "Gailtalbahn", stations = 7 },
@@ -829,15 +837,15 @@ name = "Wien Hbf – Bruck a.d. Leitha – Pamhagen/ Eisenstadt/ Hegyeshalom"
 oebb = "700"
 from = "Wien Hbf"
 to = "Hegyeshalom"
-km = 72.2
-stations = 15
-trains = 621
+km = 32.8
+stations = 16
+trains = 535
 file = "700.toml"
 major = ["Wien Hbf", "Bruck/Leitha", "Hegyeshalom"]
-names = ["Wien Hbf", "Wien Grillgasse", "Kledering", "Lanzendorf-Rannersdorf", "Gramatneusiedl", "Götzendorf", "Trautmannsdorf/Leitha Bhf.", "Sarasdorf", "Wilfleinsdorf", "Bruck/Leitha", "Parndorf Ort", "Parndorf", "Zurndorf", "Nickelsdorf", "Hegyeshalom"]
-cats = { REX = 214, S = 158, R = 88, RJX = 42, IC = 39, RJ = 30, EC = 27, EN = 8, ER = 7, D = 6, NJ = 2 }
+names = ["Wien Hbf", "Wien Grillgasse", "Kledering", "Lanzendorf-Rannersdorf", "Himberg", "Gramatneusiedl", "Götzendorf", "Trautmannsdorf/Leitha Bhf.", "Sarasdorf", "Wilfleinsdorf", "Bruck/Leitha", "Parndorf Ort", "Parndorf", "Zurndorf", "Nickelsdorf", "Hegyeshalom"]
+cats = { REX = 254, S = 106, R = 71, RJX = 37, IC = 17, EC = 16, RJ = 15, EN = 9, ER = 7, D = 3 }
 lines = [
-  { id = "118-01", ref = "118 01", name = "Ostbahn", stations = 13 },
+  { id = "118-01", ref = "118 01", name = "Ostbahn", stations = 14 },
 ]
 
 [[corridors]]
@@ -845,16 +853,16 @@ id = "701"
 name = "Wien Hbf – Bruck a.d. Leitha – Kittsee – Bratislava hl.st."
 oebb = "701"
 from = "Wien Hbf"
-to = "Bratislava-Petržalka stanica"
-km = 73.9
-stations = 18
-trains = 612
+to = "Bratislava-Petržalka"
+km = 57.5
+stations = 19
+trains = 524
 file = "701.toml"
-major = ["Wien Hbf", "Bruck/Leitha", "Kittsee", "Bratislava-Petržalka stanica"]
-names = ["Wien Hbf", "Wien Grillgasse", "Kledering", "Lanzendorf-Rannersdorf", "Gramatneusiedl", "Götzendorf", "Trautmannsdorf/Leitha Bhf.", "Sarasdorf", "Wilfleinsdorf", "Bruck/Leitha", "Parndorf Ort", "Parndorf", "Neudorf bei Parndorf", "Gattendorf", "Pama", "Kittsee", "Kittsee Tarifpunkt A6/Staatsgrenze", "Bratislava-Petržalka stanica"]
-cats = { REX = 214, S = 158, R = 86, RJX = 42, IC = 39, RJ = 30, EC = 27, EN = 8, D = 6, NJ = 2 }
+major = ["Wien Hbf", "Bruck/Leitha", "Kittsee", "Bratislava-Petržalka"]
+names = ["Wien Hbf", "Wien Grillgasse", "Kledering", "Lanzendorf-Rannersdorf", "Himberg", "Gramatneusiedl", "Götzendorf", "Trautmannsdorf/Leitha Bhf.", "Sarasdorf", "Wilfleinsdorf", "Bruck/Leitha", "Parndorf Ort", "Parndorf", "Neudorf", "Gattendorf", "Pama", "Kittsee", "Kittsee Tarifpunkt A6/Staatsgrenze", "Bratislava-Petržalka"]
+cats = { REX = 254, S = 106, R = 69, RJX = 36, IC = 17, RJ = 15, EC = 15, EN = 9, D = 3 }
 lines = [
-  { id = "118-01", ref = "118 01", name = "Ostbahn", stations = 11 },
+  { id = "118-01", ref = "118 01", name = "Ostbahn", stations = 12 },
   { id = "194-01", ref = "194 01", stations = 4 },
 ]
 
@@ -864,16 +872,16 @@ name = "Wien Hbf – Kledering – Traiskirchen Aspangbahn – Wiener Neustadt"
 oebb = "720"
 from = "Wien Hbf"
 to = "Wiener Neustadt Hbf"
-km = 51.6
-stations = 17
-trains = 945
+km = 54.4
+stations = 15
+trains = 755
 file = "720.toml"
 major = ["Wien Hbf", "Kledering", "Traiskirchen Aspangbahn", "Wiener Neustadt Hbf"]
-names = ["Wien Hbf", "Wien Grillgasse", "Kledering", "Maria Lanzendorf", "Laxenburg-Biedermannsdorf Bhf.", "Guntramsdorf Kaiserau", "Möllersdorf Aspangbahn", "Traiskirchen Aspangbahn", "Trumau", "Oberwaltersdorf", "Tattendorf", "Teesdorf", "Sollenau", "Felixdorf", "Theresienfeld", "Wiener Neustadt Nord", "Wiener Neustadt Hbf"]
-cats = { REX = 330, S = 211, R = 120, RJ = 61, RJX = 61, CJX = 57, IC = 54, EC = 32, EN = 8, D = 6, NJ = 5 }
+names = ["Wien Hbf", "Wien Grillgasse", "Kledering", "Maria Lanzendorf", "Laxenburg-Biedermannsdorf Bhf.", "Guntramsdorf Kaiserau", "Möllersdorf Aspangbahn", "Traiskirchen Aspangbahn", "Trumau", "Oberwaltersdorf", "Tattendorf", "Teesdorf", "Sollenau", "Felixdorf", "Wiener Neustadt Hbf"]
+cats = { REX = 311, S = 155, R = 100, RJX = 47, CJX = 45, RJ = 44, IC = 21, EC = 15, EN = 8, WB = 4, D = 3, NJ = 2 }
 lines = [
   { id = "161-01", ref = "161 01", name = "Aspangbahn", stations = 11 },
-  { id = "105-01", ref = "105 01", name = "Südbahn", stations = 7 },
+  { id = "105-01", ref = "105 01", name = "Südbahn", stations = 5 },
 ]
 
 [[corridors]]
@@ -882,16 +890,16 @@ name = "Wien Hbf – Neusiedl am See – Eisenstadt – Wulkaprodersdorf"
 oebb = "730"
 from = "Wien Hbf"
 to = "Wulkaprodersdorf"
-km = 87.6
-stations = 19
-trains = 671
+km = 78.7
+stations = 17
+trains = 571
 file = "730.toml"
 major = ["Wien Hbf", "Neusiedl am See", "Eisenstadt", "Wulkaprodersdorf"]
-names = ["Wien Hbf", "Wien Grillgasse", "Kledering", "Lanzendorf-Rannersdorf", "Gramatneusiedl", "Bruck/Leitha", "Parndorf Ort", "Neusiedl am See", "Jois", "Winden am See", "Breitenbrunn", "Purbach am Neusiedler See Bf.", "Donnerskirchen", "Schützen am Gebirge Ruster Straße", "Schützen am Gebirge", "Eisenstadt Schule", "Eisenstadt", "Wulkaprodersdorf Rathausgasse", "Wulkaprodersdorf"]
-cats = { REX = 272, S = 159, R = 86, RJX = 42, IC = 39, RJ = 30, EC = 27, EN = 8, D = 6, NJ = 2 }
+names = ["Wien Hbf", "Wien Grillgasse", "Gramatneusiedl", "Bruck/Leitha", "Parndorf Ort", "Neusiedl am See", "Jois", "Winden am See", "Breitenbrunn", "Purbach am Neusiedler See Bf.", "Donnerskirchen", "Schützen am Gebirge Ruster Straße", "Schützen am Gebirge", "Eisenstadt Schule", "Eisenstadt", "Wulkaprodersdorf Rathausgasse", "Wulkaprodersdorf"]
+cats = { REX = 300, S = 107, R = 69, RJX = 36, IC = 17, RJ = 15, EC = 15, EN = 9, D = 3 }
 lines = [
   { id = "195-01", ref = "195 01", name = "Pannoniabahn", stations = 12 },
-  { id = "118-01", ref = "118 01", name = "Ostbahn", stations = 6 },
+  { id = "118-01", ref = "118 01", name = "Ostbahn", stations = 4 },
 ]
 
 [[corridors]]
@@ -899,17 +907,17 @@ id = "731"
 name = "Wien Hbf – Neusiedl am See – Pamhagen – Fertöszentmiklós"
 oebb = "731"
 from = "Wien Hbf"
-to = "Fertőszentmiklós pályaudvar"
-km = 102.2
-stations = 17
-trains = 642
+to = "Fertőszentmiklós"
+km = 94.9
+stations = 15
+trains = 512
 file = "731.toml"
-major = ["Wien Hbf", "Neusiedl am See", "Pamhagen", "Fertőszentmiklós pályaudvar"]
-names = ["Wien Hbf", "Wien Grillgasse", "Kledering", "Lanzendorf-Rannersdorf", "Gramatneusiedl", "Bruck/Leitha", "Parndorf Ort", "Neusiedl am See", "Neusiedl am See Bad", "Weiden am See", "Gols", "Mönchhof-Halbturn", "Frauenkirchen", "St. Andrä am Zicksee", "Wallern im Bgld", "Pamhagen", "Fertőszentmiklós pályaudvar"]
-cats = { REX = 243, S = 159, R = 86, RJX = 42, IC = 39, RJ = 30, EC = 27, EN = 8, D = 6, NJ = 2 }
+major = ["Wien Hbf", "Neusiedl am See", "Pamhagen", "Fertőszentmiklós"]
+names = ["Wien Hbf", "Wien Grillgasse", "Gramatneusiedl", "Bruck/Leitha", "Parndorf Ort", "Neusiedl am See", "Neusiedl am See Bad", "Weiden am See", "Gols", "Mönchhof-Halbturn", "Frauenkirchen", "St. Andrä am Zicksee", "Wallern im Bgld", "Pamhagen", "Fertőszentmiklós"]
+cats = { REX = 229, S = 107, R = 81, RJX = 36, IC = 17, RJ = 15, EC = 15, EN = 9, D = 3 }
 lines = [
   { id = "neusiedler-seebahn", name = "Neusiedler Seebahn", stations = 8 },
-  { id = "118-01", ref = "118 01", name = "Ostbahn", stations = 6 },
+  { id = "118-01", ref = "118 01", name = "Ostbahn", stations = 4 },
 ]
 
 [[corridors]]
@@ -918,15 +926,15 @@ name = "Wien Franz-Josefs-Bahnhof – Tulln – Sigmundsherberg – Gmünd NÖ �
 oebb = "800"
 from = "Wien Franz-Josefs-Bahnhof"
 to = "České Velenice"
-km = 164.1
-stations = 21
-trains = 160
+km = 148.9
+stations = 32
+trains = 331
 file = "800.toml"
 major = ["Wien Franz-Josefs-Bahnhof", "Tulln", "Sigmundsherberg", "Gmünd NÖ", "České Velenice"]
-names = ["Wien Franz-Josefs-Bahnhof", "Wien Spittelau", "Wien Heiligenstadt", "Tulln", "Absdorf-Hippersdorf", "Großweikersdorf", "Ziersdorf", "Limberg-Maissau", "Eggenburg", "Sigmundsherberg", "Hötzelsdorf-Geras", "Irnfritz", "Göpfritz an der Wild", "Allentsteig", "Schwarzenau", "Vitis", "Hirschbach bei Gmünd", "Pürbach-Schrems", "Gmünd NÖ", "TP Gmünd Lainsitzbrücke Schiene", "České Velenice"]
-cats = { REX = 136, SP = 15, OS = 4, RR = 4, R = 1 }
+names = ["Wien Franz-Josefs-Bahnhof", "Wien Spittelau", "Wien Heiligenstadt", "Wien Nußdorf", "Klosterneuburg-Weidling Bhf.", "Klosterneuburg-Kierling Bhf.", "Unterkritzendorf", "Kritzendorf", "Höflein/Donau", "Greifenstein-Altenberg", "St. Andrä-Wördern", "Zeiselmauer-Königstetten Bhf.", "Muckendorf-Wipfing", "Langenlebarn", "Tulln", "Absdorf-Hippersdorf", "Großweikersdorf", "Ziersdorf", "Limberg-Maissau", "Eggenburg", "Sigmundsherberg", "Hötzelsdorf-Geras", "Irnfritz", "Göpfritz", "Allentsteig", "Schwarzenau", "Vitis", "Hirschbach bei Gmünd", "Pürbach-Schrems", "Gmünd NÖ", "TP Gmünd Lainsitzbrücke Schiene", "České Velenice"]
+cats = { REX = 193, S = 80, R = 36, SP = 15, OS = 7 }
 lines = [
-  { id = "109-01", ref = "109 01", name = "Franz-Josefs-Bahn", stations = 19 },
+  { id = "109-01", ref = "109 01", name = "Franz-Josefs-Bahn", stations = 30 },
 ]
 
 [[corridors]]
@@ -935,16 +943,16 @@ name = "Wien Franz-Josefs-Bahnhof – Tulln – Krems a.d. Donau"
 oebb = "810"
 from = "Wien Franz-Josefs-Bahnhof"
 to = "Krems"
-km = 75.3
-stations = 13
-trains = 175
+km = 68.8
+stations = 24
+trains = 338
 file = "810.toml"
 major = ["Wien Franz-Josefs-Bahnhof", "Tulln", "Krems"]
-names = ["Wien Franz-Josefs-Bahnhof", "Wien Spittelau", "Wien Heiligenstadt", "Tulln", "Absdorf-Hippersdorf", "Kirchberg am Wagram Bhf.", "Fels am Wagram", "Wagram-Grafenegg", "Etsdorf-Straß", "Hadersdorf/Kamp", "Gedersdorf", "Rohrendorf bei Krems", "Krems"]
-cats = { REX = 132, R = 43 }
+names = ["Wien Franz-Josefs-Bahnhof", "Wien Spittelau", "Wien Heiligenstadt", "Wien Nußdorf", "Klosterneuburg-Weidling Bhf.", "Klosterneuburg-Kierling Bhf.", "Unterkritzendorf", "Kritzendorf", "Höflein/Donau", "Greifenstein-Altenberg", "St. Andrä-Wördern", "Zeiselmauer-Königstetten Bhf.", "Muckendorf-Wipfing", "Langenlebarn", "Tulln", "Absdorf-Hippersdorf", "Kirchberg am Wagram Bhf.", "Fels am Wagram", "Wagram-Grafenegg", "Etsdorf-Straß", "Hadersdorf/Kamp", "Gedersdorf", "Rohrendorf bei Krems", "Krems"]
+cats = { REX = 179, S = 80, R = 79 }
 lines = [
+  { id = "109-01", ref = "109 01", name = "Franz-Josefs-Bahn", stations = 16 },
   { id = "111-01", ref = "111 01", name = "ÖBB Absdorf-Hippersdorf – Krems", stations = 9 },
-  { id = "109-01", ref = "109 01", name = "Franz-Josefs-Bahn", stations = 5 },
 ]
 
 [[corridors]]
@@ -953,15 +961,15 @@ name = "St. Pölten – Herzogenburg – Krems a.d. Donau – Hadersdorf am Kamp
 oebb = "820"
 from = "St. Pölten Hbf"
 to = "Sigmundsherberg"
-km = 83.4
-stations = 29
-trains = 235
+km = 74.7
+stations = 28
+trains = 199
 file = "820.toml"
 major = ["St. Pölten Hbf", "Herzogenburg", "Krems", "Hadersdorf/Kamp", "Horn", "Sigmundsherberg"]
-names = ["St. Pölten Hbf", "St. Pölten Traisenpark/P+R Nord", "Viehofen", "Oberradlberg", "Unterradlberg", "Herzogenburg", "Herzogenburg-Wielandsthal", "Statzendorf", "Paudorf", "Furth-Göttweig", "Furth-Palt", "Krems", "Rohrendorf bei Krems", "Gedersdorf", "Hadersdorf/Kamp", "Gobelsburg", "Langenlois", "Zöbing", "Schönberg/Kamp", "Stiefern", "Altenhof/Kamp", "Plank am Kamp", "Buchberg/Kamp", "Gars-Thunau", "Kamegg", "Rosenburg", "Horn", "Breiteneich bei Horn", "Sigmundsherberg"]
-cats = { R = 109, REX = 83, S = 43 }
+names = ["St. Pölten Hbf", "St. Pölten Traisenpark/P+R Nord", "Viehofen", "Oberradlberg", "Unterradlberg", "Herzogenburg", "Herzogenburg-Wielandsthal", "Statzendorf", "Paudorf", "Furth-Göttweig", "Furth-Palt", "Krems", "Rohrendorf bei Krems", "Gedersdorf", "Hadersdorf/Kamp", "Gobelsburg", "Langenlois", "Zöbing", "Schönberg/Kamp", "Stiefern", "Altenhof/Kamp", "Plank am Kamp", "Gars-Thunau", "Kamegg", "Rosenburg", "Horn", "Breiteneich bei Horn", "Sigmundsherberg"]
+cats = { R = 109, REX = 47, S = 43 }
 lines = [
-  { id = "174-01", ref = "174 01", name = "Kamptalbahn", stations = 15 },
+  { id = "174-01", ref = "174 01", name = "Kamptalbahn", stations = 14 },
   { id = "110-01", ref = "110 01", name = "Tullnerfelder Bahn", stations = 6 },
   { id = "173-01", ref = "173 01", name = "Kremser Bahn", stations = 6 },
   { id = "111-01", ref = "111 01", name = "ÖBB Absdorf-Hippersdorf – Krems", stations = 4 },
@@ -973,18 +981,18 @@ name = "Wien S-Bahn (Gesamtverkehr Mödling – Meidling – Floridsdorf – Str
 oebb = "900"
 from = "Mödling"
 to = "Wien Strebersdorf"
-km = 28.9
-stations = 19
-trains = 1184
+km = 22.4
+stations = 16
+trains = 1429
 file = "900.toml"
 major = ["Mödling", "Wien Meidling", "Wien Hbf", "Wien Praterstern", "Wien Floridsdorf", "Wien Strebersdorf"]
-names = ["Mödling", "Brunn-Maria Enzersdorf", "Perchtoldsdorf", "Wien Liesing", "Wien Atzgersdorf", "Wien Hetzendorf", "Wien Meidling", "Wien Matzleinsdorfer Platz", "Wien Hbf", "Wien Quartier Belvedere", "Wien Rennweg", "Wien Mitte-Landstraße", "Wien Praterstern", "Wien Traisengasse", "Wien Handelskai", "Wien Floridsdorf", "Wien Brünner Straße", "Wien Jedlersdorf", "Wien Strebersdorf"]
-cats = { S = 552, REX = 243, RJX = 76, CAT = 72, CJX = 57, IC = 57, RJ = 36, EC = 31, R = 21, NJ = 15, ICE = 8, D = 8, EN = 8 }
+names = ["Mödling", "Brunn-Maria Enzersdorf", "Perchtoldsdorf", "Wien Liesing", "Wien Atzgersdorf", "Wien Hetzendorf", "Wien Meidling", "Wien Matzleinsdorfer Platz", "Wien Hbf", "Wien Praterstern", "Wien Traisengasse", "Wien Handelskai", "Wien Floridsdorf", "Wien Brünner Straße", "Wien Jedlersdorf", "Wien Strebersdorf"]
+cats = { S = 765, REX = 317, RJX = 73, CJX = 62, RJ = 52, IC = 47, EC = 29, R = 22, ICE = 20, NJ = 14, WB = 11, EN = 9, D = 8 }
 lines = [
   { id = "105-01", ref = "105 01", name = "Südbahn", stations = 9 },
-  { id = "122-01", ref = "122 01", name = "Verbindungsbahn", stations = 7 },
   { id = "112-01", ref = "112 01", name = "Nordwestbahn", stations = 4 },
   { id = "114-01", ref = "114 01", name = "Nordbahn", stations = 4 },
+  { id = "122-01", ref = "122 01", name = "Verbindungsbahn", stations = 4 },
   { id = "116-01", ref = "116 01", name = "Laaer Ostbahn", stations = 3 },
   { id = "pottendorfer-linie-anbindung-wien-hbf", name = "Pottendorfer Linie Anbindung Wien Hbf", stations = 3 },
 ]
@@ -995,16 +1003,16 @@ name = "Wien – Gänserndorf – Hohenau – Břeclav/ Marchegg"
 oebb = "901"
 from = "Wien Hbf"
 to = "Břeclav"
-km = 88.4
-stations = 28
-trains = 800
+km = 92.1
+stations = 18
+trains = 314
 file = "901.toml"
 major = ["Wien Hbf", "Gänserndorf", "Hohenau/March", "Břeclav"]
-names = ["Wien Hbf", "Wien Quartier Belvedere", "Wien Rennweg", "Wien Mitte-Landstraße", "Wien Praterstern", "Wien Traisengasse", "Wien Handelskai", "Wien Floridsdorf", "Wien Siemensstraße", "Wien Leopoldau", "Wien Süßenbrunn", "Deutsch-Wagram", "Helmahof", "Strasshof", "Silberwald", "Gänserndorf", "Weikendorf-Dörfles", "Tallesbrunn", "Angern/March", "Stillfried", "Dürnkrut", "Jedenspeigen", "Sierndorf an der March", "Drösing", "Hohenau/March", "Rabensburg", "Bernhardsthal", "Břeclav"]
-cats = { S = 408, REX = 220, CAT = 72, CJX = 46, R = 14, RJ = 12, EC = 11, RJX = 6, IC = 5, EN = 4, NJ = 2 }
+names = ["Wien Hbf", "Wien Simmering", "Wien Stadlau", "Deutsch-Wagram", "Strasshof", "Gänserndorf", "Weikendorf-Dörfles", "Tallesbrunn", "Angern/March", "Stillfried", "Dürnkrut", "Jedenspeigen", "Sierndorf an der March", "Drösing", "Hohenau/March", "Rabensburg", "Bernhardsthal", "Břeclav"]
+cats = { REX = 161, S = 88, R = 42, RJ = 9, EC = 6, EN = 4, RJX = 3, IC = 1 }
 lines = [
-  { id = "114-01", ref = "114 01", name = "Nordbahn", stations = 23 },
-  { id = "122-01", ref = "122 01", name = "Verbindungsbahn", stations = 5 },
+  { id = "114-01", ref = "114 01", name = "Nordbahn", stations = 14 },
+  { id = "116-01", ref = "116 01", name = "Laaer Ostbahn", stations = 3 },
 ]
 
 [[corridors]]
@@ -1013,17 +1021,15 @@ name = "Wien – Wolkersdorf – Mistelbach – Laa a.d. Thaya"
 oebb = "902"
 from = "Wien Hbf"
 to = "Laa/Thaya"
-km = 81.7
-stations = 31
-trains = 809
+km = 76.1
+stations = 18
+trains = 82
 file = "902.toml"
 major = ["Wien Hbf", "Wolkersdorf", "Mistelbach", "Laa/Thaya"]
-names = ["Wien Hbf", "Wien Quartier Belvedere", "Wien Rennweg", "Wien Mitte-Landstraße", "Wien Praterstern", "Wien Traisengasse", "Wien Handelskai", "Wien Floridsdorf", "Wien Siemensstraße", "Wien Leopoldau", "Gerasdorf", "Kapellerfeld", "Seyring", "Obersdorf", "Wolkersdorf", "Ulrichskirchen", "Schleinbach", "Hautzendorf", "Niederkreuzstetten", "Neubau-Kreuzstetten", "Ladendorf", "Paasdorf", "Mistelbach", "Mistelbach Stadt", "Siebenhirten (NÖ) Haltestelle", "Hörersdorf", "Frättingsdorf", "Enzersdorf bei Staatz", "Staatz", "Kottingneusiedl", "Laa/Thaya"]
-cats = { S = 448, REX = 231, CAT = 72, CJX = 46, R = 12 }
+names = ["Wien Hbf", "Wolkersdorf", "Ulrichskirchen", "Schleinbach", "Hautzendorf", "Niederkreuzstetten", "Neubau-Kreuzstetten", "Ladendorf", "Paasdorf", "Mistelbach", "Mistelbach Stadt", "Siebenhirten (NÖ)", "Hörersdorf", "Frättingsdorf", "Enzersdorf bei Staatz", "Staatz", "Kottingneusiedl", "Laa/Thaya"]
+cats = { S = 43, REX = 39 }
 lines = [
-  { id = "116-01", ref = "116 01", name = "Laaer Ostbahn", stations = 22 },
-  { id = "114-01", ref = "114 01", name = "Nordbahn", stations = 6 },
-  { id = "122-01", ref = "122 01", name = "Verbindungsbahn", stations = 5 },
+  { id = "116-01", ref = "116 01", name = "Laaer Ostbahn", stations = 18 },
 ]
 
 [[corridors]]
@@ -1032,17 +1038,15 @@ name = "Wien – Stockerau – Tullnerfeld/ Hollabrunn – Retz – Znojmo"
 oebb = "903"
 from = "Wien Hbf"
 to = "Retz"
-km = 87.1
-stations = 29
-trains = 772
+km = 81
+stations = 14
+trains = 84
 file = "903.toml"
 major = ["Wien Hbf", "Stockerau", "Hollabrunn", "Retz"]
-names = ["Wien Hbf", "Wien Quartier Belvedere", "Wien Rennweg", "Wien Mitte-Landstraße", "Wien Praterstern", "Wien Traisengasse", "Wien Handelskai", "Wien Floridsdorf", "Wien Brünner Straße", "Wien Jedlersdorf", "Wien Strebersdorf", "Langenzersdorf", "Bisamberg", "Korneuburg", "Leobendorf-Burg Kreuzenstein Bhf.", "Spillern", "Stockerau", "Oberolberndorf", "Sierndorf bei Stockerau", "Höbersdorf", "Schönborn-Mallebarn", "Göllersdorf", "Breitenwaida", "Hollabrunn", "Hetzmannsdorf-Wullersdorf Bhf.", "Guntersdorf", "Platt", "Zellerndorf", "Retz"]
-cats = { S = 410, REX = 217, CAT = 72, CJX = 46, R = 27 }
+names = ["Wien Hbf", "Stockerau", "Oberolberndorf", "Sierndorf bei Stockerau", "Höbersdorf", "Schönborn-Mallebarn", "Göllersdorf", "Breitenwaida", "Hollabrunn", "Hetzmannsdorf-Wullersdorf Bhf.", "Guntersdorf", "Platt", "Zellerndorf", "Retz"]
+cats = { REX = 43, S = 37, R = 4 }
 lines = [
-  { id = "112-01", ref = "112 01", name = "Nordwestbahn", stations = 22 },
-  { id = "122-01", ref = "122 01", name = "Verbindungsbahn", stations = 5 },
-  { id = "114-01", ref = "114 01", name = "Nordbahn", stations = 4 },
+  { id = "112-01", ref = "112 01", name = "Nordwestbahn", stations = 13 },
 ]
 
 [[corridors]]
@@ -1051,13 +1055,13 @@ name = "Wien Floridsdorf/ Wien Meidling – Flughafen Wien – Wolfsthal"
 oebb = "907"
 from = "Wien Floridsdorf"
 to = "Wolfsthal"
-km = 62.8
+km = 60.1
 stations = 24
-trains = 857
+trains = 656
 file = "907.toml"
 major = ["Wien Floridsdorf", "Flughafen Wien", "Wolfsthal"]
 names = ["Wien Floridsdorf", "Wien Handelskai", "Wien Traisengasse", "Wien Praterstern", "Wien Mitte-Landstraße", "Wien Rennweg", "Wien St. Marx", "Wien Geiselbergstraße", "Wien Zentralfriedhof", "Wien Kaiserebersdorf", "Schwechat", "Mannswörth", "Flughafen Wien", "Fischamend", "Maria Ellend", "Haslau an der Donau", "Regelsbrunn", "Wildungsmauer", "Petronell-Carnuntum", "Bad Deutsch-Altenburg", "Hainburg/Donau Kulturfabrik Bhf.", "Hainburg/Donau Personenbhf.", "Hainburg/Donau Ungartor/B9", "Wolfsthal"]
-cats = { S = 432, REX = 225, CAT = 72, CJX = 46, IC = 34, RJ = 18, RJX = 18, R = 12 }
+cats = { S = 413, REX = 167, RJ = 24, RJX = 22, IC = 16, EN = 8, R = 6 }
 lines = [
   { id = "191-01", ref = "191 01", name = "Pressburger Bahn", stations = 18 },
   { id = "114-01", ref = "114 01", name = "Nordbahn", stations = 4 },
@@ -1069,18 +1073,18 @@ id = "910"
 name = "Wien Hütteldorf – Wien Hbf – Wien Hirschstetten – Marchegg – Bratislava"
 oebb = "910"
 from = "Wien Hütteldorf"
-to = "Bratislava hlavná stanica"
-km = 77.5
+to = "Bratislava hl.st."
+km = 60.1
 stations = 20
-trains = 1048
+trains = 918
 file = "910.toml"
-major = ["Wien Hütteldorf", "Wien Hbf", "Wien Hirschstetten", "Marchegg", "Bratislava hlavná stanica"]
-names = ["Wien Hütteldorf", "Wien Speising", "Wien Meidling", "Wien Matzleinsdorfer Platz", "Wien Hbf", "Wien Simmering", "Wien Haidestraße", "Wien Praterkai", "Wien Stadlau", "Wien Erzherzog-Karl-Straße", "Wien Hirschstetten", "Wien Aspern Nord", "Raasdorf", "Glinzendorf", "Siebenbrunn-Leopoldsdorf", "Untersiebenbrunn", "Schönfeld-Lassee", "Breitensee", "Marchegg", "Bratislava hlavná stanica"]
-cats = { S = 476, REX = 213, RJX = 79, IC = 60, CJX = 52, R = 48, RJ = 46, EC = 35, NJ = 15, ICE = 8, D = 8, EN = 8 }
+major = ["Wien Hütteldorf", "Wien Hbf", "Wien Hirschstetten", "Marchegg", "Bratislava hl.st."]
+names = ["Wien Hütteldorf", "Wien Meidling", "Wien Matzleinsdorfer Platz", "Wien Hbf", "Wien Simmering", "Wien Haidestraße", "Wien Praterkai", "Wien Stadlau", "Wien Erzherzog-Karl-Straße", "Wien Hirschstetten", "Wien Aspern Nord", "Raasdorf", "Glinzendorf", "Siebenbrunn-Leopoldsdorf", "Untersiebenbrunn", "Schönfeld-Lassee", "Breitensee", "Marchegg", "Marchegg Tarifpunkt", "Bratislava hl.st."]
+cats = { S = 307, REX = 260, RJX = 75, CJX = 60, IC = 46, R = 41, RJ = 38, EC = 32, ICE = 20, NJ = 13, WB = 10, D = 8, EN = 8 }
 lines = [
   { id = "117-01", ref = "117 01", name = "Marchegger Ostbahn", stations = 11 },
   { id = "116-01", ref = "116 01", name = "Laaer Ostbahn", stations = 8 },
-  { id = "122-01", ref = "122 01", name = "Verbindungsbahn", stations = 5 },
+  { id = "122-01", ref = "122 01", name = "Verbindungsbahn", stations = 4 },
   { id = "105-01", ref = "105 01", name = "Südbahn", stations = 3 },
   { id = "pottendorfer-linie-anbindung-wien-hbf", name = "Pottendorfer Linie Anbindung Wien Hbf", stations = 3 },
 ]
@@ -1091,13 +1095,13 @@ name = "Wien Mitte CAT – Flughafen Wien CAT"
 oebb = "917"
 from = "Wien Mitte-Landstraße"
 to = "Flughafen Wien"
-km = 19.5
+km = 18.8
 stations = 9
-trains = 857
+trains = 243
 file = "917.toml"
 major = ["Wien Mitte-Landstraße", "Flughafen Wien"]
 names = ["Wien Mitte-Landstraße", "Wien Rennweg", "Wien St. Marx", "Wien Geiselbergstraße", "Wien Zentralfriedhof", "Wien Kaiserebersdorf", "Schwechat", "Mannswörth", "Flughafen Wien"]
-cats = { S = 432, REX = 225, CAT = 72, CJX = 46, IC = 34, RJ = 18, RJX = 18, R = 12 }
+cats = { S = 88, REX = 85, RJ = 24, RJX = 22, IC = 16, EN = 8 }
 lines = [
   { id = "191-01", ref = "191 01", name = "Pressburger Bahn", stations = 7 },
 ]
@@ -1108,13 +1112,13 @@ name = "Wien Handelskai – Wien Heiligenstadt – Wien Hütteldorf"
 oebb = "945"
 from = "Wien Handelskai"
 to = "Wien Hütteldorf"
-km = 15.5
+km = 13
 stations = 10
-trains = 508
+trains = 529
 file = "945.toml"
 major = ["Wien Handelskai", "Wien Heiligenstadt", "Wien Hütteldorf"]
 names = ["Wien Handelskai", "Wien Heiligenstadt", "Wien Oberdöbling", "Wien Krottenbachstraße", "Wien Gersthof", "Wien Hernals", "Wien Ottakring", "Wien Breitensee", "Wien Penzing", "Wien Hütteldorf"]
-cats = { S = 367, REX = 81, CJX = 58, IC = 2 }
+cats = { S = 367, REX = 73, CJX = 58, WB = 29, IC = 2 }
 lines = [
   { id = "120-01", ref = "120 01", name = "Vorortelinie", stations = 9 },
 ]
@@ -1125,13 +1129,13 @@ name = "Westbahn Wien – Salzburg"
 oebb = "100/101"
 from = "Wien Hbf"
 to = "Salzburg Hbf"
-km = 315.2
+km = 249.8
 stations = 61
-trains = 1419
+trains = 1705
 file = "westbahn.toml"
 major = ["Wien Hbf", "Wien Meidling", "Tullnerfeld", "St. Pölten Hbf", "Amstetten", "St. Valentin", "Linz Hbf", "Wels Hbf", "Attnang-Puchheim", "Salzburg Hbf"]
-names = ["Wien Hbf", "Wien Matzleinsdorfer Platz", "Wien Meidling", "Tullnerfeld", "St. Pölten Hbf", "Prinzersdorf", "Markersdorf an der Pielach Bf.", "Groß Sierning", "Loosdorf/Melk", "Melk", "Pöchlarn", "Krummnußbaum", "Säusenstein", "Ybbs/Donau", "Neumarkt/Ybbs-Karlsbach Bf.", "Blindenmarkt", "Amstetten", "Mauer-Öhling", "Aschbach", "Krenstetten-Biberbach", "St. Peter-Seitenstetten Bhf.", "St. Johann-Weistrach", "Stadt Haag", "St. Valentin", "Ennsdorf", "Enns", "Asten-Fisching", "Linz/Donau Pichling", "Linz/Donau Ebelsberg", "Linz Hbf", "Leonding Westbahn", "Pasching b.Linz", "Hörsching", "Oftering", "Marchtrenk", "Wels Hbf", "Gunskirchen", "Lambach OÖ", "Lambach OÖ Markt", "Neukirchen b.Lambach", "Breitenschützing", "Schwanenstadt", "Attnang-Puchheim", "Vöcklabruck", "Timelkam", "Neukirchen-Gampern", "Redl-Zipf", "Vöcklamarkt", "Frankenmarkt", "Pöndorf", "Oberhofen-Zell am Moos", "Straßwalchen", "Neumarkt", "Köstendorf Weng S-Bahn", "Wallersee S-Bahn", "Seekirchen", "Seekirchen Stadt S-Bahn", "Eugendorf S-Bahn", "Hallwang-Elixhausen S-Bahn", "Salzburg Kasern S-Bahn", "Salzburg Hbf"]
-cats = { S = 612, REX = 294, R = 155, CJX = 111, RJX = 76, IC = 61, RJ = 38, EC = 31, NJ = 16, EN = 9, D = 8, ICE = 8 }
+names = ["Wien Hbf", "Wien Matzleinsdorfer Platz", "Wien Meidling", "Tullnerfeld", "St. Pölten Hbf", "Prinzersdorf", "Markersdorf an der Pielach Bf.", "Groß Sierning", "Loosdorf/Melk", "Melk", "Pöchlarn", "Krummnußbaum", "Säusenstein", "Ybbs/Donau", "Neumarkt/Ybbs-Karlsbach Bf.", "Blindenmarkt", "Amstetten", "Mauer-Öhling", "Aschbach", "Krenstetten-Biberbach", "St. Peter-Seitenstetten Bhf.", "St. Johann-Weistrach", "Stadt Haag", "St. Valentin", "Ennsdorf", "Enns", "Asten-Fisching", "Linz/Donau Pichling", "Linz/Donau Ebelsberg", "Linz Hbf", "Leonding", "Pasching b.Linz", "Hörsching", "Oftering", "Marchtrenk", "Wels Hbf", "Gunskirchen", "Lambach OÖ", "Lambach OÖ Markt", "Neukirchen b.Lambach", "Breitenschützing", "Schwanenstadt", "Attnang-Puchheim", "Vöcklabruck", "Timelkam", "Neukirchen-Gampern", "Redl-Zipf", "Vöcklamarkt", "Frankenmarkt", "Pöndorf", "Oberhofen-Zell am Moos", "Straßwalchen", "Neumarkt", "Wallersee S-Bahn", "Köstendorf Weng S-Bahn", "Seekirchen", "Seekirchen Stadt S-Bahn", "Eugendorf S-Bahn", "Hallwang-Elixhausen S-Bahn", "Salzburg Kasern S-Bahn", "Salzburg Hbf"]
+cats = { S = 487, REX = 345, WB = 240, R = 173, CJX = 120, RJX = 114, IC = 84, RJ = 39, ICE = 31, EC = 30, NJ = 17, EN = 17, D = 8 }
 lines = [
   { id = "101-02", ref = "101 02", name = "Westbahn", stations = 54 },
   { id = "130-01", ref = "130 01", name = "Neue Westbahn", stations = 21 },
@@ -1147,13 +1151,13 @@ name = "Südbahn Wien – Semmering – Graz"
 oebb = "510/500/501"
 from = "Wien Hbf"
 to = "Graz Hbf"
-km = 210.4
+km = 125.9
 stations = 55
-trains = 1218
+trains = 1289
 file = "suedbahn.toml"
 major = ["Wien Hbf", "Wien Meidling", "Baden", "Wiener Neustadt Hbf", "Gloggnitz", "Semmering", "Mürzzuschlag", "Bruck/Mur", "Graz Hbf"]
 names = ["Wien Hbf", "Wien Matzleinsdorfer Platz", "Wien Meidling", "Wien Hetzendorf", "Wien Atzgersdorf", "Wien Liesing", "Perchtoldsdorf", "Brunn-Maria Enzersdorf", "Mödling", "Guntramsdorf Thallern", "Gumpoldskirchen", "Pfaffstätten", "Baden", "Bad Vöslau", "Kottingbrunn", "Leobersdorf", "Sollenau", "Felixdorf", "Theresienfeld", "Wiener Neustadt Nord", "Wiener Neustadt Hbf", "St. Egyden/Stfd", "Neunkirchen", "Ternitz", "Pottschach", "Gloggnitz", "Schlöglmühl", "Payerbach-Reichenau", "Küb", "Eichberg am Semmering", "Klamm-Schottwien", "Breitenstein", "Wolfsbergkogel", "Semmering", "Steinhaus", "Spital am Semmering", "Mürzzuschlag", "Langenwang", "Krieglach", "Mitterdorf-Veitsch", "Wartberg", "Kindberg", "Allerheiligen-Mürzhofen", "St.Marein-St.Lorenzen", "Kapfenberg Fachhochschule", "Kapfenberg", "Bruck/Mur", "Pernegg", "Mixnitz-Bärenschützklamm", "Frohnleiten", "Peggau-Deutschfeistritz", "Stübing", "Gratwein-Gratkorn", "Judendorf-Straßengel", "Graz Hbf"]
-cats = { S = 591, REX = 183, RJX = 76, CJX = 74, R = 73, IC = 57, IR = 54, RJ = 36, EC = 34, NJ = 16, ICE = 8, D = 8, EN = 8 }
+cats = { S = 504, REX = 280, CJX = 79, RJX = 79, R = 66, RJ = 62, IC = 53, IR = 51, EC = 41, ICE = 20, NJ = 17, WB = 16, EN = 13, D = 8 }
 lines = [
   { id = "105-01", ref = "105 01", name = "Südbahn", stations = 55 },
   { id = "116-01", ref = "116 01", name = "Laaer Ostbahn", stations = 3 },
@@ -1167,16 +1171,18 @@ name = "Koralmbahn Graz – Klagenfurt – Villach"
 oebb = "501"
 from = "Graz Hbf"
 to = "Villach Hbf"
-km = 164.5
-stations = 18
-trains = 189
+km = 142.7
+stations = 42
+trains = 833
 file = "koralm.toml"
 major = ["Graz Hbf", "Weststeiermark", "St.Paul im Lavanttal", "Kühnsdorf-Klopeiner See", "Klagenfurt Hbf", "Villach Hbf"]
-names = ["Graz Hbf", "Weststeiermark", "St.Paul im Lavanttal", "Kühnsdorf-Klopeiner See", "Grafenstein", "Klagenfurt Ebenthal", "Klagenfurt Hbf", "Klagenfurt Lend", "Klagenfurt West", "Krumpendorf/Wörthersee", "Pritschitz", "Pörtschach/Wörthersee", "Töschling", "Velden/Wörthersee", "Lind-Rosegg", "Föderlach", "Villach Seebach", "Villach Hbf"]
-cats = { S = 87, RJ = 35, REX = 27, RJX = 22, ICE = 9, IC = 4, NJ = 4, EC = 1 }
+names = ["Graz Hbf", "Graz Don Bosco", "Graz Puntigam", "Feldkirchen-Seiersberg", "Flughafen Graz-Feldkirchen", "Weststeiermark", "St.Paul im Lavanttal", "Kühnsdorf-Klopeiner See", "Grafenstein", "Klagenfurt Ebenthal", "Klagenfurt Hbf", "Klagenfurt Ostbahnhof", "Klagenfurt Lend", "Klagenfurt Annabichl", "Klagenfurt West", "Maria Saal", "Krumpendorf/Wörthersee", "Glandorf", "Liebenfels", "St.Veit/Glan Westbahnhof", "St.Veit/Glan", "Tauchendorf-Haidensee", "Pritschitz", "Glanegg in Ktn", "Mautbrücken", "Pörtschach/Wörthersee", "St.Martin-Sittich Bahnhst (Bundesstraße)", "Töschling", "Feldkirchen in Ktn", "Tiffen", "Velden/Wörthersee", "Steindorf am Ossiacher See", "Lind-Rosegg", "Ossiach-Bodensdorf", "St.Urban am Ossiacher See", "Föderlach", "Sattendorf", "Annenheim", "Villach St.Ruprecht", "Villach Landskron", "Villach Seebach", "Villach Hbf"]
+cats = { S = 545, RJ = 86, IR = 72, REX = 49, RJX = 35, IC = 20, WB = 18, EN = 4, EC = 2, NJ = 2 }
 lines = [
-  { id = "413-01", ref = "413 01", name = "ÖBB Bruck an der Mur – Leoben", stations = 12 },
-  { id = "401-01", ref = "401 01", name = "Koralmbahn", stations = 7 },
+  { id = "413-01", ref = "413 01", name = "ÖBB Bruck an der Mur – Leoben", stations = 17 },
+  { id = "408-01", ref = "408 01", name = "Rudolfsbahn", stations = 16 },
+  { id = "401-01", ref = "401 01", name = "Koralmbahn", stations = 11 },
+  { id = "105-01", ref = "105 01", name = "Südbahn", stations = 5 },
 ]
 
 [[corridors]]
@@ -1184,15 +1190,15 @@ id = "rheintal"
 name = "Rheintal Bludenz – Feldkirch – Bregenz"
 from = "Bludenz"
 to = "Bregenz"
-km = 56.8
-stations = 23
-trains = 295
+km = 34.1
+stations = 22
+trains = 534
 file = "rheintal.toml"
 major = ["Bludenz", "Feldkirch", "Dornbirn", "Bregenz"]
-names = ["Bludenz", "Nüziders", "Ludesch", "Nenzing", "Schlins", "Frastanz", "Feldkirch", "Feldkirch Amberg", "Rankweil", "Sulz-Röthis", "Klaus", "Götzis", "Altach", "Hohenems", "Dornbirn Hatlerdorf", "Dornbirn Schoren", "Dornbirn", "Dornbirn Haselstauden", "Schwarzach", "Wolfurt", "Lauterach", "Bregenz Riedenburg", "Bregenz"]
-cats = { S = 153, REX = 55, RJX = 28, R = 27, EC = 19, NJ = 6, EN = 4, RJ = 3 }
+names = ["Bludenz", "Nüziders", "Ludesch", "Nenzing", "Schlins", "Frastanz", "Feldkirch", "Feldkirch Amberg", "Rankweil", "Klaus", "Sulz-Röthis", "Götzis", "Altach", "Hohenems", "Dornbirn Hatlerdorf", "Dornbirn Schoren", "Dornbirn", "Dornbirn Haselstauden", "Schwarzach", "Lauterach", "Bregenz Riedenburg", "Bregenz"]
+cats = { S = 321, REX = 99, R = 46, RJX = 17, WB = 10, RJ = 8, IC = 8, D = 8, NJ = 8, ICE = 5, EN = 4 }
 lines = [
-  { id = "101-05", ref = "101 05", name = "Arlbergbahn", stations = 23 },
+  { id = "101-05", ref = "101 05", name = "Arlbergbahn", stations = 22 },
 ]
 
 [[corridors]]
@@ -1201,13 +1207,13 @@ name = "Giselabahn Salzburg – Zell am See – Wörgl"
 oebb = "200/201"
 from = "Salzburg Hbf"
 to = "Wörgl Hbf"
-km = 191.2
+km = 143.6
 stations = 49
-trains = 257
+trains = 363
 file = "gisela.toml"
 major = ["Salzburg Hbf", "Bischofshofen", "Schwarzach-St. Veit", "Zell am See", "Saalfelden", "Kitzbühel", "Wörgl Hbf"]
 names = ["Salzburg Hbf", "Salzburg Sam S-Bahn", "Salzburg Gnigl S-Bahn", "Salzburg Parsch S-Bahn", "Salzburg Aigen S-Bahn", "Salzburg-Süd S-Bahn", "Elsbethen S-Bahn", "Puch Urstein (FH)", "Puch S-Bahn", "Oberalm S-Bahn", "Hallein", "Hallein Burgfried S-Bahn", "Bad Vigaun S-Bahn", "Kuchl Garnei S-Bahn", "Kuchl S-Bahn", "Golling-Abtenau", "Tenneck", "Werfen", "Pfarrwerfen", "Bischofshofen", "Mitterberghütten", "St.Johann", "Schwarzach-St. Veit", "Lend", "Taxenbach-Rauris", "Gries", "Bruck-Fusch", "Zell am See", "Maishofen-Saalbach", "Saalfelden", "Leogang-Steinberge", "Leogang", "Hochfilzen", "Pfaffenschwendt", "Fieberbrunn", "St. Johann i. T. Grieswirt", "St. Johann i. T.", "Oberndorf i. T.", "Kitzbühel", "Kitzbühel Hahnenkamm", "Kitzbühel Schwarzsee", "Kirchberg i. T.", "Brixen i. Th.", "Westendorf", "Windau", "Hopfgarten i. Br. Berglift", "Hopfgarten i. Br.", "Wörgl Süd-Bruckhäusl", "Wörgl Hbf"]
-cats = { S = 119, R = 38, IR = 31, REX = 17, IC = 16, RJ = 8, NJ = 8, EC = 6, ICE = 6, D = 4, EN = 4 }
+cats = { S = 116, R = 72, IR = 43, RJX = 41, REX = 22, IC = 19, EC = 19, EN = 13, WB = 9, NJ = 6, D = 3 }
 lines = [
   { id = "101-03", ref = "101 03", name = "Salzburg-Tiroler-Bahn", stations = 49 },
 ]
@@ -1218,15 +1224,15 @@ name = "S-Bahn-Stammstrecke Wien Floridsdorf – Meidling"
 oebb = "900"
 from = "Wien Floridsdorf"
 to = "Wien Meidling"
-km = 13.3
+km = 8
 stations = 10
-trains = 1157
+trains = 1212
 file = "stammstrecke.toml"
-major = ["Wien Floridsdorf", "Wien Praterstern", "Wien Mitte-Landstraße", "Wien Rennweg", "Wien Quartier Belvedere", "Wien Hbf", "Wien Meidling"]
-names = ["Wien Floridsdorf", "Wien Handelskai", "Wien Traisengasse", "Wien Praterstern", "Wien Mitte-Landstraße", "Wien Rennweg", "Wien Quartier Belvedere", "Wien Hbf", "Wien Matzleinsdorfer Platz", "Wien Meidling"]
-cats = { S = 545, REX = 237, RJX = 76, CAT = 72, IC = 57, CJX = 52, RJ = 36, EC = 31, NJ = 15, R = 12, ICE = 8, D = 8, EN = 8 }
+major = ["Wien Floridsdorf", "Wien Praterstern", "Wien Mitte-Landstraße", "Wien Rennweg", "Pat:49:1346", "Wien Hbf", "Wien Meidling"]
+names = ["Wien Floridsdorf", "Wien Handelskai", "Wien Traisengasse", "Wien Praterstern", "Wien Mitte-Landstraße", "Wien Rennweg", "Pat:49:1346", "Wien Hbf", "Wien Matzleinsdorfer Platz", "Wien Meidling"]
+cats = { S = 625, REX = 273, RJX = 73, CJX = 60, IC = 46, RJ = 38, EC = 29, ICE = 20, NJ = 13, WB = 10, R = 9, D = 8, EN = 8 }
 lines = [
-  { id = "122-01", ref = "122 01", name = "Verbindungsbahn", stations = 7 },
+  { id = "122-01", ref = "122 01", name = "Verbindungsbahn", stations = 6 },
   { id = "114-01", ref = "114 01", name = "Nordbahn", stations = 4 },
   { id = "105-01", ref = "105 01", name = "Südbahn", stations = 3 },
   { id = "116-01", ref = "116 01", name = "Laaer Ostbahn", stations = 3 },
