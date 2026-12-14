@@ -113,6 +113,21 @@ When it is online: set the feed URL in `packages/gtfs/countries.toml`, rebuild (
   - §3(a)(4): obligations pass on to recipients of derived data, so the data files need a note that this licence applies.
   - §2(a)(5): no ticket sales. §6(b)(1): rights come back if a breach is cured within 30 days after the licensor learns of it (the English text says the licensee). §8: Austrian law, court at the licensor's seat (Vienna).
 - **Assessment:** usable if zugx hides expired data automatically (every view and the routing, not a manual cleanup) and refreshes regularly. Open: whether a superseded upload counts as expired, whether old derived files in git history are fine, and whether §7(d) applies to non-commercial use. Asked in writing: docs/licence-requests/at-mvo.md (draft, not sent yet). Nothing built on it until the answer.
+- **Other MVO datasets (ids 21–95, 2026-12-14, `/api/public/v1/data-sets/<id>`):** all under the same licence: OJP Übergabepunkte (21), Haltestellen CSV/JSON (46, 47), Liniennetz CSV/JSON/SHAPE (49–51), per-Verbund timetables as GTFS (52–58), NeTEx (59–65), DINO (81–95) and Flex/DRT GTFS (73–80), Linz AG (68, 69, 74), Steiermark in nine parts (72), rail "aktuell" GTFS/NeTEx (66, 67) and rail "Stichtagsdaten Fahrplanwechsel" GTFS/NeTEx (70, 71; also CAT, NÖVOG and further railways). None has train formations.
+
+**Austria: train formations (Zugbildung / Wagenreihung), checked 2026-12-14.** The MVO rail NeTEx (`20261212-0057_netex_evu_2027.zip`, 315 files) has no formations: no wagon order, coach numbers, rolling stock, through coaches or splitting/joining. `VehicleType` is only the category (RJ, REX, SB, NJ, …; accessibility flags all `false`, one `Length` 66.87), and all 916 `StaySeated` are `false` (interchanges, not through services). Usable instead, as `Notice`s per journey or stop:
+
+- type 1 "Allgemeiner Hinweis": equipment (Bordrestaurant, Schlaf-/Liegewagen, Mini Cabins, Panoramawagen, Autotransportwagen, "nur 2.Kl.", Business-/Kleinkind-/Ruhe-/Familienzone, Rollstuhlstellplatz, WLAN, Niederflurfahrzeug) and booking notes;
+- type 2: train names (Transalpin, Chopin, Vindobona, …);
+- type 3 "Gleis-Angabe": track and platform sector per stop ("5A-B", "4D-G"), i.e. where and roughly how long the train stops, not the coach order;
+- type 5: bicycles.
+
+Sources of real formations (not verified unless stated):
+
+- **opentransportdata.swiss "Train Formation Service"**: planned and actual formation per train and stop (coach order, sectors, classes, equipment), free API key, opentransportdata.swiss terms. Swiss railways; whether ÖBB trains on Swiss sections are included is open. The only realistic open candidate.
+- **ÖBB app / Scotty / live.oebb.at**: show the Wagenreihung, but through internal, undocumented interfaces without a licence; usable only with ÖBB's written permission.
+- **DB** (bahn.de internally, DB API Marketplace "Wagenreihung"): DB trains, partly ÖBB trains in Germany; current offer and licence unknown.
+- **vagonweb.cz**: community formations for all of Europe; no open licence, not usable.
 
 **Switzerland: licence check (2026-12-06)**, from the publisher (opentransportdata.swiss, run by the business office SKI for the Federal Office of Transport; contact opendata@sbb.ch):
 
