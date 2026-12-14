@@ -65,6 +65,15 @@ function runDays(service: string, n = 4): Temporal.PlainDate[] {
   return out;
 }
 
+/** the service runs on some day from tomorrow on (no 60-day limit; ignores removed days) */
+function stillRuns(service: string): boolean {
+  const k = start.toString().replaceAll("-", "");
+  const c = cal.get(service);
+  if (c && c.end_date! >= k && WD.some((w) => c[w] === "1")) return true;
+  for (const [d, e] of exc.get(service) ?? []) if (e === "1" && d >= k) return true;
+  return false;
+}
+
 type Board = [hhmm: string, cat: string, nr: string, direction: string][];
 const cacheFile = `.cache/${country.id}-hafas-numbers.json`;
 const cache: { stations: Record<string, string | null>; boards: Record<string, Board> } =
@@ -190,9 +199,28 @@ save();
 // sometimes the route's, shared by several trains (Lithuania: route "971" = trains 943, 947, …).
 // Only trips still running (an earlier timetable period's would duplicate today's trains)
 const taken = new Set([...names.values()].map((x) => x.split(" ")[1]));
+// the same train in another calendar period (Croatia: one calendar per week, HAFAS only knows the
+// next weeks): same route, first stop and minute, last stop → the matched trip's name
+const runKey = (t: Record<string, string>) => {
+  const e = ends.get(t.trip_id!);
+  return e && `${t.route_id}|${e.first[1]}|${e.first[2]}|${e.last[1]}`;
+};
+const byRun = new Map<string, string>();
+for (const t of trips) {
+  const k = runKey(t);
+  const name = names.get(t.trip_id!);
+  if (k && name) byRun.set(k, name);
+}
+let copied = 0;
 for (const t of trips) {
   if (names.has(t.trip_id!)) continue;
-  if (!runDays(t.service_id!, 1).length) {
+  const same = byRun.get(runKey(t) ?? "");
+  if (same && stillRuns(t.service_id!)) {
+    names.set(t.trip_id!, same);
+    copied++;
+    continue;
+  }
+  if (!stillRuns(t.service_id!)) {
     dropped++;
     continue;
   }
@@ -214,5 +242,5 @@ for (const t of trips) {
 }
 writeFileSync(join(dir, "trips.txt"), `${lines.join("\n")}\n`);
 console.log(
-  `hafas-numbers: ${trips.length} trips — ${matched} from HAFAS, ${fell} with the GTFS number, ${dropped} left out → ${join(dir, "trips.txt")}`,
+  `hafas-numbers: ${trips.length} trips — ${matched} from HAFAS, ${copied} as the same train in another period, ${fell} with the GTFS number, ${dropped} left out → ${join(dir, "trips.txt")}`,
 );
