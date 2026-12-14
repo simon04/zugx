@@ -3,12 +3,12 @@
 // a Trip without realtime data, so the train page can show them like any other.
 import type { Line, ProductId, Trip } from "@zugx/hafas";
 import { runsBucket, runsOn, type RunsFile } from "@zugx/trains";
-import { COUNTRIES, loadPerCountry } from "./country.ts";
+import { COUNTRIES, loadPerCountry, usableFiles } from "./country.ts";
 import { LONG_DISTANCE, NIGHT, REGIONAL, SUBURBAN } from "./products.ts";
 import { loadStations, stationById } from "./stations.ts";
 
-const files = import.meta.glob<{ default: RunsFile }>(
-  "../../../../packages/trains/data/**/runs-*/*.toml",
+const files = usableFiles(
+  import.meta.glob<{ default: RunsFile }>("../../../../packages/trains/data/**/runs-*/*.toml"),
 );
 
 function productOf(cat: string): ProductId {

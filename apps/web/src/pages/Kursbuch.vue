@@ -11,19 +11,23 @@ import BfBook from "../components/BfBook.vue";
 import { useI18n } from "../i18n/index.ts";
 import { daysBetween, viennaDate } from "../lib/format.ts";
 import { usePageTitle } from "../lib/title.ts";
-import { country, ofCountry } from "../lib/country.ts";
+import { country, ofCountry, usableFiles } from "../lib/country.ts";
 import { compareSheetNumbers, sheetGroup, sheetNumber } from "../lib/sheets.ts";
 
 const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
-const ALL = import.meta.glob<{ default: Corridor | CorridorFile }>(
-  "../../../../packages/netz/data/**/corridors/*.toml",
+const ALL = usableFiles(
+  import.meta.glob<{ default: Corridor | CorridorFile }>(
+    "../../../../packages/netz/data/**/corridors/*.toml",
+  ),
 );
 /** the selected country's sheets (navbar) */
 const files = computed(() => ofCountry(ALL, country.value));
-const INDEXES = import.meta.glob<{ default: CorridorIndex }>(
-  "../../../../packages/netz/data/**/corridors/index.toml",
+const INDEXES = usableFiles(
+  import.meta.glob<{ default: CorridorIndex }>(
+    "../../../../packages/netz/data/**/corridors/index.toml",
+  ),
 );
 const indexFile = computed(() => Object.values(ofCountry(INDEXES, country.value))[0]);
 

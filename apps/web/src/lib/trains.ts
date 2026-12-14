@@ -2,13 +2,13 @@
 // night) loaded first, full file (incl. regional + S-Bahn) on demand.
 import { categoryRank } from "@zugx/gtfs/categories";
 import { isLongDistance, type TrainEntry, type TrainIndex } from "@zugx/trains";
-import { country, ofCountry } from "./country.ts";
+import { country, ofCountry, usableFiles } from "./country.ts";
 import { NIGHT, REGIONAL, SUBURBAN } from "./products.ts";
 
 export type { TrainEntry, TrainIndex } from "@zugx/trains";
 
-const files = import.meta.glob<{ default: TrainIndex }>(
-  "../../../../packages/trains/data/**/trains-*.toml",
+const files = usableFiles(
+  import.meta.glob<{ default: TrainIndex }>("../../../../packages/trains/data/**/trains-*.toml"),
 );
 
 /** the years of a country's train index, newest first */

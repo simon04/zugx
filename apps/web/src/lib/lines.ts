@@ -3,10 +3,12 @@
 // first use; the newest file of every country, each on its own: a train number may exist in several
 // countries — the selected country's line wins; a country whose file fails is left out).
 import { shallowRef } from "vue";
-import { loadPerCountry } from "./country.ts";
+import { loadPerCountry, usableFiles } from "./country.ts";
 
-const files = import.meta.glob<{ default: Record<string, string> }>(
-  "../../../../packages/trains/data/**/lines-*.toml",
+const files = usableFiles(
+  import.meta.glob<{ default: Record<string, string> }>(
+    "../../../../packages/trains/data/**/lines-*.toml",
+  ),
 );
 /** per country, the selected one first */
 const maps = shallowRef<[country: string, lines: Record<string, string>][]>();

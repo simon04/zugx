@@ -11,6 +11,7 @@ import { trainSlug } from "../lib/url.ts";
 import { tableRuns, type TableRun, type TableStation } from "../lib/bf-table.ts";
 import { trainKey, type LiveRun } from "../lib/bf-live.ts";
 import { lineFor } from "../lib/lines.ts";
+import { usableFiles } from "../lib/country.ts";
 
 const props = defineProps<{
   stations: TableStation[];
@@ -35,9 +36,9 @@ const props = defineProps<{
 }>();
 /** stations with a departure plan (timetable, not live): the station name links to it */
 const POSTERS = new Set(
-  Object.keys(import.meta.glob("../../../../packages/trains/data/**/departures/*.toml")).map(
-    (p) => /([^/]+)\.toml$/.exec(p)?.[1],
-  ),
+  Object.keys(
+    usableFiles(import.meta.glob("../../../../packages/trains/data/**/departures/*.toml")),
+  ).map((p) => /([^/]+)\.toml$/.exec(p)?.[1]),
 );
 const stationLink = (k: number) => {
   const h = props.stations[k]?.hafasId;

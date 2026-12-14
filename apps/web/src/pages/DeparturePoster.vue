@@ -12,7 +12,7 @@ import { trainSlug } from "../lib/url.ts";
 import { useKeys } from "../lib/keys.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { loadStations, stationById } from "../lib/stations.ts";
-import { countryOfPath, countryOfStation } from "../lib/country.ts";
+import { countryOfPath, countryOfStation, usableFiles } from "../lib/country.ts";
 
 /** [minutes after midnight of the service day, category, number, destination id, following stop ids, days index, platform] */
 type Row = [number, string, string, string, string[], number, string];
@@ -27,8 +27,10 @@ interface Departures {
   names: Record<string, string>;
 }
 
-const files = import.meta.glob<{ default: Departures }>(
-  "../../../../packages/trains/data/**/departures/*.toml",
+const files = usableFiles(
+  import.meta.glob<{ default: Departures }>(
+    "../../../../packages/trains/data/**/departures/*.toml",
+  ),
 );
 const { t, locale } = useI18n();
 const route = useRoute();

@@ -58,7 +58,7 @@ import { categoryBadgeColor, categoryColor } from "../lib/products.ts";
 import { slugToTrain, trainSlug } from "../lib/url.ts";
 import { lineFor } from "../lib/lines.ts";
 import { liveMode } from "../lib/live.ts";
-import { country, countryOfPath, loadPerCountry } from "../lib/country.ts";
+import { country, countryOfPath, loadPerCountry, usableFiles } from "../lib/country.ts";
 import { useKeys } from "../lib/keys.ts";
 import { usePageTitle } from "../lib/title.ts";
 import type { TipContent } from "../lib/tip.ts";
@@ -96,12 +96,16 @@ type CorridorRef = Pick<CorridorIndexEntry, "id" | "name" | "oebb" | "lines"> &
 
 // the sheets of all countries (packages/netz/data/corridors, data/<country>/corridors; ids are
 // unique: "101", "si-10"), one index per country
-const files = import.meta.glob<{ default: Corridor | CorridorFile }>(
-  "../../../../packages/netz/data/**/corridors/*.toml",
+const files = usableFiles(
+  import.meta.glob<{ default: Corridor | CorridorFile }>(
+    "../../../../packages/netz/data/**/corridors/*.toml",
+  ),
 );
 const indexFiles = Object.entries(
-  import.meta.glob<{ default: CorridorIndex }>(
-    "../../../../packages/netz/data/**/corridors/index.toml",
+  usableFiles(
+    import.meta.glob<{ default: CorridorIndex }>(
+      "../../../../packages/netz/data/**/corridors/index.toml",
+    ),
   ),
 );
 

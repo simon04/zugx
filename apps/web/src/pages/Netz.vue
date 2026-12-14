@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Read-only Netzgrafik: nodes (Knoten) + line sections with departure/arrival minutes at both ends.
-import { country } from "../lib/country.ts";
+import { country, usableFiles } from "../lib/country.ts";
 import type { NetzModel, NetzNode, RegionIndex, Trainrun, TrainrunSection } from "@zugx/netz";
 import { computed, onMounted, ref, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -10,10 +10,12 @@ import regionIndex from "../../../../packages/netz/data/regions/index.toml";
 
 // one model per day type: netz.toml (Mon–Fri), netz-saturday.toml, netz-sunday.toml; Austria's in
 // data/, each federal state's in data/regions/<code>/
-const files = import.meta.glob<{ default: NetzModel }>([
-  "../../../../packages/netz/data/netz*.toml",
-  "../../../../packages/netz/data/regions/*/netz*.toml",
-]);
+const files = usableFiles(
+  import.meta.glob<{ default: NetzModel }>([
+    "../../../../packages/netz/data/netz*.toml",
+    "../../../../packages/netz/data/regions/*/netz*.toml",
+  ]),
+);
 const ngeUrls = import.meta.glob<string>(
   [
     "../../../../packages/netz/data/nge*.json",

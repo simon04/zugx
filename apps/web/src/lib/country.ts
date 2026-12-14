@@ -14,6 +14,8 @@ export interface CountryInfo {
   timezone: string;
   /** licence of its timetable data (attribution) */
   licence: { name: string; url: string; source: string; page: string };
+  /** last day its timetable data may be shown (licence limit; ISO date), see {@link usable} */
+  dataUntil?: string;
 }
 
 /** a usable country entry: everything the selector, copyright page and data lookups read */
@@ -34,7 +36,16 @@ export const COUNTRIES: CountryInfo[] = Object.entries(
   countriesToml as Record<string, Partial<Omit<CountryInfo, "id">>>,
 ).flatMap(([id, c]) => {
   if (completeCountry(c))
-    return [{ id, name: c.name!, uic: c.uic!, timezone: c.timezone!, licence: c.licence! }];
+    return [
+      {
+        id,
+        name: c.name!,
+        uic: c.uic!,
+        timezone: c.timezone!,
+        licence: c.licence!,
+        ...(c.dataUntil ? { dataUntil: c.dataUntil } : {}),
+      },
+    ];
   console.warn(`zugx: country "${id}" in countries.toml is incomplete, left out`);
   return [];
 });
@@ -63,6 +74,27 @@ export function countryOfPath(path: string): string {
 /** the country of a HAFAS station id (UIC prefix), undefined for stations abroad */
 export const countryOfStation = (hafasId: string): string | undefined =>
   COUNTRIES.find((c) => hafasId.startsWith(c.uic))?.id;
+
+/**
+ * whether a country's timetable data may still be shown: false after its `dataUntil` (Austria:
+ * MVO licenses its data for the timetable year only and forbids it in public information systems
+ * afterwards), checked against the day in the country's time zone
+ */
+export function usable(c: string, today?: string): boolean {
+  const info = COUNTRIES.find((x) => x.id === c);
+  if (!info?.dataUntil) return true;
+  const day = today ?? Temporal.Now.plainDateISO(info.timezone).toString();
+  return day <= info.dataUntil;
+}
+
+/**
+ * an import.meta.glob result without the files of countries whose timetable data has expired
+ * ({@link usable}): the time switch for the timetable views (train index, departure plans,
+ * Bildfahrplan, Netzgrafik, lines, traffic density)
+ */
+export function usableFiles<T>(files: Record<string, T>, today?: string): Record<string, T> {
+  return Object.fromEntries(Object.entries(files).filter(([p]) => usable(countryOfPath(p), today)));
+}
 
 /** the entries of an import.meta.glob result that belong to a country */
 export function ofCountry<T>(files: Record<string, T>, c: string): Record<string, T> {

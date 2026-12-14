@@ -1,7 +1,7 @@
 // VzG data files of all countries (packages/vzg/data, data/<country>; from OSM, ODbL) and the
 // traffic density of the netz build: the index, network, geometry and boundaries per country,
 // the line files by their id (unique across the countries: "101-01", "10").
-import { countryOfPath, ofCountry } from "./country.ts";
+import { countryOfPath, ofCountry, usableFiles } from "./country.ts";
 
 const FILES = import.meta.glob<{ default: unknown }>([
   "../../../../packages/vzg/data/**/*.toml",
@@ -11,8 +11,8 @@ const FILES = import.meta.glob<{ default: unknown }>([
 const ELEVATION = import.meta.glob<{ default: unknown }>(
   "../../../../packages/vzg/data/**/elevation/*.toml",
 );
-const DENSITY = import.meta.glob<{ default: unknown }>(
-  "../../../../packages/netz/data/**/density.toml",
+const DENSITY = usableFiles(
+  import.meta.glob<{ default: unknown }>("../../../../packages/netz/data/**/density.toml"),
 );
 
 const fileOf = (files: Record<string, () => Promise<{ default: unknown }>>, name: string) =>
