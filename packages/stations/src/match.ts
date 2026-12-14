@@ -180,10 +180,13 @@ export interface Scored {
 }
 
 /** rail product classes without 2 (night), which some HAFAS bus stops carry */
-const RAIL_DAY = RAIL_PRODUCTS & ~2;
+export const RAIL_DAY = RAIL_PRODUCTS & ~2;
 
-export const servesRail = (l: Location) =>
-  l.type === "station" && ((l.products ?? 0) & RAIL_DAY) !== 0;
+/** HAFAS tram and subway: light railways (Badner Bahn, Stubaitalbahn) stop at tram stops there */
+export const LIGHT_RAIL = 256 | 512;
+
+export const servesRail = (l: Location, products = RAIL_DAY) =>
+  l.type === "station" && ((l.products ?? 0) & products) !== 0;
 
 /** UIC-style station id (country code + 5 digits); HAFAS also has local transit meta stops like 1290401. */
 export const isUicId = (id: string) => /^[2578]\d{6}$/.test(id);
@@ -206,6 +209,8 @@ export function distanceMetres(aLat: number, aLon: number, bLat: number, bLon: n
 export function scoreCandidates(
   gtfs: { id: string; name: string; lat: number; lon: number },
   cands: Location[],
+  /** HAFAS product classes a candidate must serve (one of) */
+  products = RAIL_DAY,
 ): Scored[] {
   const uic = UIC_COUNTRY[dhidCountry(gtfs.id)];
   const seen = new Set<string>();
@@ -220,11 +225,14 @@ export function scoreCandidates(
     // HAFAS product classes are sometimes incomplete (e.g. Wien Quartier Belvedere: tram + bus only),
     // so a station of the expected country with (nearly) the same name is fine, too
     const sameName = sim >= 0.9 && !!uic && loc.id.startsWith(uic) && loc.type === "station";
-    if (!servesRail(loc) && !sameName) continue;
+    if (!servesRail(loc, products) && !sameName) continue;
     seen.add(loc.id);
     let score = dist + (1 - sim) * 400 - popcount((loc.products ?? 0) & RAIL_PRODUCTS) * 25;
-    // prefer UIC ids; some (new) S-Bahn stations only exist as local transit stops (e.g. 1232406)
-    if (!isUicId(loc.id)) score += 2000;
+    // prefer UIC ids; some (new) S-Bahn stations only exist as local transit stops (e.g. 1232406).
+    // Not for light railways: their stops are local transit stops, a UIC id is the main-line
+    // station nearby (Innsbruck Hbf for the Stubaitalbahn's Triumphpforte)
+    if (products & LIGHT_RAIL) score += 0;
+    else if (!isUicId(loc.id)) score += 2000;
     else if (uic && loc.id.startsWith(uic)) score += 0;
     else if (/^[578]/.test(loc.id)) score += 150;
     else score += 1000;

@@ -28,6 +28,8 @@ import {
   dhidCountry,
   normalizeName,
   scoreCandidates,
+  LIGHT_RAIL,
+  RAIL_DAY,
   type Scored,
 } from "./match.ts";
 
@@ -139,21 +141,28 @@ export function railGroups(db: Db): Map<string, GroupStats> {
 const round6 = (x: number) => Math.round(x * 1e6) / 1e6;
 
 /** Find the HAFAS station for a GTFS station group. */
+/** light railways (MVO lists them as trams): their stations are tram or subway stops in HAFAS */
+const LIGHT_RAIL_CATEGORIES = new Set(["STB", "WLB"]);
+
 export async function lookup(
   client: ReturnType<typeof politeClient>["client"],
   s: GroupStats,
 ): Promise<Scored | undefined> {
-  const accept = (c: Scored | undefined) =>
-    c && ((c.dist <= 600 && (c.sim >= 0.3 || c.dist <= 150)) || (c.dist <= 2000 && c.sim >= 0.75))
-      ? c
-      : undefined;
+  const ok = (c: Scored) =>
+    (c.dist <= 600 && (c.sim >= 0.3 || c.dist <= 150)) || (c.dist <= 2000 && c.sim >= 0.75);
+  // the best-scored candidate that passes, not just the best-scored one: a UIC id far off with
+  // another name (Gmunden Klosterplatz (Tram)) outranks the stop itself (497087, 18 m)
+  const accept = (cs: Scored[]) => cs.find(ok);
   let near: Location[] = [];
   try {
     near = await client.nearby(s.lat, s.lon, 600, 30);
   } catch (e) {
     if (!isFinalHafasError(e)) throw e;
   }
-  const geo = accept(scoreCandidates(s, near)[0]);
+  const products = [...s.cats].every((c) => LIGHT_RAIL_CATEGORIES.has(c))
+    ? RAIL_DAY | LIGHT_RAIL
+    : RAIL_DAY;
+  const geo = accept(scoreCandidates(s, near, products));
   if (geo && geo.sim >= 0.5) return geo;
   // weak or no geo match: also try by name
   let byName: Location[] = [];
@@ -162,7 +171,7 @@ export async function lookup(
   } catch (e) {
     if (!isFinalHafasError(e)) throw e;
   }
-  return accept(scoreCandidates(s, [...near, ...byName])[0]) ?? geo;
+  return accept(scoreCandidates(s, [...near, ...byName], products)) ?? geo;
 }
 
 export async function updateMap(
