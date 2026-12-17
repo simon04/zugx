@@ -159,30 +159,36 @@ export function workingsFiles(
   encode: (days: Iterable<number>, n: number) => string,
   bucket: (nr: string) => string,
 ): Map<string, WorkingsFile> {
-  const files = new Map<string, WorkingsFile & { calIdx: Map<string, number> }>();
-  const add = (t: Trip, row: [1 | -1, string, string, number, number, string, 0 | 1]) => {
-    const b = bucket(t.nr);
-    let f = files.get(b);
-    if (!f) files.set(b, (f = { begin, calendars: [], trains: {}, calIdx: new Map() }));
-    let ci = f.calIdx.get(row[5]);
-    if (ci === undefined) f.calIdx.set(row[5], (ci = f.calendars.push(row[5]) - 1));
+  // one row per train, other train, station and times: the days of all trip pairs merged (a
+  // train has several trips over the year, one per period)
+  const rows = new Map<string, { b: string; key: string; row: WorkingRow; days: Set<number> }>();
+  const add = (t: Trip, kind: 1 | -1, other: Trip, w: Working) => {
     const key = `${t.cat} ${t.nr}`;
-    const r: WorkingRow = [row[0], row[1], row[2], row[3], row[4], ci, row[6]];
-    const list = (f.trains[key] ??= []);
-    if (!list.some((x) => JSON.stringify(x) === JSON.stringify(r))) list.push(r);
-  };
-  for (const w of links) {
     const st = stationName(last(w.from).st);
     const arr = Math.round(last(w.from).arr);
     const dep = Math.round(first(w.to).dep);
-    const days = encode(w.days, n);
-    const inf = w.inferred ? 1 : 0;
-    add(w.from, [1, `${w.to.cat} ${w.to.nr}`, st, arr, dep, days, inf]);
-    add(w.to, [-1, `${w.from.cat} ${w.from.nr}`, st, arr, dep, days, inf]);
+    const row: WorkingRow = [kind, `${other.cat} ${other.nr}`, st, arr, dep, 0, w.inferred ? 1 : 0];
+    const k = `${key}|${JSON.stringify(row)}`;
+    let e = rows.get(k);
+    if (!e) rows.set(k, (e = { b: bucket(t.nr), key, row, days: new Set() }));
+    for (const d of w.days) e.days.add(d);
+  };
+  for (const w of links) {
+    add(w.from, 1, w.to, w);
+    add(w.to, -1, w.from, w);
+  }
+  const files = new Map<string, WorkingsFile & { calIdx: Map<string, number> }>();
+  for (const { b, key, row, days } of rows.values()) {
+    let f = files.get(b);
+    if (!f) files.set(b, (f = { begin, calendars: [], trains: {}, calIdx: new Map() }));
+    const cal = encode(days, n);
+    let ci = f.calIdx.get(cal);
+    if (ci === undefined) f.calIdx.set(cal, (ci = f.calendars.push(cal) - 1));
+    (f.trains[key] ??= []).push([row[0], row[1], row[2], row[3], row[4], ci, row[6]]);
   }
   const out = new Map<string, WorkingsFile>();
   for (const [b, { calIdx: _, ...f }] of [...files].sort(([a], [c]) => a.localeCompare(c))) {
-    for (const rows of Object.values(f.trains)) rows.sort((x, y) => x[0] - y[0] || x[3] - y[3]);
+    for (const r of Object.values(f.trains)) r.sort((x, y) => x[0] - y[0] || x[3] - y[3]);
     out.set(b, {
       ...f,
       trains: Object.fromEntries(Object.entries(f.trains).sort(([x], [y]) => x.localeCompare(y))),

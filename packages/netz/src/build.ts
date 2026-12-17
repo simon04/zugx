@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { COUNTRIES, currentCountry, dataDir, osmRailPath, sourceLabel } from "@zugx/gtfs/country";
+import { timetableYear } from "@zugx/gtfs";
 import { readToml, toToml } from "@zugx/toml";
 import { linesThrough, signalLookup, speedLookup } from "@zugx/vzg/speed";
 import type { VzgLine } from "@zugx/vzg";
@@ -232,7 +233,9 @@ async function main() {
   };
   // per train: comes from / continues as (train page), workings-<year>/<nn>.toml
   {
-    const dir = join(out, `workings-${period.end.slice(0, 4)}`);
+    // the timetable year of the sheets' reference day
+    const y = Number(day.slice(0, 4));
+    const dir = join(out, `workings-${day >= timetableYear(y + 1).begin ? y + 1 : y}`);
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
     const n = Temporal.PlainDate.from(period.begin).until(period.end).days + 1;
