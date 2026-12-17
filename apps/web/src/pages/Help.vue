@@ -248,6 +248,12 @@ const { locale } = useI18n();
           Trassenbestellung.
         </li>
         <li>
+          <strong>Sperren</strong>: ein Abschnitt zwischen zwei Bahnhöfen, eine Zeit lang gesperrt
+          (alle Gleise oder ein Gleis, an diesem Tag oder täglich). Schraffiert im Diagramm; die
+          Liste zeigt die Züge, die hindurchfahren würden. Eine Totalsperre blockiert die
+          Trassensuche dort.
+        </li>
+        <li>
           <strong>Pünktlichkeit (Echtzeit)</strong>: wo Züge Zeit verlieren, je Abschnitt und Halt,
           aus den gemeldeten Echtzeiten. Gesammelt im eigenen Browser, solange Echtzeit läuft (7
           Tage).
@@ -686,6 +692,11 @@ const { locale } = useI18n();
           poišče naslednji odhod, katerega časi zasedenosti ne trčijo z nobenim vlakom: za vlakom
           iste smeri odpelje kasneje, na enotirni progi na postaji počaka na nasprotni vlak
           (križanje). Črtkano v diagramu; skica, ne naročilo trase.
+        </li>
+        <li>
+          <strong>Zapore</strong>: odsek med dvema postajama, nekaj časa zaprt (vsi tiri ali en tir,
+          ta dan ali vsak dan). Šrafirano v diagramu; seznam pokaže vlake, ki bi vozili skozi.
+          Popolna zapora tam blokira iskanje trase.
         </li>
         <li>
           <strong>Točnost (v živo)</strong>: kje vlaki izgubljajo čas, po odseku in postanku, iz
@@ -1138,6 +1149,11 @@ const { locale } = useI18n();
           contrario (cruce). Discontinuo en el gráfico; un esbozo, no una solicitud de surco.
         </li>
         <li>
+          <strong>Cortes de vía</strong>: un tramo entre dos estaciones cerrado durante un tiempo
+          (todas las vías o una, ese día o todos los días). Rayado en el diagrama; la lista muestra
+          los trenes que pasarían por él. Un corte total bloquea allí la búsqueda de surco.
+        </li>
+        <li>
           <strong>Puntualidad (en directo)</strong>: dónde pierden tiempo los trenes, por tramo y
           parada, a partir de las horas en tiempo real comunicadas. Se recoge en su navegador
           mientras está activo En directo (7 días).
@@ -1580,6 +1596,11 @@ const { locale } = useI18n();
           supplement. zugx finds the next departure whose blocking times conflict with no train:
           behind a train of its direction it departs later, on single track it waits at a station
           for the opposite train (crossing stop). Dashed in the chart; a sketch, not a path order.
+        </li>
+        <li>
+          <strong>Possessions</strong>: a stretch between two stations closed for a time (all tracks
+          or one, on that day or every day). Hatched in the chart; the list shows the trains that
+          would run through it. A full closure blocks the path search there.
         </li>
         <li>
           <strong>Punctuality (live)</strong>: where trains lose time, per stretch and stop, from

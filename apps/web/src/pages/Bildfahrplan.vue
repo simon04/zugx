@@ -32,6 +32,7 @@ import BfReserve from "../components/BfReserve.vue";
 import BfPunctuality from "../components/BfPunctuality.vue";
 import BfCapacity from "../components/BfCapacity.vue";
 import BfPath, { type PathForm } from "../components/BfPath.vue";
+import BfPossessions from "../components/BfPossessions.vue";
 import {
   BLOCK_DEFAULTS,
   blockBounds,
@@ -44,6 +45,14 @@ import {
   type BlockParams,
 } from "../lib/bf-capacity.ts";
 import { findPath, PATH_DEFAULTS } from "../lib/bf-path.ts";
+import {
+  appliesOn,
+  hits as possessionHitsTrain,
+  POSSESSION_CAT,
+  possessionBoxes,
+  possessionKm,
+  type Possession,
+} from "../lib/bf-possession.ts";
 import { hhmm } from "../lib/bf-table.ts";
 import {
   bufferClass,
@@ -140,7 +149,15 @@ const hover = shallowRef<CorridorTrain>();
 // ---- two windows (e.g. two monitors): ?part=chart | table shows only that part; the windows
 // share the sheet, date, time window, section and the hovered train (BroadcastChannel) ----
 // ---- planning panels (?plan=knoten …, PLAN.md "Bildfahrplan as a planning tool") ----
-const PLANS = ["knoten", "kreuzung", "reserve", "puenktlichkeit", "kapazitaet", "trasse"] as const;
+const PLANS = [
+  "knoten",
+  "kreuzung",
+  "reserve",
+  "puenktlichkeit",
+  "kapazitaet",
+  "trasse",
+  "sperre",
+] as const;
 type Plan = (typeof PLANS)[number];
 const plan = computed<Plan | undefined>(() =>
   (PLANS as readonly string[]).includes(String(route.query.plan))
@@ -936,6 +953,50 @@ const trainByKey = computed(
 const cats = computed(() => [
   ...new Set([...trainsOnDate.value, ...hafasOnlyTrains.value].map((t) => t.cat)),
 ]);
+// possessions: closed sections per sheet (kept in this browser), see lib/bf-possession.ts
+const possessionStore = useLocalStorage<Record<string, Possession[]>>("zugx:bf-possessions", {});
+const possessions = computed({
+  get: () => possessionStore.value[data.value?.id ?? ""] ?? [],
+  set: (list: Possession[]) => {
+    const id = data.value?.id;
+    if (!id) return;
+    const next = { ...possessionStore.value, [id]: list };
+    if (!list.length) delete next[id];
+    possessionStore.value = next;
+  },
+});
+/** the possessions of the shown day with their km range */
+const activePossessions = computed(() =>
+  possessions.value.flatMap((p) => {
+    const r = appliesOn(p, date.value) ? possessionKm(p, data.value?.stations ?? []) : undefined;
+    return r ? [{ p, lo: r[0], hi: r[1] }] : [];
+  }),
+);
+const possessionHits = computed(() => {
+  const km = (data.value?.stations ?? []).map((st) => st.km);
+  return new Map(
+    activePossessions.value.map(({ p, lo, hi }) => [
+      p.id,
+      planTrains.value.filter((t) => possessionHitsTrain(t, km, lo, hi, p.start, p.end)),
+    ]),
+  );
+});
+const possessionDrawn = computed(() =>
+  activePossessions.value.map(({ p, lo, hi }) => {
+    const [x1, x2] = [
+      x(Math.max(lo, Math.min(kmLo.value, kmHi.value))),
+      x(Math.min(hi, Math.max(kmLo.value, kmHi.value))),
+    ].sort((a, b) => a - b) as [number, number];
+    return {
+      p,
+      x: x1,
+      w: Math.max(0, x2 - x1),
+      y: y(p.start),
+      h: Math.max(1, y(p.end) - y(p.start)),
+    };
+  }),
+);
+
 // path search: an extra train at the next departure without conflicts, see lib/bf-path.ts
 const pathForm = ref<PathForm>({
   from: -1,
@@ -979,18 +1040,26 @@ const pathResult = computed(() => {
     1: blockBounds(c.blocks, km, lo, hi, 1),
     [-1]: blockBounds(c.blocks, km, lo, hi, -1),
   } as Record<1 | -1, number[]>;
-  const boxes = mergeCoupled(
-    planTrains.value.flatMap((tr) =>
-      trainBlocks(tr, km, bounds[tr.dir], c.blocks?.alt ?? [], lo, hi, blockParams.value),
+  const boxes = [
+    ...mergeCoupled(
+      planTrains.value.flatMap((tr) =>
+        trainBlocks(tr, km, bounds[tr.dir], c.blocks?.alt ?? [], lo, hi, blockParams.value),
+      ),
     ),
-  );
+    // a full closure blocks every block it reaches into, both directions
+    ...activePossessions.value
+      .filter(({ p }) => p.tracks === "all")
+      .flatMap(({ p, lo: a, hi: b }) => possessionBoxes(p, a, b, bounds)),
+  ];
+  const overtake = stationOvertaking(c.blocks, km);
   return findPath(
     {
       corridor: c,
       boxes,
       bounds,
       crossingKm: [...km, ...(c.blocks?.places ?? [])],
-      overtake: stationOvertaking(c.blocks, km),
+      overtake: (a, b) =>
+        a.t.cat !== POSSESSION_CAT && b.t.cat !== POSSESSION_CAT && overtake(a, b),
       params: blockParams.value,
     },
     {
@@ -1459,6 +1528,39 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
             v-tip="h.tip"
             data-tip-at="pointer"
           />
+          <!-- possessions: closed sections, hatched -->
+          <g v-if="possessionDrawn.length" class="pointer-events-none">
+            <defs>
+              <pattern
+                id="bf-hatch"
+                width="6"
+                height="6"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(45)"
+              >
+                <line x1="0" y1="0" x2="0" y2="6" stroke="var(--bad)" stroke-width="1.2" />
+              </pattern>
+            </defs>
+            <g v-for="d in possessionDrawn" :key="d.p.id">
+              <rect
+                :x="d.x"
+                :y="d.y"
+                :width="d.w"
+                :height="d.h"
+                fill="url(#bf-hatch)"
+                :fill-opacity="d.p.tracks === 'all' ? 0.45 : 0.2"
+                stroke="var(--bad)"
+                stroke-width="1"
+                :stroke-dasharray="d.p.tracks === 'all' ? undefined : '4 3'"
+              />
+              <text :x="d.x + 4" :y="d.y + 12" class="bf-possession-label">
+                {{
+                  d.p.label ||
+                  $t(d.p.tracks === "all" ? "bf.possession.closed" : "bf.possession.oneTrack")
+                }}
+              </text>
+            </g>
+          </g>
           <!-- path search: the extra train dashed, with its blocking times -->
           <g v-if="pathDrawn" class="pointer-events-none">
             <rect
@@ -1705,6 +1807,15 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
       :searched="pathForm.from !== pathForm.to"
       :max-shift="PATH_DEFAULTS.maxShift"
     />
+    <BfPossessions
+      v-if="data && plan === 'sperre' && part !== 'table'"
+      v-model:list="possessions"
+      :stations="data.stations"
+      :choices="shownStations.map((st) => st.i)"
+      :hits="possessionHits"
+      :date="date"
+      :t0="t0"
+    />
     <BfPunctuality
       v-if="data && plan === 'puenktlichkeit' && part !== 'table'"
       :stations="data.stations"
@@ -1792,6 +1903,14 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
 </template>
 
 <style scoped>
+.bf-possession-label {
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--bad);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+}
 /* time grid: hours clearly visible, 30/10 minutes thinner and dashed */
 .bf-grid-hour {
   stroke: var(--muted);

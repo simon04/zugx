@@ -192,6 +192,8 @@ Already there: curve speeds with rounding and smoothing, test trains, path searc
 
 - **C — Generated blocks and headway:** in the planning view's time–distance diagram, blocks with stations as boundaries and evenly spaced signals in between (≤ 3000 … 400 m, default 1500 m) or the OSM main signals; blocking times of the test trains as boxes (same model and defaults as the Bildfahrplan's capacity panel, train length per test train), conflicts red: same block at the same time, and on single track (switchable, default from the line's track count) opposite trains between two crossing stations. A headway table per consecutive pair of the same direction: the gap now, the minimum without conflict, and the minimum for each other block length, which shows how little shorter blocks still gain.
 
+- **D — Possessions:** planning panel "Possessions" in the Bildfahrplan (`?plan=sperre`, `lib/bf-possession.ts`): a closed stretch between two stations of the sheet, from–until, all tracks or one track, on the shown day or every day, with a label; hatched in the chart (one track: dashed and paler). Lists the trains of the day that would run through it (touching only an end station is no hit). A full closure blocks every block it reaches into for the path search, so a searched path waits until after it. Kept per sheet in the browser (`zugx:bf-possessions`). Not done: splitting the hit trains, bus replacement, a closure tied to a train ("after train X").
+
 ### Later
 
 - **Braking presets** by braking percentage per train type, with a deceleration input in the planning view. These are small, but the presets in `@zugx/vzg/dynamics` already give a deceleration. It only matters together with C, where braking distance sets the block length.
