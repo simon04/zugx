@@ -22,6 +22,7 @@ import {
   type SpeedLookup,
 } from "./corridors.ts";
 import { feedPeriod, loadFeed, loadShapes, parentDhid, serviceDays } from "./gtfs.ts";
+import { workings } from "./workings.ts";
 import { openZugxDb, recordSource } from "@zugx/db/query";
 import { buildNetz } from "./netz.ts";
 import { trafficDensity } from "./density.ts";
@@ -219,13 +220,17 @@ async function main() {
   if (COUNTRY.hafasNames) for (const [id, name] of loadHafasNames()) names.set(id, name);
   // corridors: trains of the whole timetable year, each with its running days
   const period = feedPeriod(src);
+  const yearFeed = loadFeed(src, null);
+  const yearDays = serviceDays(src, period.begin, period.end);
   const year = {
-    feed: loadFeed(src, null),
-    days: serviceDays(src, period.begin, period.end),
+    feed: yearFeed,
+    days: yearDays,
     ...period,
+    // vehicle workings (turnarounds on the sheets)
+    workings: workings(yearFeed.trips, yearDays),
   };
   console.log(
-    `${period.begin} – ${period.end}: ${year.feed.trips.length} rail trips (${Date.now() - t0} ms)`,
+    `${period.begin} – ${period.end}: ${year.feed.trips.length} rail trips, ${year.workings.length} workings (${Date.now() - t0} ms)`,
   );
   // route geometry: trains skipping stations of a sheet are only drawn there if they really run
   // along its line (not on a parallel one, e.g. Wien – St. Pölten high-speed line vs. Neulengbach)

@@ -21,6 +21,7 @@ import {
 } from "./gtfs.ts";
 import { encodeCorridor } from "./format.ts";
 import type { Corridor, CorridorStation, CorridorTrain } from "./types.ts";
+import type { Working } from "./workings.ts";
 
 export interface CorridorDef {
   id: string;
@@ -1497,6 +1498,8 @@ export interface YearTrips {
   days: Map<string, Set<number>>;
   begin: string;
   end: string;
+  /** vehicle workings between the trips (./workings.ts): drawn as turnarounds */
+  workings?: Working[];
 }
 
 /**
@@ -1541,6 +1544,9 @@ export function buildCorridor(
   const src = (year ?? { feed }).feed;
   /** station pairs (lo-hi) where trains leave the line in between → their train-days */
   const bypass = new Map<string, number>();
+  /** trip id → key of its run that ends at the trip's last stop / starts at its first stop */
+  const endKey = new Map<string, string>();
+  const startKey = new Map<string, string>();
   for (const trip of src.trips) {
     const tripDays = year ? year.days.get(trip.service) : new Set([0]);
     if (!tripDays?.size) continue;
@@ -1551,10 +1557,16 @@ export function buildCorridor(
       const k = `${lo}-${hi}`;
       bypass.set(k, (bypass.get(k) ?? 0) + tripDays.size);
     });
+    const lastStop = trip.stops.at(-1)!;
+    const firstStop = trip.stops[0]!;
     for (const run of runs) {
       const { pts, headsign, ...head } = run;
       const t = { ...head, origin, headsign, pts }; // key order of the JSON lines
       const key = JSON.stringify(t);
+      const [ei] = pts.at(-1)!;
+      if (ei === idx.get(lastStop.st)) endKey.set(trip.id, key);
+      const [si] = pts[0]!;
+      if (si === idx.get(firstStop.st) && !startKey.has(trip.id)) startKey.set(trip.id, key);
       let m = merged.get(key);
       if (!m) {
         merged.set(key, (m = { t, days: new Set() }));
@@ -1581,17 +1593,50 @@ export function buildCorridor(
   }
   // the line of every stretch (merged where consecutive stretches share it); the build keeps only
   // those on another line than the sheet's own (see build.ts)
-  const trains: CorridorTrain[] = [...merged.values()].map(({ t, days, segs }) => {
+  const trainOf = new Map<string, CorridorTrain>();
+  const trains: CorridorTrain[] = [...merged].map(([key, { t, days, segs }]) => {
     const via: [number, number, string][] = [];
     for (const [i, j, line] of segs ?? []) {
       const last = via.at(-1);
       if (last && last[1] === i && last[2] === line) last[1] = j;
       else via.push([i, j, line]);
     }
-    return { ...t, days: encodeDays(days, n), ...(via.length ? { via } : {}) };
+    const train = { ...t, days: encodeDays(days, n), ...(via.length ? { via } : {}) };
+    trainOf.set(key, train);
+    return train;
   });
   const t0 = (t: CorridorTrain) => t.pts[0]![2] ?? t.pts[0]![1] ?? 0;
   trains.sort((a, b) => t0(a) - t0(b) || a.nr.localeCompare(b.nr));
+  // turnarounds: a run ending where its trip ends, the vehicle then working a run that starts
+  // where the next trip starts (./workings.ts)
+  const pos = new Map(trains.map((t, i) => [t, i]));
+  const turnDays = new Map<
+    string,
+    { a: number; b: number; days: Set<number>; inferred: boolean }
+  >();
+  for (const w of year?.workings ?? []) {
+    const ka = endKey.get(w.from.id);
+    const kb = startKey.get(w.to.id);
+    const a = ka ? trainOf.get(ka) : undefined;
+    const b = kb ? trainOf.get(kb) : undefined;
+    // the same direction: the train continues under another number, no turnaround
+    if (!a || !b || a === b || a.dir === b.dir) continue;
+    const ia = pos.get(a)!;
+    const ib = pos.get(b)!;
+    const k = `${ia}>${ib}`;
+    let e = turnDays.get(k);
+    if (!e) turnDays.set(k, (e = { a: ia, b: ib, days: new Set(), inferred: w.inferred }));
+    for (const d of w.days) e.days.add(d);
+    e.inferred &&= w.inferred;
+  }
+  const turns = [...turnDays.values()]
+    .sort((p, q) => p.a - q.a || p.b - q.b)
+    .map((e): [number, number, string, 0 | 1] => [
+      e.a,
+      e.b,
+      encodeDays(e.days, n),
+      e.inferred ? 1 : 0,
+    ]);
   // stretches with a parallel line, taken by the timetable's trains on more than a few days
   const bypasses = [...bypass]
     .filter(([, n]) => n >= 10)
@@ -1607,6 +1652,7 @@ export function buildCorridor(
     stations,
     trains,
     ...(bypasses.length ? { bypass: bypasses } : {}),
+    ...(turns.length ? { turns } : {}),
   };
 }
 

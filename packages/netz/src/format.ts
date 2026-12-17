@@ -20,8 +20,10 @@ export type TrainRow = [
   via?: [number, number, string][],
 ];
 
-export interface CorridorFile extends Omit<Corridor, "trains"> {
+export interface CorridorFile extends Omit<Corridor, "trains" | "turns"> {
   format: 2;
+  /** turnarounds as in Corridor.turns, the days as an index into `calendars` */
+  turns?: [number, number, number, 0 | 1][];
   /** origins and headsigns */
   texts: string[];
   /** distinct running-day bitsets (base64, see CorridorTrain.days) */
@@ -92,7 +94,7 @@ export function encodeCorridor(c: Corridor): CorridorFile {
     if (i === undefined) calIdx.set(s, (i = calendars.push(s) - 1));
     return i;
   };
-  const { trains, ...rest } = c;
+  const { trains, turns, ...rest } = c;
   const rows = trains.map((t): TrainRow => {
     const row: TrainRow = [
       t.cat,
@@ -106,15 +108,41 @@ export function encodeCorridor(c: Corridor): CorridorFile {
     if (t.via?.length) row.push(t.via);
     return row;
   });
-  return { ...rest, format: 2, texts, calendars, trains: rows };
+  return {
+    ...rest,
+    format: 2,
+    texts,
+    calendars,
+    trains: rows,
+    ...(turns?.length
+      ? {
+          turns: turns.map(([a, b, d, inf]): [number, number, number, 0 | 1] => [
+            a,
+            b,
+            cal(d),
+            inf,
+          ]),
+        }
+      : {}),
+  };
 }
 
 /** the sheet as the app uses it, from either file layout */
 export function decodeCorridor(f: Corridor | CorridorFile): Corridor {
   if (!("format" in f) || f.format !== 2) return f as Corridor;
-  const { format: _, texts, calendars, trains, ...rest } = f;
+  const { format: _, texts, calendars, trains, turns, ...rest } = f;
   return {
     ...rest,
+    ...(turns?.length
+      ? {
+          turns: turns.map(([a, b, d, inf]): [number, number, string, 0 | 1] => [
+            a,
+            b,
+            calendars[d] ?? "",
+            inf,
+          ]),
+        }
+      : {}),
     trains: trains.map(([cat, nr, dir, origin, headsign, days, stops, via]): CorridorTrain => ({
       cat,
       nr,

@@ -41,6 +41,8 @@ export interface Trip {
   service: string;
   /** GTFS shape_id (route geometry, {@link loadShapes}) */
   shape?: string;
+  /** GTFS block_id: trips run by the same vehicle (./workings.ts) */
+  block?: string;
   stops: StopTime[];
 }
 
@@ -226,6 +228,7 @@ export function loadFeed(src: Source, day: string | null): Feed {
       routeId: r.route_id!,
       service: r.service_id!,
       ...(r.shape_id ? { shape: r.shape_id } : {}),
+      ...(r.block_id ? { block: r.block_id } : {}),
       stops: [],
     });
   }

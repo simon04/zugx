@@ -220,6 +220,12 @@ export interface Corridor {
    * Pottendorfer Linie): trains known only from realtime aren't drawn across them
    */
   bypass?: [number, number][];
+  /**
+   * turnarounds (vehicle workings): the vehicle of train `a` (index into trains), which ends on
+   * the sheet, then works train `b`, on the days of the bitset (as CorridorTrain.days, the days
+   * of `a`); inferred = 1 where matched at the terminus, 0 from the feed's block_id
+   */
+  turns?: [a: number, b: number, days: string, inferred: 0 | 1][];
   /** single / double track along the corridor: [km from, km to, tracks] (from the VzG data) */
   tracks?: [number, number, number][];
   /**

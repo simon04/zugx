@@ -814,6 +814,46 @@ const drawn = computed<Drawn[]>(() => {
   return out;
 });
 
+/**
+ * turnarounds (vehicle workings) on the date: a hook at the station where a train ends and its
+ * vehicle starts the next one, beyond the end of the arriving train's line; dashed where matched
+ * at the terminus rather than known from the feed
+ */
+const turnHooks = computed(() => {
+  const c = data.value;
+  if (!c?.turns) return [];
+  const i = dayIdx.value;
+  const out: { d: string; color: string; inferred: boolean; tip: TipContent }[] = [];
+  for (const [ia, ib, days, inferred] of c.turns) {
+    const b = Uint8Array.from(atob(days), (ch) => ch.charCodeAt(0));
+    if (i < 0 || ((b[i >> 3] ?? 0) >> (7 - (i & 7))) % 2 !== 1) continue;
+    const ta = c.trains[ia];
+    const tb = c.trains[ib];
+    if (!ta || !tb || hidden.value.has(ta.cat) || hidden.value.has(tb.cat)) continue;
+    const [si, arr] = ta.pts.at(-1)!;
+    const dep = tb.pts[0]![2];
+    const st = c.stations[si];
+    if (!st || !inRange(si) || arr === null || dep === null) continue;
+    if (dep < t0.value || arr > t1.value) continue;
+    const px = x(st.km);
+    const dx = 5 * ta.dir * (reversed.value ? -1 : 1);
+    out.push({
+      d: `M${px.toFixed(1)},${y(arr).toFixed(1)}h${dx}V${y(dep).toFixed(1)}h${-dx}`,
+      color: categoryColor(ta.cat, ta.nr),
+      inferred: inferred === 1,
+      tip: {
+        badge: { text: t("bf.turn"), color: categoryBadgeColor(ta.cat, ta.nr) },
+        lines: [
+          `${ta.cat} ${ta.nr} → ${tb.cat} ${tb.nr}`,
+          `${st.name}: ${hhmmOf(arr)} – ${hhmmOf(dep)} (${Math.round(dep - arr)}′)`,
+          inferred === 1 ? t("bf.turnInferred") : t("bf.turnBlock"),
+        ],
+      },
+    });
+  }
+  return out;
+});
+
 const nowY = computed(() => {
   if (!isToday.value) return undefined;
   const n = viennaMinutes(now.value);
@@ -1317,6 +1357,18 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
               {{ r.t.cat }} {{ r.t.nr }}
             </text>
           </g>
+          <!-- turnarounds: the vehicle of a train ending here works the next one -->
+          <path
+            v-for="(h, k) in turnHooks"
+            :key="`turn${k}`"
+            :d="h.d"
+            fill="none"
+            :stroke="h.color"
+            stroke-width="1.2"
+            :stroke-dasharray="h.inferred ? '2 1.5' : undefined"
+            v-tip="h.tip"
+            data-tip-at="pointer"
+          />
           <!-- capacity panel: blocking times as boxes (Sperrzeitentreppe), conflicts red -->
           <g v-if="blockBoxes.length" class="bf-blocks pointer-events-none">
             <rect
