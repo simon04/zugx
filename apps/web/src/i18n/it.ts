@@ -607,6 +607,17 @@ export default {
     netDensityNone: "nessun treno in orario",
     netDensityTip: "{n} treni il {day}",
     netDensitySubtitle: "treni al giorno il {day} (dati orario)",
+    curveLimit: "Limite in curva",
+    curveLimitTip:
+      "Velocità massima teorica dai raggi di curva: √(R · (u + u_f) / 11,8), arrotondata per difetto a 5 km/h, limitata alla velocità massima della linea. Solo le curve (niente deviatoi, passaggi a livello, distanza tra segnali); raggi stimati da OpenStreetMap.",
+    curveTop: "Velocità massima della linea",
+    curveTopTip:
+      "Tetto del limite in curva, km/h (vuoto: la velocità ammessa più alta della linea)",
+    cantTip: "Sopraelevazione u, mm (massimo usuale 160)",
+    deficiencyTip:
+      "Insufficienza di sopraelevazione u_f, mm (130 normale, 150 con autorizzazione, circa 270–300 per treni ad assetto variabile)",
+    curveLegend: "limite in curva (≤ {top} km/h, u {u} mm, u_f {uf} mm)",
+    tipCurveLimit: "Limite in curva {v} km/h (u {u} mm, u_f {uf} mm)",
     netTakt: "Cadenza",
     netTaktTip: "ogni {t} min",
     netTaktNone: "nessuna cadenza regolare",

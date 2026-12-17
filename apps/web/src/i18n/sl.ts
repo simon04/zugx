@@ -603,6 +603,16 @@ export default {
     netDensityNone: "ni vlakov v voznem redu",
     netDensityTip: "{n} vlakov dne {day}",
     netDensitySubtitle: "vlakov na dan dne {day} (podatki voznega reda)",
+    curveLimit: "Omejitev v lokih",
+    curveLimitTip:
+      "Teoretično največja hitrost iz polmerov lokov: √(R · (u + u_f) / 11,8), zaokroženo navzdol na 5 km/h, omejeno na največjo hitrost proge. Samo loki (brez kretnic, nivojskih prehodov, razmikov signalov); polmeri ocenjeni iz OpenStreetMap.",
+    curveTop: "Največja hitrost proge",
+    curveTopTip: "Zgornja meja omejitve v lokih, km/h (prazno: najvišja dovoljena hitrost proge)",
+    cantTip: "Nadvišanje u, mm (običajno največ 160)",
+    deficiencyTip:
+      "Primanjkljaj nadvišanja u_f, mm (130 običajno, 150 z odobritvijo, okoli 270–300 za nagibne vlake)",
+    curveLegend: "omejitev v lokih (≤ {top} km/h, u {u} mm, u_f {uf} mm)",
+    tipCurveLimit: "Omejitev v loku {v} km/h (u {u} mm, u_f {uf} mm)",
     netTakt: "Takt",
     netTaktTip: "vsakih {t} min",
     netTaktNone: "brez rednega takta",

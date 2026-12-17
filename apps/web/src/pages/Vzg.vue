@@ -18,6 +18,8 @@ import { lineCountry, vzgElevation, vzgFile, vzgLine } from "../lib/vzg-data.ts"
 import { itemWikidata } from "../lib/wikidata.ts";
 import { download, standaloneSvg } from "../lib/svg-export.ts";
 import type { TipContent } from "../lib/tip.ts";
+import { useLocalStorage } from "@vueuse/core";
+import { CURVE_DEFAULTS, curveProfile, curveSpeed, type CurveParams } from "../lib/curve-speed.ts";
 
 const route = useRoute();
 const router = useRouter();
@@ -98,9 +100,40 @@ const H = computed(() => TOP + BOTTOM + (domain.value.hi - domain.value.lo) * z.
 const y = (km: number) =>
   TOP + (increasing.value ? km - domain.value.lo : domain.value.hi - km) * z.value;
 
+/** the highest permitted speed on the track */
+const trackTop = computed(() =>
+  Math.max(0, ...(track.value?.speeds ?? []).flatMap((s) => [s[2] ?? 0, s[3] ?? 0])),
+);
 const vmax = computed(() => {
-  const vs = (track.value?.speeds ?? []).flatMap((s) => [s[2] ?? 0, s[3] ?? 0]);
-  return Math.max(100, Math.ceil(Math.max(0, ...vs) / 20) * 20);
+  const v = Math.max(trackTop.value, curveOn.value ? curveTop.value : 0);
+  return Math.max(100, Math.ceil(v / 20) * 20);
+});
+
+// ---- curve limit (?kurve=1): the speed the curves allow with the given cant and cant
+// deficiency, capped at an adjustable line top speed (lib/curve-speed.ts); kept in the browser
+const curveOn = computed(() => route.query.kurve === "1");
+const curveParams = useLocalStorage<CurveParams & { top: number | null }>(
+  "zugx:vzg-curve",
+  { ...CURVE_DEFAULTS, top: null },
+  { mergeDefaults: true },
+);
+/** line top speed: as set, else the track's highest permitted speed */
+const curveTop = computed(() => curveParams.value.top || trackTop.value || 160);
+function setCurve(k: "top" | "cant" | "deficiency", v: string) {
+  const n = Number(v.replace(",", "."));
+  if (k === "top" && (v === "" || n === 0)) curveParams.value = { ...curveParams.value, top: null };
+  else if (Number.isFinite(n) && n >= 0 && n <= (k === "top" ? 400 : 400))
+    curveParams.value = { ...curveParams.value, [k]: n };
+}
+const curveLimitPath = computed(() => {
+  const tr = track.value;
+  if (!curveOn.value || !tr) return "";
+  const secs = curveProfile(tr.curves ?? [], tr.kmFrom, tr.kmTo, curveTop.value, curveParams.value);
+  const pts = secs.flatMap(([a, b, v]) => [
+    [vx(v), y(a)],
+    [vx(v), y(b)],
+  ]);
+  return pts.length ? `M${pts.map(([px, py]) => `${px},${py}`).join("L")}` : "";
 });
 const vx = (v: number) => COL.d0 + (v / vmax.value) * (COL.d1 - COL.d0);
 const vGrid = computed(() => Array.from({ length: vmax.value / 20 + 1 }, (_, i) => i * 20));
@@ -298,6 +331,12 @@ function curveTip(c: [number, number, number]): TipContent {
         len: kmText(Math.abs(c[1] - c[0]), 2),
       }),
       speedLine((c[0] + c[1]) / 2),
+      curveOn.value &&
+        t("vzg.tipCurveLimit", {
+          v: Math.min(curveTop.value, curveSpeed(c[2], curveParams.value)),
+          u: curveParams.value.cant,
+          uf: curveParams.value.deficiency,
+        }),
       t("vzg.tipCurveEst"),
     ],
   };
@@ -516,6 +555,56 @@ const fmt = (km: number) => kmText(km, 3);
             />
             {{ $t("vzg.allSignals") }}
           </label>
+          <label class="ml-2 flex items-center gap-1" v-tip="$t('vzg.curveLimitTip')">
+            <input
+              type="checkbox"
+              :checked="curveOn"
+              @change="
+                setQuery({ kurve: ($event.target as HTMLInputElement).checked ? '1' : undefined })
+              "
+            />
+            {{ $t("vzg.curveLimit") }}
+          </label>
+          <template v-if="curveOn">
+            <label class="flex items-center gap-1" v-tip="$t('vzg.curveTopTip')">
+              {{ $t("vzg.curveTop") }}
+              <input
+                type="number"
+                class="input w-20 py-0"
+                min="0"
+                max="400"
+                step="10"
+                :placeholder="String(trackTop || 160)"
+                :value="curveParams.top ?? ''"
+                @change="setCurve('top', ($event.target as HTMLInputElement).value)"
+              />
+            </label>
+            <label class="flex items-center gap-1" v-tip="$t('vzg.cantTip')">
+              u
+              <input
+                type="number"
+                class="input w-20 py-0"
+                min="0"
+                max="200"
+                step="5"
+                :value="curveParams.cant"
+                @change="setCurve('cant', ($event.target as HTMLInputElement).value)"
+              />
+            </label>
+            <label class="flex items-center gap-1" v-tip="$t('vzg.deficiencyTip')">
+              u<sub>f</sub>
+              <input
+                type="number"
+                class="input w-20 py-0"
+                min="0"
+                max="300"
+                step="10"
+                :value="curveParams.deficiency"
+                @change="setCurve('deficiency', ($event.target as HTMLInputElement).value)"
+              />
+              mm
+            </label>
+          </template>
         </template>
         <button class="btn ml-2" v-tip="$t('vzg.exportTip')" @click="exportSvg()">⤓ SVG</button>
       </span>
@@ -548,6 +637,16 @@ const fmt = (km: number) => kmText(km, 3);
         {{ kmText(track.length, 1) }} km · <span class="text-[var(--fg)]">━</span>
         {{ $t("vzg.travel") }}
         <span v-if="oppositePath">· ─·─ {{ $t("vzg.opposite") }}</span>
+        <span v-if="curveLimitPath"
+          >· <span class="curvelimit-key">┄</span>
+          {{
+            $t("vzg.curveLegend", {
+              top: curveTop,
+              u: curveParams.cant,
+              uf: curveParams.deficiency,
+            })
+          }}</span
+        >
         · {{ $t("vzg.asOf", { date: index?.osmDate ?? index?.created ?? "" }) }}
       </p>
       <p class="muted my-1 text-xs">
@@ -655,6 +754,7 @@ const fmt = (km: number) => kmText(km, 3);
             class="hit"
           />
           <path :d="travelPath" class="travel" />
+          <path v-if="curveLimitPath" :d="curveLimitPath" class="curvelimit" />
           <!-- bridges (two rails with splayed ends) and tunnels (a dark bar with portals) -->
           <g>
             <g
@@ -851,6 +951,16 @@ const fmt = (km: number) => kmText(km, 3);
   fill: none;
   stroke: var(--accent);
   stroke-width: 2;
+}
+.vzg .curvelimit {
+  fill: none;
+  stroke: #d97706;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 2;
+}
+.curvelimit-key {
+  color: #d97706;
+  font-weight: 700;
 }
 .vzg .opposite {
   fill: none;

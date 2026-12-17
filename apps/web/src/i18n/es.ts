@@ -606,6 +606,17 @@ export default {
     netDensityNone: "sin trenes en el horario",
     netDensityTip: "{n} trenes el {day}",
     netDensitySubtitle: "trenes al día el {day} (datos de horario)",
+    curveLimit: "Límite por curvas",
+    curveLimitTip:
+      "Velocidad máxima teórica según los radios de curva: √(R · (u + u_f) / 11,8), redondeada hacia abajo a 5 km/h, limitada a la velocidad máxima de la línea. Solo curvas (sin desvíos, pasos a nivel ni distancia entre señales); radios estimados de OpenStreetMap.",
+    curveTop: "Velocidad máxima de la línea",
+    curveTopTip:
+      "Tope del límite por curvas, km/h (vacío: la velocidad permitida más alta de la línea)",
+    cantTip: "Peralte u, mm (máximo habitual 160)",
+    deficiencyTip:
+      "Insuficiencia de peralte u_f, mm (130 normal, 150 con autorización, unos 270–300 para trenes basculantes)",
+    curveLegend: "límite por curvas (≤ {top} km/h, u {u} mm, u_f {uf} mm)",
+    tipCurveLimit: "Límite por curvas {v} km/h (u {u} mm, u_f {uf} mm)",
     netTakt: "Intervalo",
     netTaktTip: "cada {t} min",
     netTaktNone: "sin intervalo regular",

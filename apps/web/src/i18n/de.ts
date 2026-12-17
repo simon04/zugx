@@ -607,6 +607,17 @@ export default {
     netDensityNone: "keine Züge im Fahrplan",
     netDensityTip: "{n} Züge am {day}",
     netDensitySubtitle: "Züge pro Tag am {day} (Fahrplandaten)",
+    curveLimit: "Bogengrenze",
+    curveLimitTip:
+      "Theoretisch mögliche Geschwindigkeit aus den Bogenradien: √(R · (u + u_f) / 11,8), auf 5 km/h abgerundet, begrenzt auf die Streckenhöchstgeschwindigkeit. Nur die Bögen (keine Weichen, Bahnübergänge, Signalabstände); Radien aus OpenStreetMap geschätzt.",
+    curveTop: "Streckenhöchstgeschwindigkeit",
+    curveTopTip:
+      "Obergrenze der Bogengrenze, km/h (leer: die höchste zulässige Geschwindigkeit der Strecke)",
+    cantTip: "Überhöhung u, mm (üblich höchstens 160)",
+    deficiencyTip:
+      "Überhöhungsfehlbetrag u_f, mm (130 Regel, 150 mit Zustimmung, etwa 270–300 für Neigetechnik)",
+    curveLegend: "Bogengrenze (≤ {top} km/h, u {u} mm, u_f {uf} mm)",
+    tipCurveLimit: "Bogengrenze {v} km/h (u {u} mm, u_f {uf} mm)",
     netTakt: "Takt",
     netTaktTip: "{t}-Minuten-Takt",
     netTaktNone: "kein regelmäßiger Takt",

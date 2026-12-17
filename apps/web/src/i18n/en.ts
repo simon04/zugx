@@ -600,6 +600,16 @@ export default {
     netDensityNone: "no trains in the timetable",
     netDensityTip: "{n} trains on {day}",
     netDensitySubtitle: "trains per day on {day} (timetable data)",
+    curveLimit: "Curve limit",
+    curveLimitTip:
+      "Theoretical maximum speed from the curve radii: √(R · (u + u_f) / 11.8), rounded down to 5 km/h, capped at the line top speed. Curves only (no switches, level crossings, signal spacing); radii estimated from OpenStreetMap.",
+    curveTop: "Line top speed",
+    curveTopTip: "Cap of the curve limit, km/h (empty: the line's highest permitted speed)",
+    cantTip: "Cant u, mm (usual maximum 160)",
+    deficiencyTip:
+      "Cant deficiency u_f, mm (130 standard, 150 with approval, about 270–300 for tilting trains)",
+    curveLegend: "curve limit (≤ {top} km/h, u {u} mm, u_f {uf} mm)",
+    tipCurveLimit: "Curve limit {v} km/h (u {u} mm, u_f {uf} mm)",
     netTakt: "Interval",
     netTaktTip: "every {t} min",
     netTaktNone: "no regular interval",
