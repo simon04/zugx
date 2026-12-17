@@ -33,10 +33,21 @@ import BfPunctuality from "../components/BfPunctuality.vue";
 import BfCapacity from "../components/BfCapacity.vue";
 import BfPath, { type PathForm } from "../components/BfPath.vue";
 import BfPossessions from "../components/BfPossessions.vue";
+import BfConflicts from "../components/BfConflicts.vue";
+import {
+  duplicateItems,
+  pairItems,
+  runningItems,
+  SENSITIVITY,
+  sortItems,
+  type ConflictItem,
+  type Sensitivity,
+} from "../lib/bf-conflicts.ts";
 import {
   BLOCK_DEFAULTS,
   blockBounds,
   blockTable,
+  conflictPairs,
   trainBlocks,
   markConflicts,
   mergeCoupled,
@@ -63,6 +74,7 @@ import {
   lossTable,
   runningReserve,
   stopsAt,
+  trainStretches,
   type Stop,
 } from "../lib/bf-plan.ts";
 import { assignDirections, nodeBoardStops } from "../lib/bf-node-board.ts";
@@ -155,6 +167,7 @@ const PLANS = [
   "reserve",
   "puenktlichkeit",
   "kapazitaet",
+  "konflikte",
   "trasse",
   "sperre",
 ] as const;
@@ -204,7 +217,7 @@ const blockParams = useLocalStorage<BlockParams>("zugx:bf-blocks", BLOCK_DEFAULT
 });
 const blockBoxes = computed(() => {
   const c = data.value;
-  if (plan.value !== "kapazitaet" || !c) return [];
+  if ((plan.value !== "kapazitaet" && plan.value !== "konflikte") || !c) return [];
   const km = c.stations.map((st) => st.km);
   const [lo, hi] = [Math.min(kmLo.value, kmHi.value), Math.max(kmLo.value, kmHi.value)];
   const bounds = {
@@ -233,6 +246,39 @@ const blockBoxes = computed(() => {
   return boxes;
 });
 const blockRows = computed(() => blockTable(blockBoxes.value, t0.value, t1.value));
+// conflict list: block conflicts, duplicate numbers, running times, see lib/bf-conflicts.ts
+const sensitivity = useLocalStorage<Sensitivity>("zugx:bf-sensitivity", "medium");
+const conflictItems = computed<ConflictItem[]>(() => {
+  const c = data.value;
+  if (plan.value !== "konflikte" || !c) return [];
+  const km = c.stations.map((st) => st.km);
+  const sv = SENSITIVITY[sensitivity.value] ?? SENSITIVITY.medium;
+  const pairs = conflictPairs(
+    blockBoxes.value,
+    c.tracks ?? [],
+    [...km, ...(c.blocks?.places ?? [])],
+    sv.overlap,
+    stationOvertaking(c.blocks, km),
+  );
+  const items = [...pairItems(pairs), ...duplicateItems(planTrains.value, km)];
+  if (c.minRun)
+    for (const t of planTrains.value)
+      items.push(
+        ...runningItems(
+          t,
+          trainStretches(t, c.minRun, km, range.value.lo, range.value.hi, reserveParams.value),
+          km,
+          sv,
+        ),
+      );
+  return sortItems(items.filter((x) => x.time >= t0.value - 5 && x.time <= t1.value));
+});
+/** markers in the chart: a triangle at the place and time of each item */
+const conflictMarks = computed(() =>
+  plan.value === "konflikte"
+    ? conflictItems.value.map((it) => ({ it, cx: x((it.from + it.to) / 2), cy: y(it.time) }))
+    : [],
+);
 /** share of the shown section with signal data (rest: stations as block boundaries) */
 const signalCoverage = computed(() => {
   const c = data.value;
@@ -1528,6 +1574,22 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
             v-tip="h.tip"
             data-tip-at="pointer"
           />
+          <!-- conflict list: a triangle where and when, red / yellow -->
+          <g v-if="conflictMarks.length">
+            <path
+              v-for="(m, k) in conflictMarks"
+              :key="`cm${k}`"
+              :d="`M${m.cx.toFixed(1)},${(m.cy - 6).toFixed(1)}l5,9h-10z`"
+              :fill="m.it.sev === 'red' ? 'var(--bad)' : 'var(--warn)'"
+              stroke="var(--bg)"
+              stroke-width="1"
+              v-tip="
+                `${$t(`bf.conflicts.kind.${m.it.kind}`)}: ${m.it.trains.map((t) => `${t.cat} ${t.nr}`).join(' / ')}`
+              "
+              @mouseenter="hover = m.it.trains[0]"
+              @mouseleave="hover = undefined"
+            />
+          </g>
           <!-- possessions: closed sections, hatched -->
           <g v-if="possessionDrawn.length" class="pointer-events-none">
             <defs>
@@ -1585,7 +1647,10 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
             />
           </g>
           <!-- capacity panel: blocking times as boxes (Sperrzeitentreppe), conflicts red -->
-          <g v-if="blockBoxes.length" class="bf-blocks pointer-events-none">
+          <g
+            v-if="plan === 'kapazitaet' && blockBoxes.length"
+            class="bf-blocks pointer-events-none"
+          >
             <rect
               v-for="(b, k) in blockBoxes"
               :key="`bb${k}`"
@@ -1806,6 +1871,15 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
       :result="pathResult"
       :searched="pathForm.from !== pathForm.to"
       :max-shift="PATH_DEFAULTS.maxShift"
+    />
+    <BfConflicts
+      v-if="data && plan === 'konflikte' && part !== 'table'"
+      v-model:sensitivity="sensitivity"
+      :stations="data.stations"
+      :items="conflictItems"
+      :total="new Set(drawn.map((r) => r.t)).size"
+      :hover="hover"
+      @hover="hover = $event"
     />
     <BfPossessions
       v-if="data && plan === 'sperre' && part !== 'table'"

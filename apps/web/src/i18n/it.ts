@@ -446,6 +446,43 @@ export default {
       oneTrack: "binario unico",
       note: "Salvato solo in questo browser, per foglio. Un treno è colpito se attraverserebbe il tratto chiuso nell'intervallo (toccare solo la stazione estrema non conta). I treni non vengono spezzati né sostituiti – uno schizzo per «cosa succede se questo tratto chiude».",
     },
+    conflicts: {
+      title: "Conflitti",
+      trains: "{n} di {m} treni",
+      sensitivity: "Sensibilità",
+      sensitivityTip:
+        "Alta: ogni sovrapposizione nella sezione, tempi 0,05′ sotto il minimo, riserve sotto il 2 %. Media: sovrapposizioni oltre 0,5′ e tempi più di 1′ sotto il minimo (i minuti d'orario sono arrotondati, sui tratti brevi fino a 1′ di scarto). Bassa: solo sovrapposizioni oltre 1′, nessun controllo dei tempi.",
+      level: {
+        high: "alta",
+        medium: "media",
+        low: "bassa",
+      },
+      none: "Nessun conflitto nella finestra con questa sensibilità.",
+      what: "Cosa",
+      trainsCol: "Treni",
+      amount: "Entità",
+      blocks: "{n} sezioni",
+      more: "… e altri {n}",
+      kind: {
+        block: "stessa sezione",
+        opposite: "incrocio su binario unico",
+        duplicate: "numero doppio",
+        faster: "più veloce del calcolato",
+        tight: "riserva sotto il 2 %",
+      },
+      tip: {
+        block:
+          "Due treni della stessa direzione contemporaneamente nella stessa sezione di blocco (tempi di occupazione come nel pannello capacità); entità = la sovrapposizione maggiore",
+        opposite:
+          "Treni di direzioni opposte contemporaneamente sullo stesso tratto a binario unico, fuori dai limiti delle stazioni",
+        duplicate:
+          "Stessa categoria e numero due volte nel giorno nella stessa direzione con orari diversi",
+        faster:
+          "Tempo di percorrenza da fermata a fermata sotto il minimo calcolato (velocità ammesse, avviamento e frenatura come nel pannello riserva); entità = minuti di troppo",
+        tight: "Tempo di percorrenza meno del 2 % sopra il minimo calcolato",
+      },
+      note: "Rosso: conflitti tra treni e numeri doppi; giallo: tempi di percorrenza. Treni del giorno nella finestra (vale il filtro categorie), indicatori nel diagramma dove e quando. Modelli e ipotesi come nei pannelli capacità e riserva – un orientamento, i dati d'orario hanno minuti arrotondati e passaggi stimati.",
+    },
     path: {
       title: "Ricerca traccia",
       from: "Da",
@@ -548,6 +585,7 @@ export default {
         reserve: "Riserva di marcia",
         puenktlichkeit: "Puntualità (tempo reale)",
         kapazitaet: "Capacità",
+        konflikte: "Conflitti",
         trasse: "Ricerca traccia",
         sperre: "Interruzioni",
       },

@@ -240,6 +240,12 @@ const { locale } = useI18n();
           Fahrstraßen- und Reaktionszeit, Auflösezeit, Zuglängen, Toleranz.
         </li>
         <li>
+          <strong>Konflikte</strong>: eine Liste aller Befunde im Zeitfenster – rot: zwei Züge im
+          selben Block, Gegenzüge auf eingleisiger Strecke, doppelte Zugnummern; gelb: schneller als
+          die berechnete Mindestfahrzeit. Mit Empfindlichkeit hoch / mittel / niedrig und Dreiecken
+          im Diagramm.
+        </li>
+        <li>
           <strong>Trassensuche</strong>: ein zusätzlicher Zug zwischen zwei Bahnhöfen des Abschnitts
           – Gattung, früheste Abfahrt, überall oder nur an den Enden halten, Fahrzeitzuschlag. zugx
           sucht die nächste Abfahrt, deren Sperrzeiten mit keinem Zug kollidieren: hinter einem Zug
@@ -685,6 +691,12 @@ const { locale } = useI18n();
           diagramu; rdeče = konflikt. Tabela za vsak prostorski odsek prikaže zasedenost časovnega
           okna, najdaljši čas zasedenosti in ozko grlo. Nastavljivo: razdalja predsignala, čas
           postavitve vozne poti in reakcije, čas sprostitve, dolžine vlakov, toleranca.
+        </li>
+        <li>
+          <strong>Konflikti</strong>: seznam vseh ugotovitev v časovnem oknu – rdeče: vlaka v istem
+          odseku, nasprotna vlaka na enotirni progi, dvojne številke; rumeno: hitreje od
+          izračunanega najkrajšega časa. Z občutljivostjo visoka / srednja / nizka in trikotniki v
+          diagramu.
         </li>
         <li>
           <strong>Iskanje trase</strong>: dodaten vlak med dvema postajama odseka – kategorija,
@@ -1142,6 +1154,12 @@ const { locale } = useI18n();
           reacción, tiempo de liberación, longitudes de tren, tolerancia.
         </li>
         <li>
+          <strong>Conflictos</strong>: una lista de todo lo detectado en la ventana – rojo: dos
+          trenes en el mismo cantón, trenes opuestos en vía única, números dobles; amarillo: más
+          rápido que el tiempo mínimo calculado. Con sensibilidad alta / media / baja y triángulos
+          en el diagrama.
+        </li>
+        <li>
           <strong>Búsqueda de surco</strong>: un tren adicional entre dos estaciones del tramo –
           categoría, salida más temprana, parar en todas o solo en los extremos, suplemento. zugx
           busca la siguiente salida cuyos tiempos de bloqueo no chocan con ningún tren: detrás de un
@@ -1589,6 +1607,12 @@ const { locale } = useI18n();
           chart; red = conflict. The table shows per block section the occupancy of the time window,
           the longest blocking time and the bottleneck. Adjustable: distant signal distance, route
           setting and reaction time, release time, train lengths, tolerance.
+        </li>
+        <li>
+          <strong>Conflicts</strong>: one list of everything found in the time window – red: two
+          trains in one block, opposite trains on single track, a train number twice; yellow: faster
+          than the calculated minimum running time. With a sensitivity high / medium / low and
+          triangles in the chart.
         </li>
         <li>
           <strong>Path search</strong>: an extra train between two stations of the section –

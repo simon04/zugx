@@ -446,6 +446,43 @@ export default {
       oneTrack: "vía única",
       note: "Guardado solo en este navegador, por hoja. Un tren está afectado si pasaría por el tramo cerrado en ese intervalo (tocar solo la estación extrema no cuenta). Los trenes no se dividen ni se sustituyen – un boceto para «qué pasa si se cierra este tramo».",
     },
+    conflicts: {
+      title: "Conflictos",
+      trains: "{n} de {m} trenes",
+      sensitivity: "Sensibilidad",
+      sensitivityTip:
+        "Alta: cualquier solapamiento en el cantón, tiempos 0,05′ bajo el mínimo, reservas bajo el 2 %. Media: solapamientos de más de 0,5′ y tiempos más de 1′ bajo el mínimo (los minutos del horario están redondeados, en tramos cortos hasta 1′ de error). Baja: solo solapamientos de más de 1′, sin control de tiempos.",
+      level: {
+        high: "alta",
+        medium: "media",
+        low: "baja",
+      },
+      none: "Sin conflictos en la ventana con esta sensibilidad.",
+      what: "Qué",
+      trainsCol: "Trenes",
+      amount: "Tamaño",
+      blocks: "{n} cantones",
+      more: "… y {n} más",
+      kind: {
+        block: "mismo cantón",
+        opposite: "opuestos en vía única",
+        duplicate: "número doble",
+        faster: "más rápido que lo calculado",
+        tight: "reserva bajo el 2 %",
+      },
+      tip: {
+        block:
+          "Dos trenes del mismo sentido a la vez en el mismo cantón (tiempos de bloqueo como en el panel de capacidad); tamaño = el mayor solapamiento",
+        opposite:
+          "Trenes de sentidos opuestos a la vez en el mismo tramo de vía única, fuera de los límites de las estaciones",
+        duplicate:
+          "La misma categoría y número dos veces en el día en el mismo sentido con horarios distintos",
+        faster:
+          "Tiempo de parada a parada bajo el mínimo calculado (velocidades permitidas, arranque y frenado como en el panel de reserva); tamaño = minutos de más rápido",
+        tight: "Tiempo de recorrido menos de un 2 % sobre el mínimo calculado",
+      },
+      note: "Rojo: conflictos entre trenes y números dobles; amarillo: tiempos de recorrido. Trenes del día en la ventana (se aplica el filtro de categorías), marcas en el diagrama donde y cuando. Modelos y supuestos como en los paneles de capacidad y reserva – una orientación, los datos del horario tienen minutos redondeados y pasos estimados.",
+    },
     path: {
       title: "Búsqueda de surco",
       from: "De",
@@ -546,6 +583,7 @@ export default {
         reserve: "Margen de tiempo de recorrido",
         puenktlichkeit: "Puntualidad (en directo)",
         kapazitaet: "Capacidad",
+        konflikte: "Conflictos",
         trasse: "Búsqueda de surco",
         sperre: "Cortes",
       },

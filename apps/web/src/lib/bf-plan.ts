@@ -469,32 +469,20 @@ export function runningReserve(
     string,
     { from: number; to: number; cat: string; dir: 1 | -1; p: number[]; m: number }
   >();
-  for (const t of trains) {
-    const mr = minRun[t.cat];
-    if (!mr) continue;
-    const stops = t.pts.filter(([i, a, d]) => i >= lo && i <= hi && !isPass(a, d));
-    for (let k = 0; k + 1 < stops.length; k++) {
-      const [i, , d] = stops[k]!;
-      const [j, a] = stops[k + 1]!;
-      if (d === null || a === null || a <= d) continue;
-      let min = 0;
-      let ok = true;
-      for (let q = Math.min(i, j); q < Math.max(i, j); q++) {
-        const v = mr[q]?.[t.dir === 1 ? 0 : 1];
-        if (v === null || v === undefined) {
-          ok = false;
-          break;
-        }
-        min += v;
-      }
-      if (!ok || min <= 0) continue;
-      min = minStopToStop(min, Math.abs((stationKm[j] ?? 0) - (stationKm[i] ?? 0)), t.cat, params);
-      const key = `${i}|${j}|${t.cat}`;
-      const g = groups.get(key) ?? { from: i, to: j, cat: t.cat, dir: t.dir, p: [], m: min };
-      g.p.push(a - d);
+  for (const t of trains)
+    for (const x of trainStretches(t, minRun, stationKm, lo, hi, params)) {
+      const key = `${x.from}|${x.to}|${t.cat}`;
+      const g = groups.get(key) ?? {
+        from: x.from,
+        to: x.to,
+        cat: t.cat,
+        dir: t.dir,
+        p: [],
+        m: x.min,
+      };
+      g.p.push(x.planned);
       groups.set(key, g);
     }
-  }
   return [...groups.values()].map((g) => ({
     from: g.from,
     to: g.to,
@@ -504,6 +492,51 @@ export function runningReserve(
     planned: median(g.p),
     min: Math.round(g.m * 10) / 10,
   }));
+}
+
+export interface TrainStretch {
+  /** stop → next stop, station indices */
+  from: number;
+  to: number;
+  /** departure at `from`, minutes */
+  dep: number;
+  /** scheduled and minimum running time, minutes */
+  planned: number;
+  min: number;
+}
+
+/** one train's stretches from stop to stop with scheduled and minimum running time */
+export function trainStretches(
+  t: CorridorTrain,
+  minRun: Record<string, [number | null, number | null][]>,
+  stationKm: number[],
+  lo: number,
+  hi: number,
+  params: ReserveParams = RESERVE_DEFAULTS,
+): TrainStretch[] {
+  const mr = minRun[t.cat];
+  if (!mr) return [];
+  const out: TrainStretch[] = [];
+  const stops = t.pts.filter(([i, a, d]) => i >= lo && i <= hi && !isPass(a, d));
+  for (let k = 0; k + 1 < stops.length; k++) {
+    const [i, , d] = stops[k]!;
+    const [j, a] = stops[k + 1]!;
+    if (d === null || a === null || a <= d) continue;
+    let min = 0;
+    let ok = true;
+    for (let q = Math.min(i, j); q < Math.max(i, j); q++) {
+      const v = mr[q]?.[t.dir === 1 ? 0 : 1];
+      if (v === null || v === undefined) {
+        ok = false;
+        break;
+      }
+      min += v;
+    }
+    if (!ok || min <= 0) continue;
+    min = minStopToStop(min, Math.abs((stationKm[j] ?? 0) - (stationKm[i] ?? 0)), t.cat, params);
+    out.push({ from: i, to: j, dep: d, planned: a - d, min });
+  }
+  return out;
 }
 
 /**

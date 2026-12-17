@@ -442,6 +442,43 @@ export default {
       oneTrack: "single-track",
       note: "Kept in this browser only, per sheet. A train is hit when it would run through the closed section within the time (touching only the end station is no hit). The trains are not split or replaced – a sketch for “what if this section closes”.",
     },
+    conflicts: {
+      title: "Conflicts",
+      trains: "{n} of {m} trains",
+      sensitivity: "Sensitivity",
+      sensitivityTip:
+        "High: any block overlap, running times 0.05′ below the minimum, reserves below 2 %. Medium: block overlaps above 0.5′ and running times more than 1′ below the minimum (timetable minutes are rounded, short stretches are off by up to 1′). Low: block overlaps above 1′ only, no running-time check.",
+      level: {
+        high: "high",
+        medium: "medium",
+        low: "low",
+      },
+      none: "No conflicts in the time window at this sensitivity.",
+      what: "What",
+      trainsCol: "Trains",
+      amount: "Size",
+      blocks: "{n} blocks",
+      more: "… and {n} more",
+      kind: {
+        block: "same block",
+        opposite: "opposite on single track",
+        duplicate: "number twice",
+        faster: "faster than calculated",
+        tight: "reserve below 2 %",
+      },
+      tip: {
+        block:
+          "Two trains of one direction in the same block section at the same time (blocking times as in the capacity panel); size = the largest overlap",
+        opposite:
+          "Trains of opposite directions on the same single-track stretch at the same time, outside the stations' limits",
+        duplicate:
+          "The same category and number twice on the day in the same direction with different times",
+        faster:
+          "Scheduled running time from stop to stop below the calculated minimum (permitted speeds, starting and braking as in the reserve panel); size = minutes too fast",
+        tight: "Scheduled running time less than 2 % above the calculated minimum",
+      },
+      note: "Red: conflicts between trains and duplicate numbers; yellow: running times. Trains of the day in the time window (category filter applies), markers in the chart where and when. Models and assumptions as in the capacity and reserve panels – a guide, the timetable data has rounded minutes and estimated passing times.",
+    },
     path: {
       title: "Path search",
       from: "From",
@@ -542,6 +579,7 @@ export default {
         reserve: "Running-time reserve",
         puenktlichkeit: "Punctuality (live)",
         kapazitaet: "Capacity",
+        konflikte: "Conflicts",
         trasse: "Path search",
         sperre: "Possessions",
       },

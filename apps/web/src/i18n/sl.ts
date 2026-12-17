@@ -442,6 +442,41 @@ export default {
       oneTrack: "enotirno",
       note: "Shranjeno samo v tem brskalniku, za vsak list. Vlak je prizadet, če bi v tem času vozil skozi zaprti odsek (samo dotik končne postaje ne šteje). Vlaki se ne delijo ali nadomeščajo – skica za »kaj, če se ta odsek zapre«.",
     },
+    conflicts: {
+      title: "Konflikti",
+      trains: "{n} od {m} vlakov",
+      sensitivity: "Občutljivost",
+      sensitivityTip:
+        "Visoka: vsako prekrivanje v odseku, vozni časi 0,05′ pod minimumom, rezerve pod 2 %. Srednja: prekrivanja nad 0,5′ in vozni časi več kot 1′ pod minimumom (minute voznega reda so zaokrožene, na kratkih odsekih do 1′ odstopanja). Nizka: le prekrivanja nad 1′, brez preverjanja voznih časov.",
+      level: {
+        high: "visoka",
+        medium: "srednja",
+        low: "nizka",
+      },
+      none: "V časovnem oknu pri tej občutljivosti ni konfliktov.",
+      what: "Kaj",
+      trainsCol: "Vlaki",
+      amount: "Velikost",
+      blocks: "{n} odsekov",
+      more: "… in še {n}",
+      kind: {
+        block: "isti odsek",
+        opposite: "nasprotni vlak na enotirni",
+        duplicate: "dvojna številka",
+        faster: "hitreje od izračuna",
+        tight: "rezerva pod 2 %",
+      },
+      tip: {
+        block:
+          "Dva vlaka iste smeri hkrati v istem prostornem odseku (časi zasedenosti kot v plošči zmogljivosti); velikost = največje prekrivanje",
+        opposite: "Vlaka nasprotnih smeri hkrati na istem enotirnem odseku, zunaj meja postaj",
+        duplicate: "Ista kategorija in številka dvakrat na dan v isti smeri z različnimi časi",
+        faster:
+          "Vozni čas od postanka do postanka pod izračunanim minimumom (dovoljene hitrosti, speljevanje in zaviranje kot v plošči rezerve); velikost = minute prehitro",
+        tight: "Vozni čas manj kot 2 % nad izračunanim minimumom",
+      },
+      note: "Rdeče: konflikti med vlaki in dvojne številke; rumeno: vozni časi. Vlaki dneva v časovnem oknu (velja filter kategorij), oznake v diagramu na mestu in času. Modeli in predpostavke kot v ploščah zmogljivosti in rezerve – usmeritev, podatki voznega reda imajo zaokrožene minute in ocenjene čase prevozov.",
+    },
     path: {
       title: "Iskanje trase",
       from: "Od",
@@ -543,6 +578,7 @@ export default {
         reserve: "Rezerva voznega časa",
         puenktlichkeit: "Točnost (v živo)",
         kapazitaet: "Zmogljivost",
+        konflikte: "Konflikti",
         trasse: "Iskanje trase",
         sperre: "Zapore",
       },

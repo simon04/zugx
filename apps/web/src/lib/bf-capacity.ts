@@ -252,11 +252,19 @@ export function mergeCoupled(boxes: BlockBox[]): BlockBox[] {
   });
 }
 
+export interface ConflictPair {
+  a: BlockBox;
+  b: BlockBox;
+  /** opposite directions on single track (else: same block, same direction) */
+  opposite: boolean;
+}
+
 /**
- * Marks conflicts: overlapping blocking times of two trains in the same block (same direction),
- * and on single track (outside stations) of trains of opposite directions on overlapping km.
+ * The conflicting pairs of blocking times: two trains of a direction in the same block (unless
+ * one may overtake on station tracks), and on single track opposite trains on the same stretch
+ * outside the stations' limits; overlaps up to `tolerance` minutes don't count.
  */
-export function markConflicts(
+export function conflictPairs(
   boxes: BlockBox[],
   tracks: TrackRuns,
   /** stations and other crossing places (passing loops) */
@@ -264,7 +272,8 @@ export function markConflicts(
   tolerance = 0,
   /** same direction: may these two trains share the block (overtaking on station tracks)? */
   overtake?: (a: BlockBox, b: BlockBox) => boolean,
-) {
+): ConflictPair[] {
+  const out: ConflictPair[] = [];
   const byBlock = new Map<string, BlockBox[]>();
   for (const x of boxes) {
     const k = `${x.res ?? ""}|${x.dir}|${x.block}`;
@@ -279,9 +288,9 @@ export function markConflicts(
           list[j]!.end - list[i]!.start > tolerance &&
           !overtake?.(list[j]!, list[i]!)
         )
-          list[i]!.conflict = list[j]!.conflict = true;
+          out.push({ a: list[j]!, b: list[i]!, opposite: false });
   }
-  if (!tracks.length) return;
+  if (!tracks.length) return out;
   const ups = boxes.filter((x) => x.dir === 1);
   const downs = boxes.filter((x) => x.dir === -1);
   for (const u of ups)
@@ -293,8 +302,24 @@ export function markConflicts(
       // overlapping within a station's limits (its entry signals, up to ~1 km from the
       // platforms): they cross there on separate tracks (passing loop)
       if (stationKm.some((km) => a >= km - 1 && b <= km + 1)) continue;
-      if (singleTrack(tracks, a, b)) u.conflict = d.conflict = true;
+      if (singleTrack(tracks, a, b)) out.push({ a: u, b: d, opposite: true });
     }
+  return out;
+}
+
+/**
+ * Marks conflicts: overlapping blocking times of two trains in the same block (same direction),
+ * and on single track (outside stations) of trains of opposite directions on overlapping km.
+ */
+export function markConflicts(
+  boxes: BlockBox[],
+  tracks: TrackRuns,
+  stationKm: number[],
+  tolerance = 0,
+  overtake?: (a: BlockBox, b: BlockBox) => boolean,
+) {
+  for (const { a, b } of conflictPairs(boxes, tracks, stationKm, tolerance, overtake))
+    a.conflict = b.conflict = true;
 }
 
 export interface BlockRow {

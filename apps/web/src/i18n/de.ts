@@ -446,6 +446,43 @@ export default {
       oneTrack: "eingleisig",
       note: "Nur in diesem Browser gespeichert, je Blatt. Ein Zug ist betroffen, wenn er in der Zeit durch den gesperrten Abschnitt fahren würde (nur den Endbahnhof berühren zählt nicht). Die Züge werden nicht gebrochen oder ersetzt – eine Skizze für „was, wenn dieser Abschnitt gesperrt wird“.",
     },
+    conflicts: {
+      title: "Konflikte",
+      trains: "{n} von {m} Zügen",
+      sensitivity: "Empfindlichkeit",
+      sensitivityTip:
+        "Hoch: jede Überschneidung im Block, Fahrzeiten 0,05′ unter dem Minimum, Reserven unter 2 %. Mittel: Überschneidungen über 0,5′ und Fahrzeiten mehr als 1′ unter dem Minimum (Fahrplanminuten sind gerundet, auf kurzen Abschnitten bis 1′ daneben). Niedrig: nur Überschneidungen über 1′, keine Fahrzeitprüfung.",
+      level: {
+        high: "hoch",
+        medium: "mittel",
+        low: "niedrig",
+      },
+      none: "Keine Konflikte im Zeitfenster bei dieser Empfindlichkeit.",
+      what: "Was",
+      trainsCol: "Züge",
+      amount: "Größe",
+      blocks: "{n} Blöcke",
+      more: "… und {n} weitere",
+      kind: {
+        block: "gleicher Block",
+        opposite: "Gegenzug eingleisig",
+        duplicate: "Nummer doppelt",
+        faster: "schneller als berechnet",
+        tight: "Reserve unter 2 %",
+      },
+      tip: {
+        block:
+          "Zwei Züge einer Richtung gleichzeitig im selben Blockabschnitt (Sperrzeiten wie im Kapazitäts-Panel); Größe = die größte Überschneidung",
+        opposite:
+          "Züge der Gegenrichtung gleichzeitig auf demselben eingleisigen Abschnitt, außerhalb der Bahnhofsgrenzen",
+        duplicate:
+          "Dieselbe Gattung und Nummer zweimal am Tag in derselben Richtung mit unterschiedlichen Zeiten",
+        faster:
+          "Fahrplanmäßige Fahrzeit von Halt zu Halt unter dem berechneten Minimum (zulässige Geschwindigkeiten, Anfahren und Bremsen wie im Reserve-Panel); Größe = Minuten zu schnell",
+        tight: "Fahrplanmäßige Fahrzeit weniger als 2 % über dem berechneten Minimum",
+      },
+      note: "Rot: Konflikte zwischen Zügen und doppelte Nummern; gelb: Fahrzeiten. Züge des Tages im Zeitfenster (Gattungsfilter gilt), Markierungen im Diagramm an Ort und Zeit. Modelle und Annahmen wie in den Panels Kapazität und Reserve – ein Richtwert, die Fahrplandaten haben gerundete Minuten und geschätzte Durchfahrzeiten.",
+    },
     path: {
       title: "Trassensuche",
       from: "Von",
@@ -548,6 +585,7 @@ export default {
         reserve: "Fahrzeitreserve",
         puenktlichkeit: "Pünktlichkeit (Echtzeit)",
         kapazitaet: "Kapazität",
+        konflikte: "Konflikte",
         trasse: "Trassensuche",
         sperre: "Sperren",
       },
