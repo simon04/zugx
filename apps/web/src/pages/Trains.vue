@@ -322,6 +322,7 @@ watch(sel, (i) =>
     <div class="flex flex-wrap items-baseline gap-2">
       <h1 class="m-0 text-xl">{{ $t("trains.title") }}</h1>
       <span class="muted text-sm">{{ $t("trains.subtitle", { year, country: countryName }) }}</span>
+      <RouterLink to="/stats" class="text-sm">{{ $t("stats.link") }} →</RouterLink>
       <select
         v-if="years.length > 1"
         class="input ml-auto text-xs"

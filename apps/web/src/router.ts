@@ -40,6 +40,7 @@ export const router = createRouter({
     { path: "/trip/:recon", component: () => import("./pages/JourneyDetail.vue") },
     { path: "/train/:id", component: () => import("./pages/Train.vue") },
     { path: "/him", component: () => import("./pages/Him.vue") },
+    { path: "/stats", component: () => import("./pages/Stats.vue") },
     { path: "/trains/:op?/:cat?", component: () => import("./pages/Trains.vue") },
     { path: "/radar", component: () => import("./pages/Radar.vue"), meta: { wide: true } },
     {
