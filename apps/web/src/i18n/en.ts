@@ -477,6 +477,12 @@ export default {
     liveAt: "realtime at {n} stations, last {station} {time}",
   },
   bfp: {
+    runningTimes: "Running times: calculated and scheduled",
+    runningTimesNote:
+      "Calculated with a typical train of the category (top speed {v} km/h, starting acceleration {a} m/s², {p} kW/t, braking {b} m/s²) under the permitted speeds and the gradients (elevation model); the blue line in the speed column. Reserve = scheduled over calculated.",
+    section: "Section",
+    technical: "calculated",
+    scheduled: "scheduled",
     gpsTip:
       "Ride along: place the train by your phone's position (GPS) instead of the estimate. Your position stays on this device; the screen is kept on.",
     gpsWaiting: "GPS: waiting for a position …",

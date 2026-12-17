@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vite-plus/test";
+import { vehicleFor } from "@zugx/vzg/dynamics";
 import { runProfile, runTimes } from "./buchfahrplan.ts";
+
+const R = vehicleFor("R");
 
 const MIN = 60_000;
 
@@ -11,7 +14,7 @@ describe("buchfahrplan run model", () => {
   ];
 
   test("accelerates from and brakes to the stops, keeps to the limits", () => {
-    const p = runProfile(speeds, 0, 20, [0, 20]);
+    const p = runProfile(speeds, 0, 20, [0, 20], R);
     expect(p.v[0]).toBe(0);
     expect(p.v.at(-1)).toBe(0);
     expect(Math.max(...p.v)).toBeCloseTo(100, 5);
@@ -22,8 +25,17 @@ describe("buchfahrplan run model", () => {
     expect(p.t.at(-1)! / 60).toBeLessThan(20);
   });
 
+  test("a climb slows a heavy train, the multiple unit keeps its speed", () => {
+    const flat = runProfile([[0, 20, 160, 160]], 0, 20, [0, 20], vehicleFor("NJ"));
+    const climb = runProfile([[0, 20, 160, 160]], 0, 20, [0, 20], vehicleFor("NJ"), [[0, 20, 25]]);
+    expect(Math.max(...climb.v)).toBeLessThan(Math.max(...flat.v) - 30);
+    expect(climb.t.at(-1)!).toBeGreaterThan(flat.t.at(-1)! + 60);
+    const down = runProfile([[0, 20, 160, 160]], 0, 20, [0, 20], vehicleFor("NJ"), [[0, 20, -25]]);
+    expect(down.t.at(-1)!).toBeLessThan(flat.t.at(-1)!);
+  });
+
   test("stretches the profile to the timetable; position at a time and back", () => {
-    const p = runProfile(speeds, 0, 20, [0, 20]);
+    const p = runProfile(speeds, 0, 20, [0, 20], R);
     const t0 = 1_000_000_000_000;
     const r = runTimes(p, [
       { km: 0, dep: t0 },
@@ -42,7 +54,7 @@ describe("buchfahrplan run model", () => {
   });
 
   test("runs towards decreasing km", () => {
-    const p = runProfile(speeds, 20, 0, [20, 0]);
+    const p = runProfile(speeds, 20, 0, [20, 0], R);
     expect(p.km[1]).toBeCloseTo(19.95, 6);
     const t0 = 0;
     const r = runTimes(p, [

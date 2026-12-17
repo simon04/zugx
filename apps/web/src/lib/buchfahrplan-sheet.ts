@@ -3,7 +3,7 @@
 // own km for the labels. Speeds, stations, main signals, bridges and tunnels of each leg are taken
 // from the track in the direction of travel (Regelgleis 1 towards increasing km, 2 towards
 // decreasing) and mapped to `s`.
-import type { VzgLine, VzgStructure, VzgTrack } from "@zugx/vzg";
+import type { VzgElevation, VzgLine, VzgStructure, VzgTrack } from "@zugx/vzg";
 import type { Chain } from "./buchfahrplan-route.ts";
 
 export interface SheetLeg {
@@ -34,6 +34,8 @@ export interface Sheet {
   legs: SheetLeg[];
   /** [sFrom, sTo, km/h, km/h]: permitted speed in the direction of travel (twice, see runProfile) */
   speeds: [number, number, number | null, number | null][];
+  /** [sFrom, sTo, ‰]: gradient in the direction of travel (positive uphill), where known */
+  grades: [number, number, number][];
   rows: SheetRow[];
   structures: (VzgStructure & { a: number; b: number })[];
   /** whole km of the lines */
@@ -45,10 +47,17 @@ export interface Sheet {
 /** blank km between chains (where the route leaves the data, e.g. abroad) */
 export const GAP = 3;
 
-export function buildSheet(chains: Chain[], lines: Map<string, VzgLine>, names: string[]): Sheet {
+export function buildSheet(
+  chains: Chain[],
+  lines: Map<string, VzgLine>,
+  names: string[],
+  /** elevation profiles of the lines (scripts/elevation.ts), for the gradients */
+  elevations: Map<string, VzgElevation> = new Map(),
+): Sheet {
   const sheet: Sheet = {
     legs: [],
     speeds: [],
+    grades: [],
     rows: [],
     structures: [],
     ticks: [],
@@ -79,6 +88,17 @@ export function buildSheet(chains: Chain[], lines: Map<string, VzgLine>, names: 
         const sb = at(Math.min(b, hi));
         const v = dir > 0 ? up : down;
         sheet.speeds.push([Math.min(sa, sb), Math.max(sa, sb), v, v]);
+      }
+      // gradient sections of the track's elevation profile, in the direction of travel
+      const rail = elevations.get(line.id)?.tracks.find((t) => t.track === track.track)?.rail;
+      for (let q = 1; q < (rail?.length ?? 0); q++) {
+        const [k0, e0] = rail![q - 1]!;
+        const [k1, e1] = rail![q]!;
+        if (k1 <= lo || k0 >= hi || k1 <= k0) continue;
+        const sa = at(Math.max(k0, lo));
+        const sb = at(Math.min(k1, hi));
+        const g = ((e1 - e0) / (k1 - k0)) * dir; // m per km = ‰
+        sheet.grades.push([Math.min(sa, sb), Math.max(sa, sb), Math.round(g * 10) / 10]);
       }
       const seen = new Set<string>();
       const last = sheet.rows.findLast((r) => r.kind !== "signal");
@@ -138,6 +158,7 @@ export function buildSheet(chains: Chain[], lines: Map<string, VzgLine>, names: 
   sheet.length = Math.max(0, s - GAP);
   sheet.rows.sort((a, b) => a.s - b.s);
   sheet.speeds.sort((a, b) => a[0] - b[0]);
+  sheet.grades.sort((a, b) => a[0] - b[0]);
   return sheet;
 }
 

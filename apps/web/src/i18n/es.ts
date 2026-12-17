@@ -483,6 +483,12 @@ export default {
     liveAt: "tiempo real en {n} estaciones, última {station} {time}",
   },
   bfp: {
+    runningTimes: "Tiempos de recorrido: calculado y programado",
+    runningTimesNote:
+      "Calculado con un tren típico de la categoría (velocidad máxima {v} km/h, aceleración de arranque {a} m/s², {p} kW/t, frenado {b} m/s²) bajo las velocidades permitidas y las pendientes (modelo de elevación); la línea azul en la columna de velocidad. Reserva = programado sobre calculado.",
+    section: "Tramo",
+    technical: "calculado",
+    scheduled: "programado",
     gpsTip:
       "Viajar con el tren: posición del tren por el GPS del móvil en lugar de la estimación. La ubicación se queda en este dispositivo; la pantalla permanece encendida.",
     gpsWaiting: "GPS: esperando posición …",

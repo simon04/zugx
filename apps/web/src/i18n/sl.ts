@@ -480,6 +480,12 @@ export default {
     liveAt: "realni čas na {n} postajah, zadnja {station} {time}",
   },
   bfp: {
+    runningTimes: "Vozni časi: izračunani in načrtovani",
+    runningTimesNote:
+      "Izračunano s tipičnim vlakom kategorije (največja hitrost {v} km/h, pospešek pri speljevanju {a} m/s², {p} kW/t, zaviranje {b} m/s²) ob dovoljenih hitrostih in naklonih (višinski model); modra črta v stolpcu hitrosti. Rezerva = načrtovano nad izračunanim.",
+    section: "Odsek",
+    technical: "izračunano",
+    scheduled: "načrtovano",
     gpsTip:
       "Vozi se z vlakom: položaj vlaka po GPS telefona namesto ocene. Lokacija ostane na tej napravi; zaslon ostane prižgan.",
     gpsWaiting: "GPS: čakam na položaj …",

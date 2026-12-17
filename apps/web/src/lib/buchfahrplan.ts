@@ -1,7 +1,8 @@
 // Buchfahrplan (driver's timetable): where a train is between its stops. A minimum running-time
-// profile along the line (permitted speeds, the train's top speed, accelerating from and braking
-// to every stop), stretched per stop-to-stop section to the timetable (or the realtime forecast):
+// profile along the line (permitted speeds, gradients, the train's vehicle model: accelerating
+// from and braking to every stop), stretched per stop-to-stop section to the timetable (or the realtime forecast):
 // the times it passes the stations in between and its position at any moment.
+import { simulate, type Vehicle } from "@zugx/vzg/dynamics";
 
 /** speed sections [kmFrom, kmTo, km/h towards increasing km, km/h towards decreasing] */
 export type SpeedSection = [number, number, number | null, number | null];
@@ -23,8 +24,6 @@ export interface RunProfile {
 }
 
 const STEP = 0.05; // km
-const ACCEL = 0.35; // m/s², a loaded passenger train on the climb
-const BRAKE = 0.5; // m/s², service braking
 
 /** permitted km/h at a km in the direction of travel (unknown: the last known one) */
 function limits(speeds: SpeedSection[], kms: number[], increasing: boolean): number[] {
@@ -40,31 +39,29 @@ function limits(speeds: SpeedSection[], kms: number[], increasing: boolean): num
 
 /**
  * the profile from `from` to `to` km (either way round): every `STEP` km the speed the train can
- * run (forward pass: accelerating, backward pass: braking for limits and stops) and the time
+ * run with its vehicle model (@zugx/vzg/dynamics: tractive effort, resistance, gradient; braking
+ * for limits and stops) and the time
  */
 export function runProfile(
   speeds: SpeedSection[],
   from: number,
   to: number,
   stopKms: number[],
-  vmax = 160,
+  veh: Vehicle,
+  /** [kmFrom, kmTo, ‰ in the direction of travel] */
+  grades: [number, number, number][] = [],
 ): RunProfile {
   const dir = to >= from ? 1 : -1;
   const n = Math.max(1, Math.round(Math.abs(to - from) / STEP));
   const km = Array.from({ length: n + 1 }, (_, i) => from + dir * i * STEP);
-  const lim = limits(speeds, km, dir > 0).map((v) => Math.min(v, vmax) / 3.6);
+  const lim = limits(speeds, km, dir > 0);
   for (const s of stopKms) {
     const i = Math.round(Math.abs(s - from) / STEP);
     if (i >= 0 && i <= n) lim[i] = 0;
   }
-  const ds = STEP * 1000;
-  const v = [...lim];
-  for (let i = 1; i <= n; i++) v[i] = Math.min(v[i]!, Math.sqrt(v[i - 1]! ** 2 + 2 * ACCEL * ds));
-  for (let i = n - 1; i >= 0; i--)
-    v[i] = Math.min(v[i]!, Math.sqrt(v[i + 1]! ** 2 + 2 * BRAKE * ds));
-  const t = [0];
-  for (let i = 1; i <= n; i++) t.push(t[i - 1]! + ds / Math.max(0.5, (v[i - 1]! + v[i]!) / 2));
-  return { km, t, v: v.map((x) => x * 3.6) };
+  const gr = km.map((k) => grades.find((g) => k >= g[0] - 1e-9 && k <= g[1] + 1e-9)?.[2] ?? 0);
+  const run = simulate(veh, lim, gr, STEP);
+  return { km, t: run.t, v: run.v };
 }
 
 /** timetable times along the profile: time at a km, km (and modelled speed) at a time */

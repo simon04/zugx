@@ -484,6 +484,12 @@ export default {
     liveAt: "Echtzeit an {n} Bahnhöfen, zuletzt {station} {time}",
   },
   bfp: {
+    runningTimes: "Fahrzeiten: gerechnet und geplant",
+    runningTimesNote:
+      "Gerechnet mit einem typischen Zug der Gattung (Höchstgeschwindigkeit {v} km/h, Anfahrbeschleunigung {a} m/s², {p} kW/t, Bremsverzögerung {b} m/s²) unter den zulässigen Geschwindigkeiten und den Neigungen (Höhenmodell); die blaue Linie in der Geschwindigkeitsspalte. Reserve = Plan über gerechneter Fahrzeit.",
+    section: "Abschnitt",
+    technical: "gerechnet",
+    scheduled: "Plan",
     gpsTip:
       "Mitfahren: den Zug nach dem Standort des Handys (GPS) statt nach der Schätzung zeigen. Der Standort bleibt auf diesem Gerät; der Bildschirm bleibt an.",
     gpsWaiting: "GPS: warte auf Standort …",

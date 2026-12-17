@@ -8,7 +8,9 @@
 // ?x= time-lapse factor) for trying it out when the train isn't running; ?d=YYYY-MM-DD another
 // day's run (the train page passes its date).
 import type { Trip } from "@zugx/hafas";
-import type { VzgLine, VzgStructure } from "@zugx/vzg";
+import type { VzgElevation, VzgLine, VzgStructure } from "@zugx/vzg";
+import { vehicleFor } from "@zugx/vzg/dynamics";
+import { reserveClass } from "../lib/bf-plan.ts";
 import type { Routing } from "@zugx/vzg/routing";
 import { useEventListener, useIntervalFn, useWakeLock } from "@vueuse/core";
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from "vue";
@@ -27,7 +29,7 @@ import { useAutoRefresh } from "../lib/refresh.ts";
 import type { TipContent } from "../lib/tip.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { slugToTrain, trainSlug } from "../lib/url.ts";
-import { vzgFile, vzgLine } from "../lib/vzg-data.ts";
+import { vzgElevation, vzgFile, vzgLine } from "../lib/vzg-data.ts";
 
 const route = useRoute();
 const router = useRouter();
@@ -107,24 +109,30 @@ watch(stopKey, async () => {
   for (const c of chains) for (const st of c.stops) st.i = cs[st.i]!.i;
   const ids = [...new Set(chains.flatMap((c) => c.legs.map((l) => l.line)))];
   const lines = new Map<string, VzgLine>();
+  const elevations = new Map<string, VzgElevation>();
   await Promise.all(
     ids.map(async (id) => {
-      const l = await vzgLine<VzgLine>(id);
+      const [l, e] = await Promise.all([
+        vzgLine<VzgLine>(id),
+        vzgElevation<VzgElevation>(id).catch(() => undefined),
+      ]);
       if (l) lines.set(id, l);
+      if (e) elevations.set(id, e);
     }),
   );
   sheet.value = buildSheet(
     chains,
     lines,
     (trip.value?.stopovers ?? []).map((s) => s.stop.name),
+    elevations,
   );
 });
 
 usePageTitle(() => [t("bfp.title"), name.value]);
 
 // ---- times: plan and (Live) forecast, per chain: running-time model stretched to the stops
-const VMAX: Record<string, number> = { rjx: 230, rj: 230, ice: 230, nj: 200, ec: 200, ic: 200 };
-const vmax = computed(() => VMAX[trip.value?.line.category.toLowerCase() ?? ""] ?? 160);
+// the category's typical vehicle (@zugx/vzg/dynamics): top speed, tractive effort, braking
+const vehicle = computed(() => vehicleFor(trip.value?.line.category ?? ""));
 const profiles = computed(() => {
   const sh = sheet.value;
   if (!sh) return [];
@@ -135,7 +143,8 @@ const profiles = computed(() => {
           c.s0,
           c.s1,
           c.stops.map((x) => x.s),
-          vmax.value,
+          vehicle.value,
+          sh.grades,
         )
       : undefined,
   );
@@ -226,7 +235,7 @@ function onFix(p: GeolocationPosition) {
         ? Math.max(0, ((best.s - prev.s) * 1000) / dt)
         : undefined;
   // a jump between two fixes is no speed: no more than the train can run
-  const vOk = v !== undefined && v <= (vmax.value / 3.6) * 1.2 ? v : undefined;
+  const vOk = v !== undefined && v <= (vehicle.value.vmax / 3.6) * 1.2 ? v : undefined;
   fix.value = {
     s: best.s,
     t: p.timestamp,
@@ -333,7 +342,7 @@ const sections = computed(() => (sheet.value?.speeds ?? []).map(([a, b, v]) => (
 /** speed axis up to the top speed on the route (not the train's) */
 const vScale = computed(() => {
   const top = Math.max(0, ...sections.value.map((s) => s.v ?? 0));
-  return Math.max(100, Math.ceil(Math.min(top, vmax.value) / 20) * 20);
+  return Math.max(100, Math.ceil(Math.min(top, vehicle.value.vmax) / 20) * 20);
 });
 const vx = (v: number) => COL.v0 + (Math.min(v, vScale.value) / vScale.value) * (COL.v1 - COL.v0);
 const speedPath = computed(() => {
@@ -349,6 +358,55 @@ const speedPath = computed(() => {
   }
   return d;
 });
+/** the calculated speed (running-time model): the speed–distance diagram in the speed column */
+const modelPath = computed(() =>
+  profiles.value
+    .map((p) =>
+      p
+        ? p.km
+            .filter((_, i) => i % 2 === 0 || i === p.km.length - 1)
+            .map((s, k) => {
+              const i = Math.min(p.km.length - 1, k * 2);
+              return `${k ? "L" : "M"}${vx(p.v[i]!).toFixed(1)},${y(s).toFixed(1)}`;
+            })
+            .join("")
+        : "",
+    )
+    .join(""),
+);
+/**
+ * technical (calculated) against scheduled running time per stop-to-stop section: the minimum
+ * by the model and the planned time, the reserve in % of the minimum
+ */
+const runningTimes = computed(() => {
+  const sh = sheet.value;
+  const sts = trip.value?.stopovers ?? [];
+  if (!sh) return [];
+  return sh.chains.flatMap((c, k) => {
+    const p = profiles.value[k];
+    if (!p) return [];
+    const idx = (s: number) => Math.round(Math.abs(s - c.s0) / 0.05);
+    return c.stops.slice(1).flatMap((b, q) => {
+      const a = c.stops[q]!;
+      const tech = (p.t[Math.min(p.t.length - 1, idx(b.s))]! - p.t[idx(a.s)]!) / 60;
+      const dep = ms(sts[a.i]?.dep?.planned);
+      const arr = ms(sts[b.i]?.arr?.planned);
+      const plan = Number.isFinite(dep) && Number.isFinite(arr) ? (arr - dep) / 60_000 : NaN;
+      if (!(tech > 0) || !Number.isFinite(plan)) return [];
+      return [
+        {
+          from: sts[a.i]!.stop.name,
+          to: sts[b.i]!.stop.name,
+          km: Math.abs(b.s - a.s),
+          tech,
+          plan,
+          cls: reserveClass(plan, tech),
+        },
+      ];
+    });
+  });
+});
+const showTimes = ref(false);
 /** new permitted speed where it changes, the Buchfahrplan's column 2 */
 const changes = computed(() => {
   const out: { s: number; v: number }[] = [];
@@ -586,6 +644,7 @@ const vzgHref = (l: { line: VzgLine; track: { track: string }; from: number; dir
         <!-- permitted speed: diagram and the new speed where it changes -->
         <line :x1="COL.v0" :x2="COL.v0" :y1="TOP - 6" :y2="H - BOTTOM" class="grid" />
         <path :d="speedPath" class="speed" />
+        <path :d="modelPath" class="model" />
         <g font-size="10" class="mono">
           <text
             v-for="c in changes"
@@ -742,6 +801,46 @@ const vzgHref = (l: { line: VzgLine; track: { track: string }; from: number; dir
         </template>
       </svg>
     </div>
+    <details
+      v-if="runningTimes.length"
+      class="card mt-3 p-2 text-xs"
+      :open="showTimes"
+      @toggle="showTimes = ($event.target as HTMLDetailsElement).open"
+    >
+      <summary class="cursor-pointer">{{ $t("bfp.runningTimes") }}</summary>
+      <p class="muted my-1">
+        {{
+          $t("bfp.runningTimesNote", {
+            v: vehicle.vmax,
+            a: vehicle.a0,
+            p: vehicle.power,
+            b: vehicle.brake,
+          })
+        }}
+      </p>
+      <table class="dense">
+        <thead>
+          <tr>
+            <th class="text-left">{{ $t("bfp.section") }}</th>
+            <th>km</th>
+            <th>{{ $t("bfp.technical") }}</th>
+            <th>{{ $t("bfp.scheduled") }}</th>
+            <th>{{ $t("bf.plan.reserveCol") }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(r, k) in runningTimes" :key="k">
+            <td>{{ r.from }} – {{ r.to }}</td>
+            <td class="mono text-right">{{ kmText(r.km) }}</td>
+            <td class="mono text-right">{{ r.tech.toFixed(1) }}′</td>
+            <td class="mono text-right">{{ Math.round(r.plan) }}′</td>
+            <td class="mono text-right" :class="`res-${r.cls}`">
+              {{ Math.round(((r.plan - r.tech) / r.tech) * 100) }} %
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </details>
   </section>
 </template>
 
@@ -763,6 +862,22 @@ const vzgHref = (l: { line: VzgLine; track: { track: string }; from: number; dir
   fill: none;
   stroke: var(--fg);
   stroke-width: 1.5;
+}
+/* calculated speed (running-time model) */
+.bfp .model {
+  fill: none;
+  stroke: #3b82f6;
+  stroke-width: 1;
+  opacity: 0.8;
+}
+.res-neg {
+  color: var(--bad);
+}
+.res-mid {
+  color: var(--warn);
+}
+.res-slack {
+  color: var(--muted);
 }
 .bfp .vnum {
   font-weight: 700;
