@@ -22,7 +22,7 @@ const boundaries = shallowRef<VzgBoundaries>();
 // trains per day per km section (netz build, GTFS reference day)
 interface Density {
   day: string;
-  lines: { id: string; km: number[]; n: number[] }[];
+  lines: { id: string; km: number[]; n: number[]; takt?: number[]; sym?: number[] }[];
 }
 const density = shallowRef<Density>();
 // the selected country's network (navbar)
@@ -43,22 +43,58 @@ const DENSITY_BINS = [10, 25, 50, 100, 200, Infinity];
 const DENSITY_COLORS = ["#ffffb2", "#fed976", "#feb24c", "#fd8d3c", "#f03b20", "#bd0026"];
 const DENSITY_WIDTHS = [1.6, 2.2, 2.8, 3.6, 4.6, 6];
 const densityClass = (n: number) => DENSITY_BINS.findIndex((b) => n <= b);
-/** per line: segments between consecutive km posts with their trains per day */
+/** interval classes (basic interval 06–20 h): dense blue to pale, irregular orange */
+const TAKT_CLASSES = [15, 30, 60, 120, 0];
+const TAKT_COLORS = ["#08306b", "#2171b5", "#6baed6", "#c6dbef", "#fd8d3c"];
+const TAKT_WIDTHS = [5, 4, 3, 2.2, 1.8];
+/** per line: segments between consecutive km posts with their trains per day (and interval) */
 const densitySegments = computed(() => {
-  if (attr.value !== "density" || !density.value || !view.value) return [];
+  if ((attr.value !== "density" && attr.value !== "takt") || !density.value || !view.value)
+    return [];
+  const takt = attr.value === "takt";
   const byLine = new Map(density.value.lines.map((l) => [l.id, l]));
-  const out: { id: string; label: string; d: string; n: number; color: string; width: number }[] =
-    [];
+  const out: {
+    id: string;
+    label: string;
+    d: string;
+    n: number;
+    color: string;
+    width: number;
+    tip: string;
+  }[] = [];
   for (const l of network.value?.lines ?? []) {
     const dl = byLine.get(l.id);
     if (!dl || !l.posts) continue;
     const nAt = new Map(dl.km.map((k, i) => [k, dl.n[i]!]));
+    const tAt = new Map(dl.km.map((k, i) => [k, [dl.takt?.[i] ?? 0, dl.sym?.[i] ?? -1] as const]));
     const pts = decodePolyline(l.posts.line);
     const km = l.posts.km;
     for (let i = 1; i < pts.length; i++) {
       if (Math.abs(km[i]! - km[i - 1]!) !== 1) continue;
-      const n = nAt.get(Math.min(km[i]!, km[i - 1]!));
+      const k0 = Math.min(km[i]!, km[i - 1]!);
+      const n = nAt.get(k0);
       if (!n) continue;
+      const day = density.value.day;
+      if (takt) {
+        const [T, sym] = tAt.get(k0) ?? [0, -1];
+        const c = TAKT_CLASSES.indexOf(T) < 0 ? 4 : TAKT_CLASSES.indexOf(T);
+        out.push({
+          id: l.id,
+          label: [l.ref, l.name].filter(Boolean).join(" ") || l.id,
+          d: d([pts[i - 1]!, pts[i]!]),
+          n: T ? 1000 / T : 0,
+          color: TAKT_COLORS[c]!,
+          width: TAKT_WIDTHS[c]! * widthScale.value,
+          tip: [
+            T ? t("vzg.netTaktTip", { t: T }) : t("vzg.netTaktNone"),
+            sym >= 0 ? t("vzg.netTaktSym", { m: sym }) : "",
+            t("vzg.netDensityTip", { n, day }),
+          ]
+            .filter(Boolean)
+            .join(" · "),
+        });
+        continue;
+      }
       const c = densityClass(n);
       out.push({
         id: l.id,
@@ -67,6 +103,7 @@ const densitySegments = computed(() => {
         n,
         color: DENSITY_COLORS[c]!,
         width: DENSITY_WIDTHS[c]! * widthScale.value,
+        tip: t("vzg.netDensityTip", { n, day }),
       });
     }
   }
@@ -77,6 +114,7 @@ const densitySegments = computed(() => {
 const ATTRS = [
   "speed",
   "density",
+  "takt",
   "electrified",
   "etcs",
   "pzb",
@@ -141,6 +179,7 @@ interface Style {
 function style(p: NetPiece, operator?: string): Style {
   switch (attr.value) {
     case "density":
+    case "takt":
       // the base network thin and grey, the densities drawn on top
       return { color: "#d5d8dc", width: 1.2, key: "base" };
     case "speed": {
@@ -198,6 +237,18 @@ const legend = computed<[string, number, string][]>(() => {
               i === DENSITY_BINS.length - 1
                 ? `> ${DENSITY_BINS[i - 1]} ${t("vzg.netPerDay")}`
                 : `${i ? DENSITY_BINS[i - 1]! + 1 : 1}–${DENSITY_BINS[i]} ${t("vzg.netPerDay")}`,
+            ] as [string, number, string],
+        ),
+        ["#d5d8dc", 1.2, t("vzg.netDensityNone")],
+      ];
+    case "takt":
+      return [
+        ...TAKT_CLASSES.map(
+          (T, i) =>
+            [
+              TAKT_COLORS[i]!,
+              TAKT_WIDTHS[i]!,
+              T ? t("vzg.netTaktTip", { t: T }) : t("vzg.netTaktNone"),
             ] as [string, number, string],
         ),
         ["#d5d8dc", 1.2, t("vzg.netDensityNone")],
@@ -360,6 +411,7 @@ const scale = computed(() => {
 const ATTR_LABEL: Record<Attr, string> = {
   speed: "vzg.netSpeed",
   density: "vzg.netDensity",
+  takt: "vzg.netTakt",
   electrified: "vzg.netElectrification",
   etcs: "ETCS",
   pzb: "PZB",
@@ -473,7 +525,9 @@ const url = computed(() => {
           }}{{
             attr === "density"
               ? ` · ${$t("vzg.netDensitySubtitle", { day: density?.day ?? "" })}`
-              : ""
+              : attr === "takt"
+                ? ` · ${$t("vzg.netTaktSubtitle", { day: density?.day ?? "" })}`
+                : ""
           }}
         </text>
         <!-- land and borders (OSM): Austria filled, federal states dashed -->
@@ -545,7 +599,12 @@ const url = computed(() => {
           </a>
         </g>
         <!-- trains per day (density mode), busiest on top; casing for the pale classes -->
-        <g v-if="attr === 'density'" fill="none" stroke-linecap="round" clip-path="url(#net-clip)">
+        <g
+          v-if="attr === 'density' || attr === 'takt'"
+          fill="none"
+          stroke-linecap="round"
+          clip-path="url(#net-clip)"
+        >
           <path
             v-for="(x, i) in densitySegments"
             :key="`dc${i}`"
@@ -561,10 +620,7 @@ const url = computed(() => {
             @click="go(x.id, $event)"
           >
             <path
-              v-tip="{
-                title: x.label,
-                lines: [$t('vzg.netDensityTip', { n: x.n, day: density?.day ?? '' })],
-              }"
+              v-tip="{ title: x.label, lines: [x.tip] }"
               data-tip-at="pointer"
               :d="x.d"
               :stroke="x.color"

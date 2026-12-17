@@ -5,6 +5,7 @@
  */
 import type { VzgLine } from "@zugx/vzg";
 import type { Shape, Trip } from "./gtfs.ts";
+import { detectTakt, mod } from "./takt.ts";
 
 type Coord = [number, number];
 interface Section {
@@ -35,8 +36,28 @@ function segDist(p: Coord, a: Coord, b: Coord, kx: number): number {
 export interface Density {
   /** reference day */
   day: string;
-  /** per line: section start km → trains on the day */
-  lines: { id: string; km: number[]; n: number[] }[];
+  /**
+   * per line: section start km → trains on the day; the basic interval there (minutes, 06–20 h,
+   * the busier direction; 0 = none) and, where both directions run at that interval, the
+   * symmetry minute (the axis nearest to the full hour, minute 0–59; -1 = none)
+   */
+  lines: { id: string; km: number[]; n: number[]; takt?: number[]; sym?: number[] }[];
+}
+
+/** a trip's time (minutes) at a distance along its shape (metres), from its stop times */
+function timeAlong(trip: Trip): ((m: number) => number | undefined) | undefined {
+  const pts = trip.stops.filter((s) => Number.isFinite(s.dist));
+  if (pts.length < 2) return undefined;
+  return (m) => {
+    for (let k = 1; k < pts.length; k++) {
+      const a = pts[k - 1]!;
+      const b = pts[k]!;
+      if (m < a.dist || m > b.dist) continue;
+      const f = b.dist > a.dist ? (m - a.dist) / (b.dist - a.dist) : 0;
+      return a.dep + f * (b.arr - a.dep);
+    }
+    return undefined;
+  };
 }
 
 export function trafficDensity(
@@ -83,10 +104,15 @@ export function trafficDensity(
     return best;
   };
   const counts = new Map<string, number>();
+  /** section → passing times (minutes) towards increasing / decreasing km */
+  const times = new Map<string, [number[], number[]]>();
   for (const trip of trips) {
     const sh = trip.shape ? shapes.get(trip.shape) : undefined;
     if (!sh || sh.lat.length < 2) continue;
     const hit = new Set<string>();
+    const timeAt = timeAlong(trip);
+    /** first time at each section, in the order passed */
+    const passed: { line: string; km: number; t: number }[] = [];
     // resample the shape every stepKm along its polyline
     let carry = 0;
     for (let i = 1; i < sh.lat.length; i++) {
@@ -97,12 +123,46 @@ export function trafficDensity(
       for (let s = carry; s < len; s += stepKm) {
         const f = len ? s / len : 0;
         const sec = near([a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])]);
-        if (sec) hit.add(`${sec.line}@${sec.km}`);
+        if (!sec) continue;
+        const key = `${sec.line}@${sec.km}`;
+        if (!hit.has(key) && timeAt) {
+          const m = sh.dist[i - 1]! + f * (sh.dist[i]! - sh.dist[i - 1]!);
+          const t = Number.isFinite(m) ? timeAt(m) : undefined;
+          if (t !== undefined) passed.push({ line: sec.line, km: sec.km, t });
+        }
+        hit.add(key);
       }
       carry = (((carry - len) % stepKm) + stepKm) % stepKm;
     }
     for (const k of hit) counts.set(k, (counts.get(k) ?? 0) + 1);
+    // direction on each line: from the next (or previous) section passed on the same line
+    for (let q = 0; q < passed.length; q++) {
+      const p = passed[q]!;
+      const o =
+        passed.slice(q + 1).find((x) => x.line === p.line) ??
+        passed.slice(0, q).findLast((x) => x.line === p.line);
+      if (!o || o.km === p.km) continue;
+      const up = (o.km - p.km) * (o.t - p.t) > 0;
+      const key = `${p.line}@${p.km}`;
+      let tt = times.get(key);
+      if (!tt) times.set(key, (tt = [[], []]));
+      tt[up ? 0 : 1].push(p.t);
+    }
   }
+  /** basic interval and symmetry minute of a section */
+  const taktAt = (key: string): [number, number] => {
+    const tt = times.get(key);
+    if (!tt) return [0, -1];
+    const [u, d] = tt.map((x) => detectTakt(x));
+    const main = tt[0].length >= tt[1].length ? u! : d!;
+    const T = main.takt ?? 0;
+    if (!T || u!.takt !== T || d!.takt !== T) return [T, -1];
+    // the symmetry axis repeats every T/2: as the minute of the hour nearest to :00 (59, 0, 1 …)
+    const m = mod((u!.phase + d!.phase) / 2, T / 2);
+    const cands = Array.from({ length: Math.ceil(120 / T) }, (_, k) => mod(m + (k * T) / 2, 60));
+    const best = cands.reduce((a, b) => (Math.min(b, 60 - b) < Math.min(a, 60 - a) ? b : a));
+    return [T, Math.round(best) % 60];
+  };
   const byLine = new Map<string, [number, number][]>();
   for (const [k, n] of counts) {
     const [id, km] = k.split("@") as [string, string];
@@ -116,7 +176,14 @@ export function trafficDensity(
       .sort((a, b) => a[0].localeCompare(b[0]))
       .map(([id, list]) => {
         list.sort((x, y) => x[0] - y[0]);
-        return { id, km: list.map((x) => x[0]), n: list.map((x) => x[1]) };
+        const tk = list.map(([km]) => taktAt(`${id}@${km}`));
+        return {
+          id,
+          km: list.map((x) => x[0]),
+          n: list.map((x) => x[1]),
+          takt: tk.map((x) => x[0]),
+          sym: tk.map((x) => x[1]),
+        };
       }),
   };
 }

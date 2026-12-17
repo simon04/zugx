@@ -559,6 +559,12 @@ export default {
     netDensityNone: "sin trenes en el horario",
     netDensityTip: "{n} trenes el {day}",
     netDensitySubtitle: "trenes al día el {day} (datos de horario)",
+    netTakt: "Intervalo",
+    netTaktTip: "cada {t} min",
+    netTaktNone: "sin intervalo regular",
+    netTaktSym: "minuto de simetría {m}",
+    netTaktSubtitle:
+      "intervalo básico 06–20 h el {day}, sentido con más trenes (datos del horario)",
     netTitle: "Mapa de la red de infraestructura",
     netSubtitle: "{n} líneas · datos de OpenStreetMap · haga clic en una línea para ver su mapa",
     netSpeed: "Velocidad",
