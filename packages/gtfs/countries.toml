@@ -34,6 +34,11 @@ dataUntil = "2027-12-12"
 osm = "austria"
 # line numbers of the national infrastructure manager in OSM (route=tracks ref; ÖBB: "101 01")
 lineRef = '^\d{3} \d{2}$'
+# Stern & Hafferl lines without a route=tracks relation in OSM: their route=train relations
+osmTrainRoutes = [
+  { id = 2396666, name = "Lokalbahn Lambach – Vorchdorf-Eggenberg", operator = "StH", from = "Lambach", to = "Vorchdorf-Eggenberg" },
+  { id = 2396713, name = "Traunseetram", operator = "StH", from = "Gmunden", to = "Vorchdorf-Eggenberg" },
+]
 licence = { name = "Datenlizenz Mobilitätsverbünde Österreich", url = "https://data.mobilitaetsverbuende.at/api/public/v1/licenses/1/versions/2/files/de", source = "Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at, modified by zugx", page = "https://data.mobilitaetsverbuende.at/de/data-sets" }
 # MVO's quirks:
 # - the rail feed lists codeshares a second time under the foreign operators (DB, ČD, PKP, SBB …):

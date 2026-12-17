@@ -30,6 +30,12 @@ export interface Country {
    * route=tracks); one whose ways mostly belong to a route=tracks relation is left out
    */
   osmRailwayRoutes?: boolean;
+  /**
+   * route=train relations taken as lines where OSM has no route=tracks relation (Austria:
+   * Stern & Hafferl's Lambach – Vorchdorf and Gmunden – Vorchdorf); one direction each, its
+   * way members in order, with the line's name, operator and ends
+   */
+  osmTrainRoutes?: { id: number; name: string; operator?: string; from?: string; to?: string }[];
   /** the name tag of the line relations, if not `name` (Italy: `name:it`, South Tyrol's are bilingual) */
   osmNameKey?: string;
   /**

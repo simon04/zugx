@@ -22,6 +22,7 @@ const output = process.argv[3] ?? osmRailPath();
 const lineMembers = currentCountry().osmLineMembers ?? false;
 const railwayRoutes = currentCountry().osmRailwayRoutes ?? false;
 const nameKey = currentCountry().osmNameKey ?? "name";
+const trainRoutes = new Map((currentCountry().osmTrainRoutes ?? []).map((r) => [r.id, r]));
 
 /** way tags kept (the rest is not needed for speed profiles / line diagrams) */
 const WAY_TAGS = [
@@ -77,6 +78,7 @@ const relations: RailExtract["lines"] = [];
 const railwayRels: RailExtract["lines"] = [];
 const candidates = new Map<number, { refs: number[]; tags: Tags }>();
 const memberOnly = new Map<number, { refs: number[]; tags: Tags }>();
+const sideOnly = new Map<number, { refs: number[]; tags: Tags }>();
 let osmDate: string | undefined;
 readPbf(input, {
   header: (h) => {
@@ -104,12 +106,30 @@ readPbf(input, {
     const side = t.service === "yard" || t.service === "siding" || t.service === "spur";
     // sidings and yard tracks only with osmLineMembers, and only where a line relation lists
     // them (countries.toml: Slovenian through-station tracks)
-    if (side && !lineMembers) return;
+    if (side && !lineMembers) {
+      // station tracks of the osmTrainRoutes lines (their train runs over them)
+      if (trainRoutes.size) sideOnly.set(w.id, { refs: w.refs, tags });
+      return;
+    }
     (side || kind !== t.railway ? memberOnly : candidates).set(w.id, { refs: w.refs, tags });
   },
   relation: (r) => {
     const t = r.tags;
     if (t.type !== "route") return;
+    const train = trainRoutes.get(r.id);
+    if (train) {
+      relations.push({
+        id: r.id,
+        ref: "",
+        name: train.name,
+        operator: train.operator ?? t.operator ?? "",
+        ...(train.from ? { from: train.from } : {}),
+        ...(train.to ? { to: train.to } : {}),
+        ...(t.wikidata ? { wikidata: t.wikidata } : {}),
+        ways: r.members.filter((m) => m.type === "way").map((m) => m.ref),
+      });
+      return;
+    }
     if (t.route !== "tracks" && !(railwayRoutes && t.route === "railway")) return;
     (t.route === "tracks" ? relations : railwayRels).push({
       id: r.id,
@@ -140,6 +160,9 @@ for (let i = relations.length - 1; i >= 0; i--) {
 const members = new Set(relations.flatMap((r) => r.ways));
 for (const [id, w] of memberOnly) if (members.has(id)) candidates.set(id, w);
 memberOnly.clear();
+const trainMembers = new Set(relations.filter((r) => trainRoutes.has(r.id)).flatMap((r) => r.ways));
+for (const [id, w] of sideOnly) if (trainMembers.has(id)) candidates.set(id, w);
+sideOnly.clear();
 const ways: RailExtract["ways"] = [];
 for (const [id, w] of candidates) ways.push({ id, nodes: w.refs, tags: w.tags });
 candidates.clear();
