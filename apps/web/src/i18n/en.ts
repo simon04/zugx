@@ -608,10 +608,12 @@ export default {
     cantTip: "Cant u, mm (usual maximum 160)",
     deficiencyTip:
       "Cant deficiency u_f, mm (130 standard, 150 with approval, about 270–300 for tilting trains)",
+    lateralAccTip:
+      "Uncompensated lateral acceleration a_q, m/s² (0.65 conventional, 0.85 standard = u_f 130 mm, 1.0 with approval, about 1.8–2.0 tilting trains); linked to the cant deficiency: a_q = g · u_f / 1500 mm",
     curveSmooth: "+5 km/h per",
     curveSmoothTip:
       "Smoothing: a rise counts only if it lasts this many metres per 5 km/h (a 20 km/h rise needs 4 ×); shorter ones are cut to what their length allows. 0 = off.",
-    curveLegend: "curve limit (≤ {top} km/h, u {u} mm, u_f {uf} mm)",
+    curveLegend: "curve limit (≤ {top} km/h, u {u} mm, u_f {uf} mm ≙ a_q {aq} m/s²)",
     tipCurveLimit: "Curve limit {v} km/h (u {u} mm, u_f {uf} mm)",
     netTakt: "Interval",
     netTaktTip: "every {t} min",

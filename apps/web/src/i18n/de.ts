@@ -616,10 +616,12 @@ export default {
     cantTip: "Überhöhung u, mm (üblich höchstens 160)",
     deficiencyTip:
       "Überhöhungsfehlbetrag u_f, mm (130 Regel, 150 mit Zustimmung, etwa 270–300 für Neigetechnik)",
+    lateralAccTip:
+      "Unausgeglichene Seitenbeschleunigung a_q, m/s² (0,65 herkömmlich, 0,85 Regel = u_f 130 mm, 1,0 mit Zustimmung, etwa 1,8–2,0 Neigetechnik); gekoppelt an den Überhöhungsfehlbetrag: a_q = g · u_f / 1500 mm",
     curveSmooth: "+5 km/h je",
     curveSmoothTip:
       "Glättung: ein Sprung nach oben zählt erst, wenn er je 5 km/h so viele Meter dauert (20 km/h brauchen das Vierfache); kürzere werden auf das gekürzt, was ihre Länge erlaubt. 0 = aus.",
-    curveLegend: "Bogengrenze (≤ {top} km/h, u {u} mm, u_f {uf} mm)",
+    curveLegend: "Bogengrenze (≤ {top} km/h, u {u} mm, u_f {uf} mm ≙ a_q {aq} m/s²)",
     tipCurveLimit: "Bogengrenze {v} km/h (u {u} mm, u_f {uf} mm)",
     netTakt: "Takt",
     netTaktTip: "{t}-Minuten-Takt",

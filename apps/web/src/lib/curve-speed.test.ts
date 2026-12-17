@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { curveProfile, curveSpeed, smoothRises } from "./curve-speed.ts";
+import { curveProfile, curveSpeed, deficiencyFor, lateralAcc, smoothRises } from "./curve-speed.ts";
 
 describe("curve speed", () => {
   it("√(R · (u + u_f) / 11.8), rounded down to 5 km/h", () => {
@@ -7,6 +7,11 @@ describe("curve speed", () => {
     expect(curveSpeed(1000)).toBe(155); // 156.8
     expect(curveSpeed(250, { cant: 100, deficiency: 100 })).toBe(65); // 65.1
     expect(curveSpeed(0)).toBe(0);
+  });
+
+  it("cant deficiency ↔ uncompensated lateral acceleration (a_q = g · u_f / 1500)", () => {
+    expect(lateralAcc(130)).toBeCloseTo(0.85, 2);
+    expect(deficiencyFor(1)).toBeCloseTo(152.9, 1);
   });
 
   it("top speed on straight track, the curve limit in curves", () => {

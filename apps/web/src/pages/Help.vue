@@ -308,9 +308,10 @@ const { locale } = useI18n();
           <strong>Bogengrenze</strong> (Häkchen über dem Diagramm): die Geschwindigkeit, die die
           Bögen zulassen – √(R · (u + u<sub>f</sub>) / 11,8), auf 5 km/h abgerundet und auf die
           Streckenhöchstgeschwindigkeit begrenzt – gestrichelt neben der zulässigen Geschwindigkeit;
-          Überhöhung, Fehlbetrag und Höchstgeschwindigkeit einstellbar; kurze Sprünge nach oben sind
-          geglättet (je 5 km/h mindestens 200 m). Liegt die Strecke deutlich darunter, begrenzt
-          etwas anderes als die Bögen.
+          Überhöhung, Fehlbetrag (oder die Seitenbeschleunigung a<sub>q</sub>) und
+          Höchstgeschwindigkeit einstellbar; kurze Sprünge nach oben sind geglättet (je 5 km/h
+          mindestens 200 m). Liegt die Strecke deutlich darunter, begrenzt etwas anderes als die
+          Bögen.
         </li>
         <li>
           <strong>Infrastrukturnetzkarte</strong> (<code>/vzg/netz</code>): alle Strecken
@@ -744,8 +745,9 @@ const { locale } = useI18n();
         <li>
           <strong>Omejitev v lokih</strong> (kljukica nad diagramom): hitrost, ki jo dopuščajo loki
           – √(R · (u + u<sub>f</sub>) / 11,8), zaokroženo navzdol na 5 km/h in omejeno na največjo
-          hitrost proge – črtkano ob dovoljeni hitrosti; nadvišanje, primanjkljaj in največja
-          hitrost nastavljivi; kratki dvigi so zglajeni (na 5 km/h vsaj 200 m).
+          hitrost proge – črtkano ob dovoljeni hitrosti; nadvišanje, primanjkljaj (ali bočni
+          pospešek a<sub>q</sub>) in največja hitrost nastavljivi; kratki dvigi so zglajeni (na 5
+          km/h vsaj 200 m).
         </li>
         <li>
           <strong>Zemljevid infrastrukturnega omrežja</strong> (<code>/vzg/netz</code>): vse proge
@@ -1197,8 +1199,8 @@ const { locale } = useI18n();
           <strong>Límite por curvas</strong> (casilla sobre el diagrama): la velocidad que permiten
           las curvas – √(R · (u + u<sub>f</sub>) / 11,8), redondeada hacia abajo a 5 km/h y limitada
           a la velocidad máxima de la línea – discontinua junto a la velocidad permitida; peralte,
-          insuficiencia y velocidad máxima ajustables; las subidas cortas se suavizan (cada 5 km/h
-          al menos 200 m).
+          insuficiencia (o la aceleración lateral a<sub>q</sub>) y velocidad máxima ajustables; las
+          subidas cortas se suavizan (cada 5 km/h al menos 200 m).
         </li>
         <li>
           <strong>Mapa de la red de infraestructura</strong> (<code>/vzg/netz</code>): todas las
@@ -1633,9 +1635,10 @@ const { locale } = useI18n();
         <li>
           <strong>Curve limit</strong> (checkbox above the chart): the speed the curves allow – √(R
           · (u + u<sub>f</sub>) / 11.8), rounded down to 5 km/h and capped at the line top speed –
-          dashed next to the permitted speed; cant, cant deficiency and top speed adjustable; short
-          rises are smoothed (at least 200 m per 5 km/h). Where the line runs well below it,
-          something other than the curves limits the speed.
+          dashed next to the permitted speed; cant, cant deficiency (or lateral acceleration
+          a<sub>q</sub>) and top speed adjustable; short rises are smoothed (at least 200 m per 5
+          km/h). Where the line runs well below it, something other than the curves limits the
+          speed.
         </li>
         <li>
           <strong>Infrastructure network map</strong> (<code>/vzg/netz</code>): all lines in

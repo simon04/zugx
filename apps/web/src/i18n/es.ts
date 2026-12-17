@@ -615,10 +615,12 @@ export default {
     cantTip: "Peralte u, mm (máximo habitual 160)",
     deficiencyTip:
       "Insuficiencia de peralte u_f, mm (130 normal, 150 con autorización, unos 270–300 para trenes basculantes)",
+    lateralAccTip:
+      "Aceleración lateral no compensada a_q, m/s² (0,65 convencional, 0,85 normal = u_f 130 mm, 1,0 con autorización, unos 1,8–2,0 trenes basculantes); ligada a la insuficiencia de peralte: a_q = g · u_f / 1500 mm",
     curveSmooth: "+5 km/h cada",
     curveSmoothTip:
       "Suavizado: una subida cuenta solo si dura estos metros por cada 5 km/h (20 km/h necesitan 4 ×); las más cortas se reducen a lo que permite su longitud. 0 = desactivado.",
-    curveLegend: "límite por curvas (≤ {top} km/h, u {u} mm, u_f {uf} mm)",
+    curveLegend: "límite por curvas (≤ {top} km/h, u {u} mm, u_f {uf} mm ≙ a_q {aq} m/s²)",
     tipCurveLimit: "Límite por curvas {v} km/h (u {u} mm, u_f {uf} mm)",
     netTakt: "Intervalo",
     netTaktTip: "cada {t} min",

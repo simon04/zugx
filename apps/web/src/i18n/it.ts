@@ -616,10 +616,12 @@ export default {
     cantTip: "Sopraelevazione u, mm (massimo usuale 160)",
     deficiencyTip:
       "Insufficienza di sopraelevazione u_f, mm (130 normale, 150 con autorizzazione, circa 270–300 per treni ad assetto variabile)",
+    lateralAccTip:
+      "Accelerazione laterale non compensata a_q, m/s² (0,65 tradizionale, 0,85 normale = u_f 130 mm, 1,0 con autorizzazione, circa 1,8–2,0 assetto variabile); legata all'insufficienza di sopraelevazione: a_q = g · u_f / 1500 mm",
     curveSmooth: "+5 km/h ogni",
     curveSmoothTip:
       "Smussatura: un aumento conta solo se dura questi metri per ogni 5 km/h (20 km/h richiedono 4 ×); quelli più brevi sono ridotti a quanto consente la loro lunghezza. 0 = spento.",
-    curveLegend: "limite in curva (≤ {top} km/h, u {u} mm, u_f {uf} mm)",
+    curveLegend: "limite in curva (≤ {top} km/h, u {u} mm, u_f {uf} mm ≙ a_q {aq} m/s²)",
     tipCurveLimit: "Limite in curva {v} km/h (u {u} mm, u_f {uf} mm)",
     netTakt: "Cadenza",
     netTaktTip: "ogni {t} min",

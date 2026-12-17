@@ -19,7 +19,14 @@ import { itemWikidata } from "../lib/wikidata.ts";
 import { download, standaloneSvg } from "../lib/svg-export.ts";
 import type { TipContent } from "../lib/tip.ts";
 import { useLocalStorage } from "@vueuse/core";
-import { CURVE_DEFAULTS, curveProfile, curveSpeed, type CurveParams } from "../lib/curve-speed.ts";
+import {
+  CURVE_DEFAULTS,
+  curveProfile,
+  curveSpeed,
+  deficiencyFor,
+  lateralAcc,
+  type CurveParams,
+} from "../lib/curve-speed.ts";
 
 const route = useRoute();
 const router = useRouter();
@@ -119,8 +126,14 @@ const curveParams = useLocalStorage<CurveParams & { top: number | null }>(
 );
 /** line top speed: as set, else the track's highest permitted speed */
 const curveTop = computed(() => curveParams.value.top || trackTop.value || 160);
-function setCurve(k: "top" | "cant" | "deficiency" | "smooth", v: string) {
+function setCurve(k: "top" | "cant" | "deficiency" | "smooth" | "acc", v: string) {
   const n = Number(v.replace(",", "."));
+  // lateral acceleration: stored as the cant deficiency it stands for
+  if (k === "acc") {
+    if (Number.isFinite(n) && n >= 0 && n <= 3)
+      curveParams.value = { ...curveParams.value, deficiency: Math.round(deficiencyFor(n)) };
+    return;
+  }
   if (k === "top" && (v === "" || n === 0)) curveParams.value = { ...curveParams.value, top: null };
   else if (Number.isFinite(n) && n >= 0 && n <= (k === "smooth" ? 5000 : 400))
     curveParams.value = { ...curveParams.value, [k]: n };
@@ -604,6 +617,19 @@ const fmt = (km: number) => kmText(km, 3);
               />
               mm
             </label>
+            <label class="flex items-center gap-1" v-tip="$t('vzg.lateralAccTip')">
+              ≙ a<sub>q</sub>
+              <input
+                type="number"
+                class="input w-20 py-0"
+                min="0"
+                max="3"
+                step="0.05"
+                :value="lateralAcc(curveParams.deficiency).toFixed(2)"
+                @change="setCurve('acc', ($event.target as HTMLInputElement).value)"
+              />
+              m/s²
+            </label>
             <label class="flex items-center gap-1" v-tip="$t('vzg.curveSmoothTip')">
               {{ $t("vzg.curveSmooth") }}
               <input
@@ -657,6 +683,7 @@ const fmt = (km: number) => kmText(km, 3);
               top: curveTop,
               u: curveParams.cant,
               uf: curveParams.deficiency,
+              aq: lateralAcc(curveParams.deficiency).toFixed(2),
             })
           }}</span
         >

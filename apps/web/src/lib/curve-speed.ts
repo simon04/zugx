@@ -18,6 +18,14 @@ export interface CurveParams {
 }
 export const CURVE_DEFAULTS: CurveParams = { cant: 160, deficiency: 130, smooth: 200 };
 
+/** distance of the wheel–rail contact points, mm (standard gauge) */
+const S = 1500;
+const G = 9.81;
+/** uncompensated lateral acceleration, m/s², of a cant deficiency u_f (mm): a_q = g · u_f / s */
+export const lateralAcc = (deficiency: number) => (G * deficiency) / S;
+/** cant deficiency, mm, of an uncompensated lateral acceleration a_q (m/s²) */
+export const deficiencyFor = (acc: number) => (acc * S) / G;
+
 /** speed a curve allows, km/h, rounded down to 5 */
 export function curveSpeed(
   radius: number,
