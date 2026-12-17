@@ -836,7 +836,9 @@ const turnHooks = computed(() => {
     if (!st || !inRange(si) || arr === null || dep === null) continue;
     if (dep < t0.value || arr > t1.value) continue;
     const px = x(st.km);
-    const dx = 5 * ta.dir * (reversed.value ? -1 : 1);
+    // outward, beyond the end of the arriving train's line; inward at the plot's edge
+    let dx = 5 * ta.dir * (reversed.value ? -1 : 1);
+    if (px + dx < M.left || px + dx > W.value - M.right) dx = -dx;
     out.push({
       d: `M${px.toFixed(1)},${y(arr).toFixed(1)}h${dx}V${y(dep).toFixed(1)}h${-dx}`,
       color: categoryColor(ta.cat, ta.nr),
