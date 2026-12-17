@@ -6,15 +6,15 @@ gauge = "1435"
 wikidata = "Q680692"
 from = "Wien Hbf-Südosttangente (in Wbf)"
 to = "Staatsgrenze nächst Nickelsdorf"
-source = "OpenStreetMap (austria-261113.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+source = "OpenStreetMap (austria-261216.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
 
 [[tracks]]
 track = "1"
 kmFrom = 1.731
 kmTo = 67.418
 length = 65.645
-speeds = [[1.731, 2.36, 100, 100], [2.36, 2.505, 120, 100], [2.505, 4.748, 120, 120], [4.748, 6.76, 100, 100], [6.76, 9.765, 120, 120], [9.765, 12.338, 140, 140], [12.338, 15.013, 80, 80], [15.013, 39.247, 140, 140], [39.247, 44.461, 120, 120], [44.461, 67.418, 140, 140]]
-curves = [[2.674, 2.851, 2400], [4.777, 5.154, 730], [5.229, 5.455, 930], [5.959, 6.34, 690], [6.412, 6.903, 830], [7.904, 7.972, 2640], [8.084, 8.152, 2450], [8.378, 8.68, 2270], [8.979, 9.177, 2370], [9.301, 9.648, 2640], [9.874, 10.002, 2180], [11.777, 12.748, 1960], [13.949, 14.274, 2010], [18.605, 19.73, 1880], [22.083, 22.509, 1960], [39.372, 39.472, 1570], [39.596, 39.72, 1890], [43.156, 44.204, 1520], [45.503, 46.104, 1960], [48.306, 49.309, 1850], [54.071, 55.147, 1920], [62.009, 62.159, 2750], [62.259, 62.36, 2880], [62.46, 62.61, 2700]]
+speeds = [[1.731, 2.36, 100, 100], [2.36, 2.505, 120, 100], [2.505, 4.748, 120, 120], [4.748, 6.76, 100, 100], [6.76, 9.765, 120, 120], [9.765, 39.247, 140, 140], [39.247, 44.461, 120, 120], [44.461, 67.418, 140, 140]]
+curves = [[2.674, 2.851, 2400], [4.777, 5.154, 730], [5.229, 5.455, 930], [5.959, 6.34, 690], [6.412, 6.903, 830], [7.904, 7.972, 2640], [8.084, 8.152, 2450], [8.378, 8.68, 2270], [8.979, 9.177, 2370], [9.301, 9.648, 2640], [9.874, 10.002, 2180], [11.777, 12.748, 1950], [13.949, 14.274, 2010], [18.605, 19.73, 1880], [22.083, 22.509, 1960], [39.372, 39.472, 1570], [39.596, 39.72, 1890], [43.156, 44.204, 1520], [45.503, 46.104, 1960], [48.306, 49.309, 1850], [54.071, 55.147, 1920], [62.009, 62.159, 2750], [62.259, 62.36, 2880], [62.46, 62.61, 2700]]
 points = [
   { km = 1.921, kind = "signal", label = "H022/j,ay14", signal = "distant,main,shunting", dir = 1, measured = true },
   { km = 1.928, kind = "signal", label = "1C2", signal = "main_repeated", dir = -1, measured = true },
@@ -61,20 +61,21 @@ points = [
   { km = 10.894, kind = "signal", label = "B1", signal = "main", dir = 1, measured = true },
   { km = 11.251, kind = "signal", label = "b911", signal = "distant", dir = 1, measured = true },
   { km = 11.332, kind = "signal", label = "Z1/z", signal = "distant,main", dir = -1, measured = true },
+  { km = 12.008, kind = "signal", label = "3B911", signal = "main_repeated", dir = 1, measured = true },
+  { km = 12.116, kind = "signal", label = "2B911", signal = "main_repeated", dir = 1, measured = true },
+  { km = 12.187, kind = "signal", label = "1B911", signal = "main_repeated", dir = 1, measured = true },
   { km = 12.338, kind = "signal", label = "B911/r", signal = "distant,main", dir = 1, measured = true },
   { km = 12.5, kind = "signal", label = "z1", signal = "distant", dir = -1, measured = true },
-  { km = 12.551, kind = "signal", label = "VHT101", signal = "shunting", dir = -1, measured = true },
-  { km = 12.558, kind = "signal", signal = "speed_limit_distant", dir = 1 },
-  { km = 12.647, kind = "signal", label = "V101R", signal = "shunting", dir = 1, measured = true },
-  { km = 13.157, kind = "signal", label = "H201", signal = "main", dir = -1, measured = true },
-  { km = 13.188, kind = "station", label = "Himberg", uic = "8100950", pos = [48.08198, 16.44509], measured = true },
-  { km = 13.977, kind = "signal", label = "R201", signal = "main", dir = 1, measured = true },
-  { km = 14.717, kind = "signal", label = "V301H", signal = "shunting", dir = -1, measured = true },
-  { km = 14.813, kind = "signal", label = "VHT301", signal = "shunting", dir = 1, measured = true },
+  { km = 12.554, kind = "signal", label = "VHT101", signal = "shunting", dir = -1, measured = true },
+  { km = 12.631, kind = "signal", label = "V101R", signal = "shunting", dir = 1, measured = true },
+  { km = 13.17, kind = "signal", label = "H201", signal = "main", dir = -1, measured = true },
+  { km = 13.252, kind = "station", label = "Himberg", pos = [48.08198, 16.44509], uic = "8100950" },
+  { km = 13.914, kind = "signal", label = "1R201", signal = "main_repeated", dir = 1, measured = true },
+  { km = 14.118, kind = "signal", label = "R201", signal = "main", dir = 1, measured = true },
+  { km = 14.712, kind = "signal", label = "V301H", signal = "shunting", dir = -1, measured = true },
+  { km = 14.804, kind = "signal", label = "VHT301", signal = "shunting", dir = 1, measured = true },
   { km = 15.008, kind = "signal", label = "ba11", signal = "distant", dir = 1, measured = true },
   { km = 15.013, kind = "signal", label = "Za11/h", signal = "distant,main,speed_limit", dir = -1, measured = true },
-  { km = 15.085, kind = "signal", signal = "speed_limit_distant", dir = -1 },
-  { km = 15.159, kind = "signal", signal = "crossing_distant", dir = -1 },
   { km = 16.113, kind = "signal", label = "za11", signal = "distant,speed_limit_distant", dir = -1, measured = true },
   { km = 16.14, kind = "signal", label = "Ba11", signal = "main", dir = 1, measured = true },
   { km = 16.41, kind = "signal", label = "Zb21", signal = "main", dir = -1, measured = true },
@@ -256,7 +257,7 @@ points = [
 structures = [
   { kind = "bridge", kmFrom = 10.165, kmTo = 10.205, length = 40 },
   { kind = "bridge", kmFrom = 10.921, kmTo = 10.983, length = 64 },
-  { kind = "bridge", kmFrom = 11.792, kmTo = 11.815, length = 23 },
+  { kind = "bridge", kmFrom = 11.792, kmTo = 11.814, length = 23 },
   { kind = "bridge", kmFrom = 20.256, kmTo = 20.274, length = 18 },
   { kind = "bridge", kmFrom = 21.153, kmTo = 21.182, length = 28 },
   { kind = "bridge", kmFrom = 21.301, kmTo = 21.314, length = 13 },
@@ -276,23 +277,21 @@ structures = [
 segments = [
   { line = "q~qcHi}igB{vCp~H}H`WuFlWyD~Xuz@b|HsDhX{EpVmHhY{r@d_CwDvR}BpUq@~PAxRhPlmKa@l[sB~VuBvM{CdMkbAbfD{EvKyG|Kin@rx@", v = 140 },
   { line = "_}_dHk`teBgOlS}GbNmGxS{D`WgLbnB}A`^qIfuCm@bg@", v = 120 },
-  { line = "u`bdHkcgeBwCt_B_c@zug@sAn[ik@tfEeG`XcJvUyJ`PmNvOq_DduC", v = 140 },
-  { line = "ogkdHy_mcB{b@`a@gLhIy|@fb@gM|D{JtA", v = 80 },
-  { line = "qpodHqgjcBoNR_MiA}bBy]wKuA", v = 140 },
+  { line = "u`bdHkcgeBwCt_Bgc@t{g@q@|OoBlSsj@j_EiGvU}HdR{IpNmNvOifEvyDoLtHun@lZoMrFmL`DyMnAgKEoM}Aa`B_]wKuA", v = 140 },
   { line = "w~sdHwjkcBmO_AkO^gOrBoOhEcUhLaiA|q@", v = 120 },
   { line = "o`ydHqaicB}GhIyJpVuFvG{a@`VoTzDuIzH", v = 100 },
   { line = "_`|dHcpfcBosAt`B{Rf[", v = 120 },
   { line = "kh_eHerbcBkX`d@", v = 100 },
 ]
-posts = [[67, 47.94064, 17.09088], [66, 47.94585, 17.07991], [65, 47.95104, 17.069], [64, 47.95625, 17.05804], [63, 47.96144, 17.04711], [62, 47.96587, 17.0355], [61, 47.96837, 17.02263], [60, 47.9708, 17.00974], [59, 47.97322, 16.99683], [58, 47.97565, 16.98392], [57, 47.9789, 16.97145], [56, 47.98351, 16.95993], [55, 47.98812, 16.94842], [54, 47.98967, 16.93537], [53, 47.98909, 16.92197], [52, 47.9885, 16.9086], [51, 47.9879, 16.89497], [50, 47.98732, 16.88188], [49, 47.98706, 16.86853], [48, 47.99039, 16.85616], [47, 47.995, 16.84463], [46, 47.99964, 16.83317], [45, 48.00616, 16.82399], [44, 48.01305, 16.81535], [43, 48.01665, 16.80326], [42, 48.01821, 16.79009], [41, 48.01932, 16.7768], [40, 48.02026, 16.76344], [39, 48.02096, 16.75003], [38, 48.02155, 16.73665], [37, 48.02192, 16.72328], [36, 48.0223, 16.70984], [35, 48.02268, 16.69651], [34, 48.02306, 16.68308], [33, 48.02344, 16.66964], [32, 48.02381, 16.65621], [31, 48.02422, 16.64287], [30, 48.02458, 16.62936], [29, 48.02492, 16.61601], [28, 48.02529, 16.60261], [27, 48.02565, 16.58925], [26, 48.02602, 16.57585], [25, 48.02639, 16.56237], [24, 48.02675, 16.54897], [23, 48.02711, 16.53558], [22, 48.02816, 16.52231], [21, 48.031, 16.50958], [20, 48.03384, 16.49691], [19, 48.03801, 16.48502], [18, 48.04519, 16.47705], [17, 48.05307, 16.46968], [16, 48.06018, 16.46304], [15, 48.06802, 16.45572], [14, 48.07572, 16.44876], [13, 48.0841, 16.44391], [12, 48.09291, 16.44165], [11, 48.10174, 16.44418], [10, 48.11055, 16.44689], [9, 48.11951, 16.44716], [8, 48.12829, 16.44252], [7, 48.13659, 16.43696], [6, 48.14343, 16.42849], [5, 48.15182, 16.42428], [4, 48.15908, 16.41644], [3, 48.16622, 16.4082], [2, 48.17279, 16.39904]]
+posts = [[67, 47.94064, 17.09088], [66, 47.94585, 17.07991], [65, 47.95104, 17.069], [64, 47.95625, 17.05804], [63, 47.96144, 17.04711], [62, 47.96587, 17.0355], [61, 47.96837, 17.02263], [60, 47.9708, 17.00974], [59, 47.97322, 16.99683], [58, 47.97565, 16.98392], [57, 47.9789, 16.97145], [56, 47.98351, 16.95993], [55, 47.98812, 16.94842], [54, 47.98967, 16.93537], [53, 47.98909, 16.92197], [52, 47.9885, 16.9086], [51, 47.9879, 16.89497], [50, 47.98732, 16.88188], [49, 47.98706, 16.86853], [48, 47.99039, 16.85616], [47, 47.995, 16.84463], [46, 47.99964, 16.83317], [45, 48.00616, 16.82399], [44, 48.01305, 16.81535], [43, 48.01665, 16.80326], [42, 48.01821, 16.79009], [41, 48.01932, 16.7768], [40, 48.02026, 16.76344], [39, 48.02096, 16.75003], [38, 48.02155, 16.73665], [37, 48.02192, 16.72328], [36, 48.0223, 16.70984], [35, 48.02268, 16.69651], [34, 48.02306, 16.68308], [33, 48.02344, 16.66964], [32, 48.02381, 16.65621], [31, 48.02422, 16.64287], [30, 48.02458, 16.62936], [29, 48.02492, 16.61601], [28, 48.02529, 16.60261], [27, 48.02565, 16.58925], [26, 48.02602, 16.57585], [25, 48.02639, 16.56237], [24, 48.02675, 16.54897], [23, 48.02711, 16.53558], [22, 48.02816, 16.52231], [21, 48.031, 16.50958], [20, 48.03384, 16.49691], [19, 48.03801, 16.48502], [18, 48.04519, 16.47705], [17, 48.05307, 16.46968], [16, 48.06018, 16.46304], [15, 48.06802, 16.45572], [14, 48.07572, 16.44876], [13, 48.0841, 16.44391], [12, 48.0929, 16.44165], [11, 48.10174, 16.44418], [10, 48.11055, 16.44689], [9, 48.11951, 16.44716], [8, 48.12829, 16.44252], [7, 48.13659, 16.43696], [6, 48.14343, 16.42849], [5, 48.15182, 16.42428], [4, 48.15908, 16.41644], [3, 48.16622, 16.4082], [2, 48.17279, 16.39904]]
 
 [[tracks]]
 track = "2"
 kmFrom = 1.731
 kmTo = 67.418
 length = 65.65
-speeds = [[1.731, 2.36, 100, 100], [2.36, 2.505, 120, 100], [2.505, 4.748, 120, 120], [4.748, 6.705, 100, 100], [6.705, 9.766, 120, 120], [9.766, 12.338, 140, 140], [12.338, 15.013, 80, 80], [15.013, 39.247, 140, 140], [39.247, 44.461, 120, 120], [44.461, 66.185, 140, 140], [66.185, 66.276, 60, 60], [66.276, 67.418, 140, 140]]
-curves = [[2.679, 2.856, 2340], [4.782, 5.133, 630], [5.209, 5.46, 900], [5.961, 6.337, 680], [6.411, 6.791, 810], [7.913, 7.989, 2660], [8.112, 8.174, 2440], [8.383, 8.685, 2240], [8.935, 9.184, 2570], [9.308, 9.655, 2650], [9.881, 9.983, 2100], [11.784, 12.729, 1960], [13.928, 14.278, 2030], [18.609, 19.731, 1890], [22.084, 22.51, 1940], [39.346, 39.471, 1830], [39.596, 39.72, 1890], [43.178, 44.207, 1520], [45.506, 46.106, 1940], [48.332, 49.307, 1860], [54.068, 55.122, 1890], [62.009, 62.21, 2780], [62.335, 62.41, 2810], [62.535, 62.61, 2910], [66.266, 66.316, 2190]]
+speeds = [[1.731, 2.36, 100, 100], [2.36, 2.505, 120, 100], [2.505, 4.748, 120, 120], [4.748, 6.705, 100, 100], [6.705, 9.766, 120, 120], [9.766, 39.247, 140, 140], [39.247, 44.461, 120, 120], [44.461, 66.185, 140, 140], [66.185, 66.276, 60, 60], [66.276, 67.418, 140, 140]]
+curves = [[2.679, 2.856, 2340], [4.782, 5.133, 630], [5.209, 5.46, 900], [5.961, 6.337, 680], [6.411, 6.791, 810], [7.913, 7.989, 2660], [8.112, 8.174, 2440], [8.383, 8.685, 2240], [8.935, 9.184, 2570], [9.308, 9.655, 2650], [9.881, 9.983, 2100], [11.784, 12.728, 1960], [13.928, 14.278, 2030], [18.609, 19.731, 1890], [22.084, 22.51, 1940], [39.346, 39.471, 1830], [39.596, 39.72, 1890], [43.178, 44.207, 1520], [45.506, 46.106, 1940], [48.332, 49.307, 1860], [54.068, 55.122, 1890], [62.009, 62.21, 2780], [62.335, 62.41, 2810], [62.535, 62.61, 2910], [66.266, 66.316, 2190]]
 points = [
   { km = 1.921, kind = "signal", label = "H022/j,ay14", signal = "distant,main,shunting", dir = 1, measured = true },
   { km = 1.928, kind = "signal", label = "1C2", signal = "main_repeated", dir = -1, measured = true },
@@ -342,22 +341,18 @@ points = [
   { km = 10.894, kind = "signal", label = "A1", signal = "main", dir = 1, measured = true },
   { km = 11.251, kind = "signal", label = "a912", signal = "distant,speed_limit_distant", dir = 1, measured = true },
   { km = 11.332, kind = "signal", label = "Y1/y", signal = "distant,main", dir = -1, measured = true },
+  { km = 12.116, kind = "signal", label = "1A912", signal = "main_repeated", dir = 1, measured = true },
   { km = 12.338, kind = "signal", label = "A912/r", signal = "distant,main,speed_limit", dir = 1, measured = true },
   { km = 12.5, kind = "signal", label = "y1", signal = "distant", dir = -1, measured = true },
-  { km = 12.551, kind = "signal", label = "VHT102", signal = "shunting", dir = -1, measured = true },
-  { km = 12.559, kind = "signal", signal = "speed_limit_distant", dir = 1 },
-  { km = 12.667, kind = "signal", label = "V102R", signal = "shunting", dir = 1, measured = true },
-  { km = 13.157, kind = "signal", label = "H202", signal = "main", dir = -1, measured = true },
-  { km = 13.188, kind = "station", label = "Himberg", uic = "8100950", pos = [48.08198, 16.44509], measured = true },
-  { km = 13.48, kind = "signal", signal = "speed_limit", dir = 1 },
-  { km = 13.489, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 12.554, kind = "signal", label = "VHT102", signal = "shunting", dir = -1, measured = true },
+  { km = 12.67, kind = "signal", label = "V102R", signal = "shunting", dir = 1, measured = true },
+  { km = 13.165, kind = "signal", label = "H202", signal = "main", dir = -1, measured = true },
+  { km = 13.252, kind = "station", label = "Himberg", pos = [48.08198, 16.44509], uic = "8100950" },
   { km = 13.914, kind = "signal", label = "R202", signal = "main", dir = 1, measured = true },
   { km = 14.717, kind = "signal", label = "V302H", signal = "shunting", dir = -1, measured = true },
-  { km = 14.813, kind = "signal", label = "VHT302", signal = "shunting", dir = 1, measured = true },
+  { km = 14.804, kind = "signal", label = "VHT302", signal = "shunting", dir = 1, measured = true },
   { km = 15.008, kind = "signal", label = "aa12", signal = "distant", dir = 1, measured = true },
   { km = 15.013, kind = "signal", label = "Ya12/h", signal = "distant,main", dir = -1, measured = true },
-  { km = 15.086, kind = "signal", signal = "speed_limit_distant", dir = -1 },
-  { km = 15.161, kind = "signal", signal = "crossing_distant", dir = -1 },
   { km = 16.113, kind = "signal", label = "ya12", signal = "distant", dir = -1, measured = true },
   { km = 16.14, kind = "signal", label = "Aa12", signal = "main", dir = 1, measured = true },
   { km = 16.41, kind = "signal", label = "Yb22", signal = "main", dir = -1, measured = true },
@@ -554,7 +549,7 @@ points = [
 structures = [
   { kind = "bridge", kmFrom = 10.169, kmTo = 10.209, length = 40 },
   { kind = "bridge", kmFrom = 10.923, kmTo = 10.989, length = 66 },
-  { kind = "bridge", kmFrom = 11.796, kmTo = 11.818, length = 23 },
+  { kind = "bridge", kmFrom = 11.796, kmTo = 11.819, length = 23 },
   { kind = "bridge", kmFrom = 20.254, kmTo = 20.271, length = 17 },
   { kind = "bridge", kmFrom = 21.153, kmTo = 21.181, length = 28 },
   { kind = "bridge", kmFrom = 21.302, kmTo = 21.315, length = 13 },
@@ -576,9 +571,7 @@ segments = [
   { line = "scscHkoggBwAlE", v = 60 },
   { line = "kfscH}hggB{nBjjFcLh`@eHfb@w{@|aIuDjXyErVoHfY{q@p|ByFpZwB~XY`YvPrtKi@~XmDj]kGzW_z@lrC_GbQsMlVin@rx@", v = 140 },
   { line = "{|_dHc`teBuMfQmIhPmGtSyD~VwNlhC_J~yCm@bg@", v = 120 },
-  { line = "m`bdHicgeBwCr_B_c@zsg@sAp]_k@reEoGhY}IjUaKnPaOjP__DptC", v = 140 },
-  { line = "kgkdHo_mcB{b@`a@iLhIa{@la@uMhEeLdB", v = 80 },
-  { line = "opodHegjcBqNRyLiAccBy]wKuA", v = 140 },
+  { line = "m`bdHicgeBwCr_Bgc@v{g@}@xRyBnSaj@x|DeGnUwHzQcJ~NaOjPweEbyDoLvH_q@t[_MbFmLtCcLbAkLKmLwA_`B_]wKuA", v = 140 },
   { line = "w~sdHkjkcBuN}@cP^uLzA}Q|EeUjL_iA~q@", v = 120 },
   { line = "k`ydHcaicBoGnHeKdWkFpGkb@~UoTzDuIzH", v = 100 },
   { line = "_`|dHcpfcBosAt`B{Rf[", v = 120 },

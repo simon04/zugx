@@ -6,7 +6,7 @@ gauge = "1435"
 wikidata = "Q109907736"
 from = "Wörgl Hbf (in W)"
 to = "Innsbruck Hbf (in I)"
-source = "OpenStreetMap (austria-261113.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+source = "OpenStreetMap (austria-261216.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
 
 [[tracks]]
 track = "1"
@@ -25,7 +25,7 @@ points = [
   { km = 17.024, kind = "signal", label = "V501R", signal = "shunting", dir = 1 },
   { km = 17.084, kind = "signal", label = "L1/h", signal = "distant,main,speed_limit_distant", dir = -1, measured = true },
   { km = 17.365, kind = "signal", label = "G1/n", signal = "distant,main,speed_limit_distant", dir = 1, measured = true },
-  { km = 17.911, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 17.912, kind = "signal", signal = "speed_limit", dir = 1 },
   { km = 18.046, kind = "signal", label = "GA541", signal = "speed_limit", dir = 1, measured = true },
   { km = 18.048, kind = "signal", label = "V541H", signal = "shunting", dir = -1 },
   { km = 18.1, kind = "signal", label = "V541R", signal = "shunting", dir = 1 },
@@ -783,6 +783,13 @@ station = "Wörgl Hauptbahnhof"
 lines = [
   { id = "101-03", ref = "101 03", name = "Salzburg-Tiroler-Bahn", km = 192.359 },
   { id = "302-01", ref = "302 01", name = "Unterinntalbahn", km = 15.972 },
+]
+
+[[connections]]
+km = 22.308
+station = "Wörgl Kundl"
+lines = [
+  { id = "101-15", ref = "101 15", km = 22.308 },
 ]
 
 [[connections]]

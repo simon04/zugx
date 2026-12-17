@@ -3,20 +3,31 @@ ref = "101 11"
 name = "Westbahn"
 operator = "ÖBB-Infrastruktur AG"
 gauge = "1435"
-source = "OpenStreetMap (austria-261113.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+from = "Marchtrenk"
+to = "Wels Hbf"
+source = "OpenStreetMap (austria-261216.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
 
 [[tracks]]
 track = "1"
-kmFrom = 208.3
-kmTo = 211.18
-length = 2.877
-speeds = [[208.3, 211.18, 160, 160]]
-curves = []
+kmFrom = 205.942
+kmTo = 212.977
+length = 7.025
+speeds = [[205.942, 207.999, 120, 120], [207.999, 211.746, 160, 160], [211.746, 212.212, 40, 40], [212.212, 212.232, 40, 60], [212.232, 212.977, 40, 40]]
+curves = [[206.968, 207.044, 2970], [207.369, 207.644, 1380], [207.744, 207.97, 1490], [211.848, 212.102, 1200], [212.177, 212.277, 1180], [212.602, 212.727, 1520]]
 points = [
+  { km = 205.942, kind = "signal", label = "H301", signal = "main", dir = -1, measured = true },
+  { km = 206.141, kind = "station", label = "Marchtrenk", uic = "8101079", pos = [48.20129, 14.10003] },
+  { km = 206.215, kind = "signal", label = "G301", signal = "main,shunting,speed_limit", dir = 1, measured = true },
+  { km = 206.688, kind = "signal", label = "Sch401H", signal = "minor", dir = -1, measured = true },
+  { km = 206.793, kind = "signal", label = "r/Gl401", signal = "distant,speed_limit_distant", dir = 1, measured = true },
+  { km = 207.22, kind = "signal", label = "Sch401R", signal = "minor", dir = 1, measured = true },
+  { km = 207.349, kind = "signal", label = "U501/h", signal = "distant,main,speed_limit,speed_limit_distant", dir = -1, measured = true },
+  { km = 207.621, kind = "signal", label = "1R501", signal = "main_repeated", dir = 1, measured = true },
+  { km = 207.822, kind = "signal", label = "R501/g,r", signal = "distant,main,speed_limit", dir = 1, measured = true },
   { km = 208.3, kind = "signal", label = "V531H", signal = "shunting", dir = -1, measured = true },
   { km = 208.564, kind = "signal", label = "V531R", signal = "shunting", dir = 1, measured = true },
-  { km = 208.778, kind = "signal", label = "SN/W53PS", signal = "main_repeated", dir = 1, measured = true },
   { km = 208.778, kind = "signal", label = "H601/u", signal = "distant,main,speed_limit,speed_limit_distant", dir = -1, measured = true },
+  { km = 208.778, kind = "signal", label = "SN/W53PS", signal = "main_repeated", dir = 1, measured = true },
   { km = 208.964, kind = "signal", label = "V701H", signal = "shunting", dir = -1, measured = true },
   { km = 209.129, kind = "signal", label = "R701", signal = "main", dir = 1, measured = true },
   { km = 209.169, kind = "signal", label = "VHT711", signal = "shunting", dir = 1, measured = true },
@@ -25,26 +36,53 @@ points = [
   { km = 210.17, kind = "signal", label = "1Zd11", signal = "main_repeated", dir = -1, measured = true },
   { km = 211.017, kind = "signal", label = "zd11", signal = "distant,speed_limit_distant", dir = -1, measured = true },
   { km = 211.18, kind = "signal", label = "Bd11/r", signal = "distant,main", dir = 1, measured = true },
+  { km = 211.392, kind = "signal", label = "VHT104", signal = "shunting", dir = -1, measured = true },
+  { km = 211.746, kind = "signal", label = "V104R", signal = "shunting", dir = 1, measured = true },
+  { km = 211.847, kind = "signal", label = "V704H", signal = "shunting", dir = -1, measured = true },
+  { km = 211.973, kind = "signal", label = "V704R", signal = "shunting", dir = 1, measured = true },
+  { km = 212.061, kind = "signal", label = "V11H", signal = "shunting", dir = -1, measured = true },
+  { km = 212.141, kind = "signal", label = "V26", signal = "shunting", dir = 1, measured = true },
+  { km = 212.321, kind = "signal", label = "H22", signal = "main", dir = -1, measured = true },
+  { km = 212.898, kind = "station", label = "Wels Hauptbahnhof", uic = "8101081", ele = 316, pos = [48.16595, 14.02651] },
+  { km = 212.977, kind = "signal", label = "R22", signal = "main", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 207.677, kmTo = 207.829, length = 153 },
+  { kind = "bridge", kmFrom = 208.187, kmTo = 208.276, length = 89 },
+  { kind = "bridge", kmFrom = 212.122, kmTo = 212.165, length = 43 },
 ]
 
 [tracks.geo]
 segments = [
-  { line = "y_ceHuk|tA|aBx~D", v = 160 },
+  { line = "ml~dHeirtAqFiXgFg`@", v = 40 },
+  { line = "g{~dHwcttAMq@", v = 60 },
+  { line = "u{~dHiettA}CoNuGkP", v = 40 },
+  { line = "ii_eHefutA_`CkxF", v = 160 },
+  { line = "ijceHq_}tAmO{e@_Pi]mb@mdA", v = 120 },
 ]
-posts = [[209, 48.18571, 14.06941], [210, 48.18026, 14.05874], [211, 48.17484, 14.04835]]
+posts = [[212, 48.16926, 14.0375], [211, 48.17484, 14.04835], [210, 48.18026, 14.05874], [209, 48.18571, 14.06941], [208, 48.19124, 14.08007], [207, 48.1965, 14.09096], [206, 48.20194, 14.10167]]
 
 [[tracks]]
 track = "2"
-kmFrom = 208.3
-kmTo = 211.18
-length = 2.877
-speeds = [[208.3, 211.18, 160, 160]]
-curves = []
+kmFrom = 205.942
+kmTo = 212.977
+length = 7.025
+speeds = [[205.942, 207.999, 120, 120], [207.999, 211.746, 160, 160], [211.746, 212.212, 40, 40], [212.212, 212.232, 40, 60], [212.232, 212.977, 40, 40]]
+curves = [[206.968, 207.044, 2970], [207.369, 207.644, 1380], [207.744, 207.97, 1490], [211.848, 212.102, 1200], [212.177, 212.277, 1180], [212.602, 212.727, 1520]]
 points = [
+  { km = 205.942, kind = "signal", label = "H301", signal = "main", dir = -1, measured = true },
+  { km = 206.141, kind = "station", label = "Marchtrenk", uic = "8101079", pos = [48.20129, 14.10003] },
+  { km = 206.215, kind = "signal", label = "G301", signal = "main,shunting,speed_limit", dir = 1, measured = true },
+  { km = 206.688, kind = "signal", label = "Sch401H", signal = "minor", dir = -1, measured = true },
+  { km = 206.793, kind = "signal", label = "r/Gl401", signal = "distant,speed_limit_distant", dir = 1, measured = true },
+  { km = 207.22, kind = "signal", label = "Sch401R", signal = "minor", dir = 1, measured = true },
+  { km = 207.349, kind = "signal", label = "U501/h", signal = "distant,main,speed_limit,speed_limit_distant", dir = -1, measured = true },
+  { km = 207.621, kind = "signal", label = "1R501", signal = "main_repeated", dir = 1, measured = true },
+  { km = 207.822, kind = "signal", label = "R501/g,r", signal = "distant,main,speed_limit", dir = 1, measured = true },
   { km = 208.3, kind = "signal", label = "V531H", signal = "shunting", dir = -1, measured = true },
   { km = 208.564, kind = "signal", label = "V531R", signal = "shunting", dir = 1, measured = true },
-  { km = 208.778, kind = "signal", label = "SN/W53PS", signal = "main_repeated", dir = 1, measured = true },
   { km = 208.778, kind = "signal", label = "H601/u", signal = "distant,main,speed_limit,speed_limit_distant", dir = -1, measured = true },
+  { km = 208.778, kind = "signal", label = "SN/W53PS", signal = "main_repeated", dir = 1, measured = true },
   { km = 208.964, kind = "signal", label = "V701H", signal = "shunting", dir = -1, measured = true },
   { km = 209.129, kind = "signal", label = "R701", signal = "main", dir = 1, measured = true },
   { km = 209.169, kind = "signal", label = "VHT711", signal = "shunting", dir = 1, measured = true },
@@ -53,10 +91,48 @@ points = [
   { km = 210.17, kind = "signal", label = "1Zd11", signal = "main_repeated", dir = -1, measured = true },
   { km = 211.017, kind = "signal", label = "zd11", signal = "distant,speed_limit_distant", dir = -1, measured = true },
   { km = 211.18, kind = "signal", label = "Bd11/r", signal = "distant,main", dir = 1, measured = true },
+  { km = 211.392, kind = "signal", label = "VHT104", signal = "shunting", dir = -1, measured = true },
+  { km = 211.746, kind = "signal", label = "V104R", signal = "shunting", dir = 1, measured = true },
+  { km = 211.847, kind = "signal", label = "V704H", signal = "shunting", dir = -1, measured = true },
+  { km = 211.973, kind = "signal", label = "V704R", signal = "shunting", dir = 1, measured = true },
+  { km = 212.061, kind = "signal", label = "V11H", signal = "shunting", dir = -1, measured = true },
+  { km = 212.141, kind = "signal", label = "V26", signal = "shunting", dir = 1, measured = true },
+  { km = 212.321, kind = "signal", label = "H22", signal = "main", dir = -1, measured = true },
+  { km = 212.898, kind = "station", label = "Wels Hauptbahnhof", uic = "8101081", ele = 316, pos = [48.16595, 14.02651] },
+  { km = 212.977, kind = "signal", label = "R22", signal = "main", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 207.677, kmTo = 207.829, length = 153 },
+  { kind = "bridge", kmFrom = 208.187, kmTo = 208.276, length = 89 },
+  { kind = "bridge", kmFrom = 212.122, kmTo = 212.165, length = 43 },
 ]
 
 [tracks.geo]
 segments = [
-  { line = "y_ceHuk|tA|aBx~D", v = 160 },
+  { line = "ml~dHeirtAqFiXgFg`@", v = 40 },
+  { line = "g{~dHwcttAMq@", v = 60 },
+  { line = "u{~dHiettA}CoNuGkP", v = 40 },
+  { line = "ii_eHefutA_`CkxF", v = 160 },
+  { line = "ijceHq_}tAmO{e@_Pi]mb@mdA", v = 120 },
 ]
-posts = [[209, 48.18571, 14.06941], [210, 48.18026, 14.05874], [211, 48.17484, 14.04835]]
+posts = [[212, 48.16926, 14.0375], [211, 48.17484, 14.04835], [210, 48.18026, 14.05874], [209, 48.18571, 14.06941], [208, 48.19124, 14.08007], [207, 48.1965, 14.09096], [206, 48.20194, 14.10167]]
+
+[[connections]]
+km = 206.141
+station = "Marchtrenk"
+lines = [
+  { id = "101-02", ref = "101 02", name = "Westbahn", km = 206.141 },
+  { id = "101-12", ref = "101 12", name = "Talgleis", km = 206.228 },
+  { id = "210-01", ref = "210 01", name = "Trauner Schleife", km = 0.24 },
+  { id = "271-12", ref = "271 12", km = 206.141 },
+]
+
+[[connections]]
+km = 212.898
+station = "Wels Hauptbahnhof"
+lines = [
+  { id = "101-02", ref = "101 02", name = "Westbahn", km = 212.894 },
+  { id = "101-12", ref = "101 12", name = "Talgleis", km = 212.853 },
+  { id = "205-01", ref = "205 01", name = "Passauer Bahn", km = 0.003 },
+  { id = "271-12", ref = "271 12", km = 212.894 },
+]

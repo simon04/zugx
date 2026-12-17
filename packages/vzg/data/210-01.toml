@@ -6,16 +6,17 @@ gauge = "1435"
 wikidata = "Q109836220"
 from = "Marchtrenk"
 to = "Traun (in T)"
-source = "OpenStreetMap (austria-261113.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+source = "OpenStreetMap (austria-261216.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
 
 [[tracks]]
 track = "1"
-kmFrom = 0.371
+kmFrom = 0.24
 kmTo = 12.804
-length = 12.402
-speeds = [[0.371, 0.822, 100, 100], [0.822, 1.995, 110, 100], [1.995, 4.489, 110, 110], [4.489, 6.254, 100, 100], [6.254, 7.486, 110, 110], [7.486, 12.133, 120, 120], [12.133, 12.36, 60, 120], [12.36, 12.804, 50, 50]]
+length = 12.534
+speeds = [[0.24, 0.822, 100, 100], [0.822, 1.995, 110, 100], [1.995, 4.489, 110, 110], [4.489, 6.254, 100, 100], [6.254, 7.486, 110, 110], [7.486, 12.133, 120, 120], [12.133, 12.36, 60, 120], [12.36, 12.804, 50, 50]]
 curves = [[1.6, 2.327, 610], [3.329, 3.679, 760], [3.755, 4.206, 660], [4.525, 4.707, 1140], [4.809, 5.036, 810], [5.127, 5.61, 590], [5.7, 6.263, 570], [6.413, 6.538, 1790], [6.714, 7.289, 1510], [7.39, 8.016, 1520], [8.217, 9.045, 1380], [9.496, 9.847, 1050], [10.349, 10.474, 2590], [10.599, 10.724, 2520], [11.375, 11.551, 1770], [11.601, 11.752, 1860], [11.952, 12.102, 1620], [12.328, 12.704, 290]]
 points = [
+  { km = 0.24, kind = "station", label = "Marchtrenk", uic = "8101079", pos = [48.20129, 14.10003] },
   { km = 0.826, kind = "signal", label = "V103R", signal = "shunting", dir = -1, measured = true },
   { km = 0.958, kind = "signal", signal = "electricity", dir = 1 },
   { km = 0.962, kind = "signal", signal = "electricity", dir = -1 },
@@ -95,6 +96,7 @@ points = [
   { km = 12.727, kind = "signal", label = "V414R", signal = "shunting", dir = 1, measured = true },
   { km = 205.468, kind = "signal", label = "V113H", signal = "shunting", dir = 1, measured = true },
   { km = 205.669, kind = "signal", label = "V113R", signal = "shunting", dir = -1, measured = true },
+  { km = 205.942, kind = "signal", label = "H302", signal = "main,speed_limit", dir = 1, measured = true },
 ]
 structures = [
   { kind = "bridge", kmFrom = 1.858, kmTo = 1.868, length = 10 },
@@ -118,6 +120,16 @@ segments = [
   { line = "yoeeHyrruArFbV~BdPfE~y@", v = 110 },
   { line = "}}deHooouA\\|JUfIcB~JkH|Uu@rIChRa@~HqDtVoDbM", v = 100 },
   { line = "cxeeHshkuAcK`[_BzHu@`KNlVo@|KaYhwAuApOXzMzBjMh]tz@", v = 110 },
-  { line = "ucfeHmpbuAlN`]", v = 100 },
+  { line = "ucfeHmpbuA`Sve@", v = 100 },
 ]
 posts = [[12, 48.21776, 14.24594], [11, 48.2143, 14.23361], [10, 48.21063, 14.22137], [9, 48.20603, 14.20997], [8, 48.20346, 14.19737], [7, 48.2006, 14.18471], [6, 48.19943, 14.17156], [5, 48.20176, 14.16112], [4, 48.20615, 14.14702], [3, 48.20809, 14.13411], [2, 48.21115, 14.1216], [1, 48.20653, 14.11029]]
+
+[[connections]]
+km = 0.24
+station = "Marchtrenk"
+lines = [
+  { id = "101-02", ref = "101 02", name = "Westbahn", km = 206.141 },
+  { id = "101-11", ref = "101 11", name = "Westbahn", km = 206.141 },
+  { id = "101-12", ref = "101 12", name = "Talgleis", km = 206.228 },
+  { id = "271-12", ref = "271 12", km = 206.141 },
+]

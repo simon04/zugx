@@ -4,7 +4,7 @@
 
 ## Data
 
-**OpenStreetMap**, © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Source: the [Geofabrik](https://download.geofabrik.de/europe/austria.html) Austria extract `austria-261113.osm.pbf` (OSM data as of 2026-11-13), extracted 2026-11-14. The committed files `packages/vzg/data/*.toml` are a derived database under the ODbL (`packages/vzg/data/LICENSE.md`), separate from the AGPL code.
+**OpenStreetMap**, © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Source: the [Geofabrik](https://download.geofabrik.de/europe/austria.html) Austria extract `austria-261216.osm.pbf` (OSM data as of 2026-12-16), extracted 2026-12-17. The committed files `packages/vzg/data/*.toml` are a derived database under the ODbL (`packages/vzg/data/LICENSE.md`), separate from the AGPL code.
 
 Built manually for now (download the PBF to `.cache/` first):
 

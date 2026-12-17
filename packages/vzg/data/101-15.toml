@@ -1,0 +1,72 @@
+id = "101-15"
+ref = "101 15"
+operator = "ÖBB-Infrastruktur AG"
+gauge = "1435"
+from = "Wörgl Kundl (in W)"
+to = "Abzw Wörgl Hbf 2"
+source = "OpenStreetMap (austria-261216.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 17.538
+kmTo = 25.104
+length = 7.555
+speeds = [[17.538, 17.665, 90, 60], [17.665, 18.413, 90, 140], [18.413, 21.056, 140, 140], [21.056, 21.185, 100, 140], [21.185, 22.51, 100, 100], [22.51, 24.096, 140, 140], [24.096, 24.968, 120, 140], [24.968, 25.104, 120, 120]]
+curves = [[17.638, 17.789, 1700], [21.799, 22.349, 1280]]
+points = [
+  { km = 17.665, kind = "signal", label = "M4/l", signal = "distant,main", dir = 1, measured = true },
+  { km = 18.413, kind = "signal", label = "N4/o", signal = "distant,main,speed_limit", dir = 1, measured = true },
+  { km = 18.501, kind = "signal", label = "V604H", signal = "shunting", dir = -1 },
+  { km = 18.54, kind = "signal", label = "V604R", signal = "shunting", dir = 1 },
+  { km = 18.619, kind = "signal", label = "V614H", signal = "shunting", dir = -1 },
+  { km = 18.721, kind = "signal", label = "V614R", signal = "shunting", dir = 1 },
+  { km = 18.775, kind = "signal", label = "V624H", signal = "shunting", dir = -1 },
+  { km = 18.845, kind = "signal", label = "V624R", signal = "shunting", dir = 1 },
+  { km = 18.916, kind = "signal", label = "V634H", signal = "shunting", dir = -1 },
+  { km = 19.147, kind = "signal", label = "V634R", signal = "shunting", dir = 1 },
+  { km = 19.226, kind = "signal", label = "V644H", signal = "shunting", dir = -1 },
+  { km = 19.258, kind = "signal", label = "V644R", signal = "shunting", dir = 1 },
+  { km = 19.259, kind = "signal", label = "GA654", signal = "speed_limit", dir = 1, measured = true },
+  { km = 19.393, kind = "signal", label = "S4/m", signal = "distant,main,speed_limit", dir = -1, measured = true },
+  { km = 19.896, kind = "signal", label = "O4/p4", signal = "distant,main,speed_limit,speed_limit_distant", dir = 1, measured = true },
+  { km = 20.499, kind = "signal", label = "T4/s4", signal = "distant,main,speed_limit,speed_limit_distant", dir = -1, measured = true },
+  { km = 21.056, kind = "signal", label = "P4/r", signal = "distant,main,speed_limit,speed_limit_distant", dir = 1, measured = true },
+  { km = 21.143, kind = "signal", label = "V904H", signal = "shunting", dir = -1, measured = true },
+  { km = 21.185, kind = "signal", label = "GA754", signal = "speed_limit", dir = -1, measured = true },
+  { km = 21.225, kind = "signal", label = "V904R", signal = "shunting", dir = 1, measured = true },
+  { km = 21.364, kind = "signal", label = "V924H", signal = "shunting", dir = -1, measured = true },
+  { km = 21.497, kind = "signal", label = "V924R", signal = "shunting", dir = 1, measured = true },
+  { km = 21.665, kind = "signal", label = "U4/t", signal = "distant,main,speed_limit", dir = -1, measured = true },
+  { km = 21.936, kind = "signal", label = "1U4", signal = "main_repeated", dir = -1, measured = true },
+  { km = 22.266, kind = "stop", label = "Kundl", pos = [47.47628, 11.98256] },
+  { km = 22.308, kind = "halt", label = "Wörgl Kundl", uic = "8100100", pos = [47.4761, 11.98229], measured = true },
+  { km = 22.394, kind = "signal", label = "R4", signal = "main,speed_limit", dir = 1, measured = true },
+  { km = 22.56, kind = "signal", label = "V964H", signal = "shunting", dir = -1, measured = true },
+  { km = 22.963, kind = "signal", label = "cf14", signal = "distant,speed_limit_distant", dir = 1, measured = true },
+  { km = 23, kind = "signal", label = "VHTf14", signal = "shunting", dir = 1, measured = true },
+  { km = 23.128, kind = "signal", label = "X/u4", signal = "distant,main,speed_limit,speed_limit_distant", dir = -1, measured = true },
+  { km = 24.096, kind = "signal", label = "Cf14/a302", signal = "distant,main,speed_limit", dir = 1, measured = true },
+  { km = 24.219, kind = "signal", label = "X206/x", signal = "distant,main,speed_limit_distant", dir = -1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 21.672, kmTo = 21.685, length = 13 },
+  { kind = "bridge", kmFrom = 23.047, kmTo = 23.058, length = 11 },
+  { kind = "bridge", kmFrom = 23.663, kmTo = 23.673, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mey`H{johA~@bI", v = 90 },
+  { line = "mcy`Hw`ohAn^z~G", v = 140 },
+  { line = "}cx`H{`fhAhDzr@fAlLhDfQzGbS", v = 100 },
+  { line = "enw`HeybhAhkAniD", v = 140 },
+  { line = "{au`Hun}gAlChH", v = 120 },
+]
+posts = [[18, 47.48304, 12.03816], [19, 47.48162, 12.02507], [20, 47.48021, 12.01195], [21, 47.47881, 11.99885], [22, 47.47729, 11.98578], [23, 47.4726, 11.97444], [24, 47.46771, 11.96339], [25, 47.46269, 11.95224]]
+
+[[connections]]
+km = 22.308
+station = "Wörgl Kundl"
+lines = [
+  { id = "101-04", ref = "101 04", name = "Unterinntalbahn", km = 22.308 },
+]
