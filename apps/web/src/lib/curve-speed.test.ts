@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { curveProfile, curveSpeed } from "./curve-speed.ts";
+import { curveProfile, curveSpeed, smoothRises } from "./curve-speed.ts";
 
 describe("curve speed", () => {
   it("√(R · (u + u_f) / 11.8), rounded down to 5 km/h", () => {
@@ -18,11 +18,47 @@ describe("curve speed", () => {
       0,
       10,
       140,
+      { cant: 160, deficiency: 130, smooth: 0 },
     );
     expect(p).toEqual([
       [0, 2, 140],
       [2, 3, 85],
       [3, 10, 140], // the wide curve allows more than the top speed: merged
     ]);
+  });
+
+  it("a rise counts only where it lasts: 5 km/h per 200 m", () => {
+    // 80 → 100 for 0.5 km → 80: 20 km/h would need 800 m; 500 m allow 10
+    expect(
+      smoothRises(
+        [
+          [0, 1, 80],
+          [1, 1.5, 100],
+          [1.5, 3, 80],
+        ],
+        200,
+      ),
+    ).toEqual([
+      [0, 1, 80],
+      [1, 1.5, 90],
+      [1.5, 3, 80],
+    ]);
+    // a 150 m straight between two curves: no rise at all, merged
+    expect(
+      smoothRises(
+        [
+          [0, 1, 85],
+          [1, 1.15, 140],
+          [1.15, 2, 85],
+        ],
+        200,
+      ),
+    ).toEqual([[0, 2, 85]]);
+    // long enough: kept
+    const long: [number, number, number][] = [
+      [0, 1, 80],
+      [1, 2, 100],
+    ];
+    expect(smoothRises(long, 200)).toEqual(long);
   });
 });

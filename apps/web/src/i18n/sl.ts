@@ -611,6 +611,9 @@ export default {
     cantTip: "Nadvišanje u, mm (običajno največ 160)",
     deficiencyTip:
       "Primanjkljaj nadvišanja u_f, mm (130 običajno, 150 z odobritvijo, okoli 270–300 za nagibne vlake)",
+    curveSmooth: "+5 km/h na",
+    curveSmoothTip:
+      "Glajenje: dvig šteje šele, če traja toliko metrov na 5 km/h (20 km/h potrebuje 4 ×); krajši so skrajšani na to, kar dopušča njihova dolžina. 0 = izklopljeno.",
     curveLegend: "omejitev v lokih (≤ {top} km/h, u {u} mm, u_f {uf} mm)",
     tipCurveLimit: "Omejitev v loku {v} km/h (u {u} mm, u_f {uf} mm)",
     netTakt: "Takt",

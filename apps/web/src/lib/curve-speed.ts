@@ -3,18 +3,26 @@
 //   v = √(R · (u + u_f) / 11.8)   [v km/h, R m, u and u_f mm]
 // rounded down to 5 km/h and capped at the line's top speed. A theoretical upper bound from the
 // curves alone (switches, level crossings, signal spacing … are not considered); the radii are
-// estimated from the OSM geometry.
+// estimated from the OSM geometry. Short rises are smoothed (smoothRises).
 
 export interface CurveParams {
   /** cant, mm (usual maximum 160) */
   cant: number;
   /** cant deficiency, mm (130 standard, 150 with approval, ~270–300 tilting trains) */
   deficiency: number;
+  /**
+   * smoothing: a rise of 5 km/h counts only if the higher section is at least this many metres
+   * long (a 20 km/h rise needs 4 × that); 0 = off
+   */
+  smooth: number;
 }
-export const CURVE_DEFAULTS: CurveParams = { cant: 160, deficiency: 130 };
+export const CURVE_DEFAULTS: CurveParams = { cant: 160, deficiency: 130, smooth: 200 };
 
 /** speed a curve allows, km/h, rounded down to 5 */
-export function curveSpeed(radius: number, p: CurveParams = CURVE_DEFAULTS): number {
+export function curveSpeed(
+  radius: number,
+  p: Pick<CurveParams, "cant" | "deficiency"> = CURVE_DEFAULTS,
+): number {
   if (!(radius > 0)) return 0;
   const v = Math.sqrt((radius * Math.max(0, p.cant + p.deficiency)) / 11.8);
   return Math.floor(v / 5) * 5;
@@ -52,5 +60,45 @@ export function curveProfile(
     at = Math.max(at, b);
   }
   push(at, hi, top);
-  return out;
+  return smoothRises(out, p.smooth);
+}
+
+/**
+ * Upward steps only where they last: a section higher than its lower neighbour(s) may rise
+ * 5 km/h per `per` metres of its length above the higher of those neighbours, else it is lowered
+ * to that; repeated until stable (lowered sections merge with their neighbours, which may then
+ * be lowered in turn).
+ */
+export function smoothRises(
+  secs: [number, number, number][],
+  per: number,
+): [number, number, number][] {
+  if (!(per > 0)) return secs;
+  let cur = secs.map((x) => [...x] as [number, number, number]);
+  for (let guard = 0; guard < 1000; guard++) {
+    // merge neighbours of equal speed
+    const merged: [number, number, number][] = [];
+    for (const x of cur) {
+      const last = merged.at(-1);
+      if (last && last[2] === x[2] && Math.abs(last[1] - x[0]) < 1e-6) last[1] = x[1];
+      else merged.push(x);
+    }
+    cur = merged;
+    let changed = false;
+    for (let i = 0; i < cur.length; i++) {
+      const [a, b, v] = cur[i]!;
+      const lower = [cur[i - 1]?.[2], cur[i + 1]?.[2]].filter(
+        (n): n is number => n !== undefined && n < v,
+      );
+      if (!lower.length) continue;
+      const base = Math.max(...lower);
+      const allowed = base + Math.floor(((b - a) * 1000) / per + 1e-9) * 5;
+      if (v > allowed) {
+        cur[i]![2] = allowed;
+        changed = true;
+      }
+    }
+    if (!changed) break;
+  }
+  return cur;
 }

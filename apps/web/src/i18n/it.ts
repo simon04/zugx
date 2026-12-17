@@ -616,6 +616,9 @@ export default {
     cantTip: "Sopraelevazione u, mm (massimo usuale 160)",
     deficiencyTip:
       "Insufficienza di sopraelevazione u_f, mm (130 normale, 150 con autorizzazione, circa 270–300 per treni ad assetto variabile)",
+    curveSmooth: "+5 km/h ogni",
+    curveSmoothTip:
+      "Smussatura: un aumento conta solo se dura questi metri per ogni 5 km/h (20 km/h richiedono 4 ×); quelli più brevi sono ridotti a quanto consente la loro lunghezza. 0 = spento.",
     curveLegend: "limite in curva (≤ {top} km/h, u {u} mm, u_f {uf} mm)",
     tipCurveLimit: "Limite in curva {v} km/h (u {u} mm, u_f {uf} mm)",
     netTakt: "Cadenza",

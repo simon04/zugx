@@ -119,10 +119,10 @@ const curveParams = useLocalStorage<CurveParams & { top: number | null }>(
 );
 /** line top speed: as set, else the track's highest permitted speed */
 const curveTop = computed(() => curveParams.value.top || trackTop.value || 160);
-function setCurve(k: "top" | "cant" | "deficiency", v: string) {
+function setCurve(k: "top" | "cant" | "deficiency" | "smooth", v: string) {
   const n = Number(v.replace(",", "."));
   if (k === "top" && (v === "" || n === 0)) curveParams.value = { ...curveParams.value, top: null };
-  else if (Number.isFinite(n) && n >= 0 && n <= (k === "top" ? 400 : 400))
+  else if (Number.isFinite(n) && n >= 0 && n <= (k === "smooth" ? 5000 : 400))
     curveParams.value = { ...curveParams.value, [k]: n };
 }
 const curveLimitPath = computed(() => {
@@ -603,6 +603,19 @@ const fmt = (km: number) => kmText(km, 3);
                 @change="setCurve('deficiency', ($event.target as HTMLInputElement).value)"
               />
               mm
+            </label>
+            <label class="flex items-center gap-1" v-tip="$t('vzg.curveSmoothTip')">
+              {{ $t("vzg.curveSmooth") }}
+              <input
+                type="number"
+                class="input w-20 py-0"
+                min="0"
+                max="5000"
+                step="50"
+                :value="curveParams.smooth"
+                @change="setCurve('smooth', ($event.target as HTMLInputElement).value)"
+              />
+              m
             </label>
           </template>
         </template>
