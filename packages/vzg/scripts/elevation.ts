@@ -148,7 +148,7 @@ function sample(p: Sample): number {
 
 // ---- the lines
 const dir = dataDir("vzg");
-const OTHER = new Set(["index", "geometry", "network", "boundaries", "platforms"]);
+const OTHER = new Set(["index", "geometry", "network", "boundaries", "platforms", "routing"]);
 const only = new Set(process.argv.slice(2));
 const ids = readdirSync(dir)
   .filter((f) => f.endsWith(".toml"))
