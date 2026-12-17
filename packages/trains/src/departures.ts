@@ -38,8 +38,23 @@ const MAP_PATH = join(dataDir("stations", COUNTRY), "gtfs-hafas-map.toml");
 /** following stops listed per departure (the poster's "via" lines), at most */
 const VIA_MAX = 8;
 
-/** [minutes after midnight of the service day, category, number, destination id, following stop ids, days index, platform] */
-export type DepartureRow = [number, string, string, string, string[], number, string | null];
+/**
+ * [minutes after midnight of the service day, category, number, destination id, following stop
+ * ids, days index, platform, minutes standing before the departure (dwell; omitted at the
+ * train's first stop)]
+ */
+export type DepartureRow = [
+  number,
+  string,
+  string,
+  string,
+  string[],
+  number,
+  string | null,
+  number?,
+];
+/** a train ending here: [arrival minute, category, number, origin id, days index, platform] */
+export type ArrivalRow = [number, string, string, string, number, string | null];
 
 async function main() {
   const t = timer();
@@ -75,11 +90,12 @@ async function main() {
       where ${RAIL_ROUTE_TYPES} and trim(coalesce(t.trip_short_name, '')) <> ''
       order by t.rowid`,
   );
-  type St = { stopId: string; dep: number; pickup: number; dropoff: number };
+  type St = { stopId: string; arr: number; dep: number; pickup: number; dropoff: number };
   const stopTimes = new Map<string, St[]>();
   for (const r of rows<St & { trip: string }>(
     db,
     `select st.trip_id trip, st.stop_id stopId,
+            coalesce(st.arrival_timestamp, st.departure_timestamp) arr,
             coalesce(st.departure_timestamp, st.arrival_timestamp) dep,
             coalesce(st.pickup_type, 0) pickup, coalesce(st.drop_off_type, 0) dropoff
        from stop_times st join trips t using (trip_id) join routes r using (route_id)
@@ -95,6 +111,11 @@ async function main() {
   const byStation = new Map<
     string,
     Map<string, { row: Omit<DepartureRow, 5>; days: Set<number> }>
+  >();
+  /** station id → arrival key (trains ending there) → { row, day indexes } */
+  const arrByStation = new Map<
+    string,
+    Map<string, { row: (string | number | null)[]; days: Set<number> }>
   >();
   for (const trip of trips) {
     const tn = parseTrainName(trip.name);
@@ -115,12 +136,35 @@ async function main() {
       if (!planHere(id)) continue; // the station's plan comes from another feed
       const via = ids.slice(k + 1, -1).slice(0, VIA_MAX);
       const platform = stops.get(s.stopId)?.platform || null;
-      const row = [Math.round(s.dep / 60), tn.cat, tn.nr, dest, via, platform] as const;
+      // standing time; none at the train's first stop
+      const dwell = k > 0 ? Math.max(0, Math.round(s.dep / 60) - Math.round(s.arr / 60)) : -1;
+      const row = [
+        Math.round(s.dep / 60),
+        tn.cat,
+        tn.nr,
+        dest,
+        via,
+        platform,
+        ...(dwell >= 0 ? [dwell] : []),
+      ] as const;
       const key = JSON.stringify(row);
       let m = byStation.get(id);
       if (!m) byStation.set(id, (m = new Map()));
       let e = m.get(key);
       if (!e) m.set(key, (e = { row: row as unknown as Omit<DepartureRow, 5>, days: new Set() }));
+      for (const d of days) e.days.add(d);
+    }
+    // the train's end: its arrival (track occupancy)
+    const s = sts.at(-1)!;
+    const id = ids.at(-1)!;
+    if (s.dropoff !== 1 && hafasIds.has(id) && planHere(id)) {
+      const platform = stops.get(s.stopId)?.platform || null;
+      const row = [Math.round(s.arr / 60), tn.cat, tn.nr, ids[0]!, platform];
+      const key = JSON.stringify(row);
+      let m = arrByStation.get(id);
+      if (!m) arrByStation.set(id, (m = new Map()));
+      let e = m.get(key);
+      if (!e) m.set(key, (e = { row, days: new Set() }));
       for (const d of days) e.days.add(d);
     }
   }
@@ -137,18 +181,39 @@ async function main() {
       const b64 = encodeDays(days, tty.days);
       let di = dayIdx.get(b64);
       if (di === undefined) dayIdx.set(b64, (di = dayTable.push(b64) - 1));
-      const [min, cat, nr, dest, via, platform] = row as unknown as [
+      const [min, cat, nr, dest, via, platform, dwell] = row as unknown as [
         number,
         string,
         string,
         string,
         string[],
         string | null,
+        number | undefined,
       ];
-      deps.push([min, cat, nr, dest, via, di, platform]);
+      deps.push(
+        dwell === undefined
+          ? [min, cat, nr, dest, via, di, platform]
+          : [min, cat, nr, dest, via, di, platform, dwell],
+      );
       used.add(dest);
       for (const v of via) used.add(v);
     }
+    const arrs: ArrivalRow[] = [];
+    for (const { row, days } of arrByStation.get(id)?.values() ?? []) {
+      const b64 = encodeDays(days, tty.days);
+      let di = dayIdx.get(b64);
+      if (di === undefined) dayIdx.set(b64, (di = dayTable.push(b64) - 1));
+      const [min, cat, nr, origin, platform] = row as [
+        number,
+        string,
+        string,
+        string,
+        string | null,
+      ];
+      arrs.push([min, cat, nr, origin, di, platform]);
+      used.add(origin);
+    }
+    arrs.sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1]) || a[2].localeCompare(b[2]));
     deps.sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1]) || a[2].localeCompare(b[2]));
     total += deps.length;
     // one departure per line (diffable); before the [names] section, which TOML would otherwise
@@ -163,10 +228,15 @@ async function main() {
       days: dayTable,
     });
     const rows = deps.map((r) => `  ${JSON.stringify(r.map((x) => x ?? ""))},`).join("\n");
+    const arrRows = arrs.map((r) => `  ${JSON.stringify(r.map((x) => x ?? ""))},`).join("\n");
     const tail = toToml({
       names: Object.fromEntries([...used].sort().map((u) => [u, names.get(u) ?? u])),
     });
-    writeFileSync(join(DATA, `${id}.toml`), `${head.trimEnd()}\ndeps = [\n${rows}\n]\n\n${tail}`);
+    const arrPart = arrs.length ? `arrs = [\n${arrRows}\n]\n` : "";
+    writeFileSync(
+      join(DATA, `${id}.toml`),
+      `${head.trimEnd()}\ndeps = [\n${rows}\n]\n${arrPart}\n${tail}`,
+    );
   }
   console.log(`departures: ${byStation.size} stations, ${total} departure rows → ${DATA} (${t()})`);
 }

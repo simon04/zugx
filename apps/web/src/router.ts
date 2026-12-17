@@ -23,6 +23,11 @@ export const router = createRouter({
     { path: "/", component: () => import("./pages/Home.vue") },
     { path: "/s", component: () => import("./pages/StationSearch.vue") },
     {
+      path: "/station/:id/tracks",
+      component: () => import("./pages/StationTracks.vue"),
+      meta: { wide: true },
+    },
+    {
       path: "/station/:id/plan",
       component: () => import("./pages/DeparturePoster.vue"),
       meta: { wide: true },

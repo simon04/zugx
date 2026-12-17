@@ -129,6 +129,12 @@ usePageTitle(() => [t("poster.title"), data.value ? name(data.value.id) : undefi
         class="text-sm"
         >{{ $t("poster.live") }} →</RouterLink
       >
+      <RouterLink
+        :to="{ path: `/station/${id}/tracks`, query: route.query.d ? { d: route.query.d } : {} }"
+        class="text-sm"
+        v-tip="$t('tracks.linkTip')"
+        >{{ $t("tracks.link") }} →</RouterLink
+      >
     </div>
     <div class="mb-3 flex flex-wrap items-center gap-1 text-xs">
       <button
