@@ -329,7 +329,7 @@ export default {
     vehicleNote:
       "v_max km/h, a_0 aceleración de arranque m/s², P/m potencia por masa kW/t, b frenado m/s². Resistencia al avance y masas rotativas típicas del tipo.",
     diagram: "Gráfico de circulación",
-    note: "Guardado solo en este navegador (exportar para compartir o guardar). Tiempos de la simulación del vehículo sobre el perfil elegido con las pendientes del perfil altimétrico – aún sin señales ni otros trenes.",
+    note: "Guardado solo en este navegador (exportar para compartir o guardar). Tiempos de la simulación del vehículo sobre el perfil elegido con las pendientes del perfil altimétrico; tiempos de bloqueo entre los trenes de prueba bajo el diagrama (aún sin trenes del horario).",
     massTip: "Masa del tren, t (para la energía)",
     energyTip:
       "Energía de tracción desde la catenaria, kWh: trabajo en rueda ÷ rendimiento 0,85, sin recuperación al frenar, sin calefacción ni servicios auxiliares",
@@ -342,6 +342,26 @@ export default {
     cruise: "Marcha constante mínima",
     cruiseTip:
       "Entre acelerar y frenar el tren mantiene su velocidad al menos este tiempo; los picos más cortos se rebajan. Tiempos como en la planificación en lugar de marchas en punta que ahorran segundos pero cuestan mucha energía. 0 = desactivado.",
+    lengthTip: "Longitud del tren, m (para los tiempos de bloqueo: la cola debe liberar el cantón)",
+    conflictTip: "Conflicto con otro tren de prueba (tiempos de bloqueo)",
+    blocks: "Cantones",
+    blocksTip:
+      "Señales de bloqueo: las estaciones son siempre límites de cantón; entre ellas señales equidistantes para que ningún cantón sea más largo – o las señales principales de OpenStreetMap",
+    osmSignals: "Señales principales OSM",
+    single: "vía única",
+    singleTip:
+      "Los trenes opuestos solo se cruzan en estaciones (no en apeaderos). Desactivado: cada sentido tiene su vía.",
+    showBoxes: "tiempos de bloqueo",
+    conflicts: "{n} trenes con conflictos",
+    headway: "Intervalo",
+    pair: "Trenes",
+    gap: "Ahora",
+    gapTip: "Minutos entre los dos trenes a la entrada de su primer cantón común",
+    minHeadway: "Mínimo",
+    minHeadwayTip:
+      "El intervalo más corto allí sin conflicto en ningún cantón (rojo: el intervalo actual es menor)",
+    blocksNote:
+      "Tiempo de bloqueo por cantón: desde el paso por la señal avanzada (1000 m antes del cantón, o la salida de una parada intermedia) menos 0,4′ de formación del itinerario y visibilidad/reacción, hasta que la cola libera el cantón, más 0,1′ de liberación – como en el panel de capacidad del gráfico de circulación. Rectángulos en el diagrama, rojo = conflicto. A la derecha: el intervalo mínimo con otras longitudes de cantón – cantones más cortos ayudan cada vez menos, el frenado y la aproximación se mantienen.",
   },
   stats: {
     title: "Estadísticas",

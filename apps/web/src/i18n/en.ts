@@ -325,7 +325,7 @@ export default {
     vehicleNote:
       "v_max km/h, a_0 starting acceleration m/s², P/m power per mass kW/t, b braking m/s². Running resistance and rotating mass as typical for the type.",
     diagram: "Time–distance diagram",
-    note: "Kept in this browser only (export to share or back up). Running times from the vehicle simulation over the chosen profile with the gradients of the elevation profile – no signals, no other trains yet.",
+    note: "Kept in this browser only (export to share or back up). Running times from the vehicle simulation over the chosen profile with the gradients of the elevation profile; blocking times between the test trains below the diagram (no timetable trains yet).",
     massTip: "Train mass, t (for the energy)",
     energyTip:
       "Traction energy from the overhead line, kWh: work at the wheel ÷ 0.85 efficiency, no recovery when braking, no heating or other auxiliary power",
@@ -338,6 +338,26 @@ export default {
     cruise: "Minimum cruise",
     cruiseTip:
       "Between accelerating and braking the train holds its speed at least this long; shorter speed peaks are lowered. Running times as planned rather than pointed runs that save seconds but cost much energy. 0 = off.",
+    lengthTip: "Train length, m (for the blocking times: the tail must clear the block)",
+    conflictTip: "Conflict with another test train (blocking times)",
+    blocks: "Blocks",
+    blocksTip:
+      "Block signals: stations are always block boundaries; in between evenly spaced signals so no block is longer than this – or the main signals from OpenStreetMap",
+    osmSignals: "OSM main signals",
+    single: "single track",
+    singleTip:
+      "Opposite trains may only cross at stations (not at halts). Off: each direction has its own track.",
+    showBoxes: "blocking times",
+    conflicts: "{n} trains with conflicts",
+    headway: "Headway",
+    pair: "Trains",
+    gap: "Now",
+    gapTip: "Minutes between the two trains at the entry of their first common block",
+    minHeadway: "Minimum",
+    minHeadwayTip:
+      "The shortest gap there without a conflict in any block (red: the current gap is shorter)",
+    blocksNote:
+      "Blocking time per block: from passing the distant signal (1000 m before the block, or the departure of a stop in between) minus 0.4′ route setting and sight/reaction, until the tail has cleared the block, plus 0.1′ release – as in the capacity panel of the graphic timetable. Boxes in the diagram, red = conflict. The columns on the right: the minimum headway with other block lengths – shorter blocks help less and less, the braking and the approach stay.",
   },
   stats: {
     title: "Statistics",

@@ -325,7 +325,7 @@ export default {
     vehicleNote:
       "v_max km/h, a_0 pospešek ob speljevanju m/s², P/m moč na maso kW/t, b zaviranje m/s². Vozni upor in vrtljive mase tipični za tip.",
     diagram: "Grafikon",
-    note: "Shranjeno samo v tem brskalniku (izvoz za deljenje ali varnostno kopijo). Vozni časi iz simulacije vozila po izbranem profilu z nagibi višinskega profila – še brez signalov in drugih vlakov.",
+    note: "Shranjeno samo v tem brskalniku (izvoz za deljenje ali varnostno kopijo). Vozni časi iz simulacije vozila po izbranem profilu z nagibi višinskega profila; časi zasedenosti med testnimi vlaki pod diagramom (še brez vlakov voznega reda).",
     massTip: "Masa vlaka, t (za energijo)",
     energyTip:
       "Vlečna energija iz voznega voda, kWh: delo na kolesu ÷ izkoristek 0,85, brez rekuperacije pri zaviranju, brez ogrevanja in pomožnih porabnikov",
@@ -338,6 +338,26 @@ export default {
     cruise: "Najkrajša vožnja s stalno hitrostjo",
     cruiseTip:
       "Med pospeševanjem in zaviranjem vlak ohranja hitrost vsaj toliko časa; krajši vrhovi hitrosti se znižajo. Vozni časi kot pri načrtovanju namesto koničastih voženj, ki prihranijo sekunde, a stanejo veliko energije. 0 = izklopljeno.",
+    lengthTip: "Dolžina vlaka, m (za čase zasedenosti: konec vlaka mora sprostiti odsek)",
+    conflictTip: "Konflikt z drugim testnim vlakom (časi zasedenosti)",
+    blocks: "Prostorni odseki",
+    blocksTip:
+      "Prostorni signali: postaje so vedno meje odsekov; vmes enakomerno razporejeni signali, da noben odsek ni daljši – ali glavni signali iz OpenStreetMap",
+    osmSignals: "Glavni signali OSM",
+    single: "enotirna",
+    singleTip:
+      "Nasprotni vlaki se križajo le na postajah (ne na postajališčih). Izklopljeno: vsaka smer ima svoj tir.",
+    showBoxes: "časi zasedenosti",
+    conflicts: "{n} vlakov s konflikti",
+    headway: "Zaporedje vlakov",
+    pair: "Vlaka",
+    gap: "Zdaj",
+    gapTip: "Minute med vlakoma na začetku prvega skupnega odseka",
+    minHeadway: "Najmanj",
+    minHeadwayTip:
+      "Najkrajši razmik tam brez konflikta v katerem koli odseku (rdeče: sedanji razmik je krajši)",
+    blocksNote:
+      "Čas zasedenosti odseka: od mimovožnje predsignala (1000 m pred odsekom ali odhoda s postanka vmes) minus 0,4′ za postavitev vozne poti in vidnost/reakcijo, dokler konec vlaka ne sprosti odseka, plus 0,1′ za razrešitev – kot v plošči zmogljivosti grafikona. V diagramu kot pravokotniki, rdeče = konflikt. Desno: najmanjše zaporedje pri drugih dolžinah odsekov – krajši odseki pomagajo vse manj, zavorna pot in približevanje ostaneta.",
   },
   stats: {
     title: "Statistika",

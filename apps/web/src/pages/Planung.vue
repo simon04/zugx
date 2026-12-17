@@ -18,15 +18,22 @@ import { vzgElevation, vzgFile, vzgLine } from "../lib/vzg-data.ts";
 import {
   COLORS,
   gradeSections,
+  headways,
+  lengthOf,
+  markPlanConflicts,
   massOf,
   newProject,
+  planBounds,
+  planBoxes,
   planSpeeds,
   PRESETS,
   runTrain,
   scenarios,
   stationsOf,
   trackTop,
+  type PlanBox,
   type PlanProject,
+  type PlanRun,
   type PlanTrain,
   type SpeedSource,
 } from "../lib/plan.ts";
@@ -188,6 +195,50 @@ const runs = computed(() =>
   }),
 );
 
+// ---- blocks: generated evenly between the stations (or the OSM main signals), blocking times
+const SPACINGS = [3000, 2000, 1500, 1000, 700, 400];
+const showBoxes = ref(true);
+const single = computed(() => p.value.singleTrack ?? (line.value?.tracks.length ?? 1) < 2);
+const signalsOf = (dir: 1 | -1) =>
+  (track.value?.points ?? [])
+    .filter((q) => q.kind === "signal" && q.signal === "main" && q.dir === dir)
+    .map((q) => q.km);
+function boundsFor(dir: 1 | -1, spacing: number) {
+  const t = track.value;
+  return t ? planBounds(stations.value, t.kmFrom, t.kmTo, spacing, signalsOf(dir)) : [];
+}
+const dirOf = (r: PlanRun): 1 | -1 => (r.train.to > r.train.from ? 1 : -1);
+function boxesAt(spacing: number) {
+  const up = boundsFor(1, spacing);
+  const down = boundsFor(-1, spacing);
+  return (r: PlanRun) => planBoxes(r, dirOf(r) > 0 ? up : down);
+}
+const boxes = computed<PlanBox[]>(() => {
+  const of = boxesAt(p.value.blockSpacing);
+  const all = runs.value.flatMap(of);
+  const t = track.value;
+  const crossings = [
+    ...(t ? [t.kmFrom, t.kmTo] : []),
+    ...stations.value.filter((s) => s.station).map((s) => s.km),
+  ];
+  markPlanConflicts(all, crossings, single.value);
+  return all;
+});
+const conflictIds = computed(() => new Set(boxes.value.filter((b) => b.conflict).map((b) => b.id)));
+/** headway per consecutive pair of the same direction, now and with other block lengths */
+const headwayRows = computed(() => {
+  const now = headways(runs.value, boxesAt(p.value.blockSpacing));
+  const alt = SPACINGS.map((sp) => headways(runs.value, boxesAt(sp)));
+  return now.map((h) => ({
+    ...h,
+    alt: alt.map((hs) => hs.find((x) => x.a === h.a && x.b === h.b)?.min),
+  }));
+});
+const trainOf = (id: string) => p.value.trains.find((x) => x.id === id);
+const blockTicks = computed(() => [
+  ...new Set([...boundsFor(1, p.value.blockSpacing), ...boundsFor(-1, p.value.blockSpacing)]),
+]);
+
 // ---- speed-cap scenarios: running time and energy of every test train per line top speed
 const scenarioRows = computed(() =>
   track.value && p.value.trains.length
@@ -253,6 +304,7 @@ const speedRuns = computed(() =>
 const TH = 460;
 const tRange = computed(() => {
   const ts = runs.value.flatMap((r) => r.path.map(([, m]) => m));
+  if (showBoxes.value) for (const b of boxes.value) ts.push(b.start, b.end);
   if (!ts.length) return { lo: 480, hi: 540 };
   const lo = Math.floor((Math.min(...ts) - 5) / 10) * 10;
   const hi = Math.ceil((Math.max(...ts) + 5) / 10) * 10;
@@ -549,6 +601,7 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
               <th v-tip="$t('plan.powerTip')">P/m</th>
               <th v-tip="$t('plan.brakeTip')">b</th>
               <th v-tip="$t('plan.massTip')">m</th>
+              <th v-tip="$t('plan.lengthTip')">L</th>
               <th>{{ $t("plan.from") }}</th>
               <th>{{ $t("plan.to") }}</th>
               <th>{{ $t("plan.dep") }}</th>
@@ -632,6 +685,20 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
                 />
               </td>
               <td>
+                <input
+                  type="number"
+                  class="input w-16 py-0"
+                  step="10"
+                  min="10"
+                  :value="lengthOf(tr)"
+                  @change="
+                    setTrain(tr.id, {
+                      length: Number(($event.target as HTMLInputElement).value) || undefined,
+                    })
+                  "
+                />
+              </td>
+              <td>
                 <select
                   class="input py-0"
                   :value="tr.from"
@@ -690,7 +757,10 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
                   @change="setNum(tr, 'supplement', ($event.target as HTMLInputElement).value)"
                 />
               </td>
-              <td class="mono text-right">
+              <td class="mono whitespace-nowrap text-right">
+                <span v-if="conflictIds.has(tr.id)" class="conflict" v-tip="$t('plan.conflictTip')"
+                  >⚠</span
+                >
                 {{
                   runs.find((r) => r.train.id === tr.id)
                     ? `${Math.round(runs.find((r) => r.train.id === tr.id)!.total)}′`
@@ -763,7 +833,35 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
 
     <!-- time–distance diagram -->
     <div v-if="runs.length" class="card mb-2 p-2 text-xs">
-      <strong>{{ $t("plan.diagram") }}</strong>
+      <div class="flex flex-wrap items-center gap-2">
+        <strong>{{ $t("plan.diagram") }}</strong>
+        <label class="flex items-center gap-1" v-tip="$t('plan.blocksTip')">
+          {{ $t("plan.blocks") }}
+          <select
+            class="input py-0"
+            :value="p.blockSpacing"
+            @change="update({ blockSpacing: Number(($event.target as HTMLSelectElement).value) })"
+          >
+            <option :value="0">{{ $t("plan.osmSignals") }}</option>
+            <option v-for="sp in SPACINGS" :key="sp" :value="sp">≤ {{ sp }} m</option>
+          </select>
+        </label>
+        <label class="flex items-center gap-1" v-tip="$t('plan.singleTip')">
+          <input
+            type="checkbox"
+            :checked="single"
+            @change="update({ singleTrack: ($event.target as HTMLInputElement).checked })"
+          />
+          {{ $t("plan.single") }}
+        </label>
+        <label class="flex items-center gap-1">
+          <input v-model="showBoxes" type="checkbox" />
+          {{ $t("plan.showBoxes") }}
+        </label>
+        <span v-if="conflictIds.size" class="conflict">
+          ⚠ {{ $t("plan.conflicts", { n: conflictIds.size }) }}
+        </span>
+      </div>
       <div class="overflow-x-auto">
         <svg
           :viewBox="`0 0 ${W} ${TH + 90}`"
@@ -794,6 +892,30 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
             >
               {{ s.name }}
             </text>
+            <line
+              v-for="k in blockTicks"
+              :key="`bt${k}`"
+              :x1="x(k)"
+              :x2="x(k)"
+              :y1="M.t"
+              :y2="M.t + 4"
+              class="tick"
+            />
+            <template v-if="showBoxes">
+              <rect
+                v-for="(b, i) in boxes"
+                :key="`b${i}`"
+                :x="x(b.from)"
+                :width="Math.max(0.5, x(b.to) - x(b.from))"
+                :y="ty(b.start)"
+                :height="Math.max(0.5, ty(b.end) - ty(b.start))"
+                :fill="b.conflict ? 'var(--bad)' : trainOf(b.id)?.color"
+                :fill-opacity="b.conflict ? 0.4 : 0.12"
+                :stroke="b.conflict ? 'var(--bad)' : trainOf(b.id)?.color"
+                stroke-opacity="0.4"
+                stroke-width="0.5"
+              />
+            </template>
             <g v-for="(r, i) in timePaths" :key="`p${i}`">
               <path :d="r.d" fill="none" :stroke="r.color" stroke-width="1.8" />
               <text :x="x(r.label[0]) + 4" :y="ty(r.label[1]) - 3" :fill="r.color">
@@ -803,6 +925,44 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
           </g>
         </svg>
       </div>
+      <template v-if="headwayRows.length">
+        <strong>{{ $t("plan.headway") }}</strong>
+        <div class="overflow-x-auto">
+          <table class="dense w-auto">
+            <thead>
+              <tr>
+                <th>{{ $t("plan.pair") }}</th>
+                <th v-tip="$t('plan.gapTip')">{{ $t("plan.gap") }}</th>
+                <th v-tip="$t('plan.minHeadwayTip')">{{ $t("plan.minHeadway") }}</th>
+                <th v-for="sp in SPACINGS" :key="sp" :class="sp === p.blockSpacing && 'on'">
+                  ≤ {{ sp }} m
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="h in headwayRows" :key="`${h.a}-${h.b}`">
+                <td>
+                  <span :style="{ color: trainOf(h.a)?.color }">{{ trainOf(h.a)?.name }}</span> →
+                  <span :style="{ color: trainOf(h.b)?.color }">{{ trainOf(h.b)?.name }}</span>
+                </td>
+                <td class="mono text-right">{{ h.gap.toFixed(1) }}′</td>
+                <td class="mono text-right" :class="h.min > h.gap + 1e-6 && 'conflict'">
+                  {{ h.min.toFixed(1) }}′
+                </td>
+                <td
+                  v-for="(m, i) in h.alt"
+                  :key="i"
+                  class="mono text-right"
+                  :class="SPACINGS[i] === p.blockSpacing && 'on'"
+                >
+                  {{ m === undefined ? "–" : `${m.toFixed(1)}′` }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </template>
+      <p class="muted mt-1">{{ $t("plan.blocksNote") }}</p>
     </div>
 
     <!-- timetables of the test trains -->
@@ -851,6 +1011,16 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
 }
 .plan .planned.down {
   stroke-dasharray: 6 3;
+}
+.plan .tick {
+  stroke: var(--muted);
+}
+.conflict {
+  color: var(--bad);
+}
+th.on,
+td.on {
+  font-weight: 600;
 }
 .key-osm {
   color: var(--muted);

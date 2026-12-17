@@ -3,6 +3,7 @@
 // overrides, and test trains with an adjustable vehicle run over it (@zugx/vzg/dynamics, with the
 // gradients of the elevation profile). Kept in the browser only. See docs/planning-features.md.
 import type { VzgTrack, VzgTrackElevation } from "@zugx/vzg";
+import { BLOCK_DEFAULTS } from "./bf-capacity.ts";
 import { kWh, VEHICLES, type Vehicle } from "@zugx/vzg/dynamics";
 import { runProfile, type SpeedSection } from "./buchfahrplan.ts";
 import { CURVE_DEFAULTS, curveProfile, type CurveParams } from "./curve-speed.ts";
@@ -22,6 +23,8 @@ export interface PlanTrain {
   dep: number;
   /** stop at every station and halt in between, else only at the ends */
   allStops: boolean;
+  /** train length, m (older projects: by preset) */
+  length?: number;
   /** minutes at intermediate stops */
   dwell: number;
   /** running-time supplement, % */
@@ -41,6 +44,10 @@ export interface PlanProject {
   caps: number[];
   /** minimum cruise time between accelerating and braking, s (0 = off) */
   cruise: number;
+  /** block length to generate, m (stations are always block boundaries); 0 = OSM main signals */
+  blockSpacing: number;
+  /** single track: opposite trains may only cross at stations (null: from the line, 1 track) */
+  singleTrack: boolean | null;
 }
 
 export const PRESETS = Object.keys(VEHICLES);
@@ -56,6 +63,8 @@ export function newProject(line = "", track = "1"): PlanProject {
     trains: [],
     caps: [80, 100, 120, 160],
     cruise: 30,
+    blockSpacing: 1500,
+    singleTrack: null,
   };
 }
 
@@ -145,13 +154,20 @@ export interface PlanRun {
 /** the train's mass, t (older projects: the preset's) */
 export const massOf = (tr: PlanTrain) => tr.veh.mass ?? VEHICLES[tr.preset]?.mass ?? 150;
 
+export interface PlanStation {
+  km: number;
+  name: string;
+  /** a station with tracks to cross or overtake (not a plain halt) */
+  station?: boolean;
+}
+
 /** the stations and halts of the track, km order */
-export function stationsOf(t: Pick<VzgTrack, "points">): { km: number; name: string }[] {
+export function stationsOf(t: Pick<VzgTrack, "points">): PlanStation[] {
   const seen = new Set<string>();
   return t.points
     .filter((p) => (p.kind === "station" || p.kind === "halt") && p.label)
     .filter((p) => !seen.has(p.label!) && !!seen.add(p.label!))
-    .map((p) => ({ km: p.km, name: p.label! }))
+    .map((p) => ({ km: p.km, name: p.label!, station: p.kind === "station" }))
     .sort((a, b) => a.km - b.km);
 }
 
@@ -270,4 +286,185 @@ export function scenarios(
     };
   };
   return [one(null), ...caps.map(one)];
+}
+
+// ---- blocking times of the test trains (blocking-time theory as in lib/bf-capacity.ts)
+
+const MU_PRESETS = new Set(["S", "R", "REX", "CJX", "WB"]);
+/** the train's length, m (older projects: multiple unit or loco-hauled default) */
+export const lengthOf = (tr: PlanTrain) =>
+  tr.length ?? (MU_PRESETS.has(tr.preset) ? BLOCK_DEFAULTS.lengthMU : BLOCK_DEFAULTS.lengthLoco);
+
+/**
+ * Block boundaries, km increasing: every station (and both ends), between two stations evenly
+ * spaced signals so that no block is longer than `spacing` m. `spacing` 0: the OSM main signals
+ * of the direction instead (stations where a stretch has none).
+ */
+export function planBounds(
+  stations: PlanStation[],
+  kmFrom: number,
+  kmTo: number,
+  spacing: number,
+  signals: number[] = [],
+): number[] {
+  const ks = [...new Set([kmFrom, kmTo, ...stations.map((s) => s.km)])]
+    .filter((k) => k >= kmFrom && k <= kmTo)
+    .sort((a, b) => a - b);
+  const out: number[] = [];
+  for (let i = 0; i + 1 < ks.length; i++) {
+    const a = ks[i]!;
+    const b = ks[i + 1]!;
+    out.push(a);
+    if (spacing > 0) {
+      const n = Math.ceil(((b - a) * 1000) / spacing);
+      for (let j = 1; j < n; j++) out.push(a + ((b - a) * j) / n);
+    } else out.push(...signals.filter((x) => x > a + 0.05 && x < b - 0.05).sort((x, y) => x - y));
+  }
+  if (ks.length) out.push(ks.at(-1)!);
+  return out;
+}
+
+/** the time the train's head first reaches `km` (undefined outside its run), minutes */
+function firstAt(path: [number, number][], km: number, dir: 1 | -1): number | undefined {
+  for (let i = 0; i < path.length; i++) {
+    const [k, m] = path[i]!;
+    if ((k - km) * dir < -1e-9) continue;
+    if (i === 0) return Math.abs(k - km) < 1e-6 ? m : undefined;
+    const [k0, m0] = path[i - 1]!;
+    return k === k0 ? m : m0 + ((m - m0) * (km - k0)) / (k - k0);
+  }
+  return undefined;
+}
+
+export interface PlanBox {
+  id: string;
+  dir: 1 | -1;
+  /** block km range, from < to */
+  from: number;
+  to: number;
+  /** minutes after midnight */
+  start: number;
+  end: number;
+  conflict?: boolean;
+}
+
+/**
+ * Blocking times of a test train: per block from passing the distant signal (approach distance
+ * before the block; or the departure of a stop in between) minus route setting and sight/reaction
+ * time, until its tail has cleared the block, plus release time.
+ */
+export function planBoxes(
+  run: PlanRun,
+  bounds: number[],
+  p: { approach: number; setup: number; release: number } = BLOCK_DEFAULTS,
+): PlanBox[] {
+  const { train, path, stops } = run;
+  const dir: 1 | -1 = train.to > train.from ? 1 : -1;
+  const b = dir > 0 ? bounds : [...bounds].reverse();
+  const first = train.from;
+  const last = train.to;
+  const len = lengthOf(train) / 1000;
+  const app = p.approach / 1000;
+  const out: PlanBox[] = [];
+  for (let i = 0; i + 1 < b.length; i++) {
+    const x0 = b[i]!;
+    const x1 = b[i + 1]!;
+    if ((x1 - first) * dir <= 1e-6 || (last - x0) * dir <= 1e-6) continue;
+    const xa = x0 - dir * app;
+    const stop = stops.findLast(
+      (s) => s.dep !== null && (s.km - xa) * dir >= -1e-6 && (x0 - s.km) * dir >= -1e-6,
+    );
+    const start = stop ? stop.dep! : (firstAt(path, xa, dir) ?? stops[0]!.dep!);
+    const end = firstAt(path, x1 + dir * len, dir) ?? stops.at(-1)!.arr!;
+    out.push({
+      id: train.id,
+      dir,
+      from: Math.min(x0, x1),
+      to: Math.max(x0, x1),
+      start: start - p.setup,
+      end: end + p.release,
+    });
+  }
+  return out;
+}
+
+const overlap = (a: PlanBox, b: PlanBox) => a.start < b.end - 1e-9 && b.start < a.end - 1e-9;
+const sameBlock = (a: PlanBox, b: PlanBox) =>
+  Math.abs(a.from - b.from) < 1e-6 && Math.abs(a.to - b.to) < 1e-6;
+
+/**
+ * Mark conflicts: two trains in the same block at the same time; on single track also opposite
+ * trains on the same stretch between two crossing stations.
+ */
+export function markPlanConflicts(boxes: PlanBox[], crossings: number[], single: boolean) {
+  for (let i = 0; i < boxes.length; i++)
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i]!;
+      const b = boxes[j]!;
+      if (a.id !== b.id && a.dir === b.dir && sameBlock(a, b) && overlap(a, b))
+        a.conflict = b.conflict = true;
+    }
+  if (!single) return;
+  const xs = [...crossings].sort((a, b) => a - b);
+  for (let k = 0; k + 1 < xs.length; k++) {
+    const [lo, hi] = [xs[k]!, xs[k + 1]!];
+    const inside = boxes.filter((x) => x.from >= lo - 1e-6 && x.to <= hi + 1e-6);
+    const per = new Map<string, PlanBox[]>();
+    for (const x of inside) per.set(x.id, [...(per.get(x.id) ?? []), x]);
+    const spans = [...per.values()].map((bs) => ({
+      bs,
+      dir: bs[0]!.dir,
+      start: Math.min(...bs.map((x) => x.start)),
+      end: Math.max(...bs.map((x) => x.end)),
+    }));
+    for (let i = 0; i < spans.length; i++)
+      for (let j = i + 1; j < spans.length; j++) {
+        const a = spans[i]!;
+        const b = spans[j]!;
+        if (a.dir !== b.dir && a.start < b.end && b.start < a.end)
+          for (const x of [...a.bs, ...b.bs]) x.conflict = true;
+      }
+  }
+}
+
+export interface Headway {
+  a: string;
+  b: string;
+  /** minutes between the two at the entry of their first common block */
+  gap: number;
+  /** the shortest possible gap there without conflict (only blocks, same direction) */
+  min: number;
+}
+
+/** minimum headway of `b` behind `a` (same direction) over their common blocks */
+export function headway(a: PlanBox[], b: PlanBox[], runA: PlanRun, runB: PlanRun) {
+  const common = b.filter((y) => a.some((x) => sameBlock(x, y)));
+  if (!common.length) return undefined;
+  const dir = common[0]!.dir;
+  const entry = dir > 0 ? common[0]!.from : common[0]!.to;
+  const ta = firstAt(runA.path, entry, dir);
+  const tb = firstAt(runB.path, entry, dir);
+  if (ta === undefined || tb === undefined) return undefined;
+  const delta = Math.max(...common.map((y) => a.find((x) => sameBlock(x, y))!.end - y.start));
+  return { a: runA.train.id, b: runB.train.id, gap: tb - ta, min: tb - ta + delta };
+}
+
+/** consecutive pairs per direction (order at the first common block) and their headway */
+export function headways(runs: PlanRun[], boxesOf: (r: PlanRun) => PlanBox[]): Headway[] {
+  const out: Headway[] = [];
+  for (const dir of [1, -1] as const) {
+    const rs = runs
+      .filter((r) => (r.train.to > r.train.from ? 1 : -1) === dir)
+      .sort((x, y) => x.train.dep - y.train.dep);
+    for (let i = 0; i + 1 < rs.length; i++) {
+      const [x, y] = [rs[i]!, rs[i + 1]!];
+      const h = headway(boxesOf(x), boxesOf(y), x, y);
+      // whichever runs first at the common entry is the leader
+      if (h && h.gap < 0) {
+        const r = headway(boxesOf(y), boxesOf(x), y, x);
+        if (r) out.push(r);
+      } else if (h) out.push(h);
+    }
+  }
+  return out;
 }

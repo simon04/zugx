@@ -190,6 +190,8 @@ Already there: curve speeds with rounding and smoothing, test trains, path searc
 
 - **B — Minimum cruise time:** an option of the simulation: every speed peak (a sample or a level stretch above both neighbours) is lowered until the train holds that speed for the minimum time (planning view: default 30 s, 0 = off; the Buchfahrplan keeps the fastest run). On the Westbahn S-Bahn (all stops, Hütteldorf – Pottenbrunn) it costs 1.7 min and saves about a fifth of the energy.
 
+- **C — Generated blocks and headway:** in the planning view's time–distance diagram, blocks with stations as boundaries and evenly spaced signals in between (≤ 3000 … 400 m, default 1500 m) or the OSM main signals; blocking times of the test trains as boxes (same model and defaults as the Bildfahrplan's capacity panel, train length per test train), conflicts red: same block at the same time, and on single track (switchable, default from the line's track count) opposite trains between two crossing stations. A headway table per consecutive pair of the same direction: the gap now, the minimum without conflict, and the minimum for each other block length, which shows how little shorter blocks still gain.
+
 ### Later
 
 - **Braking presets** by braking percentage per train type, with a deceleration input in the planning view. These are small, but the presets in `@zugx/vzg/dynamics` already give a deceleration. It only matters together with C, where braking distance sets the block length.

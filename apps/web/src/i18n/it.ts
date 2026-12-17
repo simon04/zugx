@@ -328,7 +328,7 @@ export default {
     vehicleNote:
       "v_max km/h, a_0 accelerazione di avviamento m/s², P/m potenza per massa kW/t, b frenatura m/s². Resistenza al moto e masse rotanti tipiche del tipo.",
     diagram: "Orario grafico",
-    note: "Salvato solo in questo browser (esporta per condividere o salvare). Tempi dalla simulazione del veicolo sul profilo scelto con le pendenze del profilo altimetrico – ancora senza segnali né altri treni.",
+    note: "Salvato solo in questo browser (esporta per condividere o salvare). Tempi dalla simulazione del veicolo sul profilo scelto con le pendenze del profilo altimetrico; tempi di occupazione tra i treni di prova sotto il diagramma (ancora senza treni dell'orario).",
     massTip: "Massa del treno, t (per l'energia)",
     energyTip:
       "Energia di trazione dalla linea aerea, kWh: lavoro alla ruota ÷ rendimento 0,85, senza recupero in frenatura, senza riscaldamento né servizi ausiliari",
@@ -341,6 +341,27 @@ export default {
     cruise: "Marcia costante minima",
     cruiseTip:
       "Tra accelerazione e frenatura il treno mantiene la velocità almeno per questo tempo; i picchi più brevi vengono abbassati. Tempi come pianificati, invece di corse a punta che risparmiano secondi ma costano molta energia. 0 = disattivato.",
+    lengthTip:
+      "Lunghezza del treno, m (per i tempi di occupazione: la coda deve liberare la sezione)",
+    conflictTip: "Conflitto con un altro treno di prova (tempi di occupazione)",
+    blocks: "Sezioni di blocco",
+    blocksTip:
+      "Segnali di blocco: le stazioni sono sempre limiti di sezione; in mezzo segnali equidistanti in modo che nessuna sezione sia più lunga – oppure i segnali principali di OpenStreetMap",
+    osmSignals: "Segnali principali OSM",
+    single: "binario unico",
+    singleTip:
+      "I treni opposti si incrociano solo nelle stazioni (non alle fermate). Disattivato: ogni direzione ha il proprio binario.",
+    showBoxes: "tempi di occupazione",
+    conflicts: "{n} treni con conflitti",
+    headway: "Distanziamento",
+    pair: "Treni",
+    gap: "Ora",
+    gapTip: "Minuti tra i due treni all'ingresso della prima sezione comune",
+    minHeadway: "Minimo",
+    minHeadwayTip:
+      "Il distacco minimo lì senza conflitti in nessuna sezione (rosso: il distacco attuale è minore)",
+    blocksNote:
+      "Tempo di occupazione per sezione: dal passaggio al segnale di avviso (1000 m prima della sezione, o dalla partenza di una fermata intermedia) meno 0,4′ formazione itinerario e visibilità/reazione, finché la coda ha liberato la sezione, più 0,1′ di liberazione – come nel pannello capacità dell'orario grafico. Rettangoli nel diagramma, rosso = conflitto. A destra: il distanziamento minimo con altre lunghezze di sezione – sezioni più corte aiutano sempre meno, frenatura e avvicinamento restano.",
   },
   stats: {
     title: "Statistiche",

@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vite-plus/test";
 import { vehicleFor } from "@zugx/vzg/dynamics";
 import { CURVE_DEFAULTS } from "./curve-speed.ts";
-import { gradeSections, planSpeeds, runTrain, scenarios, type PlanTrain } from "./plan.ts";
+import {
+  gradeSections,
+  headways,
+  markPlanConflicts,
+  planBounds,
+  planBoxes,
+  planSpeeds,
+  runTrain,
+  scenarios,
+  type PlanTrain,
+} from "./plan.ts";
 
 const track = {
   kmFrom: 0,
@@ -106,5 +116,62 @@ describe("planning profile", () => {
     // no curves: the curve limit is the cap itself, 140 beats today's 120
     expect(c140!.total).toBeLessThan(now!.total);
     expect(c140!.energy).toBeGreaterThan(now!.energy);
+  });
+
+  it("generated blocks: stations plus evenly spaced signals", () => {
+    const st = [
+      { km: 0, name: "A" },
+      { km: 3, name: "B" },
+    ];
+    expect(planBounds(st, 0, 5, 1500)).toEqual([0, 1.5, 3, 4, 5]);
+    expect(planBounds(st, 0, 5, 0, [1, 4.2])).toEqual([0, 1, 3, 4.2, 5]);
+  });
+
+  it("blocking times, conflicts and the minimum headway", () => {
+    const st = [
+      { km: 0, name: "A", station: true },
+      { km: 10, name: "C", station: true },
+    ];
+    const base: PlanTrain = {
+      id: "a",
+      name: "A",
+      preset: "R",
+      veh: vehicleFor("R"),
+      from: 0,
+      to: 10,
+      dep: 480,
+      allStops: false,
+      dwell: 1,
+      supplement: 0,
+      color: "#000",
+    };
+    const a = runTrain(base, track.speeds, [], st)!;
+    const b = runTrain({ ...base, id: "b", dep: 482 }, track.speeds, [], st)!;
+    const bounds = planBounds(st, 0, 10, 1000);
+    const ba = planBoxes(a, bounds);
+    expect(ba).toHaveLength(10);
+    // first block: from departure minus setup; blocks overlap along the run (approach)
+    expect(ba[0]!.start).toBeCloseTo(480 - 0.4);
+    expect(ba[1]!.start).toBeLessThan(ba[0]!.end);
+    const bb = planBoxes(b, bounds);
+    markPlanConflicts([...ba, ...bb], [0, 10], false);
+    expect(ba.some((x) => x.conflict)).toBe(true); // 2 min behind: too close
+    const [h] = headways([a, b], (r) => planBoxes(r, bounds));
+    expect(h!.gap).toBeCloseTo(2);
+    expect(h!.min).toBeGreaterThan(2);
+    expect(h!.min).toBeLessThan(6);
+    // shorter blocks, shorter headway
+    const [h4] = headways([a, b], (r) => planBoxes(r, planBounds(st, 0, 10, 400)));
+    expect(h4!.min).toBeLessThan(h!.min);
+    // an opposite train on single track between the two stations: conflict
+    const c = runTrain({ ...base, id: "c", from: 10, to: 0, dep: 485 }, track.speeds, [], st)!;
+    const ca = planBoxes(a, bounds);
+    const cc = planBoxes(c, bounds);
+    markPlanConflicts([...ca, ...cc], [0, 10], true);
+    expect(cc.some((x) => x.conflict)).toBe(true);
+    const da = planBoxes(a, bounds);
+    const dc = planBoxes(c, bounds);
+    markPlanConflicts([...da, ...dc], [0, 10], false);
+    expect(dc.some((x) => x.conflict)).toBe(false);
   });
 });

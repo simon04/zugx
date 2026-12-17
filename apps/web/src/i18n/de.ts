@@ -329,7 +329,7 @@ export default {
     vehicleNote:
       "v_max km/h, a_0 Anfahrbeschleunigung m/s², P/m Leistung je Masse kW/t, b Bremsverzögerung m/s². Laufwiderstand und Massenfaktor typisch für den Typ.",
     diagram: "Bildfahrplan",
-    note: "Nur in diesem Browser gespeichert (Export zum Teilen oder Sichern). Fahrzeiten aus der Fahrzeugsimulation über das gewählte Profil mit den Neigungen des Höhenprofils – noch ohne Signale und andere Züge.",
+    note: "Nur in diesem Browser gespeichert (Export zum Teilen oder Sichern). Fahrzeiten aus der Fahrzeugsimulation über das gewählte Profil mit den Neigungen des Höhenprofils; Sperrzeiten zwischen den Testzügen unter dem Diagramm (noch ohne Fahrplanzüge).",
     massTip: "Zugmasse, t (für die Energie)",
     energyTip:
       "Traktionsenergie aus der Oberleitung, kWh: Arbeit am Rad ÷ 0,85 Wirkungsgrad, ohne Rückspeisung beim Bremsen, ohne Heizung und Hilfsbetriebe",
@@ -342,6 +342,26 @@ export default {
     cruise: "Mindest-Beharrung",
     cruiseTip:
       "Zwischen Beschleunigen und Bremsen hält der Zug seine Geschwindigkeit mindestens so lange; kürzere Geschwindigkeitsspitzen werden abgesenkt. Fahrzeiten wie geplant statt spitzer Fahrten, die Sekunden sparen, aber viel Energie kosten. 0 = aus.",
+    lengthTip: "Zuglänge, m (für die Sperrzeiten: das Zugende muss den Block räumen)",
+    conflictTip: "Konflikt mit einem anderen Testzug (Sperrzeiten)",
+    blocks: "Blöcke",
+    blocksTip:
+      "Blocksignale: Bahnhöfe sind immer Blockgrenzen; dazwischen gleichmäßig verteilte Signale, sodass kein Block länger ist – oder die Hauptsignale aus OpenStreetMap",
+    osmSignals: "OSM-Hauptsignale",
+    single: "eingleisig",
+    singleTip:
+      "Gegenzüge kreuzen nur in Bahnhöfen (nicht an Haltestellen). Aus: jede Richtung hat ihr eigenes Gleis.",
+    showBoxes: "Sperrzeiten",
+    conflicts: "{n} Züge mit Konflikten",
+    headway: "Zugfolgezeit",
+    pair: "Züge",
+    gap: "Jetzt",
+    gapTip: "Minuten zwischen den beiden Zügen am Beginn ihres ersten gemeinsamen Blocks",
+    minHeadway: "Mindest",
+    minHeadwayTip:
+      "Der kürzeste Abstand dort ohne Konflikt in einem Block (rot: der jetzige Abstand ist kürzer)",
+    blocksNote:
+      "Sperrzeit je Block: ab Vorbeifahrt am Vorsignal (1000 m vor dem Block, oder Abfahrt eines Halts dazwischen) minus 0,4′ Fahrstraßenbildung und Sicht-/Reaktionszeit, bis das Zugende den Block geräumt hat, plus 0,1′ Auflösezeit – wie im Kapazitäts-Panel des Bildfahrplans. Im Diagramm als Kästchen, rot = Konflikt. Rechts: die Mindestzugfolgezeit bei anderen Blocklängen – kürzere Blöcke bringen immer weniger, Bremsweg und Annäherung bleiben.",
   },
   stats: {
     title: "Statistik",
