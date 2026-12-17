@@ -24,6 +24,7 @@ import {
   type SpeedLookup,
 } from "./corridors.ts";
 import { feedPeriod, loadFeed, loadShapes, parentDhid, serviceDays } from "./gtfs.ts";
+import { buildStats } from "./stats.ts";
 import { workings, workingsFiles } from "./workings.ts";
 import { openZugxDb, recordSource } from "@zugx/db/query";
 import { buildNetz } from "./netz.ts";
@@ -231,11 +232,14 @@ async function main() {
     // vehicle workings (turnarounds on the sheets)
     workings: workings(yearFeed.trips, yearDays),
   };
+  // the timetable year of the sheets' reference day
+  const sheetYear = (() => {
+    const y = Number(day.slice(0, 4));
+    return day >= timetableYear(y + 1).begin ? y + 1 : y;
+  })();
   // per train: comes from / continues as (train page), workings-<year>/<nn>.toml
   {
-    // the timetable year of the sheets' reference day
-    const y = Number(day.slice(0, 4));
-    const dir = join(out, `workings-${day >= timetableYear(y + 1).begin ? y + 1 : y}`);
+    const dir = join(out, `workings-${sheetYear}`);
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
     const n = Temporal.PlainDate.from(period.begin).until(period.end).days + 1;
@@ -258,6 +262,20 @@ async function main() {
   const shapeIds = new Set(year.feed.trips.flatMap((t) => (t.shape ? [t.shape] : [])));
   const shapes = await loadShapes(shapeIds);
   console.log(`${shapes.size} shapes (${Date.now() - t0} ms)`);
+  // statistics (train-km, train-hours, stops per station) of the timetable year
+  {
+    const stats = buildStats(
+      year.feed.trips,
+      year.days,
+      year.feed.stations,
+      period,
+      encodeDays,
+      (id) => names.get(id) ?? year.feed.stations.get(id)?.name ?? id,
+      shapes,
+    );
+    writeFileSync(join(out, `stats-${sheetYear}.toml`), toToml({ ...stats, source: SOURCE }));
+    console.log(`stats: ${stats.trains.length} trains, ${stats.stations.length} stations`);
+  }
   const dayIdx = Temporal.PlainDate.from(period.begin).until(day).days;
   const runsOnDay = (b64: string) => {
     const b = Buffer.from(b64, "base64")[dayIdx >> 3] ?? 0;
