@@ -11,11 +11,11 @@ from = "Savski Marof"
 to = "Zagreb Glavni kolodvor"
 km = 23
 stations = 10
-trains = 109
+trains = 105
 file = "hr-m101.toml"
 major = ["Savski Marof", "Zaprešić", "Zagreb Glavni kolodvor"]
 names = ["Savski Marof", "Brdovec", "Zaprešić Savska", "Zaprešić", "Podsused Stajalište", "Gajnice", "Vrapče", "Kustošija", "Zagreb Zapadni Kolodvor", "Zagreb Glavni kolodvor"]
-cats = { R = 102, INT = 3, EC = 2, EN = 1, IR = 1 }
+cats = { R = 98, INT = 3, EC = 2, EN = 1, IR = 1 }
 lines = [
   { id = "m101", ref = "M101", name = "M101 (Dobova) – Državna granica – Savski Marof – Zagreb Glavni kolodvor", stations = 10 },
 ]
@@ -27,11 +27,11 @@ from = "Zagreb Glavni kolodvor"
 to = "Novska"
 km = 114.2
 stations = 25
-trains = 129
+trains = 124
 file = "hr-m102-m103.toml"
 major = ["Zagreb Glavni kolodvor", "Dugo Selo", "Ivanić Grad", "Kutina", "Banova Jaruga", "Novska"]
 names = ["Zagreb Glavni kolodvor", "Maksimir", "Trnava", "Čulinec", "Sesvetska Sopnica", "Sesvete", "Sesvetski Kraljevec", "Dugo Selo", "Ostrna", "Prečec stajalište", "Ivanić Grad", "Deanovec", "Širinec", "Novoselec", "Ludina", "Popovača", "Voloder", "Moslavačka Gračenica", "Repušnica", "Kutina", "Ilova", "Banova Jaruga", "Lipovljani", "Stara Subocka", "Novska"]
-cats = { R = 127, INT = 1, IC = 1 }
+cats = { R = 122, INT = 1, IC = 1 }
 lines = [
   { id = "m103", ref = "M103", name = "M103 Dugo Selo – Novska", stations = 18 },
   { id = "m102", ref = "M102", name = "M102 Zagreb Glavni kolodvor – Dugo Selo", stations = 8 },
@@ -44,11 +44,11 @@ from = "Novska"
 to = "Tovarnik"
 km = 205.1
 stations = 38
-trains = 44
+trains = 43
 file = "hr-m104.toml"
 major = ["Novska", "Nova Gradiška", "Slavonski Brod", "Strizivojna-Vrpolje", "Vinkovci", "Tovarnik"]
 names = ["Novska", "Rajić", "Okučani", "Dragalić", "Nova Gradiška", "Zapolje", "Staro Petrovo Selo", "Vrbova", "Nova Kapela-Batrina", "Lužani-Malino", "Oriovac", "Brodski Stupnik", "Kuti", "Stari Slatnik", "Sibinj", "Slobodnica", "Slavonski Brod", "Donja Vrba", "Zadubravlje", "Garčin", "Staro Topolje", "Andrijevci", "Perkovci", "Strizivojna-Vrpolje", "Stari Mikanovci", "Vođinci", "Ivankovo", "Vinkovci", "Mirkovci", "Novi Jankovci", "Sremske Laze", "Slakovci", "Orolik", "Đeletovci stajalište", "Vinkovački Banovci", "Šidski Banovci", "Ilača", "Tovarnik"]
-cats = { R = 43, INT = 1 }
+cats = { R = 42, INT = 1 }
 lines = [
   { id = "m104", ref = "M104", name = "M104 Novska – Vinkovci – Tovarnik – Državna granica – (Šid)", stations = 38 },
   { id = "l205", ref = "L205", name = "L205 Nova Kapela-Batrina – Pleternica – Našice", stations = 16 },
@@ -106,11 +106,11 @@ from = "Oštarije"
 to = "Split"
 km = 272.6
 stations = 40
-trains = 56
+trains = 58
 file = "hr-m604.toml"
 major = ["Oštarije", "Josipdol", "Plaški", "Gospić", "Gračac", "Knin", "Perković", "Split"]
 names = ["Oštarije", "Josipdol", "Vojnovac", "Lički Podhum", "Latin", "Plaški", "Vrhovine", "Ličko Lešće", "Perušić", "Gospić", "Lovinac", "Gračac", "Knin", "Kaldrma", "Kosovo", "Tepljuh", "Siverić", "Drniš", "Žitnić", "Sedramić", "Planjane", "Unešić", "Cera", "Koprno", "Perković", "Donji Dolac", "Primorski Dolac", "Bakovići", "Preslo", "Prgomet", "Labin Dalmatinski", "Sadine", "Kaštel Stari", "Kaštel Kambelovac", "Kaštel Gomilica", "Kaštel Sućurac", "Solin", "Dujmovača", "Split Predgrađe", "Split"]
-cats = { R = 52, IC = 4 }
+cats = { R = 54, IC = 4 }
 
 [[corridors]]
 id = "hr-m607"
@@ -119,11 +119,11 @@ from = "Perković"
 to = "Šibenik"
 km = 21.5
 stations = 8
-trains = 11
+trains = 14
 file = "hr-m607.toml"
 major = ["Perković", "Šibenik"]
 names = ["Perković", "Ripište", "Dabar", "Primorsko Vrpolje", "Primorski Sveti Juraj", "Ražine", "Mandalina", "Šibenik"]
-cats = { R = 11 }
+cats = { R = 14 }
 lines = [
   { id = "m607", ref = "M607", name = "M607 Perković – Šibenik", stations = 8 },
   { id = "l211", ref = "L211", name = "L211 Ražine – Šibenik Luka", stations = 3 },
@@ -136,11 +136,11 @@ from = "Zagreb Glavni kolodvor"
 to = "Čakovec"
 km = 105.3
 stations = 32
-trains = 185
+trains = 180
 file = "hr-r201.toml"
 major = ["Zagreb Glavni kolodvor", "Zaprešić", "Zabok", "Varaždin", "Čakovec"]
 names = ["Zagreb Glavni kolodvor", "Zagreb Zapadni Kolodvor", "Kustošija", "Vrapče", "Gajnice", "Podsused Stajalište", "Zaprešić", "Novi Dvori", "Pojatno", "Kupljenovo", "Luka", "Žeinci", "Veliko Trgovišće", "Zabok", "Hum-Lug", "Dubrava Zabočka", "Špičkovina", "Bedekovčina", "Poznanovec", "Zlatar Bistrica", "Donji Lipovec", "Konjšćina", "Hrašćina-Trgovišće", "Budinšćina", "Podrute", "Mađarevo", "Novi Marof", "Krušljevec", "Doljan", "Turčin", "Varaždin", "Čakovec"]
-cats = { R = 178, INT = 3, EC = 2, EN = 1, IR = 1 }
+cats = { R = 173, INT = 3, EC = 2, EN = 1, IR = 1 }
 lines = [
   { id = "r201", ref = "R201", name = "R201 Zaprešić – Zabok – Varaždin – Čakovec", stations = 25 },
   { id = "m101", ref = "M101", name = "M101 (Dobova) – Državna granica – Savski Marof – Zagreb Glavni kolodvor", stations = 7 },
@@ -153,11 +153,11 @@ from = "Zabok"
 to = "Đurmanec"
 km = 22.6
 stations = 10
-trains = 34
+trains = 39
 file = "hr-r106.toml"
 major = ["Zabok", "Krapina", "Đurmanec"]
 names = ["Zabok", "Štrucljevo", "Sveti Križ Začretje", "Dukovec", "Velika Ves", "Pristava Krapinska", "Krapina", "Doliće", "Žutnica", "Đurmanec"]
-cats = { R = 34 }
+cats = { R = 39 }
 lines = [
   { id = "r106", ref = "R106", name = "R106 Zabok – Krapina – Đurmanec – Državna granica – (Rogatec)", stations = 10 },
 ]
@@ -218,11 +218,11 @@ from = "Čakovec"
 to = "Kotoriba"
 km = 34.5
 stations = 7
-trains = 30
+trains = 29
 file = "hr-m501.toml"
 major = ["Čakovec", "Kotoriba"]
 names = ["Čakovec", "Čakovec-Buzovec", "Mala Subotica", "Čehovec", "Donji Kraljevec", "Donji Mihaljevec", "Kotoriba"]
-cats = { R = 30 }
+cats = { R = 29 }
 lines = [
   { id = "m501", ref = "M501", name = "M501 (Središče) – Državna granica – Čakovec – Kotoriba – Državna granica – (Murakeresztur)", stations = 7 },
 ]
@@ -234,11 +234,11 @@ from = "Čakovec"
 to = "Mursko Središće"
 km = 16
 stations = 5
-trains = 30
+trains = 29
 file = "hr-l101.toml"
 major = ["Čakovec", "Mursko Središće"]
 names = ["Čakovec", "Čakovec-Buzovec", "Novo Selo Rok", "Vratišinec", "Mursko Središće"]
-cats = { R = 30 }
+cats = { R = 29 }
 lines = [
   { id = "l101", ref = "L101", name = "L101 Čakovec – Mursko Središće – Državna granica – (Lendava)", stations = 5 },
 ]
@@ -364,11 +364,11 @@ from = "Vinkovci"
 to = "Osijek"
 km = 34
 stations = 9
-trains = 16
+trains = 14
 file = "hr-l208.toml"
 major = ["Vinkovci", "Osijek"]
 names = ["Vinkovci", "Ostrovo", "Gaboš", "Markušica-Antin", "Laslovo-Korođ", "Ernestinovo", "Antunovac", "Brijest", "Osijek"]
-cats = { R = 16 }
+cats = { R = 14 }
 lines = [
   { id = "l208", ref = "L208", name = "L208 Vinkovci – Gaboš – Osijek", stations = 8 },
 ]
@@ -396,11 +396,11 @@ from = "Vinkovci"
 to = "Županja"
 km = 29.5
 stations = 7
-trains = 12
+trains = 10
 file = "hr-l209.toml"
 major = ["Vinkovci", "Županja"]
 names = ["Vinkovci", "Vinkovačko Novo Selo", "Rokovci", "Andrijaševci", "Cerna", "Gradište", "Županja"]
-cats = { R = 12 }
+cats = { R = 10 }
 lines = [
   { id = "l209", ref = "L209", name = "L209 Vinkovci – Županja", stations = 6 },
 ]

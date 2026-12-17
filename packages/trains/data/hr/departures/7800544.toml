@@ -4,7 +4,7 @@ year = 2027
 begin = "2026-12-13"
 end = "2027-12-11"
 source = "HŽ Putnički prijevoz d.o.o. (GTFS vozni red), modified and combined by zugx (Otvorena dozvola (Open Licence of the Republic of Croatia))"
-days = ["fvHrd+/fv379+/fv359+/fvn79+7fv369+/fv37t+/fv379+/fv378+/dv378A==", "fPHjZ8+fPnz58+fPnx58+fPnz586fPny58+fPnzp8+fPnz58+fPnz48+dPnz4A==", "f///////////////////////////////////////////////////////////8A==", "Aw4cmDBgwYMGDBgwYOGDBgwYMGDFgwYNGDBgwYMWDBgwYMGDBgwYMHDBiwYMEA==", "fv37d+/fv379+/fv399+/fv379+/fv3+9+/fv379+/fv379+/fv37++/dv378A==", "fOAAZ8+fPnz4A+fPnAB8+fPnz586fPmAAAAAAAAAAAAAHz58+fPnz48+dPnz4A==", "Ax//mDBgwYMH/BgwY/+DBgwYMGDFgwZ/////////////4MGDBgwYMHDBiwYMEA==", "ffv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv34A==", "fPHjZ8+fPnz58+fPnx58+fPnz586ePny58+fPnzp8+fPnz58+fPnz48+dPnz4A==", "AAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="]
+days = ["fvHrd+/fv379+/fv359+/fvn79+7fv369+/fv37t+/fv379+/fv378+/dv378A==", "fPHjZ8+fPnz58+fPnx58+fPnz586fPny58+fPnzp8+fPnz58+fPnz48+dPnz4A==", "f///////////////////////////////////////////////////////////8A==", "Aw4cmDBgwYMGDBgwYOGDBgwYMGDFgwYNGDBgwYMWDBgwYMGDBgwYMHDBiwYMEA==", "fv37d+/fv379+/fv399+/fv379+/fv3+9+/fv379+/fv379+/fv37++/dv378A==", "fOAAZ8+fPnz4A+fPnAB8+fPnz586fPmAAAAAAAAAAAAAHz58+fPnz48+dPnz4A==", "Ax//mDBgwYMH/BgwY/+DBgwYMGDFgwZ/////////////4MGDBgwYMHDBiwYMEA==", "ffv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv34A==", "fPHjZ8+fPnz58+fPnx58+fPnz586ePny58+fPnzp8+fPnz58+fPnz48+dPnz4A=="]
 deps = [
   [205,"R","2010","7800020",["7800090","7800047","7800429","7800089","7800501","7800088","7800559","7800264"],1,""],
   [344,"R","2500","7800015",["7800090","7800047","7800429","7800089","7800501","7800088","7800559","7800264"],0,""],
@@ -22,7 +22,7 @@ deps = [
   [832,"R","2502","7800015",["7800090","7800047","7800429","7800089","7800501","7800088","7800559","7800264"],1,""],
   [864,"R","2022","7800020",["7800090","7800047","7800429","7800089","7800501","7800088","7800559","7800264"],1,""],
   [881,"R","2013","7800018",["7800091"],0,""],
-  [954,"R","2024","7800020",["7800090","7800047","7800429","7800089","7800501","7800088","7800559","7800264"],2,""],
+  [954,"R","2024","7800020",["7800090","7800047","7800429","7800089","7800501","7800088","7800559","7800264"],3,""],
   [982,"R","2511","7800018",["7800091"],1,""],
   [1128,"R","2506","7800009",["7800090","7800047","7800429","7800089","7800501","7800088","7800559","7800264"],7,""],
   [1187,"R","2015","7800018",["7800091"],3,""],
@@ -30,29 +30,7 @@ deps = [
   [1223,"R","2017","7800018",["7800091"],0,""],
   [1305,"R","2513","7800018",["7800091"],1,""],
   [1323,"R","2510","7800009",["7800090","7800047","7800429","7800089","7800501","7800088","7800559","7800264"],8,""],
-  [1323,"R","2510","7800552",["7800090","7800047","7800429","7800089","7800501","7800088","7800559","7800264"],9,""],
   [1443,"R","18201","7800018",["7800091"],0,""],
 ]
 
-[names]
-7800009 = "Novska"
-7800015 = "Slavonski Brod"
-7800018 = "Vinkovci"
-7800020 = "Zagreb Glavni kolodvor"
-7800047 = "Strizivojna-Vrpolje"
-7800070 = "Mirkovci"
-7800088 = "Garčin"
-7800089 = "Andrijevci"
-7800090 = "Stari Mikanovci"
-7800091 = "Ivankovo"
-7800094 = "Orolik"
-7800095 = "Sremske Laze"
-7800096 = "Slakovci"
-7800197 = "Tovarnik"
-7800264 = "Donja Vrba"
-7800429 = "Perkovci"
-7800501 = "Staro Topolje"
-7800552 = "Vrbova"
-7800559 = "Zadubravlje"
-7891005 = "Deletovci Stajaliste"
-7891009 = "Novi Jankovci"
+names = { 7800009 = "Novska", 7800015 = "Slavonski Brod", 7800018 = "Vinkovci", 7800020 = "Zagreb Glavni kolodvor", 7800047 = "Strizivojna-Vrpolje", 7800070 = "Mirkovci", 7800088 = "Garčin", 7800089 = "Andrijevci", 7800090 = "Stari Mikanovci", 7800091 = "Ivankovo", 7800094 = "Orolik", 7800095 = "Sremske Laze", 7800096 = "Slakovci", 7800197 = "Tovarnik", 7800264 = "Donja Vrba", 7800429 = "Perkovci", 7800501 = "Staro Topolje", 7800559 = "Zadubravlje", 7891005 = "Deletovci Stajaliste", 7891009 = "Novi Jankovci" }
