@@ -1,14 +1,17 @@
 /**
- * Timetable statistics: per train its length, running time and running days, per station its
- * scheduled stops; the web app sums them up per line, operator and category for a day or the
+ * Timetable statistics: per train its length, running time and running days, per station the
+ * trains stopping there; the web app sums them up per line, operator and category for a day or the
  * whole timetable year (stats-<year>.toml).
  */
 import { haversineKm, type Shape, type Station, type Trip } from "./gtfs.ts";
 
 /** [category, number, length in 0.1 km, running time in minutes, calendar index] */
 export type StatsTrain = [cat: string, nr: string, km10: number, min: number, cal: number];
-/** [station id, name, calendar index, stops, calendar index, stops, …] */
-export type StatsStation = [id: string, name: string, ...calStops: number[]];
+/**
+ * [station id, name, …the train rows stopping there]: sorted row indexes, delta-encoded (first
+ * index, then the differences)
+ */
+export type StatsStation = [id: string, name: string, ...rows: number[]];
 
 export interface StatsFile {
   /** first day of the calendars (day 0) */
@@ -18,6 +21,8 @@ export interface StatsFile {
   calendars: string[];
   trains: StatsTrain[];
   stations: StatsStation[];
+  /** attribution of the timetable data */
+  source?: string;
 }
 
 /** Track length of a trip in km: shape_dist_traveled, else its shape, else the stations' beeline. */
@@ -63,8 +68,8 @@ export function tripMinutes(trip: Trip): number {
 }
 
 /**
- * The statistics of a timetable year: trips with the same train, length and running time are
- * merged (their days united), stops counted per station and calendar.
+ * The statistics of a timetable year: trips with the same train, length, running time and stops
+ * are merged (their days united).
  */
 export function buildStats(
   trips: Trip[],
@@ -76,24 +81,20 @@ export function buildStats(
   shapes?: Map<string, Shape>,
 ): StatsFile {
   const n = Temporal.PlainDate.from(period.begin).until(period.end).days + 1;
-  const rows = new Map<string, { row: [string, string, number, number]; days: Set<number> }>();
-  // per station, per service: stops (several trips of a service may stop)
-  const stops = new Map<string, Map<string, number>>();
+  const rows = new Map<
+    string,
+    { row: [string, string, number, number]; stops: string[]; days: Set<number> }
+  >();
   for (const t of trips) {
     const ds = days.get(t.service);
     if (!ds?.size) continue;
     const km10 = Math.round(tripKm(t, stations, shapes) * 10);
     const min = Math.round(tripMinutes(t));
-    const k = `${t.cat}|${t.nr}|${km10}|${min}`;
+    const stops = t.stops.filter((s) => !s.pass).map((s) => s.st);
+    const k = `${t.cat}|${t.nr}|${km10}|${min}|${stops.join(",")}`;
     let e = rows.get(k);
-    if (!e) rows.set(k, (e = { row: [t.cat, t.nr, km10, min], days: new Set() }));
+    if (!e) rows.set(k, (e = { row: [t.cat, t.nr, km10, min], stops, days: new Set() }));
     for (const d of ds) e.days.add(d);
-    for (const s of t.stops) {
-      if (s.pass) continue;
-      let m = stops.get(s.st);
-      if (!m) stops.set(s.st, (m = new Map()));
-      m.set(t.service, (m.get(t.service) ?? 0) + 1);
-    }
   }
   const calendars: string[] = [];
   const calIdx = new Map<string, number>();
@@ -103,26 +104,35 @@ export function buildStats(
     if (i === undefined) calIdx.set(c, (i = calendars.push(c) - 1));
     return i;
   };
-  const out: StatsTrain[] = [...rows.values()]
-    .map(({ row, days: ds }) => [row[0], row[1], row[2], row[3], cal(ds)] as StatsTrain)
-    .sort(
-      (a, b) =>
-        a[0].localeCompare(b[0]) ||
-        a[1].localeCompare(b[1], "en", { numeric: true }) ||
-        a[2] - b[2] ||
-        a[3] - b[3],
-    );
-  const st: StatsStation[] = [];
-  for (const [id, per] of stops) {
-    // services with the same days → one calendar
-    const byCal = new Map<number, number>();
-    for (const [svc, c] of per) {
-      const ds = days.get(svc)!;
-      const i = cal(ds);
-      byCal.set(i, (byCal.get(i) ?? 0) + c);
+  const list = [...rows.values()].sort(
+    (a, b) =>
+      a.row[0].localeCompare(b.row[0]) ||
+      a.row[1].localeCompare(b.row[1], "en", { numeric: true }) ||
+      a.row[2] - b.row[2] ||
+      a.row[3] - b.row[3],
+  );
+  const out: StatsTrain[] = list.map(({ row, days: ds }) => [...row, cal(ds)]);
+  const at = new Map<string, number[]>();
+  list.forEach(({ stops }, i) => {
+    for (const st of stops) {
+      let a = at.get(st);
+      if (!a) at.set(st, (a = []));
+      a.push(i);
     }
-    st.push([id, stationName(id), ...[...byCal].sort(([a], [b]) => a - b).flat()]);
-  }
+  });
+  const st: StatsStation[] = [...at].map(([id, idx]) => [
+    id,
+    stationName(id),
+    ...idx.map((x, k) => x - (idx[k - 1] ?? 0)),
+  ]);
   st.sort((a, b) => a[1].localeCompare(b[1]) || a[0].localeCompare(b[0]));
   return { ...period, calendars, trains: out, stations: st };
+}
+
+/** the train rows of a station (undoes the delta encoding of {@link StatsStation}) */
+export function stationRows(s: StatsStation): number[] {
+  const out: number[] = [];
+  let x = 0;
+  for (let k = 2; k < s.length; k++) out.push((x += s[k] as number));
+  return out;
 }
