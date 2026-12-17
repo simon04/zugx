@@ -43,6 +43,7 @@ names = ["Linz Hbf", "Leonding", "Pasching b.Linz", "Hörsching", "Oftering", "M
 cats = { WB = 131, S = 126, REX = 116, R = 89, RJX = 78, IC = 68, ICE = 25, EN = 14, NJ = 13, RJ = 2 }
 lines = [
   { id = "101-02", ref = "101 02", name = "Westbahn", stations = 32 },
+  { id = "271-12", ref = "271 12", stations = 7 },
 ]
 
 [[corridors]]
@@ -238,6 +239,7 @@ names = ["Linz Hbf", "Leonding", "Pasching b.Linz", "Hörsching", "Oftering", "M
 cats = { REX = 84, RJX = 47, R = 43, IC = 41, S = 39, WB = 37, ICE = 31, NJ = 9, EN = 7, RJ = 2 }
 lines = [
   { id = "205-01", ref = "205 01", name = "Passauer Bahn", stations = 15 },
+  { id = "271-12", ref = "271 12", stations = 8 },
   { id = "101-02", ref = "101 02", name = "Westbahn", stations = 7 },
 ]
 
@@ -256,6 +258,7 @@ names = ["Linz Hbf", "Leonding", "Pasching b.Linz", "Hörsching", "Oftering", "M
 cats = { REX = 80, R = 76, IC = 41, RJX = 40, S = 39, WB = 37, ICE = 30, NJ = 9, EN = 7, RJ = 2 }
 lines = [
   { id = "207-01", ref = "207 01", name = "Innkreisbahn", stations = 12 },
+  { id = "271-12", ref = "271 12", stations = 8 },
   { id = "101-02", ref = "101 02", name = "Westbahn", stations = 7 },
   { id = "205-01", ref = "205 01", name = "Passauer Bahn", stations = 7 },
 ]
@@ -1140,6 +1143,7 @@ cats = { S = 484, REX = 345, WB = 240, R = 172, CJX = 119, RJX = 118, IC = 84, R
 lines = [
   { id = "101-02", ref = "101 02", name = "Westbahn", stations = 54 },
   { id = "130-01", ref = "130 01", name = "Neue Westbahn", stations = 21 },
+  { id = "271-12", ref = "271 12", stations = 7 },
   { id = "105-01", ref = "105 01", name = "Südbahn", stations = 3 },
   { id = "116-01", ref = "116 01", name = "Laaer Ostbahn", stations = 3 },
   { id = "122-01", ref = "122 01", name = "Verbindungsbahn", stations = 3 },
@@ -1184,7 +1188,6 @@ lines = [
   { id = "408-01", ref = "408 01", name = "Rudolfsbahn", stations = 16 },
   { id = "401-01", ref = "401 01", name = "Koralmbahn", stations = 12 },
   { id = "435-01", ref = "435 01", name = "Wieserbahn", stations = 9 },
-  { id = "434-01", ref = "434 01", name = "Köflacherbahn", stations = 7 },
   { id = "105-01", ref = "105 01", name = "Südbahn", stations = 4 },
 ]
 
@@ -1352,9 +1355,6 @@ file = "gkb-koeflach.toml"
 major = ["Graz Hbf", "Lieboch", "Köflach"]
 names = ["Graz Hbf", "Graz Köflacherbahnhof", "Graz Wetzelsdorf S-Bahn", "Graz Webling S-Bahn", "Graz Straßgang", "Premstätten-Tobelbad", "Lieboch", "Lieboch Schadendorf", "Söding-Mooskirchen", "Köppling", "Krottendorf-Ligist", "Krems in Steiermark", "Voitsberg", "Bärnbach", "Köflach"]
 cats = { S = 79, REX = 31 }
-lines = [
-  { id = "434-01", ref = "434 01", name = "Köflacherbahn", stations = 15 },
-]
 
 [[corridors]]
 id = "gkb-wies"
@@ -1370,7 +1370,6 @@ names = ["Graz Hbf", "Graz Köflacherbahnhof", "Graz Don Bosco", "Graz Wetzelsdo
 cats = { S = 243, REX = 52, RJ = 32, IR = 27, WB = 22, RJX = 18, EN = 4, EC = 2, IC = 2, NJ = 2 }
 lines = [
   { id = "435-01", ref = "435 01", name = "Wieserbahn", stations = 19 },
-  { id = "434-01", ref = "434 01", name = "Köflacherbahn", stations = 7 },
   { id = "401-01", ref = "401 01", name = "Koralmbahn", stations = 6 },
   { id = "105-01", ref = "105 01", name = "Südbahn", stations = 3 },
 ]
@@ -1503,6 +1502,7 @@ names = ["Linz Hbf", "Linz/Donau Untergaumberg", "Leonding Lokalbahn", "Leonding
 cats = { S = 82, R = 80, RJX = 40, IC = 39, ICE = 24, REX = 10, NJ = 9, EN = 7, WB = 6, RJ = 1 }
 lines = [
   { id = "lokalbahn-linz-waizenkirchen", name = "Lokalbahn Linz – Waizenkirchen", stations = 29 },
+  { id = "271-12", ref = "271 12", stations = 19 },
   { id = "101-02", ref = "101 02", name = "Westbahn", stations = 5 },
   { id = "lokalbahn-neumarkt-waizenkirchen", name = "Lokalbahn Neumarkt – Waizenkirchen", stations = 3 },
 ]
