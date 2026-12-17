@@ -329,6 +329,15 @@ export default {
       "v_max km/h, a_0 accelerazione di avviamento m/s², P/m potenza per massa kW/t, b frenatura m/s². Resistenza al moto e masse rotanti tipiche del tipo.",
     diagram: "Orario grafico",
     note: "Salvato solo in questo browser (esporta per condividere o salvare). Tempi dalla simulazione del veicolo sul profilo scelto con le pendenze del profilo altimetrico – ancora senza segnali né altri treni.",
+    massTip: "Massa del treno, t (per l'energia)",
+    energyTip:
+      "Energia di trazione dalla linea aerea, kWh: lavoro alla ruota ÷ rendimento 0,85, senza recupero in frenatura, senza riscaldamento né servizi ausiliari",
+    scenarios: "Velocità massime",
+    caps: "Velocità massime della linea",
+    capsTip: "Velocità massime da confrontare, separate da virgole",
+    asSet: "come impostato",
+    scenariosNote:
+      "Ogni treno di prova sul profilo con la velocità massima della linea al valore: con “Limite in curva” o “Il minore dei due” le curve permettono fino al valore, poi ogni tratto è limitato a esso; con “VzG (OSM)” il valore può solo abbassare. Tempo con supplemento e soste, energia come nella tabella dei treni.",
   },
   stats: {
     title: "Statistiche",

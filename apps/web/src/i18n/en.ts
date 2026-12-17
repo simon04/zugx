@@ -326,6 +326,15 @@ export default {
       "v_max km/h, a_0 starting acceleration m/s², P/m power per mass kW/t, b braking m/s². Running resistance and rotating mass as typical for the type.",
     diagram: "Time–distance diagram",
     note: "Kept in this browser only (export to share or back up). Running times from the vehicle simulation over the chosen profile with the gradients of the elevation profile – no signals, no other trains yet.",
+    massTip: "Train mass, t (for the energy)",
+    energyTip:
+      "Traction energy from the overhead line, kWh: work at the wheel ÷ 0.85 efficiency, no recovery when braking, no heating or other auxiliary power",
+    scenarios: "Speed caps",
+    caps: "Line top speeds",
+    capsTip: "Top speeds to compare, separated by commas",
+    asSet: "as set",
+    scenariosNote:
+      "Each test train over the profile with the line's top speed set to the cap: with “Curve limit” or “Lower of both” the curves allow up to the cap, then every section is cut at it; with “VzG (OSM)” a cap only lowers. Running time with supplement and dwell, energy as in the train table.",
   },
   stats: {
     title: "Statistics",

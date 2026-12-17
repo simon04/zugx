@@ -330,6 +330,15 @@ export default {
       "v_max km/h, a_0 aceleración de arranque m/s², P/m potencia por masa kW/t, b frenado m/s². Resistencia al avance y masas rotativas típicas del tipo.",
     diagram: "Gráfico de circulación",
     note: "Guardado solo en este navegador (exportar para compartir o guardar). Tiempos de la simulación del vehículo sobre el perfil elegido con las pendientes del perfil altimétrico – aún sin señales ni otros trenes.",
+    massTip: "Masa del tren, t (para la energía)",
+    energyTip:
+      "Energía de tracción desde la catenaria, kWh: trabajo en rueda ÷ rendimiento 0,85, sin recuperación al frenar, sin calefacción ni servicios auxiliares",
+    scenarios: "Velocidades máximas",
+    caps: "Velocidades máximas de la línea",
+    capsTip: "Velocidades máximas a comparar, separadas por comas",
+    asSet: "como está",
+    scenariosNote:
+      "Cada tren de prueba sobre el perfil con la velocidad máxima de la línea en el valor: con «Límite por curvas» o «El menor de ambos» las curvas permiten hasta el valor y luego cada tramo se limita a él; con «VzG (OSM)» el valor solo reduce. Tiempo con suplemento y paradas, energía como en la tabla de trenes.",
   },
   stats: {
     title: "Estadísticas",

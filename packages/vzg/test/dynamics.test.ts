@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { acceleration, simulate, vehicleFor } from "../src/dynamics.ts";
+import { acceleration, kWh, simulate, vehicleFor } from "../src/dynamics.ts";
 
 describe("running-time model", () => {
   it("accelerates less at speed and uphill", () => {
@@ -20,5 +20,26 @@ describe("running-time model", () => {
     // 10 km with a 140 km/h multiple unit: a bit over 4 min
     expect(r.t.at(-1)! / 60).toBeGreaterThan(4.2);
     expect(r.t.at(-1)! / 60).toBeLessThan(6);
+  });
+
+  it("traction energy: grows with speed and uphill, nothing while braking", () => {
+    const n = 201;
+    const run = (top: number, grade: number) =>
+      simulate(
+        vehicleFor("R"),
+        Array.from({ length: n }, (_, i) => (i === 0 || i === n - 1 ? 0 : top)),
+        new Array(n).fill(grade),
+        0.05,
+      );
+    const e = (r: ReturnType<typeof run>) => kWh(r.e.at(-1)!, 150);
+    const r = run(140, 0);
+    // 10 km, 150 t, 140 km/h: some 50–120 kWh from the overhead line
+    expect(e(r)).toBeGreaterThan(50);
+    expect(e(r)).toBeLessThan(120);
+    expect(e(run(100, 0))).toBeLessThan(e(r));
+    expect(e(run(140, 5))).toBeGreaterThan(e(r));
+    // monotonic, flat in the final braking
+    expect(r.e.every((x, i) => i === 0 || x >= r.e[i - 1]!)).toBe(true);
+    expect(r.e.at(-1)).toBe(r.e.at(-3));
   });
 });

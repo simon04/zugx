@@ -184,6 +184,10 @@ Already there: curve speeds with rounding and smoothing, test trains, path searc
 | D   | Possessions                    | Bildfahrplan            | Draw a time × section box (one or both tracks, day). List the trains it hits, and let the path search avoid it. Without automatic splitting or buses.                                                                         | medium       |
 | E   | Conflict list with severity    | Bildfahrplan            | One list of what is already detected (block conflicts, crossings, platform overlaps), plus "timetable faster than calculated". Each entry is coloured and clickable, with "N / M trains".                                     | small–medium |
 
+### Built
+
+- **A — Energy and speed caps:** `@zugx/vzg/dynamics` integrates the traction work at the wheel (speed change with the rotating masses, running resistance, gradient; nothing while braking, no recovery). From the overhead line: ÷ 0.85 efficiency, without heating or other auxiliary power. Typical masses per category (multiple unit 150 t, loco-hauled 450 t), settable per test train. The planning view shows kWh per train and a table "Speed caps": each train's running time and energy with the line top speed set to 80 / 100 / 120 / 160 km/h (editable). With the curve limit as source a cap raises speeds where the curves allow it; with the OSM speeds it only lowers them.
+
 ### Later
 
 - **Braking presets** by braking percentage per train type, with a deceleration input in the planning view. These are small, but the presets in `@zugx/vzg/dynamics` already give a deceleration. It only matters together with C, where braking distance sets the block length.

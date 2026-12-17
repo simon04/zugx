@@ -326,6 +326,15 @@ export default {
       "v_max km/h, a_0 pospešek ob speljevanju m/s², P/m moč na maso kW/t, b zaviranje m/s². Vozni upor in vrtljive mase tipični za tip.",
     diagram: "Grafikon",
     note: "Shranjeno samo v tem brskalniku (izvoz za deljenje ali varnostno kopijo). Vozni časi iz simulacije vozila po izbranem profilu z nagibi višinskega profila – še brez signalov in drugih vlakov.",
+    massTip: "Masa vlaka, t (za energijo)",
+    energyTip:
+      "Vlečna energija iz voznega voda, kWh: delo na kolesu ÷ izkoristek 0,85, brez rekuperacije pri zaviranju, brez ogrevanja in pomožnih porabnikov",
+    scenarios: "Najvišje hitrosti",
+    caps: "Najvišje hitrosti proge",
+    capsTip: "Najvišje hitrosti za primerjavo, ločene z vejicami",
+    asSet: "kot nastavljeno",
+    scenariosNote:
+      "Vsak testni vlak po profilu z najvišjo hitrostjo proge na tej vrednosti: pri „Omejitev v lokih“ ali „Nižja od obeh“ loki dovolijo do te vrednosti, nato je vsak odsek omejen nanjo; pri „VzG (OSM)“ vrednost le znižuje. Čas z dodatkom in postanki, energija kot v tabeli vlakov.",
   },
   stats: {
     title: "Statistika",

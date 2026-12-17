@@ -18,10 +18,12 @@ import { vzgElevation, vzgFile, vzgLine } from "../lib/vzg-data.ts";
 import {
   COLORS,
   gradeSections,
+  massOf,
   newProject,
   planSpeeds,
   PRESETS,
   runTrain,
+  scenarios,
   stationsOf,
   trackTop,
   type PlanProject,
@@ -185,6 +187,21 @@ const runs = computed(() =>
     return r ? [r] : [];
   }),
 );
+
+// ---- speed-cap scenarios: running time and energy of every test train per line top speed
+const scenarioRows = computed(() =>
+  track.value && p.value.trains.length
+    ? scenarios(track.value, p.value, grades.value, stations.value, p.value.caps)
+    : [],
+);
+function setCaps(v: string) {
+  const caps = v
+    .split(/[\s,;]+/)
+    .map(Number)
+    .filter((n) => Number.isFinite(n) && n > 0);
+  update({ caps: [...new Set(caps)].sort((a, b) => a - b) });
+}
+const fmtKwh = (e: number) => (e >= 100 ? Math.round(e) : e.toFixed(1));
 
 // ---- charts: km horizontally
 const W = 900;
@@ -515,6 +532,7 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
               <th v-tip="$t('plan.a0Tip')">a<sub>0</sub></th>
               <th v-tip="$t('plan.powerTip')">P/m</th>
               <th v-tip="$t('plan.brakeTip')">b</th>
+              <th v-tip="$t('plan.massTip')">m</th>
               <th>{{ $t("plan.from") }}</th>
               <th>{{ $t("plan.to") }}</th>
               <th>{{ $t("plan.dep") }}</th>
@@ -522,6 +540,7 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
               <th>{{ $t("plan.dwell") }}</th>
               <th>{{ $t("plan.supplement") }}</th>
               <th>{{ $t("plan.runTime") }}</th>
+              <th v-tip="$t('plan.energyTip')">kWh</th>
               <th></th>
             </tr>
           </thead>
@@ -585,6 +604,15 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
                   step="0.05"
                   :value="tr.veh.brake"
                   @change="setVeh(tr, 'brake', ($event.target as HTMLInputElement).value)"
+                />
+              </td>
+              <td>
+                <input
+                  type="number"
+                  class="input w-16 py-0"
+                  step="10"
+                  :value="massOf(tr)"
+                  @change="setVeh(tr, 'mass', ($event.target as HTMLInputElement).value)"
                 />
               </td>
               <td>
@@ -653,6 +681,13 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
                     : "–"
                 }}
               </td>
+              <td class="mono text-right">
+                {{
+                  runs.find((r) => r.train.id === tr.id)
+                    ? fmtKwh(runs.find((r) => r.train.id === tr.id)!.energy)
+                    : "–"
+                }}
+              </td>
               <td class="whitespace-nowrap">
                 <button class="btn py-0" v-tip="$t('plan.copy')" @click="copyTrain(tr)">⧉</button>
                 <button
@@ -668,6 +703,46 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
         </table>
       </div>
       <p class="muted mt-1">{{ $t("plan.vehicleNote") }}</p>
+    </div>
+
+    <!-- speed-cap scenarios -->
+    <div v-if="scenarioRows.length" class="card mb-2 p-2 text-xs">
+      <div class="mb-1 flex flex-wrap items-center gap-2">
+        <strong>{{ $t("plan.scenarios") }}</strong>
+        <label class="flex items-center gap-1" v-tip="$t('plan.capsTip')">
+          {{ $t("plan.caps") }}
+          <input
+            class="input w-40 py-0"
+            :value="p.caps.join(', ')"
+            @change="setCaps(($event.target as HTMLInputElement).value)"
+          />
+          km/h
+        </label>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="dense w-auto">
+          <thead>
+            <tr>
+              <th>v<sub>max</sub></th>
+              <th v-for="tr in p.trains" :key="tr.id" colspan="2" :style="{ color: tr.color }">
+                {{ tr.name }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="sc in scenarioRows" :key="sc.cap ?? 'now'">
+              <td>{{ sc.cap === null ? $t("plan.asSet") : `${sc.cap} km/h` }}</td>
+              <template v-for="tr in p.trains" :key="tr.id">
+                <template v-for="r in [sc.runs.find((x) => x.id === tr.id)]" :key="tr.id">
+                  <td class="mono text-right">{{ r ? `${r.total.toFixed(1)}′` : "–" }}</td>
+                  <td class="mono text-right">{{ r ? `${fmtKwh(r.energy)} kWh` : "" }}</td>
+                </template>
+              </template>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted mt-1">{{ $t("plan.scenariosNote") }}</p>
     </div>
 
     <!-- time–distance diagram -->

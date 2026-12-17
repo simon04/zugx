@@ -3,7 +3,7 @@
 // overrides, and test trains with an adjustable vehicle run over it (@zugx/vzg/dynamics, with the
 // gradients of the elevation profile). Kept in the browser only. See docs/planning-features.md.
 import type { VzgTrack, VzgTrackElevation } from "@zugx/vzg";
-import { VEHICLES, type Vehicle } from "@zugx/vzg/dynamics";
+import { kWh, VEHICLES, type Vehicle } from "@zugx/vzg/dynamics";
 import { runProfile, type SpeedSection } from "./buchfahrplan.ts";
 import { CURVE_DEFAULTS, curveProfile, type CurveParams } from "./curve-speed.ts";
 
@@ -37,6 +37,8 @@ export interface PlanProject {
   /** manual speed sections [km from, km to, km/h], both directions, over the source */
   overrides: [number, number, number][];
   trains: PlanTrain[];
+  /** line top speeds to compare (speed-cap scenarios), km/h */
+  caps: number[];
 }
 
 export const PRESETS = Object.keys(VEHICLES);
@@ -50,6 +52,7 @@ export function newProject(line = "", track = "1"): PlanProject {
     curve: { ...CURVE_DEFAULTS, top: null },
     overrides: [],
     trains: [],
+    caps: [80, 100, 120, 160],
   };
 }
 
@@ -132,7 +135,12 @@ export interface PlanRun {
   stops: PlanStop[];
   /** minutes from departure to arrival */
   total: number;
+  /** traction energy from the overhead line, kWh (no recovery when braking) */
+  energy: number;
 }
+
+/** the train's mass, t (older projects: the preset's) */
+export const massOf = (tr: PlanTrain) => tr.veh.mass ?? VEHICLES[tr.preset]?.mass ?? 150;
 
 /** the stations and halts of the track, km order */
 export function stationsOf(t: Pick<VzgTrack, "points">): { km: number; name: string }[] {
@@ -207,5 +215,53 @@ export function runTrain(
     speed: prof.km.map((k, i) => [k, prof.v[i]!]),
     stops,
     total: t - train.dep,
+    energy: kWh(prof.e.at(-1) ?? 0, massOf(train)),
   };
+}
+
+/** the profile capped at `cap` km/h (both directions) */
+export const capSpeeds = (speeds: SpeedSection[], cap: number): SpeedSection[] =>
+  speeds.map(([a, b, u, d]) => [
+    a,
+    b,
+    u === null ? null : Math.min(u, cap),
+    d === null ? null : Math.min(d, cap),
+  ]);
+
+export interface Scenario {
+  /** line top speed, km/h (null: the profile as set) */
+  cap: number | null;
+  /** per train: minutes and kWh */
+  runs: { id: string; total: number; energy: number }[];
+}
+
+/**
+ * Speed-cap scenarios: the test trains over the profile with the line's top speed set to each cap
+ * — the curve limit (sources "curve" and "min") up to the cap, then every section cut at it. So a
+ * cap above today's speeds raises them only where the curves allow it.
+ */
+export function scenarios(
+  t: Pick<VzgTrack, "speeds" | "curves" | "kmFrom" | "kmTo">,
+  project: Pick<PlanProject, "source" | "curve" | "overrides" | "trains">,
+  grades: [number, number, number][],
+  stations: { km: number; name: string }[],
+  caps: number[],
+): Scenario[] {
+  const one = (cap: number | null): Scenario => {
+    const sp =
+      cap === null
+        ? planSpeeds(t, project.source, project.curve, project.overrides)
+        : capSpeeds(
+            planSpeeds(t, project.source, { ...project.curve, top: cap }, project.overrides),
+            cap,
+          );
+    return {
+      cap,
+      runs: project.trains.flatMap((tr) => {
+        const r = runTrain(tr, sp, grades, stations);
+        return r ? [{ id: tr.id, total: r.total, energy: r.energy }] : [];
+      }),
+    };
+  };
+  return [one(null), ...caps.map(one)];
 }

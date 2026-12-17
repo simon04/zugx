@@ -330,6 +330,15 @@ export default {
       "v_max km/h, a_0 Anfahrbeschleunigung m/s², P/m Leistung je Masse kW/t, b Bremsverzögerung m/s². Laufwiderstand und Massenfaktor typisch für den Typ.",
     diagram: "Bildfahrplan",
     note: "Nur in diesem Browser gespeichert (Export zum Teilen oder Sichern). Fahrzeiten aus der Fahrzeugsimulation über das gewählte Profil mit den Neigungen des Höhenprofils – noch ohne Signale und andere Züge.",
+    massTip: "Zugmasse, t (für die Energie)",
+    energyTip:
+      "Traktionsenergie aus der Oberleitung, kWh: Arbeit am Rad ÷ 0,85 Wirkungsgrad, ohne Rückspeisung beim Bremsen, ohne Heizung und Hilfsbetriebe",
+    scenarios: "Höchstgeschwindigkeiten",
+    caps: "Streckenhöchstgeschwindigkeiten",
+    capsTip: "Zu vergleichende Höchstgeschwindigkeiten, durch Kommas getrennt",
+    asSet: "wie eingestellt",
+    scenariosNote:
+      "Jeder Testzug über das Profil mit der Streckenhöchstgeschwindigkeit auf dem Wert: bei „Bogengrenze“ oder „Kleineres von beiden“ erlauben die Bögen bis zu diesem Wert, dann wird jeder Abschnitt darauf begrenzt; bei „VzG (OSM)“ senkt der Wert nur. Fahrzeit mit Zuschlag und Halten, Energie wie in der Zugtabelle.",
   },
   stats: {
     title: "Statistik",

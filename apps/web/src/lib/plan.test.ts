@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { vehicleFor } from "@zugx/vzg/dynamics";
 import { CURVE_DEFAULTS } from "./curve-speed.ts";
-import { gradeSections, planSpeeds, runTrain, type PlanTrain } from "./plan.ts";
+import { gradeSections, planSpeeds, runTrain, scenarios, type PlanTrain } from "./plan.ts";
 
 const track = {
   kmFrom: 0,
@@ -74,5 +74,37 @@ describe("planning profile", () => {
     // backwards: same stops reversed
     const back = runTrain({ ...train, from: 10, to: 0 }, track.speeds, [], stations)!;
     expect(back.stops.map((s) => s.name)).toEqual(["C", "B", "A"]);
+  });
+
+  it("speed-cap scenarios: a higher cap is faster and costs more energy", () => {
+    const train: PlanTrain = {
+      id: "t",
+      name: "R",
+      preset: "R",
+      veh: vehicleFor("R"),
+      from: 0,
+      to: 10,
+      dep: 480,
+      allStops: false,
+      dwell: 1,
+      supplement: 0,
+      color: "#000",
+    };
+    const st = [
+      { km: 0, name: "A" },
+      { km: 10, name: "C" },
+    ];
+    const [now, c80, c140] = scenarios(
+      { ...track, curves: [] },
+      { source: "curve", curve, overrides: [], trains: [train] },
+      [],
+      st,
+      [80, 140],
+    ).map((s) => s.runs[0]!);
+    expect(c80!.total).toBeGreaterThan(now!.total);
+    expect(c80!.energy).toBeLessThan(now!.energy);
+    // no curves: the curve limit is the cap itself, 140 beats today's 120
+    expect(c140!.total).toBeLessThan(now!.total);
+    expect(c140!.energy).toBeGreaterThan(now!.energy);
   });
 });

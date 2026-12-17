@@ -21,6 +21,8 @@ export interface RunProfile {
   t: number[];
   /** modelled speed, km/h */
   v: number[];
+  /** traction work at the wheel from the first sample, J/kg (@zugx/vzg/dynamics Run.e) */
+  e: number[];
 }
 
 const STEP = 0.05; // km
@@ -61,7 +63,7 @@ export function runProfile(
   }
   const gr = km.map((k) => grades.find((g) => k >= g[0] - 1e-9 && k <= g[1] + 1e-9)?.[2] ?? 0);
   const run = simulate(veh, lim, gr, STEP);
-  return { km, t: run.t, v: run.v };
+  return { km, t: run.t, v: run.v, e: run.e };
 }
 
 /** timetable times along the profile: time at a km, km (and modelled speed) at a time */

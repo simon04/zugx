@@ -16,12 +16,22 @@ export interface Vehicle {
   /** specific running resistance r = r0 + k·v² (‰ = N/kN, v in km/h) */
   r0: number;
   k: number;
+  /** train mass, t (for the energy; the dynamics are per mass) */
+  mass?: number;
 }
 
 /** multiple units (Cityjet, Talent, FLIRT …): quick to start, light */
-const MU: Vehicle = { vmax: 160, a0: 0.9, power: 14, brake: 0.8, r0: 2, k: 0.00025 };
+const MU: Vehicle = { vmax: 160, a0: 0.9, power: 14, brake: 0.8, r0: 2, k: 0.00025, mass: 150 };
 /** locomotive-hauled long-distance trains (Taurus/Vectron with 7–9 coaches, Railjet) */
-const LOCO: Vehicle = { vmax: 200, a0: 0.45, power: 13, brake: 0.6, r0: 1.8, k: 0.00022 };
+const LOCO: Vehicle = {
+  vmax: 200,
+  a0: 0.45,
+  power: 13,
+  brake: 0.6,
+  r0: 1.8,
+  k: 0.00022,
+  mass: 450,
+};
 
 /** typical vehicle per category (top speeds as in Austria) */
 export const VEHICLES: Record<string, Vehicle> = {
@@ -61,7 +71,15 @@ export interface Run {
   v: number[];
   /** time from the start, s */
   t: number[];
+  /** traction work at the wheel from the start, J per kg of train (no recovery when braking) */
+  e: number[];
 }
+
+/** efficiency from the overhead line to the wheel (transformer, converters, motors, gears) */
+export const EFFICIENCY = 0.85;
+
+/** traction energy from the overhead line in kWh for `work` J/kg (Run.e) of a train of `mass` t */
+export const kWh = (work: number, mass: number) => (work * mass * 1000) / 3.6e6 / EFFICIENCY;
 
 /**
  * the fastest run over samples every `step` km: `limit[i]` permitted km/h at sample i (0 = stop
@@ -83,6 +101,16 @@ export function simulate(veh: Vehicle, limit: number[], grade: number[], step: n
   for (let i = n - 2; i >= 0; i--)
     v[i] = Math.min(v[i]!, Math.sqrt(v[i + 1]! ** 2 + 2 * veh.brake * ds));
   const t = [0];
-  for (let i = 1; i < n; i++) t.push(t[i - 1]! + ds / Math.max(0.3, (v[i - 1]! + v[i]!) / 2));
-  return { s: limit.map((_, i) => i * step), v: v.map((x) => x * 3.6), t };
+  const e = [0];
+  for (let i = 1; i < n; i++) {
+    t.push(t[i - 1]! + ds / Math.max(0.3, (v[i - 1]! + v[i]!) / 2));
+    // force per mass the motors give: the speed change (with the rotating masses) plus the
+    // resistance and gradient; braking (negative) is not counted
+    const kmh = ((v[i - 1]! + v[i]!) / 2) * 3.6;
+    const f =
+      (ROT * (v[i]! ** 2 - v[i - 1]! ** 2)) / (2 * ds) +
+      (G * (veh.r0 + veh.k * kmh * kmh + (grade[i - 1] ?? 0))) / 1000;
+    e.push(e[i - 1]! + Math.max(0, f) * ds);
+  }
+  return { s: limit.map((_, i) => i * step), v: v.map((x) => x * 3.6), t, e };
 }
