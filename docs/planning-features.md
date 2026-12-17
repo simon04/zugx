@@ -1,6 +1,6 @@
-# Planning features: plan
+# Planning features
 
-Functions that timetable planners work with and zugx doesn't have yet, in the order they are built. Already there: Bildfahrplan with blocking times and conflicts, crossings next to single track, running-time reserve, punctuality, Buchfahrplan, Kursbuch, departure posters, Netzgrafik and VzG.
+Functions that timetable planners work with, added to zugx in this order (all six built; each section ends with what was built and what is left). Already there: Bildfahrplan with blocking times and conflicts, crossings next to single track, running-time reserve, punctuality, Buchfahrplan, Kursbuch, departure posters, Netzgrafik and VzG.
 
 | #   | Feature                    | Where in zugx                                                                                       | Data                                                                                                      | Effort       |
 | --- | -------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------ |
@@ -23,9 +23,13 @@ Shown as:
 - **Bildfahrplan**: a thin connector between the end of a run and the start of the next one at the sheet's end station (or where the train turns within the sheet).
 - **Train run**: "comes from" / "continues as" with the linked train numbers.
 
+**Built:** netz:build matches the workings (block_id first, else at the terminus) and writes the turnarounds into the sheets and `workings-<year>/<nn>.toml` per train; Bildfahrplan hooks at the turning station (dashed when inferred), train page "comes from / continues as".
+
 ## 2. Track occupancy
 
 Per station and day: one row per track (platform), the trains as bars from arrival to departure (a run-through as a short bar), labelled with the train number; overlapping bars on one track are marked as a conflict. Tracks from the stops' `platform_code` in the GTFS; stations without platforms show nothing. Turnarounds (feature 1) join the arrival and departure bar.
+
+**Built:** `/station/<id>/tracks` (linked from the station board and the departure poster), from the departure plans (departures:build: platform, dwell, trains ending at the station). Start and end of a run get an assumed 5 min standing time (pale). Coupled trains with identical times are not conflicts. **Left:** joining the arrival and departure bar of a turnaround (feature 1).
 
 ## 3. Running-time calculation
 
@@ -34,14 +38,22 @@ Per train category a vehicle model (top speed, acceleration, braking deceleratio
 - **Speed–distance diagram** in the Buchfahrplan (the limits as steps, the calculated speed as a curve).
 - **Technical running time** between stops, replacing the simple estimate behind the running-time reserve and the blocking times.
 
+**Built:** `@zugx/vzg/dynamics` (vehicle per category, forward/backward pass in 50 m steps); in the Buchfahrplan the calculated speed curve and a table of calculated vs. scheduled running time and reserve per section. **Left:** the Bildfahrplan's running-time reserve and blocking times still use the simpler estimate (permitted speed plus constant acceleration and braking).
+
 ## 4. Interval map
 
 Per line on a regional map: the basic interval on a reference day (60′, 30′, 120′, irregular), as line width or colour, and the symmetry minute where it is close to the usual minute 0 / 30. Complements the Netzgrafik, which shows the nodes and edges but not the overall offer.
+
+**Built:** attribute "Interval" on the network map (`/vzg/netz?attr=takt`), per km section of the VzG lines: the basic interval (15/30/60/120′, else irregular) of the busier direction between 06 and 20 h on the reference day, the symmetry minute in the tooltip where both directions run at that interval (netz:build, density.toml). Countries without VzG lines (Croatia, Switzerland) have none.
 
 ## 5. Statistics
 
 From the timetable of a day or the timetable year: train-km, train-hours, trains and operating days per line, operator and category; scheduled stops per station. Shown as sortable tables with totals, CSV download.
 
+**Built:** `/stats` (linked from the train list), from stats-<year>.toml of netz:build: per train its length (shape_dist_traveled, else the shape, else the beeline), running time and days; per station the train rows stopping there. Grouped by category, operator (train index), line (lines file) or station, for one day or the timetable year; sortable, total row, CSV.
+
 ## 6. Path search
 
 In the Bildfahrplan: choose a start and end station, a category (running time from feature 3) and an earliest departure; zugx searches the next departure whose blocking times don't conflict with the existing trains (stops for crossings allowed on single track) and draws it as a dashed train. Purely a sketch, not a path order.
+
+**Built:** planning panel "Path search" in the Bildfahrplan (lib/bf-path.ts). Running times from the sheet's minimum running times per station pair with starting and braking of the category's vehicle (not the full simulation of feature 3) plus a supplement. Same-direction conflicts move the departure (up to 2 h), opposite trains on single track between two stations make it wait at the station before. Where there's no signal data the stations are the block boundaries. No overtaking stops.
