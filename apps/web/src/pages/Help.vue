@@ -305,6 +305,13 @@ const { locale } = useI18n();
           Streckenkilometern; als SVG herunterladbar.
         </li>
         <li>
+          <strong>Bogengrenze</strong> (Häkchen über dem Diagramm): die Geschwindigkeit, die die
+          Bögen zulassen – √(R · (u + u<sub>f</sub>) / 11,8), auf 5 km/h abgerundet und auf die
+          Streckenhöchstgeschwindigkeit begrenzt – gestrichelt neben der zulässigen Geschwindigkeit;
+          Überhöhung, Fehlbetrag und Höchstgeschwindigkeit einstellbar. Liegt die Strecke deutlich
+          darunter, begrenzt etwas anderes als die Bögen.
+        </li>
+        <li>
           <strong>Infrastrukturnetzkarte</strong> (<code>/vzg/netz</code>): alle Strecken
           Österreichs, eingefärbt nach Geschwindigkeit, Elektrifizierung, ETCS, PZB, Gleisanzahl,
           Spurweite, Betreiber oder <strong>Züge pro Tag</strong> (Verkehrsstärke aus dem Fahrplan);
@@ -732,6 +739,12 @@ const { locale } = useI18n();
           predori, postajami (povezanimi z njihovo tablo odhodov) in priključnimi progami
           (povezanimi z njihovim zemljevidom); po želji obarvan po dovoljeni hitrosti in s kilometri
           proge; za prenos kot SVG.
+        </li>
+        <li>
+          <strong>Omejitev v lokih</strong> (kljukica nad diagramom): hitrost, ki jo dopuščajo loki
+          – √(R · (u + u<sub>f</sub>) / 11,8), zaokroženo navzdol na 5 km/h in omejeno na največjo
+          hitrost proge – črtkano ob dovoljeni hitrosti; nadvišanje, primanjkljaj in največja
+          hitrost nastavljivi.
         </li>
         <li>
           <strong>Zemljevid infrastrukturnega omrežja</strong> (<code>/vzg/netz</code>): vse proge
@@ -1180,6 +1193,12 @@ const { locale } = useI18n();
           kilométricos; descargable como SVG.
         </li>
         <li>
+          <strong>Límite por curvas</strong> (casilla sobre el diagrama): la velocidad que permiten
+          las curvas – √(R · (u + u<sub>f</sub>) / 11,8), redondeada hacia abajo a 5 km/h y limitada
+          a la velocidad máxima de la línea – discontinua junto a la velocidad permitida; peralte,
+          insuficiencia y velocidad máxima ajustables.
+        </li>
+        <li>
           <strong>Mapa de la red de infraestructura</strong> (<code>/vzg/netz</code>): todas las
           líneas del país seleccionado, coloreadas por velocidad, electrificación, ETCS, PZB, número
           de vías, ancho de vía, administrador o <strong>trenes al día</strong> (densidad de tráfico
@@ -1608,6 +1627,12 @@ const { locale } = useI18n();
           <strong>Line map</strong>: a print- and Wikipedia-ready map of the line with tunnels,
           stations (linked to their departure board) and connecting lines (linked to their map);
           optionally coloured by permitted speed and with line km; downloadable as SVG.
+        </li>
+        <li>
+          <strong>Curve limit</strong> (checkbox above the chart): the speed the curves allow – √(R
+          · (u + u<sub>f</sub>) / 11.8), rounded down to 5 km/h and capped at the line top speed –
+          dashed next to the permitted speed; cant, cant deficiency and top speed adjustable. Where
+          the line runs well below it, something other than the curves limits the speed.
         </li>
         <li>
           <strong>Infrastructure network map</strong> (<code>/vzg/netz</code>): all lines in

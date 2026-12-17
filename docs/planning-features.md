@@ -58,6 +58,6 @@ In the Bildfahrplan: choose a start and end station, a category (running time fr
 
 **Built:** planning panel "Path search" in the Bildfahrplan (lib/bf-path.ts). Running times from the sheet's minimum running times per station pair with starting and braking of the category's vehicle (not the full simulation of feature 3) plus a supplement. Same-direction conflicts move the departure (up to 2 h), opposite trains on single track between two stations make it wait at the station before. Where there's no signal data the stations are the block boundaries. No overtaking stops.
 
-## Later
+## Curve-limited speed
 
-- **Curve-limited speed in the VzG chart**: from the curve radii estimated from OSM, the theoretically possible speed v = √(R · (u + u_f) / 11.8) (standard gauge; cant u, default 160 mm or OSM `railway:cant` where mapped, cant deficiency u_f, default 130 mm), rounded down to 5 km/h and capped at an adjustable line top speed — as a second line next to the permitted speed. Shows where the curves are not what limits the speed. Limit: the radius estimate from OSM geometry (v grows with √R).
+**Built:** "Curve limit" in the VzG chart (`?kurve=1`, `lib/curve-speed.ts`): from the curve radii estimated from OSM, v = √(R · (u + u_f) / 11.8) (standard gauge; cant u default 160 mm, cant deficiency u_f default 130 mm), rounded down to 5 km/h and capped at an adjustable line top speed (default: the track's highest permitted speed), drawn as a dashed line next to the permitted speed; the curve tooltip shows the limit. Shows where the curves are not what limits the speed. **Left:** OSM `railway:cant` (where mapped) is not read yet; the radius estimate from OSM geometry limits the accuracy (v grows with √R).
