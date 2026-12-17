@@ -339,6 +339,9 @@ export default {
     asSet: "wie eingestellt",
     scenariosNote:
       "Jeder Testzug über das Profil mit der Streckenhöchstgeschwindigkeit auf dem Wert: bei „Bogengrenze“ oder „Kleineres von beiden“ erlauben die Bögen bis zu diesem Wert, dann wird jeder Abschnitt darauf begrenzt; bei „VzG (OSM)“ senkt der Wert nur. Fahrzeit mit Zuschlag und Halten, Energie wie in der Zugtabelle.",
+    cruise: "Mindest-Beharrung",
+    cruiseTip:
+      "Zwischen Beschleunigen und Bremsen hält der Zug seine Geschwindigkeit mindestens so lange; kürzere Geschwindigkeitsspitzen werden abgesenkt. Fahrzeiten wie geplant statt spitzer Fahrten, die Sekunden sparen, aber viel Energie kosten. 0 = aus.",
   },
   stats: {
     title: "Statistik",

@@ -338,6 +338,9 @@ export default {
     asSet: "come impostato",
     scenariosNote:
       "Ogni treno di prova sul profilo con la velocità massima della linea al valore: con “Limite in curva” o “Il minore dei due” le curve permettono fino al valore, poi ogni tratto è limitato a esso; con “VzG (OSM)” il valore può solo abbassare. Tempo con supplemento e soste, energia come nella tabella dei treni.",
+    cruise: "Marcia costante minima",
+    cruiseTip:
+      "Tra accelerazione e frenatura il treno mantiene la velocità almeno per questo tempo; i picchi più brevi vengono abbassati. Tempi come pianificati, invece di corse a punta che risparmiano secondi ma costano molta energia. 0 = disattivato.",
   },
   stats: {
     title: "Statistiche",

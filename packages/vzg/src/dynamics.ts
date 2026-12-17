@@ -81,12 +81,28 @@ export const EFFICIENCY = 0.85;
 /** traction energy from the overhead line in kWh for `work` J/kg (Run.e) of a train of `mass` t */
 export const kWh = (work: number, mass: number) => (work * mass * 1000) / 3.6e6 / EFFICIENCY;
 
+export interface SimOptions {
+  /**
+   * minimum cruise time, s: between the end of accelerating and the start of braking the train
+   * holds its speed at least this long (a speed peak is lowered until it does) — as planned
+   * running times do, against "pointed" runs that save little time but cost much energy. 0 = off.
+   */
+  cruise?: number;
+}
+
 /**
  * the fastest run over samples every `step` km: `limit[i]` permitted km/h at sample i (0 = stop
  * there), `grade[i]` ‰ in the direction of travel. Forward pass with the vehicle's acceleration
- * (it slows on steep climbs), backward pass braking for every lower limit and stop.
+ * (it slows on steep climbs), backward pass braking for every lower limit and stop, then the
+ * minimum cruise time (options).
  */
-export function simulate(veh: Vehicle, limit: number[], grade: number[], step: number): Run {
+export function simulate(
+  veh: Vehicle,
+  limit: number[],
+  grade: number[],
+  step: number,
+  opts: SimOptions = {},
+): Run {
   const n = limit.length;
   const ds = step * 1000;
   const lim = limit.map((x) => Math.min(x, veh.vmax) / 3.6);
@@ -100,6 +116,7 @@ export function simulate(veh: Vehicle, limit: number[], grade: number[], step: n
   }
   for (let i = n - 2; i >= 0; i--)
     v[i] = Math.min(v[i]!, Math.sqrt(v[i + 1]! ** 2 + 2 * veh.brake * ds));
+  if (opts.cruise) holdPeaks(v, ds, opts.cruise);
   const t = [0];
   const e = [0];
   for (let i = 1; i < n; i++) {
@@ -113,4 +130,38 @@ export function simulate(veh: Vehicle, limit: number[], grade: number[], step: n
     e.push(e[i - 1]! + Math.max(0, f) * ds);
   }
   return { s: limit.map((_, i) => i * step), v: v.map((x) => x * 3.6), t, e };
+}
+
+/**
+ * lower every speed peak (a sample or a level stretch higher than both neighbours) until the
+ * train holds the level for `cruise` s: widen the stretch to the higher neighbour, the level
+ * dropping to it, until the stretch at that level takes long enough (stops end the widening)
+ */
+function holdPeaks(v: number[], ds: number, cruise: number) {
+  const n = v.length;
+  const same = (a: number, b: number) => Math.abs(a - b) < 1e-6;
+  let i = 1;
+  while (i < n - 1) {
+    let b = i;
+    while (b + 1 < n && same(v[b + 1]!, v[i]!)) b++;
+    const peak = v[i]! > 0 && b < n - 1 && v[i]! > v[i - 1]! && v[i]! > v[b + 1]!;
+    if (!peak) {
+      i = b + 1;
+      continue;
+    }
+    let l = i;
+    let r = b;
+    let level = v[i]!;
+    while (((r - l) * ds) / level < cruise) {
+      const nl = l > 0 ? v[l - 1]! : 0;
+      const nr = r < n - 1 ? v[r + 1]! : 0;
+      const next = Math.max(nl, nr);
+      if (next < 1) break; // a stop on both sides: as level as it gets
+      if (nl >= nr) l--;
+      else r++;
+      level = Math.min(level, next);
+    }
+    for (let k = l; k <= r; k++) v[k] = Math.min(v[k]!, level);
+    i = r + 1;
+  }
 }

@@ -2,7 +2,7 @@
 // profile along the line (permitted speeds, gradients, the train's vehicle model: accelerating
 // from and braking to every stop), stretched per stop-to-stop section to the timetable (or the realtime forecast):
 // the times it passes the stations in between and its position at any moment.
-import { simulate, type Vehicle } from "@zugx/vzg/dynamics";
+import { simulate, type SimOptions, type Vehicle } from "@zugx/vzg/dynamics";
 
 /** speed sections [kmFrom, kmTo, km/h towards increasing km, km/h towards decreasing] */
 export type SpeedSection = [number, number, number | null, number | null];
@@ -52,6 +52,7 @@ export function runProfile(
   veh: Vehicle,
   /** [kmFrom, kmTo, ‰ in the direction of travel] */
   grades: [number, number, number][] = [],
+  opts: SimOptions = {},
 ): RunProfile {
   const dir = to >= from ? 1 : -1;
   const n = Math.max(1, Math.round(Math.abs(to - from) / STEP));
@@ -62,7 +63,7 @@ export function runProfile(
     if (i >= 0 && i <= n) lim[i] = 0;
   }
   const gr = km.map((k) => grades.find((g) => k >= g[0] - 1e-9 && k <= g[1] + 1e-9)?.[2] ?? 0);
-  const run = simulate(veh, lim, gr, STEP);
+  const run = simulate(veh, lim, gr, STEP, opts);
   return { km, t: run.t, v: run.v, e: run.e };
 }
 

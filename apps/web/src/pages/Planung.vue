@@ -183,7 +183,7 @@ const clock = (m: number) => hhmm(Math.round(m)).padStart(5, "0");
 
 const runs = computed(() =>
   p.value.trains.flatMap((tr) => {
-    const r = runTrain(tr, speeds.value, grades.value, stations.value);
+    const r = runTrain(tr, speeds.value, grades.value, stations.value, p.value.cruise);
     return r ? [r] : [];
   }),
 );
@@ -519,6 +519,22 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
         <button class="btn py-0" :disabled="!stations.length" @click="addTrain">
           + {{ $t("plan.addTrain") }}
         </button>
+        <label class="ml-auto flex items-center gap-1" v-tip="$t('plan.cruiseTip')">
+          {{ $t("plan.cruise") }}
+          <input
+            type="number"
+            class="input w-16 py-0"
+            min="0"
+            step="5"
+            :value="p.cruise"
+            @change="
+              update({
+                cruise: Math.max(0, Number(($event.target as HTMLInputElement).value) || 0),
+              })
+            "
+          />
+          s
+        </label>
       </div>
       <p v-if="!p.trains.length" class="muted">{{ $t("plan.noTrains") }}</p>
       <div v-else class="overflow-x-auto">

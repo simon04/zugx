@@ -335,6 +335,9 @@ export default {
     asSet: "as set",
     scenariosNote:
       "Each test train over the profile with the line's top speed set to the cap: with “Curve limit” or “Lower of both” the curves allow up to the cap, then every section is cut at it; with “VzG (OSM)” a cap only lowers. Running time with supplement and dwell, energy as in the train table.",
+    cruise: "Minimum cruise",
+    cruiseTip:
+      "Between accelerating and braking the train holds its speed at least this long; shorter speed peaks are lowered. Running times as planned rather than pointed runs that save seconds but cost much energy. 0 = off.",
   },
   stats: {
     title: "Statistics",

@@ -335,6 +335,9 @@ export default {
     asSet: "kot nastavljeno",
     scenariosNote:
       "Vsak testni vlak po profilu z najvišjo hitrostjo proge na tej vrednosti: pri „Omejitev v lokih“ ali „Nižja od obeh“ loki dovolijo do te vrednosti, nato je vsak odsek omejen nanjo; pri „VzG (OSM)“ vrednost le znižuje. Čas z dodatkom in postanki, energija kot v tabeli vlakov.",
+    cruise: "Najkrajša vožnja s stalno hitrostjo",
+    cruiseTip:
+      "Med pospeševanjem in zaviranjem vlak ohranja hitrost vsaj toliko časa; krajši vrhovi hitrosti se znižajo. Vozni časi kot pri načrtovanju namesto koničastih voženj, ki prihranijo sekunde, a stanejo veliko energije. 0 = izklopljeno.",
   },
   stats: {
     title: "Statistika",

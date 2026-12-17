@@ -96,7 +96,7 @@ describe("planning profile", () => {
     ];
     const [now, c80, c140] = scenarios(
       { ...track, curves: [] },
-      { source: "curve", curve, overrides: [], trains: [train] },
+      { source: "curve", curve, overrides: [], trains: [train], cruise: 0 },
       [],
       st,
       [80, 140],

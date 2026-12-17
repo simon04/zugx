@@ -42,4 +42,25 @@ describe("running-time model", () => {
     expect(r.e.every((x, i) => i === 0 || x >= r.e[i - 1]!)).toBe(true);
     expect(r.e.at(-1)).toBe(r.e.at(-3));
   });
+
+  it("minimum cruise time: lowers a short peak, slower but cheaper", () => {
+    const n = 41; // 2 km between two stops, limit far above what it reaches
+    const limit = Array.from({ length: n }, (_, i) => (i === 0 || i === n - 1 ? 0 : 160));
+    const flat = new Array(n).fill(0);
+    const pointed = simulate(vehicleFor("R"), limit, flat, 0.05);
+    const held = simulate(vehicleFor("R"), limit, flat, 0.05, { cruise: 30 });
+    expect(held.t.at(-1)!).toBeGreaterThan(pointed.t.at(-1)!);
+    expect(held.e.at(-1)!).toBeLessThan(pointed.e.at(-1)!);
+    // the top speed is held for at least 30 s
+    const top = Math.max(...held.v);
+    const at = held.v.map((v, i) => [v, i] as const).filter(([v]) => Math.abs(v - top) < 1e-6);
+    const span = held.t[at.at(-1)![1]]! - held.t[at[0]![1]]!;
+    expect(span).toBeGreaterThanOrEqual(30 - 1e-6);
+    // a long run is not touched
+    const long = Array.from({ length: 201 }, (_, i) => (i === 0 || i === 200 ? 0 : 120));
+    const z = new Array(201).fill(0);
+    expect(simulate(vehicleFor("R"), long, z, 0.05, { cruise: 30 }).t.at(-1)).toBe(
+      simulate(vehicleFor("R"), long, z, 0.05).t.at(-1),
+    );
+  });
 });

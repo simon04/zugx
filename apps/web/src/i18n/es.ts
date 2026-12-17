@@ -339,6 +339,9 @@ export default {
     asSet: "como está",
     scenariosNote:
       "Cada tren de prueba sobre el perfil con la velocidad máxima de la línea en el valor: con «Límite por curvas» o «El menor de ambos» las curvas permiten hasta el valor y luego cada tramo se limita a él; con «VzG (OSM)» el valor solo reduce. Tiempo con suplemento y paradas, energía como en la tabla de trenes.",
+    cruise: "Marcha constante mínima",
+    cruiseTip:
+      "Entre acelerar y frenar el tren mantiene su velocidad al menos este tiempo; los picos más cortos se rebajan. Tiempos como en la planificación en lugar de marchas en punta que ahorran segundos pero cuestan mucha energía. 0 = desactivado.",
   },
   stats: {
     title: "Estadísticas",

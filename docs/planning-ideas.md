@@ -188,6 +188,8 @@ Already there: curve speeds with rounding and smoothing, test trains, path searc
 
 - **A — Energy and speed caps:** `@zugx/vzg/dynamics` integrates the traction work at the wheel (speed change with the rotating masses, running resistance, gradient; nothing while braking, no recovery). From the overhead line: ÷ 0.85 efficiency, without heating or other auxiliary power. Typical masses per category (multiple unit 150 t, loco-hauled 450 t), settable per test train. The planning view shows kWh per train and a table "Speed caps": each train's running time and energy with the line top speed set to 80 / 100 / 120 / 160 km/h (editable). With the curve limit as source a cap raises speeds where the curves allow it; with the OSM speeds it only lowers them.
 
+- **B — Minimum cruise time:** an option of the simulation: every speed peak (a sample or a level stretch above both neighbours) is lowered until the train holds that speed for the minimum time (planning view: default 30 s, 0 = off; the Buchfahrplan keeps the fastest run). On the Westbahn S-Bahn (all stops, Hütteldorf – Pottenbrunn) it costs 1.7 min and saves about a fifth of the energy.
+
 ### Later
 
 - **Braking presets** by braking percentage per train type, with a deceleration input in the planning view. These are small, but the presets in `@zugx/vzg/dynamics` already give a deceleration. It only matters together with C, where braking distance sets the block length.

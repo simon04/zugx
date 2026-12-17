@@ -39,6 +39,8 @@ export interface PlanProject {
   trains: PlanTrain[];
   /** line top speeds to compare (speed-cap scenarios), km/h */
   caps: number[];
+  /** minimum cruise time between accelerating and braking, s (0 = off) */
+  cruise: number;
 }
 
 export const PRESETS = Object.keys(VEHICLES);
@@ -53,6 +55,7 @@ export function newProject(line = "", track = "1"): PlanProject {
     overrides: [],
     trains: [],
     caps: [80, 100, 120, 160],
+    cruise: 30,
   };
 }
 
@@ -161,6 +164,8 @@ export function runTrain(
   speeds: SpeedSection[],
   grades: [number, number, number][],
   stations: { km: number; name: string }[],
+  /** minimum cruise time, s */
+  cruise = 0,
 ): PlanRun | undefined {
   const { from, to } = train;
   if (Math.abs(to - from) < 0.05) return undefined;
@@ -182,6 +187,7 @@ export function runTrain(
     mids.map((s) => s.km),
     train.veh,
     g,
+    { cruise },
   );
   const f = 1 + train.supplement / 100;
   const stopKm = [from, ...mids.map((s) => s.km), to];
@@ -242,7 +248,7 @@ export interface Scenario {
  */
 export function scenarios(
   t: Pick<VzgTrack, "speeds" | "curves" | "kmFrom" | "kmTo">,
-  project: Pick<PlanProject, "source" | "curve" | "overrides" | "trains">,
+  project: Pick<PlanProject, "source" | "curve" | "overrides" | "trains" | "cruise">,
   grades: [number, number, number][],
   stations: { km: number; name: string }[],
   caps: number[],
@@ -258,7 +264,7 @@ export function scenarios(
     return {
       cap,
       runs: project.trains.flatMap((tr) => {
-        const r = runTrain(tr, sp, grades, stations);
+        const r = runTrain(tr, sp, grades, stations, project.cruise);
         return r ? [{ id: tr.id, total: r.total, energy: r.energy }] : [];
       }),
     };
