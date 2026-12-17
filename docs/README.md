@@ -12,6 +12,8 @@ One page per feature: where the data comes from and how it is shown or computed.
 | Live radar       | `/radar`                                                  | HAFAS `JourneyGeoPos` (live)                                                                           | [radar.md](radar.md)                                  |
 | Disruptions      | `/him`                                                    | HAFAS `HimSearch` (live)                                                                               | [disruptions.md](disruptions.md)                      |
 | Train index      | `/trains`                                                 | ÖBB GTFS (static) + HAFAS train names                                                                  | [train-index.md](train-index.md)                      |
+| Statistics       | `/stats?d=&scope=&by=`                                    | timetable GTFS (static, `stats-<year>.toml` of netz:build)                                             | [train-index.md](train-index.md#statistics)           |
+| Track occupancy  | `/station/<id>/tracks?d=`                                 | timetable GTFS (static, departure plans with platforms)                                                | [station-board.md](station-board.md#track-occupancy)  |
 | Bildfahrplan     | `/bf`, `/bf/<corridor>?d=&plan=`                          | ÖBB GTFS (static, any day of the timetable year), OSM tracks/speeds, HAFAS (live overlay, node boards) | [bildfahrplan.md](bildfahrplan.md)                    |
 | Netzgrafik       | `/netz?day=&region=`                                      | ÖBB GTFS (static, per day type: Mon–Fri, Sat, Sun; per Bundesland, Tirol + DELFI)                      | [netzgrafik.md](netzgrafik.md)                        |
 | VzG-Grafik       | `/vzg`, `/vzg/101-01?t=2`, `/vzg/101-01/map`, `/vzg/netz` | OpenStreetMap (static, Geofabrik extract, ODbL), ÖBB GTFS (trains per day)                             | [vzg.md](vzg.md)                                      |
@@ -27,7 +29,7 @@ One page per feature: where the data comes from and how it is shown or computed.
 - **Mapterhorn** ([mapterhorn.com](https://mapterhorn.com/attribution); in Austria BEV, geoland.at and Länder terrain models, CC BY 4.0) — terrain for the VzG elevation profiles (`vp run vzg:elevation`, after `vzg:build`; manual, tiles cached in `.cache/mapterhorn`).
 - **Wikidata** (CC0) — ids of the VzG lines, from the OSM relations' `wikidata` tag (no query at build time); the Bildfahrplan sheets' railway lines come from the VzG data.
 
-Timetable formats offered by Austrian open-data portals (DINO, GTFS, NeTEx) compared: [timetable-formats.md](timetable-formats.md). Planned planning features (vehicle workings, track occupancy, running-time calculation …): [planning-features.md](planning-features.md). Planning tools used by experts in the DACH region (FBS, TPS, Viriato, RailSys …): [expert-tools.md](expert-tools.md).
+Timetable formats offered by Austrian open-data portals (DINO, GTFS, NeTEx) compared: [timetable-formats.md](timetable-formats.md). Planning features (vehicle workings, track occupancy, running-time calculation, interval map, statistics, path search) — what each does and what is left: [planning-features.md](planning-features.md). Planning tools used by experts in the DACH region (FBS, TPS, Viriato, RailSys …): [expert-tools.md](expert-tools.md).
 
 How every committed TOML file is built from which GTFS files, OSM keys/tags and HAFAS lookups (Mermaid diagram): [data-flow.md](data-flow.md).
 

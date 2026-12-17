@@ -21,3 +21,9 @@ Limits: ÖBB GTFS only (no WESTbahn); it is the December snapshot, so changes du
 - **Running days** column: weekday pattern within the train's own period (first – last running day), e.g. `Mo–Fr`, `daily −23` (23 days it doesn't run despite the pattern), `+n` extra days; `n×` if there is no clear pattern. The tooltip lists the exact dates.
 - **Year strip**: one column per week (Mon top, Sun bottom), green = runs, ticks = first of each month; hover shows the date.
 - The train badge links to the live train run on the next running day.
+
+## Statistics
+
+`/stats` (linked from the train list): train-km, train-hours, trains, runs (trains × running days), average speed and operating days, grouped by **category**, **operator** (from the train index), **line** (lines file) or the scheduled **stops per station** — for one day (`?d=`) or the whole timetable year (`?scope=year`). Columns sort on click, a total row sums up, CSV downloads the table.
+
+Data: `packages/netz/data[/<country>]/stats-<year>.toml`, written by `netz:build` (`src/stats.ts`): per train row its length (from `shape_dist_traveled`, else the length of its shape, else the beeline between the stations), running time (first departure to last arrival) and running days (deduplicated calendars); trips of a train with the same length, time and stops are merged. Per station the train rows stopping there (delta-encoded indexes). Austria 2027: about 133 M train-km and 2.9 M train-hours.

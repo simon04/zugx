@@ -16,3 +16,7 @@
 - **Running days**: HAFAS' own text (e.g. "not every day: 13 Nov until 12 Dec 2026").
 - **Operator**: see [station-board.md](station-board.md) for the "Nahreisezug" placeholder.
 - ‹ › moves to the previous/next day by train number.
+
+## Vehicle workings
+
+Below the stops: **comes from** / **continues as** — the train whose vehicle this one takes over at its first stop and the one it works next at its last stop, with the station and the turnaround time. From `packages/netz/data[/<country>]/workings-<year>/<nn>.toml` (`netz:build`, `src/workings.ts`): trips with the same GTFS `block_id` on a day are linked in time order; elsewhere a train ending at a station is matched to a train of the same category starting there in the opposite direction (its second stop = the arriving train's second-to-last) after 4–60 min, first in first out, on the same days — marked "inferred" (dashed in the Bildfahrplan). Same-direction links (one train continuing under another number) are not drawn as turnarounds.
