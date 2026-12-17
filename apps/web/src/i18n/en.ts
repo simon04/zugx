@@ -333,6 +333,23 @@ export default {
   },
   bf: {
     indexDay: "trains/day and train mix on {day}",
+    path: {
+      title: "Path search",
+      from: "From",
+      to: "to",
+      cat: "Category",
+      earliest: "earliest",
+      allStops: "stop everywhere",
+      supplement: "Supplement",
+      supplementTip: "Running-time supplement on top of the minimum running time",
+      pick: "Choose two different stations.",
+      found: "Departure {dep}, arrival {arr} ({min}′)",
+      shift: "{n}′ later than requested",
+      crossings: "crossing stops: {list}",
+      waitFor: "waits {n}′ for a crossing",
+      none: "No path without conflicts within {h} h.",
+      note: "A sketch, not a path order: minimum running times from the permitted speeds of this sheet with starting and braking of a typical vehicle of the category, blocking times as in the capacity panel. On single track the train may wait at a station for an opposite train; behind a train of its own direction it departs later. Trains of the day on the sheet (category filter applies).",
+    },
     plan: {
       altLineTip:
         "Block section of line {line} – separate tracks some trains take (by their route in the timetable, e.g. the new line in the tunnel); conflicts only with trains on the same line.",
@@ -416,6 +433,7 @@ export default {
         reserve: "Running-time reserve",
         puenktlichkeit: "Punctuality (live)",
         kapazitaet: "Capacity",
+        trasse: "Path search",
       },
       pickNode: "Analyse as node",
       title: "Planning",

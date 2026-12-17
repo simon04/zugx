@@ -31,6 +31,7 @@ import BfCrossings from "../components/BfCrossings.vue";
 import BfReserve from "../components/BfReserve.vue";
 import BfPunctuality from "../components/BfPunctuality.vue";
 import BfCapacity from "../components/BfCapacity.vue";
+import BfPath, { type PathForm } from "../components/BfPath.vue";
 import {
   BLOCK_DEFAULTS,
   blockBounds,
@@ -42,6 +43,8 @@ import {
   stationOvertaking,
   type BlockParams,
 } from "../lib/bf-capacity.ts";
+import { findPath, PATH_DEFAULTS } from "../lib/bf-path.ts";
+import { hhmm } from "../lib/bf-table.ts";
 import {
   bufferClass,
   crossings,
@@ -137,7 +140,7 @@ const hover = shallowRef<CorridorTrain>();
 // ---- two windows (e.g. two monitors): ?part=chart | table shows only that part; the windows
 // share the sheet, date, time window, section and the hovered train (BroadcastChannel) ----
 // ---- planning panels (?plan=knoten …, PLAN.md "Bildfahrplan as a planning tool") ----
-const PLANS = ["knoten", "kreuzung", "reserve", "puenktlichkeit", "kapazitaet"] as const;
+const PLANS = ["knoten", "kreuzung", "reserve", "puenktlichkeit", "kapazitaet", "trasse"] as const;
 type Plan = (typeof PLANS)[number];
 const plan = computed<Plan | undefined>(() =>
   (PLANS as readonly string[]).includes(String(route.query.plan))
@@ -933,6 +936,91 @@ const trainByKey = computed(
 const cats = computed(() => [
   ...new Set([...trainsOnDate.value, ...hafasOnlyTrains.value].map((t) => t.cat)),
 ]);
+// path search: an extra train at the next departure without conflicts, see lib/bf-path.ts
+const pathForm = ref<PathForm>({
+  from: -1,
+  to: -1,
+  cat: "",
+  dep: "",
+  allStops: false,
+  supplement: PATH_DEFAULTS.supplement,
+});
+/** categories to choose from: the sheet's (with running times first), else common ones */
+const pathCats = computed(() => {
+  const own = Object.keys(data.value?.minRun ?? {});
+  return [...new Set([...own, ...cats.value, "R", "REX", "IC", "RJ"])];
+});
+// defaults: the shown section in display order, the sheet's first category, the window start
+watch(
+  [plan, () => data.value?.id, () => shownStations.value],
+  () => {
+    if (plan.value !== "trasse") return;
+    const ids = shownStations.value.map((st) => st.i);
+    const f = { ...pathForm.value };
+    if (!ids.includes(f.from) || !ids.includes(f.to)) {
+      f.from = ids[0] ?? -1;
+      f.to = ids.at(-1) ?? -1;
+    }
+    if (!pathCats.value.includes(f.cat)) f.cat = pathCats.value[0] ?? "R";
+    if (!f.dep) f.dep = hhmm(Math.round(t0.value)).padStart(5, "0");
+    pathForm.value = f;
+  },
+  { immediate: true },
+);
+const pathResult = computed(() => {
+  const c = data.value;
+  const f = pathForm.value;
+  if (plan.value !== "trasse" || !c || f.from < 0 || f.to < 0 || f.from === f.to) return undefined;
+  const [h, m] = f.dep.split(":").map(Number);
+  if (h === undefined || m === undefined || Number.isNaN(h) || Number.isNaN(m)) return undefined;
+  const km = c.stations.map((st) => st.km);
+  const [lo, hi] = [Math.min(kmLo.value, kmHi.value), Math.max(kmLo.value, kmHi.value)];
+  const bounds = {
+    1: blockBounds(c.blocks, km, lo, hi, 1),
+    [-1]: blockBounds(c.blocks, km, lo, hi, -1),
+  } as Record<1 | -1, number[]>;
+  const boxes = mergeCoupled(
+    planTrains.value.flatMap((tr) =>
+      trainBlocks(tr, km, bounds[tr.dir], c.blocks?.alt ?? [], lo, hi, blockParams.value),
+    ),
+  );
+  return findPath(
+    {
+      corridor: c,
+      boxes,
+      bounds,
+      crossingKm: [...km, ...(c.blocks?.places ?? [])],
+      overtake: stationOvertaking(c.blocks, km),
+      params: blockParams.value,
+    },
+    {
+      ...PATH_DEFAULTS,
+      from: f.from,
+      to: f.to,
+      cat: f.cat,
+      dep: h * 60 + m,
+      allStops: f.allStops,
+      supplement: f.supplement,
+    },
+  );
+});
+/** the path in the chart */
+const pathDrawn = computed(() => {
+  const c = data.value;
+  const r = pathResult.value;
+  if (!c || !r) return undefined;
+  const pts: string[] = [];
+  for (const [i, a, d] of r.train.pts) {
+    const st = c.stations[i];
+    if (!st) continue;
+    for (const v of a !== null && d !== null && d !== a ? [a, d] : [a ?? d]) {
+      if (v !== null)
+        pts.push(`${pts.length ? "L" : "M"}${x(st.km).toFixed(1)},${y(v).toFixed(1)}`);
+    }
+  }
+  return { d: pts.join(""), boxes: r.boxes };
+});
+
 const hidden = ref(new Set<string>());
 function toggleCat(c: string) {
   const s = new Set(hidden.value);
@@ -1371,6 +1459,29 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
             v-tip="h.tip"
             data-tip-at="pointer"
           />
+          <!-- path search: the extra train dashed, with its blocking times -->
+          <g v-if="pathDrawn" class="pointer-events-none">
+            <rect
+              v-for="(b, k) in pathDrawn.boxes"
+              :key="`pb${k}`"
+              :x="Math.min(x(b.from), x(b.to))"
+              :y="y(b.start)"
+              :width="Math.max(1, Math.abs(x(b.to) - x(b.from)))"
+              :height="Math.max(1, y(b.end) - y(b.start))"
+              fill="var(--fg)"
+              fill-opacity="0.08"
+              stroke="var(--fg)"
+              stroke-opacity="0.4"
+              stroke-width="0.5"
+            />
+            <path
+              :d="pathDrawn.d"
+              fill="none"
+              stroke="var(--fg)"
+              stroke-width="2"
+              stroke-dasharray="6 3"
+            />
+          </g>
           <!-- capacity panel: blocking times as boxes (Sperrzeitentreppe), conflicts red -->
           <g v-if="blockBoxes.length" class="bf-blocks pointer-events-none">
             <rect
@@ -1583,6 +1694,16 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
       :rows="blockRows"
       :dir="reversed ? -1 : 1"
       :coverage="signalCoverage"
+    />
+    <BfPath
+      v-if="data && plan === 'trasse' && part !== 'table'"
+      v-model:form="pathForm"
+      :stations="data.stations"
+      :choices="shownStations.map((st) => st.i)"
+      :cats="pathCats"
+      :result="pathResult"
+      :searched="pathForm.from !== pathForm.to"
+      :max-shift="PATH_DEFAULTS.maxShift"
     />
     <BfPunctuality
       v-if="data && plan === 'puenktlichkeit' && part !== 'table'"

@@ -337,6 +337,23 @@ export default {
   },
   bf: {
     indexDay: "Züge/Tag und Zugmix am {day}",
+    path: {
+      title: "Trassensuche",
+      from: "Von",
+      to: "nach",
+      cat: "Gattung",
+      earliest: "frühestens",
+      allStops: "überall halten",
+      supplement: "Zuschlag",
+      supplementTip: "Fahrzeitzuschlag auf die Mindestfahrzeit",
+      pick: "Zwei verschiedene Bahnhöfe wählen.",
+      found: "Ab {dep}, an {arr} ({min}′)",
+      shift: "{n}′ später als gewünscht",
+      crossings: "Kreuzungshalte: {list}",
+      waitFor: "wartet {n}′ auf Kreuzung",
+      none: "Keine konfliktfreie Trasse innerhalb von {h} h.",
+      note: "Eine Skizze, keine Trassenbestellung: Mindestfahrzeiten aus den zulässigen Geschwindigkeiten dieses Blatts mit Anfahren und Bremsen eines typischen Fahrzeugs der Gattung, Sperrzeiten wie im Kapazitätsfenster. Auf eingleisiger Strecke darf der Zug in einem Bahnhof auf einen Gegenzug warten; hinter einem Zug seiner Richtung fährt er später ab. Züge des Tages auf dem Blatt (Gattungsfilter gilt).",
+    },
     plan: {
       altLineTip:
         "Blockabschnitt der Strecke {line} – eigene Gleise, auf denen ein Teil der Züge fährt (laut Fahrweg im Fahrplan, z. B. die Neubaustrecke im Tunnel); Konflikte nur mit Zügen auf derselben Strecke.",
@@ -422,6 +439,7 @@ export default {
         reserve: "Fahrzeitreserve",
         puenktlichkeit: "Pünktlichkeit (Echtzeit)",
         kapazitaet: "Kapazität",
+        trasse: "Trassensuche",
       },
       pickNode: "Als Knoten analysieren",
       title: "Planung",

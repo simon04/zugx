@@ -334,6 +334,23 @@ export default {
   },
   bf: {
     indexDay: "vlakov/dan in sestava vlakov dne {day}",
+    path: {
+      title: "Iskanje trase",
+      from: "Od",
+      to: "do",
+      cat: "Kategorija",
+      earliest: "najprej",
+      allStops: "ustavi povsod",
+      supplement: "Dodatek",
+      supplementTip: "Dodatek k najkrajšemu voznemu času",
+      pick: "Izberite dve različni postaji.",
+      found: "Odhod {dep}, prihod {arr} ({min}′)",
+      shift: "{n}′ kasneje od želenega",
+      crossings: "postanki za križanje: {list}",
+      waitFor: "čaka {n}′ na križanje",
+      none: "Ni trase brez konfliktov v {h} h.",
+      note: "Skica, ne naročilo trase: najkrajši vozni časi iz dovoljenih hitrosti tega lista s speljevanjem in zaviranjem tipičnega vozila kategorije, časi zasedenosti kot v oknu zmogljivosti. Na enotirni progi lahko vlak na postaji počaka na nasprotni vlak; za vlakom svoje smeri odpelje kasneje. Vlaki dneva na listu (velja filter kategorij).",
+    },
     plan: {
       altLineTip:
         "Prostorski odsek proge {line} – ločeni tiri, po katerih vozijo nekateri vlaki (po njihovi poti v voznem redu, npr. nova proga v predoru); konflikti samo z vlaki na isti progi.",
@@ -418,6 +435,7 @@ export default {
         reserve: "Rezerva voznega časa",
         puenktlichkeit: "Točnost (v živo)",
         kapazitaet: "Zmogljivost",
+        trasse: "Iskanje trase",
       },
       pickNode: "Analiziraj kot vozlišče",
       title: "Načrtovanje",

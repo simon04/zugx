@@ -336,6 +336,23 @@ export default {
   },
   bf: {
     indexDay: "treni/giorno e composizione il {day}",
+    path: {
+      title: "Ricerca traccia",
+      from: "Da",
+      to: "a",
+      cat: "Categoria",
+      earliest: "al più presto",
+      allStops: "fermare ovunque",
+      supplement: "Supplemento",
+      supplementTip: "Supplemento sul tempo di percorrenza minimo",
+      pick: "Scegli due stazioni diverse.",
+      found: "Partenza {dep}, arrivo {arr} ({min}′)",
+      shift: "{n}′ più tardi del richiesto",
+      crossings: "fermate di incrocio: {list}",
+      waitFor: "attende {n}′ per un incrocio",
+      none: "Nessuna traccia senza conflitti entro {h} h.",
+      note: "Uno schizzo, non una richiesta di traccia: tempi minimi dalle velocità ammesse di questo foglio con avviamento e frenatura di un veicolo tipico della categoria, tempi di blocco come nel pannello capacità. Su binario unico il treno può attendere in stazione un treno opposto; dietro un treno della sua direzione parte più tardi. Treni del giorno sul foglio (vale il filtro categorie).",
+    },
     plan: {
       altLineTip:
         "Sezione di blocco della linea {line} – binari propri percorsi da una parte dei treni (secondo il percorso nell'orario, p. es. la linea nuova in galleria); conflitti solo con treni sulla stessa linea.",
@@ -421,6 +438,7 @@ export default {
         reserve: "Riserva di marcia",
         puenktlichkeit: "Puntualità (tempo reale)",
         kapazitaet: "Capacità",
+        trasse: "Ricerca traccia",
       },
       pickNode: "Analizza come nodo",
       title: "Pianificazione",

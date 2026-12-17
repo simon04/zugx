@@ -337,6 +337,23 @@ export default {
   },
   bf: {
     indexDay: "trenes/día y composición del tráfico el {day}",
+    path: {
+      title: "Búsqueda de surco",
+      from: "De",
+      to: "a",
+      cat: "Categoría",
+      earliest: "como pronto",
+      allStops: "parar en todas",
+      supplement: "Suplemento",
+      supplementTip: "Suplemento sobre el tiempo de recorrido mínimo",
+      pick: "Elija dos estaciones distintas.",
+      found: "Salida {dep}, llegada {arr} ({min}′)",
+      shift: "{n}′ más tarde de lo pedido",
+      crossings: "paradas de cruce: {list}",
+      waitFor: "espera {n}′ un cruce",
+      none: "Ningún surco sin conflictos en {h} h.",
+      note: "Un esbozo, no una solicitud de surco: tiempos mínimos según las velocidades permitidas de esta hoja con arranque y frenado de un vehículo típico de la categoría, tiempos de bloqueo como en el panel de capacidad. En vía única el tren puede esperar en una estación a un tren contrario; detrás de un tren de su sentido sale más tarde. Trenes del día en la hoja (se aplica el filtro de categorías).",
+    },
     plan: {
       altLineTip:
         "Cantón de la línea {line} – vías separadas que toman algunos trenes (según su recorrido en el horario, p. ej. la línea nueva en el túnel); conflictos solo con trenes de la misma línea.",
@@ -420,6 +437,7 @@ export default {
         reserve: "Margen de tiempo de recorrido",
         puenktlichkeit: "Puntualidad (en directo)",
         kapazitaet: "Capacidad",
+        trasse: "Búsqueda de surco",
       },
       pickNode: "Analizar como nodo",
       title: "Planificación",
