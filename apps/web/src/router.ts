@@ -49,6 +49,7 @@ export const router = createRouter({
       meta: { wide: true },
     },
     { path: "/buchfahrplan/:train", component: () => import("./pages/Buchfahrplan.vue") },
+    { path: "/planung", component: () => import("./pages/Planung.vue") },
     { path: "/vzg/netz", component: () => import("./pages/VzgNetwork.vue") },
     { path: "/vzg/:line/map", component: () => import("./pages/VzgMap.vue") },
     { path: "/vzg/:line?", component: () => import("./pages/Vzg.vue") },

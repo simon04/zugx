@@ -659,6 +659,8 @@ const fmt = (km: number) => kmText(km, 3);
         <RouterLink :to="`/vzg/${data.id}/map`" v-tip="$t('vzg.mapTip')">{{
           $t("vzg.map")
         }}</RouterLink>
+        ·
+        <RouterLink to="/planung" v-tip="$t('plan.linkTip')">{{ $t("plan.link") }}</RouterLink>
         <template v-if="data.wikidata">
           ·
           <a
