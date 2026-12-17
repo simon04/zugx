@@ -147,6 +147,11 @@ export default {
   },
   calendar: { add: "Añadir al calendario", realtime: "tiempo real", open: "Abrir en zugx" },
   trip: {
+    workings: "Rotación",
+    comesFrom: "viene de",
+    continuesAs: "continúa como",
+    workingInferredTip:
+      "Asignado en la terminal a partir del horario (misma categoría, mismo camino de vuelta); la rotación real puede diferir",
     parts: "Partes del tren",
     operational: "circula como",
     operationalTip: "El tren con el que circula esta parte (solo comercial) en este tramo",

@@ -145,6 +145,11 @@ export default {
   },
   calendar: { add: "Add to calendar", realtime: "realtime", open: "Open in zugx" },
   trip: {
+    workings: "Vehicle working",
+    comesFrom: "comes from",
+    continuesAs: "continues as",
+    workingInferredTip:
+      "Matched at the terminus from the timetable (same category, back the same way); the operator's actual working may differ",
     parts: "Train parts",
     operational: "operated as",
     operationalTip: "The train this (commercial-only) part runs with on this stretch",

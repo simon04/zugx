@@ -7,6 +7,7 @@ import { useRoute, useRouter } from "vue-router";
 import LineBadge from "../components/LineBadge.vue";
 import Remarks from "../components/Remarks.vue";
 import TrainParts from "../components/TrainParts.vue";
+import TrainWorkings from "../components/TrainWorkings.vue";
 import TrainPunctuality from "../components/TrainPunctuality.vue";
 import TripStops from "../components/TripStops.vue";
 import Status from "../components/Status.vue";
@@ -217,6 +218,7 @@ function goDay(delta: number) {
       </p>
       <Remarks :remarks="trip.remarks" class="my-2" />
       <TrainParts :trip="trip" class="card my-2 p-2" />
+      <TrainWorkings :name="trainName" :date="tripDate" class="card my-2 p-2" />
       <TrainPunctuality
         v-if="inAustria && tripDate"
         :nr="trip.line.trainNumber ?? trip.line.number"

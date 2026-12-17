@@ -148,6 +148,11 @@ export default {
   },
   calendar: { add: "Aggiungi al calendario", realtime: "tempo reale", open: "Apri in zugx" },
   trip: {
+    workings: "Turno",
+    comesFrom: "proviene da",
+    continuesAs: "prosegue come",
+    workingInferredTip:
+      "Assegnato al capolinea in base all'orario (stessa categoria, stesso percorso di ritorno); il turno effettivo può differire",
     parts: "Parti del treno",
     operational: "in esercizio come",
     operationalTip: "Il treno a cui questa parte (solo commerciale) è unita su questa tratta",

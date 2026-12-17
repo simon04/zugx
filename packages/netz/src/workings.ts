@@ -127,3 +127,66 @@ export function workings(
   }
   return [...links.values()];
 }
+
+/**
+ * a train's workings in the per-train files: 1 = continues as, -1 = comes from; the other train,
+ * the station, the arrival there and the departure of the next train (minutes of the service
+ * day), the days (index into `calendars`, days of the arriving train), 1 = matched at the terminus
+ */
+export type WorkingRow = [
+  kind: 1 | -1,
+  train: string,
+  station: string,
+  arr: number,
+  dep: number,
+  days: number,
+  inferred: 0 | 1,
+];
+
+/** workings-<year>/<nn>.toml: the trains whose number ends in nn */
+export interface WorkingsFile {
+  begin: string;
+  calendars: string[];
+  trains: Record<string, WorkingRow[]>;
+}
+
+/** the per-train files, keyed by bucket (last two digits of the number, as the runs files) */
+export function workingsFiles(
+  links: Working[],
+  begin: string,
+  n: number,
+  stationName: (id: string) => string,
+  encode: (days: Iterable<number>, n: number) => string,
+  bucket: (nr: string) => string,
+): Map<string, WorkingsFile> {
+  const files = new Map<string, WorkingsFile & { calIdx: Map<string, number> }>();
+  const add = (t: Trip, row: [1 | -1, string, string, number, number, string, 0 | 1]) => {
+    const b = bucket(t.nr);
+    let f = files.get(b);
+    if (!f) files.set(b, (f = { begin, calendars: [], trains: {}, calIdx: new Map() }));
+    let ci = f.calIdx.get(row[5]);
+    if (ci === undefined) f.calIdx.set(row[5], (ci = f.calendars.push(row[5]) - 1));
+    const key = `${t.cat} ${t.nr}`;
+    const r: WorkingRow = [row[0], row[1], row[2], row[3], row[4], ci, row[6]];
+    const list = (f.trains[key] ??= []);
+    if (!list.some((x) => JSON.stringify(x) === JSON.stringify(r))) list.push(r);
+  };
+  for (const w of links) {
+    const st = stationName(last(w.from).st);
+    const arr = Math.round(last(w.from).arr);
+    const dep = Math.round(first(w.to).dep);
+    const days = encode(w.days, n);
+    const inf = w.inferred ? 1 : 0;
+    add(w.from, [1, `${w.to.cat} ${w.to.nr}`, st, arr, dep, days, inf]);
+    add(w.to, [-1, `${w.from.cat} ${w.from.nr}`, st, arr, dep, days, inf]);
+  }
+  const out = new Map<string, WorkingsFile>();
+  for (const [b, { calIdx: _, ...f }] of [...files].sort(([a], [c]) => a.localeCompare(c))) {
+    for (const rows of Object.values(f.trains)) rows.sort((x, y) => x[0] - y[0] || x[3] - y[3]);
+    out.set(b, {
+      ...f,
+      trains: Object.fromEntries(Object.entries(f.trains).sort(([x], [y]) => x.localeCompare(y))),
+    });
+  }
+  return out;
+}

@@ -145,6 +145,11 @@ export default {
   },
   calendar: { add: "Dodaj v koledar", realtime: "realni čas", open: "Odpri v zugx" },
   trip: {
+    workings: "Obrat vozila",
+    comesFrom: "prihaja iz",
+    continuesAs: "nadaljuje kot",
+    workingInferredTip:
+      "Določeno na končni postaji iz voznega reda (ista kategorija, ista pot nazaj); dejanski obrat se lahko razlikuje",
     parts: "Deli vlaka",
     operational: "vozi kot",
     operationalTip: "Vlak, s katerim ta (samo tržni) del vozi na tem odseku",

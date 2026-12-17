@@ -148,6 +148,11 @@ export default {
   },
   calendar: { add: "Zum Kalender", realtime: "Echtzeit", open: "In zugx öffnen" },
   trip: {
+    workings: "Umlauf",
+    comesFrom: "kommt von",
+    continuesAs: "weiter als",
+    workingInferredTip:
+      "Am Endbahnhof aus dem Fahrplan zugeordnet (gleiche Gattung, gleicher Weg zurück); der tatsächliche Umlauf kann abweichen",
     parts: "Zugteile",
     operational: "betrieblich",
     operationalTip: "Der Zug, an dem dieser (nur kommerzielle) Zugteil auf diesem Abschnitt hängt",

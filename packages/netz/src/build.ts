@@ -18,11 +18,12 @@ import {
   buildCorridor,
   corridorToml,
   CORRIDOR_ALIASES,
+  encodeDays,
   countryCorridors,
   type SpeedLookup,
 } from "./corridors.ts";
 import { feedPeriod, loadFeed, loadShapes, parentDhid, serviceDays } from "./gtfs.ts";
-import { workings } from "./workings.ts";
+import { workings, workingsFiles } from "./workings.ts";
 import { openZugxDb, recordSource } from "@zugx/db/query";
 import { buildNetz } from "./netz.ts";
 import { trafficDensity } from "./density.ts";
@@ -229,6 +230,23 @@ async function main() {
     // vehicle workings (turnarounds on the sheets)
     workings: workings(yearFeed.trips, yearDays),
   };
+  // per train: comes from / continues as (train page), workings-<year>/<nn>.toml
+  {
+    const dir = join(out, `workings-${period.end.slice(0, 4)}`);
+    rmSync(dir, { recursive: true, force: true });
+    mkdirSync(dir, { recursive: true });
+    const n = Temporal.PlainDate.from(period.begin).until(period.end).days + 1;
+    const files = workingsFiles(
+      year.workings,
+      period.begin,
+      n,
+      (id) => names.get(id) ?? year.feed.stations.get(id)?.name ?? id,
+      encodeDays,
+      // as the trains' runs files (@zugx/trains runsBucket): the last two digits
+      (nr) => nr.replace(/\D/g, "").padStart(2, "0").slice(-2),
+    );
+    for (const [b, f] of files) writeFileSync(join(dir, `${b}.toml`), toToml(f));
+  }
   console.log(
     `${period.begin} – ${period.end}: ${year.feed.trips.length} rail trips, ${year.workings.length} workings (${Date.now() - t0} ms)`,
   );
