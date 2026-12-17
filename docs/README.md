@@ -27,7 +27,7 @@ One page per feature: where the data comes from and how it is shown or computed.
 - **Mapterhorn** ([mapterhorn.com](https://mapterhorn.com/attribution); in Austria BEV, geoland.at and Länder terrain models, CC BY 4.0) — terrain for the VzG elevation profiles (`vp run vzg:elevation`, after `vzg:build`; manual, tiles cached in `.cache/mapterhorn`).
 - **Wikidata** (CC0) — ids of the VzG lines, from the OSM relations' `wikidata` tag (no query at build time); the Bildfahrplan sheets' railway lines come from the VzG data.
 
-Timetable formats offered by Austrian open-data portals (DINO, GTFS, NeTEx) compared: [timetable-formats.md](timetable-formats.md). Planning tools used by experts in the DACH region (FBS, TPS, Viriato, RailSys …): [expert-tools.md](expert-tools.md).
+Timetable formats offered by Austrian open-data portals (DINO, GTFS, NeTEx) compared: [timetable-formats.md](timetable-formats.md). Planned planning features (vehicle workings, track occupancy, running-time calculation …): [planning-features.md](planning-features.md). Planning tools used by experts in the DACH region (FBS, TPS, Viriato, RailSys …): [expert-tools.md](expert-tools.md).
 
 How every committed TOML file is built from which GTFS files, OSM keys/tags and HAFAS lookups (Mermaid diagram): [data-flow.md](data-flow.md).
 
