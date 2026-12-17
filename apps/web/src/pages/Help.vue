@@ -79,6 +79,14 @@ const { locale } = useI18n();
         Unterwegshalten (verlinkt) und Bahnsteig; Datum wählbar (←/→). Ohne Echtzeit.
       </p>
 
+      <p>
+        <strong>Gleisbelegung</strong> (Link auf der Abfahrtstafel und am Abfahrtsplakat): je
+        Bahnsteig eine Zeile, jeder Zug des Tages als Balken von der Ankunft bis zur Abfahrt, aus
+        dem Jahresfahrplan. Beginnt oder endet ein Zug hier, sind 5 Minuten Standzeit angenommen
+        (blass). Zwei Züge gleichzeitig am selben Bahnsteig sind markiert. Zoom 1×–8×, Datum mit
+        ←/→.
+      </p>
+
       <h2 id="zuglauf">Zuglauf</h2>
       <p>
         Ein Zug mit allen Halten, geplanten und tatsächlichen Zeiten, Bahnsteigen,
@@ -87,6 +95,13 @@ const { locale } = useI18n();
         <code>/train/RJX-162</code>, mit <code>?d=2026-11-13</code> für ein anderes Datum. Bei
         Verspätung steht die erwartete Ist-Zeit unter der Soll-Zeit. Zeichen wie im ÖBB-Kursbuch: ◗
         hält nur zum Einsteigen, ◖ hält nur zum Aussteigen, | kein Halt zum Ein- oder Aussteigen.
+      </p>
+
+      <p>
+        <strong>Umlauf</strong>: „kommt von“ und „fährt weiter als“ – der Zug, dessen Fahrzeug
+        dieser übernimmt, und der, den er danach fährt, mit Bahnhof und Wendezeit. Aus dem Umlauf
+        der Fahrplandaten (block_id); wo der fehlt, am Endbahnhof zugeordnet (gleiche Gattung,
+        Gegenrichtung, 4–60 Minuten Wendezeit) und als „geschätzt“ markiert.
       </p>
 
       <h2 id="bahnhoefe">Bahnhöfe</h2>
@@ -102,6 +117,12 @@ const { locale } = useI18n();
         Alle Züge des Fahrplanjahres im gewählten Land – Nummer, Name, Laufweg, Verkehrstage – zum
         Durchsuchen und Filtern nach Betreiber, Gattung, Bahnhof oder Datum. Die Verkehrstage
         stammen aus dem Jahresfahrplan.
+      </p>
+
+      <p>
+        <strong>Statistik</strong> (<code>/stats</code>, Link in der Zugliste): Zug-km, Zugstunden,
+        Züge, Fahrten und Betriebstage je Gattung, Betreiber oder Linie, oder die Halte je Bahnhof –
+        für einen Tag oder das ganze Fahrplanjahr; sortierbar, mit Summe und CSV-Download.
       </p>
 
       <h2 id="radar">Radar</h2>
@@ -175,9 +196,15 @@ const { locale } = useI18n();
           öffnen; Tag, Uhrzeit, Abschnitt und der Zug unter dem Mauszeiger bleiben synchron.
         </li>
       </ul>
+      <p>
+        <strong>Wenden</strong>: Endet ein Zug auf dem Blatt und fährt sein Fahrzeug von dort den
+        nächsten Zug, verbindet ein kleiner Haken die beiden Linien (gestrichelt, wo am Endbahnhof
+        geschätzt).
+      </p>
+
       <h3 id="planung">Planung</h3>
       <p>
-        Unter dem Diagramm werten fünf Ansichten den gezeigten Fahrplan aus – für kürzere Umstiege,
+        Unter dem Diagramm werten sechs Ansichten den gezeigten Fahrplan aus – für kürzere Umstiege,
         verlässlichere Züge auf eingleisigen Strecken und schnellere Fahrten:
       </p>
       <ul>
@@ -211,6 +238,14 @@ const { locale } = useI18n();
           als Kästchen; rot = Konflikt. Die Tabelle zeigt je Blockabschnitt die Belegung im
           Zeitfenster, die längste Sperrzeit und den Engpass. Einstellbar: Vorsignalabstand,
           Fahrstraßen- und Reaktionszeit, Auflösezeit, Zuglängen, Toleranz.
+        </li>
+        <li>
+          <strong>Trassensuche</strong>: ein zusätzlicher Zug zwischen zwei Bahnhöfen des Abschnitts
+          – Gattung, früheste Abfahrt, überall oder nur an den Enden halten, Fahrzeitzuschlag. zugx
+          sucht die nächste Abfahrt, deren Sperrzeiten mit keinem Zug kollidieren: hinter einem Zug
+          der gleichen Richtung fährt er später, auf eingleisiger Strecke wartet er in einem Bahnhof
+          auf den Gegenzug (Kreuzungshalt). Gestrichelt im Diagramm; eine Skizze, keine
+          Trassenbestellung.
         </li>
         <li>
           <strong>Pünktlichkeit (Echtzeit)</strong>: wo Züge Zeit verlieren, je Abschnitt und Halt,
@@ -281,6 +316,19 @@ const { locale } = useI18n();
           Besonderheiten fehlen, die Kurvenradien sind aus der Gleisgeometrie geschätzt.
         </li>
       </ul>
+
+      <p>
+        <strong>Grundtakt</strong> in der Infrastrukturnetzkarte (Attribut „Takt“): je Abschnitt der
+        Grundtakt der stärkeren Richtung zwischen 6 und 20 Uhr (15, 30, 60, 120 Minuten oder kein
+        Takt), im Tooltip die Symmetrieminute.
+      </p>
+      <p>
+        <strong>Buchfahrplan</strong> (Link auf der Zuglaufseite): der Lauf eines Zuges über die
+        Strecken wie im Führerstand – Kilometer, zulässige Geschwindigkeit, Bahnhöfe, Signale und
+        Zeiten. Die Fahrzeiten sind mit einem typischen Fahrzeug der Gattung aus den
+        Geschwindigkeiten und Neigungen berechnet (blaue Kurve); die Tabelle „Fahrzeiten“ vergleicht
+        berechnete und planmäßige Fahrzeit mit der Reserve.
+      </p>
 
       <h2 id="netzgrafik">Netzgrafik</h2>
       <p>
@@ -476,6 +524,13 @@ const { locale } = useI18n();
         postanki (povezanimi) in tirom; izberite datum (←/→). Brez realnega časa.
       </p>
 
+      <p>
+        <strong>Zasedenost tirov</strong> (povezava na tabli odhodov in na plakatu odhodov): vrstica
+        za vsak peron, vsak vlak dneva kot pas od prihoda do odhoda, iz letnega voznega reda. Če
+        vlak tu začne ali konča, je privzetih 5 minut stanja (bledo). Dva vlaka hkrati na istem
+        peronu sta označena. Povečava 1×–8×, datum s ←/→.
+      </p>
+
       <h2 id="zuglauf">Potek vlaka</h2>
       <p>
         Vlak z vsemi postanki, načrtovanimi in dejanskimi časi, tiri, profilom zamude in
@@ -483,6 +538,13 @@ const { locale } = useI18n();
         <code>?d=2026-11-13</code> za drug datum). Pri zamudi je pod načrtovanim časom prikazan
         pričakovani dejanski čas. Znaki kot v knjigi voznega reda ÖBB: ◗ samo vstop, ◖ samo izstop,
         | brez postanka za potnike.
+      </p>
+
+      <p>
+        <strong>Obrat</strong>: „prihaja kot“ in „nadaljuje kot“ – vlak, katerega vozilo ta
+        prevzame, in tisti, ki ga vozi potem, s postajo in časom obrata. Iz obratov v podatkih
+        (block_id); kjer jih ni, določeno na končni postaji (ista kategorija, nasprotna smer, 4–60
+        minut) in označeno kot ocenjeno.
       </p>
 
       <h2 id="bahnhoefe">Postaje</h2>
@@ -497,6 +559,12 @@ const { locale } = useI18n();
       <p>
         Vsi vlaki voznoredne dobe izbrane države – številka, ime, pot, dnevi vožnje – za iskanje in
         filtriranje po prevozniku, vrsti, postaji ali datumu.
+      </p>
+
+      <p>
+        <strong>Statistika</strong> (<code>/stats</code>, povezava v seznamu vlakov): vlak-km,
+        vlak-ure, vlaki, vožnje in obratovalni dnevi po kategoriji, prevozniku ali liniji, ali
+        postanki po postaji – za en dan ali celo voznoredno leto; razvrščanje, vsota in prenos CSV.
       </p>
 
       <h2 id="radar">Radar</h2>
@@ -563,10 +631,15 @@ const { locale } = useI18n();
           čas, odsek in vlak pod kazalcem ostanejo usklajeni.
         </li>
       </ul>
+      <p>
+        <strong>Obrati</strong>: kjer vlak konča na listu in njegovo vozilo od tam vozi naslednji
+        vlak, majhna kljuka poveže obe črti (črtkano, kjer je ocenjeno na končni postaji).
+      </p>
+
       <h3 id="planning">Načrtovanje</h3>
       <p>
-        Pod diagramom pet pogledov ovrednoti prikazani vozni red – za krajše prestope, zanesljivejše
-        vlake na enotirnih progah in hitrejše vožnje:
+        Pod diagramom šest pogledov ovrednoti prikazani vozni red – za krajše prestope,
+        zanesljivejše vlake na enotirnih progah in hitrejše vožnje:
       </p>
       <ul>
         <li>
@@ -597,6 +670,13 @@ const { locale } = useI18n();
           diagramu; rdeče = konflikt. Tabela za vsak prostorski odsek prikaže zasedenost časovnega
           okna, najdaljši čas zasedenosti in ozko grlo. Nastavljivo: razdalja predsignala, čas
           postavitve vozne poti in reakcije, čas sprostitve, dolžine vlakov, toleranca.
+        </li>
+        <li>
+          <strong>Iskanje trase</strong>: dodaten vlak med dvema postajama odseka – kategorija,
+          najzgodnejši odhod, ustavljanje povsod ali le na koncih, dodatek k voznemu času. zugx
+          poišče naslednji odhod, katerega časi zasedenosti ne trčijo z nobenim vlakom: za vlakom
+          iste smeri odpelje kasneje, na enotirni progi na postaji počaka na nasprotni vlak
+          (križanje). Črtkano v diagramu; skica, ne naročilo trase.
         </li>
         <li>
           <strong>Točnost (v živo)</strong>: kje vlaki izgubljajo čas, po odseku in postanku, iz
@@ -666,6 +746,18 @@ const { locale } = useI18n();
           lokov so ocenjeni iz geometrije tira.
         </li>
       </ul>
+
+      <p>
+        <strong>Osnovni takt</strong> na karti infrastrukture (atribut „Takt“): za vsak odsek
+        osnovni takt močnejše smeri med 6. in 20. uro (15, 30, 60, 120 minut ali brez takta), v
+        namigu simetrijska minuta.
+      </p>
+      <p>
+        <strong>Knjižni vozni red</strong> (Buchfahrplan, povezava na strani poteka vlaka): pot
+        vlaka po progah kot v kabini – kilometri, dovoljena hitrost, postaje, signali in časi. Vozni
+        časi so izračunani s tipičnim vozilom kategorije iz hitrosti in nagibov (modra krivulja);
+        tabela „Vozni časi“ primerja izračunani in načrtovani čas z rezervo.
+      </p>
 
       <h2 id="netzgrafik">Netzgrafik</h2>
       <p>
@@ -861,6 +953,13 @@ const { locale } = useI18n();
         destino, paradas siguientes (enlazadas) y vía; fecha seleccionable (←/→). Sin tiempo real.
       </p>
 
+      <p>
+        <strong>Ocupación de vías</strong> (enlace en el panel de salidas y en el cartel de
+        salidas): una fila por andén, cada tren del día como barra de la llegada a la salida, del
+        horario anual. Si un tren empieza o termina aquí, se suponen 5 minutos de estacionamiento
+        (pálido). Dos trenes a la vez en el mismo andén se marcan. Zoom 1×–8×, fecha con ←/→.
+      </p>
+
       <h2 id="zuglauf">Recorrido del tren</h2>
       <p>
         Un tren con todas sus paradas, horas programadas y reales, vías, evolución del retraso y
@@ -868,6 +967,13 @@ const { locale } = useI18n();
         <code>/train/RJX-162</code> (añada <code>?d=2026-11-13</code> para otra fecha). Si hay
         retraso, la hora real prevista aparece bajo la programada. Signos como en el Kursbuch de
         ÖBB: ◗ solo para subir, ◖ solo para bajar, | sin parada para viajeros.
+      </p>
+
+      <p>
+        <strong>Rotación</strong>: «viene de» y «continúa como» – el tren cuyo vehículo toma este y
+        el que hace después, con estación y tiempo de vuelta. De la rotación de los datos
+        (block_id); donde falta, emparejado en la estación terminal (misma categoría, sentido
+        contrario, 4–60 minutos) y marcado como estimado.
       </p>
 
       <h2 id="bahnhoefe">Estaciones</h2>
@@ -883,6 +989,13 @@ const { locale } = useI18n();
       <p>
         Todos los trenes del año de horario del país seleccionado – número, nombre, recorrido, días
         de circulación – para buscar y filtrar por operador, categoría, estación o fecha.
+      </p>
+
+      <p>
+        <strong>Estadísticas</strong> (<code>/stats</code>, enlace en la lista de trenes): tren-km,
+        horas-tren, trenes, circulaciones y días de servicio por categoría, operador o línea, o las
+        paradas por estación – para un día o todo el año del horario; ordenable, con total y
+        descarga CSV.
       </p>
 
       <h2 id="radar">Radar</h2>
@@ -957,9 +1070,15 @@ const { locale } = useI18n();
           propias; día, hora, tramo y el tren bajo el cursor permanecen sincronizados.
         </li>
       </ul>
+      <p>
+        <strong>Vueltas</strong>: donde un tren termina en la hoja y su vehículo hace desde allí el
+        siguiente tren, un pequeño gancho une ambas líneas (discontinuo donde está estimado en la
+        terminal).
+      </p>
+
       <h3 id="planning">Planificación</h3>
       <p>
-        Bajo el gráfico, cinco vistas evalúan el horario mostrado – para transbordos más cortos,
+        Bajo el gráfico, seis vistas evalúan el horario mostrado – para transbordos más cortos,
         trenes más fiables en vía única y viajes más rápidos:
       </p>
       <ul>
@@ -994,6 +1113,13 @@ const { locale } = useI18n();
           ocupación de la franja horaria, el tiempo de ocupación más largo y el cuello de botella.
           Ajustable: distancia de la señal avanzada, tiempo de establecimiento del itinerario y de
           reacción, tiempo de liberación, longitudes de tren, tolerancia.
+        </li>
+        <li>
+          <strong>Búsqueda de surco</strong>: un tren adicional entre dos estaciones del tramo –
+          categoría, salida más temprana, parar en todas o solo en los extremos, suplemento. zugx
+          busca la siguiente salida cuyos tiempos de bloqueo no chocan con ningún tren: detrás de un
+          tren del mismo sentido sale más tarde, en vía única espera en una estación al tren
+          contrario (cruce). Discontinuo en el gráfico; un esbozo, no una solicitud de surco.
         </li>
         <li>
           <strong>Puntualidad (en directo)</strong>: dónde pierden tiempo los trenes, por tramo y
@@ -1066,6 +1192,19 @@ const { locale } = useI18n();
           observaciones; los radios de curva se estiman a partir de la geometría de la vía.
         </li>
       </ul>
+
+      <p>
+        <strong>Intervalo básico</strong> en el mapa de infraestructura (atributo «Intervalo»): por
+        tramo el intervalo del sentido con más trenes entre las 6 y las 20 h (15, 30, 60, 120
+        minutos o irregular), en la información emergente el minuto de simetría.
+      </p>
+      <p>
+        <strong>Libro horario</strong> (Buchfahrplan, enlace en la página del recorrido): el
+        recorrido de un tren por las líneas como en la cabina – km, velocidad permitida, estaciones,
+        señales y horas. Los tiempos se calculan con un vehículo típico de la categoría a partir de
+        las velocidades y pendientes (curva azul); la tabla «Tiempos de recorrido» compara el
+        calculado con el programado y la reserva.
+      </p>
 
       <h2 id="netzgrafik">Netzgrafik</h2>
       <p>
@@ -1265,12 +1404,26 @@ const { locale } = useI18n();
         destination, following stops (linked) and platform; choose the date (←/→). No realtime.
       </p>
 
+      <p>
+        <strong>Track occupancy</strong> (link on the station board and the departure poster): one
+        row per platform, every train of the day as a bar from arrival to departure, from the annual
+        timetable. A train starting or ending here gets an assumed 5 minutes at the platform (pale).
+        Two trains on one platform at the same time are marked. Zoom 1×–8×, date with ←/→.
+      </p>
+
       <h2 id="zuglauf">Train run</h2>
       <p>
         A train with all stops, planned and actual times, platforms, delay profile and map. Click a
         train anywhere, or open e.g. <code>/train/RJX-162</code> (add <code>?d=2026-11-13</code>
         for another date). When late, the expected actual time is shown under the planned one. Signs
         as in the ÖBB Kursbuch: ◗ boarding only, ◖ alighting only, | no stop for passengers.
+      </p>
+
+      <p>
+        <strong>Workings</strong>: "comes from" and "continues as" – the train whose vehicle this
+        one takes over and the one it works next, with station and turnaround time. From the vehicle
+        blocks in the timetable data (block_id); where missing, matched at the terminus (same
+        category, opposite direction, 4–60 minutes) and marked as inferred.
       </p>
 
       <h2 id="bahnhoefe">Stations</h2>
@@ -1285,6 +1438,13 @@ const { locale } = useI18n();
       <p>
         Every train of the timetable year in the selected country – number, name, route, running
         days – to search and filter by operator, category, station or date.
+      </p>
+
+      <p>
+        <strong>Statistics</strong> (<code>/stats</code>, link in the train list): train-km,
+        train-hours, trains, runs and operating days per category, operator or line, or the stops
+        per station – for one day or the whole timetable year; sortable, with a total and CSV
+        download.
       </p>
 
       <h2 id="radar">Radar</h2>
@@ -1351,9 +1511,14 @@ const { locale } = useI18n();
           time, section and the hovered train stay in sync.
         </li>
       </ul>
+      <p>
+        <strong>Turnarounds</strong>: where a train ends on the sheet and its vehicle works the next
+        train from there, a small hook joins the two lines (dashed where inferred at the terminus).
+      </p>
+
       <h3 id="planning">Planning</h3>
       <p>
-        Below the chart, five views evaluate the shown timetable – for shorter transfers, more
+        Below the chart, six views evaluate the shown timetable – for shorter transfers, more
         reliable trains on single track and faster journeys:
       </p>
       <ul>
@@ -1385,6 +1550,13 @@ const { locale } = useI18n();
           chart; red = conflict. The table shows per block section the occupancy of the time window,
           the longest blocking time and the bottleneck. Adjustable: distant signal distance, route
           setting and reaction time, release time, train lengths, tolerance.
+        </li>
+        <li>
+          <strong>Path search</strong>: an extra train between two stations of the section –
+          category, earliest departure, stop everywhere or only at the ends, running-time
+          supplement. zugx finds the next departure whose blocking times conflict with no train:
+          behind a train of its direction it departs later, on single track it waits at a station
+          for the opposite train (crossing stop). Dashed in the chart; a sketch, not a path order.
         </li>
         <li>
           <strong>Punctuality (live)</strong>: where trains lose time, per stretch and stop, from
@@ -1449,6 +1621,19 @@ const { locale } = useI18n();
           curve radii are estimated from the track geometry.
         </li>
       </ul>
+
+      <p>
+        <strong>Basic interval</strong> on the infrastructure network map (attribute "Interval"):
+        per section the interval of the busier direction between 6 am and 8 pm (15, 30, 60, 120
+        minutes or irregular), the symmetry minute in the tooltip.
+      </p>
+      <p>
+        <strong>Buchfahrplan</strong> (driver's timetable, link on the train page): a train's run
+        over the lines as in the cab – km, permitted speed, stations, signals and times. Running
+        times are calculated with a typical vehicle of the category from the speed limits and
+        gradients (blue curve); the table "Running times" compares calculated and scheduled time
+        with the reserve.
+      </p>
 
       <h2 id="netzgrafik">Netzgrafik</h2>
       <p>
