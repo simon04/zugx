@@ -10,7 +10,9 @@
 // Border stations are in both feeds under different ids: the straight-line transfers join them.
 // Run: vp run route:build   (DAYS=7)
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import { join } from "node:path";
+import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
 import { strToU8, zipSync } from "fflate";
 import { GtfsParser, standardGtfsProfile, StraightLineTransferGenerator } from "minotor/parser";
 import { COUNTRIES, dataDir, timer, type Country } from "@zugx/gtfs";
@@ -195,25 +197,48 @@ async function main() {
   );
   mkdirSync(OUT, { recursive: true });
   for (const f of readdirSync(OUT)) if (f.endsWith(".bin")) rmSync(join(OUT, f));
-  // walking between platforms of the same station is in the stop hierarchy; nearby stations
-  // (e.g. Wien Hbf ↔ Wien Hbf (Autoreisezug)) get straight-line transfers up to 300 m
-  const parser = new GtfsParser(
+  const stops = await newParser().parseStops();
+  writeFileSync(join(OUT, "stops.bin"), stops.serialize());
+  writeFileSync(join(OUT, "stations.json"), JSON.stringify(g.hafas));
+  const today = Temporal.Now.plainDateISO("Europe/Vienna");
+  const days = Array.from({ length: DAYS }, (_, i) => today.add({ days: i }).toString());
+  // the days in parallel, one worker thread per core (each parses the routing GTFS itself)
+  const n = Math.max(1, Math.min(days.length, availableParallelism()));
+  await Promise.all(
+    Array.from({ length: n }, (_, w) => {
+      const mine = days.filter((_, i) => i % n === w);
+      return new Promise<void>((res, rej) => {
+        const worker = new Worker(new URL(import.meta.url), { workerData: { days: mine } });
+        worker.on("message", (m: string) => console.log(`route: ${m} (${t()})`));
+        worker.on("error", rej);
+        worker.on("exit", (code) => (code ? rej(new Error(`worker exit ${code}`)) : res()));
+      });
+    }),
+  );
+  console.log(`route: ${DAYS} days → ${OUT} (${t()}, ${n} threads)`);
+}
+
+/**
+ * walking between platforms of the same station is in the stop hierarchy; nearby stations (e.g.
+ * Wien Hbf ↔ Wien Hbf (Autoreisezug)) get straight-line transfers up to 300 m
+ */
+const newParser = () =>
+  new GtfsParser(
     GTFS,
     standardGtfsProfile,
     new StraightLineTransferGenerator({ maxDistanceMeters: 300 }),
   );
-  const stops = await parser.parseStops();
-  writeFileSync(join(OUT, "stops.bin"), stops.serialize());
-  writeFileSync(join(OUT, "stations.json"), JSON.stringify(g.hafas));
-  const today = Temporal.Now.plainDateISO("Europe/Vienna");
-  for (let i = 0; i < DAYS; i++) {
-    const day = today.add({ days: i }).toString();
-    const tt = await parser.parseTimetable(new Date(`${day}T12:00:00Z`));
-    const bin = tt.serialize();
+
+/** worker: the timetables of its days */
+async function worker(days: string[]) {
+  const parser = newParser();
+  await parser.parseStops();
+  for (const day of days) {
+    const bin = (await parser.parseTimetable(new Date(`${day}T12:00:00Z`))).serialize();
     writeFileSync(join(OUT, `${day}.bin`), bin);
-    console.log(`route: ${day}: ${(bin.length / 1024 / 1024).toFixed(1)} MB (${t()})`);
+    parentPort!.postMessage(`${day}: ${(bin.length / 1024 / 1024).toFixed(1)} MB`);
   }
-  console.log(`route: ${DAYS} days → ${OUT} (${t()})`);
 }
 
-if (import.meta.main) await main();
+if (!isMainThread) await worker((workerData as { days: string[] }).days);
+if (import.meta.main && isMainThread) await main();
