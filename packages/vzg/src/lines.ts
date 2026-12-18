@@ -599,6 +599,28 @@ export function farthestEnds(ways: Way[], coords: RailExtract["coords"]) {
   return best;
 }
 
+/** the connected part of the ways (sharing nodes) with the most ways */
+function biggestPart(ways: Way[]): Way[] {
+  const parent = new Map<number, number>();
+  const find = (n: number): number => {
+    let r = n;
+    while (parent.has(r) && parent.get(r) !== r) r = parent.get(r)!;
+    parent.set(n, r);
+    return r;
+  };
+  for (const w of ways)
+    for (const n of w.nodes) {
+      if (!parent.has(n)) parent.set(n, n);
+      parent.set(find(n), find(w.nodes[0]!));
+    }
+  const parts = new Map<number, Way[]>();
+  for (const w of ways) {
+    const r = find(w.nodes[0]!);
+    parts.set(r, [...(parts.get(r) ?? []), w]);
+  }
+  return [...parts.values()].sort((a, b) => b.length - a.length)[0] ?? [];
+}
+
 /**
  * The path as pieces of equal attributes for the network map: permitted speed (higher
  * direction), electrified, ETCS level, PZB, gauge, track count (2 where the other direction runs
@@ -706,6 +728,9 @@ export function lineTracks(
     ...directions.map((d) => kmExtremes(seeds[d], nodeTags, adj, ex.coords)),
     kmExtremes(inService, nodeTags, adj, ex.coords),
     farthestEnds(inService, ex.coords),
+    // the relation's biggest connected part (a stub reached only over a crossover, e.g. in a
+    // station on Romania's 600, has an open end no path leads to)
+    rel.length ? farthestEnds(biggestPart(rel), ex.coords) : null,
   ].filter((e): e is NonNullable<typeof e> => !!e);
   // the first candidate whose paths are plausible: no detour (path much longer than its km
   // range, i.e. a gap in the line bridged over other lines); relation ends may also lie in
