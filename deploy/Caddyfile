@@ -9,8 +9,8 @@
 
 (security) {
 	header {
-		# strict CSP: no inline scripts; map tiles from OpenFreeMap / OpenRailwayMap
-		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://tiles.openfreemap.org https://tile.openstreetmap.org https://a.tiles.openrailwaymap.org; worker-src 'self' blob:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types default vue"
+		# strict CSP: no inline scripts (WebAssembly allowed: the journey router); map tiles from OpenFreeMap / OpenRailwayMap
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://tiles.openfreemap.org https://tile.openstreetmap.org https://a.tiles.openrailwaymap.org; worker-src 'self' blob:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types default vue"
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
 		Permissions-Policy "geolocation=(self), camera=(), microphone=(), payment=(), usb=()"
