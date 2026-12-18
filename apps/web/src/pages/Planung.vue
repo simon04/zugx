@@ -6,9 +6,9 @@
 // JSON. Calculation: lib/plan.ts.
 import type { VzgElevation, VzgIndex, VzgLine } from "@zugx/vzg";
 import type { Routing } from "@zugx/vzg/routing";
-import type { Corridor, CorridorIndex } from "@zugx/netz";
-import { decodeCorridor, type CorridorFile } from "@zugx/netz/format";
-import { usableFiles } from "../lib/country.ts";
+import type { Corridor } from "@zugx/netz";
+import { decodeCorridor } from "@zugx/netz/format";
+import { corridorFiles, corridorIndexFiles } from "../lib/corridor-files.ts";
 import { viennaDate } from "../lib/format.ts";
 import { sheetsOn, timetablePaths } from "../lib/plan-timetable.ts";
 import StationInput from "../components/StationInput.vue";
@@ -381,18 +381,8 @@ const blockTicks = computed(() => [
 ]);
 
 // ---- the timetable's trains on the profile (Bildfahrplan sheets through its lines), grey
-const SHEETS = usableFiles(
-  import.meta.glob<{ default: Corridor | CorridorFile }>(
-    "../../../../packages/netz/data/**/corridors/*.toml",
-  ),
-);
-const SHEET_INDEX = Object.values(
-  usableFiles(
-    import.meta.glob<{ default: CorridorIndex }>(
-      "../../../../packages/netz/data/**/corridors/index.toml",
-    ),
-  ),
-);
+const SHEETS = corridorFiles;
+const SHEET_INDEX = Object.values(corridorIndexFiles);
 const ttDate = ref(viennaDate());
 const ttSheets = shallowRef<Corridor[]>([]);
 const ttLoading = ref(false);

@@ -3,7 +3,7 @@
 // timetable sheet (ÖBB Fahrplanbild number, from 100 on) in the Kursbuch layout — both directions,
 // pages of a fixed number of train columns, A4 portrait with page numbers. Print from the browser
 // ("PDF") or headless: `vp run kursbuch:pdf`. ?d=YYYY-MM-DD, ?von=100&bis=199, ?cols=12.
-import { decodeCorridor, type CorridorFile } from "@zugx/netz/format";
+import { decodeCorridor } from "@zugx/netz/format";
 import type { Corridor, CorridorIndex, CorridorTrain } from "@zugx/netz";
 import { computed, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -11,24 +11,17 @@ import BfBook from "../components/BfBook.vue";
 import { useI18n } from "../i18n/index.ts";
 import { daysBetween, viennaDate } from "../lib/format.ts";
 import { usePageTitle } from "../lib/title.ts";
-import { country, ofCountry, usableFiles } from "../lib/country.ts";
+import { country, ofCountry } from "../lib/country.ts";
+import { corridorFiles, corridorIndexFiles } from "../lib/corridor-files.ts";
 import { compareSheetNumbers, sheetGroup, sheetNumber } from "../lib/sheets.ts";
 
 const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
-const ALL = usableFiles(
-  import.meta.glob<{ default: Corridor | CorridorFile }>(
-    "../../../../packages/netz/data/**/corridors/*.toml",
-  ),
-);
+const ALL = corridorFiles;
 /** the selected country's sheets (navbar) */
 const files = computed(() => ofCountry(ALL, country.value));
-const INDEXES = usableFiles(
-  import.meta.glob<{ default: CorridorIndex }>(
-    "../../../../packages/netz/data/**/corridors/index.toml",
-  ),
-);
+const INDEXES = corridorIndexFiles;
 const indexFile = computed(() => Object.values(ofCountry(INDEXES, country.value))[0]);
 
 const num = (k: string, d: number) => {

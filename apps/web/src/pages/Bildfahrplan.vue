@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Bildfahrplan (time–distance diagram) for a corridor: x = km, y = time (downwards).
-import { decodeCorridor, type CorridorFile } from "@zugx/netz/format";
+import { decodeCorridor } from "@zugx/netz/format";
 import { addDays, daysBetween, viennaDate, viennaMinutes, viennaNow } from "../lib/format.ts";
 import {
   useBroadcastChannel,
@@ -82,7 +82,8 @@ import { categoryBadgeColor, categoryColor } from "../lib/products.ts";
 import { slugToTrain, trainSlug } from "../lib/url.ts";
 import { lineFor } from "../lib/lines.ts";
 import { liveMode } from "../lib/live.ts";
-import { country, countryOfPath, loadPerCountry, usableFiles } from "../lib/country.ts";
+import { country, countryOfPath, loadPerCountry } from "../lib/country.ts";
+import { corridorFiles, corridorIndexFiles } from "../lib/corridor-files.ts";
 import { useKeys } from "../lib/keys.ts";
 import { usePageTitle } from "../lib/title.ts";
 import type { TipContent } from "../lib/tip.ts";
@@ -120,18 +121,8 @@ type CorridorRef = Pick<CorridorIndexEntry, "id" | "name" | "oebb" | "lines"> &
 
 // the sheets of all countries (packages/netz/data/corridors, data/<country>/corridors; ids are
 // unique: "101", "si-10"), one index per country
-const files = usableFiles(
-  import.meta.glob<{ default: Corridor | CorridorFile }>(
-    "../../../../packages/netz/data/**/corridors/*.toml",
-  ),
-);
-const indexFiles = Object.entries(
-  usableFiles(
-    import.meta.glob<{ default: CorridorIndex }>(
-      "../../../../packages/netz/data/**/corridors/index.toml",
-    ),
-  ),
-);
+const files = corridorFiles;
+const indexFiles = Object.entries(corridorIndexFiles);
 
 const { t, locale } = useI18n();
 const route = useRoute();
