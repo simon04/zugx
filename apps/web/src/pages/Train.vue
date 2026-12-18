@@ -20,6 +20,7 @@ import { lineColor } from "../lib/products.ts";
 import { isJourneyId, slugToTrain, trainSlug } from "../lib/url.ts";
 import DelaySparkline from "../viz/DelaySparkline.vue";
 import type { MapLine, MapPoint } from "../viz/MapView.vue";
+import { usePageTitle } from "../lib/title.ts";
 // MapLibre (~300 KB gzip) only when the map is shown: the page renders without waiting for it
 const MapView = defineAsyncComponent(() => import("../viz/MapView.vue"));
 
@@ -29,6 +30,7 @@ const id = computed(() => String(route.params.id));
 const date = computed(() => (typeof route.query.d === "string" ? route.query.d : ""));
 
 const trip = shallowRef<Trip>();
+usePageTitle(() => [trip.value && `${trip.value.line.name} → ${trip.value.direction}`]);
 const matches = shallowRef<TripMatch[]>([]);
 const loading = ref(false);
 const error = ref<string>();
@@ -50,8 +52,7 @@ async function load(background = false) {
         const day = date.value || viennaDate();
         trip.value = await timetableTrip(name, day);
         fromTimetable.value = !!trip.value;
-        if (trip.value) document.title = `${trip.value.line.name} → ${trip.value.direction} · zugx`;
-        else error.value = "notFound";
+        if (!trip.value) error.value = "notFound";
         return;
       }
       if (matches.value.length !== 1) {
@@ -62,7 +63,6 @@ async function load(background = false) {
     }
     fromTimetable.value = false;
     trip.value = await api(background).trip(jid, true);
-    document.title = `${trip.value.line.name} → ${trip.value.direction} · zugx`;
   } catch (e) {
     error.value = e instanceof Error ? e.message : String(e);
   } finally {

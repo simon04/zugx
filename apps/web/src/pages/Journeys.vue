@@ -19,6 +19,7 @@ import { liveMode } from "../lib/live.ts";
 import { timetableJourneys } from "../lib/timetable-routing.ts";
 import { b64url } from "../lib/url.ts";
 import TimelineStrips from "../viz/TimelineStrips.vue";
+import { usePageTitle } from "../lib/title.ts";
 
 const route = useRoute();
 const router = useRouter();
@@ -49,6 +50,9 @@ const sel = ref(Number(route.hash.slice(1)) || 0);
 const expanded = ref<number | undefined>(route.hash ? Number(route.hash.slice(1)) : undefined);
 const compare = ref(new Set<number>());
 const names = ref({ from: "", to: "", via: "" });
+usePageTitle(() => [
+  names.value.from && names.value.to && `${names.value.from} → ${names.value.to}`,
+]);
 const { copy: copyText, copied } = useClipboard({ copiedDuring: 2000 });
 
 const opts = () => ({
@@ -158,7 +162,6 @@ async function resolveNames() {
       { id: from.value, name: names.value.from },
       { id: to.value, name: names.value.to },
     );
-    document.title = `${names.value.from} → ${names.value.to} · zugx`;
   }
 }
 

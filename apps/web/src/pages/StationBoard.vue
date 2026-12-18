@@ -20,6 +20,7 @@ import { catRank } from "../lib/trains.ts";
 import { loadStations, stationById } from "../lib/stations.ts";
 import { addRecent, isFavourite, toggleFavourite } from "../lib/store.ts";
 import { stationWikidata } from "../lib/wikidata.ts";
+import { usePageTitle } from "../lib/title.ts";
 // MapLibre (~300 KB gzip) only when the map is shown: the page renders without waiting for it
 const MapView = defineAsyncComponent(() => import("../viz/MapView.vue"));
 
@@ -33,6 +34,7 @@ const products = computed(() =>
   typeof route.query.p === "string" ? Number(route.query.p) : RAIL_CLS,
 );
 const name = ref("");
+usePageTitle(() => [name.value]);
 const sel = ref(-1);
 const expanded = ref<string>();
 const auto = ref(true);
@@ -76,7 +78,6 @@ async function resolveName() {
     if (!coords.value && r[0]?.lat !== undefined) coords.value = [r[0].lat, r[0].lon!];
   }
   addRecent({ id: id.value, name: name.value });
-  document.title = `${name.value} · zugx`;
 }
 
 /** departures loaded with "Earlier" / "Later", kept around the current window */
