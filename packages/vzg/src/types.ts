@@ -47,7 +47,7 @@ export interface VzgLine {
   to?: string;
   source: string;
   tracks: VzgTrack[];
-  /** other lines meeting this one at its stations (scripts/build.ts, src/connections.ts) */
+  /** other lines meeting this one at its stations (crates/zugx/src/vzg/connections.rs) */
   connections?: VzgConnection[];
 }
 

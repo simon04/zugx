@@ -146,7 +146,7 @@ fn way(o: &Options, id: i64, refs: Vec<i64>, t: &[(&str, &str)]) -> Option<Pass1
             Some(e) => e.1 = kind.to_string(),
             None => tags.push(("railway".into(), kind.into())),
         }
-        // marked (lines.ts): such a track closes a gap in its own line only — except with
+        // marked (vzg::lines): such a track closes a gap in its own line only — except with
         // osmLineMembers (Slovenia: renewed tracks of lines in service, used like any track)
         if !o.line_members {
             tags.push(("construction".into(), "yes".into()));

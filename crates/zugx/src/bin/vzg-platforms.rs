@@ -18,11 +18,6 @@ use zugx::json::js_object;
 use zugx::toml_out::{Value, obj, write_toml};
 use zugx::{country, js_round, lap, pbf};
 
-/// JavaScript's `String.prototype.trim` (Unicode white space and the BOM)
-fn js_trim(s: &str) -> &str {
-    s.trim_matches(|c: char| c.is_whitespace() || c == '\u{feff}')
-}
-
 /// the point halfway along a polyline, and its length in metres
 fn midpoint(pts: &[Coord]) -> (Coord, f64) {
     let seg: Vec<f64> = pts.windows(2).map(|w| dist_km(w[0], w[1])).collect();
@@ -62,7 +57,7 @@ fn main() {
                 if let Element::Way(w) = e {
                     let t = js_object(w.tags());
                     let get = |k: &str| t.iter().find(|(tk, _)| *tk == k).map(|(_, v)| *v);
-                    let r = get("ref").map(js_trim).unwrap_or("");
+                    let r = get("ref").map(zugx::js::trim).unwrap_or("");
                     if get("railway") == Some("platform_edge") && !r.is_empty() {
                         found.push((r.to_string(), w.refs().collect()));
                     }

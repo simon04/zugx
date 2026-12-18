@@ -10,7 +10,7 @@ shared under the ODbL; works produced from them (e.g. rendered VzG-Grafiken) nee
 above.
 
 Built by `crates/zugx/src/bin/vzg-extract.rs` (OSM PBF → `.cache/osm-rail.json`) and
-`packages/vzg/scripts/build.ts` (→ one file per ÖBB line number, e.g. `101-01.toml`).
+`crates/zugx/src/bin/vzg-build.rs` (→ one file per ÖBB line number, e.g. `101-01.toml`).
 
 ## Elevation profiles (`elevation/*.toml`)
 

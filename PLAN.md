@@ -731,7 +731,7 @@ Goal: a new view "VzG-Grafik" modelled on ÖBB's VzG pages (Strecke 10101 / REGE
 **Pipeline (`packages/vzg`, pure Node, no osmium/GDAL)**
 
 1. `scripts/extract.ts` (24 s): reads the PBF with an own minimal reader (`src/pbf.ts`, mapbox `pbf` + zlib) → `.cache/osm-rail.json` (35 MB, not committed): all `railway=rail` ways except yard/siding/spur and industrial/military/test usage (31,455), the route=tracks relations, coordinates (216,000), railway nodes, stations.
-2. `scripts/build.ts` (6 s): `src/lines.ts` → `data/<ref>.toml` per line + `data/index.toml` (2 MB TOML; ODbL, `data/LICENSE.md`).
+2. `scripts/build.ts` (6 s; since ported to Rust, `crates/zugx/src/bin/vzg-build.rs`): `src/lines.ts` → `data/<ref>.toml` per line + `data/index.toml` (2 MB TOML; ODbL, `data/LICENSE.md`).
    - one global track graph; per line and direction the cheapest path between the line's km extremes (Dijkstra): own direction's section tracks ×0.5, other direction ×4, connectors without ref ×2, other lines ×6 → one continuous Regelgleis through the stations (single track: "1").
    - km extremes: the largest connected component, then the largest run of positions without jumps (> 20 km, or much farther apart than their km difference).
    - chainage: OSM positions on the path → longest monotonic, plausible subsequence (outliers of other lines dropped) → linear interpolation, slope 1 beyond.

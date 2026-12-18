@@ -2,9 +2,11 @@
 
 pub mod country;
 pub mod geo;
+pub mod js;
 pub mod json;
 pub mod pbf;
 pub mod toml_out;
+pub mod vzg;
 
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
