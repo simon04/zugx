@@ -420,9 +420,34 @@ export function shapeDistanceKm(
   return best;
 }
 
+/** chunks of a shape's segments with their bounding box (lat/lon), for skipping far parts */
+const CHUNK = 32;
+const chunkBoxes = new WeakMap<Shape, Float32Array>();
+function boxesOf(shape: Shape): Float32Array {
+  let b = chunkBoxes.get(shape);
+  if (b) return b;
+  const n = shape.lat.length;
+  const chunks = Math.max(0, Math.ceil((n - 1) / CHUNK));
+  b = new Float32Array(chunks * 4);
+  for (let c = 0; c < chunks; c++) {
+    let [s, no, w, e] = [Infinity, -Infinity, Infinity, -Infinity];
+    // the chunk's segments: points c·CHUNK … (c + 1)·CHUNK
+    for (let i = c * CHUNK; i <= Math.min(n - 1, (c + 1) * CHUNK); i++) {
+      s = Math.min(s, shape.lat[i]!);
+      no = Math.max(no, shape.lat[i]!);
+      w = Math.min(w, shape.lon[i]!);
+      e = Math.max(e, shape.lon[i]!);
+    }
+    b.set([s, no, w, e], c * 4);
+  }
+  chunkBoxes.set(shape, b);
+  return b;
+}
+
 /**
  * Closest point of a shape to a station: distance (km) and position along the shape
- * (shape_dist_traveled, metres; NaN if the shape has no distances).
+ * (shape_dist_traveled, metres; NaN if the shape has no distances). Only segments within `near`
+ * km (per axis) count: farther, the result is { km: Infinity, alongM: NaN }.
  */
 export function shapeProjection(
   shape: Shape,
@@ -433,23 +458,36 @@ export function shapeProjection(
 ): { km: number; alongM: number } {
   const kx = 111.32 * Math.cos((lat * Math.PI) / 180);
   const ky = 110.57;
+  const boxes = boxesOf(shape);
+  const [dLat, dLon] = [near / ky, near / kx];
   let best = Infinity;
   let along = NaN;
-  for (let i = 0; i + 1 < shape.lat.length; i++) {
-    const ay = (shape.lat[i]! - lat) * ky;
-    const by = (shape.lat[i + 1]! - lat) * ky;
-    if ((ay > near && by > near) || (ay < -near && by < -near)) continue;
-    const ax = (shape.lon[i]! - lon) * kx;
-    const bx = (shape.lon[i + 1]! - lon) * kx;
-    if ((ax > near && bx > near) || (ax < -near && bx < -near)) continue;
-    const dx = bx - ax;
-    const dy = by - ay;
-    const len2 = dx * dx + dy * dy;
-    const t = len2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2)) : 0;
-    const d = Math.hypot(ax + t * dx, ay + t * dy);
-    if (d < best) {
-      best = d;
-      along = shape.dist[i]! + t * (shape.dist[i + 1]! - shape.dist[i]!);
+  for (let c = 0; c * 4 < boxes.length; c++) {
+    // a chunk entirely farther than `near` on one side: none of its segments counts
+    if (
+      boxes[c * 4]! - lat > dLat ||
+      lat - boxes[c * 4 + 1]! > dLat ||
+      boxes[c * 4 + 2]! - lon > dLon ||
+      lon - boxes[c * 4 + 3]! > dLon
+    )
+      continue;
+    const end = Math.min(shape.lat.length - 1, (c + 1) * CHUNK);
+    for (let i = c * CHUNK; i < end; i++) {
+      const ay = (shape.lat[i]! - lat) * ky;
+      const by = (shape.lat[i + 1]! - lat) * ky;
+      if ((ay > near && by > near) || (ay < -near && by < -near)) continue;
+      const ax = (shape.lon[i]! - lon) * kx;
+      const bx = (shape.lon[i + 1]! - lon) * kx;
+      if ((ax > near && bx > near) || (ax < -near && bx < -near)) continue;
+      const dx = bx - ax;
+      const dy = by - ay;
+      const len2 = dx * dx + dy * dy;
+      const t = len2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2)) : 0;
+      const d = Math.hypot(ax + t * dx, ay + t * dy);
+      if (d < best) {
+        best = d;
+        along = shape.dist[i]! + t * (shape.dist[i + 1]! - shape.dist[i]!);
+      }
     }
   }
   return { km: best, alongM: along };

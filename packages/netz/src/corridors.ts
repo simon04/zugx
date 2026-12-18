@@ -1336,6 +1336,16 @@ export function shapeOnLine(
   };
 }
 
+/** a station's projection onto a shape, kept per shape across the sheets (stations repeat) */
+const projections = new WeakMap<Shape, Map<string, { km: number; alongM: number }>>();
+function projectionOf(shape: Shape, id: string, lat: number, lon: number) {
+  let m = projections.get(shape);
+  if (!m) projections.set(shape, (m = new Map()));
+  let p = m.get(id);
+  if (!p) m.set(id, (p = shapeProjection(shape, lat, lon)));
+  return p;
+}
+
 /**
  * Adds passing points: sheet stations the train passes without stopping (its shape runs within
  * `maxKm` of them) between two of its stops, with times interpolated by track distance. Without
@@ -1393,7 +1403,7 @@ export function passingPoints(
     }
     if (s <= box.n && n >= box.s && w <= box.e && e >= box.w)
       for (const c of coords) {
-        const p = shapeProjection(shape, c.lat, c.lon);
+        const p = projectionOf(shape, c.id, c.lat, c.lon);
         if (p.km <= maxKm && Number.isFinite(p.alongM)) r.push({ id: c.id, alongM: p.alongM });
       }
     perShape.set(id, r);
