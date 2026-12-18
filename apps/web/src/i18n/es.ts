@@ -277,7 +277,7 @@ export default {
   },
   plan: {
     title: "Planificación",
-    subtitle: "un primer intento: una línea, perfil de velocidad, trenes de prueba",
+    subtitle: "un primer intento: ruta o línea, perfil de velocidad, trenes de prueba",
     link: "Planificar",
     linkTip: "Probar trenes en esta línea con un perfil de velocidad propio",
     export: "Exportar",
@@ -373,6 +373,27 @@ export default {
     stopsAll: "todas",
     stopsNone: "ninguna",
     stopsEmpty: "Ninguna estación intermedia.",
+    modeLabel: "Ruta o línea",
+    modes: {
+      route: "Ruta",
+      line: "Línea",
+    },
+    modeTip: {
+      route:
+        "Elija origen, puntos intermedios y destino; las líneas entre ellos se buscan y se unen automáticamente",
+      line: "Una línea VzG y una vía",
+    },
+    routeFrom: "Origen",
+    routeVia: "Vía",
+    routeTo: "Destino",
+    addVia: "Vía",
+    routeNeed: "Elija origen y destino.",
+    routeLoading: "Buscando la ruta …",
+    routeNone: "No se encontró ninguna ruta por las líneas.",
+    routePartial:
+      "Encontrada solo en parte: no todas las estaciones están en las líneas (extranjero, sin datos).",
+    routeNote:
+      "Ruta: km = distancia desde el origen. Velocidades, señales y pendientes en sentido origen → destino; los trenes en sentido contrario usan las mismas velocidades y señales.",
   },
   stats: {
     title: "Estadísticas",

@@ -35,8 +35,12 @@ export interface PlanTrain {
 }
 
 export interface PlanProject {
+  /** one VzG line and track, or a route over several lines (start, via points, end) */
+  mode: "line" | "route";
   line: string;
   track: string;
+  /** route mode: the stations (null: not picked yet) */
+  route: ({ id: string; name: string } | null)[];
   source: SpeedSource;
   curve: CurveParams & { top: number | null };
   /** manual speed sections [km from, km to, km/h], both directions, over the source */
@@ -66,8 +70,10 @@ export const COLORS = ["#c8102e", "#2563eb", "#059669", "#d97706", "#7c3aed", "#
 
 export function newProject(line = "", track = "1"): PlanProject {
   return {
+    mode: "line",
     line,
     track,
+    route: [null, null],
     source: "osm",
     curve: { ...CURVE_DEFAULTS, top: null },
     overrides: [],

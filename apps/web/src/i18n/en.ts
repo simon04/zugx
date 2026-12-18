@@ -273,7 +273,7 @@ export default {
   },
   plan: {
     title: "Planning",
-    subtitle: "a first try: one line, speed profile, test trains",
+    subtitle: "a first try: route or line, speed profile, test trains",
     link: "Plan",
     linkTip: "Try out test trains on this line with your own speed profile",
     export: "Export",
@@ -369,6 +369,26 @@ export default {
     stopsAll: "all",
     stopsNone: "none",
     stopsEmpty: "No stations in between.",
+    modeLabel: "Route or line",
+    modes: {
+      route: "Route",
+      line: "Line",
+    },
+    modeTip: {
+      route:
+        "Pick start, via points and end; the lines between them are found and joined automatically",
+      line: "One VzG line and track",
+    },
+    routeFrom: "Start",
+    routeVia: "Via",
+    routeTo: "End",
+    addVia: "Via",
+    routeNeed: "Pick start and end.",
+    routeLoading: "Finding the route …",
+    routeNone: "No route over the lines found.",
+    routePartial: "Only partly found: not every station lies on the lines (abroad, no data).",
+    routeNote:
+      "Route: km = distance from the start. Speeds, signals and gradients in the direction start → end; trains the other way use the same speeds and signals.",
   },
   stats: {
     title: "Statistics",

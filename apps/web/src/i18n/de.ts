@@ -277,7 +277,7 @@ export default {
   },
   plan: {
     title: "Planung",
-    subtitle: "ein erster Versuch: eine Strecke, Geschwindigkeitsprofil, Testzüge",
+    subtitle: "ein erster Versuch: Route oder Strecke, Geschwindigkeitsprofil, Testzüge",
     link: "Planen",
     linkTip: "Testzüge auf dieser Strecke mit eigenem Geschwindigkeitsprofil fahren lassen",
     export: "Exportieren",
@@ -375,6 +375,27 @@ export default {
     stopsAll: "alle",
     stopsNone: "keine",
     stopsEmpty: "Keine Bahnhöfe dazwischen.",
+    modeLabel: "Route oder Strecke",
+    modes: {
+      route: "Route",
+      line: "Strecke",
+    },
+    modeTip: {
+      route:
+        "Start, Via-Punkte und Ziel wählen; die Strecken dazwischen werden automatisch gesucht und aneinandergehängt",
+      line: "Eine VzG-Strecke und ein Gleis",
+    },
+    routeFrom: "Start",
+    routeVia: "Via",
+    routeTo: "Ziel",
+    addVia: "Via",
+    routeNeed: "Start und Ziel wählen.",
+    routeLoading: "Route wird gesucht …",
+    routeNone: "Keine Route über die Strecken gefunden.",
+    routePartial:
+      "Nur teilweise gefunden: nicht alle Bahnhöfe liegen auf den Strecken (Ausland, keine Daten).",
+    routeNote:
+      "Route: km = Entfernung ab Start. Geschwindigkeiten, Signale und Neigungen in Richtung Start → Ziel; Gegenzüge nutzen dieselben Geschwindigkeiten und Signale.",
   },
   stats: {
     title: "Statistik",

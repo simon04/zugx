@@ -274,7 +274,7 @@ export default {
   },
   plan: {
     title: "Načrtovanje",
-    subtitle: "prvi poskus: ena proga, profil hitrosti, testni vlaki",
+    subtitle: "prvi poskus: pot ali proga, profil hitrosti, testni vlaki",
     link: "Načrtuj",
     linkTip: "Preizkusi testne vlake na tej progi z lastnim profilom hitrosti",
     export: "Izvozi",
@@ -371,6 +371,26 @@ export default {
     stopsAll: "vsi",
     stopsNone: "brez",
     stopsEmpty: "Vmes ni postaj.",
+    modeLabel: "Pot ali proga",
+    modes: {
+      route: "Pot",
+      line: "Proga",
+    },
+    modeTip: {
+      route:
+        "Izberite začetek, vmesne točke in cilj; proge med njimi se poiščejo in povežejo samodejno",
+      line: "Ena proga VzG in en tir",
+    },
+    routeFrom: "Začetek",
+    routeVia: "Prek",
+    routeTo: "Cilj",
+    addVia: "Prek",
+    routeNeed: "Izberite začetek in cilj.",
+    routeLoading: "Iskanje poti …",
+    routeNone: "Poti po progah ni bilo mogoče najti.",
+    routePartial: "Najdeno le delno: niso vse postaje na progah (tujina, ni podatkov).",
+    routeNote:
+      "Pot: km = razdalja od začetka. Hitrosti, signali in nakloni v smeri začetek → cilj; vlaki v nasprotni smeri uporabljajo iste hitrosti in signale.",
   },
   stats: {
     title: "Statistika",

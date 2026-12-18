@@ -5,6 +5,13 @@
 // time–distance diagram. Everything is kept in this browser (localStorage), export/import as
 // JSON. Calculation: lib/plan.ts.
 import type { VzgElevation, VzgIndex, VzgLine } from "@zugx/vzg";
+import type { Routing } from "@zugx/vzg/routing";
+import StationInput from "../components/StationInput.vue";
+import { routeStops } from "../lib/buchfahrplan-route.ts";
+import { buildSheet } from "../lib/buchfahrplan-sheet.ts";
+import { routeTrack, type RouteTrack } from "../lib/plan-route.ts";
+import { loadStations, stationById } from "../lib/stations.ts";
+import type { SavedStation } from "../lib/store.ts";
 import { VEHICLE_TYPES, VEHICLES } from "@zugx/vzg/dynamics";
 import { useLocalStorage } from "@vueuse/core";
 import { computed, ref, shallowRef, watch } from "vue";
@@ -81,9 +88,94 @@ watch(
   },
   { immediate: true },
 );
-const track = computed(
+const lineTrack = computed(
   () => line.value?.tracks.find((x) => x.track === p.value.track) ?? line.value?.tracks[0],
 );
+
+/** the stations changed (new line or route): the trains run between the new ends */
+const pendingEnds = ref(false);
+
+// ---- route mode: start, via points, end routed over the lines → one virtual track
+const route = shallowRef<RouteTrack>();
+/** need: fewer than two stations; partial: some stations aren't on the lines (abroad, no data) */
+const routeState = ref<"need" | "loading" | "ok" | "partial" | "none">("need");
+let routing: Promise<Routing | undefined> | undefined;
+const routeKey = computed(() =>
+  p.value.mode === "route" ? p.value.route.map((s) => s?.id ?? "").join() : "",
+);
+watch(
+  routeKey,
+  async (key, old) => {
+    if (!key) return;
+    const stops = p.value.route.filter((s): s is SavedStation => !!s);
+    if (stops.length < 2) {
+      route.value = undefined;
+      routeState.value = "need";
+      return;
+    }
+    routeState.value = "loading";
+    await loadStations();
+    routing ??= vzgFile<Routing>("routing", "at");
+    const r = await routing;
+    const refs = stops.map((s) => {
+      const st = stationById(s.id);
+      return { id: s.id, ...(st ? { lat: st.lat, lon: st.lon } : {}) };
+    });
+    const chains = r ? routeStops(r.lines, refs) : [];
+    // the longest connected part
+    const chain = chains.toSorted((a, b) => b.stops.length - a.stops.length)[0];
+    if (!chain) {
+      if (routeKey.value === key) {
+        route.value = undefined;
+        routeState.value = "none";
+      }
+      return;
+    }
+    const ids = [...new Set(chain.legs.map((l) => l.line))];
+    const [ls, es] = await Promise.all([
+      Promise.all(ids.map((id) => vzgLine<VzgLine>(id))),
+      Promise.all(ids.map((id) => vzgElevation<VzgElevation>(id))),
+    ]);
+    if (routeKey.value !== key) return; // changed meanwhile
+    const lines = new Map(ids.flatMap((id, i) => (ls[i] ? [[id, ls[i]!] as const] : [])));
+    const elevations = new Map(ids.flatMap((id, i) => (es[i] ? [[id, es[i]!] as const] : [])));
+    const sheet = buildSheet(
+      [chain],
+      lines,
+      stops.map((s) => s.name),
+      elevations,
+    );
+    // a new route (not the page load): the trains run between its ends, old overrides go
+    if (old !== undefined) {
+      pendingEnds.value = true;
+      update({ overrides: [] });
+    }
+    route.value = routeTrack(sheet);
+    routeState.value = chain.stops.length < stops.length ? "partial" : "ok";
+  },
+  { immediate: true },
+);
+/** km with one decimal, no "-0.0" */
+const km1 = (k: number) => (Math.abs(k) < 0.05 ? 0 : k).toFixed(1);
+const routeSlots = computed(() => (p.value.route.length >= 2 ? p.value.route : [null, null]));
+function setRouteStop(i: number, s: SavedStation | undefined) {
+  const r = [...routeSlots.value];
+  r[i] = s ? { id: s.id, name: s.name } : null;
+  update({ route: r });
+}
+function addVia() {
+  const r = [...routeSlots.value];
+  r.splice(r.length - 1, 0, null);
+  update({ route: r });
+}
+const removeVia = (i: number) => update({ route: routeSlots.value.filter((_, j) => j !== i) });
+function setMode(mode: "line" | "route") {
+  if (mode === p.value.mode) return;
+  update({ mode, overrides: [] });
+  pendingEnds.value = true;
+}
+
+const track = computed(() => (p.value.mode === "route" ? route.value : lineTrack.value));
 const stations = computed(() => (track.value ? stationsOf(track.value) : []));
 
 function setLine(id: string) {
@@ -92,12 +184,16 @@ function setLine(id: string) {
   update({ line: id, track: entry?.tracks[0] ?? "1", overrides: [] });
   pendingEnds.value = true;
 }
-const pendingEnds = ref(false);
 watch(stations, (st) => {
   if (!pendingEnds.value || !st.length) return;
   pendingEnds.value = false;
   update({
-    trains: p.value.trains.map((tr) => ({ ...tr, from: st[0]!.km, to: st.at(-1)!.km })),
+    trains: p.value.trains.map((tr) => ({
+      ...tr,
+      from: st[0]!.km,
+      to: st.at(-1)!.km,
+      stops: undefined,
+    })),
   });
 });
 
@@ -106,7 +202,9 @@ const speeds = computed(() =>
   track.value ? planSpeeds(track.value, p.value.source, p.value.curve, p.value.overrides) : [],
 );
 const grades = computed(() =>
-  gradeSections(elevation.value?.tracks.find((e) => e.track === track.value?.track)),
+  p.value.mode === "route"
+    ? (route.value?.grades ?? [])
+    : gradeSections(elevation.value?.tracks.find((e) => e.track === track.value?.track)),
 );
 const top = computed(() => (track.value ? trackTop(track.value) : 0));
 function setCurve(k: "top" | "cant" | "deficiency" | "acc" | "smooth", v: string) {
@@ -224,7 +322,13 @@ const runs = computed(() =>
 // ---- blocks: generated evenly between the stations (or the OSM main signals), blocking times
 const SPACINGS = [3000, 2000, 1500, 1000, 700, 400];
 const showBoxes = ref(true);
-const single = computed(() => p.value.singleTrack ?? (line.value?.tracks.length ?? 1) < 2);
+const single = computed(
+  () =>
+    p.value.singleTrack ??
+    (p.value.mode === "route"
+      ? (route.value?.single ?? false)
+      : (line.value?.tracks.length ?? 1) < 2),
+);
 const signalsOf = (dir: 1 | -1) =>
   (track.value?.points ?? [])
     .filter((q) => q.kind === "signal" && q.signal === "main" && q.dir === dir)
@@ -418,6 +522,67 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
     <!-- line and speed profile -->
     <div class="card mb-2 p-2 text-xs">
       <div class="mb-2 flex flex-wrap items-center gap-2">
+        <span class="flex gap-1" role="group" :aria-label="$t('plan.modeLabel')">
+          <button
+            v-for="m in ['route', 'line'] as const"
+            :key="m"
+            class="btn py-0"
+            :class="p.mode === m && 'btn-on'"
+            v-tip="$t(`plan.modeTip.${m}`)"
+            @click="setMode(m)"
+          >
+            {{ $t(`plan.modes.${m}`) }}
+          </button>
+        </span>
+        <template v-if="p.mode === 'route'">
+          <template v-for="(s, i) in routeSlots" :key="`${i}-${routeSlots.length}`">
+            <span v-if="i" class="muted" aria-hidden="true">→</span>
+            <span class="flex w-52 items-center gap-1">
+              <StationInput
+                :model-value="s ?? undefined"
+                :placeholder="
+                  i === 0
+                    ? $t('plan.routeFrom')
+                    : i === routeSlots.length - 1
+                      ? $t('plan.routeTo')
+                      : $t('plan.routeVia')
+                "
+                @update:model-value="setRouteStop(i, $event)"
+              />
+              <button
+                v-if="i > 0 && i < routeSlots.length - 1"
+                class="btn py-0"
+                :aria-label="$t('plan.remove')"
+                @click="removeVia(i)"
+              >
+                ✕
+              </button>
+            </span>
+          </template>
+          <button class="btn py-0" @click="addVia">+ {{ $t("plan.addVia") }}</button>
+        </template>
+      </div>
+      <div v-if="p.mode === 'route'" class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span v-if="routeState === 'need'" class="muted">{{ $t("plan.routeNeed") }}</span>
+        <span v-else-if="routeState === 'loading'" class="muted">{{
+          $t("plan.routeLoading")
+        }}</span>
+        <span v-else-if="routeState === 'none'" class="conflict">{{ $t("plan.routeNone") }}</span>
+        <template v-else-if="route">
+          <span v-if="routeState === 'partial'" class="conflict">{{
+            $t("plan.routePartial")
+          }}</span>
+          <strong>{{ route.kmTo.toFixed(1) }} km</strong>
+          <span v-for="l in route.legs" :key="`${l.line}-${l.s0}`">
+            <RouterLink :to="`/vzg/${l.line}?kurve=1`">{{ l.ref ?? l.line }}</RouterLink>
+            <span class="muted">
+              {{ l.name ? ` ${l.name}` : "" }} · km {{ km1(l.from) }}–{{ km1(l.to) }}</span
+            >
+          </span>
+          <span class="muted">{{ $t("plan.routeNote") }}</span>
+        </template>
+      </div>
+      <div v-else class="mb-2 flex flex-wrap items-center gap-2">
         <strong>{{ $t("plan.line") }}</strong>
         <select
           class="input py-0"
