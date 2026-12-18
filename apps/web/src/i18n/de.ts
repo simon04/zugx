@@ -322,7 +322,6 @@ export default {
     from: "Von",
     to: "Nach",
     dep: "Ab",
-    allStops: "alle Halte",
     dwell: "Halt ′",
     supplement: "Zuschl. %",
     runTime: "Zeit",
@@ -370,6 +369,12 @@ export default {
       freight: "Güterzug",
       category: "Typisch je Gattung",
     },
+    stops: "Halte",
+    stopsTip:
+      "Halte zwischen Start und Ziel: anklicken, um einzelne Bahnhöfe und Haltestellen an- oder abzuwählen",
+    stopsAll: "alle",
+    stopsNone: "keine",
+    stopsEmpty: "Keine Bahnhöfe dazwischen.",
   },
   stats: {
     title: "Statistik",

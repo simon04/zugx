@@ -318,7 +318,6 @@ export default {
     from: "Od",
     to: "Do",
     dep: "Odh.",
-    allStops: "vsi postanki",
     dwell: "Postanek ′",
     supplement: "Dod. %",
     runTime: "Čas",
@@ -366,6 +365,12 @@ export default {
       freight: "Tovorni vlak",
       category: "Tipično po kategoriji",
     },
+    stops: "Postanki",
+    stopsTip:
+      "Postanki med začetkom in koncem: kliknite za izbiro posameznih postaj in postajališč",
+    stopsAll: "vsi",
+    stopsNone: "brez",
+    stopsEmpty: "Vmes ni postaj.",
   },
   stats: {
     title: "Statistika",

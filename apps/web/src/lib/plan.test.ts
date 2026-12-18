@@ -87,6 +87,12 @@ describe("planning profile", () => {
     // backwards: same stops reversed
     const back = runTrain({ ...train, from: 10, to: 0 }, track.speeds, [], stations)!;
     expect(back.stops.map((s) => s.name)).toEqual(["C", "B", "A"]);
+    // picked stops override "every stop"
+    const four = [...stations.slice(0, 2), { km: 7, name: "B2" }, stations[2]!];
+    const picked = runTrain({ ...train, stops: [7] }, track.speeds, [], four)!;
+    expect(picked.stops.map((s) => s.name)).toEqual(["A", "B2", "C"]);
+    const none = runTrain({ ...train, stops: [] }, track.speeds, [], four)!;
+    expect(none.stops.map((s) => s.name)).toEqual(["A", "C"]);
   });
 
   it("speed-cap scenarios: a higher cap is faster and costs more energy", () => {

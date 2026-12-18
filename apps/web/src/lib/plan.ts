@@ -23,6 +23,8 @@ export interface PlanTrain {
   dep: number;
   /** stop at every station and halt in between, else only at the ends */
   allStops: boolean;
+  /** km of the stations where it stops between its ends (set: overrides allStops) */
+  stops?: number[];
   /** train length, m (older projects: by preset) */
   length?: number;
   /** minutes at intermediate stops */
@@ -185,6 +187,10 @@ export function stationsOf(t: Pick<VzgTrack, "points">): PlanStation[] {
  * A test train over the planning profile: the fastest run between its stops (vehicle, permitted
  * speeds, gradients), each stop-to-stop section stretched by the supplement, dwell at the stops.
  */
+/** does the train stop at the station at `km` (between its ends)? */
+export const stopsAt = (train: Pick<PlanTrain, "allStops" | "stops">, km: number) =>
+  train.stops ? train.stops.some((k) => Math.abs(k - km) < 0.01) : train.allStops;
+
 export function runTrain(
   train: PlanTrain,
   speeds: SpeedSection[],
@@ -197,7 +203,7 @@ export function runTrain(
   if (Math.abs(to - from) < 0.05) return undefined;
   const dir = to > from ? 1 : -1;
   const between = (k: number) => (k - from) * dir > 0.05 && (to - k) * dir > 0.05;
-  const mids = train.allStops ? stations.filter((s) => between(s.km)) : [];
+  const mids = stations.filter((s) => between(s.km) && stopsAt(train, s.km));
   if (dir < 0) mids.reverse();
   const nameAt = (km: number) =>
     stations.reduce(

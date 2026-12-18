@@ -320,7 +320,6 @@ export default {
     from: "Da",
     to: "A",
     dep: "Part.",
-    allStops: "tutte le fermate",
     dwell: "Sosta ′",
     supplement: "Suppl. %",
     runTime: "Tempo",
@@ -369,6 +368,12 @@ export default {
       freight: "Merci",
       category: "Tipico per categoria",
     },
+    stops: "Fermate",
+    stopsTip:
+      "Fermate tra partenza e arrivo: cliccare per scegliere stazioni e fermate una per una",
+    stopsAll: "tutte",
+    stopsNone: "nessuna",
+    stopsEmpty: "Nessuna stazione intermedia.",
   },
   stats: {
     title: "Statistiche",

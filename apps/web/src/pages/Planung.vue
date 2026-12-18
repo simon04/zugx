@@ -31,6 +31,7 @@ import {
   runTrain,
   scenarios,
   stationsOf,
+  stopsAt,
   trackTop,
   type PlanBox,
   type PlanProject,
@@ -171,6 +172,25 @@ function setDep(tr: PlanTrain, v: string) {
   const [h, m] = v.split(":").map(Number);
   if (h !== undefined && m !== undefined && !Number.isNaN(h + m))
     setTrain(tr.id, { dep: h * 60 + m });
+}
+// ---- stops: per station between the train's ends (checkboxes)
+const stopsOpen = ref<string | null>(null);
+/** the stations strictly between the train's ends, in its direction of travel */
+function midsOf(tr: PlanTrain) {
+  const dir = tr.to > tr.from ? 1 : -1;
+  const out = stations.value.filter(
+    (s) => (s.km - tr.from) * dir > 0.05 && (tr.to - s.km) * dir > 0.05,
+  );
+  return dir > 0 ? out : out.reverse();
+}
+function setStops(tr: PlanTrain, all: boolean) {
+  setTrain(tr.id, { allStops: all, stops: undefined });
+}
+function toggleStop(tr: PlanTrain, km: number, on: boolean) {
+  const now = midsOf(tr)
+    .filter((s) => stopsAt(tr, s.km))
+    .map((s) => s.km);
+  setTrain(tr.id, { stops: on ? [...now, km] : now.filter((k) => Math.abs(k - km) >= 0.01) });
 }
 const removeTrain = (id: string) => update({ trains: p.value.trains.filter((x) => x.id !== id) });
 function copyTrain(tr: PlanTrain) {
@@ -611,7 +631,7 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
               <th>{{ $t("plan.from") }}</th>
               <th>{{ $t("plan.to") }}</th>
               <th>{{ $t("plan.dep") }}</th>
-              <th>{{ $t("plan.allStops") }}</th>
+              <th>{{ $t("plan.stops") }}</th>
               <th>{{ $t("plan.dwell") }}</th>
               <th>{{ $t("plan.supplement") }}</th>
               <th>{{ $t("plan.runTime") }}</th>
@@ -620,184 +640,220 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
             </tr>
           </thead>
           <tbody>
-            <tr v-for="tr in p.trains" :key="tr.id">
-              <td>
-                <input
-                  type="color"
-                  class="h-5 w-6 p-0"
-                  :value="tr.color"
-                  @change="setTrain(tr.id, { color: ($event.target as HTMLInputElement).value })"
-                />
-              </td>
-              <td>
-                <input
-                  class="input w-24 py-0"
-                  :value="tr.name"
-                  @change="setTrain(tr.id, { name: ($event.target as HTMLInputElement).value })"
-                />
-              </td>
-              <td>
-                <select
-                  class="input py-0"
-                  :value="tr.preset"
-                  @change="setPreset(tr, ($event.target as HTMLSelectElement).value)"
-                >
-                  <optgroup v-for="g in GROUPS" :key="g" :label="$t(`plan.vehicleGroups.${g}`)">
-                    <option v-for="[id, ty] in typesOf(g)" :key="id" :value="id">
-                      {{ ty.name }}
-                    </option>
-                  </optgroup>
-                  <optgroup :label="$t('plan.vehicleGroups.category')">
-                    <option v-for="c in CATEGORIES" :key="c" :value="c">{{ c }}</option>
-                  </optgroup>
-                </select>
-              </td>
-              <td>
-                <input
-                  type="number"
-                  class="input w-16 py-0"
-                  step="10"
-                  :value="tr.veh.vmax"
-                  @change="setVeh(tr, 'vmax', ($event.target as HTMLInputElement).value)"
-                />
-              </td>
-              <td>
-                <input
-                  type="number"
-                  class="input w-16 py-0"
-                  step="0.05"
-                  :value="tr.veh.a0"
-                  @change="setVeh(tr, 'a0', ($event.target as HTMLInputElement).value)"
-                />
-              </td>
-              <td>
-                <input
-                  type="number"
-                  class="input w-16 py-0"
-                  step="1"
-                  :value="tr.veh.power"
-                  @change="setVeh(tr, 'power', ($event.target as HTMLInputElement).value)"
-                />
-              </td>
-              <td>
-                <input
-                  type="number"
-                  class="input w-16 py-0"
-                  step="0.05"
-                  :value="tr.veh.brake"
-                  @change="setVeh(tr, 'brake', ($event.target as HTMLInputElement).value)"
-                />
-              </td>
-              <td>
-                <input
-                  type="number"
-                  class="input w-16 py-0"
-                  step="10"
-                  :value="massOf(tr)"
-                  @change="setVeh(tr, 'mass', ($event.target as HTMLInputElement).value)"
-                />
-              </td>
-              <td>
-                <input
-                  type="number"
-                  class="input w-16 py-0"
-                  step="10"
-                  min="10"
-                  :value="lengthOf(tr)"
-                  @change="
-                    setTrain(tr.id, {
-                      length: Number(($event.target as HTMLInputElement).value) || undefined,
-                    })
-                  "
-                />
-              </td>
-              <td>
-                <select
-                  class="input py-0"
-                  :value="tr.from"
-                  @change="
-                    setTrain(tr.id, { from: Number(($event.target as HTMLSelectElement).value) })
-                  "
-                >
-                  <option v-for="s in stations" :key="s.km" :value="s.km">{{ s.name }}</option>
-                </select>
-              </td>
-              <td>
-                <select
-                  class="input py-0"
-                  :value="tr.to"
-                  @change="
-                    setTrain(tr.id, { to: Number(($event.target as HTMLSelectElement).value) })
-                  "
-                >
-                  <option v-for="s in stations" :key="s.km" :value="s.km">{{ s.name }}</option>
-                </select>
-              </td>
-              <td>
-                <input
-                  type="time"
-                  class="input py-0"
-                  :value="clock(tr.dep)"
-                  @change="setDep(tr, ($event.target as HTMLInputElement).value)"
-                />
-              </td>
-              <td class="text-center">
-                <input
-                  type="checkbox"
-                  :checked="tr.allStops"
-                  @change="
-                    setTrain(tr.id, { allStops: ($event.target as HTMLInputElement).checked })
-                  "
-                />
-              </td>
-              <td>
-                <input
-                  type="number"
-                  class="input w-14 py-0"
-                  min="0"
-                  step="0.5"
-                  :value="tr.dwell"
-                  @change="setNum(tr, 'dwell', ($event.target as HTMLInputElement).value)"
-                />
-              </td>
-              <td>
-                <input
-                  type="number"
-                  class="input w-14 py-0"
-                  min="0"
-                  step="1"
-                  :value="tr.supplement"
-                  @change="setNum(tr, 'supplement', ($event.target as HTMLInputElement).value)"
-                />
-              </td>
-              <td class="mono whitespace-nowrap text-right">
-                <span v-if="conflictIds.has(tr.id)" class="conflict" v-tip="$t('plan.conflictTip')"
-                  >⚠</span
-                >
-                {{
-                  runs.find((r) => r.train.id === tr.id)
-                    ? `${Math.round(runs.find((r) => r.train.id === tr.id)!.total)}′`
-                    : "–"
-                }}
-              </td>
-              <td class="mono text-right">
-                {{
-                  runs.find((r) => r.train.id === tr.id)
-                    ? fmtKwh(runs.find((r) => r.train.id === tr.id)!.energy)
-                    : "–"
-                }}
-              </td>
-              <td class="whitespace-nowrap">
-                <button class="btn py-0" v-tip="$t('plan.copy')" @click="copyTrain(tr)">⧉</button>
-                <button
-                  class="btn py-0"
-                  :aria-label="$t('plan.remove')"
-                  @click="removeTrain(tr.id)"
-                >
-                  ✕
-                </button>
-              </td>
-            </tr>
+            <template v-for="tr in p.trains" :key="tr.id">
+              <tr>
+                <td>
+                  <input
+                    type="color"
+                    class="h-5 w-6 p-0"
+                    :value="tr.color"
+                    @change="setTrain(tr.id, { color: ($event.target as HTMLInputElement).value })"
+                  />
+                </td>
+                <td>
+                  <input
+                    class="input w-24 py-0"
+                    :value="tr.name"
+                    @change="setTrain(tr.id, { name: ($event.target as HTMLInputElement).value })"
+                  />
+                </td>
+                <td>
+                  <select
+                    class="input py-0"
+                    :value="tr.preset"
+                    @change="setPreset(tr, ($event.target as HTMLSelectElement).value)"
+                  >
+                    <optgroup v-for="g in GROUPS" :key="g" :label="$t(`plan.vehicleGroups.${g}`)">
+                      <option v-for="[id, ty] in typesOf(g)" :key="id" :value="id">
+                        {{ ty.name }}
+                      </option>
+                    </optgroup>
+                    <optgroup :label="$t('plan.vehicleGroups.category')">
+                      <option v-for="c in CATEGORIES" :key="c" :value="c">{{ c }}</option>
+                    </optgroup>
+                  </select>
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    class="input w-16 py-0"
+                    step="10"
+                    :value="tr.veh.vmax"
+                    @change="setVeh(tr, 'vmax', ($event.target as HTMLInputElement).value)"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    class="input w-16 py-0"
+                    step="0.05"
+                    :value="tr.veh.a0"
+                    @change="setVeh(tr, 'a0', ($event.target as HTMLInputElement).value)"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    class="input w-16 py-0"
+                    step="1"
+                    :value="tr.veh.power"
+                    @change="setVeh(tr, 'power', ($event.target as HTMLInputElement).value)"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    class="input w-16 py-0"
+                    step="0.05"
+                    :value="tr.veh.brake"
+                    @change="setVeh(tr, 'brake', ($event.target as HTMLInputElement).value)"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    class="input w-16 py-0"
+                    step="10"
+                    :value="massOf(tr)"
+                    @change="setVeh(tr, 'mass', ($event.target as HTMLInputElement).value)"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    class="input w-16 py-0"
+                    step="10"
+                    min="10"
+                    :value="lengthOf(tr)"
+                    @change="
+                      setTrain(tr.id, {
+                        length: Number(($event.target as HTMLInputElement).value) || undefined,
+                      })
+                    "
+                  />
+                </td>
+                <td>
+                  <select
+                    class="input py-0"
+                    :value="tr.from"
+                    @change="
+                      setTrain(tr.id, { from: Number(($event.target as HTMLSelectElement).value) })
+                    "
+                  >
+                    <option v-for="s in stations" :key="s.km" :value="s.km">{{ s.name }}</option>
+                  </select>
+                </td>
+                <td>
+                  <select
+                    class="input py-0"
+                    :value="tr.to"
+                    @change="
+                      setTrain(tr.id, { to: Number(($event.target as HTMLSelectElement).value) })
+                    "
+                  >
+                    <option v-for="s in stations" :key="s.km" :value="s.km">{{ s.name }}</option>
+                  </select>
+                </td>
+                <td>
+                  <input
+                    type="time"
+                    class="input py-0"
+                    :value="clock(tr.dep)"
+                    @change="setDep(tr, ($event.target as HTMLInputElement).value)"
+                  />
+                </td>
+                <td class="text-center">
+                  <button
+                    class="btn py-0 whitespace-nowrap"
+                    :class="stopsOpen === tr.id && 'btn-on'"
+                    :aria-expanded="stopsOpen === tr.id"
+                    v-tip="$t('plan.stopsTip')"
+                    @click="stopsOpen = stopsOpen === tr.id ? null : tr.id"
+                  >
+                    {{ midsOf(tr).filter((s) => stopsAt(tr, s.km)).length }}/{{ midsOf(tr).length }}
+                  </button>
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    class="input w-14 py-0"
+                    min="0"
+                    step="0.5"
+                    :value="tr.dwell"
+                    @change="setNum(tr, 'dwell', ($event.target as HTMLInputElement).value)"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    class="input w-14 py-0"
+                    min="0"
+                    step="1"
+                    :value="tr.supplement"
+                    @change="setNum(tr, 'supplement', ($event.target as HTMLInputElement).value)"
+                  />
+                </td>
+                <td class="mono whitespace-nowrap text-right">
+                  <span
+                    v-if="conflictIds.has(tr.id)"
+                    class="conflict"
+                    v-tip="$t('plan.conflictTip')"
+                    >⚠</span
+                  >
+                  {{
+                    runs.find((r) => r.train.id === tr.id)
+                      ? `${Math.round(runs.find((r) => r.train.id === tr.id)!.total)}′`
+                      : "–"
+                  }}
+                </td>
+                <td class="mono text-right">
+                  {{
+                    runs.find((r) => r.train.id === tr.id)
+                      ? fmtKwh(runs.find((r) => r.train.id === tr.id)!.energy)
+                      : "–"
+                  }}
+                </td>
+                <td class="whitespace-nowrap">
+                  <button class="btn py-0" v-tip="$t('plan.copy')" @click="copyTrain(tr)">⧉</button>
+                  <button
+                    class="btn py-0"
+                    :aria-label="$t('plan.remove')"
+                    @click="removeTrain(tr.id)"
+                  >
+                    ✕
+                  </button>
+                </td>
+              </tr>
+              <tr v-if="stopsOpen === tr.id">
+                <td></td>
+                <td colspan="17">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span class="flex gap-1">
+                      <button class="btn py-0" @click="setStops(tr, true)">
+                        {{ $t("plan.stopsAll") }}
+                      </button>
+                      <button class="btn py-0" @click="setStops(tr, false)">
+                        {{ $t("plan.stopsNone") }}
+                      </button>
+                    </span>
+                    <span v-if="!midsOf(tr).length" class="muted">{{ $t("plan.stopsEmpty") }}</span>
+                    <label
+                      v-for="s in midsOf(tr)"
+                      :key="s.km"
+                      class="flex items-center gap-1 whitespace-nowrap"
+                      :class="!s.station && 'muted'"
+                    >
+                      <input
+                        type="checkbox"
+                        :checked="stopsAt(tr, s.km)"
+                        @change="toggleStop(tr, s.km, ($event.target as HTMLInputElement).checked)"
+                      />
+                      {{ s.name }}
+                    </label>
+                  </div>
+                </td>
+              </tr>
+            </template>
           </tbody>
         </table>
       </div>
