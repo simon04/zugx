@@ -3,7 +3,7 @@
  * track, derived from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0).
  */
 
-/** Intermediate OSM extract (`.cache/osm-rail.json`, scripts/extract.ts). */
+/** Intermediate OSM extract (`.cache/osm-rail.json`, crates/zugx/src/bin/vzg-extract.rs). */
 export interface RailExtract {
   source: string;
   /** when the extract was made */

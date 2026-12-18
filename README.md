@@ -27,12 +27,14 @@ packages/toml       prebuilt data as TOML: writer/reader (null ⇔ "") + Vite pl
 packages/netz       Netzgrafik / Bildfahrplan build (ÖBB GTFS, VzG speed limits) + committed data
 packages/vzg        VzG-Grafik build (OpenStreetMap PBF) + committed data (ODbL)
 e2e                 Playwright smoke tests (API mocked from fixtures)
+crates/zugx         native data build tools (Rust): vzg:extract (OSM PBF → .cache/osm-rail.json)
 deploy              Containerfile, Caddyfile, Quadlet unit, host Caddy snippet
 ```
 
 ## Development
 
 Tooling is [Vite+](https://viteplus.dev) (`vp`) with pnpm.
+The native data tools (`crates/`) need a Rust toolchain (`brew install rustup && rustup default stable`; the `vp run` tasks build them with `cargo run --release`). `cargo fmt`, `cargo clippy` and `cargo test` check them.
 
 ```sh
 pnpm install
@@ -45,7 +47,7 @@ vp run trains:build         # rebuild train index
 vp run stations:infra       # ÖBB-Infrastruktur NeTEx zip in .cache/ → station facilities, change times
 vp run trains:punctuality   # ÖBB-Infrastruktur zip in .cache/ → punctuality per train (see docs/data-flow.md)
 vp run netz:build           # rebuild Netzgrafik (Austria + per Bundesland) + corridors (+ VzG lines, passing times)
-vp run vzg:extract          # OSM PBF in .cache/ (Geofabrik Austria) → .cache/osm-rail.json
+vp run vzg:extract          # OSM PBF in .cache/ (Geofabrik Austria) → .cache/osm-rail.json (Rust)
 vp run vzg:build            # → packages/vzg/data/*.toml
 vp run vzg:elevation        # Mapterhorn terrain tiles → data/elevation/*.toml (after vzg:build; needs dwebp)
 vp run vzg:boundaries       # borders of Austria and the federal states → data/boundaries.toml

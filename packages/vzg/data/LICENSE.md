@@ -9,7 +9,7 @@ They are _not_ covered by the AGPL-3.0 of the zugx source code. Derived database
 shared under the ODbL; works produced from them (e.g. rendered VzG-Grafiken) need the attribution
 above.
 
-Built by `packages/vzg/scripts/extract.ts` (OSM PBF → `.cache/osm-rail.json`) and
+Built by `crates/zugx/src/bin/vzg-extract.rs` (OSM PBF → `.cache/osm-rail.json`) and
 `packages/vzg/scripts/build.ts` (→ one file per ÖBB line number, e.g. `101-01.toml`).
 
 ## Elevation profiles (`elevation/*.toml`)

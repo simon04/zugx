@@ -720,7 +720,7 @@ export function lineTracks(
   // the line's ends: the two farthest ends of its relation's ways (independent of how well its
   // km positions are tagged; double track often covers only part of a line, e.g. Salzburg –
   // Taxenbach on the Salzburg-Tiroler-Bahn); without relation: from the km positions
-  // tracks under construction (extract.ts) only bridge gaps in the graph: the ends come from the
+  // tracks under construction (vzg-extract) only bridge gaps in the graph: the ends come from the
   // tracks in service (a relation may list new tracks far beyond today's line)
   const inService = lineWays.filter((w) => !w.tags.construction);
   const rel = inService.filter((w) => members.has(w.id));

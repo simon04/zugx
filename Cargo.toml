@@ -1,0 +1,8 @@
+# Native build tools (Rust): data scripts ported from TypeScript, run via vp tasks (vite.config.ts)
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

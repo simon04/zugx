@@ -85,7 +85,8 @@ export default defineConfig({
       "netz:build": { command: "vpx packages/netz/src/build.ts", cache: false },
       "netz:check": { command: "vpx packages/netz/scripts/check.ts", cache: false },
       // OSM PBF (Geofabrik, download to .cache/ first) → .cache/osm-rail.json → packages/vzg/data
-      "vzg:extract": { command: "vpx packages/vzg/scripts/extract.ts", cache: false },
+      // native (Rust, crates/zugx/src/bin/vzg-extract.rs)
+      "vzg:extract": { command: "cargo run --release -q --bin vzg-extract --", cache: false },
       "vzg:build": { command: "vpx packages/vzg/scripts/build.ts", cache: false },
       // borders of Austria and the federal states for the network map (rarely needed)
       "vzg:boundaries": { command: "vpx packages/vzg/scripts/extract-boundaries.ts", cache: false },

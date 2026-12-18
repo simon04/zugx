@@ -223,7 +223,7 @@ flowchart LR
   tb(["trains:build<br/>packages/trains/src/build.ts"])
   dep(["departures:build<br/>packages/trains/src/departures.ts"])
   lb(["lines:build<br/>packages/trains/src/lines.ts"])
-  vx(["vzg:extract<br/>packages/vzg/scripts/extract.ts"])
+  vx(["vzg:extract<br/>crates/zugx/src/bin/vzg-extract.rs"])
   vb(["vzg:build<br/>packages/vzg/scripts/build.ts"])
   vbd(["vzg:boundaries<br/>packages/vzg/scripts/extract-boundaries.ts"])
   ve(["vzg:elevation<br/>packages/vzg/scripts/elevation.ts"])
