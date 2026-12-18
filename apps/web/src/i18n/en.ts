@@ -324,7 +324,7 @@ export default {
     vehicleNote:
       "v_max km/h, a_0 starting acceleration m/s², P/m power per mass kW/t, b braking m/s². Running resistance and rotating mass as typical for the type.",
     diagram: "Time–distance diagram",
-    note: "Kept in this browser only (export to share or back up). Running times from the vehicle simulation over the chosen profile with the gradients of the elevation profile; blocking times between the test trains below the diagram (no timetable trains yet).",
+    note: "Kept in this browser only (export to share or back up). Running times from the vehicle simulation over the chosen profile with the gradients of the elevation profile; blocking times between the test trains below the diagram (timetable trains are shown only, without blocking times or conflicts).",
     massTip: "Train mass, t (for the energy)",
     energyTip:
       "Traction energy from the overhead line, kWh: work at the wheel ÷ 0.85 efficiency, no recovery when braking, no heating or other auxiliary power",
@@ -389,6 +389,11 @@ export default {
     routePartial: "Only partly found: not every station lies on the lines (abroad, no data).",
     routeNote:
       "Route: km = distance from the start. Speeds, signals and gradients in the direction start → end; trains the other way use the same speeds and signals.",
+    timetable: "Timetable trains",
+    timetableTip:
+      "Show the timetable's trains in grey (graphic timetable sheets of the lines, GTFS): every train calling at or passing at least two stations of the profile on the chosen day",
+    timetableDay: "Day of the timetable trains",
+    timetableCount: "{n} trains in the time window",
   },
   stats: {
     title: "Statistics",

@@ -54,6 +54,8 @@ export interface PlanProject {
   blockSpacing: number;
   /** single track: opposite trains may only cross at stations (null: from the line, 1 track) */
   singleTrack: boolean | null;
+  /** show the timetable's trains (Bildfahrplan sheets) in the diagram */
+  timetable: boolean;
 }
 
 /** vehicle types first (VEHICLE_TYPES), then the older category presets (VEHICLES) */
@@ -74,6 +76,7 @@ export function newProject(line = "", track = "1"): PlanProject {
     line,
     track,
     route: [null, null],
+    timetable: false,
     source: "osm",
     curve: { ...CURVE_DEFAULTS, top: null },
     overrides: [],
@@ -177,6 +180,8 @@ export interface PlanStation {
   name: string;
   /** a station with tracks to cross or overtake (not a plain halt) */
   station?: boolean;
+  /** UIC number (OSM uic_ref = HAFAS id), to match timetable stations */
+  uic?: string;
 }
 
 /** the stations and halts of the track, km order */
@@ -185,7 +190,12 @@ export function stationsOf(t: Pick<VzgTrack, "points">): PlanStation[] {
   return t.points
     .filter((p) => (p.kind === "station" || p.kind === "halt") && p.label)
     .filter((p) => !seen.has(p.label!) && !!seen.add(p.label!))
-    .map((p) => ({ km: p.km, name: p.label!, station: p.kind === "station" }))
+    .map((p) => ({
+      km: p.km,
+      name: p.label!,
+      station: p.kind === "station",
+      ...(p.uic ? { uic: p.uic } : {}),
+    }))
     .sort((a, b) => a.km - b.km);
 }
 

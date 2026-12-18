@@ -6,6 +6,11 @@
 // JSON. Calculation: lib/plan.ts.
 import type { VzgElevation, VzgIndex, VzgLine } from "@zugx/vzg";
 import type { Routing } from "@zugx/vzg/routing";
+import type { Corridor, CorridorIndex } from "@zugx/netz";
+import { decodeCorridor, type CorridorFile } from "@zugx/netz/format";
+import { usableFiles } from "../lib/country.ts";
+import { viennaDate } from "../lib/format.ts";
+import { sheetsOn, timetablePaths } from "../lib/plan-timetable.ts";
 import StationInput from "../components/StationInput.vue";
 import { routeStops } from "../lib/buchfahrplan-route.ts";
 import { buildSheet } from "../lib/buchfahrplan-sheet.ts";
@@ -369,6 +374,49 @@ const blockTicks = computed(() => [
   ...new Set([...boundsFor(1, p.value.blockSpacing), ...boundsFor(-1, p.value.blockSpacing)]),
 ]);
 
+// ---- the timetable's trains on the profile (Bildfahrplan sheets through its lines), grey
+const SHEETS = usableFiles(
+  import.meta.glob<{ default: Corridor | CorridorFile }>(
+    "../../../../packages/netz/data/**/corridors/*.toml",
+  ),
+);
+const SHEET_INDEX = Object.values(
+  usableFiles(
+    import.meta.glob<{ default: CorridorIndex }>(
+      "../../../../packages/netz/data/**/corridors/index.toml",
+    ),
+  ),
+);
+const ttDate = ref(viennaDate());
+const ttSheets = shallowRef<Corridor[]>([]);
+const ttLoading = ref(false);
+const profileLines = computed(() =>
+  p.value.mode === "route" ? (route.value?.legs.map((l) => l.line) ?? []) : [p.value.line],
+);
+watch(
+  () => (p.value.timetable ? profileLines.value.join() : ""),
+  async (key) => {
+    if (!key) return;
+    ttLoading.value = true;
+    const index = (await Promise.all(SHEET_INDEX.map((f) => f()))).flatMap(
+      (m) => m.default.corridors,
+    );
+    const ids = sheetsOn(index, key.split(","));
+    const loaded = await Promise.all(
+      ids.map(async (id) => {
+        const f = Object.entries(SHEETS).find(([path]) => path.endsWith(`/corridors/${id}.toml`));
+        return f ? decodeCorridor((await f[1]()).default) : undefined;
+      }),
+    );
+    ttSheets.value = loaded.filter((c): c is Corridor => !!c);
+    ttLoading.value = false;
+  },
+  { immediate: true },
+);
+const ttPaths = computed(() =>
+  p.value.timetable ? timetablePaths(ttSheets.value, stations.value, ttDate.value) : [],
+);
+
 // ---- speed-cap scenarios: running time and energy of every test train per line top speed
 const scenarioRows = computed(() =>
   track.value && p.value.trains.length
@@ -458,6 +506,23 @@ const timePaths = computed(() =>
     label: r.path[Math.floor(r.path.length / 2)]!,
   })),
 );
+/** the timetable's trains within the diagram's hours */
+const ttDrawn = computed(() => {
+  const { lo, hi } = tRange.value;
+  return ttPaths.value
+    .filter((tp) => tp.path.some(([, m]) => m >= lo && m <= hi))
+    .map((tp) => {
+      const inside = tp.path.filter(([, m]) => m >= lo && m <= hi);
+      const mid = inside[Math.floor(inside.length / 2)]!;
+      return {
+        ...tp,
+        d: tp.path
+          .map(([k, m], i) => `${i ? "L" : "M"}${x(k).toFixed(1)},${ty(m).toFixed(1)}`)
+          .join(""),
+        label: mid,
+      };
+    });
+});
 /** station names placed without overlaps */
 const stationLabels = computed(() => {
   const out: { km: number; name: string }[] = [];
@@ -1092,6 +1157,25 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
           <input v-model="showBoxes" type="checkbox" />
           {{ $t("plan.showBoxes") }}
         </label>
+        <label class="flex items-center gap-1" v-tip="$t('plan.timetableTip')">
+          <input
+            type="checkbox"
+            :checked="p.timetable"
+            @change="update({ timetable: ($event.target as HTMLInputElement).checked })"
+          />
+          {{ $t("plan.timetable") }}
+        </label>
+        <template v-if="p.timetable">
+          <input
+            v-model="ttDate"
+            type="date"
+            class="input py-0"
+            :aria-label="$t('plan.timetableDay')"
+          />
+          <span class="muted">{{
+            ttLoading ? $t("plan.routeLoading") : $t("plan.timetableCount", { n: ttDrawn.length })
+          }}</span>
+        </template>
         <span v-if="conflictIds.size" class="conflict">
           ⚠ {{ $t("plan.conflicts", { n: conflictIds.size }) }}
         </span>
@@ -1105,6 +1189,11 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
           role="img"
           :aria-label="$t('plan.diagram')"
         >
+          <defs>
+            <clipPath id="plan-clip">
+              <rect :x="M.l" :y="M.t" :width="W - M.l - M.r" :height="TH - M.t - M.b" />
+            </clipPath>
+          </defs>
           <g transform="translate(0 90)">
             <g v-for="m in tTicks" :key="`t${m}`">
               <line :x1="M.l" :x2="W - M.r" :y1="ty(m)" :y2="ty(m)" class="grid" />
@@ -1150,6 +1239,14 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
                 stroke-width="0.5"
               />
             </template>
+            <g v-if="ttDrawn.length" class="tt" clip-path="url(#plan-clip)">
+              <g v-for="tp in ttDrawn" :key="tp.name">
+                <path :d="tp.d" fill="none">
+                  <title>{{ tp.name }}</title>
+                </path>
+                <text :x="x(tp.label[0]) + 3" :y="ty(tp.label[1]) - 2">{{ tp.name }}</text>
+              </g>
+            </g>
             <g v-for="(r, i) in timePaths" :key="`p${i}`">
               <path :d="r.d" fill="none" :stroke="r.color" stroke-width="1.8" />
               <text :x="x(r.label[0]) + 4" :y="ty(r.label[1]) - 3" :fill="r.color">
@@ -1245,6 +1342,15 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
 }
 .plan .planned.down {
   stroke-dasharray: 6 3;
+}
+.plan .tt path {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-opacity: 0.7;
+}
+.plan .tt text {
+  font-size: 8px;
+  fill-opacity: 0.8;
 }
 .plan .tick {
   stroke: var(--muted);

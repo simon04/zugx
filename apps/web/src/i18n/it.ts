@@ -327,7 +327,7 @@ export default {
     vehicleNote:
       "v_max km/h, a_0 accelerazione di avviamento m/s², P/m potenza per massa kW/t, b frenatura m/s². Resistenza al moto e masse rotanti tipiche del tipo.",
     diagram: "Orario grafico",
-    note: "Salvato solo in questo browser (esporta per condividere o salvare). Tempi dalla simulazione del veicolo sul profilo scelto con le pendenze del profilo altimetrico; tempi di occupazione tra i treni di prova sotto il diagramma (ancora senza treni dell'orario).",
+    note: "Salvato solo in questo browser (esporta per condividere o salvare). Tempi dalla simulazione del veicolo sul profilo scelto con le pendenze del profilo altimetrico; tempi di occupazione tra i treni di prova sotto il diagramma (i treni dell'orario sono solo mostrati, senza tempi di occupazione né conflitti).",
     massTip: "Massa del treno, t (per l'energia)",
     energyTip:
       "Energia di trazione dalla linea aerea, kWh: lavoro alla ruota ÷ rendimento 0,85, senza recupero in frenatura, senza riscaldamento né servizi ausiliari",
@@ -395,6 +395,11 @@ export default {
       "Trovato solo in parte: non tutte le stazioni sono sulle linee (estero, nessun dato).",
     routeNote:
       "Percorso: km = distanza dalla partenza. Velocità, segnali e pendenze nel senso partenza → arrivo; i treni in senso opposto usano le stesse velocità e segnali.",
+    timetable: "Treni dell'orario",
+    timetableTip:
+      "Mostrare in grigio i treni dell'orario (fogli dell'orario grafico delle linee, GTFS): ogni treno che ferma o transita in almeno due stazioni del profilo nel giorno scelto",
+    timetableDay: "Giorno dei treni dell'orario",
+    timetableCount: "{n} treni nella finestra oraria",
   },
   stats: {
     title: "Statistiche",

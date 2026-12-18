@@ -325,7 +325,7 @@ export default {
     vehicleNote:
       "v_max km/h, a_0 pospešek ob speljevanju m/s², P/m moč na maso kW/t, b zaviranje m/s². Vozni upor in vrtljive mase tipični za tip.",
     diagram: "Grafikon",
-    note: "Shranjeno samo v tem brskalniku (izvoz za deljenje ali varnostno kopijo). Vozni časi iz simulacije vozila po izbranem profilu z nagibi višinskega profila; časi zasedenosti med testnimi vlaki pod diagramom (še brez vlakov voznega reda).",
+    note: "Shranjeno samo v tem brskalniku (izvoz za deljenje ali varnostno kopijo). Vozni časi iz simulacije vozila po izbranem profilu z nagibi višinskega profila; časi zasedenosti med testnimi vlaki pod diagramom (vlaki voznega reda so samo prikazani, brez časov zasedenosti in konfliktov).",
     massTip: "Masa vlaka, t (za energijo)",
     energyTip:
       "Vlečna energija iz voznega voda, kWh: delo na kolesu ÷ izkoristek 0,85, brez rekuperacije pri zaviranju, brez ogrevanja in pomožnih porabnikov",
@@ -391,6 +391,11 @@ export default {
     routePartial: "Najdeno le delno: niso vse postaje na progah (tujina, ni podatkov).",
     routeNote:
       "Pot: km = razdalja od začetka. Hitrosti, signali in nakloni v smeri začetek → cilj; vlaki v nasprotni smeri uporabljajo iste hitrosti in signale.",
+    timetable: "Vlaki voznega reda",
+    timetableTip:
+      "Prikaži vlake voznega reda v sivi barvi (listi grafikona prog, GTFS): vsak vlak, ki na izbrani dan ustavi ali pelje skozi vsaj dve postaji profila",
+    timetableDay: "Dan vlakov voznega reda",
+    timetableCount: "{n} vlakov v časovnem oknu",
   },
   stats: {
     title: "Statistika",

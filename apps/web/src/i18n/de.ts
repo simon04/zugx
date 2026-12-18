@@ -329,7 +329,7 @@ export default {
     vehicleNote:
       "v_max km/h, a_0 Anfahrbeschleunigung m/s², P/m Leistung je Masse kW/t, b Bremsverzögerung m/s². Laufwiderstand und Massenfaktor typisch für den Typ.",
     diagram: "Bildfahrplan",
-    note: "Nur in diesem Browser gespeichert (Export zum Teilen oder Sichern). Fahrzeiten aus der Fahrzeugsimulation über das gewählte Profil mit den Neigungen des Höhenprofils; Sperrzeiten zwischen den Testzügen unter dem Diagramm (noch ohne Fahrplanzüge).",
+    note: "Nur in diesem Browser gespeichert (Export zum Teilen oder Sichern). Fahrzeiten aus der Fahrzeugsimulation über das gewählte Profil mit den Neigungen des Höhenprofils; Sperrzeiten zwischen den Testzügen unter dem Diagramm (Fahrplanzüge nur eingeblendet, ohne Sperrzeiten und Konflikte).",
     massTip: "Zugmasse, t (für die Energie)",
     energyTip:
       "Traktionsenergie aus der Oberleitung, kWh: Arbeit am Rad ÷ 0,85 Wirkungsgrad, ohne Rückspeisung beim Bremsen, ohne Heizung und Hilfsbetriebe",
@@ -396,6 +396,11 @@ export default {
       "Nur teilweise gefunden: nicht alle Bahnhöfe liegen auf den Strecken (Ausland, keine Daten).",
     routeNote:
       "Route: km = Entfernung ab Start. Geschwindigkeiten, Signale und Neigungen in Richtung Start → Ziel; Gegenzüge nutzen dieselben Geschwindigkeiten und Signale.",
+    timetable: "Fahrplanzüge",
+    timetableTip:
+      "Die Züge des Fahrplans (Bildfahrplan-Blätter der Strecken, GTFS) grau einblenden: jeder Zug, der an mindestens zwei Bahnhöfen des Profils hält oder durchfährt, am gewählten Tag",
+    timetableDay: "Tag der Fahrplanzüge",
+    timetableCount: "{n} Züge im Zeitfenster",
   },
   stats: {
     title: "Statistik",

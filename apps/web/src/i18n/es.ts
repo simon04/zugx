@@ -328,7 +328,7 @@ export default {
     vehicleNote:
       "v_max km/h, a_0 aceleración de arranque m/s², P/m potencia por masa kW/t, b frenado m/s². Resistencia al avance y masas rotativas típicas del tipo.",
     diagram: "Gráfico de circulación",
-    note: "Guardado solo en este navegador (exportar para compartir o guardar). Tiempos de la simulación del vehículo sobre el perfil elegido con las pendientes del perfil altimétrico; tiempos de bloqueo entre los trenes de prueba bajo el diagrama (aún sin trenes del horario).",
+    note: "Guardado solo en este navegador (exportar para compartir o guardar). Tiempos de la simulación del vehículo sobre el perfil elegido con las pendientes del perfil altimétrico; tiempos de bloqueo entre los trenes de prueba bajo el diagrama (los trenes del horario solo se muestran, sin tiempos de bloqueo ni conflictos).",
     massTip: "Masa del tren, t (para la energía)",
     energyTip:
       "Energía de tracción desde la catenaria, kWh: trabajo en rueda ÷ rendimiento 0,85, sin recuperación al frenar, sin calefacción ni servicios auxiliares",
@@ -394,6 +394,11 @@ export default {
       "Encontrada solo en parte: no todas las estaciones están en las líneas (extranjero, sin datos).",
     routeNote:
       "Ruta: km = distancia desde el origen. Velocidades, señales y pendientes en sentido origen → destino; los trenes en sentido contrario usan las mismas velocidades y señales.",
+    timetable: "Trenes del horario",
+    timetableTip:
+      "Mostrar en gris los trenes del horario (hojas del gráfico de circulación de las líneas, GTFS): cada tren que para o pasa por al menos dos estaciones del perfil el día elegido",
+    timetableDay: "Día de los trenes del horario",
+    timetableCount: "{n} trenes en la franja horaria",
   },
   stats: {
     title: "Estadísticas",

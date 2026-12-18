@@ -52,7 +52,7 @@ export function routeTrack(sheet: Sheet): RouteTrack {
           signal: "main",
           dir: dir as 1 | -1,
         }))
-      : [{ km: r3(r.s), kind: r.kind, label: r.label }],
+      : [{ km: r3(r.s), kind: r.kind, label: r.label, ...(r.uic ? { uic: r.uic } : {}) }],
   );
   return {
     track: "1",

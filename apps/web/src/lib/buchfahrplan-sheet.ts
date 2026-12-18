@@ -22,6 +22,8 @@ export interface SheetRow {
   leg: number;
   label: string;
   kind: "station" | "halt" | "signal";
+  /** UIC number of the station (OSM uic_ref), if known */
+  uic?: string;
   /** the train stops here: index in its stop list */
   stop?: number;
 }
@@ -109,7 +111,14 @@ export function buildSheet(
           if (seen.has(p.label) || (last?.label === p.label && Math.abs(last.s - at(p.km)) < 1))
             continue;
           seen.add(p.label);
-          sheet.rows.push({ s: at(p.km), km: p.km, leg: li, label: p.label, kind: p.kind });
+          sheet.rows.push({
+            s: at(p.km),
+            km: p.km,
+            leg: li,
+            label: p.label,
+            kind: p.kind,
+            ...(p.uic ? { uic: p.uic } : {}),
+          });
         } else if (
           p.kind === "signal" &&
           /(^|,)main/.test(p.signal ?? "") &&
