@@ -3,6 +3,7 @@
 import { decodeCorridor, type CorridorFile } from "@zugx/netz/format";
 import { addDays, daysBetween, viennaDate, viennaMinutes, viennaNow } from "../lib/format.ts";
 import {
+  useBroadcastChannel,
   useDebounceFn,
   useDocumentVisibility,
   useElementSize,
@@ -15,7 +16,6 @@ import {
   computed,
   defineAsyncComponent,
   onMounted,
-  onUnmounted,
   ref,
   shallowRef,
   useTemplateRef,
@@ -319,9 +319,6 @@ const transposed = computed(() => route.query.transpose === "1");
 const part = computed(() =>
   route.query.part === "chart" || route.query.part === "table" ? route.query.part : undefined,
 );
-const channel =
-  typeof BroadcastChannel === "undefined" ? undefined : new BroadcastChannel("zugx:bf");
-onUnmounted(() => channel?.close());
 type SyncMsg =
   | { kind: "hover"; key: string | null }
   | { kind: "view"; id: string; query: Record<string, string> };
@@ -336,8 +333,12 @@ const viewSig = (c: string, q: Record<string, string>) =>
 // what came from the other window is not sent back (no ping-pong while the mouse moves on)
 let lastHover: string | null = null;
 let lastView = "";
-if (channel)
-  channel.onmessage = ({ data: m }: MessageEvent<SyncMsg>) => {
+const channel = useBroadcastChannel<SyncMsg, SyncMsg>({ name: "zugx:bf" });
+// every message (sync: two in the same tick, e.g. view and hover, are not merged into the last)
+watch(
+  channel.data,
+  (m) => {
+    if (!m) return;
     if (m.kind === "hover") {
       lastHover = m.key;
       hover.value = m.key ? trainByKey.value.get(m.key) : undefined;
@@ -349,10 +350,12 @@ if (channel)
         query: { ...m.query, ...(part.value ? { part: part.value } : {}) },
       });
     }
-  };
+  },
+  { flush: "sync" },
+);
 watch(hover, (h) => {
   const key = h ? trainKey(h.cat, h.nr) : null;
-  if (key !== lastHover) channel?.postMessage({ kind: "hover", key } satisfies SyncMsg);
+  if (key !== lastHover) channel.post({ kind: "hover", key });
   lastHover = null;
 });
 watch(
@@ -360,8 +363,7 @@ watch(
   ([c]) => {
     if (!c) return;
     const q = ownQuery();
-    if (viewSig(c, q) !== lastView)
-      channel?.postMessage({ kind: "view", id: c, query: q } satisfies SyncMsg);
+    if (viewSig(c, q) !== lastView) channel.post({ kind: "view", id: c, query: q });
     lastView = "";
   },
 );
