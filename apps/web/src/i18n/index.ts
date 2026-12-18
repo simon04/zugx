@@ -1,6 +1,7 @@
 // Minimal i18n (replaces vue-i18n): nested message objects per locale, `{name}` interpolation,
 // English fallback, reactive locale. Keys are type-checked against the English messages.
-import { ref, type App } from "vue";
+import { useLocalStorage } from "@vueuse/core";
+import { watchEffect, type App } from "vue";
 import de from "./de.ts";
 import en from "./en.ts";
 import es from "./es.ts";
@@ -36,9 +37,10 @@ type At<T, K extends string> = K extends `${infer H}.${infer R}`
     ? T[K]
     : never;
 
-function initialLocale(): Locale {
-  const saved = localStorage.getItem("zugx:lang");
-  if (saved && (LOCALES as readonly string[]).includes(saved)) return saved as Locale;
+const isLocale = (l: unknown): l is Locale => (LOCALES as readonly unknown[]).includes(l);
+
+/** the browser's language, if supported, else English */
+function browserLocale(): Locale {
   for (const l of navigator.languages ?? [navigator.language]) {
     const short = l.slice(0, 2) as Locale;
     if (LOCALES.includes(short)) return short;
@@ -46,9 +48,16 @@ function initialLocale(): Locale {
   return "en";
 }
 
-/** the current locale; reading it inside t() makes every render that translates reactive */
-export const locale = ref<Locale>(initialLocale());
-document.documentElement.lang = locale.value;
+/**
+ * the current locale, the user's choice kept in localStorage (synced across tabs); reading it
+ * inside t() makes every render that translates reactive
+ */
+export const locale = useLocalStorage<Locale>("zugx:lang", browserLocale(), {
+  // only a chosen language is stored; an unknown stored value falls back to the browser's
+  writeDefaults: false,
+  serializer: { read: (v) => (isLocale(v) ? v : browserLocale()), write: (v) => v },
+});
+watchEffect(() => (document.documentElement.lang = locale.value));
 
 const lookup = (messages: unknown, key: string): unknown =>
   key
@@ -71,8 +80,6 @@ export function tm<K extends Paths<Messages>>(key: K): At<Messages, K> {
 
 export function setLocale(l: Locale) {
   locale.value = l;
-  localStorage.setItem("zugx:lang", l);
-  document.documentElement.lang = l;
 }
 
 /** Composition API access, same shape as before */
