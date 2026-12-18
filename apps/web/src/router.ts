@@ -1,4 +1,4 @@
-import { useLocalStorage } from "@vueuse/core";
+import { useLocalStorage, usePreferredReducedMotion } from "@vueuse/core";
 import { nextTick } from "vue";
 import { createRouter, createWebHistory } from "vue-router";
 import { t, type MessageKey } from "./i18n/index.ts";
@@ -90,11 +90,11 @@ router.afterEach((to) => {
 
 // Page changes as a short crossfade (View Transitions API), only when the user allows motion and only
 // for real page changes (not query/hash updates such as sorting or filters).
-const noMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const motion = usePreferredReducedMotion();
 router.beforeResolve((to, from) => {
   if (
     !document.startViewTransition ||
-    noMotion.matches ||
+    motion.value === "reduce" ||
     !from.matched.length ||
     to.path === from.path
   )
