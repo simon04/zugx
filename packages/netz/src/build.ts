@@ -13,6 +13,7 @@ import { parseArgs } from "node:util";
 import { COUNTRIES, currentCountry, dataDir, osmRailPath, sourceLabel } from "@zugx/gtfs/country";
 import { timetableYear } from "@zugx/gtfs";
 import { readToml, toToml } from "@zugx/toml";
+import { decodePolyline } from "@zugx/vzg/geo";
 import { linesThrough, signalLookup, speedLookup } from "@zugx/vzg/speed";
 import type { VzgLine } from "@zugx/vzg";
 import {
@@ -318,7 +319,7 @@ async function main() {
     ? (JSON.parse(readFileSync(osmFile, "utf8")) as RailWays)
     : undefined;
   console.log(`track counts from ${osm ? "the OSM tracks" : net ? "the VzG network" : "-"}`);
-  const pairs = net || osm ? pairTrips(year.feed.trips, shapes) : undefined;
+  const pairs = net || osm ? pairTrips(year.feed.trips, shapes, year.feed.stations) : undefined;
   for (const sheet of countryCorridors(COUNTRY.id)) {
     const def = {
       ...sheet,
@@ -553,7 +554,15 @@ async function main() {
           ? wayTracks(osm, new Set(through.flatMap((l) => (l.ref ? [l.ref] : []))))
           : pieceTracks(net!.lines.filter((l) => ids.has(l.id)).flatMap((l) => l.pieces)),
       );
-      const tr = corridorTracks(c.stations, pairs, shapes, lookup);
+      // each line's geometry as one polyline (fallback where no train shape covers a pair)
+      const geometry = through.flatMap((t) => {
+        const g = vzgById.get(t.id)?.tracks[0]?.geo;
+        return g ? [g.segments.flatMap((sg) => decodePolyline(sg.line))] : [];
+      });
+      const tr = corridorTracks(c.stations, pairs, shapes, lookup, geometry, (id) => {
+        const g = year.feed.stations.get(id);
+        return g ? [g.lat, g.lon] : undefined;
+      });
       if (tr.length) c.tracks = tr;
     }
     const onDay = c.trains.filter((t) => runsOnDay(t.days));
