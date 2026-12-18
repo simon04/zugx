@@ -230,6 +230,9 @@ fixups = [
   from trips t join routes r using (route_id)
   where coalesce(t.trip_short_name, '') glob '[0-9]*'
   """,
+  # (looked up per trip below and joined on the number in de_dup: without indexes 15 min)
+  "create index temp.de_cat_trip on de_cat (trip_id)",
+  "create index temp.de_cat_nr on de_cat (nr)",
   "update routes set route_type = 2 where route_short_name in ('STB', 'BB') and agency_id like '%:%'",
   """
   update trips set trip_short_name = (select cat || ' ' || nr from de_cat where de_cat.trip_id = trips.trip_id)
