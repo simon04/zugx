@@ -90,7 +90,7 @@ export default defineConfig({
       "vzg:build": { command: "vpx packages/vzg/scripts/build.ts", cache: false },
       // borders of Austria and the federal states for the network map (rarely needed)
       "vzg:boundaries": { command: "vpx packages/vzg/scripts/extract-boundaries.ts", cache: false },
-      "vzg:platforms": { command: "vpx packages/vzg/scripts/extract-platforms.ts", cache: false },
+      "vzg:platforms": { command: "cargo run --release -q --bin vzg-platforms --", cache: false },
       // stations and junctions per line from the line files (vzg:build writes it too)
       "vzg:routing": { command: "vpx packages/vzg/scripts/routing.ts", cache: false },
       // terrain along the lines (Mapterhorn tiles, cached in .cache/mapterhorn) → data/elevation

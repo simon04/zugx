@@ -87,6 +87,16 @@ impl Country {
         dir.join(f)
     }
 
+    /// a package's data directory: `packages/<pkg>/data` for Austria, `…/data/<country>` else
+    pub fn data_dir(&self, pkg: &str) -> PathBuf {
+        let base = repo_root().join("packages").join(pkg).join("data");
+        if self.id == "at" {
+            base
+        } else {
+            base.join(&self.id)
+        }
+    }
+
     /// the rail extract of the OSM data (vzg:extract; .cache/osm-rail.json for Austria)
     pub fn osm_rail_path(&self) -> PathBuf {
         let name = if self.id == "at" {

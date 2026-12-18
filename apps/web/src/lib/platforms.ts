@@ -1,7 +1,7 @@
 // Trains standing at a station on their track (radar): HAFAS places every train at a station on
 // the station's point, so trains at the same station lie on top of each other. With the platform
 // HAFAS gives for the stop ("3", "11A-B") and the OSM platform edges with that track number
-// (packages/vzg/data/platforms.toml, scripts/extract-platforms.ts), such a train is moved to the
+// (packages/vzg/data/platforms.toml, crates/zugx/src/bin/vzg-platforms.rs), such a train is moved to the
 // middle of its platform edge. Elsewhere (moving, no platform, no mapped edge) nothing changes.
 import type { Movement, Stopover } from "@zugx/hafas";
 import { COUNTRIES, countryOfStation } from "./country.ts";
