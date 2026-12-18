@@ -171,8 +171,27 @@ export function serviceDays(src: Source, begin: string, end: string): Map<string
   return out;
 }
 
+/**
+ * the whole feed per source, parsed once: the builds load several days (day types, regions, the
+ * year) from the same source, each a subset of it (never handed out: callers change their feed)
+ */
+const parsed = new WeakMap<object, Feed>();
+
 /** Loads all rail trips running on `day`, or all rail trips of the feed if `day` is null. */
 export function loadFeed(src: Source, day: string | null): Feed {
+  let all = parsed.get(src);
+  if (!all) parsed.set(src, (all = readFeed(src)));
+  const services = day === null ? null : activeServices(src, day);
+  return {
+    stations: new Map([...all.stations].map(([id, st]) => [id, { ...st }])),
+    trips: all.trips
+      .filter((t) => !services || services.has(t.service))
+      .map((t) => ({ ...t, stops: t.stops.map((s) => ({ ...s })) })),
+  };
+}
+
+/** all rail trips of the feed */
+function readFeed(src: Source): Feed {
   const stations = new Map<string, Station>();
   const parentOf = new Map<string, string>();
   const orphans: Station[] = [];
@@ -210,10 +229,9 @@ export function loadFeed(src: Source, day: string | null): Feed {
     }
   }
 
-  const services = day === null ? null : activeServices(src, day);
   const trips = new Map<string, Trip>();
   for (const r of table(src, "trips")) {
-    if ((services && !services.has(r.service_id!)) || busRoutes.has(r.route_id!)) continue;
+    if (busRoutes.has(r.route_id!)) continue;
     const short = (r.trip_short_name ?? "").trim();
     if (!short) continue;
     // category and number ("RJX 760"); trains with a bare number (some SŽ / HŽ trains) are left
