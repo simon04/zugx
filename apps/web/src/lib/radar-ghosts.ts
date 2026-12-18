@@ -42,14 +42,15 @@ export function plannedTrips(day: string): Promise<PlannedTrip[]> {
   if (!p) {
     p = (async () => {
       const b = await loadBase();
-      const tt = await loadDay(b.m, day);
+      const r = b.router;
+      const tt = await loadDay(r, day);
       if (!tt) return [];
       const stopCache = new Map<number, Omit<PlannedStop, "arr" | "dep"> | null>();
       const stopOf = (id: number) => {
         let s = stopCache.get(id);
         if (s === undefined) {
-          const st = b.stops.findStopById(id);
-          const parent = st?.parent !== undefined ? b.stops.findStopById(st.parent) : undefined;
+          const st = r.stops[id];
+          const parent = st?.parent !== undefined ? r.stops[st.parent] : undefined;
           const x = parent ?? st;
           const hafas = x?.sourceStopId ? b.hafasOf.get(x.sourceStopId) : undefined;
           s =
@@ -61,27 +62,20 @@ export function plannedTrips(day: string): Promise<PlannedTrip[]> {
         return s;
       };
       const out: PlannedTrip[] = [];
-      for (let id = 0; ; id++) {
-        const route = tt.getRoute(id);
-        if (!route) break;
-        const info = tt.getServiceRouteInfo(route);
-        const [cat = "", ...rest] = info.name.split(" ");
-        if (!isLongDistance({ cat }) || !rest.length) continue;
-        const n = route.getNbStops();
-        for (let trip = 0; trip < route.getNbTrips(); trip++) {
+      for (const [id, [name, nbTrips]] of r.routes(tt).entries()) {
+        const [cat = "", ...rest] = name.split(" ");
+        if (!isLongDistance({ cat }) || !rest.length || !nbTrips) continue;
+        const route = r.route(tt, id);
+        if (!route) continue;
+        for (const times of route.times) {
           const stops: PlannedStop[] = [];
-          for (let i = 0; i < n; i++) {
-            const s = stopOf(route.stopId(i));
-            if (s)
-              stops.push({
-                ...s,
-                arr: route.arrivalAt(i, trip),
-                dep: route.departureFrom(i, trip),
-              });
-          }
+          route.stops.forEach((stopId, i) => {
+            const s = stopOf(stopId);
+            if (s) stops.push({ ...s, arr: times[2 * i]!, dep: times[2 * i + 1]! });
+          });
           // trains calling in Austria (UIC 81…): what the ÖBB data reports on
           if (stops.length >= 2 && stops.some((s) => s.id?.startsWith("81")))
-            out.push({ name: info.name, cat, nr: rest.join(" "), stops });
+            out.push({ name, cat, nr: rest.join(" "), stops });
         }
       }
       return out;

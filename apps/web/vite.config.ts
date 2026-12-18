@@ -2,7 +2,8 @@ import vue from "@vitejs/plugin-vue";
 import UnoCSS from "unocss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { execFileSync } from "node:child_process";
-import { defineConfig } from "vite-plus";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { defineConfig, type Plugin } from "vite-plus";
 import { toml } from "@zugx/toml/vite";
 import { precompress } from "./precompress.ts";
 
@@ -26,8 +27,32 @@ const [commitHash = "", commitDate = ""] = gitVersion().split("|");
 process.env.VITE_COMMIT_HASH ??= commitHash;
 process.env.VITE_COMMIT_DATE ??= commitDate;
 
+/**
+ * licenses.txt lists the bundled npm packages; the journey router (route.wasm) is a Rust port of
+ * minotor (MIT), whose notice is added here
+ */
+function wasmLicenses(): Plugin {
+  let outDir = "";
+  return {
+    name: "zugx:wasm-licenses",
+    apply: "build",
+    configResolved(c) {
+      outDir = c.build.outDir;
+    },
+    // written by the bundler after the plugins' generateBundle: appended on disk
+    writeBundle() {
+      const file = `${outDir}/licenses.txt`;
+      if (!existsSync(file)) return;
+      const mit = readFileSync(new URL("../../crates/route/LICENSE-MIT", import.meta.url), "utf8");
+      const head = "## minotor - 13.0.5 (MIT), ported to Rust: route.wasm";
+      writeFileSync(file, `${readFileSync(file, "utf8").trimEnd()}\n\n${head}\n\n${mit}`);
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
+    wasmLicenses(),
     // prebuilt data (packages/*/data/*.toml) imported like JSON
     toml(),
     vue(),
@@ -88,7 +113,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,mjs,css,html,svg,png,json,woff2}"],
+        globPatterns: ["**/*.{js,mjs,css,html,svg,png,json,woff2,wasm}"],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallbackDenylist: [/^\/api\//, /\.txt$/],
         // big, rarely used data (67 Bildfahrplan corridors, 156 VzG lines, full train index): not precached on

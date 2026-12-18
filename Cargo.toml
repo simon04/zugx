@@ -6,3 +6,7 @@ resolver = "3"
 [profile.release]
 lto = "thin"
 codegen-units = 1
+
+# the WebAssembly journey router ships to browsers: no symbol names
+[profile.release.package.zugx-route]
+strip = true

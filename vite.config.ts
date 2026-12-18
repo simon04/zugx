@@ -81,6 +81,12 @@ export default defineConfig({
       // routing input per country (committed) from the SQLite → routing data from it (CI, deploy)
       "route:export": { command: "vpx packages/route/src/export.ts", cache: false },
       "route:build": { command: "vpx packages/route/src/build.ts", cache: false },
+      // the journey router (crates/route) as WebAssembly, committed: apps/web/src/lib/route.wasm
+      "route:wasm": {
+        command:
+          "cargo build -q --release -p zugx-route --target wasm32-unknown-unknown && cp target/wasm32-unknown-unknown/release/zugx_route.wasm apps/web/src/lib/route.wasm",
+        cache: false,
+      },
       "kursbuch:pdf": { command: "vpx e2e/scripts/kursbuch-pdf.ts", cache: false },
       "netz:build": { command: "vpx packages/netz/src/build.ts", cache: false },
       "netz:check": { command: "vpx packages/netz/scripts/check.ts", cache: false },
