@@ -10,7 +10,8 @@ import { addDays, daysBetween, viennaDate, viennaMinutes } from "../lib/format.t
 import { useKeys } from "../lib/keys.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { loadStations, stationById } from "../lib/stations.ts";
-import { countryOfPath, countryOfStation, usableFiles } from "../lib/country.ts";
+import { countryOfPath, countryOfStation } from "../lib/country.ts";
+import { departureFiles } from "../lib/departure-files.ts";
 import { categoryColor } from "../lib/products.ts";
 import { trainSlug } from "../lib/url.ts";
 import type { TipContent } from "../lib/tip.ts";
@@ -29,11 +30,7 @@ interface Departures {
   names: Record<string, string>;
 }
 
-const files = usableFiles(
-  import.meta.glob<{ default: Departures }>(
-    "../../../../packages/trains/data/**/departures/*.toml",
-  ),
-);
+const files = departureFiles<Departures>();
 const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();

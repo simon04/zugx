@@ -11,7 +11,8 @@ import { normalize } from "../lib/normalize.ts";
 import { loadStations, type Station } from "../lib/stations.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { liveMode } from "../lib/live.ts";
-import { country, countryOfStation, loadPerCountry, usableFiles } from "../lib/country.ts";
+import { country, countryOfStation, loadPerCountry } from "../lib/country.ts";
+import { posterStations } from "../lib/departure-files.ts";
 
 const { t } = useI18n();
 /**
@@ -26,12 +27,6 @@ void loadPerCountry(
     }),
   ),
 ).then((parts) => (abbr.value = Object.assign({}, ...parts.reverse().map(([, a]) => a))));
-/** stations with a departure plan (the files are loaded only when opened) */
-const POSTERS = new Set(
-  Object.keys(
-    usableFiles(import.meta.glob("../../../../packages/trains/data/**/departures/*.toml")),
-  ).map((p) => /([^/]+)\.toml$/.exec(p)?.[1]),
-);
 
 const list = shallowRef<Station[]>([]);
 const all = shallowRef<Station[]>([]);
@@ -108,7 +103,7 @@ const letters = computed(() => {
 });
 /** Live on: the live board; off: the departure plan (timetable), where there is one */
 const link = (s: Station) =>
-  !liveMode.value && POSTERS.has(s.id) ? `/station/${s.id}/plan` : `/station/${s.id}`;
+  !liveMode.value && posterStations.has(s.id) ? `/station/${s.id}/plan` : `/station/${s.id}`;
 
 usePageTitle(() => [t("stations.title")]);
 </script>
