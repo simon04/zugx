@@ -104,6 +104,9 @@ fixups = [
     and b.fm between a.lm and a.lm + 30
   """,
   "delete from nx where a in (select a from nx group by a having count(*) > 1) or b in (select b from nx group by b having count(*) > 1)",
+  # (the updates below look nx and ch up per stop time: without indexes 30 s of full scans)
+  "create index temp.nx_a on nx (a, lseq)",
+  "create index temp.nx_b on nx (b, fseq)",
   """
   create temp table ch as
   with recursive c(head, trip, k, off) as (
@@ -113,6 +116,8 @@ fixups = [
   )
   select * from c
   """,
+  "create index temp.ch_trip on ch (trip)",
+  "create index temp.ch_head on ch (head)",
   """
   update stop_times set
     departure_time = (select f.departure_time from nx join stop_times f on f.trip_id = nx.b and f.stop_sequence = nx.fseq
