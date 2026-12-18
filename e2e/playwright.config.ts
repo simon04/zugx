@@ -4,8 +4,6 @@ export default defineConfig({
   testDir: "./tests",
   timeout: 30_000,
   retries: process.env.CI ? 1 : 0,
-  // CI: one worker per core (the default is half of them)
-  workers: process.env.CI ? "100%" : undefined,
   use: { baseURL: "http://127.0.0.1:5188", trace: "retain-on-failure" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
