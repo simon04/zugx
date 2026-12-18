@@ -310,7 +310,8 @@ export default {
     train: "Vlak",
     name: "Ime",
     preset: "Tip",
-    presetTip: "Začetne vrednosti tipičnega vlaka te kategorije; nastavljive v naslednjih stolpcih",
+    presetTip:
+      "Tip vozila z voznodinamičnimi lastnostmi (največja hitrost, pospešek ob speljevanju, moč, zaviranje, masa, dolžina); nastavljivo v naslednjih stolpcih",
     a0Tip: "Pospešek ob speljevanju, m/s²",
     powerTip: "Moč na kolesu na maso, kW/t",
     brakeTip: "Službeno zaviranje, m/s²",
@@ -358,6 +359,13 @@ export default {
       "Najkrajši razmik tam brez konflikta v katerem koli odseku (rdeče: sedanji razmik je krajši)",
     blocksNote:
       "Čas zasedenosti odseka: od mimovožnje predsignala (1000 m pred odsekom ali odhoda s postanka vmes) minus 0,4′ za postavitev vozne poti in vidnost/reakcijo, dokler konec vlaka ne sprosti odseka, plus 0,1′ za razrešitev – kot v plošči zmogljivosti grafikona. V diagramu kot pravokotniki, rdeče = konflikt. Desno: najmanjše zaporedje pri drugih dolžinah odsekov – krajši odseki pomagajo vse manj, zavorna pot in približevanje ostaneta.",
+    vehicleGroups: {
+      emu: "Elektromotorni vlaki",
+      dmu: "Dizelski motorni vlaki",
+      loco: "Z lokomotivo",
+      freight: "Tovorni vlak",
+      category: "Tipično po kategoriji",
+    },
   },
   stats: {
     title: "Statistika",

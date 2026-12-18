@@ -314,7 +314,8 @@ export default {
     train: "Zug",
     name: "Name",
     preset: "Typ",
-    presetTip: "Startwerte eines typischen Zuges dieser Gattung; in den nächsten Spalten anpassbar",
+    presetTip:
+      "Fahrzeugtyp mit seinen fahrdynamischen Werten (Höchstgeschwindigkeit, Anfahrbeschleunigung, Leistung, Bremsen, Masse, Länge); in den nächsten Spalten anpassbar",
     a0Tip: "Anfahrbeschleunigung, m/s²",
     powerTip: "Leistung am Rad je Masse, kW/t",
     brakeTip: "Betriebsbremsung, m/s²",
@@ -362,6 +363,13 @@ export default {
       "Der kürzeste Abstand dort ohne Konflikt in einem Block (rot: der jetzige Abstand ist kürzer)",
     blocksNote:
       "Sperrzeit je Block: ab Vorbeifahrt am Vorsignal (1000 m vor dem Block, oder Abfahrt eines Halts dazwischen) minus 0,4′ Fahrstraßenbildung und Sicht-/Reaktionszeit, bis das Zugende den Block geräumt hat, plus 0,1′ Auflösezeit – wie im Kapazitäts-Panel des Bildfahrplans. Im Diagramm als Kästchen, rot = Konflikt. Rechts: die Mindestzugfolgezeit bei anderen Blocklängen – kürzere Blöcke bringen immer weniger, Bremsweg und Annäherung bleiben.",
+    vehicleGroups: {
+      emu: "Elektrotriebwagen",
+      dmu: "Dieseltriebwagen",
+      loco: "Lokbespannt",
+      freight: "Güterzug",
+      category: "Typisch je Gattung",
+    },
   },
   stats: {
     title: "Statistik",

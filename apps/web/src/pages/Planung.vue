@@ -5,7 +5,7 @@
 // time–distance diagram. Everything is kept in this browser (localStorage), export/import as
 // JSON. Calculation: lib/plan.ts.
 import type { VzgElevation, VzgIndex, VzgLine } from "@zugx/vzg";
-import { VEHICLES } from "@zugx/vzg/dynamics";
+import { VEHICLE_TYPES, VEHICLES } from "@zugx/vzg/dynamics";
 import { useLocalStorage } from "@vueuse/core";
 import { computed, ref, shallowRef, watch } from "vue";
 import { useI18n } from "../i18n/index.ts";
@@ -17,6 +17,7 @@ import { usePageTitle } from "../lib/title.ts";
 import { vzgElevation, vzgFile, vzgLine } from "../lib/vzg-data.ts";
 import {
   COLORS,
+  DEFAULT_PRESET,
   gradeSections,
   headways,
   lengthOf,
@@ -26,7 +27,7 @@ import {
   planBounds,
   planBoxes,
   planSpeeds,
-  PRESETS,
+  presetVehicle,
   runTrain,
   scenarios,
   stationsOf,
@@ -139,8 +140,8 @@ function addTrain() {
   const tr: PlanTrain = {
     id: Math.random().toString(36).slice(2, 8),
     name: `${t("plan.train")} ${n + 1}`,
-    preset: "R",
-    veh: { ...VEHICLES.R! },
+    preset: DEFAULT_PRESET,
+    veh: presetVehicle(DEFAULT_PRESET),
     from: st[0]?.km ?? 0,
     to: st.at(-1)?.km ?? 1,
     dep: 8 * 60 + n * 10,
@@ -159,7 +160,8 @@ function setVeh(tr: PlanTrain, k: keyof PlanTrain["veh"], v: string) {
   if (Number.isFinite(n) && n > 0) setTrain(tr.id, { veh: { ...tr.veh, [k]: n } });
 }
 function setPreset(tr: PlanTrain, preset: string) {
-  setTrain(tr.id, { preset, veh: { ...VEHICLES[preset]! } });
+  // the type's length replaces a length set by hand
+  setTrain(tr.id, { preset, veh: presetVehicle(preset), length: undefined });
 }
 function setNum(tr: PlanTrain, k: "dwell" | "supplement", v: string) {
   const n = Number(v.replace(",", "."));
@@ -186,6 +188,10 @@ function copyTrain(tr: PlanTrain) {
     ],
   });
 }
+const GROUPS = ["emu", "dmu", "loco", "freight"] as const;
+const typesOf = (g: (typeof GROUPS)[number]) =>
+  Object.entries(VEHICLE_TYPES).filter(([, ty]) => ty.group === g);
+const CATEGORIES = Object.keys(VEHICLES);
 const clock = (m: number) => hhmm(Math.round(m)).padStart(5, "0");
 
 const runs = computed(() =>
@@ -636,7 +642,14 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
                   :value="tr.preset"
                   @change="setPreset(tr, ($event.target as HTMLSelectElement).value)"
                 >
-                  <option v-for="c in PRESETS" :key="c" :value="c">{{ c }}</option>
+                  <optgroup v-for="g in GROUPS" :key="g" :label="$t(`plan.vehicleGroups.${g}`)">
+                    <option v-for="[id, ty] in typesOf(g)" :key="id" :value="id">
+                      {{ ty.name }}
+                    </option>
+                  </optgroup>
+                  <optgroup :label="$t('plan.vehicleGroups.category')">
+                    <option v-for="c in CATEGORIES" :key="c" :value="c">{{ c }}</option>
+                  </optgroup>
                 </select>
               </td>
               <td>

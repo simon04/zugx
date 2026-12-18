@@ -49,6 +49,138 @@ export const VEHICLES: Record<string, Vehicle> = {
   R: { ...MU, vmax: 140 },
   S: { ...MU, vmax: 140 },
 };
+/** a vehicle type: rolling stock as typically formed (planning: the type, not the category) */
+export interface VehicleType extends Vehicle {
+  name: string;
+  /** electric / diesel multiple unit, loco-hauled passenger train, freight train */
+  group: "emu" | "dmu" | "loco" | "freight";
+  /** train length, m */
+  length: number;
+  mass: number;
+}
+
+/**
+ * Typical vehicle types in Austria. Power and mass from the published specifications (power at
+ * the rail ≈ rated power, mass with a typical load); starting acceleration and braking typical
+ * of the type, not measured.
+ */
+export const VEHICLE_TYPES: Record<string, VehicleType> = {
+  "4024": {
+    ...MU,
+    name: "4024 Talent",
+    group: "emu",
+    vmax: 140,
+    a0: 1.0,
+    power: 11.5,
+    mass: 132,
+    length: 67,
+  },
+  "4744": {
+    ...MU,
+    name: "4744/4746 Cityjet",
+    group: "emu",
+    vmax: 160,
+    a0: 1.0,
+    power: 16.5,
+    mass: 158,
+    length: 75,
+  },
+  "4020": {
+    ...MU,
+    name: "4020",
+    group: "emu",
+    vmax: 120,
+    a0: 0.7,
+    power: 8.5,
+    mass: 140,
+    length: 69,
+  },
+  KISS: {
+    ...MU,
+    name: "KISS (6 cars)",
+    group: "emu",
+    vmax: 200,
+    a0: 0.9,
+    power: 20,
+    mass: 300,
+    length: 150,
+  },
+  "5022": {
+    ...MU,
+    name: "5022 Desiro",
+    group: "dmu",
+    vmax: 120,
+    a0: 0.8,
+    power: 7.5,
+    mass: 75,
+    length: 42,
+  },
+  "5047": {
+    ...MU,
+    name: "5047",
+    group: "dmu",
+    vmax: 120,
+    a0: 0.7,
+    power: 8.5,
+    mass: 50,
+    length: 25,
+  },
+  RJ7: {
+    ...LOCO,
+    name: "Railjet (1116 + 7)",
+    group: "loco",
+    vmax: 230,
+    a0: 0.45,
+    power: 13.3,
+    mass: 480,
+    length: 205,
+  },
+  CS5: {
+    ...LOCO,
+    name: "1144 + 5 CityShuttle",
+    group: "loco",
+    vmax: 140,
+    a0: 0.55,
+    power: 16,
+    mass: 330,
+    length: 140,
+  },
+  NJ10: {
+    ...LOCO,
+    name: "Nightjet (1116 + 10)",
+    group: "loco",
+    vmax: 230,
+    a0: 0.35,
+    power: 10.5,
+    mass: 610,
+    length: 270,
+  },
+  G1200: {
+    name: "Freight 1200 t (1116)",
+    group: "freight",
+    vmax: 100,
+    a0: 0.2,
+    power: 5.3,
+    brake: 0.35,
+    r0: 1.5,
+    k: 0.0004,
+    mass: 1200,
+    length: 550,
+  },
+  G2000: {
+    name: "Freight 2000 t (1116)",
+    group: "freight",
+    vmax: 100,
+    a0: 0.13,
+    power: 3.2,
+    brake: 0.3,
+    r0: 1.4,
+    k: 0.0004,
+    mass: 2000,
+    length: 650,
+  },
+};
+
 /** the model for a category (unknown: a regional multiple unit) */
 export const vehicleFor = (cat: string): Vehicle => VEHICLES[cat.toUpperCase()] ?? MU;
 

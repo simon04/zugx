@@ -3,6 +3,9 @@ import { vehicleFor } from "@zugx/vzg/dynamics";
 import { CURVE_DEFAULTS } from "./curve-speed.ts";
 import {
   gradeSections,
+  lengthOf,
+  massOf,
+  presetVehicle,
   headways,
   markPlanConflicts,
   planBounds,
@@ -173,5 +176,17 @@ describe("planning profile", () => {
     const dc = planBoxes(c, bounds);
     markPlanConflicts([...da, ...dc], [0, 10], false);
     expect(dc.some((x) => x.conflict)).toBe(false);
+  });
+});
+
+describe("presetVehicle", () => {
+  it("takes the type's dynamics, mass and length", () => {
+    const veh = presetVehicle("5022");
+    expect(veh.vmax).toBe(120);
+    expect("name" in veh).toBe(false);
+    const tr = { preset: "5022", veh } as Parameters<typeof lengthOf>[0];
+    expect(lengthOf(tr)).toBe(42);
+    expect(massOf(tr)).toBe(75);
+    expect(presetVehicle("R").vmax).toBe(140);
   });
 });

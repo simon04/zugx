@@ -314,7 +314,7 @@ export default {
     name: "Nombre",
     preset: "Tipo",
     presetTip:
-      "Valores iniciales de un tren típico de esta categoría; ajustables en las columnas siguientes",
+      "Tipo de vehículo con sus características dinámicas (velocidad máxima, aceleración de arranque, potencia, frenado, masa, longitud); ajustables en las columnas siguientes",
     a0Tip: "Aceleración de arranque, m/s²",
     powerTip: "Potencia en rueda por masa, kW/t",
     brakeTip: "Frenado de servicio, m/s²",
@@ -362,6 +362,13 @@ export default {
       "El intervalo más corto allí sin conflicto en ningún cantón (rojo: el intervalo actual es menor)",
     blocksNote:
       "Tiempo de bloqueo por cantón: desde el paso por la señal avanzada (1000 m antes del cantón, o la salida de una parada intermedia) menos 0,4′ de formación del itinerario y visibilidad/reacción, hasta que la cola libera el cantón, más 0,1′ de liberación – como en el panel de capacidad del gráfico de circulación. Rectángulos en el diagrama, rojo = conflicto. A la derecha: el intervalo mínimo con otras longitudes de cantón – cantones más cortos ayudan cada vez menos, el frenado y la aproximación se mantienen.",
+    vehicleGroups: {
+      emu: "Automotores eléctricos",
+      dmu: "Automotores diésel",
+      loco: "Con locomotora",
+      freight: "Mercancías",
+      category: "Típico por categoría",
+    },
   },
   stats: {
     title: "Estadísticas",

@@ -310,7 +310,7 @@ export default {
     name: "Name",
     preset: "Type",
     presetTip:
-      "Starting values of a typical train of this category; adjust them in the next columns",
+      "Vehicle type with its running characteristics (top speed, starting acceleration, power, braking, mass, length); adjust them in the next columns",
     a0Tip: "Starting acceleration, m/s²",
     powerTip: "Power at the wheel per mass, kW/t",
     brakeTip: "Service braking, m/s²",
@@ -358,6 +358,13 @@ export default {
       "The shortest gap there without a conflict in any block (red: the current gap is shorter)",
     blocksNote:
       "Blocking time per block: from passing the distant signal (1000 m before the block, or the departure of a stop in between) minus 0.4′ route setting and sight/reaction, until the tail has cleared the block, plus 0.1′ release – as in the capacity panel of the graphic timetable. Boxes in the diagram, red = conflict. The columns on the right: the minimum headway with other block lengths – shorter blocks help less and less, the braking and the approach stay.",
+    vehicleGroups: {
+      emu: "Electric multiple units",
+      dmu: "Diesel multiple units",
+      loco: "Loco-hauled",
+      freight: "Freight",
+      category: "Typical per category",
+    },
   },
   stats: {
     title: "Statistics",

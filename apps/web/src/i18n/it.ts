@@ -313,7 +313,7 @@ export default {
     name: "Nome",
     preset: "Tipo",
     presetTip:
-      "Valori iniziali di un treno tipico di questa categoria; modificabili nelle colonne seguenti",
+      "Tipo di veicolo con le sue caratteristiche dinamiche (velocità massima, accelerazione di avviamento, potenza, frenatura, massa, lunghezza); modificabili nelle colonne seguenti",
     a0Tip: "Accelerazione di avviamento, m/s²",
     powerTip: "Potenza alla ruota per massa, kW/t",
     brakeTip: "Frenatura di servizio, m/s²",
@@ -362,6 +362,13 @@ export default {
       "Il distacco minimo lì senza conflitti in nessuna sezione (rosso: il distacco attuale è minore)",
     blocksNote:
       "Tempo di occupazione per sezione: dal passaggio al segnale di avviso (1000 m prima della sezione, o dalla partenza di una fermata intermedia) meno 0,4′ formazione itinerario e visibilità/reazione, finché la coda ha liberato la sezione, più 0,1′ di liberazione – come nel pannello capacità dell'orario grafico. Rettangoli nel diagramma, rosso = conflitto. A destra: il distanziamento minimo con altre lunghezze di sezione – sezioni più corte aiutano sempre meno, frenatura e avvicinamento restano.",
+    vehicleGroups: {
+      emu: "Elettrotreni",
+      dmu: "Automotrici diesel",
+      loco: "Con locomotiva",
+      freight: "Merci",
+      category: "Tipico per categoria",
+    },
   },
   stats: {
     title: "Statistiche",

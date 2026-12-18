@@ -4,7 +4,7 @@
 // gradients of the elevation profile). Kept in the browser only. See docs/planning-features.md.
 import type { VzgTrack, VzgTrackElevation } from "@zugx/vzg";
 import { BLOCK_DEFAULTS } from "./bf-capacity.ts";
-import { kWh, VEHICLES, type Vehicle } from "@zugx/vzg/dynamics";
+import { kWh, VEHICLE_TYPES, VEHICLES, type Vehicle } from "@zugx/vzg/dynamics";
 import { runProfile, type SpeedSection } from "./buchfahrplan.ts";
 import { CURVE_DEFAULTS, curveProfile, type CurveParams } from "./curve-speed.ts";
 
@@ -50,7 +50,16 @@ export interface PlanProject {
   singleTrack: boolean | null;
 }
 
-export const PRESETS = Object.keys(VEHICLES);
+/** vehicle types first (VEHICLE_TYPES), then the older category presets (VEHICLES) */
+export const PRESETS = [...Object.keys(VEHICLE_TYPES), ...Object.keys(VEHICLES)];
+export const DEFAULT_PRESET = "4744";
+/** the preset's vehicle (a copy, without the type's name and group) */
+export function presetVehicle(id: string): Vehicle {
+  const ty = VEHICLE_TYPES[id];
+  if (!ty) return { ...(VEHICLES[id] ?? VEHICLES.R!) };
+  const { name: _n, group: _g, length: _l, ...veh } = ty;
+  return veh;
+}
 export const COLORS = ["#c8102e", "#2563eb", "#059669", "#d97706", "#7c3aed", "#0891b2"];
 
 export function newProject(line = "", track = "1"): PlanProject {
@@ -152,7 +161,8 @@ export interface PlanRun {
 }
 
 /** the train's mass, t (older projects: the preset's) */
-export const massOf = (tr: PlanTrain) => tr.veh.mass ?? VEHICLES[tr.preset]?.mass ?? 150;
+export const massOf = (tr: PlanTrain) =>
+  tr.veh.mass ?? VEHICLE_TYPES[tr.preset]?.mass ?? VEHICLES[tr.preset]?.mass ?? 150;
 
 export interface PlanStation {
   km: number;
@@ -291,9 +301,11 @@ export function scenarios(
 // ---- blocking times of the test trains (blocking-time theory as in lib/bf-capacity.ts)
 
 const MU_PRESETS = new Set(["S", "R", "REX", "CJX", "WB"]);
-/** the train's length, m (older projects: multiple unit or loco-hauled default) */
+/** the train's length, m (set, else the vehicle type's, else multiple unit or loco-hauled default) */
 export const lengthOf = (tr: PlanTrain) =>
-  tr.length ?? (MU_PRESETS.has(tr.preset) ? BLOCK_DEFAULTS.lengthMU : BLOCK_DEFAULTS.lengthLoco);
+  tr.length ??
+  VEHICLE_TYPES[tr.preset]?.length ??
+  (MU_PRESETS.has(tr.preset) ? BLOCK_DEFAULTS.lengthMU : BLOCK_DEFAULTS.lengthLoco);
 
 /**
  * Block boundaries, km increasing: every station (and both ends), between two stations evenly
