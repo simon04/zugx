@@ -1,0 +1,51 @@
+id = "hirtshalsbanen"
+name = "Hirtshalsbanen"
+operator = "Nordjyske Jernbaner"
+gauge = "1435"
+source = "OpenStreetMap (denmark-261218.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 17.135
+length = 17.135
+speeds = [[0, 7.669, 75, 75], [7.669, 8.305, 60, 60], [8.305, 11.019, 100, 100], [11.019, 11.677, 75, 75], [11.677, 12.993, 100, 100], [12.993, 13.558, 90, 90], [13.558, 17.135, 100, 100]]
+curves = [[0.1, 1.15, 800], [2.025, 2.4, 1050], [3.725, 3.85, 1780], [4.225, 4.475, 960], [6.4, 6.925, 1010], [7.525, 7.8, 620], [7.85, 8.175, 700], [10.975, 11.5, 620], [12.925, 13.6, 760], [14.15, 14.65, 1020], [14.85, 15.925, 1000], [16.325, 16.8, 710], [16.9, 17.025, 610]]
+points = [
+  { km = 0.026, kind = "station", label = "Hirtshals", pos = [57.5917, 9.96342] },
+  { km = 1.164, kind = "station", label = "Lilleheden", pos = [57.58493, 9.97654] },
+  { km = 2.651, kind = "stop", label = "Emmersbæk", pos = [57.57206, 9.97754] },
+  { km = 4.098, kind = "stop", label = "Horne", pos = [57.55934, 9.97253] },
+  { km = 7.398, kind = "station", label = "Tornby", pos = [57.53298, 9.94963] },
+  { km = 10.881, kind = "stop", label = "Vidstrup", pos = [57.5019, 9.94758] },
+  { km = 13.704, kind = "stop", label = "Vellingshøj", pos = [57.48043, 9.96867] },
+  { km = 14.531, kind = "stop", label = "Herregårdsparken", pos = [57.47323, 9.96583] },
+  { km = 16.094, kind = "stop", label = "Teglgårdsvej", pos = [57.46023, 9.96285] },
+  { km = 17.135, kind = "halt", label = "Kvægtorvet", pos = [57.45457, 9.97604] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.179, kmTo = 0.212, length = 33 },
+  { kind = "bridge", kmFrom = 3.023, kmTo = 3.059, length = 36 },
+  { kind = "bridge", kmFrom = 9.691, kmTo = 9.717, length = 26 },
+  { kind = "bridge", kmFrom = 17.053, kmTo = 17.135, length = 81 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qko~Iw{x{@nAkX|AuJ|JoYfHqKnJyEhk@wKbK}AvHPzoAn\\x[nObF~E||AvnB|IpHrLdDlc@lBrEU", v = 75 },
+  { line = "{lc~Iqgv{@xQcJ|N^", v = 60 },
+  { line = "cjb~Iuqv{@~vC`V", v = 100 },
+  { line = "cr}}Iszu{@bGg@vGuDhNkU", v = 75 },
+  { line = "}q|}I}wv{@dw@sxA", v = 100 },
+  { line = "wyz}Iqqy{@xE}FpEsCrFqAzGB", v = 90 },
+  { line = "{{y}Iq`z{@ZB", tunnel = true, v = 100 },
+  { line = "_{y}Im`z{@zg@vIpJxG`QfUjGnF`KxDrLPfFgAjHwDnXoU~EqGjFiNpE{Tz@gHDaI", v = 100 },
+]
+posts = [[0, 57.59177, 9.963], [1, 57.58672, 9.97579], [2, 57.57785, 9.97851], [3, 57.56898, 9.9765], [4, 57.5602, 9.97291], [5, 57.55226, 9.96529], [6, 57.54468, 9.95627], [7, 57.53654, 9.94988], [8, 57.52772, 9.95125], [9, 57.51876, 9.9502], [10, 57.50979, 9.94884], [11, 57.50083, 9.94748], [12, 57.4933, 9.95567], [13, 57.48647, 9.96656], [14, 57.47779, 9.96798], [15, 57.46966, 9.96152], [16, 57.46102, 9.96226], [17, 57.45457, 9.97303]]
+
+[[connections]]
+km = 17.135
+station = "Kvægtorvet"
+lines = [
+  { id = "vendsysselbanen", name = "Vendsysselbanen", km = 33.679 },
+]

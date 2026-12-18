@@ -1,0 +1,66 @@
+id = "frederiksvaerkbanen"
+name = "Frederiksværkbanen"
+operator = "Lokaltog"
+gauge = "1435"
+source = "OpenStreetMap (denmark-261218.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 37.845
+length = 37.845
+speeds = [[0, 0.49, 15, 15], [0.49, 1.189, 40, 40], [1.189, 2.573, 75, 75], [2.573, 9.668, 100, 100], [9.668, 10.374, 75, 75], [10.374, 10.743, 100, 100], [10.743, 10.755, 75, 75], [10.755, 12.739, 100, 100], [12.739, 13.389, 80, 80], [13.389, 13.703, 50, 50], [13.703, 14.033, 40, 40], [14.033, 17.421, 100, 100], [17.421, 17.981, 90, 90], [17.981, 36.889, 100, 100], [36.889, 37.845, 60, 60]]
+curves = [[0.15, 0.75, 530], [0.825, 2.2, 520], [2.875, 3.075, 1010], [6.8, 7, 1260], [9.675, 10.375, 510], [12.75, 13.2, 450], [13.475, 13.875, 290], [14.025, 14.075, 2150], [14.4, 14.725, 1590], [14.775, 15.45, 940], [17.35, 17.65, 710], [17.75, 18, 840], [18.825, 19.1, 830], [19.575, 19.85, 890], [20.125, 20.45, 1340], [21.175, 21.425, 1280], [22.325, 22.55, 1370], [23.15, 23.5, 1490], [26.875, 27.2, 1150], [27.3, 28.25, 1020], [28.475, 29.925, 1060], [30.65, 30.7, 2380], [33.775, 34.25, 1040], [36.825, 37.725, 1010]]
+points = [
+  { km = 0.036, kind = "station", label = "Hundested Havn", pos = [55.96576, 11.84659] },
+  { km = 0.605, kind = "station", label = "Hundested", pos = [55.9636, 11.85274] },
+  { km = 2.501, kind = "stop", label = "Vibehus", pos = [55.96022, 11.87309] },
+  { km = 5.641, kind = "station", label = "Østerbjerg", pos = [55.97679, 11.91369] },
+  { km = 7.699, kind = "station", label = "Dyssekilde", pos = [55.98542, 11.94274] },
+  { km = 9.602, kind = "station", label = "Melby", pos = [55.99143, 11.97141] },
+  { km = 12.393, kind = "stop", label = "Hanehoved", pos = [55.9751, 12.00121] },
+  { km = 13.876, kind = "station", label = "Frederiksværk", pos = [55.96844, 12.01947] },
+  { km = 16.602, kind = "stop", label = "Lille Kregme", pos = [55.94659, 12.03425] },
+  { km = 18.128, kind = "station", label = "Kregme", pos = [55.93492, 12.04653] },
+  { km = 20.343, kind = "station", label = "Ølsted", pos = [55.92312, 12.07337] },
+  { km = 22.326, kind = "stop", label = "Grimstrup", pos = [55.91571, 12.10217] },
+  { km = 25.446, kind = "station", label = "Skævinge", pos = [55.90734, 12.14958] },
+  { km = 29.861, kind = "station", label = "Gørløse", pos = [55.88676, 12.20212] },
+  { km = 34.809, kind = "station", label = "Brødeskov", pos = [55.89355, 12.27953] },
+  { km = 37.806, kind = "station", label = "Favrholm", pos = [55.91066, 12.31432] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.189, kmTo = 1.213, length = 24 },
+  { kind = "bridge", kmFrom = 27.285, kmTo = 27.34, length = 56 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gyqtIsthgAEkEuAmK?uClAsE|FsG", v = 15 },
+  { line = "wqqtIk{igAhW_GjEiEtD}F", v = 40 },
+  { line = "kmptIsqjgAbHsRlAmFlAcNGuNi@gG{BmKwSca@", v = 75 },
+  { line = "qyptIibngAyPi\\sp@u|BueAohEev@ubG", v = 100 },
+  { line = "{zvtIojahAeAqQt@uP~BcLvFuK", v = 75 },
+  { line = "sovtIqhchA|OmT", v = 100 },
+  { line = "u~utI_~chAPU", tunnel = true, v = 75 },
+  { line = "c~utIu~chAvyAsrB", v = 100 },
+  { line = "kcstIirghAlE}HlBiIp@qJRcY", v = 80 },
+  { line = "iwrtIglihAXgRxByH", v = 50 },
+  { line = "urrtIiijhAfDuClKwB", v = 40 },
+  { line = "_artIwqjhAjWwC`XzCvGsBnIqFtEgF~wA}yB", v = 100 },
+  { line = "s|ltI__ohAhFuEnM_ElFqE", v = 90 },
+  { line = "k_ltIgrohAll@gs@fCmGxSav@rH}v@h\\uxA`ReeB`TedAjCmR|k@wcJlFoXrByHhEmKvFyItEwElG}DtDcA", v = 100 },
+  { line = "qjdtIqdkiAf@M", tunnel = true, v = 100 },
+  { line = "iidtI_ekiAhSgEvI}EnHqI`GmLvD_MdDoRvAeU@mW", v = 100 },
+  { line = "}jbtIizniA?_A", tunnel = true, v = 100 },
+  { line = "}jbtIi|niA[c{@wOixH{@kOeDuTyoAeaF", v = 100 },
+  { line = "mtetI_zbjAgHiPkJmLsK{FcLiA", v = 60 },
+]
+posts = [[0, 55.9658, 11.84602], [1, 55.96016, 11.85401], [2, 55.95707, 11.86739], [3, 55.96356, 11.87845], [4, 55.96875, 11.89157], [5, 55.97375, 11.90492], [6, 55.97854, 11.91853], [7, 55.98317, 11.93228], [8, 55.98636, 11.94731], [9, 55.98954, 11.96235], [10, 55.99183, 11.97762], [11, 55.98527, 11.98816], [12, 55.97795, 11.99749], [13, 55.971, 12.00746], [14, 55.96733, 12.01954], [15, 55.9584, 12.01984], [16, 55.95084, 12.02827], [17, 55.94373, 12.0381], [18, 55.93591, 12.04549], [19, 55.92842, 12.05433], [20, 55.92406, 12.06817], [21, 55.92005, 12.08243], [22, 55.91667, 12.09722], [23, 55.91297, 12.11178], [24, 55.91023, 12.12696], [25, 55.90825, 12.14261], [26, 55.9063, 12.15827], [27, 55.90439, 12.17394], [28, 55.89863, 12.18561], [29, 55.89016, 12.19042], [30, 55.8867, 12.20451], [31, 55.88713, 12.22052], [32, 55.88799, 12.23649], [33, 55.88884, 12.25245], [34, 55.88989, 12.26835], [35, 55.89445, 12.28213], [36, 55.89929, 12.29566], [37, 55.90423, 12.30903]]
+
+[[connections]]
+km = 37.806
+station = "Favrholm"
+lines = [
+  { id = "nordbanen", name = "Nordbanen", km = 1.909 },
+]

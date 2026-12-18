@@ -1,0 +1,57 @@
+id = "naerumbanen"
+name = "Nærumbanen"
+operator = "Lokaltog"
+gauge = "1435"
+source = "OpenStreetMap (denmark-261218.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 7.629
+length = 7.629
+speeds = [[0, 0.14, 40, 40], [0.14, 1.253, 75, 75], [1.253, 1.783, 45, 45], [1.783, 2.24, 60, 60], [2.24, 3.211, 75, 75], [3.211, 3.549, 40, 40], [3.549, 4.331, 75, 75], [4.331, 4.437, 60, 60], [4.437, 7.315, 75, 75], [7.315, 7.629, 60, 60]]
+curves = [[0.1, 0.9, 300], [1.1, 1.325, 1310], [1.525, 2.425, 320], [2.475, 2.825, 370], [2.9, 3.625, 500], [3.675, 4.25, 530], [4.3, 4.475, 860], [4.55, 5.15, 390], [5.575, 5.725, 1430], [6.025, 6.225, 810], [6.3, 6.8, 680], [6.85, 7.15, 730], [7.2, 7.5, 330]]
+points = [
+  { km = 0.016, kind = "station", label = "Jægersborg", pos = [55.76174, 12.52123] },
+  { km = 1.207, kind = "stop", label = "Nørgaardsvej", pos = [55.77063, 12.51312] },
+  { km = 1.269, kind = "stop", label = "Nørgaardsvej", pos = [55.77081, 12.51276] },
+  { km = 1.845, kind = "stop", label = "Lyngby Lokal", pos = [55.77392, 12.50561] },
+  { km = 1.898, kind = "stop", label = "Lyngby Lokal", pos = [55.77395, 12.50507] },
+  { km = 3.337, kind = "station", label = "Fuglevad", pos = [55.78496, 12.49736] },
+  { km = 4.407, kind = "stop", label = "Brede", pos = [55.79373, 12.50082] },
+  { km = 5.421, kind = "station", label = "Ørholm", pos = [55.79976, 12.50978] },
+  { km = 6.092, kind = "stop", label = "Ravnholm", pos = [55.80206, 12.51962] },
+  { km = 7.607, kind = "station", label = "Nærum", pos = [55.81387, 12.52819] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.519, kmTo = 1.562, length = 42 },
+  { kind = "bridge", kmFrom = 2.141, kmTo = 2.152, length = 12 },
+  { kind = "bridge", kmFrom = 6.443, kmTo = 6.495, length = 52 },
+  { kind = "bridge", kmFrom = 6.678, kmTo = 6.695, length = 17 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}}isImtlkAoCjJ", v = 40 },
+  { line = "mbjsIailkAeBpCsBrAqCTaCs@", v = 75 },
+  { line = "{qjsIyblkA[M", tunnel = true, v = 75 },
+  { line = "wrjsIgclkAyGmAgFfC}BzDcNv]", v = 75 },
+  { line = "{uksIy|jkA}N`VqApEg@`G", v = 45 },
+  { line = "silsIcwikA[jM_ApGaC`GkDfD", v = 60 },
+  { line = "}ulsI{rhkAeDr@gK{AkDh@_DjCaKxOkCzAyDb@", v = 75 },
+  { line = "_hnsIsygkAuGqAwGaH", v = 40 },
+  { line = "mynsIgehkAqHiLeFwC_L}@mIxD", v = 75 },
+  { line = "sapsImshkA{DjA", v = 60 },
+  { line = "ogpsIaqhkAuHt@iD_@mE{CuDoH{AsH{Huu@qH_c@aBcHgH_QkHaJ_EoBoNmDwNwM", v = 75 },
+  { line = "{sssI}`nkA{DWeJ|D", v = 60 },
+]
+posts = [[0, 55.76175, 12.52183], [1, 55.76917, 12.51592], [2, 55.77423, 12.50352], [3, 55.78202, 12.49788], [4, 55.79018, 12.50202], [5, 55.79848, 12.50339], [6, 55.80171, 12.51829], [7, 55.80884, 12.5266]]
+
+[[connections]]
+km = 0.016
+station = "Jægersborg"
+lines = [
+  { id = "810", ref = "810", name = "Høje Taastrup-banen", km = 31.947 },
+  { id = "koege-bugt-banen", name = "Køge Bugt-banen", km = -24.882 },
+  { id = "nordbanen", name = "Nordbanen", km = 23.93 },
+]

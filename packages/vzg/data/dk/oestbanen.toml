@@ -1,0 +1,59 @@
+id = "oestbanen"
+name = "Østbanen"
+operator = "Lokaltog"
+gauge = "1435"
+source = "OpenStreetMap (denmark-261218.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 30.739
+length = 30.739
+speeds = [[0, 0.492, 40, 40], [0.492, 2.954, 80, 80], [2.954, 3.801, 75, 75], [3.801, 5.141, 100, 100], [5.141, 5.414, 90, 90], [5.414, 7.59, 100, 100], [7.59, 8.215, 80, 80], [8.215, 16.822, 100, 100], [16.822, 17.354, 90, 90], [17.354, 17.935, 40, 40], [17.935, 17.974, 75, 75], [17.974, 18.13, 40, 40], [18.13, 30.027, 100, 100], [30.027, 30.739, 70, 70]]
+curves = [[0.1, 0.275, 1680], [0.65, 0.925, 1010], [1.175, 1.45, 790], [2.3, 2.425, 1120], [2.725, 2.825, 1330], [3, 3.125, 1840], [3.325, 4.05, 730], [4.25, 5.05, 760], [5.225, 5.475, 670], [7.575, 8, 450], [12.875, 13.4, 960], [17.975, 18.475, 800], [19.65, 20.225, 1340], [22.025, 22.825, 970], [24.575, 24.65, 2860], [28.425, 28.625, 1370], [29.375, 29.75, 1010], [30.025, 30.125, 1510], [30.425, 30.55, 1360]]
+points = [
+  { km = 0.058, kind = "station", label = "Faxe Ladeplads", pos = [55.21698, 12.16195] },
+  { km = 3.333, kind = "station", label = "Faxe Syd", pos = [55.24215, 12.13694] },
+  { km = 8.148, kind = "stop", label = "Tokkerup", pos = [55.28328, 12.14273] },
+  { km = 11.176, kind = "signal", signal = "distant" },
+  { km = 12.412, kind = "station", label = "Karise", pos = [55.307, 12.19562] },
+  { km = 12.497, kind = "signal", signal = "combined" },
+  { km = 16.112, kind = "stop", label = "Lille Linde", pos = [55.33658, 12.21926] },
+  { km = 17.876, kind = "station", label = "Hårlev", pos = [55.35176, 12.22736] },
+  { km = 20.377, kind = "stop", label = "Himlingøje", pos = [55.37242, 12.21558] },
+  { km = 21.609, kind = "station", label = "Grubberholm", pos = [55.38011, 12.20155] },
+  { km = 24.049, kind = "station", label = "Vallø", pos = [55.40012, 12.1921] },
+  { km = 26.747, kind = "station", label = "Egøje", pos = [55.42434, 12.19004] },
+  { km = 30.533, kind = "station", label = "Køge", pos = [55.45795, 12.18687] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 15.493, kmTo = 15.503, length = 10 },
+  { kind = "bridge", kmFrom = 29.928, kmTo = 29.953, length = 25 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "an_pI}lfiAkLvHqJ|I", v = 40 },
+  { line = "_g`pIgxeiAcInH{EpG}Mr\\{BlDut@rf@oQfRaIhG", v = 80 },
+  { line = "a}cpI}_biAoTrSyCbByFpAsHyB", v = 75 },
+  { line = "yhepImiaiAoGgF}Q_UiHmDsGYwEv@{G~B_GzD", v = 100 },
+  { line = "ymgpIiabiA}EhDsFzA", v = 90 },
+  { line = "k|gpIcyaiAuY|@q~Ah@", v = 100 },
+  { line = "svkpI{uaiAoFu@mEwDcLaZ", v = 80 },
+  { line = "uqlpIkxbiAsbDykJgGeLiG}GkP}IiyAcs@gpAej@", v = 100 },
+  { line = "ybxpIqeriAu[gN", v = 90 },
+  { line = "o_ypIytriAe^uO", v = 40 },
+  { line = "u~ypIoesiAcAc@", v = 75 },
+  { line = "y`zpIsfsiAoGkB", v = 40 },
+  { line = "iizpI_jsiAaGKyH`Bs~@rc@wKrHyMbSwiAjfCyHdK_KbGeIvAslBq@ipE~WmHvAoj@fRcFv@yFCqRyC", v = 100 },
+  { line = "owmqIg|jiAoWmIsMmB", v = 70 },
+]
+posts = [[0, 55.21649, 12.16223], [1, 55.22412, 12.15423], [2, 55.23169, 12.1463], [3, 55.23975, 12.13937], [4, 55.24797, 12.13749], [5, 55.25624, 12.14075], [6, 55.265, 12.13825], [7, 55.27399, 12.13813], [8, 55.28242, 12.14092], [9, 55.28801, 12.1533], [10, 55.29357, 12.16571], [11, 55.29914, 12.17812], [12, 55.30469, 12.19054], [13, 55.31032, 12.20286], [14, 55.31848, 12.20913], [15, 55.32702, 12.21407], [16, 55.33562, 12.21873], [17, 55.34423, 12.22331], [18, 55.35283, 12.2279], [19, 55.36152, 12.22519], [20, 55.36988, 12.21951], [21, 55.37629, 12.20843], [22, 55.38254, 12.19706], [23, 55.39068, 12.19196], [24, 55.39967, 12.19213], [25, 55.40866, 12.19186], [26, 55.41763, 12.19078], [27, 55.4266, 12.1897], [28, 55.43557, 12.18864], [29, 55.44443, 12.18623], [30, 55.45327, 12.18509]]
+
+[[connections]]
+km = 30.533
+station = "Køge"
+lines = [
+  { id = "4", ref = "4", name = "Lille Syd", km = 22.512 },
+  { id = "koege-bugt-banen", name = "Køge Bugt-banen", km = 38.858 },
+]

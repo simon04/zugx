@@ -1,0 +1,30 @@
+id = "vemb-lemvig-thyboroen-jernbane"
+name = "Vemb-Lemvig-Thyborøn Jernbane"
+operator = "Midtjyske Jernbaner A/S"
+gauge = "1435"
+source = "OpenStreetMap (denmark-261218.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 15.39
+length = 15.39
+speeds = [[0, 14.443, 75, 75], [14.443, 14.96, 75, 50], [14.96, 15.39, 30, 30]]
+curves = [[1.8, 2, 940], [2.5, 2.65, 1300], [3.675, 3.95, 920], [5.775, 6.275, 390], [6.775, 7.025, 560], [7.075, 7.5, 490], [7.625, 7.85, 730], [8.425, 8.7, 600], [8.75, 9, 650], [9.175, 9.575, 430], [9.65, 10, 560], [10.1, 10.45, 690], [11.3, 11.525, 790], [11.775, 11.975, 1230], [13.625, 13.85, 920], [14.1, 14.25, 1050], [14.425, 14.75, 600], [14.8, 15.05, 820]]
+points = [
+  { km = 0.432, kind = "station", label = "Fåre", pos = [56.45404, 8.26171] },
+  { km = 5.503, kind = "station", label = "Ramme", pos = [56.48891, 8.21053] },
+  { km = 9.548, kind = "station", label = "Bonnet", pos = [56.521, 8.22305] },
+  { km = 12.455, kind = "stop", label = "Armose", pos = [56.52933, 8.26572] },
+  { km = 14.187, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 14.985, kind = "signal", signal = "main,speed_limit", dir = -1 },
+  { km = 15.327, kind = "signal", signal = "main", dir = -1 },
+  { km = 15.38, kind = "station", label = "Lemvig", pos = [56.54699, 8.30004] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yppwIgmmq@usA`sBcd@r]it@b|@oF~KebAhxCaD|EeDpBwC`@aEk@q_@wKqCcCmIyM{EeDwEo@qQl@_h@_SaCsBkKaRqQgLwD{EyC_K}CwWKwLfB}XB}PwLo`BgB}L{Is]}BmGcbAi_CuD}FkPwQmNyV_CqIgEa\\", v = 75 },
+  { line = "s{bxI_`sq@iMgb@", v = 30 },
+]
+posts = [[0, 56.45085, 8.26596], [1, 56.45801, 8.25612], [2, 56.46528, 8.24658], [3, 56.47325, 8.23914], [4, 56.48049, 8.22967], [5, 56.48608, 8.21691], [6, 56.49195, 8.20472], [7, 56.50057, 8.20779], [8, 56.50905, 8.21135], [9, 56.51709, 8.21797], [10, 56.52148, 8.23005], [11, 56.52257, 8.24594], [12, 56.52655, 8.26028], [13, 56.53273, 8.27211], [14, 56.53935, 8.28301], [15, 56.54493, 8.29511]]

@@ -1,0 +1,61 @@
+id = "lille-nord"
+name = "Lille Nord"
+operator = "Lokaltog"
+gauge = "1435"
+source = "OpenStreetMap (denmark-261218.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 21.043
+length = 21.043
+speeds = [[0, 1.067, 60, 60], [1.067, 1.868, 80, 80], [1.868, 8.256, 100, 100], [8.256, 8.782, 75, 75], [8.782, 20.342, 100, 100], [20.342, 20.51, 60, 60], [20.51, 20.553, 100, 100], [20.553, 20.93, 60, 60], [20.93, 21.043, 40, 40]]
+curves = [[0.1, 0.175, 1570], [0.275, 0.325, 2450], [0.775, 1.025, 720], [1.075, 1.925, 620], [4.5, 4.625, 1820], [5.35, 5.525, 1980], [6.025, 6.525, 980], [8.275, 8.725, 570], [10.15, 10.65, 1650], [11.525, 11.95, 1630], [14.25, 14.925, 980], [15.8, 16.475, 1740], [18.825, 18.9, 2520], [19.175, 19.4, 2140], [19.5, 19.9, 1470], [20.25, 20.675, 1050], [20.875, 20.925, 1690]]
+points = [
+  { km = 0.051, kind = "station", label = "Hillerød", pos = [55.92767, 12.31139] },
+  { km = 5.214, kind = "stop", label = "Grønholt", pos = [55.95318, 12.36944] },
+  { km = 7.316, kind = "stop", label = "Kratbjerg", pos = [55.96642, 12.39205] },
+  { km = 8.876, kind = "station", label = "Fredensborg", pos = [55.97703, 12.40695] },
+  { km = 11.73, kind = "stop", label = "Langerød", pos = [55.98123, 12.45155] },
+  { km = 15.165, kind = "stop", label = "Kvistgård", pos = [55.99052, 12.5028] },
+  { km = 17.437, kind = "stop", label = "Mørdrup", pos = [56.00217, 12.53275] },
+  { km = 17.508, kind = "stop", label = "Mørdrup", pos = [56.00228, 12.53308] },
+  { km = 20.779, kind = "station", label = "Snekkersten", pos = [56.00932, 12.58317] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.325, kmTo = 3.366, length = 42 },
+  { kind = "tunnel", kmFrom = 15.883, kmTo = 15.956, length = 73 },
+  { kind = "bridge", kmFrom = 16.624, kmTo = 16.781, length = 157 },
+  { kind = "bridge", kmFrom = 20.057, kmTo = 20.075, length = 18 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "oijtI}pcjAql@uN_EGmF|@", v = 60 },
+  { line = "odltI}~cjAqKVoGcDiHyK_EqP", v = 80 },
+  { line = "{hmtIuaejAkq@{aGcSoiAoQsr@iEyMoIiNwwAytA", v = 100 },
+  { line = "mkstIsvtjAyEeFkCeFsByGuByN", v = 75 },
+  { line = "}}stIs}ujAkZcmCeAka@dA_|AS}PgAiTeI{dAsOccDuCkSuGySkm@aeA", v = 100 },
+  { line = "wrwtIskjkA{AeD", tunnel = true, v = 100 },
+  { line = "suwtIypjkAwHwToEmSat@axEiFwb@kBoVs@uUFmRzAqn@", v = 100 },
+  { line = "cdztI_iwkAa@uO", v = 60 },
+  { line = "eeztIuywkAOiC", v = 100 },
+  { line = "ueztI_~wkAsE}b@", v = 60 },
+  { line = "ilztI}aykAq@aJ", v = 40 },
+]
+posts = [[0, 55.92744, 12.31135], [1, 55.93629, 12.31378], [2, 55.94309, 12.32115], [3, 55.94603, 12.33633], [4, 55.94896, 12.35151], [5, 55.95231, 12.3664], [6, 55.95678, 12.38031], [7, 55.96389, 12.38971], [8, 55.97181, 12.39735], [9, 55.97744, 12.40884], [10, 55.98042, 12.424], [11, 55.98139, 12.43982], [12, 55.98176, 12.45579], [13, 55.98379, 12.47143], [14, 55.98537, 12.48726], [15, 55.98939, 12.50106], [16, 55.9962, 12.51153], [17, 56.00046, 12.5256], [18, 56.00404, 12.54034], [19, 56.00758, 12.55513], [20, 56.00881, 12.57085], [21, 56.00997, 12.58651]]
+
+[[connections]]
+km = 0.051
+station = "Hillerød"
+lines = [
+  { id = "gribskovbanen", name = "Gribskovbanen", km = 0.051 },
+  { id = "nordbanen", name = "Nordbanen", km = 0.035 },
+]
+
+[[connections]]
+km = 20.779
+station = "Snekkersten"
+lines = [
+  { id = "10", ref = "10", name = "Kystbanen", km = 3.48 },
+]

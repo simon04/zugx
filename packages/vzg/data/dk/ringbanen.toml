@@ -1,0 +1,34 @@
+id = "ringbanen"
+name = "Ringbanen"
+operator = "Banedanmark"
+gauge = "1435"
+source = "OpenStreetMap (denmark-261218.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.328
+length = 0.328
+speeds = [[0, 0.18, 70, 70], [0.18, 0.328, 90, 90]]
+curves = []
+points = [
+  { km = 0, kind = "station", label = "Hellerup", pos = [55.73059, 12.56691] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "c{csIgmukA~HaB", v = 70 },
+  { line = "cqcsIipukAbG}A", v = 90 },
+]
+posts = [[0, 55.73058, 12.56676]]
+
+[[connections]]
+km = 0
+station = "Hellerup"
+lines = [
+  { id = "10", ref = "10", name = "Kystbanen", km = 38.328 },
+  { id = "810", ref = "810", name = "Høje Taastrup-banen", km = 27.303 },
+  { id = "klampenborgbanen", name = "Klampenborgbanen", km = 5.625 },
+  { id = "koege-bugt-banen", name = "Køge Bugt-banen", km = -29.601 },
+  { id = "nordbanen", name = "Nordbanen", km = 28.574 },
+]

@@ -1,0 +1,55 @@
+id = "klampenborgbanen"
+name = "Klampenborgbanen"
+operator = "Banedanmark"
+gauge = "1435"
+source = "OpenStreetMap (denmark-261218.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.831
+length = 5.831
+speeds = [[0, 0.318, 40, 40], [0.318, 0.5, 50, 50], [0.5, 0.997, 60, 60], [0.997, 1.198, 70, 70], [1.198, 1.701, 80, 80], [1.701, 5.202, 100, 100], [5.202, 5.284, 90, 90], [5.284, 5.625, 60, 60], [5.625, 5.831, "", ""]]
+curves = [[0.3, 0.75, 570], [0.8, 1.275, 1280], [1.525, 1.9, 1230], [3.225, 3.3, 2220], [3.6, 3.825, 1550], [3.9, 4.625, 1120], [4.725, 4.8, 2090], [5.025, 5.125, 1790], [5.2, 5.275, 1680], [5.425, 5.475, 2370]]
+points = [
+  { km = 0.069, kind = "station", label = "Klampenborg", pos = [55.77681, 12.58863] },
+  { km = 1.701, kind = "stop", label = "Ordrup", pos = [55.7629, 12.58356] },
+  { km = 3.128, kind = "stop", label = "Charlottenlund", pos = [55.75177, 12.57235] },
+  { km = 5.625, kind = "station", label = "Hellerup", pos = [55.73059, 12.56691] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.056, kmTo = 1.085, length = 29 },
+  { kind = "bridge", kmFrom = 3.875, kmTo = 3.902, length = 27 },
+  { kind = "bridge", kmFrom = 5.398, kmTo = 5.418, length = 20 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "u_msIupykA`PoH", v = 40 },
+  { line = "snlsIezykAvDeAhCF", v = 50 },
+  { line = "qdlsIc|ykAdHvC`OvN", v = 60 },
+  { line = "ikksIsgykAtIjE", v = 70 },
+  { line = "s`ksIgaykArZfI", v = 80 },
+  { line = "_ejsI_wxkA|FrDnN|M~r@lw@jSpWnOtLzJ`DjK\\ph@cK", v = 100 },
+  { line = "{rdsI{iukApCc@", v = 90 },
+  { line = "indsI_kukA|QeD", v = 60 },
+  { line = "k{csIepukAlJ_B" },
+]
+posts = [[0, 55.77739, 12.58779], [1, 55.76899, 12.58632], [2, 55.76044, 12.58167], [3, 55.75272, 12.57348], [4, 55.74502, 12.56531], [5, 55.73618, 12.56585]]
+
+[[connections]]
+km = 0.069
+station = "Klampenborg"
+lines = [
+  { id = "10", ref = "10", name = "Kystbanen", km = 32.765 },
+]
+
+[[connections]]
+km = 5.625
+station = "Hellerup"
+lines = [
+  { id = "10", ref = "10", name = "Kystbanen", km = 38.328 },
+  { id = "810", ref = "810", name = "Høje Taastrup-banen", km = 27.303 },
+  { id = "koege-bugt-banen", name = "Køge Bugt-banen", km = -29.601 },
+  { id = "nordbanen", name = "Nordbanen", km = 28.574 },
+]
