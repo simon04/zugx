@@ -271,6 +271,10 @@ export default {
     title: "Radar v živo",
     trains: "{n} vlakov v pogledu",
     hint: "Položaje izračuna ÖBB HAFAS.",
+    ghosts: "Odpadli",
+    ghostsTip:
+      "Odpadli vlaki daljinskega prometa kot duhovi na položaju po voznem redu: vlaki, ki bi po voznem redu morali biti v pogledu, a jih v živem radarju ni, se posamično preverijo v voznem redu ÖBB (do 20 na osvežitev) in prikažejo le, če so tam odpadli. Položaj po voznem redu, zračna črta med postajami.",
+    ghostLabel: "odpade (vozni red)",
   },
   plan: {
     title: "Načrtovanje",

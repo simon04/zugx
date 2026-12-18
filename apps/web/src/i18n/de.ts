@@ -274,6 +274,10 @@ export default {
     title: "Live-Radar",
     trains: "{n} Züge im Ausschnitt",
     hint: "Positionen werden von ÖBB HAFAS berechnet.",
+    ghosts: "Ausfälle",
+    ghostsTip:
+      "Ausgefallene Fernverkehrszüge als Geist an ihrer Fahrplanposition: Züge, die laut Fahrplan im Bild sein sollten, aber im Live-Radar fehlen, werden einzeln bei der ÖBB-Fahrplanauskunft nachgesehen (bis zu 20 je Aktualisierung) und nur gezeigt, wenn sie dort ausgefallen sind. Position nach Fahrplan, Luftlinie zwischen den Halten.",
+    ghostLabel: "fällt aus (Fahrplan)",
   },
   plan: {
     title: "Planung",

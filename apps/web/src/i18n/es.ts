@@ -274,6 +274,10 @@ export default {
     title: "Radar en directo",
     trains: "{n} trenes en la vista",
     hint: "Las posiciones las calcula HAFAS de ÖBB.",
+    ghosts: "Cancelados",
+    ghostsTip:
+      "Trenes de larga distancia cancelados como fantasmas en su posición según el horario: los trenes que deberían estar en la vista pero faltan en el radar en vivo se consultan uno a uno en el planificador de ÖBB (hasta 20 por actualización) y solo se muestran si allí figuran cancelados. Posición según el horario, en línea recta entre las paradas.",
+    ghostLabel: "cancelado (horario)",
   },
   plan: {
     title: "Planificación",

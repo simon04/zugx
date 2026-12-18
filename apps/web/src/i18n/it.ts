@@ -273,6 +273,10 @@ export default {
     title: "Radar live",
     trains: "{n} treni visibili",
     hint: "Posizioni calcolate da ÖBB HAFAS.",
+    ghosts: "Soppressi",
+    ghostsTip:
+      "Treni a lunga percorrenza soppressi come fantasmi nella loro posizione d'orario: i treni che secondo l'orario dovrebbero essere in vista ma mancano nel radar in tempo reale vengono cercati uno per uno nell'orario ÖBB (fino a 20 per aggiornamento) e mostrati solo se lì risultano soppressi. Posizione secondo l'orario, in linea retta tra le fermate.",
+    ghostLabel: "soppresso (orario)",
   },
   plan: {
     title: "Pianificazione",

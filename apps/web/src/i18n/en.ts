@@ -270,6 +270,10 @@ export default {
     title: "Live radar",
     trains: "{n} trains in view",
     hint: "Positions are calculated by ÖBB HAFAS.",
+    ghosts: "Cancelled",
+    ghostsTip:
+      "Cancelled long-distance trains as ghosts at their timetable position: trains that should be in view by the timetable but are missing from the live radar are looked up one by one in the ÖBB journey planner (up to 20 per refresh) and shown only if it reports them cancelled. Position by the timetable, straight line between the stops.",
+    ghostLabel: "cancelled (timetable)",
   },
   plan: {
     title: "Planning",

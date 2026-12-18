@@ -38,6 +38,8 @@ export interface MapPoint {
   big?: boolean;
   /** direction of travel (compass degrees): drawn as a small arrow at the edge of the dot */
   bearing?: number;
+  /** a train that should be there but is cancelled: pale dot with a ghost */
+  ghost?: boolean;
 }
 
 setWorkerUrl(workerUrl);
@@ -92,6 +94,7 @@ function pointData() {
         stroke: p.stroke ?? "#000",
         id: p.id ?? "",
         big: p.big ? 1 : 0,
+        ghost: p.ghost ? 1 : 0,
         ...(p.bearing !== undefined ? { bearing: p.bearing } : {}),
       },
       geometry: { type: "Point", coordinates: [p.lon, p.lat] },
@@ -161,10 +164,29 @@ function arrowImage() {
   return { image: { width, height, data: new Uint8Array(data.buffer) }, pixelRatio: px };
 }
 
+/** a ghost (cancelled train), drawn from the emoji */
+function ghostImage() {
+  const px = 2;
+  const c = document.createElement("canvas");
+  c.width = c.height = 18 * px;
+  const g = c.getContext("2d")!;
+  g.scale(px, px);
+  g.font = "14px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText("👻", 9, 10);
+  const { data, width, height } = g.getImageData(0, 0, c.width, c.height);
+  return { image: { width, height, data: new Uint8Array(data.buffer) }, pixelRatio: px };
+}
+
 function addOverlays(m: MlMap) {
   if (!m.hasImage("zugx-arrow")) {
     const { image, pixelRatio } = arrowImage();
     m.addImage("zugx-arrow", image, { pixelRatio });
+  }
+  if (!m.hasImage("zugx-ghost")) {
+    const { image, pixelRatio } = ghostImage();
+    m.addImage("zugx-ghost", image, { pixelRatio });
   }
   if (!m.getSource("lines")) {
     m.addSource("lines", { type: "geojson", data: lineData() });
@@ -205,9 +227,23 @@ function addOverlays(m: MlMap) {
       paint: {
         "circle-radius": ["case", ["==", ["get", "big"], 1], 6, 4],
         "circle-color": ["get", "color"],
+        "circle-opacity": ["case", ["==", ["get", "ghost"], 1], 0.35, 1],
+        "circle-stroke-opacity": ["case", ["==", ["get", "ghost"], 1], 0.35, 1],
         "circle-stroke-color": ["get", "stroke"],
         "circle-stroke-width": ["case", ["==", ["get", "stroke"], "#000"], 1, 2],
       },
+    });
+    m.addLayer({
+      id: "point-ghosts",
+      type: "symbol",
+      source: "points",
+      filter: ["==", ["get", "ghost"], 1],
+      layout: {
+        "icon-image": "zugx-ghost",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+      },
+      paint: { "icon-opacity": 0.95 },
     });
   }
   // make the base map's railway lines a bit more prominent (still calm grey)

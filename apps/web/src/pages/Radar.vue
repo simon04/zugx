@@ -37,6 +37,12 @@ import { country, countryOfStation } from "../lib/country.ts";
 import { vzgFile } from "../lib/vzg-data.ts";
 import { decodePolyline } from "@zugx/hafas";
 import type { VzgBoundaries } from "@zugx/vzg";
+import {
+  cancelledAt,
+  missingTrains,
+  plannedTrips,
+  type PlannedPosition,
+} from "../lib/radar-ghosts.ts";
 
 const route = useRoute();
 const router = useRouter();
@@ -340,6 +346,125 @@ const points = computed<MapPoint[]>(() =>
   }),
 );
 
+// ---- cancelled long-distance trains as ghosts at their planned position (off by default;
+// lib/radar-ghosts.ts): planned but missing from the live data, confirmed cancelled by HAFAS
+const ghostsOn = useLocalStorage("zugx:radar-ghosts", false);
+/** HAFAS train runs checked per refresh (the rest on the next ones) */
+const MAX_CHECKS = 20;
+/** a checked train: its journey id, cancelled here or not (re-checked after 5 min) */
+const checked = new Map<string, { t: number; jid?: string; cancelled: boolean; at: string }>();
+const ghosts = shallowRef<(PlannedPosition & { jid: string })[]>([]);
+const ghostsChecking = ref(false);
+/** a check under way: refreshes meanwhile skip (the next one catches up) */
+let ghostRun = false;
+async function updateGhosts() {
+  if (ghostRun) return;
+  ghostRun = true;
+  try {
+    await ghostStep();
+  } finally {
+    ghostRun = false;
+  }
+}
+async function ghostStep() {
+  if (!ghostsOn.value || ago.value || !map || !(products.value & (1 | 4))) {
+    ghosts.value = [];
+    return;
+  }
+  const b = map.getBounds();
+  const box = { north: b.getNorth(), south: b.getSouth(), west: b.getWest(), east: b.getEast() };
+  const nowV = viennaNow();
+  const min = nowV.hour * 60 + nowV.minute + nowV.second / 60;
+  const day = nowV.toPlainDate();
+  // "IC 351": numbers alone collide across countries and categories
+  const live = new Set(
+    movements.value.flatMap((m) =>
+      [m.line.number, m.line.trainNumber]
+        .filter(Boolean)
+        .map((n) => `${m.line.category.toUpperCase()} ${n}`),
+    ),
+  );
+  // today's trips, and those of yesterday still under way after midnight
+  const [today, yesterday] = await Promise.all([
+    plannedTrips(day.toString()),
+    min < 240 ? plannedTrips(day.subtract({ days: 1 }).toString()) : Promise.resolve([]),
+  ]);
+  const missing = [
+    ...missingTrains(today, min, box, live),
+    ...missingTrains(yesterday, min + 1440, box, live),
+  ];
+  // nearest to the map centre first
+  const c = map.getCenter();
+  missing.sort(
+    (x, y) => Math.hypot(x.lat - c.lat, x.lon - c.lng) - Math.hypot(y.lat - c.lat, y.lon - c.lng),
+  );
+  const t = Date.now();
+  const key = (p: PlannedPosition) => `${p.trip.name}@${p.prev}-${p.next}`;
+  const todo = missing.filter((p) => {
+    const k = checked.get(p.trip.name);
+    // again after 5 min; a cancelled one also when it moves on (partly cancelled runs)
+    return !k || t - k.t > 5 * 60_000 || (k.cancelled && k.at !== key(p));
+  });
+  ghostsChecking.value = todo.length > 0;
+  await Promise.all(
+    todo.slice(0, MAX_CHECKS).map(async (p) => {
+      try {
+        const matches = await api(true).tripsByName(p.trip.name);
+        const mt = matches.find(
+          (x) => x.line.number === p.trip.nr || x.line.trainNumber === p.trip.nr,
+        );
+        if (!mt) {
+          checked.set(p.trip.name, { t, cancelled: false, at: key(p) });
+          return;
+        }
+        const trip = await api(true).trip(mt.journeyId, false);
+        checked.set(p.trip.name, {
+          t,
+          jid: mt.journeyId,
+          cancelled: cancelledAt(trip, p),
+          at: key(p),
+        });
+      } catch {
+        /* try again on the next refresh */
+      }
+    }),
+  );
+  ghostsChecking.value = false;
+  if (!ghostsOn.value || ago.value) return;
+  ghosts.value = missing.flatMap((p) => {
+    const k = checked.get(p.trip.name);
+    return k?.cancelled && k.jid ? [{ ...p, jid: k.jid }] : [];
+  });
+}
+watch([movements, ghostsOn], () => void updateGhosts());
+const shownGhosts = computed(() =>
+  shownRegion.value ? ghosts.value.filter((g) => inRegion(g.lat, g.lon)) : ghosts.value,
+);
+const clock = (m: number) => {
+  const x = Math.round(m) % 1440;
+  return `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`;
+};
+const ghostPoints = computed<MapPoint[]>(() =>
+  shownGhosts.value.map((g) => {
+    const a = g.trip.stops[g.prev]!;
+    const b = g.trip.stops[g.next]!;
+    return {
+      lat: g.lat,
+      lon: g.lon,
+      id: g.jid,
+      color: "#9ca3af",
+      ghost: true,
+      badge: { text: g.trip.name, color: "#6b7280" },
+      label: `${t("radar.ghostLabel")} · ${
+        g.prev === g.next
+          ? `${a.name} ${clock(a.arr)}`
+          : `${a.name} ${clock(a.dep)} → ${b.name} ${clock(b.arr)}`
+      }`,
+      big: g.jid === selectedId.value,
+    };
+  }),
+);
+
 function toggle(cls: number) {
   products.value = products.value ^ cls || RAIL_CLS;
   void refresh();
@@ -423,6 +548,17 @@ function toggle(cls: number) {
           </button>
         </span>
       </details>
+      <button
+        class="btn chip py-0.5 text-xs"
+        :class="ghostsOn && 'btn-on'"
+        :aria-pressed="ghostsOn"
+        :disabled="ago > 0"
+        v-tip="$t('radar.ghostsTip')"
+        @click="ghostsOn = !ghostsOn"
+      >
+        👻 {{ $t("radar.ghosts") }}
+        <b v-if="ghostsOn">{{ ghostsChecking ? "…" : shownGhosts.length }}</b>
+      </button>
       <select
         v-if="regions.length"
         v-model="region"
@@ -448,7 +584,7 @@ function toggle(cls: number) {
         <span class="inline-block animate-spin">⟳</span> {{ $t("radar.loading") }}
       </div>
       <MapView
-        :points="points"
+        :points="[...ghostPoints, ...points]"
         :lines="[...regionLines, ...routeLines]"
         :fit="false"
         height="calc(100vh - 170px)"

@@ -14,7 +14,7 @@ type Stop = NonNullable<ReturnType<StopsIndex["findStopById"]>>;
 
 const BASE = `${import.meta.env.BASE_URL}route/`;
 
-interface Base {
+export interface Base {
   m: Minotor;
   stops: StopsIndex;
   /** HAFAS station id → GTFS parent station id */
@@ -31,7 +31,7 @@ async function bytes(url: string): Promise<Uint8Array | undefined> {
   return new Uint8Array(await r.arrayBuffer());
 }
 
-function loadBase(): Promise<Base> {
+export function loadBase(): Promise<Base> {
   base ??= (async () => {
     const [m, stopsBin, gtfsOf] = await Promise.all([
       import("minotor"),
@@ -51,7 +51,7 @@ function loadBase(): Promise<Base> {
   return base;
 }
 
-function loadDay(m: Minotor, day: string): Promise<Timetable | undefined> {
+export function loadDay(m: Minotor, day: string): Promise<Timetable | undefined> {
   let p = days.get(day);
   if (!p) {
     p = bytes(`${BASE}${day}.bin`).then((b) => (b ? m.Timetable.fromData(b) : undefined));

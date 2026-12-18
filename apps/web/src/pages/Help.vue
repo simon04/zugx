@@ -131,7 +131,9 @@ const { locale } = useI18n();
         Pfeile zeigen die Fahrtrichtung. Ein Klick auf einen Zug öffnet seinen Zuglauf seitlich. Die
         Positionen werden von der ÖBB-Fahrplanauskunft aus dem Fahrplan und den Echtzeitdaten
         berechnet – sie sind keine GPS-Positionen. Die „Bahnkarte“ blendet die Strecken der
-        OpenRailwayMap ein.
+        OpenRailwayMap ein. „👻 Ausfälle“ (standardmäßig aus) zeigt ausgefallene Fernverkehrszüge
+        mit Halt in Österreich als Geist an ihrer Fahrplanposition: Sie fehlen in den Live-Daten und
+        werden einzeln bei der ÖBB nachgesehen.
       </p>
       <p>
         <strong>Zugteile</strong>: Vereinigte Züge (Nachtzüge, Railjets mit Flügelzug) stehen als
@@ -593,7 +595,9 @@ const { locale } = useI18n();
         Zemljevid vseh vlakov v pogledu v živo, obarvanih po zamudi ali vrsti; male puščice kažejo
         smer. Kliknite vlak, da se njegov potek odpre v stranski plošči. Položaje izračuna
         načrtovalnik poti ÖBB iz voznega reda in podatkov v realnem času – niso položaji GPS.
-        »Železniški zemljevid« doda tire iz OpenRailwayMap.
+        »Železniški zemljevid« doda tire iz OpenRailwayMap. »👻 Odpadli« (privzeto izklopljeno)
+        prikaže odpadle vlake daljinskega prometa s postankom v Avstriji kot duhove na položaju po
+        voznem redu: v podatkih v živo manjkajo in se posamično preverijo pri ÖBB.
       </p>
       <p>
         <strong>Deli vlaka</strong>: spojeni vlaki (nočni vlaki, Railjeti z delom za drug cilj) so
@@ -1043,7 +1047,9 @@ const { locale } = useI18n();
         pequeñas flechas indican el sentido de la marcha. Haga clic en un tren para abrir su
         recorrido en un panel lateral. Las posiciones las calcula el planificador de viajes de ÖBB a
         partir del horario y los datos en tiempo real – no son posiciones GPS. «Mapa ferroviario»
-        añade las vías de OpenRailwayMap.
+        añade las vías de OpenRailwayMap. «👻 Cancelados» (desactivado por defecto) muestra los
+        trenes de larga distancia cancelados con parada en Austria como fantasmas en su posición
+        según el horario: faltan en los datos en vivo y se consultan uno a uno en ÖBB.
       </p>
       <p>
         <strong>Partes del tren</strong>: los trenes acoplados (trenes nocturnos, Railjets con una
@@ -1509,7 +1515,9 @@ const { locale } = useI18n();
         Live map of all trains in view, coloured by delay or category; small arrows show the
         direction. Click a train to open its run in a side panel. Positions are computed by the ÖBB
         journey planner from timetable and realtime data – they are not GPS positions. "Railway map"
-        adds the OpenRailwayMap tracks.
+        adds the OpenRailwayMap tracks. "👻 Cancelled" (off by default) shows cancelled
+        long-distance trains calling in Austria as ghosts at their timetable position: they are
+        missing from the live data and are looked up one by one at ÖBB.
       </p>
       <p>
         <strong>Train parts</strong>: joined trains (night trains, Railjets with a portion for
