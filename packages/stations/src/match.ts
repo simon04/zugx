@@ -102,6 +102,9 @@ export function cleanHafasName(name: string, id = ""): string {
       // Sweden: "Väse station", "Aamaal Station", "Kaegeröd st" (elsewhere lower case only: Swiss
       // "Thörishaus Station" is a name)
       .replace(id.startsWith("74") ? /\s+(station|stn|st)$/i : /\s+(station|st)$/, "")
+      // Denmark: "Odense st", "Alken st(DK)", "Svenstrup st (Jylland)", "Aalborg St."
+      .replace(id.startsWith("86") ? /\s+st\.?(?=(\s*\([^)]*\))?$)/i : /$^/, "")
+      .replace(id.startsWith("86") ? /\s*\(DK\)$/ : /$^/, "")
       .replace(/\s+/g, " ")
       .trim()
   );
@@ -161,6 +164,10 @@ export function cleanGtfsName(name: string): string {
     name
       // Norway: "Bodø stasjon"; Sweden: "Åkarp station", "Enafors järnvägsstation"
       .replace(/\s+(Bahnhof|Bahnhst|Haltestelle|Bf|Bhf|stasjon|station|järnvägsstation)$/i, "")
+      // Denmark: "Odense St.", "Svenstrup St. (Jylland)", "Vanløse St. (S-tog)" (apart from the
+      // metro station)
+      .replace(/\s+\(S-tog\)$/, "")
+      .replace(/\s+St\.(?=(\s*\([^)]*\))?$)/, "")
       .replace(/\s+/g, " ")
       .trim()
   );

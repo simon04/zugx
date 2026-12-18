@@ -62,6 +62,11 @@ export interface Country {
    */
   trainRuns?: boolean;
   /**
+   * stations named as the feed names them, not as ÖBB HAFAS (Denmark: Rejseplanen's names are the
+   * national ones; ÖBB HAFAS transliterates and qualifies them, "Ordrup(v Koebenhavn)")
+   */
+  gtfsStationNames?: boolean;
+  /**
    * Bildfahrplan sheets name their stations as HAFAS does (stations data's gtfs-hafas-map), not as
    * the feed (Germany: DELFI's "Iserl., Letmathe Bf" → HAFAS "Iserlohn-Letmathe")
    */

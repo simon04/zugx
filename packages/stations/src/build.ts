@@ -231,17 +231,46 @@ export function inCountry(gid: string, e?: GtfsHafasEntry, c: Country = COUNTRY)
   return d ? d === c.id : !!e?.id?.startsWith(c.uic);
 }
 
-export function buildStations(groups: Map<string, GroupStats>, map: GtfsHafasMap): Station[] {
+export function buildStations(
+  groups: Map<string, GroupStats>,
+  map: GtfsHafasMap,
+  c: Country = COUNTRY,
+): Station[] {
   const byId = new Map<
     string,
-    { e: GtfsHafasEntry; deps: number; ldDeps: number; cats: Set<string>; gtfsNames: Set<string> }
+    {
+      e: GtfsHafasEntry;
+      deps: number;
+      ldDeps: number;
+      cats: Set<string>;
+      gtfsNames: Set<string>;
+      /** the station's GTFS name (gtfsStationNames) */
+      gtfsName: string;
+      top: number;
+    }
   >();
   for (const s of groups.values()) {
     const e = map[s.id];
-    if (!inCountry(s.id, e)) continue;
+    if (!inCountry(s.id, e, c)) continue;
     if (!e?.id) continue;
     let x = byId.get(e.id);
-    if (!x) byId.set(e.id, (x = { e, deps: 0, ldDeps: 0, cats: new Set(), gtfsNames: new Set() }));
+    if (!x)
+      byId.set(
+        e.id,
+        (x = {
+          e,
+          deps: 0,
+          ldDeps: 0,
+          cats: new Set(),
+          gtfsNames: new Set(),
+          gtfsName: s.name,
+          top: -1,
+        }),
+      );
+    // the plainest name ("Vanløse St." before "Vanløse St. (S-tog)"), else the busiest group's
+    const len = (n: string) => cleanGtfsName(n).length;
+    if (len(s.name) < len(x.gtfsName) || (len(s.name) === len(x.gtfsName) && s.deps > x.top))
+      [x.gtfsName, x.top] = [s.name, s.deps];
     x.deps += s.deps;
     x.ldDeps += s.ldDeps;
     for (const c of s.cats) x.cats.add(c);
@@ -254,7 +283,9 @@ export function buildStations(groups: Map<string, GroupStats>, map: GtfsHafasMap
   for (const [id, x] of byId) {
     const name = x.e.local
       ? cleanGtfsName(x.e.gtfs)
-      : withDiacritics(cleanHafasName(x.e.name ?? "", x.e.id ?? ""), x.gtfsNames);
+      : c.gtfsStationNames
+        ? cleanGtfsName(x.gtfsName)
+        : withDiacritics(cleanHafasName(x.e.name ?? "", x.e.id ?? ""), x.gtfsNames);
     // aliases: GTFS names that the client search wouldn't find via the HAFAS name anyway
     const words = new Set(normalizeName(name).split(" "));
     const alias = new Set<string>();

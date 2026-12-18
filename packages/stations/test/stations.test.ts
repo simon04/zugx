@@ -10,6 +10,7 @@ import {
   nameSimilarity,
   normalizeName,
   scoreCandidates,
+  stationName,
   withDiacritics,
 } from "../src/match.ts";
 
@@ -144,6 +145,23 @@ describe("withDiacritics", () => {
     expect(withDiacritics("Erikslund (Aange kn)", ["Ånge"])).toBe("Erikslund (Ånge kn)");
     expect(withDiacritics("Västeraas Central", ["Västerås C"])).toBe("Västerås Central");
     expect(cleanHafasName("Thörishaus Station", "8507000")).toBe("Thörishaus Station");
+  });
+  it("drops Denmark's st suffix and restores ø, æ, å", () => {
+    expect(stationName({ id: "8600042", name: "Alken st(DK)", gtfs: "Alken St." })).toBe("Alken");
+    expect(
+      stationName({
+        id: "8600104",
+        name: "Svenstrup st (Jylland)",
+        gtfs: "Svenstrup St. (Jylland)",
+      }),
+    ).toBe("Svenstrup (Jylland)");
+    expect(
+      stationName({ id: "8600008", name: "Hjoerring Oest St.", gtfs: "Hjørring Øst St." }),
+    ).toBe("Hjørring Øst");
+    expect(stationName({ id: "8602002", name: "Roedvig st", gtfs: "Rødvig St." })).toBe("Rødvig");
+    expect(cleanHafasName("Strasbourg st", "8721202")).toBe("Strasbourg");
+    expect(cleanGtfsName("St. Pölten Hbf")).toBe("St. Pölten Hbf");
+    expect(cleanGtfsName("Vanløse St. (S-tog)")).toBe("Vanløse");
   });
   it("keeps HAFAS names that differ otherwise or already have diacritics", () => {
     expect(withDiacritics("Jesenice(SLO)", ["Jesenice na Dolenjskem"])).toBe("Jesenice(SLO)");
