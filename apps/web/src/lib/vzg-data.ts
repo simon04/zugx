@@ -1,7 +1,8 @@
 // VzG data files of all countries (packages/vzg/data, data/<country>; from OSM, ODbL) and the
 // traffic density of the netz build: the index, network, geometry and boundaries per country,
-// the line files by their id (unique across the countries: "101-01", "10").
-import { countryOfPath, ofCountry, usableFiles } from "./country.ts";
+// the line files by their id ("101-01", "10"). Ids repeat across countries (Romania's "109" is
+// also Switzerland's), so a line is looked up in the selected country first.
+import { country, countryOfPath, ofCountry, usableFiles } from "./country.ts";
 
 const FILES = import.meta.glob<{ default: unknown }>([
   "../../../../packages/vzg/data/**/*.toml",
@@ -15,8 +16,11 @@ const DENSITY = usableFiles(
   import.meta.glob<{ default: unknown }>("../../../../packages/netz/data/**/density.toml"),
 );
 
-const fileOf = (files: Record<string, () => Promise<{ default: unknown }>>, name: string) =>
-  Object.entries(files).find(([p]) => p.endsWith(`/${name}.toml`));
+/** a file by its name: the selected country's, else the first country's that has it */
+function fileOf(files: Record<string, () => Promise<{ default: unknown }>>, name: string) {
+  const all = Object.entries(files).filter(([p]) => p.endsWith(`/${name}.toml`));
+  return all.find(([p]) => countryOfPath(p) === country.value) ?? all[0];
+}
 
 /** a country's file ("index", "network", "geometry", "boundaries") */
 export async function vzgFile<T>(name: string, c: string): Promise<T | undefined> {
@@ -24,13 +28,13 @@ export async function vzgFile<T>(name: string, c: string): Promise<T | undefined
   return f ? ((await f()).default as T) : undefined;
 }
 
-/** the country of a line (by its id), undefined if there's no such line */
+/** the country of a line (by its id; the selected one if it has it), undefined if there's none */
 export function lineCountry(id: string): string | undefined {
   const f = fileOf(FILES, id);
   return f ? countryOfPath(f[0]) : undefined;
 }
 
-/** a line's file, from whichever country has it */
+/** a line's file: the selected country's, else whichever country has it */
 export async function vzgLine<T>(id: string): Promise<T | undefined> {
   const f = fileOf(FILES, id)?.[1];
   return f ? ((await f()).default as T) : undefined;
