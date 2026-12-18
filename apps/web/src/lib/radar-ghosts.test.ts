@@ -1,6 +1,12 @@
 import type { Trip } from "@zugx/hafas";
 import { describe, expect, test } from "vite-plus/test";
-import { cancelledAt, missingTrains, plannedPosition, type PlannedTrip } from "./radar-ghosts.ts";
+import {
+  cancelledAt,
+  freshChecks,
+  missingTrains,
+  plannedPosition,
+  type PlannedTrip,
+} from "./radar-ghosts.ts";
 
 const trip: PlannedTrip = {
   name: "IC 756",
@@ -65,5 +71,17 @@ describe("cancelled trains on the radar", () => {
         pos,
       ),
     ).toBe(false);
+  });
+});
+
+describe("lookups kept in sessionStorage", () => {
+  test("cancelled 10 min, running 5 min", () => {
+    const t0 = 1_000_000;
+    const checks = {
+      "IC 756": { t: t0, jid: "j", cancelled: true, at: "1-2" },
+      "RJX 162": { t: t0, cancelled: false, at: "3-4" },
+    };
+    expect(Object.keys(freshChecks(checks, t0 + 6 * 60_000))).toEqual(["IC 756"]);
+    expect(freshChecks(checks, t0 + 11 * 60_000)).toEqual({});
   });
 });

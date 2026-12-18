@@ -4,7 +4,7 @@
 import { useAutoRefresh } from "../lib/refresh.ts";
 import { groupMovements, type Line, type Movement, type Trip } from "@zugx/hafas";
 import type { Map as MlMap } from "maplibre-gl";
-import { useDebounceFn, useLocalStorage, useMediaQuery } from "@vueuse/core";
+import { useDebounceFn, useLocalStorage, useMediaQuery, useSessionStorage } from "@vueuse/core";
 import { viennaNow } from "../lib/format.ts";
 import { computed, ref, shallowRef, watch } from "vue";
 import { useI18n } from "../i18n/index.ts";
@@ -39,8 +39,11 @@ import { decodePolyline } from "@zugx/hafas";
 import type { VzgBoundaries } from "@zugx/vzg";
 import {
   cancelledAt,
+  freshChecks,
+  isFresh,
   missingTrains,
   plannedTrips,
+  type GhostCheck,
   type PlannedPosition,
 } from "../lib/radar-ghosts.ts";
 
@@ -351,8 +354,8 @@ const points = computed<MapPoint[]>(() =>
 const ghostsOn = useLocalStorage("zugx:radar-ghosts", false);
 /** HAFAS train runs checked per refresh (the rest on the next ones) */
 const MAX_CHECKS = 20;
-/** a checked train: its journey id, cancelled here or not (re-checked after 5 min) */
-const checked = new Map<string, { t: number; jid?: string; cancelled: boolean; at: string }>();
+/** the trains looked up, kept in sessionStorage (cancelled 10 min, running 5 min) */
+const checked = useSessionStorage<Record<string, GhostCheck>>("zugx:radar-cancelled", {});
 const ghosts = shallowRef<(PlannedPosition & { jid: string })[]>([]);
 const ghostsChecking = ref(false);
 /** a check under way: refreshes meanwhile skip (the next one catches up) */
@@ -401,11 +404,12 @@ async function ghostStep() {
   const t = Date.now();
   const key = (p: PlannedPosition) => `${p.trip.name}@${p.prev}-${p.next}`;
   const todo = missing.filter((p) => {
-    const k = checked.get(p.trip.name);
-    // again after 5 min; a cancelled one also when it moves on (partly cancelled runs)
-    return !k || t - k.t > 5 * 60_000 || (k.cancelled && k.at !== key(p));
+    const k = checked.value[p.trip.name];
+    // again when expired; a cancelled one also when it moves on (partly cancelled runs)
+    return !k || !isFresh(k, t) || (k.cancelled && k.at !== key(p));
   });
   ghostsChecking.value = todo.length > 0;
+  const found: Record<string, GhostCheck> = {};
   await Promise.all(
     todo.slice(0, MAX_CHECKS).map(async (p) => {
       try {
@@ -414,25 +418,27 @@ async function ghostStep() {
           (x) => x.line.number === p.trip.nr || x.line.trainNumber === p.trip.nr,
         );
         if (!mt) {
-          checked.set(p.trip.name, { t, cancelled: false, at: key(p) });
+          found[p.trip.name] = { t, cancelled: false, at: key(p) };
           return;
         }
         const trip = await api(true).trip(mt.journeyId, false);
-        checked.set(p.trip.name, {
+        found[p.trip.name] = {
           t,
           jid: mt.journeyId,
           cancelled: cancelledAt(trip, p),
           at: key(p),
-        });
+        };
       } catch {
         /* try again on the next refresh */
       }
     }),
   );
   ghostsChecking.value = false;
+  // one write to sessionStorage per refresh, expired lookups dropped
+  checked.value = { ...freshChecks(checked.value, t), ...found };
   if (!ghostsOn.value || ago.value) return;
   ghosts.value = missing.flatMap((p) => {
-    const k = checked.get(p.trip.name);
+    const k = checked.value[p.trip.name];
     return k?.cancelled && k.jid ? [{ ...p, jid: k.jid }] : [];
   });
 }

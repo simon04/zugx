@@ -168,3 +168,19 @@ export function cancelledAt(trip: Trip, pos: PlannedPosition): boolean {
   if (pos.prev === pos.next) return !!a?.cancelled;
   return !!(a?.dep?.cancelled || b?.arr?.cancelled);
 }
+
+/** a train looked up: its journey id, cancelled at the position `at` (stop indices) or not */
+export interface GhostCheck {
+  t: number;
+  jid?: string;
+  cancelled: boolean;
+  at: string;
+}
+/** how long a lookup holds: a cancelled train rarely runs again, a running one may be cancelled */
+export const CHECK_TTL = { cancelled: 10 * 60_000, running: 5 * 60_000 };
+export const isFresh = (c: GhostCheck, now: number) =>
+  now - c.t < (c.cancelled ? CHECK_TTL.cancelled : CHECK_TTL.running);
+
+/** the lookups still valid at `now` */
+export const freshChecks = (checks: Record<string, GhostCheck>, now: number) =>
+  Object.fromEntries(Object.entries(checks).filter(([, c]) => isFresh(c, now)));
