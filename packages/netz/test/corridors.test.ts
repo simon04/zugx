@@ -52,6 +52,17 @@ describe("corridorStations", () => {
     expect(st.filter((s) => s.major).map((s) => s.id)).toEqual(["A", "B", "C"]);
   });
 
+  it("ignores track distances across stops without one (holes in the shape)", () => {
+    // B → C over a shape with a hole at x1: 8 km instead of 20, would shrink the axis
+    const holed = trip("R", "901", [
+      ["B", 700, 700, 0],
+      ["x1", 705, 706, NaN],
+      ["C", 712, 712, 8],
+    ]);
+    const st2 = corridorStations(feed(stations, [local("1", 360), holed]), def);
+    expect(st2.filter((s) => s.major).map((s) => s.km)).toEqual([0, 20, 40]);
+  });
+
   it("skips stations of a parallel (longer) line", () => {
     expect(st.some((s) => s.id === "x1")).toBe(false);
   });

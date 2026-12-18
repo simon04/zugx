@@ -1060,6 +1060,14 @@ function pathMetres(feed: Feed, trip: Trip, i: number, j: number): number {
   return km * 1000;
 }
 
+/**
+ * whether a stop between stops i and j of the trip lacks a track distance: the shape has holes
+ * there and its distance comes out short (MVO 2027: Schwarzach – Saalfelden 26 km on some trips,
+ * 45 km on the others; St. Pölten – Linz 24 km instead of 122)
+ */
+const holed = (trip: Trip, i: number, j: number) =>
+  trip.stops.slice(i + 1, j).some((x) => !Number.isFinite(x.dist));
+
 export function corridorStations(
   feed: Feed,
   def: CorridorDef,
@@ -1085,6 +1093,8 @@ export function corridorStations(
     span: number;
     /** span, or with detourByPath the great-circle path along the trip's stops (metres) */
     len: number;
+    /** a stop between without track distance: span is only a lower bound (see holed) */
+    holed: boolean;
   }
   const hops: Hop[] = [];
   const byPath = new Set((def.detourByPath ?? []).map((a) => def.anchors.indexOf(a)));
@@ -1122,7 +1132,7 @@ export function corridorStations(
         if (only && !only.has(k)) continue;
         const len = Number.isFinite(span) || !byPath.has(k) ? span : pathMetres(from, trip, i, j);
         if (offLine(trip, i, j)) continue;
-        hops.push({ trip, i, j, k, forward: aj > ai, span, len });
+        hops.push({ trip, i, j, k, forward: aj > ai, span, len, holed: holed(trip, i, j) });
       }
     }
   };
@@ -1137,8 +1147,16 @@ export function corridorStations(
   // `detour` longer than the shortest one took a parallel line (see detourByPath without track
   // distances).
   const segDist: number[][] = def.anchors.slice(1).map(() => []);
+  // a track distance clearly shorter than the straight line between the anchors is broken (it
+  // would set minSpan and push the proper distances out as detours)
+  const crow = def.anchors.slice(1).map((a, k) => {
+    const A = feed.stations.get(def.anchors[k]!);
+    const B = feed.stations.get(a);
+    return A && B ? haversineKm(A, B) * 1000 : 0;
+  });
+  const plausible = (h: Hop) => !(h.len > 0) || h.len >= crow[h.k]! * 0.99;
   const minSpan = def.anchors.slice(1).map((_, k) => {
-    const all = hops.filter((h) => h.k === k && h.len > 0);
+    const all = hops.filter((h) => h.k === k && h.len > 0 && !h.holed && plausible(h));
     // detourStopping: the trains with the most stops between the anchors (they measure the line
     // most finely), the shortest of them
     const most = Math.max(0, ...all.map((h) => Math.abs(h.j - h.i)));
@@ -1149,8 +1167,12 @@ export function corridorStations(
   const detour = def.detour ?? 0.12;
   const nonstop = new Set((def.nonstop ?? []).map((k) => def.anchors.indexOf(k)));
 
-  for (const { trip, i, j, k, forward, span, len } of hops) {
+  for (const h of hops) {
+    const { trip, i, j, k, forward, len } = h;
+    // (a holed span is too short: still a detour if longer than allowed, else not a distance)
     if (len > 0 && len > minSpan[k]! * (1 + detour)) continue;
+    if (!h.holed && !plausible(h)) continue;
+    const span = h.holed ? NaN : h.span;
     if (span > 0) segDist[k]!.push(span / 1000);
     if (nonstop.has(k)) continue;
     const da = trip.stops[i]!.dist;
@@ -1206,9 +1228,10 @@ export function corridorStations(
         if (Math.max(gp, gq) > k + 1 || gp === gq || nonstop.has(k)) continue;
         if (!neighbours(gp, gq) || !(Math.abs(gq - gp) * segLen[k]! <= GAP_KM)) continue;
         // track distance must fit the corridor between the two (no parallel line)
-        const span = trip.stops[q]!.dist - trip.stops[p]!.dist;
+        let span = trip.stops[q]!.dist - trip.stops[p]!.dist;
         const expected = Math.abs(gq - gp) * segLen[k]! * 1000;
         if (span > 0 && Number.isFinite(expected) && span > expected * (1 + detour)) continue;
+        if (holed(trip, p, q)) span = NaN;
         for (let m = p + 1; m < q; m++) {
           const st = trip.stops[m]!;
           if (g.has(st.st)) continue;
