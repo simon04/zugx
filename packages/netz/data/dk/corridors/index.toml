@@ -1,0 +1,248 @@
+day = "2027-01-12"
+begin = "2026-12-14"
+end = "2027-03-10"
+source = "Rejseplanen (labs.rejseplan.dk), modified by zugx 2027 (CC BY 4.0)"
+aliases = {}
+
+[[corridors]]
+id = "dk-vestbanen"
+name = "København – Roskilde – Ringsted – Slagelse – Korsør – Nyborg – Odense (Vestbanen, Storebælt)"
+from = "København H"
+to = "Odense St."
+km = 174.3
+stations = 16
+trains = 350
+file = "dk-vestbanen.toml"
+major = ["København H", "Valby St.", "Høje Taastrup St.", "Roskilde St.", "Ringsted St.", "Slagelse St.", "Korsør St.", "Nyborg St.", "Odense St."]
+names = ["København H", "Valby St.", "Glostrup St.", "Høje Taastrup St.", "Hedehusene St.", "Trekroner St.", "Roskilde St.", "Viby Sjælland St.", "Borup St.", "Ringsted St.", "Sorø St.", "Slagelse St.", "Korsør St.", "Nyborg St.", "Langeskov St.", "Odense St."]
+cats = { RE = 209, IC = 93, ICL = 36, ECE = 8, RJ = 4 }
+lines = [
+  { id = "1", ref = "1", name = "Vestbanen", stations = 16 },
+  { id = "810", ref = "810", name = "Høje Taastrup-banen", stations = 4 },
+]
+
+[[corridors]]
+id = "dk-koebenhavn-ringsted"
+name = "København – København Syd – Køge Nord – Ringsted"
+from = "København H"
+to = "Ringsted St."
+km = 65.2
+stations = 4
+trains = 188
+file = "dk-koebenhavn-ringsted.toml"
+major = ["København H", "København Syd St.", "Køge Nord St.", "Ringsted St."]
+names = ["København H", "København Syd St.", "Køge Nord St.", "Ringsted St."]
+cats = { RE = 106, ICL = 36, IC = 34, ECE = 8, RJ = 4 }
+lines = [
+  { id = "6", ref = "6", name = "København-Køge-Ringsted-banen", stations = 3 },
+  { id = "koege-bugt-banen", name = "Køge Bugt-banen", stations = 3 },
+]
+
+[[corridors]]
+id = "dk-fynske-hovedbane"
+name = "Odense – Middelfart – Fredericia (Den fynske hovedbane)"
+from = "Odense St."
+to = "Fredericia St."
+km = 57.5
+stations = 12
+trains = 155
+file = "dk-fynske-hovedbane.toml"
+major = ["Odense St.", "Middelfart St.", "Fredericia St."]
+names = ["Odense St.", "Holmstrup St.", "Tommerup St.", "Skalbjerg St.", "Bred St.", "Aarup St.", "Gelsted St.", "Ejby St.", "Nørre Aaby St.", "Kauslunde St.", "Middelfart St.", "Fredericia St."]
+cats = { IC = 72, ICL = 38, RE = 33, ECE = 8, RJ = 4 }
+lines = [
+  { id = "1", ref = "1", name = "Vestbanen", stations = 11 },
+]
+
+[[corridors]]
+id = "dk-oestjyske-laengdebane"
+name = "Fredericia – Vejle – Horsens – Skanderborg – Aarhus (Østjyske Længdebane)"
+from = "Fredericia St."
+to = "Aarhus H"
+km = 100.6
+stations = 10
+trains = 196
+file = "dk-oestjyske-laengdebane.toml"
+major = ["Fredericia St.", "Vejle St.", "Horsens St.", "Skanderborg St.", "Aarhus H"]
+names = ["Fredericia St.", "Børkop St.", "Brejning St.", "Vejle St.", "Hedensted St.", "Horsens St.", "Skanderborg St.", "Hørning St.", "Viby Jylland St.", "Aarhus H"]
+cats = { R = 58, ICL = 51, RE = 46, IC = 41 }
+lines = [
+  { id = "23", ref = "23", name = "Østjyske Længdebane", stations = 10 },
+]
+
+[[corridors]]
+id = "dk-aarhus-aalborg"
+name = "Aarhus – Langå – Randers – Hobro – Aalborg"
+from = "Aarhus H"
+to = "Aalborg St."
+km = 131.1
+stations = 12
+trains = 203
+file = "dk-aarhus-aalborg.toml"
+major = ["Aarhus H", "Hinnerup St.", "Langå St.", "Randers St.", "Hobro St.", "Aalborg St."]
+names = ["Aarhus H", "Hinnerup St.", "Hadsten St.", "Langå St.", "Randers St.", "Hobro St.", "Arden St.", "Skørping St.", "Støvring St.", "Svenstrup St. (Jylland)", "Skalborg St.", "Aalborg St."]
+cats = { R = 131, IC = 37, ICL = 35 }
+lines = [
+  { id = "24", ref = "24", name = "Østjyske Længdebane", stations = 12 },
+]
+
+[[corridors]]
+id = "dk-vendsysselbanen"
+name = "Aalborg – Hjørring – Frederikshavn (Vendsysselbanen)"
+from = "Aalborg St."
+to = "Frederikshavn St."
+km = 91.3
+stations = 11
+trains = 151
+file = "dk-vendsysselbanen.toml"
+major = ["Aalborg St.", "Hjørring St.", "Frederikshavn St."]
+names = ["Aalborg St.", "Aalborg Vestby St.", "Lindholm St.", "Brønderslev St.", "Vrå St.", "Hjørring St.", "Hjørring Øst St.", "Sindal St.", "Tolne St.", "Kvissel St.", "Frederikshavn St."]
+cats = { R = 89, IC = 36, ICL = 24, RE = 2 }
+lines = [
+  { id = "vendsysselbanen", name = "Vendsysselbanen", stations = 8 },
+]
+
+[[corridors]]
+id = "dk-fredericia-padborg"
+name = "Fredericia – Kolding – Vojens – Rødekro – Tinglev – Padborg"
+from = "Fredericia St."
+to = "Padborg St."
+km = 117.7
+stations = 9
+trains = 122
+file = "dk-fredericia-padborg.toml"
+major = ["Fredericia St.", "Kolding St.", "Vamdrup St.", "Vojens St.", "Rødekro St.", "Tinglev St.", "Padborg St."]
+names = ["Fredericia St.", "Taulov St.", "Kolding St.", "Lunderskov St.", "Vamdrup St.", "Vojens St.", "Rødekro St.", "Tinglev St.", "Padborg St."]
+cats = { RE = 58, IC = 35, ICL = 17, ECE = 8, RJ = 4 }
+lines = [
+  { id = "26", ref = "26", name = "Østjyske Længdebane", stations = 9 },
+]
+
+[[corridors]]
+id = "dk-lunderskov-esbjerg"
+name = "Kolding – Lunderskov – Bramming – Esbjerg"
+from = "Kolding St."
+to = "Esbjerg St."
+km = 74.3
+stations = 10
+trains = 181
+file = "dk-lunderskov-esbjerg.toml"
+major = ["Kolding St.", "Lunderskov St.", "Bramming St.", "Esbjerg St."]
+names = ["Kolding St.", "Lunderskov St.", "Vejen St.", "Brørup St.", "Holsted St.", "Gørding St.", "Bramming St.", "Tjæreborg St.", "Jerne St.", "Esbjerg St."]
+cats = { R = 61, RE = 56, IC = 35, ICL = 17, ECE = 8, RJ = 4 }
+lines = [
+  { id = "29", ref = "29", name = "Lunderskov-Esbjerg-banen", stations = 8 },
+]
+
+[[corridors]]
+id = "dk-vestjyske-laengdebane"
+name = "Esbjerg – Varde – Skjern – Ringkøbing – Holstebro – Struer (Den vestjyske længdebane)"
+from = "Esbjerg St."
+to = "Struer St."
+km = 146.7
+stations = 23
+trains = 176
+file = "dk-vestjyske-laengdebane.toml"
+major = ["Esbjerg St.", "Varde St.", "Skjern St.", "Ringkøbing St.", "Holstebro St.", "Struer St."]
+names = ["Esbjerg St.", "Spangsbjerg St.", "Gjesing St.", "Guldager St.", "Varde Kaserne St.", "Varde St.", "Varde Nord St.", "Sig St.", "Tistrup St.", "Gårde St.", "Ølgod St.", "Tarm St.", "Skjern St.", "Lem St.", "Ringkøbing St.", "Hee St.", "Tim St.", "Ulfborg St.", "Vemb St.", "Bur St.", "Holstebro St.", "Hjerm St.", "Struer St."]
+cats = { R = 132, RE = 27, ICL = 17 }
+lines = [
+  { id = "31", ref = "31", name = "Den vestjyske længdebane", stations = 23 },
+]
+
+[[corridors]]
+id = "dk-jyske-midtbane"
+name = "Aarhus – Skanderborg – Silkeborg – Herning – Holstebro – Struer"
+from = "Aarhus H"
+to = "Struer St."
+km = 151.2
+stations = 21
+trains = 233
+file = "dk-jyske-midtbane.toml"
+major = ["Aarhus H", "Skanderborg St.", "Silkeborg St.", "Ikast St.", "Herning St.", "Holstebro St.", "Struer St."]
+names = ["Aarhus H", "Viby Jylland St.", "Hørning St.", "Skanderborg St.", "Alken St.", "Ry St.", "Laven St.", "Svejbæk St.", "Silkeborg St.", "Engesvang St.", "Bording St.", "Ikast St.", "Hammerum St.", "Birk Centerpark St.", "Herning St.", "Gødstrup St.", "Vildbjerg St.", "Aulum St.", "Holstebro St.", "Hjerm St.", "Struer St."]
+cats = { R = 84, RE = 64, ICL = 51, IC = 34 }
+lines = [
+  { id = "35", ref = "35", name = "Den Jyske Midtbane", stations = 12 },
+  { id = "23", ref = "23", name = "Østjyske Længdebane", stations = 4 },
+  { id = "31", ref = "31", name = "Den vestjyske længdebane", stations = 3 },
+]
+
+[[corridors]]
+id = "dk-sydbanen"
+name = "Ringsted – Næstved – Vordingborg – Nykøbing Falster (Sydbanen)"
+from = "Ringsted St."
+to = "Nykøbing Falster St."
+km = 87.5
+stations = 9
+trains = 108
+file = "dk-sydbanen.toml"
+major = ["Ringsted St.", "Næstved St.", "Vordingborg St.", "Nykøbing Falster St."]
+names = ["Ringsted St.", "Glumsø St.", "Næstved St.", "Lundby St.", "Vordingborg St.", "Orehoved St.", "Nørre Alslev St.", "Eskilstrup St.", "Nykøbing Falster St."]
+cats = { RE = 108 }
+lines = [
+  { id = "2", ref = "2", name = "Sydbanen", stations = 8 },
+]
+
+[[corridors]]
+id = "dk-nordvestbanen"
+name = "Roskilde – Holbæk – Kalundborg (Nordvestbanen)"
+from = "Roskilde St."
+to = "Kalundborg St."
+km = 74
+stations = 13
+trains = 111
+file = "dk-nordvestbanen.toml"
+major = ["Roskilde St.", "Holbæk St.", "Kalundborg St."]
+names = ["Roskilde St.", "Lejre St.", "Hvalsø St.", "Tølløse St.", "Vipperød St.", "Holbæk St.", "Regstrup St.", "Knabstrup St.", "Mørkøv St.", "Jyderup St.", "Svebølle St.", "Kalundborg Øst St.", "Kalundborg St."]
+cats = { RE = 111 }
+lines = [
+  { id = "5", ref = "5", name = "Nordvestbanen", stations = 13 },
+]
+
+[[corridors]]
+id = "dk-kystbanen"
+name = "København – Østerport – Hellerup – Klampenborg – Kokkedal – Helsingør (Kystbanen)"
+from = "København H"
+to = "Helsingør St."
+km = 50.2
+stations = 14
+trains = 537
+file = "dk-kystbanen.toml"
+major = ["København H", "Nørreport St.", "Østerport St.", "Hellerup St.", "Klampenborg St.", "Kokkedal St.", "Humlebæk St.", "Helsingør St."]
+names = ["København H", "Nørreport St.", "Østerport St.", "Hellerup St.", "Klampenborg St.", "Skodsborg St.", "Vedbæk St.", "Rungsted Kyst St.", "Kokkedal St.", "Nivå St.", "Humlebæk St.", "Espergærde St.", "Snekkersten St.", "Helsingør St."]
+cats = { RE = 247, R = 235, IC = 53, ICL = 2 }
+lines = [
+  { id = "10", ref = "10", name = "Kystbanen", stations = 14 },
+  { id = "810", ref = "810", name = "Høje Taastrup-banen", stations = 4 },
+  { id = "koege-bugt-banen", name = "Køge Bugt-banen", stations = 4 },
+]
+
+[[corridors]]
+id = "dk-oeresund"
+name = "København – Ørestad – Tårnby – Københavns Lufthavn (Øresundsbanen)"
+from = "København H"
+to = "Københavns Lufthavn St."
+km = 10.7
+stations = 4
+trains = 250
+file = "dk-oeresund.toml"
+major = ["København H", "Ørestad St.", "Tårnby St.", "Københavns Lufthavn St."]
+names = ["København H", "Ørestad St.", "Tårnby St.", "Københavns Lufthavn St."]
+cats = { R = 168, ICL = 33, RE = 25, IC = 24 }
+
+[[corridors]]
+id = "dk-svendborgbanen"
+name = "Odense – Svendborg (Svendborgbanen)"
+from = "Odense St."
+to = "Svendborg St."
+km = 46.8
+stations = 14
+trains = 86
+file = "dk-svendborgbanen.toml"
+major = ["Odense St.", "Svendborg St."]
+names = ["Odense St.", "Odense Sygehus St.", "Fruens Bøge St.", "Hjallese St.", "Højby Fyn St.", "Årslev St.", "Pederstrup St.", "Ringe", "Rudme St.", "Kværndrup St.", "Stenstrup St.", "Stenstrup Syd St.", "Svendborg Vest St.", "Svendborg St."]
+cats = { R = 86 }
+lines = [
+  { id = "21", ref = "21", name = "Svendborgbanen", stations = 13 },
+]

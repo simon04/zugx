@@ -1,0 +1,174 @@
+# Bildfahrplan sheets (corridors) of Denmark along the main lines (no open list of timetable
+# tables). Anchors: Rejseplanen's station stops ("000008600626" København H) in corridor order;
+# the stations between them come from the trains (see CorridorDef in src/corridors.ts).
+
+[[corridors]]
+id = "dk-vestbanen"
+name = "København – Roskilde – Ringsted – Slagelse – Korsør – Nyborg – Odense (Vestbanen, Storebælt)"
+# the S-tog runs on tracks of its own beside the line
+categories = ["ECE", "RJ", "ICL", "IC", "EN", "RE", "R"]
+anchors = [
+  "000008600626", # København H
+  "000008600624", # Valby
+  "000008600798", # Høje Taastrup
+  "000008600617", # Roskilde
+  "000008600611", # Ringsted
+  "000008600605", # Slagelse
+  "000008600601", # Korsør
+  "000008600518", # Nyborg
+  "000008600512", # Odense
+]
+
+[[corridors]]
+id = "dk-koebenhavn-ringsted"
+name = "København – København Syd – Køge Nord – Ringsted"
+# the S-tog runs on tracks of its own beside the line
+categories = ["ECE", "RJ", "ICL", "IC", "EN", "RE", "R"]
+anchors = [
+  "000008600626", # København H
+  "000008600783", # København Syd
+  "000008600797", # Køge Nord
+  "000008600611", # Ringsted
+]
+
+[[corridors]]
+id = "dk-fynske-hovedbane"
+name = "Odense – Middelfart – Fredericia (Den fynske hovedbane)"
+anchors = [
+  "000008600512", # Odense
+  "000008600501", # Middelfart
+  "000008600079", # Fredericia
+]
+
+[[corridors]]
+id = "dk-oestjyske-laengdebane"
+name = "Fredericia – Vejle – Horsens – Skanderborg – Aarhus (Østjyske Længdebane)"
+anchors = [
+  "000008600079", # Fredericia
+  "000008600073", # Vejle
+  "000008600066", # Horsens
+  "000008600061", # Skanderborg
+  "000008600053", # Aarhus H
+]
+
+[[corridors]]
+id = "dk-aarhus-aalborg"
+name = "Aarhus – Langå – Randers – Hobro – Aalborg"
+anchors = [
+  "000008600053", # Aarhus H
+  "000008600048", # Hinnerup
+  "000008600044", # Langå
+  "000008600040", # Randers
+  "000008600032", # Hobro
+  "000008600020", # Aalborg
+]
+
+[[corridors]]
+id = "dk-vendsysselbanen"
+name = "Aalborg – Hjørring – Frederikshavn (Vendsysselbanen)"
+anchors = [
+  "000008600020", # Aalborg
+  "000008600009", # Hjørring
+  "000008600001", # Frederikshavn
+]
+
+[[corridors]]
+id = "dk-fredericia-padborg"
+name = "Fredericia – Kolding – Vojens – Rødekro – Tinglev – Padborg"
+anchors = [
+  "000008600079", # Fredericia
+  "000008600083", # Kolding
+  "000008600087", # Vamdrup
+  "000008600091", # Vojens
+  "000008600094", # Rødekro
+  "000008600097", # Tinglev
+  "000008600100", # Padborg
+]
+
+[[corridors]]
+id = "dk-lunderskov-esbjerg"
+name = "Kolding – Lunderskov – Bramming – Esbjerg"
+anchors = [
+  "000008600083", # Kolding
+  "000008600086", # Lunderskov
+  "000008600219", # Bramming
+  "000008600215", # Esbjerg
+]
+
+[[corridors]]
+id = "dk-vestjyske-laengdebane"
+name = "Esbjerg – Varde – Skjern – Ringkøbing – Holstebro – Struer (Den vestjyske længdebane)"
+anchors = [
+  "000008600215", # Esbjerg
+  "000008600212", # Varde
+  "000008600205", # Skjern
+  "000008600200", # Ringkøbing
+  "000008600192", # Holstebro
+  "000008600189", # Struer
+]
+
+[[corridors]]
+id = "dk-jyske-midtbane"
+name = "Aarhus – Skanderborg – Silkeborg – Herning – Holstebro – Struer"
+anchors = [
+  "000008600053", # Aarhus H
+  "000008600061", # Skanderborg
+  "000008600266", # Silkeborg
+  "000008600273", # Ikast
+  "000008600275", # Herning
+  "000008600192", # Holstebro
+  "000008600189", # Struer
+]
+
+[[corridors]]
+id = "dk-sydbanen"
+name = "Ringsted – Næstved – Vordingborg – Nykøbing Falster (Sydbanen)"
+anchors = [
+  "000008600611", # Ringsted
+  "000008600810", # Næstved
+  "000008600816", # Vordingborg
+  "000008600824", # Nykøbing Falster
+]
+
+[[corridors]]
+id = "dk-nordvestbanen"
+name = "Roskilde – Holbæk – Kalundborg (Nordvestbanen)"
+anchors = [
+  "000008600617", # Roskilde
+  "000008600719", # Holbæk
+  "000008600727", # Kalundborg
+]
+
+[[corridors]]
+id = "dk-kystbanen"
+name = "København – Østerport – Hellerup – Klampenborg – Kokkedal – Helsingør (Kystbanen)"
+# the S-tog runs on tracks of its own beside the line
+categories = ["ECE", "RJ", "ICL", "IC", "EN", "RE", "R"]
+anchors = [
+  "000008600626", # København H
+  "000008600646", # Nørreport
+  "000008600650", # Østerport
+  "000008600655", # Hellerup
+  "000008600659", # Klampenborg
+  "000008600664", # Kokkedal
+  "000008600666", # Humlebæk
+  "000008600669", # Helsingør
+]
+
+[[corridors]]
+id = "dk-oeresund"
+name = "København – Ørestad – Tårnby – Københavns Lufthavn (Øresundsbanen)"
+anchors = [
+  "000008600626", # København H
+  "000008600856", # Ørestad
+  "000008600857", # Tårnby
+  "000008600858", # Københavns Lufthavn
+]
+
+[[corridors]]
+id = "dk-svendborgbanen"
+name = "Odense – Svendborg (Svendborgbanen)"
+anchors = [
+  "000008600512", # Odense
+  "000008600551", # Svendborg
+]
