@@ -1,5 +1,6 @@
 //! Geometry as packages/vzg/src/lines.ts computes it. `libm` (musl's, from fdlibm) for sin, cos
-//! and asin: V8's Math functions are fdlibm too, so the results match bit for bit.
+//! and asin: closest to V8 (sin matches bit for bit; cos and asin differ in the last bit for
+//! ~1.5 % of inputs), so outputs rounded to a few digits match all but very rarely.
 
 /// mean Earth radius (km), as lines.ts
 const R: f64 = 6371.0088;
