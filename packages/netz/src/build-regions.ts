@@ -115,7 +115,14 @@ export function buildRegions(opts: {
     const area = areas.find((a) => a.code === def.code);
     if (!area) throw new Error(`${def.code}: no boundary in packages/vzg/data/boundaries.toml`);
     const rings = area.rings.map((r) => decodePolyline(r) as [number, number][]);
-    const inside = (lat: number, lon: number) => inRings(rings, lat, lon);
+    // asked for the same stations again and again: memoised
+    const seen = new Map<string, boolean>();
+    const inside = (lat: number, lon: number) => {
+      const k = `${lat},${lon}`;
+      let v = seen.get(k);
+      if (v === undefined) seen.set(k, (v = inRings(rings, lat, lon)));
+      return v;
+    };
     const slug = def.code.toLowerCase();
     const types = opts.types;
     // foreign trains of the same day types, from the nearest week the foreign feed covers (the ÖBB

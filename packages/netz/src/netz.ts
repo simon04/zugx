@@ -126,6 +126,51 @@ export function edgeKm(trips: NodeTrip[], stations: Map<string, { lat: number; l
   return km;
 }
 
+/** binary min-heap of [key, tie-break, value] */
+class MinHeap<T> {
+  private h: [number, number, T][] = [];
+  get size() {
+    return this.h.length;
+  }
+  private less(i: number, j: number) {
+    const a = this.h[i]!;
+    const b = this.h[j]!;
+    return a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]);
+  }
+  private swap(i: number, j: number) {
+    [this.h[i], this.h[j]] = [this.h[j]!, this.h[i]!];
+  }
+  push(key: number, tie: number, value: T) {
+    this.h.push([key, tie, value]);
+    for (let i = this.h.length - 1; i > 0;) {
+      const p = (i - 1) >> 1;
+      if (!this.less(i, p)) break;
+      this.swap(i, p);
+      i = p;
+    }
+  }
+  pop(): [number, number, T] | undefined {
+    const h = this.h;
+    if (!h.length) return undefined;
+    const top = h[0]!;
+    const last = h.pop()!;
+    if (h.length) {
+      h[0] = last;
+      for (let i = 0; ;) {
+        const l = 2 * i + 1;
+        const r = l + 1;
+        let m = i;
+        if (l < h.length && this.less(l, m)) m = l;
+        if (r < h.length && this.less(r, m)) m = r;
+        if (m === i) break;
+        this.swap(i, m);
+        i = m;
+      }
+    }
+    return top;
+  }
+}
+
 /**
  * Finds node pairs (A, C) that are served nonstop although a chain of
  * shorter edges A–B–…–C of (almost) the same track length exists: such
@@ -147,19 +192,24 @@ export function compositeEdges(km: Map<string, number>, slack = 0.04): Map<strin
   const out = new Map<string, string[]>();
   for (const [k, direct] of km) {
     const [a, c] = k.split("|") as [string, string];
-    // Dijkstra from a to c without the direct edge, bounded by direct·(1+slack)
+    // Dijkstra from a to c without the direct edge, bounded by direct·(1+slack); ties go to the
+    // node reached first (a heap of [distance, first-reached order])
     const limit = direct * (1 + slack) + 1;
     const dist = new Map<string, number>([[a, 0]]);
+    const order = new Map<string, number>([[a, 0]]);
     const prev = new Map<string, string>();
     const done = new Set<string>();
+    const heap = new MinHeap<string>();
+    heap.push(0, 0, a);
     for (;;) {
       let u: string | undefined;
       let best = Infinity;
-      for (const [n, d] of dist) {
-        if (!done.has(n) && d < best) {
-          best = d;
-          u = n;
-        }
+      while (heap.size) {
+        const [d, , n] = heap.pop()!;
+        if (done.has(n) || dist.get(n) !== d) continue;
+        best = d;
+        u = n;
+        break;
       }
       if (u === undefined || best > limit || u === c) break;
       done.add(u);
@@ -168,7 +218,9 @@ export function compositeEdges(km: Map<string, number>, slack = 0.04): Map<strin
         const nd = best + w;
         if (nd < (dist.get(v) ?? Infinity)) {
           dist.set(v, nd);
+          if (!order.has(v)) order.set(v, order.size);
           prev.set(v, u);
+          heap.push(nd, order.get(v)!, v);
         }
       }
     }
