@@ -98,6 +98,9 @@ export default defineConfig({
           "**/vzg-*.js",
           "**/dep-*.js",
           "**/runs-*.js",
+          // vehicle workings per train-number bucket (~830 files) and the statistics page's data
+          "**/work-*.js",
+          "**/stats-2*.js",
           "**/trains-*.full-*.js",
           "**/punctuality-2*.js",
           // the federal states' Netzgrafiks and all Netzgrafik-Editor exports
@@ -107,7 +110,7 @@ export default defineConfig({
         runtimeCaching: [
           {
             urlPattern:
-              /\/assets\/((corridor-|vzg-|dep-|runs-|netzr-|trains-\d{4}\.full-|punctuality-\d{4}-)[^/]+\.js|nge-[^/]+\.json)$/,
+              /\/assets\/((corridor-|vzg-|dep-|runs-|work-|netzr-|stats-\d{4}-|trains-\d{4}\.full-|punctuality-\d{4}-)[^/]+\.js|nge-[^/]+\.json)$/,
             handler: "CacheFirst",
             options: { cacheName: "zugx-data", expiration: { maxEntries: 40 } },
           },
@@ -152,6 +155,9 @@ export default defineConfig({
           // stops and times of trains HAFAS doesn't know (runs-<year>/<nn>.toml)
           if (/\/trains\/data\/(?:[a-z]{2}\/)?runs-\d{4}\//.test(id))
             return "assets/runs-[name]-[hash].js";
+          // vehicle workings per train-number bucket (workings-<year>/<nn>.toml)
+          if (/\/netz\/data\/(?:[a-z]{2}\/)?workings-\d{4}\//.test(id))
+            return "assets/work-[name]-[hash].js";
           return "assets/[name]-[hash].js";
         },
       },
