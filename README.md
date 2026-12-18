@@ -80,7 +80,7 @@ podman run -d --name zugx --restart=always -p 127.0.0.1:9849:8080 \
 
 Hardening (Containerfile + Quadlet): unprivileged user (65532), read-only root filesystem with small `noexec` tmpfs mounts, own user namespace (`UserNS=auto`), all capabilities dropped, `no-new-privileges`, memory (no swap)/CPU/PID/file limits, healthcheck on `/healthz` that kills (and so restarts) an unhealthy container, port bound to `127.0.0.1`; Caddy sends a strict CSP (no inline scripts, Trusted Types with a narrow default policy for the service worker and MapLibre) and `nosniff`/`Referrer-Policy`/`Permissions-Policy`/COOP/CORP/`X-Frame-Options` headers, the `/api/mgate` proxy only allows small `POST`s to the fixed ÖBB upstream.
 
-Local image instead of GHCR: `podman build -t localhost/zugx -f deploy/Containerfile .`, then set `Image=localhost/zugx` and `AutoUpdate=local` in the unit.
+Local image instead of GHCR: `podman build -t localhost/zugx -f deploy/Containerfile .`, then set `Image=localhost/zugx` and `AutoUpdate=local` in the unit. CI builds the app on the runner instead (with its route-data and precompression caches) and packs it with `deploy/Containerfile.dist`, alongside the checks; the image is pushed as `:<commit>` and tagged `:latest` only after check and e2e pass.
 
 ## Data & licences
 

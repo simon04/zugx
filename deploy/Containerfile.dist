@@ -1,0 +1,13 @@
+# zugx image from an app built beforehand (CI: the build runs on the runner, with its caches;
+# deploy/Containerfile builds it inside the image instead). Same final stage as there.
+# Context: a directory with srv/ (apps/web/dist) and Caddyfile (deploy/Caddyfile):
+#   mkdir -p .image && cp -r apps/web/dist .image/srv && cp deploy/Caddyfile .image/
+#   podman build -t localhost/zugx -f deploy/Containerfile.dist .image
+FROM docker.io/library/caddy:2.11-alpine
+# run unprivileged; Caddy only needs (tmpfs-backed) /data and /config to be writable
+RUN chown -R 65532:65532 /data /config
+COPY --chown=root:root Caddyfile /etc/caddy/Caddyfile
+COPY --chown=root:root srv /srv
+USER 65532:65532
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=3s --retries=3 CMD wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1
