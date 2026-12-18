@@ -56,6 +56,8 @@ export interface PlanProject {
   singleTrack: boolean | null;
   /** show the timetable's trains (Bildfahrplan sheets) in the diagram */
   timetable: boolean;
+  /** draw the test trains' blocking times in the diagram */
+  showBoxes: boolean;
 }
 
 /** vehicle types first (VEHICLE_TYPES), then the older category presets (VEHICLES) */
@@ -77,6 +79,7 @@ export function newProject(line = "", track = "1"): PlanProject {
     track,
     route: [null, null],
     timetable: false,
+    showBoxes: true,
     source: "osm",
     curve: { ...CURVE_DEFAULTS, top: null },
     overrides: [],

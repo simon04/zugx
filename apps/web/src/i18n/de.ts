@@ -282,8 +282,9 @@ export default {
     linkTip: "Testzüge auf dieser Strecke mit eigenem Geschwindigkeitsprofil fahren lassen",
     export: "Exportieren",
     import: "Importieren",
-    reset: "Zurücksetzen",
-    resetConfirm: "Alle Züge und Änderungen dieses Projekts entfernen?",
+    reset: "Neu beginnen",
+    resetConfirm:
+      "Die gespeicherte Planung (Route, Strecke, Züge, Halte, Änderungen und Einstellungen) aus diesem Browser löschen und neu beginnen?",
     line: "Strecke",
     openVzg: "VzG-Grafik",
     source: "Geschwindigkeitsprofil",
@@ -401,6 +402,8 @@ export default {
       "Die Züge des Fahrplans (Bildfahrplan-Blätter der Strecken, GTFS) grau einblenden: jeder Zug, der an mindestens zwei Bahnhöfen des Profils hält oder durchfährt, am gewählten Tag",
     timetableDay: "Tag der Fahrplanzüge",
     timetableCount: "{n} Züge im Zeitfenster",
+    resetTip:
+      "Gespeicherte Planung in diesem Browser löschen und mit den Standardwerten neu beginnen (vorher exportieren, um sie zu behalten)",
   },
   stats: {
     title: "Statistik",

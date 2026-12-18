@@ -281,8 +281,9 @@ export default {
     linkTip: "Prova treni su questa linea con un proprio profilo di velocità",
     export: "Esporta",
     import: "Importa",
-    reset: "Azzera",
-    resetConfirm: "Rimuovere tutti i treni e le modifiche di questo progetto?",
+    reset: "Ricomincia",
+    resetConfirm:
+      "Cancellare la pianificazione salvata (percorso, linea, treni, fermate, modifiche e impostazioni) da questo browser e ricominciare?",
     line: "Linea",
     openVzg: "Grafico VzG",
     source: "Profilo di velocità",
@@ -400,6 +401,8 @@ export default {
       "Mostrare in grigio i treni dell'orario (fogli dell'orario grafico delle linee, GTFS): ogni treno che ferma o transita in almeno due stazioni del profilo nel giorno scelto",
     timetableDay: "Giorno dei treni dell'orario",
     timetableCount: "{n} treni nella finestra oraria",
+    resetTip:
+      "Cancellare la pianificazione salvata in questo browser e ricominciare con i valori predefiniti (esportare prima per conservarla)",
   },
   stats: {
     title: "Statistiche",

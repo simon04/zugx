@@ -69,13 +69,16 @@ watch(
   country,
   async (c) => {
     index.value = await vzgFile<VzgIndex>("index", c);
-    if (!p.value.line && index.value?.lines.length) {
-      const def = index.value.lines.find((l) => l.id === "141-01") ?? index.value.lines[0]!;
-      update({ line: def.id, track: def.tracks[0] ?? "1" });
-    }
+    defaultLine();
   },
   { immediate: true },
 );
+/** no line chosen (first visit, after a reset): the country's default line */
+function defaultLine() {
+  if (p.value.line || !index.value?.lines.length) return;
+  const def = index.value.lines.find((l) => l.id === "141-01") ?? index.value.lines[0]!;
+  update({ line: def.id, track: def.tracks[0] ?? "1" });
+}
 const lines = computed(() =>
   [...(index.value?.lines ?? [])].sort((a, b) =>
     (a.ref ?? a.name ?? a.id).localeCompare(b.ref ?? b.name ?? b.id, "de", { numeric: true }),
@@ -326,7 +329,10 @@ const runs = computed(() =>
 
 // ---- blocks: generated evenly between the stations (or the OSM main signals), blocking times
 const SPACINGS = [3000, 2000, 1500, 1000, 700, 400];
-const showBoxes = ref(true);
+const showBoxes = computed({
+  get: () => p.value.showBoxes,
+  set: (v: boolean) => update({ showBoxes: v }),
+});
 const single = computed(
   () =>
     p.value.singleTrack ??
@@ -556,11 +562,12 @@ async function importJson(ev: Event) {
   }
   (ev.target as HTMLInputElement).value = "";
 }
+/** start from scratch: the stored project is removed, everything back to the defaults */
 function reset() {
-  if (confirm(t("plan.resetConfirm"))) {
-    const keep = p.value.line;
-    project.value = { ...newProject(keep, p.value.track) };
-  }
+  if (!confirm(t("plan.resetConfirm"))) return;
+  project.value = newProject();
+  pendingEnds.value = false;
+  defaultLine();
 }
 const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
 </script>
@@ -580,7 +587,9 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
           hidden
           @change="importJson"
         />
-        <button class="btn" @click="reset">{{ $t("plan.reset") }}</button>
+        <button class="btn" v-tip="$t('plan.resetTip')" @click="reset">
+          {{ $t("plan.reset") }}
+        </button>
       </span>
     </div>
 

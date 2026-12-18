@@ -282,8 +282,9 @@ export default {
     linkTip: "Probar trenes en esta línea con un perfil de velocidad propio",
     export: "Exportar",
     import: "Importar",
-    reset: "Restablecer",
-    resetConfirm: "¿Quitar todos los trenes y cambios de este proyecto?",
+    reset: "Empezar de nuevo",
+    resetConfirm:
+      "¿Borrar la planificación guardada (ruta, línea, trenes, paradas, cambios y ajustes) de este navegador y empezar de nuevo?",
     line: "Línea",
     openVzg: "Diagrama VzG",
     source: "Perfil de velocidad",
@@ -399,6 +400,8 @@ export default {
       "Mostrar en gris los trenes del horario (hojas del gráfico de circulación de las líneas, GTFS): cada tren que para o pasa por al menos dos estaciones del perfil el día elegido",
     timetableDay: "Día de los trenes del horario",
     timetableCount: "{n} trenes en la franja horaria",
+    resetTip:
+      "Borrar la planificación guardada en este navegador y empezar de nuevo con los valores por defecto (exportar antes para conservarla)",
   },
   stats: {
     title: "Estadísticas",

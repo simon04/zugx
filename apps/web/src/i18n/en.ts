@@ -278,8 +278,9 @@ export default {
     linkTip: "Try out test trains on this line with your own speed profile",
     export: "Export",
     import: "Import",
-    reset: "Reset",
-    resetConfirm: "Remove all trains and overrides of this project?",
+    reset: "Start over",
+    resetConfirm:
+      "Delete the stored planning (route, line, trains, stops, overrides and settings) from this browser and start over?",
     line: "Line",
     openVzg: "VzG chart",
     source: "Speed profile",
@@ -394,6 +395,8 @@ export default {
       "Show the timetable's trains in grey (graphic timetable sheets of the lines, GTFS): every train calling at or passing at least two stations of the profile on the chosen day",
     timetableDay: "Day of the timetable trains",
     timetableCount: "{n} trains in the time window",
+    resetTip:
+      "Delete the planning stored in this browser and start again with the defaults (export first to keep it)",
   },
   stats: {
     title: "Statistics",

@@ -279,8 +279,9 @@ export default {
     linkTip: "Preizkusi testne vlake na tej progi z lastnim profilom hitrosti",
     export: "Izvozi",
     import: "Uvozi",
-    reset: "Ponastavi",
-    resetConfirm: "Odstranim vse vlake in spremembe tega projekta?",
+    reset: "Začni znova",
+    resetConfirm:
+      "Izbrišem shranjeno načrtovanje (pot, proga, vlaki, postanki, spremembe in nastavitve) iz tega brskalnika in začnem znova?",
     line: "Proga",
     openVzg: "Diagram VzG",
     source: "Profil hitrosti",
@@ -396,6 +397,8 @@ export default {
       "Prikaži vlake voznega reda v sivi barvi (listi grafikona prog, GTFS): vsak vlak, ki na izbrani dan ustavi ali pelje skozi vsaj dve postaji profila",
     timetableDay: "Dan vlakov voznega reda",
     timetableCount: "{n} vlakov v časovnem oknu",
+    resetTip:
+      "Izbriši načrtovanje, shranjeno v tem brskalniku, in začni znova s privzetimi vrednostmi (prej izvozite, da ga ohranite)",
   },
   stats: {
     title: "Statistika",
