@@ -213,6 +213,9 @@ export function lineId(refOrName: string): string {
     .replace(/ö/g, "oe")
     .replace(/ü/g, "ue")
     .replace(/ß/g, "ss")
+    // no decomposition of their own ("Østfoldbanen", "Frederiksværkbanen"); å goes to a below
+    .replace(/ø/g, "oe")
+    .replace(/æ/g, "ae")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
