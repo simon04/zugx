@@ -41,6 +41,8 @@ export const LONG_DISTANCE = new Set([
   // Norway: fjerntog (Vy, SJ Nord, Go-Ahead: F4 Oslo – Bergen …); Sweden: high-speed (SJ, MTR)
   "F",
   "X",
+  // Denmark: IC Lyn (DSB's fast InterCity)
+  "ICL",
 ]);
 export const REGIONAL = new Set([
   ...["CJX", "REX", "R", "RB", "RE", "ER", "Os", "SB"],

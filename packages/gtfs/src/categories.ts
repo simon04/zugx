@@ -17,6 +17,7 @@ export const CATEGORY_ORDER = [
   "FB",
   "EC",
   "X",
+  "ICL",
   "IC",
   "F",
   "PE",
@@ -86,6 +87,8 @@ export const LONG_DISTANCE_CATEGORIES: readonly string[] = [
   // Norway: fjerntog (F4 Oslo – Bergen, F6 Dovrebanen …); Sweden: high-speed (SJ Snabbtåg, MTR)
   "F",
   "X",
+  // Denmark: IC Lyn (DSB's fast InterCity)
+  "ICL",
   // Italy: Frecciargento, Frecciabianca, Italo, InterCity Notte, Espresso
   "FA",
   "FB",
