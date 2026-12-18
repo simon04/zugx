@@ -157,6 +157,20 @@ for y in 2026 2027; do COUNTRY=se TRAINS_YEAR=$y vp run route:export; done
 vp run route:build
 ```
 
+Denmark: Rejseplanen's GTFS (CC BY 4.0; anonymous download since December 2026, renewed about every 14 days, at least two months ahead), all modes. Train numbers are in trip_short_name, zero-padded; the category comes from route and operator (DSB's IC, ICL, RE, RJ, ECE as named; S-tog S with the line letter from the route, `lines:build`; Lokaltog, Midttrafik, NT, Vores Tog's line trains and Öresundståg R; Snälltåget EN). Lokaltog's stops are platforms ("000" + UIC number + platform): a fixup groups them under their station. The station names come from the feed (`gtfsStationNames`: ÖBB HAFAS transliterates and qualifies them, "Ordrup(v Koebenhavn)"). OSM: Banedanmark's line numbers on the main lines' ways ("26"), the others are named ways, the S-tog lines tagged `light_rail` (`osmLightRail`); milestones are rare, so the lines' ends come from their ways (`osmFewPositions`). The feed starts 2026-12-14: timetable year 2027 only. The sheets are hand-made (`packages/netz/countries/dk.toml`):
+
+```sh
+curl -L -o .cache/dk-download/GTFS.zip https://www.rejseplanen.info/labs/GTFS.zip
+vp run gtfs:rail -- .cache/dk-download/GTFS.zip .cache/dk-rail
+COUNTRY=dk vp run db:build && COUNTRY=dk vp run stations:build
+COUNTRY=dk vp run vzg:extract && COUNTRY=dk vp run vzg:build && COUNTRY=dk vp run vzg:boundaries && COUNTRY=dk vp run vzg:platforms
+COUNTRY=dk TRAINS_YEAR=2027 NAMES=0 vp run trains:build && COUNTRY=dk TRAINS_YEAR=2027 vp run lines:build
+COUNTRY=dk TRAINS_YEAR=2027 vp run departures:build && COUNTRY=dk vp run stations:abbr
+COUNTRY=dk vp run netz:build && COUNTRY=dk vp run netz:check
+COUNTRY=dk TRAINS_YEAR=2027 vp run route:export
+vp run route:build
+```
+
 Austria 2027: MVO's rail GTFS (dataset 66, unzipped by hand into `.cache/at-mvo-2027`) plus the rail part of its Verbund feeds for the private railways (Stubaitalbahn, Zillertalbahn, GKB, StH, SLB, NÖVOG, WLB, Steiermarkbahn). `gtfs:rail --lines=…` also keeps the named tram-type lines (STB, BB), `--prefix=…:` keeps the feeds' ids (shared service ids like "TA+hC") apart; the commands are in `countries.toml`. A fix-up gives the Verbund platforms without a parent their station (`Pat:<state>:<nr>`) and numbers the unnumbered STB/WLB trips by their first departure.
 
 **Sheet check** (`COUNTRY=<id> vp run netz:check [sheet …]`, any country): compares every Bildfahrplan sheet with the timetable's trains on its reference day and lists, ranked by a score, runs cut where the train continues, stops between two sheet stations the sheet lacks ("off the sheet": another line, or missing stations), the route diagram's stations missing from the sheet (`lineStations`), stretches no train connects on any day, duplicate stations and runs going backwards. It keeps the scores in `.cache/netz-check-<id>.json` and shows the change against the previous run, so a fix that breaks other sheets stands out.

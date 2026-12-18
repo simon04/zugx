@@ -11,9 +11,9 @@ const { locale } = useI18n();
       <h1>Hilfe</h1>
       <p>
         zugx zeigt Fahrplan- und Echtzeitdaten der Züge in Österreich, Deutschland, der Schweiz,
-        Italien, Kroatien, Finnland, Norwegen, Schweden, Estland, Lettland, Litauen, Rumänien,
-        Slowenien und Spanien – schnell, kompakt und am Handy wie am Desktop. Diese Seite erklärt
-        alle Ansichten, die Bedienung und woher die Daten stammen.
+        Italien, Kroatien, Finnland, Norwegen, Schweden, Dänemark, Estland, Lettland, Litauen,
+        Rumänien, Slowenien und Spanien – schnell, kompakt und am Handy wie am Desktop. Diese Seite
+        erklärt alle Ansichten, die Bedienung und woher die Daten stammen.
       </p>
       <nav aria-label="Inhalt" class="toc">
         <a href="#suche">Suche &amp; Verbindungen</a> · <a href="#abfahrten">Abfahrtstafel</a> ·
@@ -37,9 +37,10 @@ const { locale } = useI18n();
         Landes Züge, Bildfahrpläne, Strecken, Netzkarte und Bahnhöfe gezeigt werden; Suche und
         Verbindungen umfassen alle Länder. Für Deutschland gibt es Echtzeit nur teilweise (vor allem
         Fernverkehr und Bayern), ebenso für die Schweiz (aus der ÖBB-Auskunft, nicht für alle
-        Schweizer Züge); für Italien, Kroatien, Finnland, Norwegen, Schweden, Estland, Lettland,
-        Litauen, Rumänien, Slowenien und Spanien gibt es keine Echtzeit, dort ist der Live-Schalter
-        aus. Schnellzugriff (<kbd>⌘K</kbd>) und Roh-JSON (<kbd>d</kbd>) stehen in der Fußzeile.
+        Schweizer Züge); für Italien, Kroatien, Finnland, Norwegen, Schweden, Dänemark, Estland,
+        Lettland, Litauen, Rumänien, Slowenien und Spanien gibt es keine Echtzeit, dort ist der
+        Live-Schalter aus. Schnellzugriff (<kbd>⌘K</kbd>) und Roh-JSON (<kbd>d</kbd>) stehen in der
+        Fußzeile.
       </p>
 
       <h2 id="suche">Suche &amp; Verbindungen</h2>
@@ -427,6 +428,9 @@ const { locale } = useI18n();
           <a href="https://www.trafiklab.se/api/gtfs-datasets/gtfs-sweden/">Samtrafiken</a> (GTFS
           Sweden 3 über Trafiklab),
           <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, geändert;
+          Bildfahrpläne entlang der Hauptstrecken, von zugx festgelegt. Dänemark –
+          <a href="https://labs.rejseplan.dk/hc/articles/21955284037405">Rejseplanen</a> (GTFS),
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, geändert;
           Bildfahrpläne entlang der Hauptstrecken, von zugx festgelegt. Estland – Regionaal- ja
           Põllumajandusministeerium (<a
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
@@ -481,9 +485,9 @@ const { locale } = useI18n();
       <h1>Pomoč</h1>
       <p>
         zugx prikazuje vozni red in podatke v realnem času za vlake v Avstriji, Nemčiji, Švici,
-        Italiji, Hrvaški, Finski, Norveški, Švedski, Estoniji, Latviji, Litvi, Romuniji, Sloveniji
-        in Španiji – hitro, pregledno, na telefonu in računalniku. Ta stran pojasnjuje vse poglede,
-        kako jih uporabljati in od kod so podatki.
+        Italiji, Hrvaški, Finski, Norveški, Švedski, Danski, Estoniji, Latviji, Litvi, Romuniji,
+        Sloveniji in Španiji – hitro, pregledno, na telefonu in računalniku. Ta stran pojasnjuje vse
+        poglede, kako jih uporabljati in od kod so podatki.
       </p>
       <nav aria-label="Vsebina" class="toc">
         <a href="#suche">Iskanje in povezave</a> · <a href="#abfahrten">Tabla odhodov</a> ·
@@ -507,9 +511,9 @@ const { locale } = useI18n();
         vlaki, grafikoni voznega reda, proge, zemljevid omrežja in postaje so prikazani; iskanje in
         povezave zajemajo vse države. Za Nemčijo so podatki v realnem času le delni (predvsem
         daljinski vlaki in Bavarska), prav tako za Švico (iz načrtovalnika ÖBB, ne za vse švicarske
-        vlake); za Italijo, Hrvaško, Finsko, Norveško, Švedsko, Estonijo, Latvijo, Litvo, Romunijo,
-        Slovenijo in Španijo ni podatkov v realnem času, zato je stikalo V živo tam izklopljeno.
-        Hitri skok (<kbd>⌘K</kbd>) in surovi JSON (<kbd>d</kbd>) sta v nogi strani.
+        vlake); za Italijo, Hrvaško, Finsko, Norveško, Švedsko, Dansko, Estonijo, Latvijo, Litvo,
+        Romunijo, Slovenijo in Španijo ni podatkov v realnem času, zato je stikalo V živo tam
+        izklopljeno. Hitri skok (<kbd>⌘K</kbd>) in surovi JSON (<kbd>d</kbd>) sta v nogi strani.
       </p>
 
       <h2 id="suche">Iskanje in povezave</h2>
@@ -877,6 +881,9 @@ const { locale } = useI18n();
           <a href="https://www.trafiklab.se/api/gtfs-datasets/gtfs-sweden/">Samtrafiken</a> (GTFS
           Sweden 3 prek Trafiklab),
           <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, spremenjeno;
+          grafikoni voznega reda vzdolž glavnih prog, ki jih določi zugx. Danska –
+          <a href="https://labs.rejseplan.dk/hc/articles/21955284037405">Rejseplanen</a> (GTFS),
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, spremenjeno;
           grafikoni voznega reda vzdolž glavnih prog, ki jih določi zugx. Estonija – Regionaal- ja
           Põllumajandusministeerium (<a
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
@@ -926,9 +933,9 @@ const { locale } = useI18n();
       <h1>Ayuda</h1>
       <p>
         zugx muestra horarios y datos en tiempo real de los trenes en Austria, Alemania, Suiza,
-        Italia, Croacia, Finlandia, Noruega, Suecia, Estonia, Letonia, Lituania, Rumanía, Eslovenia
-        y España – rápido, compacto, en el móvil y en el ordenador. Esta página explica todas las
-        vistas, cómo usarlas y de dónde proceden los datos.
+        Italia, Croacia, Finlandia, Noruega, Suecia, Dinamarca, Estonia, Letonia, Lituania, Rumanía,
+        Eslovenia y España – rápido, compacto, en el móvil y en el ordenador. Esta página explica
+        todas las vistas, cómo usarlas y de dónde proceden los datos.
       </p>
       <nav aria-label="Índice" class="toc">
         <a href="#suche">Búsqueda y conexiones</a> · <a href="#abfahrten">Panel de salidas</a> ·
@@ -954,9 +961,9 @@ const { locale } = useI18n();
         búsqueda y las conexiones abarcan todos los países. Para Alemania, el tiempo real es solo
         parcial (sobre todo larga distancia y Baviera), igual que para Suiza (del planificador de
         ÖBB, no para todos los trenes suizos); para Italia, Croacia, Finlandia, Noruega, Suecia,
-        Estonia, Letonia, Lituania, Rumanía, Eslovenia y España no hay datos en tiempo real, por lo
-        que allí En directo está desactivado. El salto rápido (<kbd>⌘K</kbd>) y el JSON en bruto
-        (<kbd>d</kbd>) están en el pie de página.
+        Dinamarca, Estonia, Letonia, Lituania, Rumanía, Eslovenia y España no hay datos en tiempo
+        real, por lo que allí En directo está desactivado. El salto rápido (<kbd>⌘K</kbd>) y el JSON
+        en bruto (<kbd>d</kbd>) están en el pie de página.
       </p>
 
       <h2 id="suche">Búsqueda y conexiones</h2>
@@ -1349,8 +1356,12 @@ const { locale } = useI18n();
           <a href="https://www.trafiklab.se/api/gtfs-datasets/gtfs-sweden/">Samtrafiken</a> (GTFS
           Sweden 3 vía Trafiklab),
           <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, modificado;
-          gráficos de circulación a lo largo de las líneas principales, definidos por zugx. Estonia
-          – Regionaal- ja Põllumajandusministeerium (<a
+          gráficos de circulación a lo largo de las líneas principales, definidos por zugx.
+          Dinamarca –
+          <a href="https://labs.rejseplan.dk/hc/articles/21955284037405">Rejseplanen</a> (GTFS),
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modificado; gráficos
+          de circulación a lo largo de las líneas principales, definidos por zugx. Estonia –
+          Regionaal- ja Põllumajandusministeerium (<a
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
             >peatus.ee</a
           >), Elron, uso libre; números de tren del planificador de ÖBB, que no conoce las líneas al
@@ -1401,9 +1412,9 @@ const { locale } = useI18n();
       <h1>Help</h1>
       <p>
         zugx shows timetable and realtime data of trains in Austria, Germany, Switzerland, Italy,
-        Croatia, Finland, Norway, Sweden, Estonia, Latvia, Lithuania, Romania, Slovenia and Spain –
-        fast, compact, on phone and desktop. This page explains all views, how to use them, and
-        where the data comes from.
+        Croatia, Finland, Norway, Sweden, Denmark, Estonia, Latvia, Lithuania, Romania, Slovenia and
+        Spain – fast, compact, on phone and desktop. This page explains all views, how to use them,
+        and where the data comes from.
       </p>
       <nav aria-label="Contents" class="toc">
         <a href="#suche">Search &amp; journeys</a> · <a href="#abfahrten">Station board</a> ·
@@ -1427,9 +1438,9 @@ const { locale } = useI18n();
         trains, graphic timetables, lines, network map and stations are shown; search and journeys
         cover all countries. Germany has realtime only in part (mainly long-distance trains and
         Bavaria), and so has Switzerland (from the ÖBB journey planner, not for all Swiss trains);
-        Italy, Croatia, Finland, Norway, Sweden, Estonia, Latvia, Lithuania, Romania, Slovenia and
-        Spain have no realtime data, so Live is off there. Quick jump (<kbd>⌘K</kbd>) and raw JSON
-        (<kbd>d</kbd>) are in the footer.
+        Italy, Croatia, Finland, Norway, Sweden, Denmark, Estonia, Latvia, Lithuania, Romania,
+        Slovenia and Spain have no realtime data, so Live is off there. Quick jump (<kbd>⌘K</kbd>)
+        and raw JSON (<kbd>d</kbd>) are in the footer.
       </p>
 
       <h2 id="suche">Search &amp; journeys</h2>
@@ -1792,7 +1803,10 @@ const { locale } = useI18n();
           <a href="https://www.trafiklab.se/api/gtfs-datasets/gtfs-sweden/">Samtrafiken</a> (GTFS
           Sweden 3 via Trafiklab),
           <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, modified;
-          graphic timetables along the main lines, defined by zugx. Estonia – Regionaal- ja
+          graphic timetables along the main lines, defined by zugx. Denmark –
+          <a href="https://labs.rejseplan.dk/hc/articles/21955284037405">Rejseplanen</a> (GTFS),
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified; graphic
+          timetables along the main lines, defined by zugx. Estonia – Regionaal- ja
           Põllumajandusministeerium (<a
             href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
             >peatus.ee</a

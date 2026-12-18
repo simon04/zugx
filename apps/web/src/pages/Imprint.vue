@@ -21,8 +21,8 @@ const EMAIL = "simon.legner@gmail.com";
       <p>
         zugx ist eine private, nicht-kommerzielle Website mit Fahrplan- und Echtzeitinformationen zu
         Zügen in Österreich, Deutschland, der Schweiz, Italien, Kroatien, Finnland, Norwegen,
-        Schweden, Estland, Lettland, Litauen, Rumänien, Slowenien und Spanien. Es gibt keine Werbung
-        und keine Bezahlfunktionen.
+        Schweden, Dänemark, Estland, Lettland, Litauen, Rumänien, Slowenien und Spanien. Es gibt
+        keine Werbung und keine Bezahlfunktionen.
       </p>
       <h2>Keine Verbindung zur ÖBB</h2>
       <p>
@@ -54,7 +54,9 @@ const EMAIL = "simon.legner@gmail.com";
           >developer.entur.no</a
         >, NLOD 2.0); Samtrafiken (<a href="https://www.trafiklab.se/api/gtfs-datasets/gtfs-sweden/"
           >trafiklab.se</a
-        >, CC0 1.0); Regionaal- ja Põllumajandusministeerium (<a
+        >, CC0 1.0); Rejseplanen (<a href="https://labs.rejseplan.dk/hc/articles/21955284037405"
+          >labs.rejseplan.dk</a
+        >, CC BY 4.0); Regionaal- ja Põllumajandusministeerium (<a
           href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
           >peatus.ee</a
         >); VSIA Autotransporta direkcija (<a
@@ -95,8 +97,8 @@ const EMAIL = "simon.legner@gmail.com";
       <p>
         zugx je zasebna, nekomercialna spletna stran z informacijami o voznem redu in podatki v
         realnem času za vlake v Avstriji, Nemčiji, Švici, Italiji, Hrvaški, Finski, Norveški,
-        Švedski, Estoniji, Latviji, Litvi, Romuniji, Sloveniji in Španiji. Ni oglasov in ničesar ni
-        mogoče kupiti.
+        Švedski, Danski, Estoniji, Latviji, Litvi, Romuniji, Sloveniji in Španiji. Ni oglasov in
+        ničesar ni mogoče kupiti.
       </p>
       <h2>Ni povezave z ÖBB ali SŽ</h2>
       <p>
@@ -126,7 +128,9 @@ const EMAIL = "simon.legner@gmail.com";
           >developer.entur.no</a
         >, NLOD 2.0); Samtrafiken (<a href="https://www.trafiklab.se/api/gtfs-datasets/gtfs-sweden/"
           >trafiklab.se</a
-        >, CC0 1.0); Regionaal- ja Põllumajandusministeerium (<a
+        >, CC0 1.0); Rejseplanen (<a href="https://labs.rejseplan.dk/hc/articles/21955284037405"
+          >labs.rejseplan.dk</a
+        >, CC BY 4.0); Regionaal- ja Põllumajandusministeerium (<a
           href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
           >peatus.ee</a
         >); VSIA Autotransporta direkcija (<a
@@ -165,8 +169,8 @@ const EMAIL = "simon.legner@gmail.com";
       <p>
         zugx es un sitio web privado y sin ánimo de lucro con información de horarios y en tiempo
         real sobre trenes en Austria, Alemania, Suiza, Italia, Croacia, Finlandia, Noruega, Suecia,
-        Estonia, Letonia, Lituania, Rumanía, Eslovenia y España. No hay publicidad ni nada que
-        comprar.
+        Dinamarca, Estonia, Letonia, Lituania, Rumanía, Eslovenia y España. No hay publicidad ni
+        nada que comprar.
       </p>
       <h2>Sin vinculación con ÖBB</h2>
       <p>
@@ -198,7 +202,9 @@ const EMAIL = "simon.legner@gmail.com";
           >developer.entur.no</a
         >, NLOD 2.0); Samtrafiken (<a href="https://www.trafiklab.se/api/gtfs-datasets/gtfs-sweden/"
           >trafiklab.se</a
-        >, CC0 1.0); Regionaal- ja Põllumajandusministeerium (<a
+        >, CC0 1.0); Rejseplanen (<a href="https://labs.rejseplan.dk/hc/articles/21955284037405"
+          >labs.rejseplan.dk</a
+        >, CC BY 4.0); Regionaal- ja Põllumajandusministeerium (<a
           href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
           >peatus.ee</a
         >); VSIA Autotransporta direkcija (<a
@@ -237,8 +243,8 @@ const EMAIL = "simon.legner@gmail.com";
       <h2>Purpose</h2>
       <p>
         zugx is a private, non-commercial website with timetable and realtime information on trains
-        in Austria, Germany, Switzerland, Italy, Croatia, Finland, Norway, Sweden, Estonia, Latvia,
-        Lithuania, Romania, Slovenia and Spain. There is no advertising and nothing to buy.
+        in Austria, Germany, Switzerland, Italy, Croatia, Finland, Norway, Sweden, Denmark, Estonia,
+        Latvia, Lithuania, Romania, Slovenia and Spain. There is no advertising and nothing to buy.
       </p>
       <h2>Not affiliated with ÖBB</h2>
       <p>
@@ -269,7 +275,9 @@ const EMAIL = "simon.legner@gmail.com";
           >developer.entur.no</a
         >, NLOD 2.0); Samtrafiken (<a href="https://www.trafiklab.se/api/gtfs-datasets/gtfs-sweden/"
           >trafiklab.se</a
-        >, CC0 1.0); Regionaal- ja Põllumajandusministeerium (<a
+        >, CC0 1.0); Rejseplanen (<a href="https://labs.rejseplan.dk/hc/articles/21955284037405"
+          >labs.rejseplan.dk</a
+        >, CC BY 4.0); Regionaal- ja Põllumajandusministeerium (<a
           href="https://www.agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed"
           >peatus.ee</a
         >); VSIA Autotransporta direkcija (<a
