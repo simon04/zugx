@@ -16,7 +16,9 @@ import type { Plugin, ResolvedConfig } from "vite";
 
 const gz = promisify(gzip);
 const zst = promisify(zstdCompress);
-const COMPRESSIBLE = /\.(?:js|mjs|css|html|svg|json|webmanifest|txt|xml|toml|map|wasm)$/;
+// .bin: the journey search's timetables (public/route, route:build; ~6 MB a day, 1.3 MB zstd):
+// served as application/octet-stream, which Cloudflare doesn't compress on its own
+const COMPRESSIBLE = /\.(?:js|mjs|css|html|svg|json|webmanifest|txt|xml|toml|map|wasm|bin)$/;
 
 async function* files(dir: string): AsyncGenerator<string> {
   for (const e of await readdir(dir, { withFileTypes: true })) {
