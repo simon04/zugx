@@ -12,8 +12,8 @@ import type { VzgElevation, VzgLine, VzgStructure } from "@zugx/vzg";
 import { vehicleFor } from "@zugx/vzg/dynamics";
 import { reserveClass } from "../lib/bf-plan.ts";
 import type { Routing } from "@zugx/vzg/routing";
-import { useEventListener, useIntervalFn, useWakeLock } from "@vueuse/core";
-import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from "vue";
+import { useEventListener, useGeolocation, useIntervalFn, useWakeLock } from "@vueuse/core";
+import { computed, nextTick, ref, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "../i18n/index.ts";
 import { api } from "../lib/api.ts";
@@ -201,7 +201,7 @@ const offRoute = ref<number>();
 const kmLines = computed(() =>
   (sheet.value?.legs ?? []).map((l) => kmLine(l.track.geo ?? l.line.tracks[0]?.geo)),
 );
-function onFix(p: GeolocationPosition) {
+function onFix(p: { coords: Omit<GeolocationCoordinates, "toJSON">; timestamp: number }) {
   const sh = sheet.value;
   if (!sh) return;
   const { latitude, longitude, accuracy, speed } = p.coords;
@@ -243,11 +243,23 @@ function onFix(p: GeolocationPosition) {
     ...(vOk !== undefined ? { v: vOk } : {}),
   };
 }
-let watchId: number | undefined;
+// a timeout or lost signal is reported, but the watch goes on (the next fix clears it)
+const geo = useGeolocation({
+  enableHighAccuracy: true,
+  maximumAge: 2000,
+  timeout: 30_000,
+  immediate: false,
+});
+watch(geo.locatedAt, (at) => {
+  if (gpsOn.value && at !== null) onFix({ coords: geo.coords.value, timestamp: at });
+});
+watch(geo.error, (e) => {
+  if (gpsOn.value && e)
+    gpsError.value = t(e.code === e.PERMISSION_DENIED ? "bfp.gpsDenied" : "bfp.gpsUnavailable");
+});
 const wake = useWakeLock();
 watch(gpsOn, (on) => {
-  if (watchId !== undefined) navigator.geolocation.clearWatch(watchId);
-  watchId = undefined;
+  geo.pause();
   fix.value = undefined;
   gpsError.value = undefined;
   if (!on) {
@@ -256,16 +268,7 @@ watch(gpsOn, (on) => {
   }
   // the screen stays on while riding along
   if (wake.isSupported.value) wake.request("screen").catch(() => {});
-  watchId = navigator.geolocation.watchPosition(
-    onFix,
-    (e) =>
-      // a timeout or lost signal is reported, but the watch goes on (the next fix clears it)
-      (gpsError.value = t(e.code === e.PERMISSION_DENIED ? "bfp.gpsDenied" : "bfp.gpsUnavailable")),
-    { enableHighAccuracy: true, maximumAge: 2000, timeout: 30_000 },
-  );
-});
-onBeforeUnmount(() => {
-  if (watchId !== undefined) navigator.geolocation.clearWatch(watchId);
+  geo.resume();
 });
 /** the train by GPS: the last fix (≤ 60 s old), moved on at its speed (≤ 20 s) */
 const gpsPosition = computed(() => {
