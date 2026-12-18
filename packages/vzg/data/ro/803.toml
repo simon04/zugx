@@ -1,0 +1,40 @@
+id = "803"
+ref = "803"
+name = "Secția 803 Medgidia - Negru Vodă"
+gauge = "1435"
+from = "Medgidia"
+to = "Negru Vodă"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 20.1
+length = 20.1
+speeds = [[0, 20.1, "", ""]]
+curves = [[2.7, 3.075, 710], [5.9, 6.3, 570], [10.525, 10.925, 740], [11.525, 11.65, 1210], [11.9, 13.275, 550], [13.475, 14.3, 570], [15.025, 15.375, 780], [15.425, 15.5, 1640], [16.525, 17.275, 320], [17.375, 17.7, 730], [17.9, 17.975, 1570], [18.025, 18.325, 560], [19.075, 19.225, 1540], [19.7, 19.75, 2850]]
+points = [
+  { km = 7.983, kind = "halt", label = "Valea Dacilor", pos = [44.18739, 28.30683] },
+  { km = 15.864, kind = "station", label = "Medgidia P.C.2 h", pos = [44.24509, 28.31509] },
+  { km = 20.1, kind = "station", label = "Medgidia", uic = "5380684", pos = [44.25188, 28.27178] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 7.691, kmTo = 7.82, length = 129 },
+  { kind = "bridge", kmFrom = 12.12, kmTo = 12.146, length = 26 },
+  { kind = "bridge", kmFrom = 15.491, kmTo = 15.556, length = 65 },
+  { kind = "bridge", kmFrom = 16.277, kmTo = 16.571, length = 293 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qkhlGoprkDgwCeRoFy@aJgGubCgdCeFgC_De@oyFtIcDz@iDtBgEbEqY`ZyQjWuH|DeFViDg@qIiFqEkIoA}G_@uE?kHlBq[DkGa@sFyAeHgCsF}CyDuDwBun@aR_EYoNvAs}@nOqE|ByArBaBpF_@pGT|D`HpT~AtIzA~c@bBdMHjdAwFziA" },
+]
+posts = [[0, 44.12105, 28.28056], [1, 44.13001, 28.28169], [2, 44.13897, 28.28282], [3, 44.14779, 28.28468], [4, 44.15508, 28.29202], [5, 44.16235, 28.2994], [6, 44.16965, 28.30672], [7, 44.17856, 28.30717], [8, 44.18754, 28.30682], [9, 44.19653, 28.30646], [10, 44.20552, 28.30609], [11, 44.21416, 28.30384], [12, 44.22111, 28.29594], [13, 44.22817, 28.29945], [14, 44.229, 28.31143], [15, 44.2374, 28.31561], [16, 44.24623, 28.31441], [17, 44.2539, 28.30979], [18, 44.25143, 28.29799], [19, 44.25084, 28.28554], [20, 44.25198, 28.2731]]
+
+[[connections]]
+km = 20.1
+station = "Medgidia"
+lines = [
+  { id = "800", ref = "800", name = "Secția 800 București - Mangalia", km = 190.43 },
+  { id = "804", ref = "804", name = "Secția 804 Medgidia - Tulcea", km = 0.003 },
+]

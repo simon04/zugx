@@ -31,6 +31,12 @@ export interface Country {
    */
   osmRailwayRoutes?: boolean;
   /**
+   * only `route=railway` relations are lines (Romania: the CFR sections "Secția 100" … cover the
+   * network; the few route=tracks relations and way refs use another numbering and are left
+   * out); one whose ways are mostly outside the extract (a neighbour's line) is left out too
+   */
+  osmRailwayOnly?: boolean;
+  /**
    * route=train relations taken as lines where OSM has no route=tracks relation (Austria:
    * Stern & Hafferl's Lambach – Vorchdorf and Gmunden – Vorchdorf); one direction each, its
    * way members in order, with the line's name, operator and ends

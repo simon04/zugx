@@ -1,22 +1,37 @@
 id = "508"
-name = "508"
+ref = "508"
+name = "Secția 508 Comănești - Moinești"
 operator = "CFR"
 gauge = "1435"
+wikidata = "Q131225011"
+from = "Comănești"
+to = "Moinești"
 source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
 
 [[tracks]]
 track = "1"
 kmFrom = 0
-kmTo = 7.392
-length = 7.392
-speeds = [[0, 7.392, 30, 30]]
-curves = [[0.7, 0.8, 1630], [1, 1.1, 1820], [1.375, 1.5, 1410], [1.675, 1.8, 1450], [2.05, 2.125, 2290], [2.175, 2.625, 780], [2.675, 3.1, 980], [3.275, 3.55, 680], [3.625, 3.85, 1220], [3.925, 4.55, 830], [6.425, 7.275, 420]]
+kmTo = 8.442
+length = 8.442
+speeds = [[0, 8.442, 30, 30]]
+curves = [[0.1, 0.4, 1300], [1, 2, 420], [3.875, 3.925, 2140], [3.975, 4.525, 710], [4.6, 4.825, 1050], [4.875, 5.175, 660], [5.35, 5.775, 900], [5.825, 6.25, 690], [6.325, 6.4, 2360], [6.65, 6.75, 1110], [6.925, 7.075, 1540], [7.35, 7.425, 1790], [7.65, 7.75, 1620]]
 points = [
-  { km = 0.369, kind = "station", label = "Moinești", pos = [46.4694, 26.48831] },
+  { km = 0.357, kind = "station", label = "Comănești", uic = "5353174", pos = [46.42097, 26.4505] },
+  { km = 8.073, kind = "station", label = "Moinești", pos = [46.4694, 26.48831] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.004, kmTo = 1.05, length = 46 },
 ]
 
 [tracks.geo]
 segments = [
-  { line = "qpszGkbu`Dz^nf@vc@hd@nGvIbQ`]xDxFrGjE`HvAvHxDnE`EvOlS`MbFzOfNbJnCdFDts@iOr^iG~_@}F~DL|Cx@rDxCtF~Kl@pEJlFs@zG}@`D", v = 30 },
+  { line = "uzizGshl`DxCgPfYkv@xAcHRiGy@gIiCqG_DcEqFsCkFWs_AfOus@hOeFEeG}A}CcB{MuLaMcFwOmSoEaEwHyDaHwAsGkEyDyFcQa]oGwIwc@id@{^of@", v = 30 },
 ]
-posts = [[0, 46.47193, 26.49142], [1, 46.46497, 26.48316], [2, 46.45805, 26.47494], [3, 46.45062, 26.46826], [4, 46.44307, 26.46143], [5, 46.43432, 26.46207], [6, 46.42549, 26.46452], [7, 46.41726, 26.46275]]
+posts = [[0, 46.42235, 26.44634], [1, 46.41765, 26.45738], [2, 46.42157, 26.46546], [3, 46.43043, 26.46324], [4, 46.43923, 26.46053], [5, 46.44753, 26.46465], [6, 46.45524, 26.47093], [7, 46.46166, 26.47998], [8, 46.46891, 26.48767]]
+
+[[connections]]
+km = 0.357
+station = "Comănești"
+lines = [
+  { id = "501", ref = "501", name = "Secția 501 Adjud - Siculeni", km = 74.912 },
+]

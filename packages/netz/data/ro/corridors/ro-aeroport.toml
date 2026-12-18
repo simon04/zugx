@@ -11,8 +11,8 @@ stations = [
   { id = "70005", name = "R. Aeroport T1 Hm.", km = 12.7, major = false },
   { id = "69989", name = "Aeroport H. Coanda T1", km = 15.6, major = true, hafasId = "5369989" },
 ]
-blocks = { up = [], down = [], known = [[0, 5.2]], places = [0.585, 0.585, 0.613] }
-minRun = { RM = [[3.6, 3.6], ["", ""], ["", ""], ["", ""]], RE = [[3.6, 3.6], ["", ""], ["", ""], ["", ""]], R = [[3.6, 3.6], ["", ""], ["", ""], ["", ""]] }
+blocks = { up = [], down = [], known = [[0, 5.2], [10.3, 12.7], [12.7, 15.6]], places = [0.586, 0.586, 0.614] }
+minRun = { RM = [[3.6, 3.6], ["", ""], [1.8, 1.8], [2.3, 2.3]], RE = [[3.6, 3.6], ["", ""], [1.8, 1.8], [2.3, 2.3]], R = [[3.6, 3.6], ["", ""], [1.8, 1.8], [2.3, 2.3]] }
 format = 2
 texts = ["Bucureşti Nord Gr.A", "Aeroport H. Coanda T1", "Urziceni", "Târgovişte", "Slobozia Veche", "Buzău", "Ploieşti Sud"]
 calendars = ["////////////////////////////////////////////////////////////8A==", "fPHjJ8+fPnz58+fPnz58+fPDz58+XPnx58+fPnz58+fPnz58+fPnz58+fPkz4A==", "gw4c2DBgwYMGDBgwYMGDBgw8MGDBowYOGDBgwYMGDBgwYMGDBgwYMGDBgwbMEA==", "/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv379+/fv34A=="]
@@ -117,3 +117,4 @@ trains = [
   ["RM", "7947", 1, 0, 1, 0, "0,,1430 2,13,0 2,8,"],
   ["RM", "7948", -1, 1, 0, 0, "4,,1432 -3,19,0 -1,6,"],
 ]
+turns = [[1, 7, 0, 1], [6, 14, 0, 1], [12, 18, 0, 1], [35, 38, 1, 1]]

@@ -1,33 +1,90 @@
 id = "122"
 ref = "122"
-name = "Linia 122 Caransebeș - Zăgujeni"
-operator = "CFR"
+name = "Secția 122 Timișoara - Stamora Moravița"
+operator = "CFR Călători"
 gauge = "1435"
-from = "Caransebeș"
-to = "Zăgujeni"
+wikidata = "Q18548576"
+from = "Timișoara Nord"
+to = "Vrsac (Serbia)"
 source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
 
 [[tracks]]
 track = "1"
 kmFrom = 0
-kmTo = 4.223
-length = 4.223
-speeds = [[0, 1.431, 120, 120], [1.431, 4.223, 70, 70]]
-curves = [[0.45, 0.625, 1370], [1.65, 1.825, 1350], [1.875, 1.95, 2210], [2.075, 2.175, 1450], [3.025, 3.1, 1800], [3.15, 3.35, 590], [3.4, 3.575, 660]]
+kmTo = 59.3
+length = 59.3
+speeds = [[0, 16.533, 80, 80], [16.533, 16.543, "", ""], [16.543, 17.874, 80, 80], [17.874, 17.896, "", ""], [17.896, 22.006, 80, 80], [22.006, 22.057, "", ""], [22.057, 29.914, 80, 80], [29.914, 29.948, "", ""], [29.948, 42.29, 80, 80], [42.29, 42.317, "", ""], [42.317, 46.446, 80, 80], [46.446, 46.481, "", ""], [46.481, 59.3, 80, 80]]
+curves = [[1.25, 1.9, 610], [1.975, 2.05, 2300], [2.125, 2.475, 520], [2.625, 2.8, 810], [3.35, 3.675, 830], [4.25, 4.375, 1500], [5.925, 6.4, 550], [6.575, 6.625, 2150], [12.175, 12.775, 990], [15.125, 15.175, 2300], [15.55, 15.825, 1950], [22.875, 23.075, 2440], [23.175, 23.3, 1650], [29.175, 29.3, 1800], [51.525, 52, 1720], [54.85, 55.275, 910], [59.075, 59.2, 2220]]
 points = [
-  { km = 1.16, kind = "halt", label = "Tibiscu", uic = "5311580", pos = [45.45565, 22.18294] },
+  { km = 0, kind = "station", label = "Timișoara Nord", pos = [45.75108, 21.20717], uic = "5311906" },
+  { km = 5.512, kind = "station", label = "Timișoara Sud", pos = [45.71596, 21.20282], uic = "5315914" },
+  { km = 7.776, kind = "stop", label = "PO Timișoara CET", uic = "5315938", pos = [45.69688, 21.19876] },
+  { km = 13.101, kind = "station", label = "Timișeni", pos = [45.65168, 21.18012], uic = "5315940" },
+  { km = 19.171, kind = "stop", label = "Pǎdureni Timiș", pos = [45.59827, 21.19265], uic = "5315964" },
+  { km = 23.845, kind = "station", label = "Jebel", pos = [45.55654, 21.19802], uic = "5315988" },
+  { km = 33.094, kind = "station", label = "Voiteni", pos = [45.47557, 21.22372], uic = "5316009" },
+  { km = 41.892, kind = "station", label = "Deta", pos = [45.39661, 21.2308], uic = "5316607" },
+  { km = 47.495, kind = "stop", label = "Denta", uic = "5316621", pos = [45.34634, 21.23558] },
+  { km = 54.851, kind = "stop", label = "Stamora Germană", pos = [45.28246, 21.25471], uic = "5316633" },
+  { km = 55.888, kind = "station", label = "Stamora Moravița", pos = [45.27325, 21.25518], uic = "5316645" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.5, kmTo = 2.523, length = 24 },
+  { kind = "bridge", kmFrom = 2.551, kmTo = 2.589, length = 38 },
+  { kind = "bridge", kmFrom = 2.923, kmTo = 2.96, length = 37 },
+  { kind = "bridge", kmFrom = 3.337, kmTo = 3.351, length = 14 },
+  { kind = "bridge", kmFrom = 13.605, kmTo = 13.659, length = 54 },
+  { kind = "bridge", kmFrom = 14.397, kmTo = 14.434, length = 37 },
+  { kind = "bridge", kmFrom = 14.488, kmTo = 14.728, length = 240 },
+  { kind = "bridge", kmFrom = 16.533, kmTo = 16.543, length = 10 },
+  { kind = "bridge", kmFrom = 17.874, kmTo = 17.896, length = 23 },
+  { kind = "bridge", kmFrom = 22.006, kmTo = 22.057, length = 50 },
+  { kind = "bridge", kmFrom = 29.914, kmTo = 29.948, length = 34 },
+  { kind = "bridge", kmFrom = 42.29, kmTo = 42.317, length = 27 },
+  { kind = "bridge", kmFrom = 42.641, kmTo = 42.685, length = 44 },
+  { kind = "bridge", kmFrom = 43.698, kmTo = 43.716, length = 18 },
+  { kind = "bridge", kmFrom = 44.922, kmTo = 44.946, length = 24 },
+  { kind = "bridge", kmFrom = 46.446, kmTo = 46.481, length = 35 },
 ]
 
 [tracks.geo]
 segments = [
-  { line = "a~ntGosjfCl\\aRvm@aO", v = 120 },
-  { line = "{qltGsvkfCtMyChW_Cbx@sQdFgB`HgFtf@qL", v = 70 },
+  { line = "ovfvG{_m`CxMveBzBdOvAnDdDtD`ZtHnDIdDaAfOyJbY_`@jF{F`j@yQxuAcu@tHmAbGx@dXdNj}GhuCdKjBpIIhJkCfyBsz@nNcElRmDph@gB", v = 80 },
+  { line = "ipmuG}zi`CPA" },
+  { line = "womuG_{i`CtiAqD", v = 80 },
+  { line = "aekuGq`j`Cf@A" },
+  { line = "yckuGs`j`CteFiP", v = 80 },
+  { line = "c}cuG}qj`CzAE" },
+  { line = "gzcuGcrj`Cln@gBrQqB|wH{aC`IyBne@cF", v = 80 },
+  { line = "unvtGwfo`Cz@I" },
+  { line = "ylvtGago`CnnD_^vbO_o@", v = 80 },
+  { line = "qy`tGavq`Cp@E" },
+  { line = "_x`tGgvq`CpfFmT", v = 80 },
+  { line = "mpysGukr`C~@E" },
+  { line = "mnysG{kr`CdqGkXfRmB`LiDjuCszAbHgCpDa@beBpInvBbNnJD", v = 80 },
 ]
-posts = [[0, 45.46545, 22.178], [1, 45.45703, 22.18234], [2, 45.44822, 22.18479], [3, 45.43945, 22.18758], [4, 45.43089, 22.19119]]
+posts = [[0, 45.75096, 21.20718], [1, 45.74914, 21.19456], [2, 45.74423, 21.18547], [3, 45.73626, 21.18939], [4, 45.72854, 21.19547], [5, 45.72018, 21.20015], [6, 45.71193, 21.20528], [7, 45.70344, 21.20214], [8, 45.69499, 21.19772], [9, 45.68654, 21.1933], [10, 45.67811, 21.18884], [11, 45.66967, 21.18439], [12, 45.66123, 21.17995], [13, 45.65254, 21.17972], [14, 45.64403, 21.18387], [15, 45.63552, 21.18803], [16, 45.62676, 21.19067], [17, 45.61778, 21.19135], [18, 45.6088, 21.19202], [19, 45.59982, 21.19269], [20, 45.59083, 21.19336], [21, 45.58185, 21.19402], [22, 45.57287, 21.1947], [23, 45.56389, 21.19538], [24, 45.55519, 21.19854], [25, 45.54657, 21.20216], [26, 45.53794, 21.20578], [27, 45.52931, 21.2094], [28, 45.52068, 21.21302], [29, 45.51205, 21.21664], [30, 45.50318, 21.21866], [31, 45.49426, 21.22025], [32, 45.48534, 21.22183], [33, 45.47641, 21.22341], [34, 45.46744, 21.2243], [35, 45.45847, 21.22514], [36, 45.44949, 21.22596], [37, 45.44052, 21.2268], [38, 45.43154, 21.22763], [39, 45.42257, 21.22845], [40, 45.4136, 21.22931], [41, 45.40462, 21.23014], [42, 45.39565, 21.23098], [43, 45.38667, 21.2318], [44, 45.3777, 21.23263], [45, 45.36873, 21.23347], [46, 45.35975, 21.2343], [47, 45.35078, 21.23513], [48, 45.3418, 21.23596], [49, 45.33283, 21.23679], [50, 45.32385, 21.23762], [51, 45.31488, 21.23845], [52, 45.30604, 21.24037], [53, 45.29777, 21.24539], [54, 45.2895, 21.25045], [55, 45.28121, 21.25537], [56, 45.27226, 21.25493], [57, 45.26329, 21.25393], [58, 45.25434, 21.25274], [59, 45.24538, 21.25167]]
 
 [[connections]]
-km = 1.16
-station = "Tibiscu"
+km = 0
+station = "Timișoara Nord"
 lines = [
-  { id = "101", ref = "101", name = "101", km = 480.353 },
+  { id = "100", ref = "100", name = "Secția 100 București - Timișoara", km = 608.727 },
+  { id = "213", ref = "213", name = "Secția 213 Timișoara - Radna", km = 3.586 },
+  { id = "310", ref = "310", name = "Secția 310 Timișoara - Oradea", km = 0 },
+]
+
+[[connections]]
+km = 5.512
+station = "Timișoara Sud"
+lines = [
+  { id = "118", ref = "118", name = "Secția 118 Timișoara - Buziaș", km = 0.663 },
+]
+
+[[connections]]
+km = 33.094
+station = "Voiteni"
+lines = [
+  { id = "100", ref = "100", name = "Secția 100 București - Timișoara", km = 575.632 },
+  { id = "122a", ref = "122A", name = "Secția 122A Voiteni - Reșița", km = 0.62 },
 ]

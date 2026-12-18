@@ -20,7 +20,8 @@ import type { RailExtract } from "../src/types.ts";
 const input = process.argv[2] ?? osmPbf();
 const output = process.argv[3] ?? osmRailPath();
 const lineMembers = currentCountry().osmLineMembers ?? false;
-const railwayRoutes = currentCountry().osmRailwayRoutes ?? false;
+const railwayOnly = currentCountry().osmRailwayOnly ?? false;
+const railwayRoutes = railwayOnly || (currentCountry().osmRailwayRoutes ?? false);
 const nameKey = currentCountry().osmNameKey ?? "name";
 const trainRoutes = new Map((currentCountry().osmTrainRoutes ?? []).map((r) => [r.id, r]));
 
@@ -96,6 +97,8 @@ readPbf(input, {
       t.railway === "construction" ? (t["construction:railway"] ?? t.construction) : t.railway;
     if (!RAIL_KINDS.has(kind ?? "")) return;
     const tags = pick(t, WAY_TAGS);
+    // osmRailwayOnly: a way's ref is the other numbering (not the relations' line numbers)
+    if (railwayOnly) delete tags.ref;
     if (kind !== t.railway) {
       tags.railway = kind!;
       // marked (lines.ts): such a track closes a gap in its own line only and doesn't decide
@@ -131,10 +134,15 @@ readPbf(input, {
       return;
     }
     if (t.route !== "tracks" && !(railwayRoutes && t.route === "railway")) return;
+    if (railwayOnly && t.route === "tracks") return;
     (t.route === "tracks" ? relations : railwayRels).push({
       id: r.id,
       ref: t.ref ?? "",
-      name: t[nameKey] ?? t.name ?? "",
+      // (a CFR section without name, "300": "Secția 300 <from> - <to>")
+      name:
+        t[nameKey] ??
+        t.name ??
+        (railwayOnly && t.ref && t.from && t.to ? `Secția ${t.ref} ${t.from} - ${t.to}` : ""),
       operator: t.operator ?? "",
       ...(t.from ? { from: t.from } : {}),
       ...(t.to ? { to: t.to } : {}),
@@ -145,8 +153,15 @@ readPbf(input, {
 });
 // route=railway relations (osmRailwayRoutes) whose ways aren't mostly a route=tracks line's
 const inTracks = new Set(relations.flatMap((r) => r.ways));
+// (osmRailwayOnly: all whose ways are mostly in the extract, i.e. not a neighbour's line)
+const inExtract = (w: number) => candidates.has(w) || memberOnly.has(w) || sideOnly.has(w);
 for (const r of railwayRels)
-  if (r.ways.filter((w) => inTracks.has(w)).length < r.ways.length / 2) relations.push(r);
+  if (
+    railwayOnly
+      ? r.ways.filter(inExtract).length >= r.ways.length / 2
+      : r.ways.filter((w) => inTracks.has(w)).length < r.ways.length / 2
+  )
+    relations.push(r);
 // one relation per direction ("Ferrovia del Brennero (direzione Nord)" / "(… Sud)", the typo
 // "direzone" included): the southbound one stands for the line, named without the suffix (its
 // ways together with the other direction's would make a path back and forth)

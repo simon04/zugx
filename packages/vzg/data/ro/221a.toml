@@ -1,0 +1,44 @@
+id = "221a"
+ref = "221A"
+name = "Secția 221A Amaradia - Bârsești"
+operator = "CFR"
+gauge = "1435"
+wikidata = "Q134447151"
+from = "Amaradia"
+to = "Bârsești"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.442
+length = 10.442
+speeds = [[0, 10.442, "", ""]]
+curves = [[0.25, 0.525, 1080], [2.1, 2.775, 320], [2.85, 2.975, 1160], [5.25, 5.525, 490], [6.7, 7.1, 430], [7.175, 7.425, 620], [8, 8.175, 1210], [9.2, 9.525, 300], [9.575, 9.725, 470], [9.9, 10.075, 740], [10.125, 10.275, 780]]
+points = [
+  { km = 0.467, kind = "station", label = "Amaradia", uic = "5324575", pos = [44.98661, 23.24629] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.259, kmTo = 2.327, length = 68 },
+  { kind = "bridge", kmFrom = 2.653, kmTo = 2.707, length = 53 },
+  { kind = "bridge", kmFrom = 3.155, kmTo = 3.33, length = 175 },
+  { kind = "bridge", kmFrom = 3.542, kmTo = 3.578, length = 36 },
+  { kind = "bridge", kmFrom = 4.331, kmTo = 4.352, length = 21 },
+  { kind = "bridge", kmFrom = 4.921, kmTo = 4.987, length = 66 },
+  { kind = "bridge", kmFrom = 6.083, kmTo = 6.131, length = 48 },
+  { kind = "bridge", kmFrom = 6.403, kmTo = 6.422, length = 19 },
+  { kind = "bridge", kmFrom = 6.658, kmTo = 6.704, length = 46 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}tpqG{zzlCsN_F}FmDsnA{oAgD_BkEI_DjAyBpBoAfCsDvQqg@j`B}Z|fA}CnDyaAhm@oEr@eBQ_PiHwi@vAceAwLkE{EqCoKcLmPgKgH{H_K" },
+]
+posts = [[0, 44.98271, 23.24414], [1, 44.99052, 23.25021], [2, 44.9978, 23.25767], [3, 45.0042, 23.25398], [4, 45.00878, 23.24303], [5, 45.01313, 23.23189], [6, 45.01977, 23.22406], [7, 45.028, 23.21951], [8, 45.03679, 23.22051], [9, 45.0457, 23.22202], [10, 45.05269, 23.2288]]
+
+[[connections]]
+km = 0.467
+station = "Amaradia"
+lines = [
+  { id = "221", ref = "221", name = "Secția 221 Filiași - Târgu Jiu", km = 65.288 },
+]

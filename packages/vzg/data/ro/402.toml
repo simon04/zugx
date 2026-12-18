@@ -1,7 +1,11 @@
 id = "402"
-name = "402"
-operator = "CFR"
+ref = "402"
+name = "Secția 402 Oradea - Halmeu"
+operator = "CFR Călători"
 gauge = "1435"
+wikidata = "Q131386417"
+from = "Episcopia Bihor"
+to = "Halmeu"
 source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
 
 [[tracks]]
@@ -98,12 +102,34 @@ posts = [[0, 47.09846, 21.87962], [1, 47.10282, 21.86806], [2, 47.10906, 21.8727
 km = 0.278
 station = "Episcopia Bihor"
 lines = [
-  { id = "101", ref = "101", name = "101", km = 846.815 },
+  { id = "300", ref = "300", name = "Secția 300 București Nord Gara A - Oradea", km = 658.063 },
+]
+
+[[connections]]
+km = 38.637
+station = "Săcueni Bihor"
+lines = [
+  { id = "413", ref = "413", name = "Secția 413 Săcuieni - Sărmășag", km = 0.527 },
+]
+
+[[connections]]
+km = 60.231
+station = "Valea lui Mihai"
+lines = [
+  { id = "421", ref = "421", name = "Secția 421 Valea lui Mihai - Nyírábrány", km = 7.763 },
 ]
 
 [[connections]]
 km = 91.394
 station = "Carei"
 lines = [
-  { id = "422", name = "422", km = 0.652 },
+  { id = "412", ref = "412", name = "Secția 412 Carei - Jibou", km = 0.608 },
+  { id = "422", ref = "422", name = "Secția 422 Carei - Tiborszállás .", km = 10.138 },
+]
+
+[[connections]]
+km = 132.304
+station = "Ramura Botiz"
+lines = [
+  { id = "400", ref = "400", name = "Secția 400 Brașov - Satu Mare", km = 0.089 },
 ]

@@ -1,0 +1,44 @@
+id = "legatura-mogosoaia-h-coanda"
+name = "Legătura Mogoșoaia-H. Coandă"
+operator = "CFR"
+gauge = "1435"
+source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.903
+length = 2.903
+speeds = [[0, 0.159, 40, 40], [0.159, 2.903, 80, 80]]
+curves = [[0.1, 0.325, 590], [0.375, 0.525, 630], [1.625, 1.7, 2360], [2.075, 2.775, 940]]
+points = [
+  { km = 0.044, kind = "station", label = "Aeroport Henri Coandă", pos = [44.56903, 26.0753], uic = "5369989" },
+  { km = 0.727, kind = "halt", label = "Patinoar PO", uic = "5369991", pos = [44.56719, 26.0672] },
+  { km = 0.75, kind = "stop", label = "Patinoar PO", pos = [44.56713, 26.06693] },
+  { km = 2.195, kind = "halt", label = "Odăile", pos = [44.56498, 26.04852] },
+  { km = 2.903, kind = "halt", label = "R. Aeroport T1", pos = [44.55752, 26.04209] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 1.515, length = 1515 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}{_oGc}c~C`@lK", v = 40 },
+  { line = "{z_oGupc~Cf@lGnDrLjItp@vHnd@hIll@rC~IbEzHfN~N", v = 80 },
+]
+posts = [[0, 44.56911, 26.07586], [1, 44.56652, 26.06389], [2, 44.56369, 26.05191]]
+
+[[connections]]
+km = 2.195
+station = "Odăile"
+lines = [
+  { id = "701", ref = "701", name = "Secția 701 Ploiești - Țăndărei", km = 144.993 },
+]
+
+[[connections]]
+km = 2.903
+station = "R. Aeroport T1"
+lines = [
+  { id = "701", ref = "701", name = "Secția 701 Ploiești - Țăndărei", km = 145.966 },
+]

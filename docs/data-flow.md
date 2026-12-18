@@ -49,7 +49,7 @@ COUNTRY=ch vp run netz:build && COUNTRY=ch vp run route:export
 vp run route:build
 ```
 
-Romania: no GTFS; the official "Mers tren" XML of each passenger operator on data.gov.ro (2026-2027: CFR Călători, Regio Călători, Transferoviar Călători, Interregional Călători, Astra Trans Carpatic, Ferotrafic TFI, Softrans; resource URLs via the data.gov.ro CKAN API, `package_show`) is converted to GTFS. The XML has no coordinates: `gtfs:ro-stations` looks the stopping stations up in ÖBB HAFAS (cached in `.cache/ro-stations.hafas.json`), accepting the exact id (53 + CFR code) or an agreeing name, else a station of that name in OSM (`.cache/osm-rail-ro.json`, so run `vzg:extract` first). The sheets are hand-made (`packages/netz/countries/ro.toml`):
+Romania: no GTFS; the official "Mers tren" XML of each passenger operator on data.gov.ro (2026-2027: CFR Călători, Regio Călători, Transferoviar Călători, Interregional Călători, Astra Trans Carpatic, Ferotrafic TFI, Softrans; resource URLs via the data.gov.ro CKAN API, `package_show`) is converted to GTFS. OSM: the lines are the CFR sections, `route=railway` relations ("Secția 100 București - Timișoara", `osmRailwayOnly`); the few `route=tracks` relations and the way refs use another numbering and are left out. The XML has no coordinates: `gtfs:ro-stations` looks the stopping stations up in ÖBB HAFAS (cached in `.cache/ro-stations.hafas.json`), accepting the exact id (53 + CFR code) or an agreeing name, else a station of that name in OSM (`.cache/osm-rail-ro.json`, so run `vzg:extract` first). The sheets are hand-made (`packages/netz/countries/ro.toml`):
 
 ```sh
 # the operators' 2026-2027 XML files → .cache/ro-download/*.xml

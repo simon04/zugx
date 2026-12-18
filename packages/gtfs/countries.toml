@@ -332,8 +332,10 @@ timezone = "Europe/Bucharest"
 # vp run gtfs:ro -- .cache/ro-download .cache/ro-stations.json .cache/ro-rail
 feeds = [".cache/ro-rail"]
 osm = "romania"
-# CFR line numbers on the OSM tracks (to check)
-lineRef = '^\d{3}[A-Z]?$'
+# CFR line numbers: the sections of the OSM route=railway relations ("Secția 100 București –
+# Timișoara", "Secția 200A", "Secția 1000")
+lineRef = '^\d{3,4}[A-Z]?$'
+osmRailwayOnly = true
 day = "2026-12-15"
 licence = { name = "OGL-ROU-1.0 / CC BY 4.0", url = "https://data.gov.ro/pages/licence", source = "Informatică Feroviară (data.gov.ro)", page = "https://data.gov.ro/dataset/mers-tren-sntfc-cfr-calatori-s-a" }
 

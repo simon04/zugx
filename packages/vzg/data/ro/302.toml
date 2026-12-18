@@ -1,22 +1,95 @@
 id = "302"
 ref = "302"
-operator = "CFR"
+name = "Secția 302 Ploiești - Târgoviște"
+operator = "Transferoviar Călători"
 gauge = "1435"
+from = "Ploiești Vest"
+to = "Târgoviște Vest"
 source = "OpenStreetMap (romania-261206.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
 
 [[tracks]]
 track = "1"
 kmFrom = 0
-kmTo = 5.611
-length = 5.611
-speeds = [[0, 5.611, 50, 50]]
-curves = [[1.55, 1.675, 1810], [2.6, 2.725, 1540], [5.2, 5.5, 330]]
+kmTo = 48.931
+length = 48.931
+speeds = [[0, 1.447, 60, 60], [1.447, 3.3, 90, 90], [3.3, 25.921, 50, 50], [25.921, 25.947, "", ""], [25.947, 48.931, 50, 50]]
+curves = [[1.15, 1.575, 1290], [1.8, 2.625, 590], [3.25, 3.325, 1750], [3.475, 3.55, 2840], [4.95, 5.35, 390], [7.825, 7.95, 1550], [8.875, 9, 1800], [14.175, 14.3, 1520], [14.375, 14.425, 2530], [14.475, 14.525, 2640], [15.15, 15.2, 2270], [21.65, 21.875, 1090], [24.075, 24.225, 1910], [26.1, 26.275, 1230], [27, 27.075, 2930], [28, 28.15, 850], [28.75, 28.8, 2160], [29.625, 29.75, 1300], [31.575, 31.95, 1260], [32.9, 33.35, 500], [34.4, 34.45, 2230], [34.875, 35.15, 590], [42.275, 42.475, 1000], [45.075, 45.25, 860], [45.575, 45.675, 1650], [46.25, 46.5, 710], [47.575, 48.125, 540], [48.425, 48.55, 1550]]
 points = [
-  { km = 0.462, kind = "station", label = "Crângu lui Bot", pos = [44.92386, 25.9169] },
+  { km = 0.298, kind = "station", label = "Ploiești Sud", pos = [44.92498, 26.0299], uic = "5350017" },
+  { km = 3.486, kind = "station", label = "Ploiești Vest", uic = "5330304", pos = [44.92453, 25.99458] },
+  { km = 10.087, kind = "station", label = "Crângu lui Bot", pos = [44.92386, 25.9169] },
+  { km = 12.664, kind = "stop", label = "Crângul lui Tei hc", pos = [44.92165, 25.88448] },
+  { km = 14.794, kind = "station", label = "Târgșoru Nou", pos = [44.91925, 25.85754] },
+  { km = 17.728, kind = "stop", label = "Brătășanca hc", pos = [44.91349, 25.82114] },
+  { km = 20.537, kind = "station", label = "Zalhanaua", pos = [44.90795, 25.78636] },
+  { km = 25.516, kind = "station", label = "Ion Luca Caragiale", pos = [44.90799, 25.72373] },
+  { km = 27.446, kind = "halt", label = "Ion Luca Caragiale Vest", pos = [44.90848, 25.69934] },
+  { km = 30.682, kind = "station", label = "Mija", pos = [44.91254, 25.6588] },
+  { km = 35.997, kind = "station", label = "Adânca Hm", pos = [44.92128, 25.59647] },
+  { km = 37.976, kind = "halt", label = "Săcuieni", pos = [44.92418, 25.57166] },
+  { km = 41.96, kind = "halt", label = "Răzvad", pos = [44.9302, 25.52178] },
+  { km = 44.387, kind = "station", label = "Valea Voivozilor hc", pos = [44.93804, 25.49313] },
+  { km = 47.069, kind = "station", label = "Târgoviște Nord", pos = [44.94775, 25.46264] },
+  { km = 48.931, kind = "stop", label = "Târgoviște Vest", pos = [44.94073, 25.44389] },
+  { km = 48.931, kind = "station", label = "Teiș Hm", pos = [44.94061, 25.44371] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.08, kmTo = 2.113, length = 33 },
+  { kind = "bridge", kmFrom = 2.177, kmTo = 2.217, length = 40 },
+  { kind = "bridge", kmFrom = 2.469, kmTo = 2.51, length = 41 },
+  { kind = "bridge", kmFrom = 16.752, kmTo = 17.01, length = 258 },
+  { kind = "bridge", kmFrom = 24.703, kmTo = 24.74, length = 37 },
+  { kind = "bridge", kmFrom = 25.947, kmTo = 25.958, length = 11 },
+  { kind = "bridge", kmFrom = 26.543, kmTo = 26.633, length = 90 },
+  { kind = "bridge", kmFrom = 33.724, kmTo = 33.772, length = 48 },
+  { kind = "bridge", kmFrom = 41.5, kmTo = 41.514, length = 13 },
+  { kind = "bridge", kmFrom = 48.582, kmTo = 48.837, length = 255 },
 ]
 
 [tracks.geo]
 segments = [
-  { line = "ibeqGcwc}CcGs|BmJatAsj@ubEMoDXuFjD}J", v = 50 },
+  { line = "}qeqG_t{}CzRbyAxE~P", v = 60 },
+  { line = "gwdqG{gx}CfPj^tAlKDtLaAlJcBnGcYbm@", v = 90 },
+  { line = "mbeqGilt}CsElLws@xzAiBjGYxG`k@`gEjDje@fEzo@~Yt~Kl{ApbQwBtyD}M`oC", v = 50 },
+  { line = "oebqGqd~{CC~@" },
+  { line = "sebqGqb~{Cw@zUvAr~@q@xnAeIzw@aInfA}E~vCn@fUzO`rAGfKeAlHye@`gAiPla@sA~G{cA~zPm|@~hEaOf\\{Nja@wDjLu@fEyFn`Bv@jNbBlGhEfHjNvQpSnR", v = 50 },
 ]
-posts = [[0, 44.92341, 25.91106], [1, 44.92423, 25.92371], [2, 44.92539, 25.93629], [3, 44.92739, 25.94866], [4, 44.93007, 25.96078], [5, 44.93279, 25.97289]]
+posts = [[0, 44.92591, 26.03344], [1, 44.92324, 26.02132], [2, 44.91871, 26.01051], [3, 44.92173, 25.99933], [4, 44.92729, 25.98936], [5, 44.93295, 25.97949], [6, 44.93154, 25.96745], [7, 44.92886, 25.95532], [8, 44.92631, 25.94315], [9, 44.92467, 25.93066], [10, 44.92386, 25.91801], [11, 44.92304, 25.90537], [12, 44.92222, 25.89272], [13, 44.92141, 25.88007], [14, 44.92058, 25.86742], [15, 44.91891, 25.85496], [16, 44.91689, 25.84259], [17, 44.91491, 25.8302], [18, 44.91291, 25.81782], [19, 44.91094, 25.80543], [20, 44.90899, 25.79304], [21, 44.90699, 25.78065], [22, 44.90556, 25.76818], [23, 44.90585, 25.75549], [24, 44.90615, 25.7428], [25, 44.90733, 25.73022], [26, 44.90865, 25.71766], [27, 44.90844, 25.705], [28, 44.90866, 25.69231], [29, 44.9107, 25.67996], [30, 44.91209, 25.66744], [31, 44.9127, 25.65477], [32, 44.91256, 25.64215], [33, 44.91008, 25.62995], [34, 44.91438, 25.61918], [35, 44.91963, 25.60889], [36, 44.92126, 25.59642], [37, 44.92274, 25.58389], [38, 44.92426, 25.57137], [39, 44.92573, 25.55884], [40, 44.92726, 25.54633], [41, 44.92876, 25.5338], [42, 44.93026, 25.52128], [43, 44.93307, 25.50929], [44, 44.93665, 25.49764], [45, 44.9402, 25.48597], [46, 44.94518, 25.47545], [47, 44.94764, 25.4635], [48, 44.9473, 25.45116]]
+
+[[connections]]
+km = 0.298
+station = "Ploiești Sud"
+lines = [
+  { id = "1000", ref = "1000", name = "Secția 1000 București - Ploiești", km = 60.793 },
+  { id = "304", ref = "304", name = "Secția 304 Ploiești - Măneciu", km = 0 },
+  { id = "500", ref = "500", name = "Secția 500 București - Vicșani", km = 61.04 },
+  { id = "700", ref = "700", name = "Secția 700 București - Galați", km = 59.052 },
+]
+
+[[connections]]
+km = 3.486
+station = "Ploiești Vest"
+lines = [
+  { id = "300", ref = "300", name = "Secția 300 București Nord Gara A - Oradea", km = 62.438 },
+]
+
+[[connections]]
+km = 25.516
+station = "Ion Luca Caragiale"
+lines = [
+  { id = "303", name = "303", km = 10.674 },
+]
+
+[[connections]]
+km = 48.931
+station = "Târgoviște Vest"
+lines = [
+  { id = "104", ref = "104", name = "Secția 104 Titu - Pietroșița", km = 36.294 },
+]
+
+[[connections]]
+km = 48.931
+station = "Teiș Hm"
+lines = [
+  { id = "104", ref = "104", name = "Secția 104 Titu - Pietroșița", km = 36.275 },
+]
