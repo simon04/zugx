@@ -42,6 +42,16 @@ export interface Country {
    * way members in order, with the line's name, operator and ends
    */
   osmTrainRoutes?: { id: number; name: string; operator?: string; from?: string; to?: string }[];
+  /**
+   * named `railway=light_rail` ways count as lines too, like rail (Denmark: Copenhagen's S-tog
+   * lines are mapped so: Køge Bugt-banen, Nordbanen; also Aarhus Letbane)
+   */
+  osmLightRail?: boolean;
+  /**
+   * km positions (milestones) only here and there (Denmark): a line's ends come from its ways
+   * where the positions span under a third of them
+   */
+  osmFewPositions?: boolean;
   /** the name tag of the line relations, if not `name` (Italy: `name:it`, South Tyrol's are bilingual) */
   osmNameKey?: string;
   /**

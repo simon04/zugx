@@ -20,7 +20,10 @@ const out = dataDir("vzg");
 const t0 = Date.now();
 const ex = JSON.parse(readFileSync(input, "utf8")) as RailExtract;
 const lineRef = new RegExp(currentCountry().lineRef);
-const lines = buildLines(ex, lineRef);
+const lines = buildLines(ex, lineRef, {
+  lightRail: currentCountry().osmLightRail,
+  fewPositions: currentCountry().osmFewPositions,
+});
 // connecting lines at the stations (after all lines are built)
 for (const [l, c] of connections(lines)) l.connections = c;
 mkdirSync(out, { recursive: true });

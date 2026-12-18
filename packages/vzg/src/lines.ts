@@ -687,6 +687,8 @@ export function lineTracks(
   ex: Pick<RailExtract, "coords" | "stations">,
   nodeTags: Map<number, Record<string, string>>,
   members: Set<number>,
+  /** km positions only here and there (Country.osmFewPositions) */
+  fewPositions = false,
 ): VzgTrack[] {
   const onLine = (w: Way) => w.tags.ref === ref || members.has(w.id);
   const cost = (e: Edge, d?: "1" | "2") => {
@@ -722,12 +724,17 @@ export function lineTracks(
   // tracks in service (a relation may list new tracks far beyond today's line)
   const inService = lineWays.filter((w) => !w.tags.construction);
   const rel = inService.filter((w) => members.has(w.id));
+  // few km positions (Denmark: 173 milestones in the country; Nordvestbanen's ways reach 80 km,
+  // its positions 5 km): extremes spanning under a third of the ways' extent are left out
+  const far = farthestEnds(inService, ex.coords);
+  const span = (e: ReturnType<typeof kmExtremes>) =>
+    !fewPositions || !e || !far || distKm(ex.coords[e.lo.n]!, ex.coords[e.hi.n]!) >= far.hi.km / 3;
   const candidates = [
     rel.length ? farthestEnds(rel, ex.coords) : null,
     // per direction from its own section tracks (only the double-track part)
-    ...directions.map((d) => kmExtremes(seeds[d], nodeTags, adj, ex.coords)),
-    kmExtremes(inService, nodeTags, adj, ex.coords),
-    farthestEnds(inService, ex.coords),
+    ...directions.map((d) => kmExtremes(seeds[d], nodeTags, adj, ex.coords)).filter(span),
+    ...[kmExtremes(inService, nodeTags, adj, ex.coords)].filter(span),
+    far,
     // the relation's biggest connected part (a stub reached only over a crossover, e.g. in a
     // station on Romania's 600, has an open end no path leads to)
     rel.length ? farthestEnds(biggestPart(rel), ex.coords) : null,
@@ -792,7 +799,11 @@ function common(ways: Way[], key: string): string | undefined {
  * ways are mostly in the extract (private and narrow-gauge railways, light rail such as the
  * Stubaitalbahn; foreign and abandoned lines drop out), merged by name.
  */
-export function buildLines(ex: RailExtract, lineRef: RegExp = OEBB_LINE_REF): VzgLine[] {
+export function buildLines(
+  ex: RailExtract,
+  lineRef: RegExp = OEBB_LINE_REF,
+  opts: { lightRail?: boolean; fewPositions?: boolean } = {},
+): VzgLine[] {
   const NUMBERED = lineRef;
   const nodeTags = new Map(ex.nodes.map((n) => [n.id, n.tags]));
   const byId = new Map(ex.ways.map((w) => [w.id, w]));
@@ -850,7 +861,10 @@ export function buildLines(ex: RailExtract, lineRef: RegExp = OEBB_LINE_REF): Vz
   for (const w of ex.ways) {
     const t = w.tags;
     if (!t.name || t.tunnel || t.bridge || inRel.has(w.id) || oebbWays.has(w.id)) continue;
-    if (t.railway !== "rail" && t.railway !== "narrow_gauge") continue;
+    const kinds = opts.lightRail
+      ? ["rail", "narrow_gauge", "light_rail"]
+      : ["rail", "narrow_gauge"];
+    if (!kinds.includes(t.railway ?? "")) continue;
     if (t.usage !== "main" && t.usage !== "branch") continue;
     named.set(t.name, [...(named.get(t.name) ?? []), w]);
   }
@@ -888,6 +902,7 @@ export function buildLines(ex: RailExtract, lineRef: RegExp = OEBB_LINE_REF): Vz
       ex,
       nodeTags,
       members,
+      opts.fewPositions,
     );
     if (!tracks.length) continue;
     const rel = g.rels[0];
