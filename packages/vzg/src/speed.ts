@@ -129,9 +129,24 @@ export function signalLookup(lines: VzgLine[], maxKm = 0.4) {
   for (const l of lines)
     for (const track of l.tracks)
       for (const p of track.points) if (p.pos) pts.push({ track, line: l, km: p.km, pos: p.pos });
+  // the points by latitude, to find those within 0.01° of a station without a scan of all
+  const byLat = Uint32Array.from(pts.keys()).sort((i, j) => pts[i]!.pos[0] - pts[j]!.pos[0]);
+  const lats = Float64Array.from(byLat, (i) => pts[i]!.pos[0]);
   const around = (c: Coord) => {
     const best = new Map<VzgTrack, { line: VzgLine; km: number; d: number }>();
-    for (const p of pts) {
+    // a hair more than 0.01° (the test below decides), then in the points' order (ties)
+    let lo = 0;
+    let hi = lats.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (lats[mid]! < c[0] - 0.011) lo = mid + 1;
+      else hi = mid;
+    }
+    const near: number[] = [];
+    for (let k = lo; k < lats.length && lats[k]! <= c[0] + 0.011; k++) near.push(byLat[k]!);
+    near.sort((x, y) => x - y);
+    for (const i of near) {
+      const p = pts[i]!;
       if (Math.abs(p.pos[0] - c[0]) > 0.01) continue;
       const d = distKm(p.pos, c);
       if (d <= maxKm && d < (best.get(p.track)?.d ?? Infinity))
