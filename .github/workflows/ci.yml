@@ -97,13 +97,15 @@ jobs:
           VITE_COMMIT_HASH: ${{ steps.version.outputs.hash }}
           VITE_COMMIT_DATE: ${{ steps.version.outputs.date }}
       - run: mkdir -p .image && mv apps/web/dist .image/srv && cp deploy/Caddyfile .image/
-      - uses: redhat-actions/buildah-build@v2
+      - uses: redhat-actions/buildah-build@v3.2.0
         id: build
         with:
           image: zugx
           tags: ${{ github.sha }}
           containerfiles: deploy/Containerfile.dist
           context: .image
+          # v3 squashes by default: keep Caddy's base layers shared between deploys
+          squash: false
       - uses: redhat-actions/push-to-registry@v2
         with:
           image: ${{ steps.build.outputs.image }}
