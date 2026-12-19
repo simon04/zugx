@@ -4,6 +4,8 @@
 //! cargo run --release -p zugx-weiss -- pesp packages/netz/data/netz.toml --out /tmp/weiss
 //! ```
 
+mod basemap;
+mod check;
 mod figures;
 mod model;
 mod opt;
@@ -46,6 +48,7 @@ fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         Some("pesp") => pesp(&args),
+        Some("check") => check_cmd(&args),
         _ => {
             eprintln!(
                 "usage: weiss pesp <netz.toml> [--out dir] [--iter n] [--restarts n] [--vehicle w] [--free-border]"
@@ -182,4 +185,47 @@ fn median(v: &[f64]) -> f64 {
     let mut s = v.to_vec();
     s.sort_by(f64::total_cmp);
     s[s.len() / 2]
+}
+
+fn check_cmd(args: &[String]) {
+    let net = model::load(&args[1]);
+    let p = params(args);
+    let out = PathBuf::from(arg(args, "--out").unwrap_or_else(|| "/tmp/weiss".into()));
+    std::fs::create_dir_all(&out).unwrap();
+    let prob = Problem::new(&net, p.clone());
+    let today = prob.today();
+    let edges = check::itf_edges(&net, p.mct);
+    let base = basemap::load(&arg(args, "--root").unwrap_or_else(|| ".".into()));
+    let svg = check::itf_map(
+        &net,
+        &base,
+        &edges,
+        "ITF-Kantencheck: Fernverkehr und REX/CJX, heute",
+        "Schnellste haltende Fahrt je Knotenpaar (Netzgrafik 2027-03-09). Eine Kante passt in den ITF, wenn Fahrzeit + 4′ Umsteigen ein Vielfaches von 30′ ist.",
+    );
+    std::fs::write(out.join("itf-kanten.svg"), svg).unwrap();
+    let mut md = String::from(
+        "## ITF-Kantencheck\n\n| Kante | schnellste Fahrt | Gattung | Abweichung |\n| --- | --- | --- | --- |\n",
+    );
+    let mut sorted: Vec<_> = edges.iter().collect();
+    sorted.sort_by_key(|e| -e.dev);
+    for e in &sorted {
+        md.push_str(&format!(
+            "| {} – {} | {}′ | {} | {:+}′ |\n",
+            net.nodes[e.a].name, net.nodes[e.b].name, e.t, e.cat, e.dev
+        ));
+    }
+    let fit = edges.iter().filter(|e| e.dev.abs() <= 2).count();
+    md.push_str(&format!(
+        "\n{} Kanten, {} passen auf ±2′, {} sind 3–15′ zu lang, {} haben 3–14′ Luft.\n\n",
+        edges.len(),
+        fit,
+        edges.iter().filter(|e| e.dev > 2).count(),
+        edges.iter().filter(|e| e.dev < -2).count()
+    ));
+    md.push_str(&check::report(&net, &prob, &today));
+    md.push_str("### Taktlücken (Fernverkehr + REX/CJX zusammen)\n\n");
+    md.push_str(&check::uneven(&net, &today, &[0, 1]));
+    std::fs::write(out.join("check.md"), &md).unwrap();
+    println!("{md}");
 }

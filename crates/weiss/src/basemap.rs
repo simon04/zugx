@@ -1,0 +1,137 @@
+//! Background for maps: Austria's outline (packages/vzg/data/boundaries.toml) and the rail lines
+//! (packages/vzg/data/geometry.toml), both Google-polyline encoded, projected like the Netzgrafik
+//! node positions (km east / south of 47.6°N 13.3°E).
+
+use crate::svg::Svg;
+
+pub fn decode(s: &str) -> Vec<(f64, f64)> {
+    let b = s.as_bytes();
+    let (mut i, mut lat, mut lon) = (0usize, 0i64, 0i64);
+    let mut out = Vec::new();
+    let mut next = |i: &mut usize| -> i64 {
+        let (mut shift, mut result) = (0, 0i64);
+        loop {
+            let c = b[*i] as i64 - 63;
+            *i += 1;
+            result |= (c & 0x1f) << shift;
+            shift += 5;
+            if c < 0x20 {
+                break;
+            }
+        }
+        if result & 1 != 0 {
+            !(result >> 1)
+        } else {
+            result >> 1
+        }
+    };
+    while i < b.len() {
+        lat += next(&mut i);
+        if i >= b.len() {
+            break;
+        }
+        lon += next(&mut i);
+        out.push((lat as f64 / 1e5, lon as f64 / 1e5));
+    }
+    out
+}
+
+pub fn project(lat: f64, lon: f64) -> (f64, f64) {
+    (
+        (lon - 13.3) * 111.32 * (47.6f64).to_radians().cos(),
+        -(lat - 47.6) * 110.574,
+    )
+}
+
+pub struct Basemap {
+    pub outline: Vec<Vec<(f64, f64)>>,
+    pub rails: Vec<Vec<(f64, f64)>>,
+}
+
+pub fn load(root: &str) -> Basemap {
+    let read = |f: &str| -> toml::Value {
+        let t = std::fs::read_to_string(format!("{root}/packages/vzg/data/{f}")).unwrap();
+        toml::from_str(&t).unwrap()
+    };
+    let b = read("boundaries.toml");
+    let mut outline = Vec::new();
+    for a in b["areas"].as_array().unwrap() {
+        if a.get("code").and_then(|c| c.as_str()) == Some("AT") {
+            for r in a["rings"].as_array().unwrap() {
+                outline.push(
+                    decode(r.as_str().unwrap())
+                        .into_iter()
+                        .map(|(la, lo)| project(la, lo))
+                        .collect(),
+                );
+            }
+        }
+    }
+    let g = read("geometry.toml");
+    let rails = g["lines"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|l| l.get("line").and_then(|s| s.as_str()))
+        .map(|s| decode(s).into_iter().map(|(la, lo)| project(la, lo)).collect())
+        .collect();
+    Basemap { outline, rails }
+}
+
+/// map frame: km → px
+#[derive(Clone, Copy)]
+pub struct Frame {
+    pub x0: f64,
+    pub y0: f64,
+    pub scale: f64,
+    pub left: f64,
+    pub top: f64,
+}
+
+impl Frame {
+    pub fn austria(left: f64, top: f64, scale: f64) -> Frame {
+        Frame {
+            x0: -285.0,
+            y0: -165.0,
+            scale,
+            left,
+            top,
+        }
+    }
+    pub fn p(&self, x: f64, y: f64) -> (f64, f64) {
+        (
+            self.left + (x - self.x0) * self.scale,
+            self.top + (y - self.y0) * self.scale,
+        )
+    }
+    pub fn width(&self) -> f64 {
+        600.0 * self.scale
+    }
+    pub fn height(&self) -> f64 {
+        330.0 * self.scale
+    }
+}
+
+fn path(f: &Frame, pts: &[(f64, f64)]) -> String {
+    let mut s = String::new();
+    for (i, (x, y)) in pts.iter().enumerate() {
+        let (px, py) = f.p(*x, *y);
+        s.push_str(&format!("{}{:.1},{:.1}", if i == 0 { "M" } else { "L" }, px, py));
+    }
+    s
+}
+
+pub fn draw(svg: &mut Svg, f: &Frame, m: &Basemap) {
+    for r in &m.outline {
+        svg.raw(&format!(
+            r##"<path d="{}Z" fill="#f4f4f4" stroke="#c8c8c8" stroke-width="1"/>"##,
+            path(f, r)
+        ));
+    }
+    for r in &m.rails {
+        svg.raw(&format!(
+            r##"<path d="{}" fill="none" stroke="#cfcfcf" stroke-width="1"/>"##,
+            path(f, r)
+        ));
+    }
+}

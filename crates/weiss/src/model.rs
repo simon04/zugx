@@ -16,7 +16,7 @@ pub struct Node {
     pub id: String,
     pub code: String,
     pub name: String,
-    /// schematic position, km east / south of 47.6°N 13.3°E
+    /// geographic position projected like the basemap: km east / south of 47.6°N 13.3°E
     pub x: f64,
     pub y: f64,
     /// number of line directions here (size class)
@@ -154,8 +154,16 @@ pub fn load(path: &str) -> Net {
             id: str_of(n.get("id")),
             code,
             name,
-            x: n["x"].as_float().unwrap_or(0.0),
-            y: n["y"].as_float().unwrap_or(0.0),
+            x: crate::basemap::project(
+                n["lat"].as_float().unwrap_or(0.0),
+                n["lon"].as_float().unwrap_or(0.0),
+            )
+            .0,
+            y: crate::basemap::project(
+                n["lat"].as_float().unwrap_or(0.0),
+                n["lon"].as_float().unwrap_or(0.0),
+            )
+            .1,
             trainruns: int(n.get("trainruns")).unwrap_or(0) as u32,
             border,
         });
