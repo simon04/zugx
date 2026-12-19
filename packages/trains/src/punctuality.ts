@@ -44,8 +44,12 @@ const toMs = (s: string) => Date.parse(s.replace(/([+-]\d\d)(\d\d)$/, "$1:$2"));
 /** the timetable year of a day, e.g. 2025-12-14 → 2026 */
 export function yearOf(day: string): number {
   const y = Number(day.slice(0, 4));
-  return day > timetableYear(y).end ? y + 1 : y;
+  let end = yearEnds.get(y);
+  if (end === undefined) yearEnds.set(y, (end = timetableYear(y).end));
+  return day > end ? y + 1 : y;
 }
+/** calendar year → the last day of its timetable year (asked for once per run) */
+const yearEnds = new Map<number, string>();
 
 /** nearest-rank quantile of sorted values */
 const quantile = (sorted: number[], q: number) =>
