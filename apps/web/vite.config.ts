@@ -78,10 +78,51 @@ function departureIds(): Plugin {
   };
 }
 
+/**
+ * `virtual:departure-files`: per data directory ("/data/", "/data/si/", …) a loader of its own
+ * `virtual:departure-files/<dir>` chunk, which maps station id → loader of its departure plan. A
+ * plan page loads only the maps of the countries that have the station (Austria's 1,400 entries,
+ * not the ~15,000 of all countries in one 1.8 MB chunk).
+ */
+function departureFiles(): Plugin {
+  const id = "virtual:departure-files";
+  const data = new URL("../../packages/trains/data/", import.meta.url).pathname;
+  const dirs = () =>
+    ["", ...readdirSync(data).filter((d) => /^[a-z]{2}$/.test(d))].filter((sub) =>
+      existsSync(`${data}${sub ? `${sub}/` : ""}departures`),
+    );
+  return {
+    name: "zugx:departure-files",
+    resolveId: (s) => (s === id || s.startsWith(`${id}/`) ? `\0${s}` : undefined),
+    load(s) {
+      if (s === `\0${id}`) {
+        const entries = dirs().map(
+          (sub) =>
+            `${JSON.stringify(`/data/${sub ? `${sub}/` : ""}`)}: () => import(${JSON.stringify(`${id}/${sub}`)})`,
+        );
+        return `export default {\n${entries.join(",\n")}\n};\n`;
+      }
+      if (!s.startsWith(`\0${id}/`)) return;
+      const sub = s.slice(id.length + 2);
+      const dir = `${data}${sub ? `${sub}/` : ""}departures`;
+      this.addWatchFile(dir);
+      const entries = readdirSync(dir)
+        .filter((f) => f.endsWith(".toml"))
+        .sort()
+        .map(
+          (f) =>
+            `${JSON.stringify(f.slice(0, -5))}: () => import(${JSON.stringify(`${dir}/${f}`)})`,
+        );
+      return `export default {\n${entries.join(",\n")}\n};\n`;
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     wasmLicenses(),
     departureIds(),
+    departureFiles(),
     // prebuilt data (packages/*/data/*.toml) imported like JSON
     toml(),
     vue(),
@@ -160,7 +201,7 @@ export default defineConfig({
           // the federal states' Netzgrafiks and all Netzgrafik-Editor exports
           "**/netzr-*.js",
           "**/nge-*.json",
-          // the loaders of the ~15,000 departure plans (1.8 MB): only the plan pages need it
+          // the countries' maps of departure plan loaders: only the plan pages need them
           "**/departure-files-*.js",
         ],
         runtimeCaching: [
@@ -201,6 +242,9 @@ export default defineConfig({
         chunkFileNames: (chunk) => {
           const id = chunk.facadeModuleId ?? "";
           if (id.endsWith("/index.toml")) return "assets/[name]-[hash].js";
+          // a country's map of departure plan loaders (Austria: "at")
+          if (id.startsWith("\0virtual:departure-files/"))
+            return `assets/departure-files-${id.split("/")[1] || "at"}-[hash].js`;
           // Austria's data in data/, the other countries' in data/<country>/
           if (/\/netz\/data\/(?:[a-z]{2}\/)?corridors\//.test(id))
             return "assets/corridor-[name]-[hash].js";

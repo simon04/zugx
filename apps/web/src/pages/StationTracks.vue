@@ -11,7 +11,7 @@ import { useKeys } from "../lib/keys.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { loadStations, stationById } from "../lib/stations.ts";
 import { countryOfPath, countryOfStation } from "../lib/country.ts";
-import { departureFiles } from "../lib/departure-files.ts";
+import { departurePlans } from "../lib/departure-files.ts";
 import { categoryColor } from "../lib/products.ts";
 import { trainSlug } from "../lib/url.ts";
 import type { TipContent } from "../lib/tip.ts";
@@ -30,7 +30,6 @@ interface Departures {
   names: Record<string, string>;
 }
 
-const files = departureFiles<Departures>();
 const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
@@ -41,7 +40,8 @@ watch(
   id,
   async (sid) => {
     const own = countryOfStation(sid);
-    const all = Object.entries(files).filter(([p]) => p.endsWith(`/${sid}.toml`));
+    const all = await departurePlans<Departures>(sid);
+    if (sid !== id.value) return;
     const file = all.find(([p]) => own && countryOfPath(p) === own) ?? all[0];
     missing.value = !file;
     data.value = file ? (await file[1]()).default : undefined;

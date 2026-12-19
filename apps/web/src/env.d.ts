@@ -21,6 +21,15 @@ declare module "*.toml" {
 
 // station ids with a departure plan per data directory ("/data/", "/data/si/", …), listed at build
 // time (vite.config.ts)
+// per data directory a loader of its map station id → loader of the departure plan (vite.config.ts)
+declare module "virtual:departure-files" {
+  const maps: Record<
+    string,
+    () => Promise<{ default: Record<string, () => Promise<{ default: unknown }>> }>
+  >;
+  export default maps;
+}
+
 declare module "virtual:departure-ids" {
   const ids: Record<string, string[]>;
   export default ids;

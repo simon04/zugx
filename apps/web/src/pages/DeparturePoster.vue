@@ -13,7 +13,8 @@ import { useKeys } from "../lib/keys.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { loadStations, stationById } from "../lib/stations.ts";
 import { countryOfPath, countryOfStation } from "../lib/country.ts";
-import { departureFiles } from "../lib/departure-files.ts";
+import { departurePlans } from "../lib/departure-files.ts";
+import { posterStations } from "../lib/poster-stations.ts";
 
 /** [minutes after midnight of the service day, category, number, destination id, following stop ids, days index, platform] */
 type Row = [number, string, string, string, string[], number, string];
@@ -28,7 +29,6 @@ interface Departures {
   names: Record<string, string>;
 }
 
-const files = departureFiles<Departures>();
 const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
@@ -43,7 +43,8 @@ watch(
     // a station abroad can have a plan in several countries' data (București Nord also in
     // Austria's, for ÖBB's trains there): its own country's first, which has all its trains
     const own = countryOfStation(sid);
-    const all = Object.entries(files).filter(([p]) => p.endsWith(`/${sid}.toml`));
+    const all = await departurePlans<Departures>(sid);
+    if (sid !== id.value) return;
     const file = all.find(([p]) => own && countryOfPath(p) === own) ?? all[0];
     const load = file?.[1];
     dataCountry.value = file && countryOfPath(file[0]);
@@ -105,7 +106,7 @@ const count = computed(() => hours.value.reduce((n, [, rs]) => n + rs.length, 0)
 const hh = (h: number) => String(h % 24).padStart(2, "0");
 /** another station: its plan on the same day (stations without one: the live board) */
 const stationLink = (sid: string) =>
-  stationById(sid)?.local || Object.keys(files).some((p) => p.endsWith(`/${sid}.toml`))
+  stationById(sid)?.local || posterStations.has(sid)
     ? { path: `/station/${sid}/plan`, query: route.query.d ? { d: route.query.d } : {} }
     : `/station/${sid}`;
 const mm = (m: number) => String(m % 60).padStart(2, "0");

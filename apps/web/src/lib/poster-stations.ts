@@ -1,5 +1,5 @@
 // The stations with a departure plan, for links: their ids only (virtual:departure-ids, listed at
-// build time), not the map of ~15,000 departure files (departure-files.ts, ~1.8 MB) that loading
+// build time), not the per-country maps of departure file loaders (departure-files.ts) that loading
 // one needs.
 import ids from "virtual:departure-ids";
 import { countryOfPath, usable } from "./country.ts";
