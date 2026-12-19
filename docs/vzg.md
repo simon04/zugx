@@ -9,7 +9,7 @@
 Built manually for now (download the PBF to `.cache/` first):
 
 ```sh
-vp run vzg:extract   # .cache/austria-*.osm.pbf → .cache/osm-rail.json (rail ways, route=tracks, nodes; ~25 s)
+vp run vzg:extract   # .cache/austria-*.osm.pbf → .cache/osm-rail.json (rail ways, route=tracks, nodes; ~5 s)
 vp run vzg:build     # → packages/vzg/data/<ref>.toml + index.toml (~6 s)
 vp run vzg:elevation # → packages/vzg/data/elevation/<ref>.toml (needs cargo; first run ~3 min, ~75 MB of tiles)
 ```
