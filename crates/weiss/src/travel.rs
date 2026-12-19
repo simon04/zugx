@@ -21,6 +21,8 @@ struct Conn {
 
 pub struct Travel {
     pub mct: i32,
+    /// Umsteigewiderstand: minutes added per transfer (0: pure travel time)
+    pub penalty: i32,
     pub step: i32,
     /// gravity weight per node
     pub size: Vec<f64>,
@@ -28,10 +30,14 @@ pub struct Travel {
 
 const WINDOW: i32 = 720;
 
+/// default Umsteigewiderstand for every `Travel` (set once from `--penalty`)
+pub static PENALTY: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
+
 impl Travel {
     pub fn new(net: &Net, mct: i32) -> Self {
         Travel {
             mct,
+            penalty: PENALTY.load(std::sync::atomic::Ordering::Relaxed),
             step: 5,
             size: net.nodes.iter().map(|n| n.trainruns as f64).collect(),
         }
@@ -86,21 +92,33 @@ impl Travel {
         let begin = conns.partition_point(|c| c.dep < 0);
         let mut out = vec![vec![0.0; n]; n];
         let mut arr = vec![MAX; n * k];
+        // penalty minutes collected so far (labels) and when on a trip
+        let mut pen = vec![0i32; n * k];
+        let mut tpen = vec![0i32; ntrips * k];
         let mut on = vec![0u64; ntrips];
+        let p = self.penalty;
         for u in 0..n {
             arr.iter_mut().for_each(|a| *a = MAX);
             on.iter_mut().for_each(|t| *t = 0);
             for (j, &s) in starts.iter().enumerate() {
                 arr[u * k + j] = s;
+                pen[u * k + j] = 0;
             }
             for c in &conns[begin..] {
                 let mut m = on[c.trip];
+                let tb = c.trip * k;
                 if c.board {
                     let base = c.from * k;
-                    let slack = if c.from == u { 0 } else { self.mct };
+                    let (slack, add) = if c.from == u { (0, 0) } else { (self.mct, p) };
                     for j in 0..k {
-                        if m >> j & 1 == 0 && arr[base + j] + slack <= c.dep {
-                            m |= 1 << j;
+                        if arr[base + j] + slack <= c.dep {
+                            let np = pen[base + j] + add;
+                            if m >> j & 1 == 0 {
+                                m |= 1 << j;
+                                tpen[tb + j] = np;
+                            } else if np < tpen[tb + j] {
+                                tpen[tb + j] = np;
+                            }
                         }
                     }
                     on[c.trip] = m;
@@ -108,8 +126,12 @@ impl Travel {
                 if m != 0 && c.alight {
                     let base = c.to * k;
                     for j in 0..k {
-                        if m >> j & 1 == 1 && c.arr < arr[base + j] {
-                            arr[base + j] = c.arr;
+                        if m >> j & 1 == 1 {
+                            let g = c.arr + tpen[tb + j];
+                            if g < arr[base + j].saturating_add(pen[base + j]) {
+                                arr[base + j] = c.arr;
+                                pen[base + j] = tpen[tb + j];
+                            }
                         }
                     }
                 }
@@ -121,7 +143,7 @@ impl Travel {
                     t += if a >= MAX {
                         (WINDOW * 2) as f64
                     } else {
-                        (a - s) as f64
+                        (a + pen[v * k + j] - s) as f64
                     };
                 }
                 out[u][v] = t / k as f64;

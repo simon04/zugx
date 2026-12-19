@@ -6,6 +6,7 @@
 
 mod basemap;
 mod check;
+mod durch;
 mod figures;
 mod grow;
 mod minutes;
@@ -54,6 +55,9 @@ fn params(args: &[String]) -> Params {
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if let Some(v) = arg(&args, "--penalty") {
+        travel::PENALTY.store(v.parse().unwrap(), std::sync::atomic::Ordering::Relaxed);
+    }
     match args.first().map(String::as_str) {
         Some("pesp") => pesp(&args),
         Some("check") => check_cmd(&args),
@@ -62,6 +66,7 @@ fn main() {
         Some("travel") => travel_cmd(&args),
         Some("knots") => knots_cmd(&args),
         Some("scenarios") => scenarios_cmd(&args),
+        Some("durch") => durch_cmd(&args),
         Some("bench") => {
             let net = model::load(&args[1]);
             let prob = Problem::new(&net, params(&args));
@@ -804,4 +809,78 @@ fn scenarios_cmd(args: &[String]) {
     }
     std::fs::write(out.join("systemzeiten.md"), &md).unwrap();
     println!("{md}");
+}
+
+fn durch_cmd(args: &[String]) {
+    let net = model::load(&args[1]);
+    let p = params(args);
+    let out = PathBuf::from(arg(args, "--out").unwrap_or_else(|| "/tmp/weiss".into()));
+    std::fs::create_dir_all(&out).unwrap();
+    let rounds: usize = arg(args, "--rounds").map(|v| v.parse().unwrap()).unwrap_or(4);
+    let dwell: i32 = arg(args, "--dwell").map(|v| v.parse().unwrap()).unwrap_or(2);
+    let cands = durch::candidates(&net);
+    eprintln!("{} candidates", cands.len());
+    let base = durch::base(&net, &p, rounds);
+    // reference: the same extra search without a merge (so search luck is not counted as gain)
+    let prob = Problem::new(&net, p.clone());
+    let tr = travel::Travel::new(&net, p.mct);
+    let pax = travel::Pax::new(&prob, &tr);
+    let r = pax.search(&base.offsets, rounds, 52);
+    let (ref_mean, ref_veh) = (tr.mean(&tr.matrix(&net, &r)), prob.metrics(&r).vehicles);
+    eprintln!(
+        "base {:.2}′ {} vehicles, reference {:.2}′ {}",
+        base.mean, base.vehicles, ref_mean, ref_veh
+    );
+    let mut res: Vec<durch::Outcome> = cands
+        .par_iter()
+        .map(|c| durch::evaluate(&net, &p, &base, c, rounds, dwell))
+        .collect();
+    let score = |o: &durch::Outcome| (o.mean - ref_mean) + 0.2 * (o.vehicles - ref_veh) + o.conflicts;
+    res.sort_by(|a, b| score(a).total_cmp(&score(b)));
+    let mut md = format!(
+        "Bezug: Reisezeitoptimum mit gleich langer Nachsuche ohne Durchbindung, {ref_mean:.2}′ und {ref_veh:.0} Fahrzeuge. Aufenthalt im Durchbindungsknoten {dwell}′.\n\n| Knoten | endet | beginnt | Δ Reisezeit | Δ Fahrzeuge | Δ J (0,2′ je Fahrzeug) |\n| --- | --- | --- | --- | --- | --- |\n"
+    );
+    let mut rows = Vec::new();
+    for o in &res {
+        let (a, b) = (&net.dirs[o.cand.a], &net.dirs[o.cand.b]);
+        let la = &net.lines[a.line];
+        let lb = &net.lines[b.line];
+        md.push_str(&format!(
+            "| {} | {} {} | {} {} | {:+.2}′ | {:+.0} | {:+.2}{} |\n",
+            net.nodes[o.cand.node].name,
+            la.category,
+            la.name,
+            lb.category,
+            lb.name,
+            o.mean - ref_mean,
+            o.vehicles - ref_veh,
+            score(o),
+            if o.conflicts > 0.0 {
+                format!(" ({:.0} Konfliktmin.)", o.conflicts)
+            } else {
+                String::new()
+            }
+        ));
+        rows.push((
+            format!(
+                "{}: {} + {}",
+                net.nodes[o.cand.node].code, la.category, lb.category
+            ),
+            score(o),
+        ));
+    }
+    std::fs::write(out.join("durchbindung.md"), &md).unwrap();
+    println!("{md}");
+    rows.truncate(24);
+    std::fs::write(
+        out.join("durchbindung.svg"),
+        figures::bars(
+            "Was bringt eine Durchbindung? Je Paar durchgebunden, danach neu gelegt",
+            "Änderung von J = mittlere Reisezeit + 0,2′ je Fahrzeug gegenüber ohne Durchbindung; negativ = besser.",
+            "Δ J in Minuten",
+            &rows,
+            &|v| format!("{v:+.2}"),
+        ),
+    )
+    .unwrap();
 }
