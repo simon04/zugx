@@ -1,0 +1,13 @@
+[package]
+name = "zugx-route-build"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "AGPL-3.0-only AND MIT"
+description = "Writes the journey router's data (minotor's stops.bin, <day>.bin) from the routing GTFS: minotor's GTFS parser, ported, as WebAssembly for route:build"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+libm = "0.2"

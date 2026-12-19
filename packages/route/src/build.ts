@@ -1,27 +1,25 @@
-// Build the timetable-routing data for the browser (minotor, RAPTOR): one timetable per day and a
-// stops index, from the committed routing input of every country (packages/route/data,
+// Build the timetable-routing data for the browser (minotor's format, RAPTOR): one timetable per day
+// and a stops index, from the committed routing input of every country (packages/route/data,
 // data/<country>; route:export), merged — no feed download, no database needed.
 //
-// minotor names a leg by its GTFS route; the ÖBB routes are timetable sheets ("A10-1"), so a
-// routing GTFS is written first in which every train is its own route ("RJX 162", rail and
-// replacement buses only) — legs then carry the train. Output (not committed; served as static
+// A leg is named by its GTFS route; the ÖBB routes are timetable sheets ("A10-1"), so a routing
+// GTFS is made first in which every train is its own route ("RJX 162", rail and replacement buses
+// only) — legs then carry the train. minotor's GTFS parser, ported to Rust (crates/route-build),
+// turns it into the files, as WebAssembly (wasm/route-build.wasm, committed: no Rust toolchain
+// needed here; `vp run route:wasm` rebuilds it). Output (not committed; served as static
 // files): apps/web/public/route/stops.bin, <YYYY-MM-DD>.bin for the next DAYS days, and
 // stations.json (HAFAS station id → GTFS parent station, to start a query from the app's ids).
 // Border stations are in both feeds under different ids: the straight-line transfers join them.
 // Run: vp run route:build   (DAYS=7)
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { availableParallelism } from "node:os";
 import { join } from "node:path";
-import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
-import { strToU8, zipSync } from "fflate";
-import { GtfsParser, standardGtfsProfile, StraightLineTransferGenerator } from "minotor/parser";
 import { COUNTRIES, dataDir, timer, type Country } from "@zugx/gtfs";
 import { fromToml, readToml } from "@zugx/toml";
 import { parseStopEntry, type RouteInput } from "./export.ts";
+import { routeBuilder } from "./wasm.ts";
 
 const root = join(import.meta.dirname, "..", "..", "..");
 const OUT = join(root, "apps", "web", "public", "route");
-const GTFS = join(root, ".cache", "route-gtfs.zip");
 const DAYS = Number(process.env.DAYS) || 7;
 
 /** a CSV table: header + rows, values quoted where needed */
@@ -30,7 +28,9 @@ function csv(header: string[], data: (string | number | null | undefined)[][]): 
     const s = v === null || v === undefined ? "" : String(v);
     return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
   };
-  return strToU8([header.join(","), ...data.map((r) => r.map(q).join(","))].join("\n") + "\n");
+  return new TextEncoder().encode(
+    [header.join(","), ...data.map((r) => r.map(q).join(","))].join("\n") + "\n",
+  );
 }
 
 type Row = (string | number | null | undefined)[];
@@ -174,14 +174,13 @@ function writeRoutingGtfs() {
     ),
     "calendar_dates.txt": csv(["service_id", "date", "exception_type"], all("dates")),
   };
-  mkdirSync(join(root, ".cache"), { recursive: true });
-  writeFileSync(GTFS, zipSync(files));
   // a HAFAS id mapped in several feeds (border stations): the station of its own country's feed
   // (UIC prefix: Ljubljana 79… → the Slovenian feed, which has all its trains), else the first
   const hafas: Record<string, string> = {};
   for (const t of parts)
     for (const [h, g] of t.hafas) if (!(h in hafas) || h.startsWith(t.country.uic)) hafas[h] = g;
   return {
+    files,
     countries: parts.filter((t) => t.files).map((t) => t.country.id),
     trains: trains.size,
     trips: parts.reduce((n, t) => n + t.trips.length, 0),
@@ -195,50 +194,19 @@ async function main() {
   console.log(
     `route: routing GTFS (${g.countries.join(", ")}) with ${g.trains} trains, ${g.trips} trips (${t()})`,
   );
+  const build = routeBuilder(g.files);
   mkdirSync(OUT, { recursive: true });
   for (const f of readdirSync(OUT)) if (f.endsWith(".bin")) rmSync(join(OUT, f));
-  const stops = await newParser().parseStops();
-  writeFileSync(join(OUT, "stops.bin"), stops.serialize());
+  writeFileSync(join(OUT, "stops.bin"), build.stops());
   writeFileSync(join(OUT, "stations.json"), JSON.stringify(g.hafas));
   const today = Temporal.Now.plainDateISO("Europe/Vienna");
-  const days = Array.from({ length: DAYS }, (_, i) => today.add({ days: i }).toString());
-  // the days in parallel, one worker thread per core (each parses the routing GTFS itself)
-  const n = Math.max(1, Math.min(days.length, availableParallelism()));
-  await Promise.all(
-    Array.from({ length: n }, (_, w) => {
-      const mine = days.filter((_, i) => i % n === w);
-      return new Promise<void>((res, rej) => {
-        const worker = new Worker(new URL(import.meta.url), { workerData: { days: mine } });
-        worker.on("message", (m: string) => console.log(`route: ${m} (${t()})`));
-        worker.on("error", rej);
-        worker.on("exit", (code) => (code ? rej(new Error(`worker exit ${code}`)) : res()));
-      });
-    }),
-  );
-  console.log(`route: ${DAYS} days → ${OUT} (${t()}, ${n} threads)`);
-}
-
-/**
- * walking between platforms of the same station is in the stop hierarchy; nearby stations (e.g.
- * Wien Hbf ↔ Wien Hbf (Autoreisezug)) get straight-line transfers up to 300 m
- */
-const newParser = () =>
-  new GtfsParser(
-    GTFS,
-    standardGtfsProfile,
-    new StraightLineTransferGenerator({ maxDistanceMeters: 300 }),
-  );
-
-/** worker: the timetables of its days */
-async function worker(days: string[]) {
-  const parser = newParser();
-  await parser.parseStops();
-  for (const day of days) {
-    const bin = (await parser.parseTimetable(new Date(`${day}T12:00:00Z`))).serialize();
+  for (let i = 0; i < DAYS; i++) {
+    const day = today.add({ days: i }).toString();
+    const bin = build.timetable(day);
     writeFileSync(join(OUT, `${day}.bin`), bin);
-    parentPort!.postMessage(`${day}: ${(bin.length / 1024 / 1024).toFixed(1)} MB`);
+    console.log(`route: ${day}: ${(bin.length / 1024 / 1024).toFixed(1)} MB (${t()})`);
   }
+  console.log(`route: ${DAYS} days → ${OUT} (${t()})`);
 }
 
-if (!isMainThread) await worker((workerData as { days: string[] }).days);
-if (import.meta.main && isMainThread) await main();
+if (import.meta.main) await main();

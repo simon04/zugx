@@ -29,6 +29,7 @@ packages/vzg        VzG-Grafik build (OpenStreetMap PBF) + committed data (ODbL)
 e2e                 Playwright smoke tests (API mocked from fixtures)
 crates/zugx         native data build tools (Rust): vzg:extract (OSM PBF → .cache/osm-rail.json), vzg:build, vzg:platforms
 crates/route        journey router for the timetable search (Rust → WebAssembly, port of minotor; committed as apps/web/src/lib/route.wasm)
+crates/route-build  route:build's GTFS parser (Rust → WebAssembly, port of minotor's; committed as packages/route/wasm/route-build.wasm)
 deploy              Containerfile, Caddyfile, Quadlet unit, host Caddy snippet
 ```
 
@@ -53,7 +54,7 @@ vp run vzg:build            # → packages/vzg/data/*.toml (Rust)
 vp run vzg:elevation        # Mapterhorn terrain tiles → data/elevation/*.toml (after vzg:build; needs dwebp)
 vp run vzg:boundaries       # borders of Austria and the federal states → data/boundaries.toml
 vp run vzg:platforms        # platform edges with track numbers → data/platforms.toml (radar)
-vp run route:wasm           # rebuild apps/web/src/lib/route.wasm after changing crates/route (rustup target add wasm32-unknown-unknown)
+vp run route:wasm           # rebuild both .wasm after changing crates/route* (rustup target add wasm32-unknown-unknown)
 vp run hafas:record         # re-record API fixtures
 vp run hafas:canary         # check the live API still works
 ```
