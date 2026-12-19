@@ -59,69 +59,68 @@ function wasmLicenses(): Plugin {
 }
 
 /**
- * `virtual:departure-ids`: the ids of the stations with a departure plan
- * (packages/trains/data[/<country>]/departures/<id>.toml) per data directory, for links to them
- * without the glob's map of ~15,000 file loaders
+ * The departure plans (packages/trains/data[/<country>]/departures/<id>.toml, departures:build):
+ * - `virtual:departure-ids`: the ids of the stations with one per data directory ("/data/",
+ *   "/data/si/", …), for links to them without any map of file loaders
+ * - `virtual:departure-files`: per data directory a loader of its own `virtual:departure-files/<sub>`
+ *   chunk, which maps station id → loader of its plan. A plan page loads only the maps of the
+ *   countries that have the station (Austria's 1,400 entries, not the ~16,000 of all countries in
+ *   one 1.8 MB chunk).
+ * The dev server reloads them when a plan is added or removed.
  */
-function departureIds(): Plugin {
-  const id = "virtual:departure-ids";
+function departurePlans(): Plugin {
+  const IDS = "virtual:departure-ids";
+  const FILES = "virtual:departure-files";
   const data = new URL("../../packages/trains/data/", import.meta.url).pathname;
-  return {
-    name: "zugx:departure-ids",
-    resolveId: (s) => (s === id ? `\0${id}` : undefined),
-    load(s) {
-      if (s !== `\0${id}`) return;
-      const ids: Record<string, string[]> = {};
-      for (const sub of ["", ...readdirSync(data).filter((d) => /^[a-z]{2}$/.test(d))]) {
-        const dir = `${data}${sub ? `${sub}/` : ""}departures`;
-        if (!existsSync(dir)) continue;
-        this.addWatchFile(dir);
-        ids[`/data/${sub ? `${sub}/` : ""}`] = readdirSync(dir)
-          .filter((f) => f.endsWith(".toml"))
-          .map((f) => f.slice(0, -5))
-          .sort();
-      }
-      return `export default JSON.parse(${JSON.stringify(JSON.stringify(ids))});\n`;
-    },
-  };
-}
-
-/**
- * `virtual:departure-files`: per data directory ("/data/", "/data/si/", …) a loader of its own
- * `virtual:departure-files/<dir>` chunk, which maps station id → loader of its departure plan. A
- * plan page loads only the maps of the countries that have the station (Austria's 1,400 entries,
- * not the ~15,000 of all countries in one 1.8 MB chunk).
- */
-function departureFiles(): Plugin {
-  const id = "virtual:departure-files";
-  const data = new URL("../../packages/trains/data/", import.meta.url).pathname;
-  const dirs = () =>
+  const dirOf = (sub: string) => `${data}${sub ? `${sub}/` : ""}departures`;
+  const key = (sub: string) => `/data/${sub ? `${sub}/` : ""}`;
+  /** the data directories with plans: "" (Austria), "si", … */
+  const subs = () =>
     ["", ...readdirSync(data).filter((d) => /^[a-z]{2}$/.test(d))].filter((sub) =>
-      existsSync(`${data}${sub ? `${sub}/` : ""}departures`),
+      existsSync(dirOf(sub)),
     );
+  const plans = (sub: string) =>
+    readdirSync(dirOf(sub))
+      .filter((f) => f.endsWith(".toml"))
+      .sort();
   return {
-    name: "zugx:departure-files",
-    resolveId: (s) => (s === id || s.startsWith(`${id}/`) ? `\0${s}` : undefined),
+    name: "zugx:departure-plans",
+    resolveId: (s) =>
+      s === IDS || s === FILES || s.startsWith(`${FILES}/`) ? `\0${s}` : undefined,
     load(s) {
-      if (s === `\0${id}`) {
-        const entries = dirs().map(
+      if (s === `\0${IDS}`) {
+        const ids = Object.fromEntries(
+          subs().map((sub) => [key(sub), plans(sub).map((f) => f.slice(0, -5))]),
+        );
+        return `export default JSON.parse(${JSON.stringify(JSON.stringify(ids))});\n`;
+      }
+      if (s === `\0${FILES}`) {
+        const entries = subs().map(
           (sub) =>
-            `${JSON.stringify(`/data/${sub ? `${sub}/` : ""}`)}: () => import(${JSON.stringify(`${id}/${sub}`)})`,
+            `${JSON.stringify(key(sub))}: () => import(${JSON.stringify(`${FILES}/${sub}`)})`,
         );
         return `export default {\n${entries.join(",\n")}\n};\n`;
       }
-      if (!s.startsWith(`\0${id}/`)) return;
-      const sub = s.slice(id.length + 2);
-      const dir = `${data}${sub ? `${sub}/` : ""}departures`;
-      this.addWatchFile(dir);
-      const entries = readdirSync(dir)
-        .filter((f) => f.endsWith(".toml"))
-        .sort()
-        .map(
-          (f) =>
-            `${JSON.stringify(f.slice(0, -5))}: () => import(${JSON.stringify(`${dir}/${f}`)})`,
-        );
+      if (!s.startsWith(`\0${FILES}/`)) return;
+      const sub = s.slice(FILES.length + 2);
+      const entries = plans(sub).map(
+        (f) =>
+          `${JSON.stringify(f.slice(0, -5))}: () => import(${JSON.stringify(`${dirOf(sub)}/${f}`)})`,
+      );
       return `export default {\n${entries.join(",\n")}\n};\n`;
+    },
+    // (addWatchFile with a directory broke the dev server: it resolved the directory as an import)
+    configureServer(server) {
+      server.watcher.add(subs().map(dirOf));
+      const changed = (file: string) => {
+        if (!/\/trains\/data\/(?:[a-z]{2}\/)?departures\/[^/]+\.toml$/.test(file)) return;
+        for (const m of server.moduleGraph.idToModuleMap.values())
+          if (/^\0virtual:departure-(ids|files)/.test(m.id ?? ""))
+            server.moduleGraph.invalidateModule(m);
+        server.ws.send({ type: "full-reload" });
+      };
+      server.watcher.on("add", changed);
+      server.watcher.on("unlink", changed);
     },
   };
 }
@@ -237,8 +236,7 @@ export default defineConfig({
     emptyOutDirAside(),
     preloadApp(),
     wasmLicenses(),
-    departureIds(),
-    departureFiles(),
+    departurePlans(),
     // prebuilt data (packages/*/data/*.toml) imported like JSON
     toml(),
     vue(),
