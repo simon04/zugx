@@ -122,16 +122,6 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
     nonstop: ["Pat:42:3721"],
   },
   {
-    id: "rheintal",
-    name: "Rheintal Bludenz – Feldkirch – Bregenz",
-    anchors: [
-      "Pat:48:130", // Bludenz
-      "Pat:48:817", // Feldkirch
-      "Pat:48:585", // Dornbirn
-      "Pat:48:452", // Bregenz
-    ],
-  },
-  {
     id: "gisela",
     oebb: "200/201",
     name: "Giselabahn Salzburg – Zell am See – Wörgl",
@@ -159,7 +149,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
       "Pat:49:1015", // Wien Meidling
     ],
   },
-  // private railways (MVO's Verbund feeds): no ÖBB Fahrplanbild of their own here
+  // private railways (MVO's Verbund feeds), with the number of the ÖBB Fahrplanbild that has them
   {
     id: "stubaitalbahn",
     name: "Stubaitalbahn Innsbruck – Fulpmes",
@@ -172,6 +162,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "zillertalbahn",
+    oebb: "310",
     name: "Zillertalbahn Jenbach – Mayrhofen",
     anchors: [
       "Pat:47:61321", // Jenbach
@@ -180,6 +171,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "mariazellerbahn",
+    oebb: "115",
     name: "Mariazellerbahn St. Pölten – Mariazell",
     anchors: [
       "Pat:43:4848", // St. Pölten Hbf
@@ -190,6 +182,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "wachaubahn",
+    oebb: "811",
     name: "Wachaubahn Krems – Emmersdorf",
     anchors: [
       "Pat:43:3993", // Krems
@@ -200,6 +193,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "waldviertelbahn",
+    oebb: "802",
     name: "Waldviertelbahn Alt-Nagelberg – Heidenreichstein",
     anchors: [
       "Pat:43:71982", // Alt-Nagelberg
@@ -238,6 +232,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "weiz",
+    oebb: "531",
     name: "Gleisdorf – Weiz",
     anchors: [
       "Pat:46:28", // Gleisdorf
@@ -247,6 +242,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "uebelbach",
+    oebb: "540",
     name: "Peggau-Deutschfeistritz – Übelbach",
     anchors: [
       "Pat:46:1760", // Peggau-Deutschfeistritz
@@ -255,6 +251,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "gleichenberg",
+    oebb: "532",
     name: "Feldbach – Bad Gleichenberg",
     anchors: [
       "Pat:46:1923", // Feldbach
@@ -263,6 +260,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "murtalbahn",
+    oebb: "630",
     name: "Murtalbahn Unzmarkt – Murau – Tamsweg",
     anchors: [
       "Pat:46:5511", // Unzmarkt
@@ -272,6 +270,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "slb-lamprechtshausen",
+    oebb: "210",
     name: "Salzburger Lokalbahn Salzburg – Lamprechtshausen",
     anchors: [
       "Pat:45:50002", // Salzburg Hbf
@@ -281,6 +280,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "slb-ostermiething",
+    oebb: "210",
     name: "Salzburger Lokalbahn Salzburg – Bürmoos – Ostermiething",
     anchors: [
       "Pat:45:50002", // Salzburg Hbf
@@ -290,6 +290,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "pinzgauer",
+    oebb: "230",
     name: "Pinzgauer Lokalbahn Zell am See – Mittersill",
     anchors: [
       "Pat:45:54104", // Zell am See
@@ -299,6 +300,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "lilo",
+    oebb: "143",
     name: "Linzer Lokalbahn Linz – Eferding – Peuerbach",
     anchors: [
       "Pat:44:41164", // Linz Hbf
@@ -310,6 +312,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "lilo-neumarkt",
+    oebb: "143",
     name: "Linzer Lokalbahn Neumarkt-Kallham – Niederspaching",
     anchors: [
       "Pat:44:40156", // Neumarkt-Kallham
@@ -318,6 +321,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "traunseetram",
+    oebb: "160/161",
     name: "Vorchdorfer Bahn und Traunseetram Lambach – Vorchdorf – Gmunden",
     anchors: [
       "Pat:44:42790", // Lambach
@@ -328,6 +332,7 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   },
   {
     id: "atterseebahn",
+    oebb: "180",
     name: "Atterseebahn Vöcklamarkt – Attersee",
     anchors: [
       "Pat:44:47860", // Vöcklamarkt
@@ -637,12 +642,35 @@ export const OEBB_CORRIDORS: CorridorDef[] = [
     ],
   },
   {
+    id: "401",
+    oebb: "401",
+    // the branches to Buchs (430) and St. Margrethen show where they share the line
+    name: "Bludenz – Feldkirch – Bregenz – Lindau",
+    anchors: [
+      "Pat:48:130", // Bludenz
+      "Pat:48:817", // Feldkirch
+      "Pat:48:585", // Dornbirn
+      "Pat:48:452", // Bregenz
+      "Pde:09776:1592", // Lindau-Reutin
+      "Pde:09776:1546", // Lindau-Insel
+    ],
+  },
+  {
     id: "420",
     oebb: "420",
     name: "Bludenz – Schruns",
     anchors: [
       "Pat:48:130", // Bludenz
       "Pat:48:134", // Schruns
+    ],
+  },
+  {
+    id: "430",
+    oebb: "430",
+    name: "Feldkirch – Buchs",
+    anchors: [
+      "Pat:48:817", // Feldkirch
+      "Pch:23016:20302", // Buchs SG
     ],
   },
   {
@@ -752,6 +780,16 @@ export const OEBB_CORRIDORS: CorridorDef[] = [
       "Pat:43:5210", // Wiener Neustadt Hbf
       "Pat:43:7116", // Grünbach
       "Pat:43:7120", // Puchberg am Schneeberg
+    ],
+  },
+  {
+    id: "524",
+    oebb: "524",
+    name: "Wiener Neustadt Hbf – Sopron",
+    anchors: [
+      "Pat:43:5210", // Wiener Neustadt Hbf
+      "Pat:41:4177", // Mattersburg
+      "Phu:08518:27001898", // Sopron
     ],
   },
   {
@@ -974,8 +1012,8 @@ export const OEBB_CORRIDORS: CorridorDef[] = [
     ],
   },
   {
-    id: "910",
-    oebb: "910",
+    id: "980",
+    oebb: "980",
     name: "Wien Hütteldorf – Wien Hbf – Wien Hirschstetten – Marchegg – Bratislava",
     anchors: [
       "Pat:49:560", // Wien Hütteldorf
@@ -1039,6 +1077,8 @@ export const CORRIDOR_ALIASES: Record<string, string> = {
   kamptal: "820",
   innviertel: "150",
   aspang: "520",
+  rheintal: "401",
+  "910": "980",
 };
 
 const median = (xs: number[]) => {

@@ -2,7 +2,7 @@ day = "2027-03-09"
 begin = "2026-12-13"
 end = "2027-12-11"
 source = "Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at, modified by zugx 2027 (Datenlizenz Mobilitätsverbünde Österreich)"
-aliases = { brenner = "300", arlberg = "400", tauern = "220", pyhrn = "140", ennstal = "250", nordbahn = "901", ostbahn = "700", westbahn-alt = "110", summerau = "141", fjb = "800", kamptal = "820", innviertel = "150", aspang = "520" }
+aliases = { 910 = "980", brenner = "300", arlberg = "400", tauern = "220", pyhrn = "140", ennstal = "250", nordbahn = "901", ostbahn = "700", westbahn-alt = "110", summerau = "141", fjb = "800", kamptal = "820", innviertel = "150", aspang = "520", rheintal = "401" }
 
 [[corridors]]
 id = "100"
@@ -499,6 +499,23 @@ lines = [
 ]
 
 [[corridors]]
+id = "401"
+name = "Bludenz – Feldkirch – Bregenz – Lindau"
+oebb = "401"
+from = "Bludenz"
+to = "Lindau-Insel"
+km = 67.1
+stations = 27
+trains = 284
+file = "401.toml"
+major = ["Bludenz", "Feldkirch", "Dornbirn", "Bregenz", "Lindau-Reutin", "Lindau-Insel"]
+names = ["Bludenz", "Nüziders", "Ludesch", "Nenzing", "Schlins", "Frastanz", "Feldkirch", "Feldkirch Amberg", "Rankweil", "Sulz-Röthis", "Klaus", "Götzis", "Altach", "Hohenems", "Dornbirn Hatlerdorf", "Dornbirn Schoren", "Dornbirn", "Dornbirn Haselstauden", "Schwarzach", "Wolfurt", "Lauterach", "Bregenz Riedenburg", "Bregenz", "Bregenz Hafen", "Lochau-Hörbranz", "Lindau-Reutin", "Lindau-Insel"]
+cats = { S = 155, REX = 56, R = 25, RJX = 14, IC = 8, NJ = 6, RJ = 4, WB = 4, D = 4, EN = 4, EC = 2, ICE = 2 }
+lines = [
+  { id = "101-05", ref = "101 05", name = "Arlbergbahn", stations = 25 },
+]
+
+[[corridors]]
 id = "420"
 name = "Bludenz – Schruns"
 oebb = "420"
@@ -513,6 +530,23 @@ names = ["Bludenz", "Bludenz Moos", "Bludenz Brunnenfeld", "Lorüns", "St. Anton
 cats = { S = 68 }
 lines = [
   { id = "montafonerbahn", name = "Montafonerbahn", stations = 8 },
+]
+
+[[corridors]]
+id = "430"
+name = "Feldkirch – Buchs"
+oebb = "430"
+from = "Feldkirch"
+to = "Buchs SG"
+km = 18.4
+stations = 8
+trains = 44
+file = "430.toml"
+major = ["Feldkirch", "Buchs SG"]
+names = ["Feldkirch", "Altenstadt", "Gisingen", "Tosters", "Nendeln", "Schaan Forst Hilti", "Schaan", "Buchs SG"]
+cats = { S = 14, RJX = 12, R = 8, NJ = 4, EN = 4, EC = 2 }
+lines = [
+  { id = "303-01", ref = "303 01", name = "ÖBB Feldkirch – Buchs", stations = 4 },
 ]
 
 [[corridors]]
@@ -702,6 +736,23 @@ names = ["Wiener Neustadt Hbf", "Wiener Neustadt Anemonensee", "Bad Fischau-Brun
 cats = { R = 85, REX = 13 }
 lines = [
   { id = "163-01", ref = "163 01", name = "Schneebergbahn", stations = 14 },
+]
+
+[[corridors]]
+id = "524"
+name = "Wiener Neustadt Hbf – Sopron"
+oebb = "524"
+from = "Wiener Neustadt Hbf"
+to = "Sopron"
+km = 33.6
+stations = 10
+trains = 68
+file = "524.toml"
+major = ["Wiener Neustadt Hbf", "Mattersburg", "Sopron"]
+names = ["Wiener Neustadt Hbf", "Katzelsdorf an der Leitha", "Neudörfl", "Bad Sauerbrunn", "Wiesen-Sigleß", "Mattersburg Nord", "Mattersburg", "Marz-Rohrbach", "Loipersbach-Schattendorf Bhf.", "Sopron"]
+cats = { R = 58, REX = 10 }
+lines = [
+  { id = "108-01", ref = "108 01", name = "Mattersburger Bahn", stations = 8 },
 ]
 
 [[corridors]]
@@ -1068,15 +1119,15 @@ lines = [
 ]
 
 [[corridors]]
-id = "910"
+id = "980"
 name = "Wien Hütteldorf – Wien Hbf – Wien Hirschstetten – Marchegg – Bratislava"
-oebb = "910"
+oebb = "980"
 from = "Wien Hütteldorf"
 to = "Bratislava hl.st."
 km = 76.4
 stations = 21
 trains = 926
-file = "910.toml"
+file = "980.toml"
 major = ["Wien Hütteldorf", "Wien Hbf", "Wien Hirschstetten", "Marchegg", "Bratislava hl.st."]
 names = ["Wien Hütteldorf", "Wien Meidling", "Wien Matzleinsdorfer Platz", "Wien Hbf", "Wien Simmering", "Wien Haidestraße", "Wien Praterkai", "Wien Stadlau", "Wien Erzherzog-Karl-Straße", "Wien Hirschstetten", "Wien Aspern Nord", "Raasdorf", "Glinzendorf", "Siebenbrunn-Leopoldsdorf", "Untersiebenbrunn", "Schönfeld-Lassee", "Breitensee", "Marchegg", "Marchegg Tarifpunkt", "Devínska Nová Ves", "Bratislava hl.st."]
 cats = { S = 307, REX = 250, RJX = 75, CJX = 61, IC = 52, RJ = 46, R = 41, EC = 29, ICE = 22, NJ = 13, WB = 10, D = 8, EN = 8, OS = 4 }
@@ -1186,22 +1237,6 @@ lines = [
 ]
 
 [[corridors]]
-id = "rheintal"
-name = "Rheintal Bludenz – Feldkirch – Bregenz"
-from = "Bludenz"
-to = "Bregenz"
-km = 56.9
-stations = 23
-trains = 283
-file = "rheintal.toml"
-major = ["Bludenz", "Feldkirch", "Dornbirn", "Bregenz"]
-names = ["Bludenz", "Nüziders", "Ludesch", "Nenzing", "Schlins", "Frastanz", "Feldkirch", "Feldkirch Amberg", "Rankweil", "Sulz-Röthis", "Klaus", "Götzis", "Altach", "Hohenems", "Dornbirn Hatlerdorf", "Dornbirn Schoren", "Dornbirn", "Dornbirn Haselstauden", "Schwarzach", "Wolfurt", "Lauterach", "Bregenz Riedenburg", "Bregenz"]
-cats = { S = 155, REX = 55, R = 25, RJX = 14, IC = 8, NJ = 6, RJ = 4, WB = 4, D = 4, EN = 4, EC = 2, ICE = 2 }
-lines = [
-  { id = "101-05", ref = "101 05", name = "Arlbergbahn", stations = 23 },
-]
-
-[[corridors]]
 id = "gisela"
 name = "Giselabahn Salzburg – Zell am See – Wörgl"
 oebb = "200/201"
@@ -1259,6 +1294,7 @@ lines = [
 [[corridors]]
 id = "zillertalbahn"
 name = "Zillertalbahn Jenbach – Mayrhofen"
+oebb = "310"
 from = "Jenbach"
 to = "Mayrhofen"
 km = 31.6
@@ -1275,6 +1311,7 @@ lines = [
 [[corridors]]
 id = "mariazellerbahn"
 name = "Mariazellerbahn St. Pölten – Mariazell"
+oebb = "115"
 from = "St. Pölten Hbf"
 to = "Mariazell"
 km = 83.7
@@ -1291,6 +1328,7 @@ lines = [
 [[corridors]]
 id = "wachaubahn"
 name = "Wachaubahn Krems – Emmersdorf"
+oebb = "811"
 from = "Krems"
 to = "Weitenegg"
 km = 38.2
@@ -1304,6 +1342,7 @@ cats = {}
 [[corridors]]
 id = "waldviertelbahn"
 name = "Waldviertelbahn Alt-Nagelberg – Heidenreichstein"
+oebb = "802"
 from = "Alt-Nagelberg"
 to = "Heidenreichstein"
 km = 13
@@ -1371,6 +1410,7 @@ lines = [
 [[corridors]]
 id = "weiz"
 name = "Gleisdorf – Weiz"
+oebb = "531"
 from = "Gleisdorf"
 to = "Weiz Nord"
 km = 15.9
@@ -1387,6 +1427,7 @@ lines = [
 [[corridors]]
 id = "uebelbach"
 name = "Peggau-Deutschfeistritz – Übelbach"
+oebb = "540"
 from = "Peggau-Deutschfeistritz"
 to = "Übelbach"
 km = 10.1
@@ -1403,6 +1444,7 @@ lines = [
 [[corridors]]
 id = "gleichenberg"
 name = "Feldbach – Bad Gleichenberg"
+oebb = "532"
 from = "Feldbach"
 to = "Bad Gleichenberg"
 km = 21.1
@@ -1419,6 +1461,7 @@ lines = [
 [[corridors]]
 id = "murtalbahn"
 name = "Murtalbahn Unzmarkt – Murau – Tamsweg"
+oebb = "630"
 from = "Unzmarkt"
 to = "Tamsweg"
 km = 64.2
@@ -1435,6 +1478,7 @@ lines = [
 [[corridors]]
 id = "slb-lamprechtshausen"
 name = "Salzburger Lokalbahn Salzburg – Lamprechtshausen"
+oebb = "210"
 from = "Salzburg Hbf"
 to = "Lamprechtshausen"
 km = 25.4
@@ -1451,6 +1495,7 @@ lines = [
 [[corridors]]
 id = "slb-ostermiething"
 name = "Salzburger Lokalbahn Salzburg – Bürmoos – Ostermiething"
+oebb = "210"
 from = "Salzburg Hbf"
 to = "Ostermiething S-Bahn"
 km = 34.5
@@ -1468,6 +1513,7 @@ lines = [
 [[corridors]]
 id = "pinzgauer"
 name = "Pinzgauer Lokalbahn Zell am See – Mittersill"
+oebb = "230"
 from = "Zell am See"
 to = "Mittersill"
 km = 28.1
@@ -1485,6 +1531,7 @@ lines = [
 [[corridors]]
 id = "lilo"
 name = "Linzer Lokalbahn Linz – Eferding – Peuerbach"
+oebb = "143"
 from = "Linz Hbf"
 to = "Peuerbach"
 km = 49.1
@@ -1504,6 +1551,7 @@ lines = [
 [[corridors]]
 id = "lilo-neumarkt"
 name = "Linzer Lokalbahn Neumarkt-Kallham – Niederspaching"
+oebb = "143"
 from = "Neumarkt-Kallham"
 to = "Niederspaching Lokalbahn"
 km = 9.2
@@ -1520,6 +1568,7 @@ lines = [
 [[corridors]]
 id = "traunseetram"
 name = "Vorchdorfer Bahn und Traunseetram Lambach – Vorchdorf – Gmunden"
+oebb = "160/161"
 from = "Lambach OÖ"
 to = "Gmunden"
 km = 32.2
@@ -1537,6 +1586,7 @@ lines = [
 [[corridors]]
 id = "atterseebahn"
 name = "Atterseebahn Vöcklamarkt – Attersee"
+oebb = "180"
 from = "Vöcklamarkt"
 to = "Attersee"
 km = 13.4
