@@ -75,6 +75,19 @@ export function averageSpeed(track: VzgTrack, a: number, b: number, vmax: number
   return hours > 0 ? (hi - lo) / hours : undefined;
 }
 
+/** a line's positioned points (all tracks) and their latitude range, per line (asked per sheet) */
+const linePts = new WeakMap<VzgLine, { pts: Coord[]; s: number; n: number }>();
+function linePoints(l: VzgLine) {
+  let x = linePts.get(l);
+  if (!x) {
+    const pts = l.tracks.flatMap((t) => t.points.flatMap((p) => (p.pos ? [p.pos] : [])));
+    let [s, n] = [Infinity, -Infinity];
+    for (const p of pts) [s, n] = [Math.min(s, p[0]), Math.max(n, p[0])];
+    linePts.set(l, (x = { pts, s, n }));
+  }
+  return x;
+}
+
 /**
  * VzG lines running through a set of stations (by position, within `maxKm` of a station, halt or
  * stop point of the line), with the number of stations on each; most stations first. Lines with
@@ -83,9 +96,13 @@ export function averageSpeed(track: VzgTrack, a: number, b: number, vmax: number
 export function linesThrough(lines: VzgLine[], stations: Coord[], maxKm = 0.25) {
   const count = new Map<VzgLine, number>();
   for (const l of lines) {
-    const pts = l.tracks.flatMap((t) => t.points.flatMap((p) => (p.pos ? [p.pos] : [])));
-    const n = stations.filter((s) =>
-      pts.some((p) => Math.abs(p[0] - s[0]) < 0.01 && distKm(p, s) <= maxKm),
+    const { pts, s: south, n: north } = linePoints(l);
+    const n = stations.filter(
+      (s) =>
+        // no point within 0.01° of latitude: none counts (skipped without the scan)
+        s[0] - north < 0.01 &&
+        south - s[0] < 0.01 &&
+        pts.some((p) => Math.abs(p[0] - s[0]) < 0.01 && distKm(p, s) <= maxKm),
     ).length;
     if (n >= 3) count.set(l, n);
   }
