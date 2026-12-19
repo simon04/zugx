@@ -1366,13 +1366,33 @@ export type SpeedLookup = (
   lengthKm: number,
 ) => number | undefined;
 
+/** a shape's bounding box [s, n, w, e], kept across the sheets */
+const boxes = new WeakMap<Shape, [number, number, number, number]>();
+function shapeBox(shape: Shape) {
+  let b = boxes.get(shape);
+  if (!b) {
+    let [s, n, w, e] = [90, -90, 180, -180];
+    for (let i = 0; i < shape.lat.length; i++) {
+      s = Math.min(s, shape.lat[i]!);
+      n = Math.max(n, shape.lat[i]!);
+      w = Math.min(w, shape.lon[i]!);
+      e = Math.max(e, shape.lon[i]!);
+    }
+    boxes.set(shape, (b = [s, n, w, e]));
+  }
+  return b;
+}
+
 export function passingPoints(
   feed: Feed,
   stations: CorridorStation[],
   shapes: Map<string, Shape>,
   maxKm = 0.3,
   speed?: SpeedLookup,
-): (trip: Trip) => Trip {
+): ((trip: Trip) => Trip) & {
+  /** the trip's shape passes sheet stations (else the function returns the trip unchanged) */
+  passes(trip: Trip): boolean;
+} {
   const coords = stations.flatMap((s) => {
     const st = feed.stations.get(s.id);
     return st ? [{ id: s.id, lat: st.lat, lon: st.lon }] : [];
@@ -1387,42 +1407,49 @@ export function passingPoints(
     }),
     { s: 90, n: -90, w: 180, e: -180 },
   );
-  // per shape: sheet stations on its route, with their position along the shape
+  // per shape: sheet stations on its route, with their position along the shape (in that order)
   const perShape = new Map<string, { id: string; alongM: number }[]>();
   const onShape = (id: string, shape: Shape) => {
     let r = perShape.get(id);
     if (r) return r;
     r = [];
     // shape's bounding box overlaps the sheet's (also long segments without a vertex inside)
-    let [s, n, w, e] = [90, -90, 180, -180];
-    for (let i = 0; i < shape.lat.length; i++) {
-      s = Math.min(s, shape.lat[i]!);
-      n = Math.max(n, shape.lat[i]!);
-      w = Math.min(w, shape.lon[i]!);
-      e = Math.max(e, shape.lon[i]!);
-    }
+    const [s, n, w, e] = shapeBox(shape);
     if (s <= box.n && n >= box.s && w <= box.e && e >= box.w)
       for (const c of coords) {
         const p = projectionOf(shape, c.id, c.lat, c.lon);
         if (p.km <= maxKm && Number.isFinite(p.alongM)) r.push({ id: c.id, alongM: p.alongM });
       }
+    r.sort((x, y) => x.alongM - y.alongM);
     perShape.set(id, r);
     return r;
   };
-  return (trip) => {
+  const passedOf = (trip: Trip) => {
     const shape = trip.shape ? shapes.get(trip.shape) : undefined;
-    if (!shape) return trip;
-    const passed = onShape(trip.shape!, shape);
+    return shape ? onShape(trip.shape!, shape) : [];
+  };
+  const add = (trip: Trip) => {
+    const passed = passedOf(trip);
     if (!passed.length) return trip;
-    const stopped = new Set(trip.stops.map((s) => s.st));
+    let stopped: Set<string> | undefined;
     const extra: StopTime[] = [];
     for (let i = 0; i + 1 < trip.stops.length; i++) {
       const a = trip.stops[i]!;
       const b = trip.stops[i + 1]!;
       if (!(b.dist > a.dist) || !Number.isFinite(a.dep) || !Number.isFinite(b.arr)) continue;
-      const ps = passed
-        .filter((p) => !stopped.has(p.id) && p.alongM > a.dist && p.alongM < b.dist)
-        .sort((x, y) => x.alongM - y.alongM);
+      // the passed stations strictly between the two stops, along the shape: a range of `passed`
+      let lo = 0;
+      let hi = passed.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (passed[mid]!.alongM > a.dist) hi = mid;
+        else lo = mid + 1;
+      }
+      const ps: { id: string; alongM: number }[] = [];
+      for (let k = lo; k < passed.length && passed[k]!.alongM < b.dist; k++) {
+        stopped ??= new Set(trip.stops.map((s) => s.st));
+        if (!stopped.has(passed[k]!.id)) ps.push(passed[k]!);
+      }
       if (!ps.length) continue;
       // stretches A → P1 → … → B: time per stretch ∝ length / speed
       const pts = [{ id: a.st, alongM: a.dist }, ...ps, { id: b.st, alongM: b.dist }];
@@ -1448,6 +1475,7 @@ export function passingPoints(
     const stops = [...trip.stops, ...extra].sort((x, y) => x.dist - y.dist);
     return { ...trip, stops };
   };
+  return Object.assign(add, { passes: (trip: Trip) => passedOf(trip).length > 0 });
 }
 
 export function corridorRuns(
@@ -1583,6 +1611,10 @@ export function buildCorridor(
   for (const trip of src.trips) {
     const tripDays = year ? year.days.get(trip.service) : new Set([0]);
     if (!tripDays?.size) continue;
+    // a run needs two corridor points: stops, or stations the train passes
+    let atStations = 0;
+    for (const s of trip.stops) if (idx.has(s.st) && ++atStations >= 2) break;
+    if (atStations < 2 && !withPassing?.passes(trip)) continue;
     const first = trip.stops[0]!.st;
     const origin = src.stations.get(first)?.name ?? first;
     const tp = withPassing ? withPassing(trip) : trip;
