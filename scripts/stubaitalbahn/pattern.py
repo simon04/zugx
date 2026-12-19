@@ -14,7 +14,7 @@ from run import *
 from plan import times, CITY_OUT, CITY_BACK, HBF_MIN, FUL_MIN, BUF, names
 
 KREITH_MIN = 3  # min turnaround in Kreith (change of driving cab)
-STEP = 0.5
+STEP = float(os.environ.get("STB_STEP", "0.5"))  # min, search grid for downhill departures
 SLACK = 2  # min deviation from the regular interval for downhill trips at Stubaitalbf
 
 args = sys.argv[1:]

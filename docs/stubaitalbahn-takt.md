@@ -20,6 +20,9 @@ nur, wo eine Quelle genannt ist; alles andere ist Rechnung unter den genannten A
 - **Variante A** verdoppelt das Angebot südlich von Kreith ohne zusätzlichen Kurs.
 - **Maßnahmen** verkürzen die Fahrzeit; ein Kurs weniger ergibt sich daraus nur in einzelnen Fällen
   (siehe [Kursbedarf je Taktzeit](#kursbedarf-je-taktzeit-und-maßnahme)).
+- **Freie Taktzeiten:** Mit 5 Kursen sind auch 21 Minuten bis Kreith möglich, mit 6 Kursen
+  26 Minuten bis Fulpmes; solche Taktzeiten geben aber nicht jede Stunde dieselben Abfahrtsminuten
+  (siehe [Freie Taktzeiten](#freie-taktzeiten-und-endstellen)).
 - **Bus:** Nach Fulpmes fährt der Bus viermal je Stunde in etwa der halben Fahrzeit; zwischen
   Natters und Kreith halten diese Buslinien nicht (siehe [Bus](#bus-innsbruck--stubaital)).
 
@@ -361,6 +364,53 @@ Fulpmes 5 Kurse wie Variante A.
 - **Anschlüsse:** Am Hbf wiederholen sich die Übergangszeiten wie in Variante B erst nach einer
   Stunde, in Fulpmes erst nach zwei Stunden (40-Minuten-Takt).
 
+## Freie Taktzeiten und Endstellen
+
+Statt fester Taktzeiten: Für jede Taktzeit von 15 bis 60 Minuten (ganze Minuten) und jede Endstelle
+mit Ausweiche rechnet `scan.py` mit der Kreuzungsbedingung den Kursbedarf und die **Pufferzeit**:
+Kurse × Taktzeit minus Fahrzeit, Mindestwendezeiten und Kreuzungsaufenthalte. Sie steht je Umlauf
+zusätzlich zur Verfügung, um Verspätungen abzubauen (Mindestwendezeit Hbf 5, Fulpmes 4, andere
+Endstellen 3 Minuten, Annahme). Gezeigt ist die kürzeste Taktzeit je Kurszahl mit mindestens
+2 Minuten Puffer, in Klammern der Puffer:
+
+| Kurse | Mutters        | Kreith        | Telfer Wiesen | Luimes        | Telfes        | Fulpmes       |
+| ----- | -------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| 3     | 25 min (3,9)   | 33 min (2,5)  | 38 min (6,0)  | 41 min (4,5)  | 44 min (2,2)  | 46 min (2,1)  |
+| 4     | 19 min (4,9)   | 26 min (4,1)  | 30 min (11,5) | 32 min (8,9)  | 33 min (2,7)  | 36 min (3,7)  |
+| **5** | 17 min (4,3)   | 21 min (5,3)  | 24 min (3,3)  | 26 min (5,8)  | 29 min (13,2) | 29 min (2,2)  |
+| 6     | 15 min (11,3)¹ | 19 min (11,3) | 20 min (3,8)  | 21 min (2,7)  | 23 min (6,2)  | 26 min (11,1) |
+| 7     | 15 min¹        | 17 min (2,0)  | 19 min (7,8)  | 20 min (12,8) | 20 min (6,7)  | 21 min (2,7)  |
+
+Geschwindigkeiten heute. ¹ untere Grenze der Rechnung (15 Minuten).
+
+Mit 30/20 km/h in den Bahnhöfen:
+
+| Kurse | Mutters        | Kreith       | Telfer Wiesen | Luimes        | Telfes        | Fulpmes       |
+| ----- | -------------- | ------------ | ------------- | ------------- | ------------- | ------------- |
+| 3     | 24 min (3,0)   | 32 min (3,0) | 36 min (4,1)  | 39 min (3,3)  | 43 min (9,7)  | 45 min (3,3)  |
+| 4     | 18 min (3,0)   | 25 min (3,3) | 28 min (7,8)  | 30 min (5,9)  | 32 min (2,5)  | 35 min (3,7)  |
+| **5** | 17 min (6,0)   | 20 min (3,6) | 23 min (2,1)  | 25 min (4,7)  | 27 min (9,6)  | 28 min (8,8)  |
+| 6     | 15 min (13,0)¹ | 18 min (9,2) | 19 min (8,7)  | 21 min (4,1)  | 22 min (5,0)  | 25 min (10,1) |
+| 7     | 15 min¹        | 17 min (3,8) | 18 min (5,6)  | 19 min (17,1) | 19 min (11,6) | 21 min (4,2)  |
+
+- **Die Taktzeit ist nicht stetig:** Eine längere Taktzeit braucht nicht immer weniger Kurse, weil
+  sich mit ihr die Kreuzungsstellen verschieben. Beispiel Fulpmes, Geschwindigkeiten heute: 25
+  Minuten mit 6 Kursen lassen nur 1,1 Minuten Puffer, 26 Minuten 11,1 Minuten; 30 Minuten mit 5
+  Kursen 12,1 Minuten (Variante A), 29 Minuten nur 2,2.
+- **Mit den heutigen 5 Kursen** ist bei Wende in Kreith ein 21-Minuten-Takt möglich, bei Wende in
+  Fulpmes ein 29- bzw. 30-Minuten-Takt. Mit 4 Kursen fährt ein 30-Minuten-Takt nur bis Kreith mit
+  23 Minuten Puffer; den fünften Kurs braucht heute also die Stundenverbindung nach Fulpmes.
+- **Mit 6 Kursen** sind 26 Minuten bis Fulpmes möglich (mit 30/20 km/h in den Bahnhöfen 25 Minuten
+  mit 10 Minuten Puffer), mit 7 Kursen 21 Minuten.
+- **Gemischt** (periodische Simulation wie in Variante D): 25 Minuten bis Kreith, jede zweite Fahrt
+  bis Fulpmes (50 Minuten), braucht 5 Kurse mit nur rund 3 Minuten Puffer je 50 Minuten und
+  15 Minuten Kreuzungsaufenthalt. Das sind 2,4 Fahrten je Stunde bis Kreith und 1,2 bis Fulpmes
+  statt heute 2 und 1. Mit 44–48 und 52–54 Minuten Periode braucht dasselbe Muster 6 Kurse.
+- **Taktzeit und Anschlüsse:** Nur Taktzeiten, die in 60 Minuten aufgehen (15, 20, 30, 60), geben
+  jede Stunde dieselben Abfahrtsminuten und dieselben Übergänge am Hbf zu den S-Bahn- und
+  REX-Linien im 30-Minuten-Takt. Bei 24 Minuten wiederholt sich der Fahrplan alle 2 Stunden, bei 25
+  alle 5 und bei 21 alle 7 Stunden.
+
 ## Kursbedarf je Taktzeit und Maßnahme
 
 Gleicher Takt bis Fulpmes (Varianten A–C und 60-Minuten-Takt zum Vergleich). Kursbedarf bei
@@ -417,6 +467,11 @@ gegenüber.
 Innsbruck und Kreith, wo die Buslinien nach Fulpmes nicht halten; Fulpmes erreicht der Bus in etwa
 der halben Fahrzeit. Sie braucht 7 Kurse, mit 40/30 km/h in den Bahnhöfen 6, also 1–2 mehr als
 heute.
+
+**Freie Taktzeiten** zeigen, wo die Ausweichen günstig liegen: Mit den heutigen 5 Kursen sind
+21 Minuten bis Kreith oder 29–30 Minuten bis Fulpmes möglich, mit 6 Kursen 25–26 Minuten bis
+Fulpmes. Taktzeiten, die nicht in 60 Minuten aufgehen, kosten dafür die gleichbleibenden
+Abfahrtsminuten und Übergänge am Hbf.
 
 **Varianten B und C** (20- und 15-Minuten-Takt bis Fulpmes) bleiben auch mit V_zul-Erhöhung
 aufwendig (7 bzw. 10 Kurse). Eine Ausweiche Brandeck senkt den Kursbedarf nicht.

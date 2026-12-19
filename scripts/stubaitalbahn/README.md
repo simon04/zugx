@@ -19,3 +19,7 @@ raised for the whole line. Model assumptions are in the doc.
 Environment variables (all scripts): `STB_ALL_STOPS=1` stops at every halt instead of passing the
 Bahnhaltestellen at 25 km/h; `STB_BF_V=30,20` sets the speed in stations and over their switches
 (default `20,15`); `STB_EXTRA_BF="Mu Raitis"` turns halts into stations with a passing loop; `STB_CAP=40` (`pattern.py` only) raises the open line to curve speed, capped at 40 km/h.
+
+`scan.py [min max]` scans every interval and every terminus with a passing loop (trams and buffer
+time per round trip, today, 30/20 and 40/30 km/h in stations, 40 km/h on the open line);
+`STB_MINBUF=2` only counts results with at least 2 min buffer, `-v` lists all.
