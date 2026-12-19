@@ -4,11 +4,11 @@
  * Austria: BEV ALS-DGM 1 m, geoland DEM 10 m, state DGMs, all CC BY 4.0), zoom 12 (~13 m per
  * pixel), read from planet.pmtiles with HTTP range requests: only the tiles under the tracks,
  * throttled (≤ 2 in flight, ≤ 4 requests/s, backoff on 429/5xx), cached in .cache/mapterhorn/.
- * Decodes the tiles with `dwebp` (libwebp tools).
+ * Decodes the tiles natively (crates/zugx/src/bin/terrain-tiles.rs, started once via cargo).
  *
  *   vpx packages/vzg/scripts/elevation.ts [line id …]   (COUNTRY=… for another country)
  */
-import { execFileSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { dataDir } from "@zugx/gtfs/country";
@@ -74,6 +74,44 @@ const version = urls.version;
 const cacheDir = join(CACHE_DIR, "mapterhorn", `v${version}`, String(Z));
 const pm = new PmTiles(range);
 
+// ---- the tile decoder: a path per line in, per tile a u32 count and the heights (f32) out
+const decoder = spawn("cargo", ["run", "--release", "-q", "--bin", "terrain-tiles"], {
+  stdio: ["pipe", "pipe", "inherit"],
+});
+const received: Buffer[] = [];
+let have = 0;
+let wake: (() => void) | undefined;
+let exited = false;
+decoder.stdout.on("data", (b: Buffer) => {
+  received.push(b);
+  have += b.length;
+  wake?.();
+});
+decoder.on("exit", () => {
+  exited = true;
+  wake?.();
+});
+/** the next n bytes from the decoder */
+async function take(n: number): Promise<Buffer> {
+  while (have < n) {
+    if (exited) throw new Error("terrain-tiles exited");
+    await new Promise<void>((r) => (wake = r));
+  }
+  const all = received.length === 1 ? received[0]! : Buffer.concat(received);
+  received.length = 0;
+  if (all.length > n) received.push(all.subarray(n));
+  have -= n;
+  return all.subarray(0, n);
+}
+async function decode(file: string): Promise<Float32Array | null> {
+  decoder.stdin.write(`${file}\n`);
+  const n = (await take(4)).readUInt32LE(0);
+  if (!n) throw new Error(`${file}: not a readable WebP tile`);
+  const b = await take(n * 4);
+  // a copy: aligned for the Float32Array (little endian, as the decoder writes it)
+  return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + n * 4));
+}
+
 // ---- tiles: fetched once (disk cache), decoded heights kept for the most recent 300
 const decoded = new Map<string, Float32Array | null>();
 let fetched = 0;
@@ -100,17 +138,8 @@ async function loadTile(x: number, y: number): Promise<void> {
   }
   let h: Float32Array | null = null;
   if (existsSync(file)) {
-    const pam = execFileSync("dwebp", [file, "-pam", "-o", "-"], {
-      maxBuffer: 4 << 20,
-      stdio: ["ignore", "pipe", "ignore"],
-    });
-    const at = pam.indexOf("ENDHDR\n") + 7;
-    h = new Float32Array(SIZE * SIZE);
-    for (let i = 0; i < SIZE * SIZE; i++) {
-      const o = at + i * 4;
-      // Terrarium: (R·256 + G + B/256) − 32768 m
-      h[i] = pam[o]! * 256 + pam[o + 1]! + pam[o + 2]! / 256 - 32768;
-    }
+    h = await decode(file);
+    if (h!.length !== SIZE * SIZE) throw new Error(`${file}: ${h!.length} pixels`);
   }
   decoded.set(key, h);
   if (decoded.size > 300) decoded.delete(decoded.keys().next().value!);
@@ -213,3 +242,5 @@ if (abs.length)
   console.log(
     `track profile vs. OSM station ele (${abs.length} stations): median |Δ| ${abs[abs.length >> 1]!.toFixed(1)} m, 90 % ≤ ${abs[Math.floor(abs.length * 0.9)]!.toFixed(1)} m`,
   );
+// the decoder ends with its input
+decoder.stdin.end();

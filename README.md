@@ -51,7 +51,7 @@ vp run trains:punctuality   # ÖBB-Infrastruktur zip in .cache/ → punctuality 
 vp run netz:build           # rebuild Netzgrafik (Austria + per Bundesland) + corridors (+ VzG lines, passing times)
 vp run vzg:extract          # OSM PBF in .cache/ (Geofabrik Austria) → .cache/osm-rail.json (Rust)
 vp run vzg:build            # → packages/vzg/data/*.toml (Rust)
-vp run vzg:elevation        # Mapterhorn terrain tiles → data/elevation/*.toml (after vzg:build; needs dwebp)
+vp run vzg:elevation        # Mapterhorn terrain tiles → data/elevation/*.toml (after vzg:build; needs cargo)
 vp run vzg:boundaries       # borders of Austria and the federal states → data/boundaries.toml
 vp run vzg:platforms        # platform edges with track numbers → data/platforms.toml (radar)
 vp run route:wasm           # rebuild both .wasm after changing crates/route* (rustup target add wasm32-unknown-unknown)
