@@ -118,10 +118,23 @@ function departureFiles(): Plugin {
   };
 }
 
+/** a vue-router path ("/station/:id", "/vzg/:line?") as a RegExp source; undefined: other syntax */
+function routeRegExp(path: string): string | undefined {
+  let re = "";
+  for (const seg of path.split("/").slice(1)) {
+    if (/^[\w-]+$/.test(seg)) re += `/${seg.replace(/-/g, "\\-")}`;
+    else if (/^:\w+$/.test(seg)) re += "/[^/]+";
+    else if (/^:\w+\?$/.test(seg)) re += "(?:/[^/]+)?";
+    else if (seg !== "") return undefined;
+  }
+  return `^${re}/?$`;
+}
+
 /**
- * Preloads the app's chunks from index.html: main.ts imports the app dynamically (after the
+ * Preloads from index.html: the app's chunks, which main.ts imports dynamically (after the
  * Temporal check), so without these the browser would find them only once main.ts has run, a
- * round trip later
+ * round trip later; and per route (src/router.ts) the page's own chunks, as a JSON data block
+ * (#zugx-routes) that main.ts preloads for the current path, before the router has started
  */
 function preloadApp(): Plugin {
   return {
@@ -132,20 +145,39 @@ function preloadApp(): Plugin {
       handler(html, ctx) {
         const bundle = ctx.bundle;
         if (!bundle) return;
-        const app = Object.values(bundle).find(
-          (c) => c.type === "chunk" && c.facadeModuleId?.endsWith("/src/app.ts"),
-        );
-        if (app?.type !== "chunk") throw new Error("preload-app: no chunk of src/app.ts");
-        const js = new Set<string>();
-        const css = new Set<string>();
-        const visit = (file: string) => {
+        const chunks = Object.values(bundle).filter((c) => c.type === "chunk");
+        /** a chunk with its static imports, recursively; their stylesheets */
+        const closure = (file: string, js = new Set<string>(), css = new Set<string>()) => {
           const c = bundle[file];
-          if (c?.type !== "chunk" || js.has(file)) return;
-          js.add(file);
-          for (const f of c.viteMetadata?.importedCss ?? []) css.add(f);
-          c.imports.forEach(visit);
+          if (c?.type === "chunk" && !js.has(file)) {
+            js.add(file);
+            for (const f of c.viteMetadata?.importedCss ?? []) css.add(f);
+            for (const f of c.imports) closure(f, js, css);
+          }
+          return { js, css };
         };
-        visit(app.fileName);
+        const app = chunks.find((c) => c.facadeModuleId?.endsWith("/src/app.ts"));
+        if (!app) throw new Error("preload-app: no chunk of src/app.ts");
+        const { js, css } = closure(app.fileName);
+        const routes: [string, string[]][] = [];
+        const router = readFileSync(new URL("src/router.ts", import.meta.url), "utf8");
+        for (const [, path, page] of router.matchAll(
+          /path: "([^"]+)",\s*component: \(\) => import\("\.\/pages\/(\w+)\.vue"\)/g,
+        )) {
+          const re = routeRegExp(path!);
+          const chunk = chunks.find((c) => c.facadeModuleId?.endsWith(`/src/pages/${page}.vue`));
+          if (!chunk) throw new Error(`preload-app: no chunk of pages/${page}.vue`);
+          if (!re) continue;
+          const own = closure(chunk.fileName);
+          routes.push([
+            re,
+            [
+              ...[...own.js].filter((f) => !js.has(f)),
+              ...[...own.css].filter((f) => !css.has(f)),
+            ].map((f) => `/${f}`),
+          ]);
+        }
+        if (routes.length < 20) throw new Error(`preload-app: only ${routes.length} routes found`);
         return [
           ...[...css].map((f) => ({
             tag: "link",
@@ -159,6 +191,12 @@ function preloadApp(): Plugin {
               attrs: { rel: "modulepreload", crossorigin: true, href: `/${f}` },
               injectTo: "head" as const,
             })),
+          {
+            tag: "script",
+            attrs: { type: "application/json", id: "zugx-routes" },
+            children: JSON.stringify(routes).replace(/</g, "\\u003c"),
+            injectTo: "head" as const,
+          },
         ];
       },
     },

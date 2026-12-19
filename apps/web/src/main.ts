@@ -15,5 +15,24 @@ addEventListener("vite:preloadError", () => {
     reloadOnce();
   }, 1000);
 });
+// the current page's chunks (index.html #zugx-routes, vite.config.ts): fetched now, not once the
+// app has loaded and the router has started (preloaded only: they run later, from the router)
+try {
+  const routes = JSON.parse(document.getElementById("zugx-routes")?.textContent || "[]") as [
+    string,
+    string[],
+  ][];
+  const files = routes.find(([re]) => new RegExp(re).test(location.pathname))?.[1] ?? [];
+  for (const href of files) {
+    const link = document.createElement("link");
+    if (href.endsWith(".css")) Object.assign(link, { rel: "preload", as: "style" });
+    else link.rel = "modulepreload";
+    link.crossOrigin = "";
+    link.href = href;
+    document.head.append(link);
+  }
+} catch {
+  // only a head start: the router loads them anyway
+}
 if (!("Temporal" in globalThis)) await import("temporal-polyfill/global");
 await import("./app.ts");
