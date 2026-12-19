@@ -11,6 +11,7 @@ mod grow;
 mod minutes;
 mod model;
 mod opt;
+mod scenario;
 mod svg;
 mod taktmap;
 mod travel;
@@ -60,6 +61,7 @@ fn main() {
         Some("minutes") => minutes_cmd(&args),
         Some("travel") => travel_cmd(&args),
         Some("knots") => knots_cmd(&args),
+        Some("scenarios") => scenarios_cmd(&args),
         Some("bench") => {
             let net = model::load(&args[1]);
             let prob = Problem::new(&net, params(&args));
@@ -741,4 +743,65 @@ fn knots_cmd(args: &[String]) {
         ),
     )
     .unwrap();
+}
+
+fn scenarios_cmd(args: &[String]) {
+    let net = model::load(&args[1]);
+    let p = params(args);
+    let out = PathBuf::from(arg(args, "--out").unwrap_or_else(|| "/tmp/weiss".into()));
+    std::fs::create_dir_all(&out).unwrap();
+    let rounds: usize = arg(args, "--rounds").map(|v| v.parse().unwrap()).unwrap_or(6);
+    let prices = [0.0, 0.1, 0.2, 0.5, 1.0, 2.0, 4.0];
+    let (today, pts) = scenario::pareto(&net, &p, &prices, rounds);
+    let mut md = String::from(
+        "| Preis je Fahrzeug | Symmetrie | mittlere Reisezeit | Fahrzeuge | Konfliktminuten |\n| --- | --- | --- | --- | --- |\n",
+    );
+    md.push_str(&format!(
+        "| heute | – | {:.2}′ | {:.0} | {:.0} |\n",
+        today.mean, today.vehicles, today.conflicts
+    ));
+    for q in &pts {
+        md.push_str(&format!(
+            "| {}′ | {} | {:.2}′ | {:.0} | {:.0} |\n",
+            q.w_vehicle,
+            if q.sym { "ja" } else { "nein" },
+            q.mean,
+            q.vehicles,
+            q.conflicts
+        ));
+    }
+    std::fs::write(out.join("fahrzeuge-reisezeit.md"), &md).unwrap();
+    println!("{md}");
+    std::fs::write(
+        out.join("fahrzeuge-reisezeit.svg"),
+        scenario::pareto_svg(
+            &today,
+            &pts,
+            "Was kostet ein Fahrzeug an Reisezeit? Reisezeitsuche mit verschiedenen Fahrzeugpreisen",
+            "Gleiche Linien, Fahr- und Haltezeiten wie heute; nur die Lage der Linien ist frei. Preis = Minuten mittlerer Reisezeit, die ein Fahrzeug wert ist.",
+        ),
+    )
+    .unwrap();
+    // knots for the system-time experiment: the 12 busiest nodes inside Austria
+    let mut nodes: Vec<usize> = (0..net.nodes.len()).filter(|&n| !net.nodes[n].border).collect();
+    let today_o = Problem::new(&net, p.clone()).today();
+    nodes.sort_by_key(|&n| std::cmp::Reverse(figures::events(&net, &today_o, n).len()));
+    nodes.truncate(12);
+    let vs = scenario::system_variants(&net, &p, rounds, &nodes);
+    let mut md = String::from(
+        "| Fahrzeiten | Minuten mehr | Minuten weniger | mittlere Reisezeit | Fahrzeuge | Knotenanteil (12 größte) |\n| --- | --- | --- | --- | --- | --- |\n",
+    );
+    for v in &vs {
+        md.push_str(&format!(
+            "| {} | {} | {} | {:.2}′ | {:.0} | {:.0} % |\n",
+            v.label,
+            v.added,
+            v.removed,
+            v.mean,
+            v.vehicles,
+            100.0 * v.knot
+        ));
+    }
+    std::fs::write(out.join("systemzeiten.md"), &md).unwrap();
+    println!("{md}");
 }
