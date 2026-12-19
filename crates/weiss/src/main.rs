@@ -67,6 +67,7 @@ fn main() {
         Some("knots") => knots_cmd(&args),
         Some("scenarios") => scenarios_cmd(&args),
         Some("durch") => durch_cmd(&args),
+        Some("angebot") => angebot_cmd(&args),
         Some("bench") => {
             let net = model::load(&args[1]);
             let prob = Problem::new(&net, params(&args));
@@ -883,4 +884,88 @@ fn durch_cmd(args: &[String]) {
         ),
     )
     .unwrap();
+}
+
+/// Mindestangebot: what raising every two-way Takt line to a target Takt costs, by the cycle
+/// formula (vehicles = ⌈(run there + run back + 2 · minimum turnaround) / Takt⌉), with 18
+/// operating hours a day for train-km
+fn angebot_cmd(args: &[String]) {
+    let net = model::load(&args[1]);
+    let p = params(args);
+    let km: std::collections::HashMap<(usize, usize), f64> = net
+        .edges
+        .iter()
+        .filter_map(|e| e.km.map(|k| ((e.a.min(e.b), e.a.max(e.b)), k)))
+        .collect();
+    let line_km = |d: &model::Direction| -> Option<f64> {
+        d.stops
+            .windows(2)
+            .map(|w| {
+                km.get(&(w[0].node.min(w[1].node), w[0].node.max(w[1].node)))
+                    .copied()
+            })
+            .sum()
+    };
+    let mut md = String::new();
+    for (title, target, filter) in [
+        (
+            "Stundentakt überall: jede Taktlinie mit 120′ oder mehr auf 60′",
+            60,
+            &(|_: &str, t: i32| t > 60) as &dyn Fn(&str, i32) -> bool,
+        ),
+        (
+            "Halbstundentakt auf allen S-Bahnen: jede S-Linie mit 60′ oder mehr auf 30′",
+            30,
+            &(|c: &str, t: i32| c == "S" && t > 30),
+        ),
+        (
+            "Halbstundentakt auf allen REX/CJX-Linien",
+            30,
+            &(|c: &str, t: i32| model::category_group(c) == 1 && t > 30),
+        ),
+    ] {
+        let mut rows = Vec::new();
+        let (mut veh0, mut veh1, mut zkm, mut nokm) = (0, 0, 0.0, 0);
+        for l in &net.lines {
+            if l.dirs.len() != 2 {
+                continue;
+            }
+            let (f, b) = (&net.dirs[l.dirs[0]], &net.dirs[l.dirs[1]]);
+            if f.period != b.period || !filter(&l.category, f.period) {
+                continue;
+            }
+            let m = p.turn[model::category_group(&l.category)];
+            let cycle = f.run_time() + b.run_time() + 2 * m;
+            let v0 = (cycle + f.period - 1) / f.period;
+            let v1 = (cycle + target - 1) / target;
+            let extra_trips = 2.0 * 18.0 * (60.0 / target as f64 - 60.0 / f.period as f64);
+            let k = line_km(f);
+            if let Some(k) = k {
+                zkm += extra_trips * k;
+            } else {
+                nokm += 1;
+            }
+            veh0 += v0;
+            veh1 += v1;
+            rows.push(format!(
+                "| {} {} | {}′ | {}′ | {} | {} | {} |",
+                l.category,
+                l.name,
+                f.period,
+                cycle,
+                v0,
+                v1,
+                k.map(|k| format!("{:.0}", extra_trips * k)).unwrap_or("–".into())
+            ));
+        }
+        md.push_str(&format!(
+            "### {title}\n\n{} Linien: {veh0} → {veh1} Fahrzeuge im Grundtakt (+{}), ≈ {:.0} Zug-km mehr je Tag (18 Betriebsstunden{}).\n\n| Linie | Takt heute | Umlauf (Fahrzeit hin + zurück + 2 Wenden) | Fahrzeuge heute | Fahrzeuge danach | Zug-km/Tag mehr |\n| --- | --- | --- | --- | --- | --- |\n{}\n\n",
+            rows.len(),
+            veh1 - veh0,
+            zkm,
+            if nokm > 0 { format!(", {nokm} Linien ohne km") } else { String::new() },
+            rows.join("\n")
+        ));
+    }
+    println!("{md}");
 }
