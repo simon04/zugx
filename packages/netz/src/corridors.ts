@@ -1311,6 +1311,23 @@ export type CorridorRun = Omit<CorridorTrain, "days" | "origin">;
  */
 export type OnLine = (trip: Trip, i: number, j: number, skipped: number[]) => boolean;
 
+/** a station's distance from a shape between two positions, kept across the sheets */
+const distances = new WeakMap<Shape, Map<string, number>>();
+function distanceOf(
+  shape: Shape,
+  id: string,
+  st: { lat: number; lon: number },
+  fromM: number,
+  toM: number,
+) {
+  let m = distances.get(shape);
+  if (!m) distances.set(shape, (m = new Map()));
+  const key = `${id}|${fromM}|${toM}`;
+  let d = m.get(key);
+  if (d === undefined) m.set(key, (d = shapeDistanceKm(shape, st.lat, st.lon, fromM, toM)));
+  return d;
+}
+
 /**
  * {@link OnLine} from the GTFS shapes: the train's route between the two stops must pass within
  * `maxKm` of every skipped station. 3 km separates the cases in the ÖBB data: bypasses of the same
@@ -1335,7 +1352,7 @@ export function shapeOnLine(
     if (ok === undefined) {
       ok = skipped.every((k) => {
         const st = feed.stations.get(stations[k]!.id);
-        return !st || shapeDistanceKm(shape, st.lat, st.lon, a.dist, b.dist) <= maxKm;
+        return !st || distanceOf(shape, stations[k]!.id, st, a.dist, b.dist) <= maxKm;
       });
       cache.set(key, ok);
     }

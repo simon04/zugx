@@ -158,10 +158,17 @@ function loadSpeeds(
 ): SpeedLookup | undefined {
   if (!lines.length) return undefined;
   const lookup = speedLookup(lines);
+  // the same stretches come up for every trip on a shape and every sheet: memoised
+  const memo = new Map<string, number | undefined>();
   return (a, b, cat, len) => {
+    const vmax = VMAX[cat] ?? 160;
+    const key = `${a}|${b}|${vmax}|${len}`;
+    if (memo.has(key)) return memo.get(key);
     const sa = stations.get(a);
     const sb = stations.get(b);
-    return sa && sb ? lookup([sa.lat, sa.lon], [sb.lat, sb.lon], VMAX[cat] ?? 160, len) : undefined;
+    const v = sa && sb ? lookup([sa.lat, sa.lon], [sb.lat, sb.lon], vmax, len) : undefined;
+    memo.set(key, v);
+    return v;
   };
 }
 
