@@ -124,15 +124,35 @@ def evaluate(down_offsets):
         return math.inf, waits, r
     return total, waits, r
 
-grid = [x * STEP for x in range(int(P / STEP))]
-best = None
-for offs in itertools.product(grid, repeat=len(DOWNS)):
+def search_rust():
+    """the same search in Rust (crates/zugx/src/bin/stb-pattern.rs), parallel; None if not built"""
+    import json, subprocess
+    exe = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../target/release/stb-pattern")
+    if not os.path.exists(exe) or os.environ.get("STB_PY") == "1":
+        return None
+    tid = {"Fulpmes": 0, "Kreith": 1}
+    nblk = {t: sum(1 for (i, j, _, _) in blocks if j <= idx[TERM[t]]) for t in TERM}
+    prob = {"period": P, "blocks": [[u, d] for (_, _, u, d) in blocks],
+            "ups": [[off, nblk[t], tid[t]] for off, t in UPS], "downs": [[nblk[t], tid[t]] for t in DOWNS],
+            "turn_min": [FUL_MIN, KREITH_MIN], "buf": BUF, "step": STEP, "slack": SLACK,
+            "city_out": CITY_OUT, "city_back": CITY_BACK, "hbf_min": HBF_MIN, "horizon": 8}
+    out = json.loads(subprocess.run([exe], input=json.dumps(prob), capture_output=True, text=True, check=True).stdout)
+    if out is None:
+        sys.exit("keine Lösung")
+    offs = tuple(out["offsets"])
     total, waits, r = evaluate(offs)
-    if total == math.inf:
-        continue
-    key = (math.ceil(total / P - 1e-9), waits)
-    if best is None or key < best[0]:
-        best = (key, total, offs, r)
+    return ((math.ceil(total / P - 1e-9), waits), total, offs, r)
+
+best = search_rust()
+if best is None:
+    grid = [x * STEP for x in range(int(P / STEP))]
+    for offs in itertools.product(grid, repeat=len(DOWNS)):
+        total, waits, r = evaluate(offs)
+        if total == math.inf:
+            continue
+        key = (math.ceil(total / P - 1e-9), waits)
+        if best is None or key < best[0]:
+            best = (key, total, offs, r)
 (kurse, waits), total, offs, r = best
 print(f"Takt {P:g} min, Bergfahrten {UPS}, Talfahrten {DOWNS}")
 print(f"  {kurse} Kurse (Umlaufzeit gesamt {total:.1f} min je {P:g} min), Kreuzungsaufenthalte {waits:.1f} min je {P:g} min")

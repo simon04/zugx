@@ -23,3 +23,8 @@ Bahnhaltestellen at 25 km/h; `STB_BF_V=30,20` sets the speed in stations and ove
 `scan.py [min max]` scans every interval and every terminus with a passing loop (trams and buffer
 time per round trip, today, 30/20 and 40/30 km/h in stations, 40 km/h on the open line);
 `STB_MINBUF=2` only counts results with at least 2 min buffer, `-v` lists all.
+
+`pattern.py` hands its brute-force search to the Rust binary `stb-pattern`
+(`crates/zugx/src/bin/stb-pattern.rs`, parallel, same algorithm and results) when it is built:
+`cargo build --release --bin stb-pattern`. Without it, or with `STB_PY=1`, the search runs in
+Python (about 100 times slower). `STB_STEP=1` coarsens the search grid for long periods.
