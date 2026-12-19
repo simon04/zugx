@@ -6,15 +6,15 @@ end = "2027-12-11"
 source = "Datenquelle: Mobilitätsverbünde Österreich OG – data.mobilitaetsverbuende.at, modified by zugx 2027 (Datenlizenz Mobilitätsverbünde Österreich)"
 stations = [
   { id = "Pat:44:47000", name = "Vöcklabruck", km = 0, major = true, hafasId = "8100507" },
-  { id = "Pat:44:47060", name = "Oberthalheim-Timelkam", km = 3.2, major = false, hafasId = "8101324" },
-  { id = "Pat:44:47270", name = "Lenzing OÖ", km = 5.3, major = false, hafasId = "8101141" },
-  { id = "Pat:44:47271", name = "Lenzing OÖ Ort", km = 6.8, major = false, hafasId = "8101135" },
-  { id = "Pat:44:47300", name = "Siebenmühlen-Rosenau", km = 8.1, major = false, hafasId = "8101478" },
-  { id = "Pat:44:47301", name = "Kammer-Schörfling", km = 9.8, major = true, hafasId = "8100283" },
+  { id = "Pat:44:47060", name = "Oberthalheim-Timelkam", km = 3.3, major = false, hafasId = "8101324" },
+  { id = "Pat:44:47270", name = "Lenzing OÖ", km = 5.7, major = false, hafasId = "8101141" },
+  { id = "Pat:44:47271", name = "Lenzing OÖ Ort", km = 7.2, major = false, hafasId = "8101135" },
+  { id = "Pat:44:47300", name = "Siebenmühlen-Rosenau", km = 8.6, major = false, hafasId = "8101478" },
+  { id = "Pat:44:47301", name = "Kammer-Schörfling", km = 10.3, major = true, hafasId = "8100283" },
 ]
-blocks = { up = [4.317, 5.472], down = [4.672, 4.914, 5.796], known = [[3.2, 5.3], [5.3, 6.8], [6.8, 8.1], [8.1, 9.8]] }
-minRun = { R = [["", ""], [2.1, 2.1], [1.6, 1.6], [1.7, 1.6], [1.9, 2.1]], REX = [["", ""], [2.1, 2.1], [1.6, 1.6], [1.7, 1.6], [1.9, 2.1]] }
-tracks = [[3.2, 9.8, 1]]
+blocks = { up = [4.577, 5.872], down = [4.982, 5.259, 6.196], known = [[3.3, 5.7], [5.7, 7.2], [7.2, 8.6], [8.6, 10.3]] }
+minRun = { R = [["", ""], [2.4, 2.4], [1.6, 1.6], [1.9, 1.8], [1.9, 2.1]], REX = [["", ""], [2.4, 2.4], [1.6, 1.6], [1.9, 1.8], [1.9, 2.1]] }
+tracks = [[2.23, 10.3, 1]]
 format = 2
 texts = ["Attnang-Puchheim", "Kammer-Schörfling", "Vöcklabruck"]
 calendars = ["fPHjZ8+fPnz58+fPnx58+fPnT486fPnz58+fPnz58+fPnz58+fPny48+fPnzYA==", "//////////3////f///9//////9///v//////////////3////f////+////8A==", "gw4cmDBgwYEGDBgQYOGBBgwYsHBFgwIMGDBgwYMGDBgwYEGDBgQYNHDAgwYMkA=="]
@@ -24,7 +24,7 @@ trains = [
   ["R", "3260", 1, 0, 1, 1, "0,,359 1,3,0 1,3,1 1,2,0 1,3,0 1,3,"],
   ["R", "3261", -1, 1, 0, 0, "5,,379 -1,3,0 -1,2,1 -1,2,0 -1,3,0 -1,4,"],
   ["R", "3297", -1, 1, 0, 2, "5,,391 -1,2,0 -1,3,0 -1,2,1 -1,3,0 -1,4,"],
-  ["REX", "3262", 1, 0, 1, 0, "0,,414 2,6,0 3,7,"],
+  ["REX", "3262", 1, 0, 1, 0, "0,,414 1,3.6,0 1,2.4,0 1,2.1,0 1,2.4,0 1,2.5,"],
   ["R", "3263", -1, 1, 0, 0, "5,,432 -1,2,0 -1,3,0 -1,2,1 -1,2,1 -1,3,"],
   ["R", "3296", 1, 0, 1, 2, "0,,432 1,3,0 1,3,1 1,2,0 1,3,0 1,3,"],
   ["R", "3264", 1, 0, 1, 0, "0,,492 1,3,0 1,3,1 1,2,0 1,3,0 1,3,"],
