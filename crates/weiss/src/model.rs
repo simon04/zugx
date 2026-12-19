@@ -140,9 +140,97 @@ fn str_of(v: Option<&Value>) -> String {
     v.and_then(|v| v.as_str()).unwrap_or("").to_string()
 }
 
-pub fn load(path: &str) -> Net {
+fn read(path: &str) -> Value {
     let text = std::fs::read_to_string(path).unwrap_or_else(|e| panic!("{path}: {e}"));
-    let raw: Value = toml::from_str(&text).unwrap_or_else(|e| panic!("{path}: {e}"));
+    toml::from_str(&text).unwrap_or_else(|e| panic!("{path}: {e}"))
+}
+
+/// `path` is a netz.toml, or `full` for the whole of Austria (see `merge_full`)
+pub fn load(path: &str) -> Net {
+    if path == "full" {
+        return from_value(merge_full("packages/netz/data"));
+    }
+    from_value(read(path))
+}
+
+/// The national model (FV, REX/CJX complete) plus every S, R and private-railway trainrun of the
+/// nine regional models. Nodes are unioned by id; a trainrun in two regions (one that crosses a
+/// Bundesland border is listed in both, identically) is taken once. Pieces of one line that a
+/// region cut at its border stay separate lines (a handful, e.g. Hochfilzen, Praterstern).
+pub fn merge_full(dir: &str) -> Value {
+    let mut raw = read(&format!("{dir}/netz.toml"));
+    let mut node_ids: std::collections::HashSet<String> = raw["nodes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|n| str_of(n.get("id")))
+        .collect();
+    let mut run_ids: std::collections::HashSet<String> = raw["trainruns"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|t| str_of(t.get("id")))
+        .collect();
+    let mut edge_ids: std::collections::HashSet<(String, String)> = std::collections::HashSet::new();
+    let (mut nodes, mut runs, mut edges) = (vec![], vec![], vec![]);
+    for r in 1..=9 {
+        let reg = read(&format!("{dir}/regions/at-{r}/netz.toml"));
+        for n in reg["nodes"].as_array().unwrap() {
+            if node_ids.insert(str_of(n.get("id"))) {
+                nodes.push(n.clone());
+            }
+        }
+        for t in reg["trainruns"].as_array().unwrap() {
+            if category_group(&str_of(t.get("category"))) == 2 && run_ids.insert(str_of(t.get("id"))) {
+                runs.push(t.clone());
+            }
+        }
+        for e in reg.get("edges").and_then(|e| e.as_array()).into_iter().flatten() {
+            let k = (str_of(e.get("source")), str_of(e.get("target")));
+            if edge_ids.insert(k) {
+                edges.push(e.clone());
+            }
+        }
+    }
+    let t = raw.as_table_mut().unwrap();
+    t.get_mut("nodes").unwrap().as_array_mut().unwrap().extend(nodes);
+    t.get_mut("trainruns")
+        .unwrap()
+        .as_array_mut()
+        .unwrap()
+        .extend(runs);
+    if let Some(Value::Array(a)) = t.get_mut("edges") {
+        a.extend(edges);
+    }
+    // node size = number of trainruns stopping there, over the merged set
+    let mut count: HashMap<String, i64> = HashMap::new();
+    for tr in t["trainruns"].as_array().unwrap() {
+        let mut seen = std::collections::HashSet::new();
+        for key in ["fwd", "back"] {
+            for s in tr
+                .get(key)
+                .and_then(|d| d.get("stops"))
+                .and_then(|s| s.as_array())
+                .into_iter()
+                .flatten()
+            {
+                let id = str_of(s.get("node"));
+                if seen.insert(id.clone()) {
+                    *count.entry(id).or_default() += 1;
+                }
+            }
+        }
+    }
+    for n in t.get_mut("nodes").unwrap().as_array_mut().unwrap() {
+        let c = count.get(&str_of(n.get("id"))).copied().unwrap_or(0);
+        n.as_table_mut()
+            .unwrap()
+            .insert("trainruns".into(), Value::Integer(c));
+    }
+    raw
+}
+
+fn from_value(raw: Value) -> Net {
     let mut nodes = Vec::new();
     let mut index = HashMap::new();
     for n in raw["nodes"].as_array().unwrap() {

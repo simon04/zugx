@@ -73,46 +73,58 @@ impl Travel {
     }
 
     /// mean travel time (min) per (origin, destination), over start minutes 0, step, … < 60;
-    /// i32::MAX/2 where unreachable
+    /// `2 * WINDOW` where unreachable. One scan per origin carries all start minutes at once
+    /// (a label per start, a bit per start in each trip's boarded mask).
     pub fn matrix(&self, net: &Net, o: &[i32]) -> Vec<Vec<f64>> {
+        const MAX: i32 = i32::MAX / 2;
         let conns = Self::connections(net, o);
         let ntrips = conns.iter().map(|c| c.trip).max().unwrap_or(0) + 1;
         let n = net.nodes.len();
-        let mut out = vec![vec![0.0; n]; n];
         let starts: Vec<i32> = (0..60).step_by(self.step as usize).collect();
-        let mut arr = vec![i32::MAX; n];
-        let mut on = vec![false; ntrips];
+        let k = starts.len();
+        assert!(k <= 64);
+        let begin = conns.partition_point(|c| c.dep < 0);
+        let mut out = vec![vec![0.0; n]; n];
+        let mut arr = vec![MAX; n * k];
+        let mut on = vec![0u64; ntrips];
         for u in 0..n {
-            for &s in &starts {
-                arr.iter_mut().for_each(|a| *a = i32::MAX);
-                on.iter_mut().for_each(|t| *t = false);
-                arr[u] = s;
-                let first = conns.partition_point(|c| c.dep < s);
-                for c in &conns[first..] {
-                    if !on[c.trip] {
-                        if !c.board || arr[c.from] == i32::MAX {
-                            continue;
+            arr.iter_mut().for_each(|a| *a = MAX);
+            on.iter_mut().for_each(|t| *t = 0);
+            for (j, &s) in starts.iter().enumerate() {
+                arr[u * k + j] = s;
+            }
+            for c in &conns[begin..] {
+                let mut m = on[c.trip];
+                if c.board {
+                    let base = c.from * k;
+                    let slack = if c.from == u { 0 } else { self.mct };
+                    for j in 0..k {
+                        if m >> j & 1 == 0 && arr[base + j] + slack <= c.dep {
+                            m |= 1 << j;
                         }
-                        let need = if c.from == u { s } else { arr[c.from] + self.mct };
-                        if c.dep < need {
-                            continue;
-                        }
-                        on[c.trip] = true;
                     }
-                    if c.alight && c.arr < arr[c.to] {
-                        arr[c.to] = c.arr;
-                    }
+                    on[c.trip] = m;
                 }
-                for v in 0..n {
-                    out[u][v] += if arr[v] == i32::MAX {
-                        (WINDOW * 2) as f64
-                    } else {
-                        (arr[v] - s) as f64
-                    };
+                if m != 0 && c.alight {
+                    let base = c.to * k;
+                    for j in 0..k {
+                        if m >> j & 1 == 1 && c.arr < arr[base + j] {
+                            arr[base + j] = c.arr;
+                        }
+                    }
                 }
             }
             for v in 0..n {
-                out[u][v] /= starts.len() as f64;
+                let mut t = 0.0;
+                for (j, &s) in starts.iter().enumerate() {
+                    let a = arr[v * k + j];
+                    t += if a >= MAX {
+                        (WINDOW * 2) as f64
+                    } else {
+                        (a - s) as f64
+                    };
+                }
+                out[u][v] = t / k as f64;
             }
         }
         out

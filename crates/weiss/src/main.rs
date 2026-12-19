@@ -60,6 +60,24 @@ fn main() {
         Some("minutes") => minutes_cmd(&args),
         Some("travel") => travel_cmd(&args),
         Some("knots") => knots_cmd(&args),
+        Some("bench") => {
+            let net = model::load(&args[1]);
+            let prob = Problem::new(&net, params(&args));
+            let mut tr = travel::Travel::new(&net, prob.p.mct);
+            if let Some(v) = arg(&args, "--step") {
+                tr.step = v.parse().unwrap();
+            }
+            let today = prob.today();
+            let t = std::time::Instant::now();
+            let m = tr.matrix(&net, &today);
+            println!(
+                "{} nodes, {} directions: mean travel time today {:.2}′, one evaluation {:.1} ms",
+                net.nodes.len(),
+                net.dirs.len(),
+                tr.mean(&m),
+                t.elapsed().as_secs_f64() * 1000.0
+            );
+        }
         Some("taktmap") => {
             let root = arg(&args, "--root").unwrap_or_else(|| ".".into());
             let out = PathBuf::from(arg(&args, "--out").unwrap_or_else(|| "/tmp/weiss".into()));
