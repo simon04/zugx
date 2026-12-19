@@ -75,8 +75,15 @@ def report(label, o, b):
     return s
 
 if __name__ == "__main__":
-    tt_o = [6,1,3,3,2,2,2,2,2,2,2,2,2,3,5,3,2,4]
-    tt_b = [6,1,2,3,2,2,2,2,2,2,2,2,2,2,5,4,3,2]
+    # timetable minutes per section between all stops (all_stops), summed up to the modelled stops
+    tt_all_o = [6,1,3,3,2,2,2,2,2,2,2,2,2,3,5,3,2,4]
+    tt_all_b = [6,1,2,3,2,2,2,2,2,2,2,2,2,2,5,4,3,2]
+    keep = {k for k, _ in stops}
+    tt_o, tt_b, ao, ab = [], [], 0, 0
+    for (k, _), x, y in zip(all_stops[1:], tt_all_o, tt_all_b):
+        ao += x; ab += y
+        if k in keep:
+            tt_o.append(ao); tt_b.append(ab); ao = ab = 0
     report("Fahrplan heute (Minuten)", tt_o, tt_b)
     lo, lb = profile(+1, "now"), profile(-1, "now")
     report("heutige Höchstgeschwindigkeiten, Mindestfahrzeit + 5 %", *times(lo, lb))

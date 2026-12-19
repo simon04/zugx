@@ -3,10 +3,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from run import *
 from plan import times, CITY_OUT, CITY_BACK, HBF_MIN, FUL_MIN, RES, BUF, names, loops
 
-# optional 3rd argument: extra passing loops, e.g. "Mu Raitis|Mu Brandeck"
-EXTRA = [a for a in sys.argv[3:] if not a.startswith("-")]
-if EXTRA:
-    loops = sorted(set(loops) | {i for i, n in enumerate(names) if n in EXTRA[0].split("|")})
 
 AQ, CAP = float(sys.argv[1]), float(sys.argv[2])
 now_o, now_b = profile(+1, "now"), profile(-1, "now")

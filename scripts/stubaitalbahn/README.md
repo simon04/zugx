@@ -14,3 +14,7 @@ the local `.cache/zugx.sqlite` (read-only). Run from anywhere with `python3 -I`:
 
 `upgrade.py 0.65 60 -v` lists the raised stretches; `--gain` prints minutes saved against metres
 raised for the whole line. Model assumptions are in the doc.
+
+Environment variables (all scripts): `STB_ALL_STOPS=1` stops at every halt instead of passing the
+Bahnhaltestellen at 25 km/h; `STB_BF_V=30,20` sets the speed in stations and over their switches
+(default `20,15`); `STB_EXTRA_BF="Mu Raitis"` turns halts into stations with a passing loop.

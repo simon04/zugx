@@ -64,19 +64,82 @@ def profile(d, mode, aq=0.65, cap=60, raised=None):
             c = min(cap, curve_speed(r, aq)) if r else cap
             c = 5 * math.floor(c / 5)  # signed limits come in steps of 5 km/h
             v = max(v, c)
+        cap_r = rule_cap(km, d)
+        if cap_r is not None:
+            v = min(v, cap_r) if limit_at(km, d) is not None else cap_r
         lim.append(min(v, V_VEH * 3.6))
     return lim
 
 STOPS = [p for p in tr["points"] if p["kind"] in ("station", "halt", "stop")]
 # one stop per place (Sonnenburgerhof twice in OSM)
-seen, stops = set(), []
+seen, all_stops = set(), []
 for p in sorted(STOPS, key=lambda p: p["km"]):
     key = p.get("uic") or p["label"]
     if key in seen:
         continue
     seen.add(key)
-    stops.append((p["km"], p["label"].replace("Innsbruck ", "").replace("Telfes ", "").replace("Mutters ", "Mu ").replace("Natters ", "Na ")))
+    all_stops.append((p["km"], p["label"].replace("Innsbruck ", "").replace("Telfes ", "").replace("Mutters ", "Mu ").replace("Natters ", "Na ")))
 LOOPS = {"Stubaitalbf", "Sonnenburgerhof", "Na Hölltal", "Mutters", "Mu Nockhofweg/Muttereralmbahn", "Mu Feldeler", "Mu Kreith", "Telfer Wiesen", "Luimes", "Ort", "Fulpmes"}
+
+# --- operating rules of the STB ---
+# Bahnhof: from the Trapeztafel (station limit) 20 km/h, from the back of the Verschubhalttafel
+# 15 km/h through the switches. Bahnhaltestelle without passengers: pass at 25 km/h at most.
+# Positions (km) of Trapeztafel (tt), Verschubhalttafel (vh) and the outer switches (sw), low/high
+# side. Measured from OSM signals and speed gaps where present, else assumed: switches ±50 m
+# around the station, Verschubhalttafel 50 m and Trapeztafel 100 m before the switch.
+def _bf(c, sw=None, vh=None, tt=None):
+    sw = sw or (c - 0.05, c + 0.05)
+    vh = vh or (sw[0] - 0.05, sw[1] + 0.05)
+    tt = tt or (sw[0] - 0.10, sw[1] + 0.10)
+    return {"sw": sw, "vh": vh, "tt": tt}
+BAHNHOF = {
+    "Stubaitalbf": _bf(0.014, sw=(0.0, 0.12), vh=(0.0, 0.129), tt=(0.0, 0.187)),
+    "Sonnenburgerhof": _bf(2.347, sw=(2.304, 2.389), vh=(2.182, 2.43), tt=(2.13, 2.484)),
+    "Na Hölltal": _bf(3.559, sw=(3.496, 3.596)),
+    "Mutters": _bf(5.954, sw=(5.922, 5.999)),
+    "Mu Nockhofweg/Muttereralmbahn": _bf(7.653),
+    "Mu Feldeler": _bf(9.138),
+    "Mu Kreith": _bf(10.56, sw=(10.518, 10.582)),
+    "Telfer Wiesen": _bf(12.772),
+    "Luimes": _bf(15.107),
+    "Ort": _bf(16.218, vh=(16.142, 16.313), tt=(16.093, 16.384)),
+    "Fulpmes": _bf(18.164, sw=(17.977, 18.191), vh=(18.027, 18.191), tt=(17.975, 18.191)),
+    # single-track Bahnhof without switches: only the 20 km/h of the station area
+    "Na Natters": {"sw": None, "vh": None, "tt": (4.52 - 0.12, 4.52 + 0.12)},
+}
+# STB_EXTRA_BF="Mu Raitis|Mu Brandeck": treat these halts as new Bahnhöfe with a passing loop
+for _k, _n in all_stops:
+    if _n in os.environ.get("STB_EXTRA_BF", "").split("|"):
+        BAHNHOF[_n] = _bf(_k)
+        LOOPS.add(_n)
+# STB_BF_V="30,20": station limits (Trapeztafel area, switch area) instead of 20/15 km/h
+BF_V, SW_V = (int(x) for x in os.environ.get("STB_BF_V", "20,15").split(","))
+HALT_PASS = 25  # km/h, Bahnhaltestelle without passenger exchange
+HALT_LEN = 0.025  # km either side of the halt
+
+# default: trains pass Bahnhaltestellen without passengers at 25 km/h and stop in every Bahnhof
+# (matches the timetable); STB_ALL_STOPS=1: they stop everywhere
+PASS = os.environ.get("STB_ALL_STOPS") != "1"
+stops = [s for s in all_stops if not PASS or s[1] in BAHNHOF]
+
+def rule_cap(km, d):
+    """speed cap (km/h) from the operating rules at km for direction d, or None"""
+    for name, b in BAHNHOF.items():
+        lo, hi = b["tt"]
+        if not lo <= km <= hi:
+            continue
+        if b["vh"]:
+            # 15 km/h from the entry Verschubhalttafel to the exit switch
+            if d > 0 and b["vh"][0] <= km <= b["sw"][1]:
+                return SW_V
+            if d < 0 and b["sw"][0] <= km <= b["vh"][1]:
+                return SW_V
+        return BF_V
+    if PASS:
+        for k, nme in all_stops:
+            if nme not in BAHNHOF and abs(km - k) <= HALT_LEN:
+                return HALT_PASS
+    return None
 
 def run(lim_kmh, d, a_from, a_to):
     """minimum time (s) from km a_from to km a_to (stop to stop) in direction d"""

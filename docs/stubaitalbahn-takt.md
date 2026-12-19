@@ -20,6 +20,12 @@ der zulässigen Geschwindigkeit dazu beiträgt.
 - **Streckendaten** aus der VzG-Grafik von zugx: zulässige Geschwindigkeit je Fahrtrichtung,
   Bogenhalbmesser und Weichen aus OpenStreetMap, Höhen im Abstand von 100 m. Die Kilometrierung (km)
   beginnt am Stubaitalbahnhof.
+- **Betriebliche Regeln der Stubaitalbahn:** Bahnhöfe sind zweigleisige Bereiche zum Kreuzen und
+  Überholen; es gibt auch eingleisige Bahnhöfe ohne diese Möglichkeit (Natters). Ab der Trapeztafel
+  (Bahnhofsgrenze) gilt Fahren auf Sicht mit höchstens 20 km/h, ab der Rückseite der
+  Verschubhalttafel höchstens 15 km/h, spätestens vor der Weiche. Haltestellen auf der eingleisigen
+  Strecke sind Bahnhaltestellen; entfällt dort der Fahrgastwechsel, darf mit höchstens 25 km/h
+  durchgefahren werden.
 
 ## Ist-Zustand
 
@@ -96,8 +102,15 @@ Stubaitalbahnhof – Fulpmes (Skripte in `scripts/stubaitalbahn/`):
 - **Fahrzeug:** Flexity, Anfahrbeschleunigung 1,0 m/s² (darüber begrenzt durch 9 kW/t Leistung),
   Bremsverzögerung 0,9 m/s², Höchstgeschwindigkeit 70 km/h. Die Längsneigung (bis 55 ‰) ist
   berücksichtigt.
-- **Haltezeit:** 20 Sekunden an allen 18 Haltestellen, auch an den Bedarfshaltestellen.
-- **Regelzuschlag:** 5 % auf die Mindestfahrzeit; das entspricht dem heutigen Fahrplan.
+- **Bahnhöfe:** Stubaitalbahnhof, Sonnenburgerhof, Hölltal, Natters (eingleisig), Mutters,
+  Nockhofweg, Feldeler, Kreith, Telfer Wiesen, Luimes, Telfes und Fulpmes. Ab der Trapeztafel
+  20 km/h, ab der Rückseite der Verschubhalttafel bis hinter die Ausfahrweiche 15 km/h. Lage der
+  Tafeln und Weichen aus OpenStreetMap für Stubaitalbahnhof, Sonnenburgerhof, Telfes und Fulpmes;
+  sonst angenommen: Weichen 50 m vor und hinter der Bahnhofsmitte, Verschubhalttafel 50 m und
+  Trapeztafel 100 m vor der Weiche. In allen Bahnhöfen hält jede Fahrt (Haltezeit 20 Sekunden).
+- **Bahnhaltestellen:** Gärberbach, Burgstall, Birchfeld, Raitis, Außerkreith, Brandeck und StuBay
+  werden ohne Fahrgastwechsel mit 25 km/h durchfahren (±25 m um die Haltestelle).
+- **Regelzuschlag:** 5 % auf die Mindestfahrzeit.
 - **Kreuzung:** 0,5 Minuten je Kreuzung, bis beide Fahrten in der Ausweiche stehen und das
   Zugleitsystem die Weiterfahrt zulässt.
 - **Stadtabschnitt:** Hbf → Stubaitalbahnhof 15 Minuten, Stubaitalbahnhof → Hbf 17 Minuten, wie
@@ -110,102 +123,143 @@ Stubaitalbahnhof – Fulpmes (Skripte in `scripts/stubaitalbahn/`):
   betragen. Gewählt wird die Folge von Kreuzungsstellen mit der kleinsten Summe der
   Kreuzungsaufenthalte.
 
-**Abgleich mit dem Fahrplan:** Die Mindestfahrzeit beträgt in der Bergfahrt 44,6 und in der
-Talfahrt 44,8 Minuten, mit Regelzuschlag 46,5 und 46,7 Minuten; der Fahrplan hat 48 und 46 Minuten.
-Die Rechnung bildet den Fahrplan damit hinreichend genau ab. Der Fahrplan enthält keine nennenswerte
-Fahrzeitreserve über den Regelzuschlag hinaus; **eine kürzere Fahrzeit setzt eine V_zul-Erhöhung
-voraus.**
+**Abgleich mit dem Fahrplan:** Die Mindestfahrzeit beträgt in der Bergfahrt 45,1 und in der
+Talfahrt 45,2 Minuten, mit Regelzuschlag 47,2 und 47,3 Minuten; der Fahrplan hat 48 und 46 Minuten.
+Hielte jede Fahrt auch an allen Bahnhaltestellen, betrüge schon die Mindestfahrzeit 48,9 und
+49,0 Minuten. Der Fahrplan ist also so bemessen, dass Bahnhaltestellen ohne Fahrgastwechsel
+durchfahren werden. Er enthält keine nennenswerte Fahrzeitreserve über den Regelzuschlag hinaus;
+**eine kürzere Fahrzeit setzt höhere Geschwindigkeiten voraus**, auf der freien Strecke oder in den
+Bahnhöfen.
 
-## V_zul-Erhöhung ohne Trassierungsänderung
+## V_zul-Erhöhung auf der freien Strecke
 
 Auf vielen Abschnitten liegt die zulässige Geschwindigkeit V_zul unter der bogenzulässigen
 Geschwindigkeit V_Bo = √(r · a_q) (r = Bogenhalbmesser, a_q = freie Seitenbeschleunigung, abgerundet
-auf 5 km/h; Überhöhung ist in den Daten nicht enthalten), zum Beispiel Hölltal – Natters (20 km/h), Kreith –
-Telfer Wiesen (25–30 km/h) und Nockhofweg – Raitis (20–30 km/h). Regelfahrzeit Stubaitalbahnhof –
-Fulpmes, wenn V_zul auf ganzer Länge auf V_Bo erhöht wird, höchstens auf V_max (Erhöhungslänge =
-Gleislänge mit erhöhter V_zul):
+auf 5 km/h; Überhöhung ist in den Daten nicht enthalten), zum Beispiel Hölltal – Natters (20 km/h),
+Kreith – Telfer Wiesen (25–30 km/h) und Nockhofweg – Raitis (20–30 km/h). Die Bahnhofsbereiche
+bleiben dabei bei 20/15 km/h. Regelfahrzeit Stubaitalbahnhof – Fulpmes, wenn V_zul auf der ganzen
+freien Strecke auf V_Bo erhöht wird, höchstens auf V_max (Erhöhungslänge = Gleislänge mit erhöhter
+V_zul):
 
 | Fall                                             | Bergfahrt | Talfahrt | Fahrzeitgewinn je Richtung | Erhöhungslänge |
 | ------------------------------------------------ | --------- | -------- | -------------------------- | -------------- |
-| Ist-Zustand (V_zul heute)                        | 46,5 min  | 46,7 min | –                          | –              |
-| a_q = 0,65 m/s², V_max = 40 km/h                 | 39,2 min  | 39,4 min | 7,3 min                    | 13,1 km        |
-| a_q = 0,65 m/s², V_max = 50 km/h                 | 37,2 min  | 37,4 min | 9,3 min                    | 16,3 km        |
-| a_q = 0,65 m/s², V_max = 60 km/h                 | 36,6 min  | 36,8 min | 9,9 min                    | 16,3 km        |
-| a_q = 1,0 m/s², V_max = 70 km/h (Fahrzeuggrenze) | 33,1 min  | 33,2 min | 13,4 min                   | 17,9 km        |
+| Ist-Zustand (V_zul heute)                        | 47,2 min  | 47,3 min | –                          | –              |
+| a_q = 0,65 m/s², V_max = 40 km/h                 | 41,2 min  | 41,3 min | 6,0 min                    | 10,4 km        |
+| a_q = 0,65 m/s², V_max = 50 km/h                 | 39,6 min  | 39,7 min | 7,6 min                    | 13,0 km        |
+| a_q = 0,65 m/s², V_max = 60 km/h                 | 39,2 min  | 39,2 min | 8,0 min                    | 13,0 km        |
+| a_q = 1,0 m/s², V_max = 70 km/h (Fahrzeuggrenze) | 36,3 min  | 36,3 min | 10,9 min                   | 14,5 km        |
 
 - **a_q = 0,65 m/s²** ist ein üblicher Komfortwert für stehende Fahrgäste. **a_q = 1,0 m/s²** wäre
   bei gleichem Komfort nur mit Überhöhung erreichbar: 0,35 m/s² Überhöhungsanteil entsprechen bei
   Meterspur (Stützweite ≈ 1,06 m) rund 40 mm Überhöhung.
 - **Über 40–50 km/h hinaus** bringt eine V_zul-Erhöhung kaum Fahrzeitgewinn (50 → 60 km/h:
-  0,6 Minuten je Richtung). Die Haltestellenabstände sind so kurz, dass höhere Geschwindigkeiten
-  zwischen Anfahren und Bremsen kaum erreicht werden.
-- **Nicht jede Geschwindigkeitsbeschränkung folgt aus dem Bogenhalbmesser.** Beispiele: 20 km/h bei
-  km 1,00–1,15 (r = 230 m) und 15 km/h bei km 7,05–7,17 (r = 210 m). Als Ursache kommen
-  Eisenbahnkreuzungen (Sichtraum, Sicherungsart), Weichen oder Kunstbauten in Frage. Ob V_zul dort
-  erhöht werden darf, beantwortet die Rechnung nicht; sie beziffert nur den Fahrzeitgewinn.
+  0,4 Minuten je Richtung). Zwischen zwei Bahnhöfen mit 15/20 km/h und den Bahnhaltestellen mit
+  25 km/h bleibt kaum Strecke, auf der höhere Geschwindigkeiten erreicht werden.
+- **Nicht jede Geschwindigkeitsbeschränkung folgt aus dem Bogenhalbmesser.** 20 km/h bei
+  km 1,00–1,15 gelten im Innsbrucker Tunnel, 20 km/h bei km 7,71–8,01 vor der Mühlgrabenbrücke.
+  Für 15 km/h bei km 7,05–7,17 (r = 210 m) gibt es in den Daten keine Erklärung; als Ursache
+  kommt eine Eisenbahnkreuzung (Sichtraum, Sicherungsart) in Frage. Ob V_zul dort erhöht werden
+  darf, beantwortet die Rechnung nicht; sie beziffert nur den Fahrzeitgewinn.
+
+## Geschwindigkeit in den Bahnhöfen
+
+In den zwölf Bahnhöfen gilt Fahren auf Sicht mit 20 km/h, über die Weichen 15 km/h. Jede Fahrt
+fährt damit auf rund 3,3 km der 18,2 km langen Strecke mit höchstens 20 km/h. Eine höhere
+Bahnhofsgeschwindigkeit setzt eine signaltechnisch gesicherte Ein- und Ausfahrt voraus (Fahren nach
+Signal statt auf Sicht, Weichen mit Endlagenüberwachung) und ist damit eine Änderung der
+Sicherungstechnik und der Betriebsvorschrift, nicht des Gleises.
+
+| Bahnhofsbereich / Weichenbereich | Bergfahrt | Talfahrt | Fahrzeitgewinn je Richtung |
+| -------------------------------- | --------- | -------- | -------------------------- |
+| 20 / 15 km/h (heute)             | 47,2 min  | 47,3 min | –                          |
+| 30 / 20 km/h                     | 44,3 min  | 44,3 min | 2,9 min                    |
+| 40 / 30 km/h                     | 42,8 min  | 42,9 min | 4,4 min                    |
+
+30/20 km/h in den Bahnhöfen bringen ohne Gleisbau mehr als 2,3 km V_zul-Erhöhung auf der
+freien Strecke.
 
 ## Maßvoller Ausbau: 30-Minuten-Takt, V_max 40–50 km/h
 
 Eine V_zul über 40–50 km/h ist auf der Strecke nicht zu erwarten, eine Taktzeit unter 30 Minuten
-ebenfalls nicht. Wirkung einer V_zul-Erhöhung in diesem Rahmen:
+ebenfalls nicht.
+
+### Nur freie Strecke
 
 **Kein geringerer Kursbedarf.** Der 30-Minuten-Takt bis Fulpmes braucht bei V_max 40 oder 50 km/h
-auch bei Erhöhung auf ganzer Länge 5 Kurse: Die Umlaufzeit sinkt auf 128 bzw. 123 Minuten, für
-4 Kurse dürfte sie höchstens 120 Minuten betragen. Das gelingt erst mit a_q = 1,0 m/s² und
-V_max 70 km/h. Auch der 60-Minuten-Takt bis Fulpmes am Abend bleibt bei 3 Kursen; für 2 Kurse wären
-12 km Erhöhungslänge auf 40 km/h nötig.
+auch bei V_zul-Erhöhung auf der ganzen freien Strecke 5 Kurse: Die Umlaufzeit sinkt auf 131 bzw.
+130 Minuten, für 4 Kurse dürfte sie höchstens 120 Minuten betragen. Auch der 60-Minuten-Takt bis
+Fulpmes am Abend bleibt bei 3 Kursen.
 
 **Fahrzeitgewinn und Pufferzeit.** Abschnitte mit dem größten Fahrzeitgewinn je Meter zuerst
 (Fahrzeitgewinn als Summe von Berg- und Talfahrt):
 
-| Erhöhungslänge | V_max 40 km/h    | V_max 50 km/h    |
-| -------------- | ---------------- | ---------------- |
-| 0,5 km         | 1,6 min          | 2,1 min          |
-| 1 km           | 3,3 min          | 3,4 min          |
-| 2 km           | 5,3 min          | 5,4 min          |
-| 3,4 km         | 7,4 min          | 7,6 min          |
-| 6 km           | 10,6 min         | 11,9 min         |
-| ganze Länge    | 14,6 min (13 km) | 18,6 min (16 km) |
+| Erhöhungslänge | V_max 40 km/h      | V_max 50 km/h      |
+| -------------- | ------------------ | ------------------ |
+| 0,3 km         | 1,2 min            | 1,2 min            |
+| 0,7 km         | 2,3 min            | 2,3 min            |
+| 1,0 km         | 3,1 min            | 3,1 min            |
+| 2,1–2,3 km     | 5,2 min            | 5,1 min            |
+| 3,0–3,2 km     | 6,6 min            | 6,5 min            |
+| 6,3–6,5 km     | 9,9 min            | 10,9 min           |
+| ganze Länge    | 12,1 min (10,4 km) | 15,3 min (13,0 km) |
 
-Die ersten 2 km bringen fast so viel wie die folgenden 4 km. Es sind nahezu ausschließlich
+Die ersten 2,3 km bringen fast so viel wie die folgenden 4 km. Es sind nahezu ausschließlich
 Abschnitte mit V_zul 15–25 km/h:
 
-| km          | Länge | V_zul heute | V_zul neu | zwischen                           |
-| ----------- | ----- | ----------- | --------- | ---------------------------------- |
-| 0,91–1,15   | 240 m | 20–25 km/h  | 40 km/h   | Stubaitalbahnhof – Sonnenburgerhof |
-| 3,33–3,88   | 545 m | 20–25 km/h  | 40 km/h   | Gärberbach – Hölltal – Natters     |
-| 6,66–6,71   | 50 m  | 25 km/h     | 40 km/h   | Mutters – Birchfeld                |
-| 7,05–7,27   | 215 m | 15–25 km/h  | 40 km/h   | Birchfeld – Nockhofweg             |
-| 7,71–8,01   | 305 m | 20 km/h     | 40 km/h   | Nockhofweg – Raitis                |
-| 8,73–9,05   | 320 m | 25 km/h     | 40 km/h   | Raitis – Feldeler                  |
-| 10,03–10,11 | 80 m  | 20–25 km/h  | 40 km/h   | Außerkreith – Kreith               |
-| 15,26–15,29 | 30 m  | 25 km/h     | 40 km/h   | Luimes – Telfes                    |
-| 17,51–17,77 | 260 m | 25 km/h     | 40 km/h   | StuBay – Fulpmes                   |
+| km          | Länge | V_zul heute | V_zul neu | zwischen                           | Bemerkung            |
+| ----------- | ----- | ----------- | --------- | ---------------------------------- | -------------------- |
+| 0,91–1,15   | 240 m | 20–25 km/h  | 40 km/h   | Stubaitalbahnhof – Sonnenburgerhof | Innsbrucker Tunnel   |
+| 2,80–2,87   | 70 m  | 25 km/h     | 40 km/h   | Sonnenburgerhof – Gärberbach       |                      |
+| 3,70–3,88   | 180 m | 20 km/h     | 40 km/h   | Hölltal – Natters                  | anschließend an Bf   |
+| 5,21–5,42   | 210 m | 25 km/h     | 40 km/h   | Natters – Burgstall                |                      |
+| 5,47–5,82   | 355 m | 25 km/h     | 40 km/h   | Burgstall – Mutters                |                      |
+| 6,10–6,24   | 140 m | 25 km/h     | 40 km/h   | Mutters – Birchfeld                |                      |
+| 6,66–6,71   | 50 m  | 25 km/h     | 40 km/h   | Mutters – Birchfeld                |                      |
+| 7,03–7,27   | 240 m | 15–25 km/h  | 40 km/h   | Birchfeld – Nockhofweg             | Ursache von 15 km/h? |
+| 7,80–8,01   | 210 m | 20 km/h     | 40 km/h   | Nockhofweg – Raitis                | vor Mühlgrabenbrücke |
+| 8,73–8,99   | 255 m | 25 km/h     | 40 km/h   | Raitis – Feldeler                  |                      |
+| 10,03–10,11 | 80 m  | 20–25 km/h  | 40 km/h   | Außerkreith – Kreith               |                      |
+| 17,51–17,77 | 260 m | 25 km/h     | 40 km/h   | StuBay – Fulpmes                   |                      |
 
-(beide Fahrtrichtungen; Erhöhungslänge zusammen 2,0 km, Fahrzeitgewinn 5,3 Minuten je Umlauf)
+(beide Fahrtrichtungen; Erhöhungslänge zusammen 2,3 km, Fahrzeitgewinn 5,2 Minuten je Umlauf)
 
-Auswirkung auf **Variante A**:
+### Freie Strecke und Bahnhöfe
+
+Mit 30/20 km/h in den Bahnhöfen und **5,9 km Erhöhungslänge auf 40 km/h** sinkt die Umlaufzeit des
+30-Minuten-Takts auf 120 Minuten: **4 statt 5 Kurse**. Kreuzungsstellen sind dann Mutters und
+Telfer Wiesen statt Hölltal, Feldeler und Luimes. Mit 40/30 km/h in den Bahnhöfen genügen 3,5 km.
+Die 120 Minuten enthalten aber nur die Mindestwendezeiten (5 Minuten am Hbf, 4 Minuten in Fulpmes)
+und keine Pufferzeit; betrieblich ist das nur mit weiterem Fahrzeitgewinn tragfähig.
+
+Gleiches gilt für den 60-Minuten-Takt am Abend: 2 statt 3 Kurse mit 30/20 km/h in den Bahnhöfen
+und 5,7 km Erhöhungslänge.
+
+### Auswirkung auf Variante A
+
+Mit 2,3 km Erhöhungslänge auf der freien Strecke:
 
 - **Fahrzeit:** Hbf – Fulpmes rund 60 statt 63 Minuten, Fulpmes – Hbf rund 63 statt 66 Minuten.
 - **Pufferzeit:** Die Umlaufzeit bleibt bei 150 Minuten (5 Kurse × 30 Minuten). Der Fahrzeitgewinn
   von 5 Minuten verlängert die Wendezeiten in Fulpmes und am Hbf zusammen von 21 auf rund
   26 Minuten. Das gleicht den wesentlichen Nachteil von Variante A, die geringere Pufferzeit, aus.
-- Mit 3,4 km Erhöhungslänge wären es 7–8 Minuten, gut ein Drittel mehr Wendezeit.
+- Zusammen mit 30/20 km/h in den Bahnhöfen kommen knapp 6 Minuten hinzu, zusammen rund 32 Minuten
+  Wendezeit.
 
 ## Taktzeiten im Vergleich
 
 Zur Einordnung alle Taktzeiten. Kursbedarf für den Tagestakt Hbf – Fulpmes – Hbf bei V_zul-Erhöhung
-auf ganzer Länge, in Klammern die Summe der Kreuzungsaufenthalte je Umlauf:
+auf der ganzen freien Strecke (Bahnhöfe 20/15 km/h), in Klammern die Summe der
+Kreuzungsaufenthalte je Umlauf:
 
 | Taktzeit | Ist-Zustand (Rechnung) | a_q 0,65 m/s², 40 km/h | a_q 0,65 m/s², 50 km/h | a_q 0,65 m/s², 60 km/h | a_q 1,0 m/s², 70 km/h |
 | -------- | ---------------------- | ---------------------- | ---------------------- | ---------------------- | --------------------- |
-| 60 min   | 3                      | 2                      | 2                      | 2                      | 2                     |
-| 30 min   | 5 (7 min)              | 5 (8 min)              | 5 (7 min)              | 5 (7 min)              | 4 (1 min)             |
-| 20 min   | 8 (12 min)             | 7 (8 min)              | 7 (11 min)             | 7 (12 min)             | 6 (7 min)             |
-| 15 min   | 12 (42 min)            | 10 (26 min)            | 10 (21 min)            | 10 (22 min)            | 8 (12 min)            |
+| 60 min   | 3                      | 3                      | 3                      | 2                      | 2                     |
+| 30 min   | 5 (2 min)              | 5 (8 min)              | 5 (10 min)             | 5 (6 min)              | 4 (0 min)             |
+| 20 min   | 8 (12 min)             | 7 (7 min)              | 7 (9 min)              | 7 (10 min)             | 7 (8 min)             |
+| 15 min   | 12 (43 min)            | 11 (38 min)            | 10 (27 min)            | 10 (28 min)            | 10 (31 min)           |
 
 - Im Ist-Zustand bestimmt die Lage der Ausweichen den Kursbedarf. Beim 15-Minuten-Takt betragen die
-  Kreuzungsaufenthalte 42 Minuten je Umlauf, weil die Ausweichen nicht im Fahrzeitabstand von
+  Kreuzungsaufenthalte 43 Minuten je Umlauf, weil die Ausweichen nicht im Fahrzeitabstand von
   7,5 Minuten liegen.
 - Eine V_zul-Erhöhung senkt den Kursbedarf vor allem dadurch, dass andere Ausweichen als
   Kreuzungsstellen passen, und erst in zweiter Linie durch die kürzere Fahrzeit.
@@ -213,59 +267,56 @@ auf ganzer Länge, in Klammern die Summe der Kreuzungsaufenthalte je Umlauf:
 ### Erhöhungslänge je eingespartem Kurs
 
 Die Rechnung erhöht V_zul zuerst auf den Abschnitten mit dem größten Fahrzeitgewinn je Meter, bis
-die Kreuzungsbedingung für die Taktzeit erfüllt ist (a_q = 0,65 m/s² mit V_max 40 bzw. 50 km/h,
-dazu a_q = 1,0 m/s² mit V_max 70 km/h):
+die Kreuzungsbedingung für die Taktzeit erfüllt ist (Bahnhöfe 20/15 km/h; a_q = 0,65 m/s² mit
+V_max 40 bzw. 50 km/h, dazu a_q = 1,0 m/s² mit V_max 70 km/h):
 
-| Taktzeit | Kurse heute | Kurse | 40 km/h | 50 km/h | a_q 1,0 m/s², 70 km/h | Kreuzungsstellen                                                             |
-| -------- | ----------- | ----- | ------- | ------- | --------------------- | ---------------------------------------------------------------------------- |
-| 60 min   | 3           | 2     | 11,8 km | 8,9 km  | 6,5 km                | Mutters                                                                      |
-| 30 min   | 5           | 4     | –       | –       | 6,9 km                | Mutters, Telfer Wiesen                                                       |
-| 20 min   | 8           | 7     | 0,8 km  | 0,6 km  | 0,5 km                | Sonnenburgerhof, Mutters, Feldeler, Telfer Wiesen, Telfes                    |
-| 20 min   | 8           | 6     | –       | –       | 7,6 km                | Sonnenburgerhof, Mutters, Kreith, Luimes                                     |
-| 15 min   | 12          | 11    | 0,5 km  | 0,5 km  | 0,4 km                | alle außer Luimes                                                            |
-| 15 min   | 12          | 10    | 1,9 km  | 1,9 km  | 1,7 km                | Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Telfes |
-| 15 min   | 12          | 9     | –       | –       | 5,0 km                | Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Telfes                  |
-| 15 min   | 12          | 8     | –       | –       | 9,2 km                | Hölltal, Mutters, Feldeler, Telfer Wiesen, Telfes                            |
+| Taktzeit | Kurse heute | Kurse | 40 km/h | 50 km/h | a_q 1,0 m/s², 70 km/h | Kreuzungsstellen                                                                     |
+| -------- | ----------- | ----- | ------- | ------- | --------------------- | ------------------------------------------------------------------------------------ |
+| 60 min   | 3           | 2     | –       | –       | 7,9 km                | Kreith                                                                               |
+| 30 min   | 5           | 4     | –       | –       | 8,2 km                | Mutters, Telfer Wiesen                                                               |
+| 20 min   | 8           | 7     | 0,3 km  | 0,3 km  | 0,2 km                | Sonnenburgerhof, Mutters, Feldeler, Telfer Wiesen, Telfes                            |
+| 15 min   | 12          | 11    | 1,2 km  | 1,3 km  | 1,1 km                | Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Luimes, Telfes |
+| 15 min   | 12          | 10    | –       | 3,0 km  | 2,3 km                | Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Telfes         |
 
-„–“: auch bei Erhöhung auf ganzer Länge nicht erreichbar.
+„–“: auch bei V_zul-Erhöhung auf der ganzen freien Strecke nicht erreichbar. Weniger Kurse als
+angegeben sind in keinem Fall erreichbar.
 
-- **15-Minuten-Takt mit 10 statt 12 Kursen:** 1,9 km Erhöhungslänge auf 40 km/h, vor allem
-  Nockhofweg – Feldeler (km 7,71–9,05), Außerkreith – Kreith (km 9,98–10,11) und Luimes – Telfes
-  (km 15,26–15,74).
-- **20-Minuten-Takt mit 7 statt 8 Kursen:** 640 m bei Hölltal, km 3,33–3,88 (V_zul 20–25 →
-  40–50 km/h) und km 4,27–4,36 (V_zul 30 → 50 km/h).
-- **15-Minuten-Takt mit 8 Kursen:** V_zul-Erhöhung nahezu auf ganzer Länge mit a_q = 1,0 m/s² und
-  V_max 70 km/h, also mit Überhöhung. Die Umlaufzeit betrüge genau 120 Minuten, ohne Pufferzeit.
+- **20-Minuten-Takt mit 7 statt 8 Kursen:** 290 m, Innsbrucker Tunnel (km 1,01–1,15, V_zul 20 →
+  40 km/h) und km 3,73–3,88 hinter Hölltal (V_zul 20 → 50 km/h).
+- **15-Minuten-Takt mit 10 statt 12 Kursen:** 3,0 km auf 40–50 km/h, vor allem Nockhofweg –
+  Feldeler (km 7,80–8,99), Feldeler – Kreith (km 9,59–10,11) und Telfer Wiesen – Telfes
+  (km 13,23–15,74). Mit 30/20 km/h in den Bahnhöfen genügen 1,1 km auf 40 km/h.
 
-**Zusätzliche Ausweiche:**
+**Zusätzliche Ausweiche** (als Bahnhof mit 20/15 km/h, V_max 50 km/h):
 
-- **Raitis:** Die Erhöhungslänge für den 15-Minuten-Takt mit 10 Kursen sinkt von 1,9 auf 0,9 km.
-- **Brandeck:** Ohne V_zul-Erhöhung bleibt der Kursbedarf bei 12; für 10 Kurse ist dieselbe
-  Erhöhungslänge nötig wie ohne Ausweiche Brandeck. 9 Kurse erfordern 5,6 km Erhöhungslänge.
+- **Raitis:** Die Erhöhungslänge für den 15-Minuten-Takt mit 10 Kursen sinkt von 3,0 auf 2,2 km.
+- **Brandeck:** keine Wirkung auf Kursbedarf oder Erhöhungslänge. Der zusätzliche Bahnhof kostet
+  sogar Fahrzeit, weil Brandeck heute als Bahnhaltestelle mit 25 km/h durchfahren wird.
 
-## Variante B: 20-Minuten-Takt bis Fulpmes – 8 Kurse, mit 640 m Erhöhungslänge 7
+## Variante B: 20-Minuten-Takt bis Fulpmes – 8 Kurse, mit 290 m Erhöhungslänge 7
 
 - **Ist-Zustand:** Kreuzungsstellen Hölltal, Mutters, Feldeler, Telfer Wiesen und Telfes. Die
   Kreuzungsaufenthalte betragen zusammen 12 Minuten je Umlauf, weil die Ausweichen nicht im
-  Fahrzeitabstand von 10 Minuten liegen. Umlaufzeit 146 Minuten, also **8 Kurse**, 3 mehr als heute.
+  Fahrzeitabstand von 10 Minuten liegen. Umlaufzeit 147 Minuten, also **8 Kurse**, 3 mehr als heute.
   (Die erste Fassung dieser Analyse ging von je einer Minute Kreuzungsaufenthalt in Hölltal,
   Nockhofweg, Kreith und Luimes aus; mit den heutigen Fahrzeiten ist das nicht möglich.)
-- **Mit 640 m Erhöhungslänge** bei Hölltal werden Sonnenburgerhof, Mutters, Feldeler, Telfer Wiesen
-  und Telfes Kreuzungsstellen. Umlaufzeit 139 Minuten, also **7 Kurse**.
+- **Mit 290 m Erhöhungslänge** (Innsbrucker Tunnel, Ausfahrt Hölltal) werden Sonnenburgerhof,
+  Mutters, Feldeler, Telfer Wiesen und Telfes Kreuzungsstellen. Umlaufzeit 140 Minuten, also
+  **7 Kurse**. Dasselbe erreichen 30/20 km/h in den Bahnhöfen ohne V_zul-Erhöhung.
 - **Fahrzeuge:** 7–8 Kurse erfordern nahezu alle 8 Fahrzeuge mit Zugleitsystem-Ausrüstung, ohne
   Betriebsreserve. Weitere Stadtfahrzeuge müssten nachgerüstet und je Schicht 2–3 Dienste mehr
   besetzt werden.
 - **Anschlüsse:** Der 20-Minuten-Takt passt nicht zum 30/60-Minuten-Takt von ÖBB und VVT. Am Hbf und
   am Westbahnhof bestünden nur bei jeder dritten Fahrt die heutigen Anschlüsse.
 
-## Variante C: 15-Minuten-Takt bis Fulpmes – 10 Kurse mit 1,9 km Erhöhungslänge
+## Variante C: 15-Minuten-Takt bis Fulpmes – 10 Kurse mit 3,0 km Erhöhungslänge
 
-- **Ist-Zustand:** fahrbar, aber mit Kreuzungen in allen Ausweichen und 42 Minuten
+- **Ist-Zustand:** fahrbar, aber mit Kreuzungen in allen Ausweichen und 43 Minuten
   Kreuzungsaufenthalt je Umlauf. Das ergibt **12 Kurse**, mehr als Fahrzeuge vorhanden sind.
-- **Mit 1,9 km Erhöhungslänge** (V_max 40 km/h genügt): **10 Kurse**, Kreuzungsstellen
-  Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen und Telfes, Umlaufzeit
-  148 Minuten. Das ist der doppelte Kursbedarf von heute.
-- **Weniger als 10 Kurse** erfordern Überhöhung und V_max 70 km/h.
+- **Mit 3,0 km Erhöhungslänge** auf 40–50 km/h (oder 1,1 km zusammen mit 30/20 km/h in den
+  Bahnhöfen): **10 Kurse**, Kreuzungsstellen Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith,
+  Telfer Wiesen und Telfes, Umlaufzeit 149 Minuten. Das ist der doppelte Kursbedarf von heute.
+- **Weniger als 10 Kurse** sind mit 20/15 km/h in den Bahnhöfen nicht erreichbar.
 - Ein 15-Minuten-Takt nur bis Kreith bräuchte bereits 8 Kurse.
 
 ## Weitere Ansätze
@@ -290,14 +341,19 @@ dazu a_q = 1,0 m/s² mit V_max 70 km/h):
 Dem stehen rund 210 Zug-km je Tag, kürzere Wendezeiten, Pausen über Ablösen und weniger Pufferzeit
 gegenüber.
 
-Als zweiter Schritt: **V_zul-Erhöhung auf 40 km/h an den langsamsten Abschnitten**, rund 2 km
-Erhöhungslänge in neun Abschnitten mit heute 15–25 km/h. Fahrzeitgewinn gut 5 Minuten je Umlauf;
-Hbf – Fulpmes in rund 60 Minuten; die Pufferzeit, die Variante A durch kürzere Wendezeiten verliert,
-wird ausgeglichen. Der Kursbedarf sinkt dadurch nicht; dafür wären Überhöhungen und V_max 70 km/h
-nötig.
+Als zweiter Schritt, in dieser Reihenfolge:
+
+1. **V_zul-Erhöhung auf 40 km/h an den langsamsten Abschnitten der freien Strecke:** rund 2,3 km in
+   zwölf Abschnitten mit heute 15–25 km/h, davon 240 m im Innsbrucker Tunnel. Fahrzeitgewinn gut
+   5 Minuten je Umlauf; Hbf – Fulpmes in rund 60 Minuten; die Pufferzeit, die Variante A durch
+   kürzere Wendezeiten verliert, wird ausgeglichen.
+2. **Höhere Bahnhofsgeschwindigkeit (30/20 km/h):** knapp 6 Minuten je Umlauf ohne Gleisbau, aber
+   mit signaltechnisch gesicherter Ein- und Ausfahrt in zwölf Bahnhöfen.
+3. **4 statt 5 Kurse** im 30-Minuten-Takt erst mit beidem und rund 6 km Erhöhungslänge, dann ohne
+   Pufferzeit über die Mindestwendezeiten hinaus.
 
 20- und 15-Minuten-Takt bleiben auch mit V_zul-Erhöhung aufwendig (7 bzw. 10 Kurse); der
-20-Minuten-Takt passt zudem nicht zu den Anschlussknoten. Eine Ausweiche Brandeck allein senkt den
+20-Minuten-Takt passt zudem nicht zu den Anschlussknoten. Eine Ausweiche Brandeck senkt den
 Kursbedarf nicht.
 
 Ob V_zul an Eisenbahnkreuzungen, Weichen und Stellen mit eingeschränktem Sichtraum erhöht werden
