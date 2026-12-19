@@ -155,3 +155,165 @@ pub fn knot_clocks(
     }
     svg.finish()
 }
+
+/// strip plot: one row per label, one dot per value; a thick tick marks the row's best value.
+/// `ticks`: x axis values to label
+pub fn strip(
+    title: &str,
+    sub: &str,
+    xlabel: &str,
+    rows: &[(String, Vec<f64>, usize)],
+    fmt: &dyn Fn(f64) -> String,
+) -> String {
+    let (left, right, top, rowh) = (250.0, 40.0, 80.0, 34.0);
+    let w = 900.0;
+    let h = top + rows.len() as f64 * rowh + 70.0;
+    let all: Vec<f64> = rows.iter().flat_map(|r| r.1.iter().copied()).collect();
+    let (mut lo, mut hi) = (
+        all.iter().cloned().fold(f64::INFINITY, f64::min),
+        all.iter().cloned().fold(f64::NEG_INFINITY, f64::max),
+    );
+    let pad = (hi - lo).max(1.0) * 0.05;
+    lo -= pad;
+    hi += pad;
+    let x = |v: f64| left + (v - lo) / (hi - lo) * (w - left - right);
+    let mut svg = Svg::new(w, h);
+    svg.text(16.0, 28.0, title, 16.0, "start", TEXT, 600);
+    svg.text(16.0, 48.0, sub, 11.0, "start", TEXT2, 400);
+    // grid
+    let step = nice_step((hi - lo) / 6.0);
+    let mut g = (lo / step).ceil() * step;
+    while g <= hi {
+        svg.line(x(g), top - 10.0, x(g), top + rows.len() as f64 * rowh, GRID, 1.0);
+        svg.text(
+            x(g),
+            top + rows.len() as f64 * rowh + 16.0,
+            &fmt(g),
+            10.0,
+            "middle",
+            TEXT2,
+            400,
+        );
+        g += step;
+    }
+    svg.text(
+        (left + w - right) / 2.0,
+        h - 20.0,
+        xlabel,
+        11.0,
+        "middle",
+        TEXT2,
+        400,
+    );
+    for (i, (label, vals, series)) in rows.iter().enumerate() {
+        let y = top + i as f64 * rowh + rowh / 2.0;
+        svg.text(left - 12.0, y + 4.0, label, 12.0, "end", TEXT, 400);
+        for (j, v) in vals.iter().enumerate() {
+            // deterministic jitter so that equal values stay visible
+            let jy = ((j * 7919) % 11) as f64 - 5.0;
+            svg.raw("<g>");
+            svg.title(&format!("{label}: {}", fmt(*v)));
+            svg.circle(x(*v), y + jy, 4.0, SERIES[*series], "#ffffff", 1.5);
+            svg.raw("</g>");
+        }
+        if let Some(b) = vals.iter().cloned().reduce(f64::min) {
+            svg.line(x(b), y - 11.0, x(b), y + 11.0, TEXT, 2.0);
+            svg.text(x(b) - 6.0, y - 8.0, &fmt(b), 10.0, "end", TEXT, 600);
+        }
+    }
+    svg.finish()
+}
+
+pub fn nice_step(raw: f64) -> f64 {
+    let p = 10f64.powf(raw.log10().floor());
+    let f = raw / p;
+    let n = if f < 1.5 {
+        1.0
+    } else if f < 3.5 {
+        2.0
+    } else if f < 7.5 {
+        5.0
+    } else {
+        10.0
+    };
+    n * p
+}
+
+/// line chart, one y axis; series: (label, points, series slot); labels at the line ends
+pub fn lines(
+    title: &str,
+    sub: &str,
+    xlabel: &str,
+    ylabel: &str,
+    series: &[(String, Vec<(f64, f64)>, usize)],
+    ymax: f64,
+    fmt: &dyn Fn(f64) -> String,
+) -> String {
+    let (left, right, top, bottom) = (70.0, 190.0, 80.0, 60.0);
+    let (w, h) = (900.0, 460.0);
+    let xmax = series
+        .iter()
+        .flat_map(|s| s.1.iter().map(|p| p.0))
+        .fold(1.0, f64::max);
+    let x = |v: f64| left + v / xmax * (w - left - right);
+    let y = |v: f64| top + (1.0 - v / ymax) * (h - top - bottom);
+    let mut svg = Svg::new(w, h);
+    svg.text(16.0, 28.0, title, 16.0, "start", TEXT, 600);
+    svg.text(16.0, 48.0, sub, 11.0, "start", TEXT2, 400);
+    let ys = nice_step(ymax / 5.0);
+    let mut g = 0.0;
+    while g <= ymax + 1e-9 {
+        svg.line(left, y(g), w - right, y(g), GRID, 1.0);
+        svg.text(left - 8.0, y(g) + 4.0, &fmt(g), 10.0, "end", TEXT2, 400);
+        g += ys;
+    }
+    let xs = nice_step(xmax / 8.0);
+    let mut g = 0.0;
+    while g <= xmax + 1e-9 {
+        svg.text(
+            x(g),
+            h - bottom + 18.0,
+            &format!("{g:.0}"),
+            10.0,
+            "middle",
+            TEXT2,
+            400,
+        );
+        g += xs;
+    }
+    svg.text(
+        (left + w - right) / 2.0,
+        h - 16.0,
+        xlabel,
+        11.0,
+        "middle",
+        TEXT2,
+        400,
+    );
+    svg.text(16.0, top - 14.0, ylabel, 11.0, "start", TEXT2, 400);
+    let mut ends: Vec<(f64, String, usize)> = Vec::new();
+    for (label, pts, s) in series {
+        let d: String = pts
+            .iter()
+            .enumerate()
+            .map(|(i, (a, b))| format!("{}{:.1},{:.1}", if i == 0 { "M" } else { "L" }, x(*a), y(*b)))
+            .collect();
+        svg.raw(&format!(
+            r#"<path d="{d}" fill="none" stroke="{}" stroke-width="2" stroke-linejoin="round"/>"#,
+            SERIES[*s % SERIES.len()]
+        ));
+        if let Some(&(a, b)) = pts.last() {
+            svg.circle(x(a), y(b), 4.0, SERIES[*s % SERIES.len()], "#ffffff", 1.5);
+            ends.push((y(b), label.clone(), *s));
+        }
+    }
+    // end labels, pushed apart
+    ends.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let mut last = f64::NEG_INFINITY;
+    for (yy, label, _) in ends {
+        let yy = yy.max(last + 15.0);
+        svg.text(w - right + 10.0, yy + 4.0, &label, 11.0, "start", TEXT, 400);
+        last = yy;
+    }
+    svg.finish()
+}

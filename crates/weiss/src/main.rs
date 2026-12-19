@@ -7,6 +7,7 @@
 mod basemap;
 mod check;
 mod figures;
+mod grow;
 mod model;
 mod opt;
 mod svg;
@@ -49,6 +50,7 @@ fn main() {
     match args.first().map(String::as_str) {
         Some("pesp") => pesp(&args),
         Some("check") => check_cmd(&args),
+        Some("explore") => explore(&args),
         _ => {
             eprintln!(
                 "usage: weiss pesp <netz.toml> [--out dir] [--iter n] [--restarts n] [--vehicle w] [--free-border]"
@@ -228,4 +230,152 @@ fn check_cmd(args: &[String]) {
     md.push_str(&check::uneven(&net, &today, &[0, 1]));
     std::fs::write(out.join("check.md"), &md).unwrap();
     println!("{md}");
+}
+
+/// path dependence: many blank-sheet starts and the incremental construction in different orders
+fn explore(args: &[String]) {
+    let net = model::load(&args[1]);
+    let p = params(args);
+    let out = PathBuf::from(arg(args, "--out").unwrap_or_else(|| "/tmp/weiss".into()));
+    let name = arg(args, "--name").unwrap_or_else(|| "Österreich".into());
+    std::fs::create_dir_all(&out).unwrap();
+    let prob = Problem::new(&net, p.clone());
+    let n: usize = arg(args, "--n").map(|v| v.parse().unwrap()).unwrap_or(48);
+    let today = prob.today();
+    let c_today = prob.cost(&today);
+    let t = std::time::Instant::now();
+    let from_today: Vec<f64> = (0..8)
+        .into_par_iter()
+        .map(|k| prob.anneal(&today, 100 + k as u64).1)
+        .collect();
+    let from_random: Vec<(f64, Vec<i32>)> = (0..n)
+        .into_par_iter()
+        .map(|k| {
+            let (o, c) = prob.anneal(&prob.random(1000 + k as u64), 2000 + k as u64);
+            (c, o)
+        })
+        .collect();
+    let planner = grow::planner_order(&prob, false);
+    let reverse = grow::planner_order(&prob, true);
+    let (o_pl, steps_pl) = grow::grow(&prob, &planner);
+    let (o_rv, steps_rv) = grow::grow(&prob, &reverse);
+    let random_orders: Vec<(Vec<grow::Step>, f64, f64)> = (0..n)
+        .into_par_iter()
+        .map(|k| {
+            let mut ord = planner.clone();
+            let mut rng = opt::Rng(0xABCDEF + k as u64 * 7919);
+            for i in (1..ord.len()).rev() {
+                ord.swap(i, rng.below(i + 1));
+            }
+            let (o, steps) = grow::grow(&prob, &ord);
+            let c = prob.cost(&o);
+            let (_, c2) = prob.anneal(&o, 3000 + k as u64);
+            (steps, c, c2)
+        })
+        .collect();
+    let pl_sa = prob.anneal(&o_pl, 77).1;
+    let rv_sa = prob.anneal(&o_rv, 78).1;
+    eprintln!("explore {:.1} s", t.elapsed().as_secs_f64());
+    let rows: Vec<(String, Vec<f64>, usize)> = vec![
+        ("heute (Netzgrafik)".into(), vec![c_today], 1),
+        ("Suche ab heute".into(), from_today.clone(), 0),
+        (
+            format!("Suche ab Zufall ({n})"),
+            from_random.iter().map(|r| r.0).collect(),
+            0,
+        ),
+        ("Aufbau: Fernverkehr zuerst".into(), vec![prob.cost(&o_pl)], 2),
+        ("  … danach Suche".into(), vec![pl_sa], 0),
+        ("Aufbau: Regionalverkehr zuerst".into(), vec![prob.cost(&o_rv)], 2),
+        ("  … danach Suche".into(), vec![rv_sa], 0),
+        (
+            format!("Aufbau: Zufallsreihenfolge ({n})"),
+            random_orders.iter().map(|r| r.1).collect(),
+            2,
+        ),
+        (
+            "  … danach Suche".into(),
+            random_orders.iter().map(|r| r.2).collect(),
+            0,
+        ),
+    ];
+    let fmt = |v: f64| format!("{:.0}", v / 1000.0);
+    std::fs::write(
+        out.join("pfadabhaengigkeit.svg"),
+        figures::strip(
+            &format!("Wie stark hängt das Ergebnis vom Start ab? ({name})"),
+            "Kosten = gewichtete Umsteigewartezeit + 60 je Fahrzeug + Konfliktstrafen; kleiner ist besser. Strich: bester Wert der Zeile.",
+            "Kosten (Tausend)",
+            &rows,
+            &fmt,
+        ),
+    )
+    .unwrap();
+    // growth curves
+    let curve = |st: &[grow::Step]| -> Vec<(f64, f64)> {
+        st.iter()
+            .enumerate()
+            .map(|(i, s)| ((i + 1) as f64, 100.0 * s.good))
+            .collect()
+    };
+    let len = steps_pl.len();
+    let median: Vec<(f64, f64)> = (0..len)
+        .map(|i| {
+            let mut v: Vec<f64> = random_orders
+                .iter()
+                .filter_map(|r| r.0.get(i).map(|s| 100.0 * s.good))
+                .collect();
+            v.sort_by(f64::total_cmp);
+            ((i + 1) as f64, v[v.len() / 2])
+        })
+        .collect();
+    std::fs::write(
+        out.join("aufbau.svg"),
+        figures::lines(
+            &format!("Weißes Blatt: Anschlussquote beim schrittweisen Aufbau ({name})"),
+            "Linien einzeln eingefügt, jede zur besten Minute für die schon gelegten. Anteil der Umsteigegewichte mit ≤ 5′ Wartezeit über der Mindestumsteigezeit.",
+            "gelegte Linien",
+            "gute Anschlüsse (%)",
+            &[
+                ("Fernverkehr zuerst".into(), curve(&steps_pl), 0),
+                ("Regionalverkehr zuerst".into(), curve(&steps_rv), 1),
+                ("Zufallsreihenfolge (Median)".into(), median, 2),
+            ],
+            100.0,
+            &|v| format!("{v:.0}"),
+        ),
+    )
+    .unwrap();
+    let med = |v: &mut Vec<f64>| {
+        v.sort_by(f64::total_cmp);
+        v[v.len() / 2]
+    };
+    let mut fr: Vec<f64> = from_random.iter().map(|r| r.0).collect();
+    let mut ro: Vec<f64> = random_orders.iter().map(|r| r.1).collect();
+    let mut ro2: Vec<f64> = random_orders.iter().map(|r| r.2).collect();
+    println!("| {name} | Kosten |\n| --- | --- |");
+    println!("| heute | {c_today:.0} |");
+    println!(
+        "| Suche ab heute (beste von 8) | {:.0} |",
+        from_today.iter().cloned().fold(f64::INFINITY, f64::min)
+    );
+    println!(
+        "| Suche ab Zufall, Median / beste von {n} | {:.0} / {:.0} |",
+        med(&mut fr.clone()),
+        fr.iter().cloned().fold(f64::INFINITY, f64::min)
+    );
+    println!(
+        "| Aufbau Fernverkehr zuerst / danach Suche | {:.0} / {pl_sa:.0} |",
+        prob.cost(&o_pl)
+    );
+    println!(
+        "| Aufbau Regionalverkehr zuerst / danach Suche | {:.0} / {rv_sa:.0} |",
+        prob.cost(&o_rv)
+    );
+    println!(
+        "| Aufbau Zufallsreihenfolge, Median / danach Suche | {:.0} / {:.0} |",
+        med(&mut ro),
+        med(&mut ro2)
+    );
+    let _ = &mut fr;
 }
