@@ -43,10 +43,22 @@ def grade(km):
     h = 0.2  # smoothed over 400 m, clipped to ±30 ‰
     return max(-0.03, min(0.03, (height(km + h) - height(km - h)) / (2 * h * 1000)))
 
+# stations with a passing loop (Rotholz: no crossings since 2021)
+LOOP_NAMES = {"Strass", "Schlitters-Bruck", "Gagering", "Fügen-Hart", "Uderns", "Kaltenbach-Stumm",
+              "Aschau", "Zell", "Ramsau-Hippach"}
+# ZB_BF_V=40: speed limits below 40 km/h within 0.35 km of a station with a passing loop or a
+# terminus are raised to 40 km/h (faster turnouts / station layout)
+BF_V = int(os.environ.get("ZB_BF_V", "0"))
+_nm = lambda p: p.get("label", "").replace(" im Zillertal", "").replace(" am Ziller", "")
+_st = [p["km"] for p in tr["points"] if _nm(p) in LOOP_NAMES | {"Jenbach", "Mayrhofen"}]
+
 def limit_at(km, d):
     for a, b, f, r in tr["speeds"]:
         if a <= km < b:
-            return f if d > 0 else r
+            v = f if d > 0 else r
+            if v < BF_V and any(a - 0.35 <= s <= b + 0.35 for s in _st):
+                v = BF_V
+            return v
     return 25
 
 def profile(d, veh, vmax=None):

@@ -162,65 +162,139 @@ Quellen:
 
 ## Takt und Garniturenbedarf
 
-Kreuzungsbedingung im symmetrischen Taktfahrplan (`scripts/zillertalbahn/plan.py`): Zwischen zwei
-Kreuzungen eines Zuges liegt eine Taktzeit an Berg- plus Talfahrzeit. Gekreuzt wird in einem Bahnhof
-mit Ausweiche (1 Minute Zuschlag) oder ohne Halt irgendwo auf einem zweigleisigen Abschnitt.
-Mindestwendezeit 5 Minuten an jedem Endbahnhof (Annahme).
+Kreuzungsbedingung im Taktfahrplan (`scripts/zillertalbahn/plan.py`): Zwischen zwei Kreuzungen
+eines Zuges liegt eine Taktzeit an Berg- plus Talfahrzeit; eine Differenz wird als
+Kreuzungsaufenthalt eingeplant. Gekreuzt wird in einem Bahnhof mit Ausweiche (1 Minute Zuschlag)
+oder ohne Halt irgendwo auf einem zweigleisigen Abschnitt. Die Wendezeiten liegen damit fest: Der
+Zug, der in der letzten Kreuzungsstelle vor Mayrhofen gekreuzt hat, muss nach der Wende dort wieder
+einen Zug kreuzen; Berg- und Talfahrt ab dieser Kreuzungsstelle und die Wendezeit ergeben zusammen
+ein Vielfaches der Taktzeit, ebenso in Jenbach. Mindestwendezeit 5 Minuten (Annahme).
 
 Annahme Ausweichen: alle Bahnhöfe des Streckenbands außer Rotholz. Ob jeder dieser Bahnhöfe eine für
 Kreuzungen nutzbare Ausweiche hat, ist nicht aus einer Quelle belegt; die Fahrplanaufenthalte von
 1–2 Minuten in Strass, Fügen-Hart, Uderns, Kaltenbach-Stumm, Aschau, Zell am Ziller und
 Ramsau-Hippach deuten darauf hin.
 
-| Taktzeit | Wendezug heute | Akku-Hybrid-Zug | Akku-Hybrid-Zug, 80 km/h | Akku-Hybrid-Zug, 80 km/h, Kreuzungsstelle bei Kapfing |
-| -------- | -------------- | --------------- | ------------------------ | ----------------------------------------------------- |
-| 30 min   | 4 (5)          | 4 (5)           | 4 (5)                    | 4 (5)                                                 |
-| 20 min   | 6              | 6               | 6                        | 6                                                     |
-| 15 min   | 9              | 9               | 9                        | 8                                                     |
+| Taktzeit | Wendezug heute | Akku-Hybrid-Zug | Akku-Hybrid-Zug, 80 km/h | stärkerer Zug, 80 km/h |
+| -------- | -------------- | --------------- | ------------------------ | ---------------------- |
+| 60 min   | 2              | 2               | 2                        | 2                      |
+| 30 min   | 4 (5)          | 4 (5)           | 4 (5)                    | 4 (5)                  |
+| 20 min   | 7              | 7               | 6                        | 6                      |
+| 15 min   | 11             | 11              | 11                       | 10                     |
 
-Garnituren je Taktzeit; in Klammern mit der heutigen Wende in Jenbach.
+Garnituren je Taktzeit; in Klammern mit der heutigen Fahrplanlage in Jenbach.
 
-- **30-Minuten-Takt:** Fahrzeit und Mindestwendezeiten ergeben 111 Minuten Umlaufzeit, also
-  4 Garnituren. Heute sind es 5, weil in Jenbach 31 Minuten gewendet wird. Bleibt die Fahrplanlage
-  in Jenbach (an :08, ab :09), sind 4 Garnituren erst mit einer Fahrzeit von höchstens 42 Minuten je
-  Richtung möglich (2 × Fahrzeit + 31 + 5 ≤ 120); die neuen Züge verlängern sonst nur die Wendezeit
-  in Mayrhofen. Die Studie: Weniger Umläufe gehen nur, wenn die Fahrzeit „deutlich unter 45 min“
-  liegt.
-- **20-Minuten-Takt:** 6 Garnituren mit allen Fahrzeugen. Mit dem Akku-Hybrid-Zug und 80 km/h liegen
-  die Kreuzungen so, dass praktisch keine Kreuzungsaufenthalte entstehen (Umlaufzeit 105 Minuten).
-  Am Knoten Jenbach wiederholen sich die Übergangszeiten zu den Zügen im 30-Minuten-Takt erst nach
-  einer Stunde.
-- **15-Minuten-Takt:** 9 Garnituren, mit Kreuzungen in acht Bahnhöfen und 22–27 Minuten
+- **30-Minuten-Takt:** 4 Garnituren mit Kreuzungen auf den drei zweigleisigen Abschnitten. Heute
+  sind es 5, weil in Jenbach 31 Minuten gewendet wird (an :08, ab :09). Bleibt diese Fahrplanlage,
+  bleibt es auch mit den neuen Zügen bei 5: Mit der festen Wende in Jenbach müssten die
+  Kreuzungsstellen bei 29 und 59 Minuten Berg- plus Talfahrt ab Jenbach liegen; dort gibt es keine.
+  Das gilt auch für Eilzüge ohne Halt an den Haltestellen (unten). Die Studie: Weniger Umläufe gehen
+  nur, wenn die Fahrzeit „deutlich unter 45 min“ liegt.
+- **20-Minuten-Takt:** 7 Garnituren mit den heutigen Zügen und mit dem Akku-Hybrid-Zug; 6 mit dem
+  Akku-Hybrid-Zug, wenn er 80 km/h fährt oder in den Bahnhöfen 40 km/h (unten). Am Knoten Jenbach
+  wiederholen sich die Übergangszeiten zu den Zügen im 30-Minuten-Takt erst nach einer Stunde.
+- **15-Minuten-Takt:** 11 Garnituren, mit Kreuzungen in acht Bahnhöfen und 22–27 Minuten
   Kreuzungsaufenthalt je Umlauf, weil Bahnhöfe und zweigleisige Abschnitte nicht im
-  Fahrzeitabstand von 7,5 Minuten liegen. Eine zusätzliche Kreuzungsstelle zwischen Kapfing und
-  Uderns (km 11,7–12,5) senkt den Bedarf auf 8 Garnituren: mit den heutigen Zügen als zweigleisiger
-  Abschnitt Kapfing – Uderns, mit dem Akku-Hybrid-Zug auch schon als Ausweiche in Kapfing. 7
-  Garnituren (Umlaufzeit höchstens 105 Minuten) sind auch mit einer zweiten zusätzlichen
-  Kreuzungsstelle in der Rechnung nicht erreichbar. Die Studie nennt für einen 15-Minuten-Takt „bis
-  zu 8 Einheiten“ plus Reserve und empfiehlt „10 Zügen (6 + 4 Angebotsverdichtung)“.
-- **Stärkerer Zug:** Mit 80 km/h ergibt die Rechnung schon ohne zusätzliche Kreuzungsstelle
-  8 Garnituren (Kreuzungen in Strass, Gagering, Uderns, Kaltenbach-Stumm, Aschau, Zell am Ziller und
-  Ramsau-Hippach); beim 30- und 20-Minuten-Takt ändert sich nichts. Der Unterschied zur Studienkurve
-  von 0,3 Minuten je Fahrt reicht hier, damit die Kreuzungen in die vorhandenen Bahnhöfe passen; das
-  Ergebnis hängt also empfindlich an den Annahmen.
+  Fahrzeitabstand von 7,5 Minuten liegen. 10 Garnituren: mit dem stärkeren Zug und 80 km/h, mit
+  einer Ausweiche in Kapfing (km 11,7) und dem Akku-Hybrid-Zug, mit den heutigen Zügen erst mit
+  einem zweigleisigen Abschnitt Kapfing – Uderns (km 11,7–12,5). Weniger als 10 Garnituren ergibt
+  keine der gerechneten Maßnahmen. Die Studie nennt für einen 15-Minuten-Takt „bis zu
+  8 Einheiten“ plus Reserve und empfiehlt „10 Zügen (6 + 4 Angebotsverdichtung)“; sie rechnet die
+  Wendezeiten nicht aus den Kreuzungsstellen.
+
+### Freie Taktzeiten und Endstellen
+
+Statt fester Taktzeiten: Für jede Taktzeit von 15 bis 60 Minuten und jede Endstelle mit Ausweiche
+rechnet `scan.py` den Garniturenbedarf und die **Pufferzeit** (Garnituren × Taktzeit minus Fahrzeit,
+Mindestwendezeiten und Kreuzungsaufenthalte, je Umlauf). Gezeigt ist die kürzeste Taktzeit je
+Garniturenzahl mit mindestens 2 Minuten Puffer, in Klammern der Puffer; Wende in Jenbach frei:
+
+| Garnituren | Fügen-Hart | Uderns     | Kaltenbach-Stumm | Aschau     | Zell      | Mayrhofen |
+| ---------- | ---------- | ---------- | ---------------- | ---------- | --------- | --------- |
+| 2          | 25 (8,0)   | 27 (2,9)   | 33 (3,3)         | 39 (3,8)   | 48 (8,4)  | 58 (5,2)  |
+| 3          | 19 (10,9)  | 21 (11,8)  | 26 (10,9)        | 29 (12,7)  | 30 (2,3)  | 42 (15,2) |
+| 4          | 15¹ (17,9) | 19 (20,8)  | 19 (6,2)         | 21 (9,5)   | 26 (11,3) | 29 (5,0)  |
+| 5          | 15¹        | 15¹ (15,8) | 17 (19,2)        | 19 (13,8)  | 21 (8,5)  | 25 (10,0) |
+| 6          | 15¹        | 15¹        | 17               | 17 (24,8)  | 19 (19,4) | 21 (6,3)  |
+| 7          | 15¹        | 15¹        | 15¹ (29,2)       | 15¹ (17,8) | 19        | 19 (7,4)  |
+
+Minuten, Wendezug heute; ¹ untere Grenze der Rechnung (15 Minuten). Mit dem Akku-Hybrid-Zug und
+80 km/h verschieben sich die Werte um 1–2 Minuten, zum Beispiel Mayrhofen mit 6 Garnituren 20
+statt 21 Minuten, mit 7 Garnituren 18 statt 19.
+
+- **Mit 5 Garnituren**, so vielen wie heute, sind ein 25-Minuten-Takt bis Mayrhofen oder ein
+  15-Minuten-Takt bis Uderns möglich.
+- **Mit 3 Garnituren** fährt ein 30-Minuten-Takt bis Zell, allerdings mit nur 2 Minuten Puffer.
+
+### Vordertal im 15-Minuten-Takt
+
+Für das Vordertal, wo nach dem Beschluss der ZVB von 2025 Oberleitung vorgesehen ist (Jenbach –
+Kaltenbach/Uderns, siehe [Neue Züge](#neue-züge-ausschreibung)): Takt 15 Minuten bis zur Endstelle, jede zweite Fahrt weiter nach Mayrhofen.
+Periodische Rechnung mit `pattern.py` (Rechenweg wie in der Stubaitalbahn-Analyse, mit zweigleisigen
+Abschnitten; Talfahrten in Jenbach im 15-Minuten-Abstand ±2 Minuten). Die Rechnung findet zulässige
+Fahrpläne, nicht sicher den besten; die Werte sind eine obere Grenze.
+
+| Endstelle des 15-Minuten-Takts | Wendezug heute | Akku-Hybrid-Zug | Akku-Hybrid-Zug, 80 km/h |
+| ------------------------------ | -------------- | --------------- | ------------------------ |
+| Fügen-Hart                     | 7              | 7               | 7                        |
+| Uderns                         | 8              | 7               | 7                        |
+| Kaltenbach-Stumm               | 9              | 9               | 9                        |
+
+Zum Vergleich: 30-Minuten-Takt bis Mayrhofen 4–5, 15-Minuten-Takt bis Mayrhofen 10–11 Garnituren.
+Ein 15-Minuten-Takt bis Fügen-Hart oder Uderns kostet also 2–3 Garnituren mehr als heute. Fahrzeit
+und Mindestwendezeiten allein ergäben 5–6; der Rest geht in Kreuzungsaufenthalten und Wendezeiten
+auf, die nicht in den Takt passen.
+
+### Geschwindigkeit in den Bahnhöfen
+
+In den Bahnhöfen mit Ausweiche gelten heute meist 30–40 km/h, in Jenbach, Zell und Mayrhofen
+25 km/h; Gagering hat keine eigene Beschränkung (VzG-Grafik).
+Gerechnet wurde, was eine Anhebung auf mindestens 40 bzw. 60 km/h im Bereich von 0,35 km um jeden
+Bahnhof mit Ausweiche und die Endbahnhöfe bringt (`ZB_BF_V`):
+
+| Bahnhöfe           | Wendezug heute: Fahrzeit / 20 min / 15 min | Akku-Hybrid-Zug: Fahrzeit / 20 min / 15 min |
+| ------------------ | ------------------------------------------ | ------------------------------------------- |
+| heute              | 50,4 min / 7 / 11                          | 48,5 min / 7 / 11                           |
+| mindestens 40 km/h | 48,8 min / 7 / 11                          | 46,9 min / 6 / 10                           |
+| mindestens 60 km/h | 47,6 min / 6 / 11                          | 45,3 min / 6 / 10                           |
+
+Fahrzeit Jenbach – Mayrhofen, Mittel beider Richtungen. Beim 30-Minuten-Takt bleibt es in allen
+Fällen bei 4 (5) Garnituren.
+
+### Eilzüge
+
+Ohne Halt an den Haltestellen (Rotholz, Kapfing, Ried, Angererbach-Ahrnbach, Erlach, Laimach,
+Bichl) sinkt die Fahrzeit mit den heutigen Zügen auf 43,6 Minuten, mit dem Akku-Hybrid-Zug und
+80 km/h auf 41,5 Minuten; mit Halt nur in Fügen-Hart, Kaltenbach-Stumm und Zell auf 39 bzw.
+37 Minuten. Am Garniturenbedarf ändert das nichts: 4 Garnituren im 30-Minuten-Takt, mit der
+heutigen Fahrplanlage in Jenbach 5.
+
+### Bus
+
+Die Buslinie 8330 Jenbach – Mayrhofen fährt am Dienstag 2027-03-09 12-mal je Richtung und braucht
+58–65 Minuten, der Zug 50 Minuten (Verbund-GTFS). Anders als im Stubaital ist hier der Zug das
+schnellere Verkehrsmittel.
 
 ## Ergebnis
 
 - **Heute** sind auf der bestehenden Infrastruktur rechnerisch möglich: 30-Minuten-Takt mit 4
   Garnituren statt 5, wenn die Wende in Jenbach nicht überschlagend sein muss; 20-Minuten-Takt mit
-  6; 15-Minuten-Takt mit 9.
+  7; 15-Minuten-Takt mit 11.
 - **Die Akku-Hybrid-Züge** verkürzen die Fahrt Jenbach – Mayrhofen nach dieser Rechnung um rund
-  2 Minuten, mit 80 km/h um rund 3 Minuten (Studie: rund 5 Minuten). Am Garniturenbedarf der
-  Taktzeiten ändert das allein nichts; beim 20-Minuten-Takt entfallen die Kreuzungsaufenthalte. Die
-  angenommene Beschleunigung liegt im Bereich vergleichbarer Schmalspur-Triebzüge, bei höherer
-  Geschwindigkeit eher vorsichtig; ein stärkerer Zug spart rund 0,3 Minuten mehr.
-- **Sechs neue Züge** reichen für den 30-Minuten-Takt mit 4–5 Garnituren und 1–2 Reservezügen und
-  rechnerisch für einen 20-Minuten-Takt ohne Reserve. Ein 15-Minuten-Takt braucht 8–9 Garnituren
-  und damit mehr Züge als ausgeschrieben, wie auch die Studie mit ihrer Empfehlung von 10 Zügen
-  zeigt.
-- **Für den 15-Minuten-Takt** ist eine Kreuzungsstelle bei Kapfing – Uderns die wirksamste einzelne
-  Ergänzung der Rechnung (9 → 8 Garnituren); mit einem stärkeren Zug und 80 km/h ergibt die Rechnung
-  8 Garnituren auch ohne sie.
+  2 Minuten, mit 80 km/h um rund 3 Minuten (Studie: rund 5 Minuten). Im 30-Minuten-Takt ändert das
+  am Garniturenbedarf nichts, auch nicht mit der heutigen Fahrplanlage in Jenbach (5). Im
+  20-Minuten-Takt spart der Akku-Hybrid-Zug mit 80 km/h eine Garnitur (6 statt 7). Die angenommene
+  Beschleunigung liegt im Bereich vergleichbarer Schmalspur-Triebzüge, bei höherer Geschwindigkeit
+  eher vorsichtig; ein stärkerer Zug spart rund 0,3 Minuten mehr.
+- **Sechs neue Züge** reichen für den 30-Minuten-Takt mit 4–5 Garnituren und 1–2 Reservezügen, und
+  rechnerisch für einen 20-Minuten-Takt ohne Reserve, wenn 80 km/h oder 40 km/h in den Bahnhöfen
+  gefahren werden. Ein 15-Minuten-Takt bis Mayrhofen braucht 10–11 Garnituren, mehr als
+  ausgeschrieben; die Studie empfiehlt 10 Züge.
+- **Ein 15-Minuten-Takt im Vordertal** (bis Fügen-Hart oder Uderns, jede zweite Fahrt bis
+  Mayrhofen) braucht nach der Rechnung 7 Garnituren, 2–3 mehr als der 30-Minuten-Takt.
+- **Höhere Geschwindigkeit in den Bahnhöfen** (mindestens 40 km/h) bringt 1,5 Minuten je Richtung
+  und mit dem Akku-Hybrid-Zug je eine Garnitur weniger im 20- und 15-Minuten-Takt. Eilzüge sparen
+  Fahrzeit, aber keine Garnitur.
 
 Ob und mit welchem Aufwand V_zul angehoben oder Ausweichen gebaut werden können, ist örtlich und
 betrieblich zu prüfen; die Rechnung beziffert nur Fahrzeit und Garniturenbedarf.
