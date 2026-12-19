@@ -1659,9 +1659,32 @@ export function corridorRuns(
 
 /** Base64 bitset, bit i = day i, MSB first. */
 export function encodeDays(days: Iterable<number>, n: number): string {
+  return bitsBase64(dayBits(days, n));
+}
+
+/** the bitset of encodeDays as bytes */
+function dayBits(days: Iterable<number>, n: number): Uint8Array {
   const bytes = new Uint8Array(Math.ceil(n / 8));
   for (const i of days) if (i >= 0 && i < n) bytes[i >> 3]! |= 0x80 >> (i & 7);
-  return Buffer.from(bytes).toString("base64");
+  return bytes;
+}
+
+const bitsBase64 = (bytes: Uint8Array) => Buffer.from(bytes).toString("base64");
+
+/** per running-days map and year length: each service's days as a bitset (dayBits), built once */
+const serviceBitsCache = new WeakMap<
+  Map<string, Set<number>>,
+  Map<number, Map<string, Uint8Array>>
+>();
+function serviceBits(days: Map<string, Set<number>>, n: number): Map<string, Uint8Array> {
+  let byN = serviceBitsCache.get(days);
+  if (!byN) serviceBitsCache.set(days, (byN = new Map()));
+  let m = byN.get(n);
+  if (!m) {
+    m = new Map([...days].map(([service, d]) => [service, dayBits(d, n)]));
+    byN.set(n, m);
+  }
+  return m;
 }
 
 export interface YearTrips {
@@ -1712,7 +1735,7 @@ export function buildCorridor(
   const n = Temporal.PlainDate.from(begin).until(end).days + 1;
   const merged = new Map<
     string,
-    { t: Omit<CorridorTrain, "days">; days: Set<number>; segs?: [number, number, string][] }
+    { t: Omit<CorridorTrain, "days">; days: Uint8Array; segs?: [number, number, string][] }
   >();
   const src = (year ?? { feed }).feed;
   /** station pairs (lo-hi) where trains leave the line in between → their train-days */
@@ -1743,6 +1766,7 @@ export function buildCorridor(
     const trip = src.trips[i]!;
     const tripDays = year ? year.days.get(trip.service) : new Set([0]);
     if (!tripDays?.size) continue;
+    const tripBits = year ? serviceBits(year.days, n).get(trip.service)! : dayBits([0], n);
     const first = trip.stops[0]!.st;
     const origin = src.stations.get(first)?.name ?? first;
     const tp = withPassing ? withPassing(trip) : trip;
@@ -1762,7 +1786,7 @@ export function buildCorridor(
       if (si === idx.get(firstStop.st) && !startKey.has(trip.id)) startKey.set(trip.id, key);
       let m = merged.get(key);
       if (!m) {
-        merged.set(key, (m = { t, days: new Set() }));
+        merged.set(key, (m = { t, days: new Uint8Array(tripBits.length) }));
         // the line of each stretch between two of its corridor stations (once per run)
         if (lineOf) {
           const distAt = new Map<number, number>();
@@ -1781,7 +1805,7 @@ export function buildCorridor(
           }
         }
       }
-      for (const d of tripDays) m.days.add(d);
+      for (let b = 0; b < tripBits.length; b++) m.days[b]! |= tripBits[b]!;
     }
   }
   // the line of every stretch (merged where consecutive stretches share it); the build keeps only
@@ -1794,7 +1818,7 @@ export function buildCorridor(
       if (last && last[1] === i && last[2] === line) last[1] = j;
       else via.push([i, j, line]);
     }
-    const train = { ...t, days: encodeDays(days, n), ...(via.length ? { via } : {}) };
+    const train = { ...t, days: bitsBase64(days), ...(via.length ? { via } : {}) };
     trainOf.set(key, train);
     return train;
   });
