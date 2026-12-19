@@ -62,11 +62,14 @@ export class CsvParser {
           this.inQuotes = false;
           // fall through to unquoted handling of c
         } else {
-          if (c === 34) {
-            this.field += s.slice(start, i);
-            this.quotePending = true;
-            start = i + 1;
-          }
+          // the quoted text up to the next quote at once (a character at a time took most of
+          // the time for feeds quoting every field)
+          const k = c === 34 ? i : s.indexOf('"', i);
+          if (k < 0) break;
+          this.field += s.slice(start, k);
+          this.quotePending = true;
+          start = k + 1;
+          i = k;
           continue;
         }
       }
