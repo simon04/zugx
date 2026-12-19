@@ -162,16 +162,15 @@ export class LineRecords {
     }
     let pos = 0;
     const n = s.length;
-    let q = s.indexOf('"');
     while (pos < n) {
       let nl = s.indexOf("\n", pos);
       if (nl < 0) {
         if (!last) break;
         nl = n;
       }
-      if (q >= 0 && q < pos) q = s.indexOf('"', pos);
-      if (q < 0 || q > nl) {
-        const l = s.charCodeAt(nl - 1) === 13 ? s.slice(pos, nl - 1) : s.slice(pos, nl);
+      // (quotes looked for in the line, not in the rest of the chunk: that costs its length per line)
+      const l = s.charCodeAt(nl - 1) === 13 ? s.slice(pos, nl - 1) : s.slice(pos, nl);
+      if (!l.includes('"')) {
         pos = nl + 1;
         if (!l.length) continue;
         const fields = l.split(",");
