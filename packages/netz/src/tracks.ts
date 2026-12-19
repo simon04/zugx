@@ -34,16 +34,37 @@ export interface RailWays {
   ways: { nodes: number[]; tags: Record<string, string> }[];
   coords: Record<string, Coord>;
 }
-/** polylines with a track count: the main/branch line tracks of the given line refs */
-export function wayTracks(ex: RailWays, refs: Set<string>): { pts: Coord[]; tr: number }[] {
-  return ex.ways.flatMap((w) => {
+/**
+ * per extract: its main/branch line tracks by line ref, as polylines with a track count, each
+ * list in the ways' order with their index (asked for once per sheet: built once)
+ */
+const tracksByRef = new WeakMap<RailWays, Map<string, { i: number; pts: Coord[]; tr: number }[]>>();
+function byRef(ex: RailWays) {
+  let m = tracksByRef.get(ex);
+  if (m) return m;
+  m = new Map();
+  ex.ways.forEach((w, i) => {
     const t = w.tags;
-    if (!refs.has(t.ref ?? "") || t.service || (t.usage !== "main" && t.usage !== "branch"))
-      return [];
+    if (t.service || (t.usage !== "main" && t.usage !== "branch")) return;
     const pd = t["railway:preferred_direction"];
     const pts = w.nodes.map((n) => ex.coords[n]).filter((c): c is Coord => !!c);
-    return pts.length > 1 ? [{ pts, tr: pd === "forward" || pd === "backward" ? 2 : 1 }] : [];
+    if (pts.length < 2) return;
+    const ref = t.ref ?? "";
+    let l = m!.get(ref);
+    if (!l) m!.set(ref, (l = []));
+    l.push({ i, pts, tr: pd === "forward" || pd === "backward" ? 2 : 1 });
   });
+  tracksByRef.set(ex, m);
+  return m;
+}
+
+/** polylines with a track count: the main/branch line tracks of the given line refs */
+export function wayTracks(ex: RailWays, refs: Set<string>): { pts: Coord[]; tr: number }[] {
+  const m = byRef(ex);
+  return [...refs]
+    .flatMap((r) => m.get(r) ?? [])
+    .sort((a, b) => a.i - b.i)
+    .map(({ pts, tr }) => ({ pts, tr }));
 }
 /** VzG network pieces as polylines with a track count (fallback without the OSM extract) */
 export const pieceTracks = (pieces: { line: string; tr: number }[]) =>
