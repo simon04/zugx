@@ -160,11 +160,13 @@ export default defineConfig({
           // the federal states' Netzgrafiks and all Netzgrafik-Editor exports
           "**/netzr-*.js",
           "**/nge-*.json",
+          // the loaders of the ~15,000 departure plans (1.8 MB): only the plan pages need it
+          "**/departure-files-*.js",
         ],
         runtimeCaching: [
           {
             urlPattern:
-              /\/assets\/((corridor-|vzg-|dep-|runs-|work-|netzr-|stats-\d{4}-|trains-\d{4}\.full-|punctuality-\d{4}-)[^/]+\.js|nge-[^/]+\.json)$/,
+              /\/assets\/((corridor-|vzg-|dep-|runs-|work-|netzr-|departure-files-|stats-\d{4}-|trains-\d{4}\.full-|punctuality-\d{4}-)[^/]+\.js|nge-[^/]+\.json)$/,
             handler: "CacheFirst",
             options: { cacheName: "zugx-data", expiration: { maxEntries: 40 } },
           },
