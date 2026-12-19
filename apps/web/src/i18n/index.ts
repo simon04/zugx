@@ -1,18 +1,28 @@
 // Minimal i18n (replaces vue-i18n): nested message objects per locale, `{name}` interpolation,
 // English fallback, reactive locale. Keys are type-checked against the English messages.
+// English is built in; another locale's messages are a chunk of their own, loaded when chosen (the
+// app waits for the current one before it mounts: {@link loadLocale}).
 import { useLocalStorage } from "@vueuse/core";
-import { watchEffect, type App } from "vue";
-import de from "./de.ts";
+import { shallowReactive, watch, watchEffect, type App } from "vue";
 import en from "./en.ts";
-import es from "./es.ts";
-import it from "./it.ts";
-import sl from "./sl.ts";
 
 export const LOCALES = ["en", "de", "it", "sl", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 type Messages = typeof en;
-const MESSAGES: Record<Locale, Messages> = { en, de, it, sl, es };
+const LOADERS: Record<Exclude<Locale, "en">, () => Promise<{ default: Messages }>> = {
+  de: () => import("./de.ts"),
+  it: () => import("./it.ts"),
+  sl: () => import("./sl.ts"),
+  es: () => import("./es.ts"),
+};
+/** the messages loaded so far (reactive: a locale's arriving re-renders what fell back) */
+const MESSAGES = shallowReactive<Partial<Record<Locale, Messages>>>({ en });
+
+/** loads a locale's messages (until then, and if that fails, English is shown) */
+export async function loadLocale(l: Locale): Promise<void> {
+  if (l !== "en" && !MESSAGES[l]) MESSAGES[l] = (await LOADERS[l]()).default;
+}
 
 /** dotted paths to string messages, e.g. "nav.trains" */
 type Leaves<T, P extends string = ""> = {
@@ -58,6 +68,7 @@ export const locale = useLocalStorage<Locale>("zugx:lang", browserLocale(), {
   serializer: { read: (v) => (isLocale(v) ? v : browserLocale()), write: (v) => v },
 });
 watchEffect(() => (document.documentElement.lang = locale.value));
+watch(locale, (l) => void loadLocale(l).catch((e) => console.warn(`zugx: ${l} not loaded:`, e)));
 
 const lookup = (messages: unknown, key: string): unknown =>
   key

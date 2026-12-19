@@ -33,8 +33,9 @@ describe("i18n", () => {
     expect(i18n.t("journeys.transfer")).toBe("Transfer {min} min");
     expect(i18n.t("journeys.transfer", { min: undefined })).toBe("Transfer  min");
   });
-  it("follows the reactive locale; tm returns raw values", () => {
+  it("follows the reactive locale; tm returns raw values", async () => {
     i18n.setLocale("de");
+    await i18n.loadLocale("de");
     expect(i18n.t("nav.trains")).toBe(de.nav.trains);
     expect(i18n.tm("weekdays")).toEqual(de.weekdays);
     expect(i18n.hafasLang()).toBe("deu");
