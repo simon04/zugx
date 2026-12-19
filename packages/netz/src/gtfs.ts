@@ -5,8 +5,7 @@
  */
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { Unzip, UnzipInflate } from "fflate";
-import { fetchFeeds } from "@zugx/gtfs";
+import { fetchFeeds, streamZip } from "@zugx/gtfs";
 import { csvRecords, textChunks } from "./csv.ts";
 
 export interface Station {
@@ -386,26 +385,13 @@ export async function loadShapes(wanted: Set<string>): Promise<Map<string, Shape
     if (existsSync(p)) for (const c of textChunks(readFileSync(p))) text(c, false);
     text("", true);
   } else {
-    const zip = readFileSync(feed!);
-    await new Promise<void>((resolve, reject) => {
+    await streamZip(feed!, (name) => {
+      if (!name.endsWith("shapes.txt")) return undefined;
       const decoder = new TextDecoder();
-      const uz = new Unzip();
-      uz.register(UnzipInflate);
-      let found = false;
-      uz.onfile = (f) => {
-        if (!f.name.endsWith("shapes.txt")) return;
-        found = true;
-        f.ondata = (err, data, final) => {
-          if (err) return reject(err);
-          text(decoder.decode(data, { stream: !final }), final);
-          if (final) resolve();
-        };
-        f.start();
+      return {
+        data: (chunk) => text(decoder.decode(chunk, { stream: true }), false),
+        end: () => text(decoder.decode(), true),
       };
-      const CHUNK = 1 << 20;
-      for (let i = 0; i < zip.length; i += CHUNK)
-        uz.push(zip.subarray(i, i + CHUNK), i + CHUNK >= zip.length);
-      if (!found) resolve();
     });
   }
   const out = new Map<string, Shape>();
