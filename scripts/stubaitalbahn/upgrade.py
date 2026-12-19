@@ -4,7 +4,7 @@ from run import *
 from plan import times, CITY_OUT, CITY_BACK, HBF_MIN, FUL_MIN, RES, BUF, names, loops
 
 # optional 3rd argument: extra passing loops, e.g. "Mu Raitis|Mu Brandeck"
-EXTRA = [a for a in sys.argv[3:] if a != "-v"]
+EXTRA = [a for a in sys.argv[3:] if not a.startswith("-")]
 if EXTRA:
     loops = sorted(set(loops) | {i for i, n in enumerate(names) if n in EXTRA[0].split("|")})
 
@@ -81,6 +81,24 @@ end = NS
 inner = [l for l in loops if 0 < l < end]
 FIX = CITY_OUT + CITY_BACK + HBF_MIN + FUL_MIN
 print(f"a_q={AQ} max {CAP}: o+b heute {sum(base):.1f}, alles angehoben {C[(0, end)][-1][1]:.1f} min, {sum(st[1]-st[0]+1 for st in stretches)*DX:.0f} m")
+if "--gain" in sys.argv:
+    # minutes saved (uphill + downhill) against metres raised, best stretches first, whole line
+    print("   Meter   spart (Berg+Tal)   Stellen")
+    marks = iter([250, 500, 1000, 1500, 2000, 3000, 4000, 6000, 8000, 10000, 15000, 20000])
+    mark, prev = next(marks), 0
+    full = C[(0, NS)]
+    for k, (m, t, ch) in enumerate(full):
+        if m >= mark or k == len(full) - 1:
+            print(f"  {m:6.0f}   {sum(base) - t:5.1f} min")
+            if "-v" in sys.argv:
+                for st in sorted(ch[prev:], key=lambda e: e[0]):
+                    a, b, key = st; s = key[0]
+                    print(f"        km {xs[a]:6.3f}–{xs[b]+DX/1000:6.3f} ({(b-a+1)*DX:4.0f} m) {key[1]:.0f}/{key[2]:.0f} → {key[3]}/{key[4]} km/h ({names[s]}–{names[s+1]})")
+                prev = len(ch)
+            while m >= mark:
+                mark = next(marks, math.inf)
+    sys.exit()
+
 for H in (60, 30, 20, 15):
     res = {}
     for n in range(0, len(inner) + 1):

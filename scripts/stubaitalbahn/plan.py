@@ -80,5 +80,5 @@ if __name__ == "__main__":
     report("Fahrplan heute (Minuten)", tt_o, tt_b)
     lo, lb = profile(+1, "now"), profile(-1, "now")
     report("heutige Höchstgeschwindigkeiten, Mindestfahrzeit + 5 %", *times(lo, lb))
-    for aq, cap in ((0.65, 50), (0.65, 60), (1.0, 70)):
+    for aq, cap in ((0.65, 40), (0.65, 50), (0.65, 60), (1.0, 70)):
         report(f"auf Bogengeschwindigkeit angehoben (a_q {aq} m/s², max. {cap} km/h)", *times(profile(+1, "curve", aq, cap), profile(-1, "curve", aq, cap)))

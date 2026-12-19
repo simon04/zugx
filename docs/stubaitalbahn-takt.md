@@ -105,43 +105,96 @@ Stubaitalbahnhof – Fulpmes (Skripte in `scripts/stubaitalbahn/`):
 
 Geprüft am heutigen Fahrplan: Das Modell braucht bergwärts 44,6 und talwärts 44,8 Minuten, der
 Fahrplan 48 und 46 Minuten. Mit 5 % Reserve sind es 46,5 und 46,7 Minuten. Das Modell bildet den
-Fahrplan also gut ab. Der heutige Fahrplan hat kaum Luft, und **ohne Änderungen an der Strecke
-gibt es nichts zu beschleunigen**.
+Fahrplan also gut ab. Der heutige Fahrplan hat kaum Luft, und **ohne höhere zulässige
+Geschwindigkeiten gibt es nichts zu beschleunigen**.
 
 ## Schneller auf den heutigen Gleisen
 
 Viele Abschnitte sind langsamer, als die Bögen erlauben würden. Beispiele: Hölltal – Natters mit
-20 km/h, Kreith – Telfer Wiesen mit 25–30 km/h, Nockhofweg – Raitis mit 20–30 km/h. Hebt man die
-Geschwindigkeit überall auf die Bogengeschwindigkeit an, also ohne neue Trasse, gerundet auf 5 km/h
-und gedeckelt auf die jeweils angenommene Höchstgeschwindigkeit, ergibt sich:
+20 km/h, Kreith – Telfer Wiesen mit 25–30 km/h, Nockhofweg – Raitis mit 20–30 km/h. Das Modell hebt
+die Geschwindigkeit auf die Bogengeschwindigkeit an, also ohne neue Trasse: abgerundet auf 5 km/h
+und gedeckelt auf eine angenommene Höchstgeschwindigkeit.
 
-| Annahme                                           | Berg     | Tal      | Gewinn je Richtung |
-| ------------------------------------------------- | -------- | -------- | ------------------ |
-| heute (zulässige Geschwindigkeit, mit Reserve)    | 46,5 min | 46,7 min | –                  |
-| Seitenbeschleunigung 0,65 m/s², höchstens 50 km/h | 36,4 min | 36,6 min | 10 min             |
-| Seitenbeschleunigung 0,65 m/s², höchstens 60 km/h | 35,7 min | 35,8 min | 11 min             |
-| Seitenbeschleunigung 1,0 m/s², höchstens 70 km/h  | 32,5 min | 32,6 min | 14 min             |
+| Annahme                                           | Berg     | Tal      | Gewinn je Richtung | angehoben |
+| ------------------------------------------------- | -------- | -------- | ------------------ | --------- |
+| heute (zulässige Geschwindigkeit, mit Reserve)    | 46,5 min | 46,7 min | –                  | –         |
+| Seitenbeschleunigung 0,65 m/s², höchstens 40 km/h | 39,2 min | 39,4 min | 7,3 min            | 13,1 km   |
+| Seitenbeschleunigung 0,65 m/s², höchstens 50 km/h | 37,2 min | 37,4 min | 9,3 min            | 16,3 km   |
+| Seitenbeschleunigung 0,65 m/s², höchstens 60 km/h | 36,6 min | 36,8 min | 9,9 min            | 16,3 km   |
+| Seitenbeschleunigung 1,0 m/s², höchstens 70 km/h  | 33,1 min | 33,2 min | 13,4 min           | 17,9 km   |
 
 - 0,65 m/s² ist ein komfortabler Wert ohne Überhöhung. 1,0 m/s² ist für stehende Fahrgäste
-  schon unangenehm und braucht in der Praxis Überhöhung; Überhöhungen sind in den Daten nicht enthalten.
-- Angehoben werden dafür 17,7 km, also fast die ganze Strecke.
+  schon unangenehm und braucht in der Praxis Überhöhung; Überhöhungen sind in den Daten nicht
+  enthalten.
+- Über 40–50 km/h hinaus bringt das Anheben wenig: Die Abschnitte zwischen den Halten sind kurz,
+  und die Bahn kommt kaum auf höhere Geschwindigkeiten.
 - **Nicht alles ist ein Bogen.** Einige der langsamsten Stellen erklären sich nicht aus dem Radius,
   zum Beispiel 20 km/h bei km 1,0–1,15 (Radius 230 m) und 15 km/h bei km 7,05–7,17 (Radius 210 m).
   Dort liegen vermutlich Eisenbahnkreuzungen, Weichen, Sichtbeschränkungen oder Brücken. Ob man
   dort schneller fahren darf, entscheidet das Modell nicht; es zeigt nur, was jede Stelle bringen
   würde.
 
+## Realistischer Rahmen: 30-Minuten-Takt, höchstens 40–50 km/h
+
+Mehr als 40–50 km/h sind auf der Strecke kaum zu erwarten, und ein dichterer Takt als 30 Minuten
+ist nicht realistisch. Was bringt dann ein maßvoller Ausbau?
+
+**Fahrzeuge spart er nicht.** Der 30-Minuten-Takt bis Fulpmes braucht mit 40 oder 50 km/h auch
+dann 5 Fahrzeuge, wenn die ganze Strecke angehoben wird: Der Umlauf sinkt auf 128 bzw. 123 Minuten,
+für 4 Fahrzeuge dürften es höchstens 120 sein. Das gelingt erst mit 1,0 m/s² und 70 km/h. Auch der
+Abend-Stundentakt bis Fulpmes bleibt bei 3 Fahrzeugen; für 2 müssten 12 km auf 40 km/h angehoben
+werden.
+
+**Er bringt Fahrzeit und Pünktlichkeit.** Die Stellen mit dem größten Gewinn je Meter zuerst
+(Minuten für Berg- und Talfahrt zusammen):
+
+| angehoben | höchstens 40 km/h | höchstens 50 km/h |
+| --------- | ----------------- | ----------------- |
+| 0,5 km    | 1,6 min           | 2,1 min           |
+| 1 km      | 3,3 min           | 3,4 min           |
+| 2 km      | 5,3 min           | 5,4 min           |
+| 3,4 km    | 7,4 min           | 7,6 min           |
+| 6 km      | 10,6 min          | 11,9 min          |
+| alles     | 14,6 min (13 km)  | 18,6 min (16 km)  |
+
+Die ersten zwei Kilometer bringen fast so viel wie die nächsten vier. Es sind fast nur die Stellen
+mit 15–25 km/h:
+
+| km          | Länge | heute | neu | zwischen                           |
+| ----------- | ----- | ----- | --- | ---------------------------------- |
+| 0,91–1,15   | 240 m | 20–25 | 40  | Stubaitalbahnhof – Sonnenburgerhof |
+| 3,33–3,88   | 545 m | 20–25 | 40  | Gärberbach – Hölltal – Natters     |
+| 6,66–6,71   | 50 m  | 25    | 40  | Mutters – Birchfeld                |
+| 7,05–7,27   | 215 m | 15–25 | 40  | Birchfeld – Nockhofweg             |
+| 7,71–8,01   | 305 m | 20    | 40  | Nockhofweg – Raitis                |
+| 8,73–9,05   | 320 m | 25    | 40  | Raitis – Feldeler                  |
+| 10,03–10,11 | 80 m  | 20–25 | 40  | Außerkreith – Kreith               |
+| 15,26–15,29 | 30 m  | 25    | 40  | Luimes – Telfes                    |
+| 17,51–17,77 | 260 m | 25    | 40  | StuBay – Fulpmes                   |
+
+(Geschwindigkeiten in km/h, beide Richtungen; zusammen 2,0 km für 5,3 Minuten.)
+
+Für **Variante A** heißt das:
+
+- **Fahrzeit:** Hbf – Fulpmes in etwa 60 statt 63 Minuten, Fulpmes – Hbf in etwa 63 statt
+  66 Minuten.
+- **Puffer:** Der Umlauf bleibt bei 150 Minuten (5 Fahrzeuge × 30 Minuten). Die gewonnenen
+  5 Minuten gehen in die Wenden: zusammen etwa 26 statt 21 Minuten in Fulpmes und am Hbf. Das
+  entschärft den größten Nachteil von Variante A, den knappen Puffer gegen Verspätungen.
+- Mit etwa 3,4 km wären es 7–8 Minuten, also gut ein Drittel mehr Wendezeit.
+
 ## Takte im Vergleich
 
-Fahrzeuge für den ganzen Tagestakt bis Fulpmes (Hbf – Fulpmes – Hbf, ohne Reservefahrzeuge), mit Wartezeit
-an den Kreuzungen je Umlauf:
+Der Vollständigkeit halber alle Takte. Fahrzeuge für den ganzen Tagestakt bis Fulpmes
+(Hbf – Fulpmes – Hbf, ohne Reservefahrzeuge), wenn die ganze Strecke angehoben ist, mit Wartezeit an
+den Kreuzungen je Umlauf:
 
-| Takt   | heute (Modell) | Bogen 0,65 m/s², 50 km/h | Bogen 0,65 m/s², 60 km/h | Bogen 1,0 m/s², 70 km/h |
-| ------ | -------------- | ------------------------ | ------------------------ | ----------------------- |
-| 60 min | 3              | 2                        | 2                        | 2                       |
-| 30 min | 5 (7 min)      | 4                        | 4                        | 4                       |
-| 20 min | 8 (12 min)     | 7 (12 min)               | 7 (9 min)                | 6 (8 min)               |
-| 15 min | 12 (42 min)    | 10 (22 min)              | 10 (23 min)              | 8 (13 min)              |
+| Takt   | heute (Modell) | 0,65 m/s², 40 km/h | 0,65 m/s², 50 km/h | 0,65 m/s², 60 km/h | 1,0 m/s², 70 km/h |
+| ------ | -------------- | ------------------ | ------------------ | ------------------ | ----------------- |
+| 60 min | 3              | 2                  | 2                  | 2                  | 2                 |
+| 30 min | 5 (7 min)      | 5 (8 min)          | 5 (7 min)          | 5 (7 min)          | 4 (1 min)         |
+| 20 min | 8 (12 min)     | 7 (8 min)          | 7 (11 min)         | 7 (12 min)         | 6 (7 min)         |
+| 15 min | 12 (42 min)    | 10 (26 min)        | 10 (21 min)        | 10 (22 min)        | 8 (12 min)        |
 
 - Heute bestimmen die Kreuzungen den Takt. Bei 15 Minuten stehen die Bahnen 42 Minuten je Umlauf
   in den Ausweichen, weil die Ausweichen nicht im 7,5-Minuten-Abstand liegen.
@@ -150,46 +203,36 @@ an den Kreuzungen je Umlauf:
 
 ### Wie viel Strecke für ein Fahrzeug weniger?
 
-Nicht jeder Meter ist gleich viel wert. Das Modell hebt die Abschnitte mit dem größten Gewinn je
-Meter zuerst an, bis die Kreuzungsfolge des Takts passt (Seitenbeschleunigung 0,65 m/s²,
-höchstens 60 km/h; in Klammern 1,0 m/s² und 70 km/h):
+Das Modell hebt die Abschnitte mit dem größten Gewinn je Meter zuerst an, bis die Kreuzungsfolge
+des Takts passt (Seitenbeschleunigung 0,65 m/s² mit höchstens 40 bzw. 50 km/h, dazu 1,0 m/s² mit
+70 km/h):
 
-| Takt   | heute | Fahrzeuge | anzuheben       | Kreuzungen                                                                   |
-| ------ | ----- | --------- | --------------- | ---------------------------------------------------------------------------- |
-| 60 min | 3     | 2         | 7,7 km (6,3 km) | Nockhofweg                                                                   |
-| 30 min | 5     | 4         | 8,2 km (6,9 km) | Mutters, Telfer Wiesen                                                       |
-| 20 min | 8     | 7         | 0,6 km (0,5 km) | Sonnenburgerhof, Mutters, Feldeler, Telfer Wiesen, Telfes                    |
-| 20 min | 8     | 6         | – (7,7 km)      | Sonnenburgerhof, Mutters, Kreith, Luimes                                     |
-| 15 min | 12    | 11        | 0,5 km (0,4 km) | alle außer Luimes                                                            |
-| 15 min | 12    | 10        | 1,4 km (1,2 km) | Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Telfes |
-| 15 min | 12    | 9         | – (4,2 km)      | Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Telfes                  |
-| 15 min | 12    | 8         | – (8,7 km)      | Hölltal, Mutters, Feldeler, Telfer Wiesen, Telfes                            |
+| Takt   | heute | Fahrzeuge | 40 km/h | 50 km/h | 1,0 m/s², 70 km/h | Kreuzungen                                                                   |
+| ------ | ----- | --------- | ------- | ------- | ----------------- | ---------------------------------------------------------------------------- |
+| 60 min | 3     | 2         | 11,8 km | 8,9 km  | 6,5 km            | Mutters                                                                      |
+| 30 min | 5     | 4         | –       | –       | 6,9 km            | Mutters, Telfer Wiesen                                                       |
+| 20 min | 8     | 7         | 0,8 km  | 0,6 km  | 0,5 km            | Sonnenburgerhof, Mutters, Feldeler, Telfer Wiesen, Telfes                    |
+| 20 min | 8     | 6         | –       | –       | 7,6 km            | Sonnenburgerhof, Mutters, Kreith, Luimes                                     |
+| 15 min | 12    | 11        | 0,5 km  | 0,5 km  | 0,4 km            | alle außer Luimes                                                            |
+| 15 min | 12    | 10        | 1,9 km  | 1,9 km  | 1,7 km            | Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Telfes |
+| 15 min | 12    | 9         | –       | –       | 5,0 km            | Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Telfes                  |
+| 15 min | 12    | 8         | –       | –       | 9,2 km            | Hölltal, Mutters, Feldeler, Telfer Wiesen, Telfes                            |
 
-„–“ heißt: mit 0,65 m/s² nicht erreichbar.
+„–“ heißt: nicht erreichbar.
 
-**Für den 15-Minuten-Takt mit 10 statt 12 Fahrzeugen** reichen 1,4 km in sechs Abschnitten:
-
-| km          | Länge | heute      | neu        | zwischen               |
-| ----------- | ----- | ---------- | ---------- | ---------------------- |
-| 7,71–8,01   | 305 m | 20 km/h    | 42 km/h    | Nockhofweg – Raitis    |
-| 8,73–9,05   | 320 m | 25 km/h    | 42–60 km/h | Raitis – Feldeler      |
-| 9,59–9,67   | 75 m  | 30 km/h    | 48 km/h    | Feldeler – Außerkreith |
-| 9,95–10,22  | 275 m | 20–35 km/h | 60 km/h    | Außerkreith – Kreith   |
-| 13,23–13,66 | 430 m | 30 km/h    | 57 km/h    | Telfer Wiesen – Luimes |
-| 15,26–15,29 | 30 m  | 25 km/h    | 60 km/h    | Luimes – Telfes        |
-
-Die letzten beiden Zeilen allein (460 m) sparen schon das erste Fahrzeug. Für den **20-Minuten-Takt
-mit 7 statt 8 Fahrzeugen** reichen 640 m um Hölltal: km 3,33–3,88 (20–25 km/h → 45–60 km/h) und
-km 4,27–4,36 (30 → 52 km/h).
-
-Für 8 Fahrzeuge im 15-Minuten-Takt müsste dagegen fast die ganze Strecke mit 1,0 m/s² befahren
-werden, also mit Überhöhungen. Das Ergebnis wäre ein Umlauf von genau 120 Minuten ohne jeden Puffer.
+- **15 Minuten mit 10 statt 12 Fahrzeugen:** 1,9 km auf 40 km/h, vor allem Nockhofweg – Feldeler
+  (km 7,71–9,05), Außerkreith – Kreith (km 9,98–10,11) und Luimes – Telfes (km 15,26–15,74).
+- **20 Minuten mit 7 statt 8 Fahrzeugen:** 640 m um Hölltal, km 3,33–3,88 (20–25 → 40–50 km/h) und
+  km 4,27–4,36 (30 → 50 km/h).
+- Für 8 Fahrzeuge im 15-Minuten-Takt müsste fast die ganze Strecke mit 1,0 m/s² und bis 70 km/h
+  befahren werden, also mit Überhöhungen. Das Ergebnis wäre ein Umlauf von genau 120 Minuten ohne
+  jeden Puffer.
 
 **Eine zusätzliche Ausweiche** hilft weniger als gedacht:
 
-- In **Raitis** sinkt der Bedarf für den 15-Minuten-Takt mit 10 Fahrzeugen von 1,4 auf 0,9 km.
+- In **Raitis** sinkt der Bedarf für den 15-Minuten-Takt mit 10 Fahrzeugen von 1,9 auf 0,9 km.
 - In **Brandeck** allein hilft sie nicht: Ohne Anheben bleiben es 12 Fahrzeuge, und 10 Fahrzeuge
-  brauchen gleich viel Anheben wie ohne Brandeck. Erst mit 4,5 km Anheben wären 9 Fahrzeuge
+  brauchen gleich viel Anheben wie ohne Brandeck. Erst mit 5,6 km Anheben wären 9 Fahrzeuge
   möglich.
 
 ## Variante B: 20-Minuten-Takt bis Fulpmes – 8 Fahrzeuge, mit 640 m Ausbau 7
@@ -207,22 +250,21 @@ werden, also mit Überhöhungen. Das Ergebnis wäre ein Umlauf von genau 120 Min
   (30/60 Minuten). Am Hbf und am Westbahnhof würden zwei von drei Fahrten die Anschlüsse
   verpassen.
 
-## Variante C: 15-Minuten-Takt bis Fulpmes – 10 Fahrzeuge mit 1,4 km Ausbau
+## Variante C: 15-Minuten-Takt bis Fulpmes – 10 Fahrzeuge mit 1,9 km Ausbau
 
 - **Heute:** Möglich, aber mit Kreuzungen in allen Ausweichen und 42 Minuten Wartezeit je Umlauf.
   Das sind **12 Fahrzeuge**, mehr als die Bahn hat.
-- **Mit 1,4 km schnellerer Strecke** (Tabelle oben) sind es **10 Fahrzeuge**. Kreuzungen in
+- **Mit 1,9 km schnellerer Strecke** (40 km/h genügen) sind es **10 Fahrzeuge**. Kreuzungen in
   Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen und Telfes, Umlauf 148
   Minuten. Das sind doppelt so viele Fahrzeuge wie heute.
-- **Weniger als 9 Fahrzeuge** gehen nur mit Überhöhungen auf praktisch der ganzen Strecke.
+- **Weniger als 10 Fahrzeuge** gehen nur mit Überhöhungen und bis 70 km/h.
 - Ein 15-Minuten-Takt nur bis Kreith bräuchte allein dafür 8 Fahrzeuge.
 
 ## Weitere Ideen
 
-- **Abends:** Nach etwa 21 Uhr fährt heute nur noch stündlich eine Bahn bis Kreith. Dafür reicht
-  1 Fahrzeug (Umlauf 60 Minuten). Fährt sie bis Fulpmes, dauert der Umlauf etwa 126 Minuten, es
-  braucht also 3 Fahrzeuge (2 mehr) in den Abendstunden. Fahrzeuge gäbe es genug, Personal
-  bräuchte es mehr.
+- **Abends:** Nach etwa 21 Uhr fährt heute nur noch stündlich eine Bahn bis Kreith (42 Minuten hin,
+  43–46 zurück, 22 Minuten Wende in Kreith). Das sind 2 Fahrzeuge. Bis Fulpmes (61 und 64 Minuten)
+  dauert der Umlauf mit den Mindestwenden 134 Minuten, es braucht also 3 Fahrzeuge, eines mehr.
 - **Taktverdichtung zu Spitzenzeiten:** Einzelne Verstärker Hbf – Mutters/Nockhofweg, etwa im
   Winter für die Muttereralmbahn, lassen sich nur dort einlegen, wo die Ausweichen zum
   30-Minuten-Raster passen (Hölltal, Feldeler). Das ist eher ein Thema für eigene Fahrpläne als
@@ -240,16 +282,15 @@ werden, also mit Überhöhungen. Das Ergebnis wäre ein Umlauf von genau 120 Min
 Die Kosten sind etwa 210 Zugkilometer pro Tag, kürzere Wendezeiten, Pausen über Ablösen und
 weniger Puffer gegen Verspätungen.
 
-Als zweiten Schritt lohnt es sich, **langsame Stellen anzuheben**, wo die Bögen es erlauben:
+Dazu passt als zweiter Schritt ein **maßvoller Ausbau auf 40 km/h an den langsamsten Stellen**:
+etwa 2 km in neun Abschnitten, vor allem dort, wo heute 15–25 km/h gelten. Das spart je Umlauf gut
+5 Minuten, verkürzt die Fahrt Hbf – Fulpmes auf etwa 60 Minuten und gibt Variante A den Puffer
+zurück, den die kürzeren Wenden kosten. Fahrzeuge spart das nicht; dafür bräuchte es Überhöhungen
+und Geschwindigkeiten bis 70 km/h.
 
-- Für Variante A bringt jede Minute Fahrzeitgewinn Puffer gegen Verspätungen. Mit etwa 8 km
-  angehobener Strecke würden sogar 4 statt 5 Fahrzeuge reichen.
-- Für einen späteren 15-Minuten-Takt sind 1,4 km in sechs Abschnitten der Hebel. Damit sinkt der
-  Bedarf von 12 auf 10 Fahrzeuge; das sind aber immer noch doppelt so viele wie heute, also
-  zusätzliche Fahrzeuge und Personal.
-- Ein 20-Minuten-Takt (7 Fahrzeuge mit 640 m Ausbau) passt nicht zu den Taktknoten und wird nicht
-  empfohlen.
-- Eine neue Ausweiche in Brandeck bringt allein nichts.
+20- und 15-Minuten-Takte bleiben auch mit Ausbau teuer (7 bzw. 10 Fahrzeuge), und ein 20-Minuten-Takt
+passt nicht zu den Taktknoten. Eine neue Ausweiche in Brandeck bringt allein nichts.
 
 Ob die angehobenen Geschwindigkeiten an Eisenbahnkreuzungen, Weichen und Sichtstellen zulässig
-sind, muss vor Ort geprüft werden.
+sind, muss vor Ort geprüft werden. Gerade die langsamsten Stellen sind oft keine Bögen, sondern
+Kreuzungen; dort hieße Ausbau eher eine bessere Sicherung als neue Gleise.

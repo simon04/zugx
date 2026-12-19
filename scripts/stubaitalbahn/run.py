@@ -62,8 +62,8 @@ def profile(d, mode, aq=0.65, cap=60, raised=None):
         if mode == "curve" and (raised is None or i in raised):
             r = radius_at(km)
             c = min(cap, curve_speed(r, aq)) if r else cap
-            v = max(v, c) if c > v else v
-            v = c if c > v else v
+            c = 5 * math.floor(c / 5)  # signed limits come in steps of 5 km/h
+            v = max(v, c)
         lim.append(min(v, V_VEH * 3.6))
     return lim
 
