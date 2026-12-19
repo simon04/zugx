@@ -1478,6 +1478,32 @@ export function passingPoints(
   return Object.assign(add, { passes: (trip: Trip) => passedOf(trip).length > 0 });
 }
 
+/** per feed: the trips (indexes) stopping at each station, once per stop, and per shape */
+const tripIndexes = new WeakMap<
+  Feed,
+  { byStation: Map<string, number[]>; byShape: Map<string, number[]> }
+>();
+function tripIndex(f: Feed) {
+  let x = tripIndexes.get(f);
+  if (!x) {
+    x = { byStation: new Map(), byShape: new Map() };
+    f.trips.forEach((t, i) => {
+      for (const s of t.stops) {
+        let l = x!.byStation.get(s.st);
+        if (!l) x!.byStation.set(s.st, (l = []));
+        l.push(i);
+      }
+      if (t.shape) {
+        let l = x!.byShape.get(t.shape);
+        if (!l) x!.byShape.set(t.shape, (l = []));
+        l.push(i);
+      }
+    });
+    tripIndexes.set(f, x);
+  }
+  return x;
+}
+
 export function corridorRuns(
   trip: Trip,
   stationIdx: Map<string, number>,
@@ -1608,13 +1634,20 @@ export function buildCorridor(
   /** trip id → key of its run that ends at the trip's last stop / starts at its first stop */
   const endKey = new Map<string, string>();
   const startKey = new Map<string, string>();
-  for (const trip of src.trips) {
+  // a run needs two corridor points: the trips with two stops on the sheet, or whose shape passes
+  // its stations (the others have no runs), in feed order
+  const ix = tripIndex(src);
+  const stopsOn = new Uint8Array(src.trips.length);
+  const candidates = new Set<number>();
+  for (const id of idx.keys())
+    for (const i of ix.byStation.get(id) ?? []) if (++stopsOn[i]! === 2) candidates.add(i);
+  if (withPassing)
+    for (const ts of ix.byShape.values())
+      if (withPassing.passes(src.trips[ts[0]!]!)) for (const i of ts) candidates.add(i);
+  for (const i of [...candidates].sort((a, b) => a - b)) {
+    const trip = src.trips[i]!;
     const tripDays = year ? year.days.get(trip.service) : new Set([0]);
     if (!tripDays?.size) continue;
-    // a run needs two corridor points: stops, or stations the train passes
-    let atStations = 0;
-    for (const s of trip.stops) if (idx.has(s.st) && ++atStations >= 2) break;
-    if (atStations < 2 && !withPassing?.passes(trip)) continue;
     const first = trip.stops[0]!.st;
     const origin = src.stations.get(first)?.name ?? first;
     const tp = withPassing ? withPassing(trip) : trip;
