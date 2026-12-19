@@ -27,9 +27,10 @@ export class CsvParser {
       if (!this.inQuotes && !this.row.length && this.field === "" && !this.quoted) {
         const nl = s.indexOf("\n", pos);
         if (nl >= 0) {
-          const q = s.indexOf('"', pos);
-          if (q < 0 || q > nl) {
-            let line = s.slice(pos, nl);
+          // (the quote is looked for in the line: in the whole rest of the chunk it would cost
+          // the chunk's length per line)
+          let line = s.slice(pos, nl);
+          if (!line.includes('"')) {
             if (line.includes("\r")) line = line.replaceAll("\r", "");
             const row = line.split(",");
             if (!(row.length === 1 && row[0] === "")) this.onRow(row);
