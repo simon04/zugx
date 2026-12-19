@@ -20,7 +20,6 @@ import { openZugxDb, RAIL_ROUTE_TYPES, rows, serviceDays } from "@zugx/db/query"
 import type { GtfsHafasMap } from "@zugx/stations";
 import { cleanGtfsName, stationName } from "@zugx/stations/match";
 import { readToml, toToml } from "@zugx/toml";
-import { encodeDays } from "./index.ts";
 
 const COUNTRY = currentCountry();
 /**
@@ -110,22 +109,43 @@ async function main() {
   // station id → departure key → { row, day indexes }
   const byStation = new Map<
     string,
-    Map<string, { row: Omit<DepartureRow, 5>; days: Set<number> }>
+    Map<string, { row: Omit<DepartureRow, 5>; days: Uint8Array }>
   >();
   /** station id → arrival key (trains ending there) → { row, day indexes } */
   const arrByStation = new Map<
     string,
-    Map<string, { row: (string | number | null)[]; days: Set<number> }>
+    Map<string, { row: (string | number | null)[]; days: Uint8Array }>
   >();
+  // running days of a service as a bitset over the timetable year (bit i = day begin + i, MSB
+  // first, as encodeDays); null if it runs on none of them
+  const nBytes = Math.ceil(tty.days / 8);
+  const serviceBits = new Map<string, Uint8Array | null>();
+  const bitsOf = (service: string) => {
+    let bits = serviceBits.get(service);
+    if (bits === undefined) {
+      const b = new Uint8Array(nBytes);
+      let any = false;
+      for (const d of services.get(service) ?? []) {
+        const i = d - begin;
+        if (i < 0 || i >= tty.days) continue;
+        b[i >> 3]! |= 0x80 >> (i & 7);
+        any = true;
+      }
+      serviceBits.set(service, (bits = any ? b : null));
+    }
+    return bits;
+  };
+  const addDays = (to: Uint8Array, from: Uint8Array) => {
+    for (let i = 0; i < nBytes; i++) to[i]! |= from[i]!;
+  };
+  const encode = (bits: Uint8Array) => Buffer.from(bits).toString("base64");
   for (const trip of trips) {
     const tn = parseTrainName(trip.name);
     if (!tn) continue;
     const sts = (stopTimes.get(trip.id) ?? []).filter((s) => !(s.pickup === 1 && s.dropoff === 1));
     if (sts.length < 2) continue;
-    const days = (services.get(trip.service) ?? [])
-      .map((d) => d - begin)
-      .filter((i) => i >= 0 && i < tty.days);
-    if (!days.length) continue;
+    const days = bitsOf(trip.service);
+    if (!days) continue;
     const ids = sts.map((s) => idOf(group(s.stopId)));
     const dest = ids.at(-1)!;
     for (let k = 0; k + 1 < sts.length; k++) {
@@ -151,8 +171,12 @@ async function main() {
       let m = byStation.get(id);
       if (!m) byStation.set(id, (m = new Map()));
       let e = m.get(key);
-      if (!e) m.set(key, (e = { row: row as unknown as Omit<DepartureRow, 5>, days: new Set() }));
-      for (const d of days) e.days.add(d);
+      if (!e)
+        m.set(
+          key,
+          (e = { row: row as unknown as Omit<DepartureRow, 5>, days: new Uint8Array(nBytes) }),
+        );
+      addDays(e.days, days);
     }
     // the train's end: its arrival (track occupancy)
     const s = sts.at(-1)!;
@@ -164,8 +188,8 @@ async function main() {
       let m = arrByStation.get(id);
       if (!m) arrByStation.set(id, (m = new Map()));
       let e = m.get(key);
-      if (!e) m.set(key, (e = { row, days: new Set() }));
-      for (const d of days) e.days.add(d);
+      if (!e) m.set(key, (e = { row, days: new Uint8Array(nBytes) }));
+      addDays(e.days, days);
     }
   }
 
@@ -178,7 +202,7 @@ async function main() {
     const deps: DepartureRow[] = [];
     const used = new Set<string>();
     for (const { row, days } of m.values()) {
-      const b64 = encodeDays(days, tty.days);
+      const b64 = encode(days);
       let di = dayIdx.get(b64);
       if (di === undefined) dayIdx.set(b64, (di = dayTable.push(b64) - 1));
       const [min, cat, nr, dest, via, platform, dwell] = row as unknown as [
@@ -200,7 +224,7 @@ async function main() {
     }
     const arrs: ArrivalRow[] = [];
     for (const { row, days } of arrByStation.get(id)?.values() ?? []) {
-      const b64 = encodeDays(days, tty.days);
+      const b64 = encode(days);
       let di = dayIdx.get(b64);
       if (di === undefined) dayIdx.set(b64, (di = dayTable.push(b64) - 1));
       const [min, cat, nr, origin, platform] = row as [
