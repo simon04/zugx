@@ -86,7 +86,7 @@ Jede Kreith-Fahrt fährt bis Fulpmes weiter, mit den Minuten der heutigen Fulpme
 ## Fahrzeitmodell
 
 Für die Varianten B und C reicht Abschätzen nicht, deshalb ein einfaches Modell der Strecke
-Stubaitalbahnhof – Fulpmes:
+Stubaitalbahnhof – Fulpmes (Skripte in `scripts/stubaitalbahn/`):
 
 - **Fahrzeug:** Flexity mit 1,0 m/s² Anfahrbeschleunigung (darüber durch 9 kW/t Leistung
   begrenzt), 0,9 m/s² Bremsverzögerung und 70 km/h Höchstgeschwindigkeit. Die Steigungen bis
