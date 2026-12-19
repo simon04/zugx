@@ -13,6 +13,7 @@ mod minutes;
 mod model;
 mod opt;
 mod scenario;
+mod speed;
 mod svg;
 mod taktmap;
 mod travel;
@@ -68,6 +69,7 @@ fn main() {
         Some("scenarios") => scenarios_cmd(&args),
         Some("durch") => durch_cmd(&args),
         Some("angebot") => angebot_cmd(&args),
+        Some("speed") => speed_cmd(&args),
         Some("bench") => {
             let net = model::load(&args[1]);
             let prob = Problem::new(&net, params(&args));
@@ -967,5 +969,65 @@ fn angebot_cmd(args: &[String]) {
             rows.join("\n")
         ));
     }
+    println!("{md}");
+}
+
+fn speed_cmd(args: &[String]) {
+    let net = model::load(&args[1]);
+    let p = params(args);
+    let out = PathBuf::from(arg(args, "--out").unwrap_or_else(|| "/tmp/weiss".into()));
+    std::fs::create_dir_all(&out).unwrap();
+    let name = arg(args, "--name").unwrap_or_else(|| "Österreich".into());
+    let prob = Problem::new(&net, p.clone());
+    let tr = travel::Travel::new(&net, p.mct);
+    let m = tr.matrix(&net, &prob.today());
+    let sp = speed::per_node(&net, &m, &tr.size);
+    let base = basemap::load(&arg(args, "--root").unwrap_or_else(|| ".".into()));
+    std::fs::write(
+        out.join("tempo.svg"),
+        speed::map(
+            &net,
+            &base,
+            &sp,
+            &format!("Wo ist die Bahn langsam? Luftlinien-Reisegeschwindigkeit heute ({name})"),
+            "Luftlinie durch Reisezeit von Tür zu Tür zwischen Knoten, gemittelt über die Startminute (Wartezeit inklusive), gewichtet nach Größe des Zielknotens.",
+        ),
+    )
+    .unwrap();
+    // slowest relations between bigger nodes
+    let mut rel = Vec::new();
+    let big = |u: usize| net.nodes[u].trainruns >= 6 && !net.nodes[u].border;
+    for u in 0..net.nodes.len() {
+        for v in u + 1..net.nodes.len() {
+            let k = speed::dist(&net, u, v);
+            let t = (m[u][v] + m[v][u]) / 2.0;
+            if big(u) && big(v) && k >= 40.0 && t < 720.0 {
+                rel.push((k / t * 60.0, k, t, u, v));
+            }
+        }
+    }
+    rel.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let mut md = format!(
+        "| Relation | Luftlinie | Reisezeit heute (Mittel über die Startminute) | km/h |\n| --- | --- | --- | --- |\n"
+    );
+    for (s, k, t, u, v) in rel.iter().take(25) {
+        md.push_str(&format!(
+            "| {} – {} | {:.0} km | {:.0}′ | {:.0} |\n",
+            net.nodes[*u].name, net.nodes[*v].name, k, t, s
+        ));
+    }
+    let mut nodes: Vec<usize> = (0..net.nodes.len())
+        .filter(|&u| sp[u] > 0.0 && !net.nodes[u].border)
+        .collect();
+    nodes.sort_by(|a, b| sp[*a].total_cmp(&sp[*b]));
+    md.push_str("\n| langsamste Knoten | km/h | schnellste Knoten | km/h |\n| --- | --- | --- | --- |\n");
+    for i in 0..12.min(nodes.len()) {
+        let (a, b) = (nodes[i], nodes[nodes.len() - 1 - i]);
+        md.push_str(&format!(
+            "| {} | {:.0} | {} | {:.0} |\n",
+            net.nodes[a].name, sp[a], net.nodes[b].name, sp[b]
+        ));
+    }
+    std::fs::write(out.join("tempo.md"), &md).unwrap();
     println!("{md}");
 }
