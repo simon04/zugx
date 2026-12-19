@@ -146,3 +146,82 @@ pub fn map(net: &Net, base: &Basemap, gains: &[Gain], title: &str, sub: &str) ->
     svg.text(20.0 + 9.0 * 44.0 + 10.0, ly + 10.0, "blau: Fahrplan wird besser · rot: schlechter (Kante passt danach schlechter in den Knoten) · |Wert| < 1,5 ≈ Rauschen", 11.0, "start", TEXT2, 400);
     svg.finish()
 }
+
+pub struct PaxGain {
+    pub a: usize,
+    pub b: usize,
+    pub runs: usize,
+    /// mean travel time saved without re-timing (pure running time)
+    pub direct: f64,
+    /// … and after re-timing all lines (passenger objective J)
+    pub total: f64,
+}
+
+/// the same in passenger terms: change of J (≈ mean travel time in minutes) when every run over a
+/// segment is `m` minutes faster, first with today's minutes kept, then re-timed by descent
+pub fn run_pax(net: &Net, p: &Params, m: i32, start: &[i32]) -> (Vec<i32>, f64, Vec<PaxGain>) {
+    use crate::travel::{Pax, Travel};
+    let base = Problem::new(net, p.clone());
+    let tr = Travel::new(net, p.mct);
+    // pure travel time and vehicles: headway conflicts are not comparable once runs get faster
+    let mut pax = Pax::new(&base, &tr);
+    pax.w_conflict = 0.0;
+    let (o0, j0) = pax.descend(start);
+    let pairs = base.headway_pairs();
+    let mut segs = BTreeSet::new();
+    for (i, d) in net.dirs.iter().enumerate() {
+        if !base.movable[i] {
+            continue;
+        }
+        for w in d.stops.windows(2) {
+            if w[1].arr.unwrap() - w[0].dep.unwrap() < 10 {
+                continue;
+            }
+            segs.insert((w[0].node.min(w[1].node), w[0].node.max(w[1].node)));
+        }
+    }
+    let gains = segs
+        .into_iter()
+        .map(|(a, b)| {
+            let (n2, runs) = net.faster(a, b, m);
+            let prob = Problem::with_headways(&n2, p.clone(), Some(&pairs));
+            let tr2 = Travel::new(&n2, p.mct);
+            let mut pax2 = Pax::new(&prob, &tr2);
+            pax2.w_conflict = 0.0;
+            let direct = j0 - pax2.j(&o0);
+            let total = j0 - pax2.descend(&o0).1;
+            eprintln!(
+                "  {} – {}: direkt {:+.2}, neu gelegt {:+.2}",
+                net.nodes[a].code, net.nodes[b].code, direct, total
+            );
+            PaxGain {
+                a,
+                b,
+                runs,
+                direct,
+                total,
+            }
+        })
+        .collect();
+    (o0, j0, gains)
+}
+
+pub fn pax_map(net: &Net, base: &Basemap, gains: &[PaxGain], title: &str, sub: &str) -> String {
+    let as_gain: Vec<Gain> = gains
+        .iter()
+        .map(|g| Gain {
+            a: g.a,
+            b: g.b,
+            runs: g.runs,
+            cost: 0.0,
+            gain: g.total * 100.0,
+            vehicles: 0.0,
+        })
+        .collect();
+    map(net, base, &as_gain, title, sub)
+        .replace(
+            "Gewinn an Kosten (Hundert) bei 3′ kürzerer Fahrzeit auf dem Abschnitt, nach neuer Optimierung:",
+            "Änderung der mittleren Reisezeit im Netz (Minuten, positiv = schneller) bei 3′ kürzerer Fahrzeit, Linien neu gelegt:",
+        )
+        .replace("|Wert| &lt; 1,5 ≈ Rauschen", "Zahlen in Hundertstel-Minuten")
+}

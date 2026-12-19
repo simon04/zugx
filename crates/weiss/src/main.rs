@@ -413,6 +413,43 @@ fn minutes_cmd(args: &[String]) {
     std::fs::create_dir_all(&out).unwrap();
     let m: i32 = arg(args, "--minutes").map(|v| v.parse().unwrap()).unwrap_or(3);
     let seeds: u64 = arg(args, "--seeds").map(|v| v.parse().unwrap()).unwrap_or(8);
+    if args.iter().any(|a| a == "--pax") {
+        let prob = Problem::new(&net, p.clone());
+        let tr = travel::Travel::new(&net, p.mct);
+        let pax = travel::Pax::new(&prob, &tr);
+        let start = pax.search(&prob.today(), 4, 1);
+        let (_, j0, mut gains) = minutes::run_pax(&net, &p, m, &start);
+        gains.sort_by(|a, b| b.total.total_cmp(&a.total));
+        let mut md = format!(
+            "Basis: Reisezeitoptimum, J = {j0:.2}.\n\n| Abschnitt | Fahrten | Reisezeitgewinn ohne neue Lage | mit neuer Lage | Anteil Netzgrafik |\n| --- | --- | --- | --- | --- |\n"
+        );
+        for g in &gains {
+            md.push_str(&format!(
+                "| {} – {} | {} | {:+.2}′ | {:+.2}′ | {:+.2}′ |\n",
+                net.nodes[g.a].name,
+                net.nodes[g.b].name,
+                g.runs,
+                g.direct,
+                g.total,
+                g.total - g.direct
+            ));
+        }
+        std::fs::write(out.join("minuten-reisezeit.md"), &md).unwrap();
+        println!("{md}");
+        let base = basemap::load(&arg(args, "--root").unwrap_or_else(|| ".".into()));
+        std::fs::write(
+            out.join("minuten-reisezeit.svg"),
+            minutes::pax_map(
+                &net,
+                &base,
+                &gains,
+                &format!("Wo ist eine Minute für die Fahrgäste am meisten wert? {m}′ schneller je Abschnitt"),
+                "Mittlere Reisezeit zwischen allen Knoten (Gewicht Linienzahl × Linienzahl), Linien danach neu gelegt. Ausgangspunkt: Reisezeitoptimum (symmetrisch).",
+            ),
+        )
+        .unwrap();
+        return;
+    }
     let t = std::time::Instant::now();
     let (c_base, v_base, mut gains) = minutes::run(&net, &p, m, seeds);
     eprintln!("minutes {:.1} s", t.elapsed().as_secs_f64());
