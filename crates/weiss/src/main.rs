@@ -56,6 +56,9 @@ fn params(args: &[String]) -> Params {
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.iter().any(|a| a == "--strict-takt") {
+        model::STRICT.store(1, std::sync::atomic::Ordering::Relaxed);
+    }
     if let Some(v) = arg(&args, "--penalty") {
         travel::PENALTY.store(v.parse().unwrap(), std::sync::atomic::Ordering::Relaxed);
     }
@@ -696,7 +699,8 @@ fn knots_cmd(args: &[String]) {
     let prob = Problem::new(&net, p.clone());
     let tr = travel::Travel::new(&net, p.mct);
     let pax = travel::Pax::new(&prob, &tr);
-    let base = pax.search(&prob.today(), 4, 1);
+    let rounds: usize = arg(args, "--rounds").map(|v| v.parse().unwrap()).unwrap_or(3);
+    let base = pax.search(&prob.today(), rounds + 1, 1);
     let j0 = pax.j(&base);
     let codes: Vec<String> = arg(args, "--nodes")
         .unwrap_or_else(|| "WHB,WME,STP,LZ,WEL,SBG,IBK,WÖR,GRZ,BRM,KLU,VIL,BIS,ATT,WRN".into())
@@ -711,7 +715,7 @@ fn knots_cmd(args: &[String]) {
         let Some(n) = net.node_by_code(c) else { continue };
         let mut pk = travel::Pax::new(&prob, &tr);
         pk.knot = Some((n, 30.0));
-        let o = pk.search(&base, 3, 7);
+        let o = pk.search(&base, rounds, 7);
         let share = |o: &[i32]| figures::knot_share_at(&figures::events(&net, o, n), 0);
         let price = pax.j(&o) - j0;
         eprintln!(

@@ -12,6 +12,7 @@ mkdir -p "$OUT/at"
 
 $W taktmap --out "$OUT"
 $W check "$NETZ" --out "$OUT/at" > /dev/null
+$W speed "$NETZ" --out "$OUT/at" > /dev/null
 $W pesp "$NETZ" --sym --iter 3000000 --restarts 16 --clocks 15 \
   --title "Knotenuhren: heute und Umsteigeoptimum (Fernverkehr + REX/CJX)" --out "$OUT/at" > "$OUT/at/pesp.md" 2> "$OUT/at/pesp.log"
 $W explore "$NETZ" --sym --iter 1500000 --n 48 --out "$OUT/at" > "$OUT/at/explore.md"

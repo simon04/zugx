@@ -91,6 +91,9 @@ pub struct Net {
     pub raw: Value,
 }
 
+/// 1: only directions with a Takt in the data (`--strict-takt`), as before
+pub static STRICT: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
+
 /// border points: their times are set abroad (Grenzzeiten)
 pub const BORDER: &[&str] = &[
     "BRN",
@@ -269,11 +272,34 @@ fn from_value(raw: Value) -> Net {
             name: str_of(t.get("name")),
             dirs: vec![],
         };
+        let regular: Vec<Option<i32>> = ["fwd", "back"]
+            .iter()
+            .map(|k| t.get(*k).and_then(|d| int(d.get("frequency"))))
+            .collect();
+        // a direction counts as all-day if it has ≥ 4 trips over ≥ 8 hours
+        let all_day = ["fwd", "back"].iter().any(|k| {
+            t.get(*k).is_some_and(|d| {
+                let m = |f: &str| -> Option<i32> {
+                    let v = d.get(f)?.as_str()?;
+                    Some(v.get(..2)?.parse::<i32>().ok()? * 60 + v.get(3..5)?.parse::<i32>().ok()?)
+                };
+                int(d.get("trips")).unwrap_or(0) >= 4
+                    && matches!((m("first"), m("last")), (Some(a), Some(b)) if b - a >= 480)
+            })
+        });
         for (k, key) in ["fwd", "back"].iter().enumerate() {
             let Some(d) = t.get(*key) else { continue };
-            let Some(period) = int(d.get("frequency")) else {
-                irregular.push(format!("{id} {key}"));
-                continue;
+            // without a Takt: the partner direction's Takt, or 120′ for an all-day line (the
+            // two-hourly long-distance lines with gaps: Arlberg, Innsbruck–Graz, …); peak-only
+            // and single trains stay out
+            let period = match (regular[k], regular[1 - k]) {
+                (Some(p), _) => p,
+                (None, Some(p)) if STRICT.load(std::sync::atomic::Ordering::Relaxed) == 0 => p,
+                (None, None) if all_day && STRICT.load(std::sync::atomic::Ordering::Relaxed) == 0 => 120,
+                _ => {
+                    irregular.push(format!("{id} {key}"));
+                    continue;
+                }
             };
             let travel: Vec<i32> = d["travel"]
                 .as_array()
@@ -289,7 +315,17 @@ fn from_value(raw: Value) -> Net {
             let raw_stops = d["stops"].as_array().unwrap();
             let mut stops = Vec::new();
             let mut t0 = 0;
-            let today = int(raw_stops[0].get("dep")).unwrap_or(0);
+            let mut today = int(raw_stops[0].get("dep")).unwrap_or(0);
+            // 120′: the minute alone loses which hour; take it from the first departure
+            if period > 60 {
+                if let Some(h) = d
+                    .get("first")
+                    .and_then(|v| v.as_str())
+                    .and_then(|v| v.get(..2)?.parse::<i32>().ok())
+                {
+                    today += 60 * h;
+                }
+            }
             let mut ok = true;
             for (i, s) in raw_stops.iter().enumerate() {
                 let Some(&node) = index.get(&str_of(s.get("node"))) else {
