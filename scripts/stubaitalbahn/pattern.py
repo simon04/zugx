@@ -37,7 +37,9 @@ blocks = []
 for i, j in zip(loop_idx, loop_idx[1:]):
     blocks.append((i, j, sum(o[i:j]), sum(b[i:j])))
 
-HORIZON = int(os.environ.get("STB_HORIZON", "8"))  # simulated periods; the middle one is evaluated
+# simulated periods, the middle one is evaluated: enough that every tram it meets is in steady state
+TRIP = CITY_OUT + CITY_BACK + sum(u + d for _, _, u, d in blocks)
+HORIZON = int(os.environ.get("STB_HORIZON", max(8, 2 * math.ceil(TRIP / P) + 4)))
 
 def simulate(down_offsets, horizon=HORIZON):
     """trams released periodically; returns per trip type the steady-state run time
@@ -87,18 +89,72 @@ def simulate(down_offsets, horizon=HORIZON):
             st["log"].append((names[blocks[blk][1] if tr["d"] > 0 else blocks[blk][0]], st["time"], st["time"]))
     # steady state: take period k = horizon // 2
     k = horizon // 2
-    res = {}
+    res, nxt = {}, {}
     for tr, st in zip(trains, state):
         if tr["k"] == k:
             res[tr["type"]] = (st["start"] - k * P, st["end"] - k * P, st["wait"])
             LOG[tr["type"]] = [(n, a - k * P, b - k * P) for n, a, b in st["log"]]
+        elif tr["k"] == k + 1:
+            nxt[tr["type"]] = st["end"] - st["start"]
+    # the next period must run the same, else dispatching has not settled into a periodic timetable
+    PERIODIC[0] = all(abs(res[t][1] - res[t][0] - nxt[t]) <= 1e-6 for t in res)
     return res
 
 LOG = {}
+PERIODIC = [True]
 
-def evaluate(down_offsets):
-    r = simulate(down_offsets)
+def place(down_offsets, order):
+    """exact periodic placement in a priority order, as place() in pattern-search.rs: each trip
+    takes in every block the earliest time free of the trips placed before it, modulo P.
+    order: indexes into UPS, then DOWNS. → result like simulate() or None"""
+    occ = {n: [] for n in range(len(blocks))}
+    res, nu = {}, len(UPS)
+    for kind in order:
+        if kind < nu:
+            up, (start, term), key = True, UPS[kind], ("U", kind)
+        else:
+            up, term, key = False, DOWNS[kind - nu], ("D", kind - nu)
+            start = down_offsets[kind - nu]
+        last = idx[TERM[term]]
+        path = [n for n, (i, j, _, _) in enumerate(blocks) if j <= last]
+        path = path if up else path[::-1]
+        t, wait, log = start, 0.0, []
+        for blk in path:
+            dur = blocks[blk][2] if up else blocks[blk][3]
+            e = t
+            changed = True
+            while changed:
+                changed = False
+                for s, d2, _ in occ[blk]:
+                    s3 = s + math.floor((e + dur + BUF - s) / P) * P
+                    while s3 + d2 + BUF > e:
+                        if s3 < e + dur + BUF:
+                            e, changed = s3 + d2 + BUF, True
+                            break
+                        s3 -= P
+                if e - t > P:
+                    return None
+            here = blocks[blk][0] if up else blocks[blk][1]
+            log.append((names[here], t, e))
+            wait += e - t
+            occ[blk].append((e, dur, up))
+            t = e + dur
+        log.append((names[blocks[path[-1]][1] if up else blocks[path[-1]][0]], t, t))
+        res[key] = (start, t, wait)
+        LOG[key] = log
+    return res
+
+def evaluate(down_offsets, order=None):
+    if order is None:
+        r = simulate(down_offsets)
+    else:
+        PERIODIC[0] = True
+        r = place(down_offsets, order)
+        if r is None:
+            return math.inf, math.inf, {}
     total, waits = 0.0, 0.0
+    if not PERIODIC[0]:
+        return math.inf, sum(w for _, _, w in r.values()), r
     arr_hbf, dep_hbf = [], []
     for t, (off, term) in enumerate(UPS):
         s, e, w = r[("U", t)]
@@ -142,28 +198,40 @@ def search_rust():
     out = json.loads(subprocess.run([exe], input=json.dumps(prob), capture_output=True, text=True, check=True).stdout)
     if out is None:
         sys.exit("keine Lösung")
-    offs = tuple(out["offsets"])
-    total, waits, r = evaluate(offs)
-    return ((math.ceil(total / P - 1e-9), waits), total, offs, r)
+    offs, order = tuple(out["offsets"]), out["order"]
+    total, waits, r = evaluate(offs, order)
+    return ((math.ceil(total / P - 1e-9), waits), total, offs, r, order)
+
+def perms(n):
+    """permutations in the order of permutations() in pattern-search.rs"""
+    if n == 0:
+        return [[]]
+    return [r[:i] + [n - 1] + r[i:] for r in perms(n - 1) for i in range(len(r) + 1)]
 
 def search_py():
     best = None
     grid = [x * STEP for x in range(int(P / STEP))]
+    n = len(UPS) + len(DOWNS)
+    orders = [None] + (perms(n) if n <= 5 else [])
     for offs in itertools.product(grid, repeat=len(DOWNS)):
-        total, waits, r = evaluate(offs)
-        if total == math.inf:
-            continue
-        key = (math.ceil(total / P - 1e-9), waits)
-        if best is None or key < best[0]:
-            best = (key, total, offs, r)
+        cur = None
+        for order in orders:  # same order and tie-breaking as the Rust search
+            total, waits, r = evaluate(offs, order)
+            if total == math.inf:
+                continue
+            key = (math.ceil(total / P - 1e-9), waits)
+            if cur is None or key < cur[0]:
+                cur = (key, total, offs, r, order and list(order))
+        if cur and (best is None or cur[0] < best[0]):
+            best = cur
     return best
 
 if os.environ.get("STB_CHECK") == "1":  # Rust and Python must choose the same offsets
     a, b = search_rust(), search_py()
-    print("Rust", a[2], a[0], "\nPython", b[2], b[0])
-    sys.exit(0 if a[2] == b[2] else "UNTERSCHIED")
+    print("Rust", a[2], a[0], a[4], "\nPython", b[2], b[0], b[4])
+    sys.exit(0 if a[2] == b[2] and a[0][0] == b[0][0] and abs(a[0][1] - b[0][1]) < 1e-6 else "UNTERSCHIED")
 best = search_rust() or search_py()
-(kurse, waits), total, offs, r = best
+(kurse, waits), total, offs, r, order = best
 print(f"Takt {P:g} min, Bergfahrten {UPS}, Talfahrten {DOWNS}")
 print(f"  {kurse} Kurse (Umlaufzeit gesamt {total:.1f} min je {P:g} min), Kreuzungsaufenthalte {waits:.1f} min je {P:g} min")
 for (kind, t), (s, e, w) in sorted(r.items()):
@@ -174,7 +242,7 @@ run_min = sum(e - s - w for s, e, w in r.values())
 floor = run_min + len(UPS) * CITY_OUT + len(DOWNS) * CITY_BACK + len(UPS) * HBF_MIN + sum(
     TURN_MIN[t] for _, t in UPS)
 print(f"  Fahrzeit + Mindestwendezeiten ohne Kreuzungsaufenthalte: {floor:.1f} min je {P:g} min → ≥ {math.ceil(floor / P - 1e-9)} Kurse")
-evaluate(offs)  # refill LOG for the chosen timetable
+evaluate(offs, order)  # refill LOG for the chosen timetable
 for key, log in sorted(LOG.items()):
     kind, t = key
     term = UPS[t][1] if kind == "U" else DOWNS[t]

@@ -12,19 +12,24 @@ nur, wo eine Quelle genannt ist; alles andere ist Rechnung unter den genannten A
 | Variante                                                      | Takt bis Kreith | Takt bis Fulpmes | Fahrten je Stunde Kreith / Fulpmes | Kurse, Geschwindigkeiten heute | Kurse mit Maßnahmen                                            |
 | ------------------------------------------------------------- | --------------- | ---------------- | ---------------------------------- | ------------------------------ | -------------------------------------------------------------- |
 | Ist-Zustand                                                   | 30 min          | 60 min           | 2 / 1                              | 5                              | –                                                              |
-| [A](#variante-a-30-minuten-takt-bis-fulpmes)                  | 30 min          | 30 min           | 2 / 2                              | **5**                          | 4 mit Bahnhöfen 30/20 km/h und 5,9 km auf 40 km/h, ohne Puffer |
-| [B](#variante-b-20-minuten-takt-bis-fulpmes)                  | 20 min          | 20 min           | 3 / 3                              | 8                              | 7 mit 290 m auf 40–50 km/h oder Bahnhöfen 30/20 km/h           |
-| [C](#variante-c-15-minuten-takt-bis-fulpmes)                  | 15 min          | 15 min           | 4 / 4                              | 12                             | 10 mit 3,0 km auf 40–50 km/h oder 1,1 km und Bahnhöfen 30/20   |
-| [D](#variante-d-20-minuten-bis-kreith-40-minuten-bis-fulpmes) | 20 min          | 40 min           | 3 / 1,5                            | 7                              | 6 mit Bahnhöfen 40/30 km/h oder 10,4 km auf 40 km/h            |
-| [E](#variante-e-20-minuten-bis-kreith-60-minuten-bis-fulpmes) | 20 min          | 60 min           | 3 / 1                              | 7                              | 6 mit Bahnhöfen 40/30 km/h oder 10,4 km auf 40 km/h            |
+| [A](#variante-a-30-minuten-takt-bis-fulpmes)                  | 30 min          | 30 min           | 2 / 2                              | **5**¹                         | 4 mit Bahnhöfen 40/30 km/h und 5,8 km auf 50 km/h, ohne Puffer |
+| [B](#variante-b-20-minuten-takt-bis-fulpmes)                  | 20 min          | 20 min           | 3 / 3                              | 8                              | 7 mit 3,3 km auf 50 km/h oder Bahnhöfen 30/20 km/h und 1,5 km  |
+| [C](#variante-c-15-minuten-takt-bis-fulpmes)                  | 15 min          | 15 min           | 4 / 4                              | 13                             | 11 mit 3,0 km auf 50 km/h; 10 mit Bahnhöfen 40/30 und 1,8 km   |
+| [D](#variante-d-20-minuten-bis-kreith-40-minuten-bis-fulpmes) | 20 min          | 40 min           | 3 / 1,5                            | 7                              | 6 mit 10,4 km auf 40 km/h                                      |
+| [E](#variante-e-20-minuten-bis-kreith-60-minuten-bis-fulpmes) | 20 min          | 60 min           | 3 / 1                              | 7                              | 6 mit 10,4 km auf 40 km/h                                      |
+| [F](#variante-f-je-eine-fahrt-bis-mutters-kreith-und-fulpmes) | 20 / 40 min     | 60 min           | 2 / 1, Mutters 3                   | 6                              | 6                                                              |
 
-- **Variante A** verdoppelt das Angebot südlich von Kreith ohne zusätzlichen Kurs.
+¹ nach dem heutigen Fahrplan; die Fahrzeitrechnung ergibt 6, mit Bahnhöfen 30/20 km/h 5 (siehe
+Variante A).
+
+- **Variante A** verdoppelt das Angebot südlich von Kreith ohne zusätzlichen Kurs, wenn die
+  heutigen Fahrzeiten zwischen Hölltal und Feldeler gehalten werden.
 - **Maßnahmen** verkürzen die Fahrzeit; ein Kurs weniger ergibt sich daraus nur in einzelnen Fällen
   (siehe [Kursbedarf je Taktzeit](#kursbedarf-je-taktzeit-und-maßnahme)).
-- **Freie Taktzeiten:** Mit 5 Kursen sind auch 21 Minuten bis Kreith möglich, mit 6 Kursen
+- **Freie Taktzeiten:** Mit 5 Kursen sind auch 23 Minuten bis Kreith möglich, mit 6 Kursen
   26 Minuten bis Fulpmes; gemischt mit 5 Kursen 25 Minuten bis Kreith und jede zweite Fahrt bis
-  Fulpmes (knapp), mit 6 Kursen 22/44 Minuten; solche Taktzeiten geben aber nicht jede Stunde dieselben Abfahrtsminuten
-  (siehe [Freie Taktzeiten](#freie-taktzeiten-und-endstellen)).
+  Fulpmes (knapp), mit 6 Kursen 24/48 Minuten; solche Taktzeiten geben aber nicht jede Stunde
+  dieselben Abfahrtsminuten (siehe [Freie Taktzeiten](#freie-taktzeiten-und-endstellen)).
 - **Bus:** Nach Fulpmes fährt der Bus viermal je Stunde in etwa der halben Fahrzeit; zwischen
   Natters und Kreith halten diese Buslinien nicht (siehe [Bus](#bus-innsbruck--stubaital)).
 
@@ -133,9 +138,15 @@ für den Abschnitt Stubaitalbahnhof – Fulpmes (Skripte in `scripts/stubaitalba
   Berg- und Talfahrt genau T betragen; eine Differenz wird als Kreuzungsaufenthalt eingeplant.
   Zwischen dem zweigleisigen Stubaitalbahnhof und der ersten Kreuzungsstelle sowie zwischen der
   letzten Kreuzungsstelle und der dreigleisigen Endstelle Fulpmes darf die Summe höchstens T
-  betragen. Gewählt wird die Folge von Kreuzungsstellen mit der kleinsten Summe der
-  Kreuzungsaufenthalte. Für Varianten mit unterschiedlichem Takt bis Kreith und Fulpmes (D) dient
-  stattdessen eine periodische Simulation (siehe dort).
+  betragen.
+- **Wendezeiten:** Sie sind durch die Kreuzungsstellen festgelegt. Der Zug, der in der letzten
+  Kreuzungsstelle gekreuzt hat, muss nach der Wende in Fulpmes dort wieder einen Zug kreuzen; Berg-
+  und Talfahrt ab der letzten Kreuzungsstelle und die Wendezeit in Fulpmes ergeben deshalb zusammen
+  ein Vielfaches von T, ebenso die Fahrt ab der ersten Kreuzungsstelle über den Hbf zurück. Der
+  Kursbedarf ist die Zahl dieser Taktzeiten im Umlauf. Gewählt wird die Folge von
+  Kreuzungsstellen mit dem kleinsten Kursbedarf, dann mit der kleinsten Summe der
+  Kreuzungsaufenthalte. Für Varianten mit unterschiedlichem Takt bis Kreith und Fulpmes (D–F) dient
+  stattdessen eine periodische Rechnung (siehe Variante D).
 
 **Abgleich mit dem Fahrplan:** Die Mindestfahrzeit beträgt in der Bergfahrt 45,1 und in der
 Talfahrt 45,2 Minuten, mit Regelzuschlag 47,2 und 47,3 Minuten; der Fahrplan hat 48 und 46 Minuten.
@@ -253,6 +264,12 @@ Fulpmes-Fahrten, um 30 Minuten verschoben:
 - **Umlauf:** Hbf :17 → Fulpmes :20 (63 min) → 12 min Wendezeit → Fulpmes :32 → Hbf :38 (66 min) →
   9 min Wendezeit → Hbf :47 → … Umlaufzeit 63 + 12 + 66 + 9 = **150 Minuten**, bei 30 Minuten
   Taktzeit **5 Kurse**, wie heute.
+- **Fahrzeitrechnung:** Sie ergibt 6 Kurse. Zwischen Hölltal und Feldeler beträgt die Summe von
+  Berg- und Talfahrt nach dem Fahrplan genau 30 Minuten (je 15), nach der Rechnung mit 5 %
+  Regelzuschlag und 0,5 Minuten je Kreuzung 31,5 Minuten; damit passen die Kreuzungen in Hölltal
+  und Feldeler nicht mehr in den 30-Minuten-Takt. Variante A setzt also voraus, dass die heutigen
+  Fahrzeiten dort gehalten werden. Mit 30/20 km/h in den Bahnhöfen ergibt auch die Rechnung
+  5 Kurse mit Kreuzungen in Hölltal, Feldeler und Luimes und 18 Minuten Puffer je Umlauf.
 - **Fahrpersonal:** Gleich viele Kurse sind gleich lange im Einsatz; die Dienststunden bleiben
   gleich. Die heutigen Wendezeiten in Kreith (19 Minuten) und Fulpmes (42 Minuten) entfallen; wo sie
   heute für Pausen genutzt werden, sind Pausen anders zu legen, etwa über Ablösen.
@@ -276,11 +293,12 @@ Fahrzeitgewinn verlängert die Wendezeiten in Fulpmes und am Hbf (ohne Maßnahme
 
 **4 statt 5 Kurse:** Nur V_zul-Erhöhung auf der freien Strecke genügt nicht; auch auf der ganzen
 freien Strecke mit 40 oder 50 km/h sinkt die Umlaufzeit nur auf 131 bzw. 130 Minuten, für 4 Kurse
-dürfte sie höchstens 120 Minuten betragen. Mit 30/20 km/h in den Bahnhöfen und **5,9 km
-Erhöhungslänge auf 40 km/h** sinkt sie auf 120 Minuten: **4 Kurse**. Kreuzungsstellen sind dann
-Mutters und Telfer Wiesen statt Hölltal, Feldeler und Luimes. Mit 40/30 km/h in den Bahnhöfen
-genügen 3,5 km. Die 120 Minuten enthalten nur die Mindestwendezeiten (5 Minuten am Hbf, 4 Minuten in
-Fulpmes) und keine weitere Pufferzeit.
+dürfte sie höchstens 120 Minuten betragen. Auch mit 30/20 km/h in den Bahnhöfen ergibt die Rechnung
+keine 4 Kurse, weil die Wendezeiten dann nicht in den Takt passen. Erst mit 40/30 km/h in den
+Bahnhöfen und **5,8 km Erhöhungslänge auf 50 km/h** sinkt die Umlaufzeit auf 118 Minuten:
+**4 Kurse**, Kreuzungsstellen Mutters und Telfer Wiesen statt Hölltal, Feldeler und Luimes. Die
+Umlaufzeit enthält nur die Mindestwendezeiten (5 Minuten am Hbf, 4 Minuten in Fulpmes) und 2
+Minuten weitere Pufferzeit.
 
 **Offene Punkte:**
 
@@ -301,13 +319,13 @@ Fulpmes) und keine weitere Pufferzeit.
 
 - **Geschwindigkeiten heute:** Kreuzungsstellen Hölltal, Mutters, Feldeler, Telfer Wiesen und
   Telfes. Die Kreuzungsaufenthalte betragen zusammen 12 Minuten je Umlauf, weil die Ausweichen nicht
-  im Fahrzeitabstand von 10 Minuten liegen. Umlaufzeit 147 Minuten, also **8 Kurse**, 3 mehr als
-  heute. (Die erste Fassung dieser Analyse ging von je einer Minute Kreuzungsaufenthalt in Hölltal,
-  Nockhofweg, Kreith und Luimes aus; mit den heutigen Fahrzeiten ist das nicht möglich.)
-- **Mit 290 m Erhöhungslänge** (Innsbrucker Tunnel km 1,01–1,15 auf 40 km/h, Ausfahrt Hölltal
-  km 3,73–3,88 auf 50 km/h) werden Sonnenburgerhof, Mutters, Feldeler, Telfer Wiesen und Telfes
-  Kreuzungsstellen. Umlaufzeit 140 Minuten, also **7 Kurse**. Dasselbe ergibt die Rechnung mit
-  30/20 km/h in den Bahnhöfen ohne V_zul-Erhöhung.
+  im Fahrzeitabstand von 10 Minuten liegen. Umlaufzeit 147 Minuten mit den Mindestwendezeiten,
+  **8 Kurse**, 3 mehr als heute. (Die erste Fassung dieser Analyse ging von je einer Minute
+  Kreuzungsaufenthalt in Hölltal, Nockhofweg, Kreith und Luimes aus; mit den heutigen Fahrzeiten ist
+  das nicht möglich.)
+- **7 Kurse** mit Kreuzungen in Hölltal, Nockhofweg, Kreith und Luimes: mit 3,3 km Erhöhungslänge
+  auf 50 km/h (auf 40 km/h 4,3 km), mit 30/20 km/h in den Bahnhöfen und 1,5 km auf 40 km/h oder mit
+  40/30 km/h in den Bahnhöfen und 1,0 km. Höhere Bahnhofsgeschwindigkeit allein genügt nicht.
 - **Fahrzeuge:** Mit Zugleitsystem ausgerüstet sind laut Wikipedia 8 Fahrzeuge (351–356 und zwei
   Stadtfahrzeuge). 8 Kurse brauchen alle 8 ohne Reserve, 7 Kurse lassen eines als Reserve.
   Gegenüber heute sind 2–3 Kurse mehr mit Fahrpersonal zu besetzen.
@@ -320,15 +338,16 @@ Fulpmes) und keine weitere Pufferzeit.
 
 - **Geschwindigkeiten heute:** fahrbar, aber mit Kreuzungen in allen Ausweichen und 43 Minuten
   Kreuzungsaufenthalt je Umlauf, weil die Ausweichen nicht im Fahrzeitabstand von 7,5 Minuten
-  liegen. Das ergibt **12 Kurse**, mehr als Fahrzeuge mit Zugleitsystem vorhanden sind (8).
-- **Mit 3,0 km Erhöhungslänge** auf 40–50 km/h, vor allem Nockhofweg – Feldeler (km 7,80–8,99),
-  Feldeler – Kreith (km 9,59–10,11) und Telfer Wiesen – Telfes (km 13,23–15,74), oder mit 1,1 km auf
-  40 km/h zusammen mit 30/20 km/h in den Bahnhöfen: **10 Kurse**, Kreuzungsstellen Sonnenburgerhof,
-  Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen und Telfes, Umlaufzeit 149 Minuten. Das ist
-  der doppelte Kursbedarf von heute.
-- **Weniger als 10 Kurse** sind mit 20/15 km/h in den Bahnhöfen nicht erreichbar.
+  liegen. Das ergibt **13 Kurse**, mehr als Fahrzeuge mit Zugleitsystem vorhanden sind (8).
+- **Mit 3,0 km Erhöhungslänge** auf 50 km/h, vor allem Nockhofweg – Feldeler (km 7,80–8,99),
+  Feldeler – Kreith (km 9,59–10,11) und Telfer Wiesen – Telfes (km 13,23–15,74): **11 Kurse**,
+  Kreuzungsstellen Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen und Telfes.
+  Auf 40 km/h sind 11 Kurse auch auf der ganzen freien Strecke nicht erreichbar (12 mit 1,2 km).
+- **10 Kurse**, der doppelte Kursbedarf von heute: mit 40/30 km/h in den Bahnhöfen und 1,8 km auf
+  40 km/h oder mit 30/20 km/h und 3,9 km auf 50 km/h. **9 Kurse** mit 40/30 km/h und 4,6 km auf
+  50 km/h.
 - **Zusätzliche Ausweiche** (gerechnet als Bahnhof mit 20/15 km/h, V_max 50 km/h): In Raitis sinkt
-  die Erhöhungslänge für 10 Kurse von 3,0 auf 2,2 km. In Brandeck hat sie keine Wirkung auf
+  die Erhöhungslänge für 11 Kurse von 3,0 auf 2,2 km. In Brandeck hat sie keine Wirkung auf
   Kursbedarf oder Erhöhungslänge; die Fahrzeit steigt sogar, weil Brandeck in der Rechnung heute als
   Bahnhaltestelle mit 25 km/h durchfahren wird.
 
@@ -338,29 +357,35 @@ Jede zweite Fahrt des 20-Minuten-Takts fährt über Kreith hinaus nach Fulpmes. 
 Angebot zwischen Innsbruck und Kreith, wo der Bus nach Fulpmes nicht hält (3 statt 2 Fahrten je
 Stunde), und erhöht es in Fulpmes nur wenig (1,5 statt 1 Fahrt je Stunde).
 
-**Rechnung** (`pattern.py`): periodische Simulation über 40 Minuten mit den Fahrzeiten aus der
+**Rechnung** (`pattern.py`): periodischer Fahrplan über 40 Minuten mit den Fahrzeiten aus der
 Fahrzeitrechnung. Ein Abschnitt zwischen zwei Ausweichen nimmt nur einen Zug auf, 0,5 Minuten
 Sperrzeit je Kreuzung; die Bergfahrten verlassen den Stubaitalbahnhof im Abstand von genau 20
 Minuten, die Abfahrten der Talfahrten werden in Schritten von 0,5 Minuten gesucht, die Talfahrten
 erreichen den Stubaitalbahnhof im 20-Minuten-Abstand ±2 Minuten. Mindestwendezeiten: Hbf 5, Fulpmes
-4, Kreith 3 Minuten (Annahme). Zur Kontrolle ergibt dieselbe Rechnung für den 30-Minuten-Takt bis
-Fulpmes 5 Kurse wie Variante A.
+4, Kreith 3 Minuten (Annahme). Die Fahrten werden auf zwei Arten eingelegt: als Simulation über
+mehrere Perioden, in der ein Zug in eine Ausweiche einfährt, sobald der Abschnitt frei ist
+(gewertet nur, wenn sich die Perioden gleichen), und nacheinander in jeder Rangfolge der Fahrten,
+jede so früh wie möglich in die Lücken der schon eingelegten. Beides findet zulässige Fahrpläne,
+aber nicht sicher den besten; der Kursbedarf ist also eine obere Grenze. Für den gleichen Takt bis
+Fulpmes ergibt sie dieselben Werte wie die Kreuzungsbedingung, zum Beispiel 6 Kurse im
+30-Minuten-Takt (Variante A, Fahrzeitrechnung).
 
 | Annahme                                         | Kurse | Fahrzeit + Mindestwendezeiten je 40 min | Kreuzungsaufenthalte je 40 min |
 | ----------------------------------------------- | ----- | --------------------------------------- | ------------------------------ |
-| Geschwindigkeiten heute (Bahnhöfe 20/15 km/h)   | 7     | 232 min                                 | 10 min                         |
-| Bahnhöfe 30/20 km/h                             | 7     | 223 min                                 | 10 min                         |
-| Bahnhöfe 40/30 km/h                             | 6     | 218 min                                 | 10 min                         |
+| Geschwindigkeiten heute (Bahnhöfe 20/15 km/h)   | 7     | 232 min                                 | 21 min                         |
+| Bahnhöfe 30/20 km/h                             | 7     | 223 min                                 | 12 min                         |
+| Bahnhöfe 40/30 km/h                             | 7     | 218 min                                 | 13 min                         |
 | freie Strecke 40 km/h (10,4 km), Bahnhöfe 20/15 | 6     | 212 min                                 | 10 min                         |
-| freie Strecke 40 km/h, Bahnhöfe 30/20 km/h      | 6     | 201 min                                 | 10 min                         |
+| freie Strecke 40 km/h, Bahnhöfe 30/20 km/h      | 6     | 201 min                                 | 11 min                         |
 
 - **Kursbedarf:** Schon Fahrzeit und Mindestwendezeiten ergeben in allen Fällen mehr als 200
   Minuten je 40 Minuten, also mindestens 6 Kurse; 5 Kurse wie heute sind mit diesem Muster nicht
-  erreichbar. Mit den heutigen Geschwindigkeiten liegen die Ausweichen so, dass die Kreuzungen
-  7 Kurse erfordern.
-- **Kreuzungsstellen** (Geschwindigkeiten heute): Sonnenburgerhof, Mutters, Feldeler und Telfer
-  Wiesen; keine Ausweiche ist mit mehr als zwei Zügen gleichzeitig belegt, auch Kreith nicht, wo
-  jede zweite Fahrt wendet.
+  erreichbar. Mit den heutigen Geschwindigkeiten und auch mit höherer Bahnhofsgeschwindigkeit
+  liegen die Ausweichen so, dass die Kreuzungen 7 Kurse erfordern; 6 Kurse ergibt die Rechnung mit
+  40 km/h auf der ganzen freien Strecke.
+- **Kreuzungsstellen** (Geschwindigkeiten heute): Hölltal, Mutters, Feldeler und Telfer Wiesen;
+  keine Ausweiche ist mit mehr als zwei Zügen gleichzeitig belegt, auch Kreith nicht, wo jede
+  zweite Fahrt wendet.
 - **Vergleich:** Ein reiner 20-Minuten-Takt bis Kreith ohne Fulpmes ergibt in derselben Rechnung
   6 Kurse; die Verlängerung jeder zweiten Fahrt nach Fulpmes kostet also einen Kurs.
 - **Anschlüsse:** Am Hbf wiederholen sich die Übergangszeiten wie in Variante B erst nach einer
@@ -377,33 +402,34 @@ Endstellen 3 Minuten, Annahme). Gezeigt ist die kürzeste Taktzeit je Kurszahl m
 
 | Kurse | Mutters        | Kreith        | Telfer Wiesen | Luimes        | Telfes        | Fulpmes       |
 | ----- | -------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| 3     | 25 min (3,9)   | 33 min (2,5)  | 38 min (6,0)  | 41 min (4,5)  | 44 min (2,2)  | 46 min (2,1)  |
-| 4     | 19 min (4,9)   | 26 min (4,1)  | 30 min (11,5) | 32 min (8,9)  | 33 min (2,7)  | 36 min (3,7)  |
-| **5** | 17 min (4,3)   | 21 min (5,3)  | 24 min (3,3)  | 26 min (5,8)  | 29 min (13,2) | 29 min (2,2)  |
-| 6     | 15 min (11,3)¹ | 19 min (11,3) | 20 min (3,8)  | 21 min (2,7)  | 23 min (6,2)  | 26 min (11,1) |
-| 7     | 15 min¹        | 17 min (2,0)  | 19 min (7,8)  | 20 min (12,8) | 20 min (6,7)  | 21 min (2,7)  |
+| 3     | 25 min (3,9)   | 35 min (8,5)  | 40 min (12,0) | 42 min (7,5)  | 48 min (19,5) | 49 min (8,1)  |
+| 4     | 19 min (4,9)   | 28 min (10,1) | 31 min (14,5) | 33 min (11,9) | 35 min (6,4)  | 38 min (15,9) |
+| **5** | 17 min (4,3)   | 23 min (18,1) | 25 min (5,8)  | 26 min (5,8)  | 29 min (13,2) | 31 min (15,1) |
+| 6     | 16 min (16,3)  | 19 min (11,3) | 22 min (18,8) | 25 min (20,8) | 25 min (8,6)  | 26 min (11,1) |
+| 7     | 15 min (26,3)¹ | 19 min (11,3) | 19 min (18,8) | 20 min (12,8) | 20 min (6,7)  | 23 min (18,1) |
 
 Geschwindigkeiten heute. ¹ untere Grenze der Rechnung (15 Minuten).
 
 Mit 30/20 km/h in den Bahnhöfen:
 
-| Kurse | Mutters        | Kreith       | Telfer Wiesen | Luimes        | Telfes        | Fulpmes       |
-| ----- | -------------- | ------------ | ------------- | ------------- | ------------- | ------------- |
-| 3     | 24 min (3,0)   | 32 min (3,0) | 36 min (4,1)  | 39 min (3,3)  | 43 min (9,7)  | 45 min (3,3)  |
-| 4     | 18 min (3,0)   | 25 min (3,3) | 28 min (7,8)  | 30 min (5,9)  | 32 min (2,5)  | 35 min (3,7)  |
-| **5** | 17 min (6,0)   | 20 min (3,6) | 23 min (2,1)  | 25 min (4,7)  | 27 min (9,6)  | 28 min (8,8)  |
-| 6     | 15 min (13,0)¹ | 18 min (9,2) | 19 min (8,7)  | 21 min (4,1)  | 22 min (5,0)  | 25 min (10,1) |
-| 7     | 15 min¹        | 17 min (3,8) | 18 min (5,6)  | 19 min (17,1) | 19 min (11,6) | 21 min (4,2)  |
+| Kurse | Mutters        | Kreith        | Telfer Wiesen | Luimes        | Telfes        | Fulpmes       |
+| ----- | -------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| 3     | 25 min (6,0)   | 34 min (9,0)  | 38 min (10,1) | 39 min (3,3)  | 45 min (15,7) | 47 min (11,4) |
+| 4     | 19 min (7,0)   | 27 min (7,0)  | 30 min (15,7) | 31 min (8,9)  | 34 min (7,2)  | 36 min (13,8) |
+| **5** | 17 min (6,0)   | 22 min (16,3) | 25 min (14,5) | 25 min (4,7)  | 28 min (19,1) | 29 min (11,8) |
+| 6     | 15 min (13,0)¹ | 19 min (19,6) | 21 min (16,7) | 24 min (19,2) | 25 min (20,4) | 25 min (10,1) |
+| 7     | 15 min (13,0)¹ | 18 min (27,2) | 19 min (27,7) | 19 min (17,1) | 19 min (11,6) | 22 min (16,7) |
 
 - **Die Taktzeit ist nicht stetig:** Eine längere Taktzeit braucht nicht immer weniger Kurse, weil
-  sich mit ihr die Kreuzungsstellen verschieben. Beispiel Fulpmes, Geschwindigkeiten heute: 25
-  Minuten mit 6 Kursen lassen nur 1,1 Minuten Puffer, 26 Minuten 11,1 Minuten; 30 Minuten mit 5
-  Kursen 12,1 Minuten (Variante A), 29 Minuten nur 2,2.
-- **Mit den heutigen 5 Kursen** ist bei Wende in Kreith ein 21-Minuten-Takt möglich, bei Wende in
-  Fulpmes ein 29- bzw. 30-Minuten-Takt. Mit 4 Kursen fährt ein 30-Minuten-Takt nur bis Kreith mit
+  sich mit ihr die Kreuzungsstellen und damit die Wendezeiten verschieben. Beispiel Fulpmes,
+  Geschwindigkeiten heute: 25 Minuten brauchen 7 Kurse, 26 Minuten 6; 30 Minuten brauchen 6 Kurse
+  mit 42 Minuten Puffer, 31 Minuten 5 mit 15 Minuten.
+- **Mit den heutigen 5 Kursen** ist bei Wende in Kreith ein 23-Minuten-Takt möglich, bei Wende in
+  Fulpmes nach der Rechnung ein 31-Minuten-Takt, nach dem heutigen Fahrplan auch der
+  30-Minuten-Takt (Variante A). Mit 4 Kursen fährt ein 30-Minuten-Takt nur bis Kreith mit
   23 Minuten Puffer; den fünften Kurs braucht heute also die Stundenverbindung nach Fulpmes.
 - **Mit 6 Kursen** sind 26 Minuten bis Fulpmes möglich (mit 30/20 km/h in den Bahnhöfen 25 Minuten
-  mit 10 Minuten Puffer), mit 7 Kursen 21 Minuten.
+  mit 10 Minuten Puffer), mit 7 Kursen 23 Minuten (22).
 - **Taktzeit und Anschlüsse:** Nur Taktzeiten, die in 60 Minuten aufgehen (15, 20, 30, 60), geben
   jede Stunde dieselben Abfahrtsminuten und dieselben Übergänge am Hbf zu den S-Bahn- und
   REX-Linien im 30-Minuten-Takt. Bei 24 Minuten wiederholt sich der Fahrplan alle 2 Stunden, bei 25
@@ -411,29 +437,30 @@ Mit 30/20 km/h in den Bahnhöfen:
 
 ### Gemischte Muster
 
-Takt h bis Kreith, jede zweite oder dritte Fahrt weiter bis Fulpmes; periodische Simulation wie in
+Takt h bis Kreith, jede zweite oder dritte Fahrt weiter bis Fulpmes; periodische Rechnung wie in
 Variante D (`pattern.py`), h von 18 bis 30 Minuten. Gezeigt ist das kürzeste h je Kurszahl, in
 Klammern der Puffer je Periode (2h bzw. 3h):
 
 | Kurse | jede 2. Fahrt bis Fulpmes, heute | mit Bahnhöfen 30/20 km/h | jede 3. Fahrt bis Fulpmes, heute | mit Bahnhöfen 30/20 km/h |
 | ----- | -------------------------------- | ------------------------ | -------------------------------- | ------------------------ |
-| 5     | 25/50 min (3)                    | 26/52 min (25)           | 25/75 min (18)                   | 26/78 min (63)           |
-| 6     | 22/44 min (22)                   | 21/42 min (20)           | 21/63 min (36)                   | 21/63 min (52)           |
-| 7     | 19/38 min (16)                   | 19/38 min (33)           | 18/54 min (35)                   | 18/54 min (39)           |
+| 5     | 25/50 min (3)                    | 25/50 min (11)           | 25/75 min (18)                   | 26/78 min (56)           |
+| 6     | 24/48 min (44)                   | 22/44 min (32)           | 23/69 min (67)                   | 22/66 min (74)           |
+| 7     | 20/40 min (27)                   | 19/38 min (23)           | 20/60 min (63)                   | 18/54 min (39)           |
 
+- **Zur Kontrolle:** 30/60 Minuten (der heutige Fahrplan) ergibt 5 Kurse.
 - **Mit den heutigen 5 Kursen** passen 25 Minuten bis Kreith mit jeder zweiten Fahrt bis Fulpmes
   (2,4 bzw. 1,2 Fahrten je Stunde statt 2 und 1), allerdings mit nur 3 Minuten Puffer je
-  50 Minuten; mit 30/20 km/h in den Bahnhöfen 26/52 Minuten mit 25 Minuten Puffer.
-- **Mit 6 Kursen** 21–22 Minuten bis Kreith und jede zweite Fahrt bis Fulpmes.
-- Wie bei den einfachen Taktzeiten ist der Verlauf nicht stetig: Heute braucht 25/50 Minuten
-  5 Kurse, 26/52 und 27/54 Minuten aber 6.
+  50 Minuten; mit 30/20 km/h in den Bahnhöfen mit 11 Minuten Puffer.
+- **Mit 6 Kursen** 22–24 Minuten bis Kreith und jede zweite Fahrt bis Fulpmes.
+- Wie bei den einfachen Taktzeiten ist der Verlauf nicht stetig: Heute braucht 25/75 Minuten
+  5 Kurse, 26/78 und 27/81 Minuten aber 6.
 
 ## Variante E: 20 Minuten bis Kreith, 60 Minuten bis Fulpmes
 
 Jede dritte Fahrt des 20-Minuten-Takts fährt bis Fulpmes (Rechnung wie Variante D, 60 Minuten
-Periode). Die Rechnung ergibt **7 Kurse** mit den heutigen Geschwindigkeiten und mit 30/20 km/h in
-den Bahnhöfen, **6 Kurse** mit 40/30 km/h in den Bahnhöfen oder 40 km/h auf der ganzen freien
-Strecke; Fahrzeit und Mindestwendezeiten allein ergeben mindestens 6 Kurse. Variante D
+Periode). Die Rechnung ergibt **7 Kurse** mit den heutigen Geschwindigkeiten und mit 30/20 oder
+40/30 km/h in den Bahnhöfen, **6 Kurse** mit 40 km/h auf der ganzen freien Strecke; Fahrzeit und
+Mindestwendezeiten allein ergeben mindestens 6 Kurse. Variante D
 (jede zweite Fahrt bis Fulpmes) braucht ebenso viele Kurse und bietet Fulpmes 1,5 statt 1 Fahrt je
 Stunde; E hat dafür den Vorteil gleicher Abfahrtsminuten in jeder Stunde bis Fulpmes.
 
@@ -446,23 +473,25 @@ Annahme). Mutters erhält einen 20-Minuten-Takt, Kreith zwei Fahrten je Stunde i
 
 | Annahme                         | Kurse | Fahrzeit + Mindestwendezeiten je Stunde | Puffer je Stunde |
 | ------------------------------- | ----- | --------------------------------------- | ---------------- |
-| Geschwindigkeiten heute         | 6     | 303 min                                 | 47–51 min        |
+| Geschwindigkeiten heute         | 6     | 303 min                                 | 40 min           |
 | Bahnhöfe 30/20 km/h             | 6     | 292 min                                 | 60–64 min        |
-| Bahnhöfe 40/30 km/h             | 6     | 286 min                                 | –                |
-| freie Strecke 40 km/h (10,4 km) | 6     | 279 min                                 | –                |
+| Bahnhöfe 40/30 km/h             | 6     | 286 min                                 | 70 min           |
+| freie Strecke 40 km/h (10,4 km) | 6     | 279 min                                 | 77 min           |
 
-- **Kursbedarf:** 6 Kurse, einer mehr als heute, unabhängig von den Maßnahmen und von der
-  Reihenfolge (Mutters vor oder nach Kreith). Mit den Geschwindigkeiten von heute ergeben schon
+- **Kursbedarf:** 6 Kurse, einer mehr als heute, unabhängig von den Maßnahmen. In der Reihenfolge
+  Mutters vor Kreith fand die Rechnung mit den heutigen Geschwindigkeiten nur einen Fahrplan mit
+  7 Kursen, mit den Maßnahmen 6. Mit den Geschwindigkeiten von heute ergeben schon
   Fahrzeit und Mindestwendezeiten mehr als 300 Minuten je Stunde. Mit den Maßnahmen wären es weniger,
   aber die in Mutters und Kreith wendenden Fahrten kommen fast gleichzeitig zurück; damit die
   Talfahrten im 20-Minuten-Abstand fahren, muss eine davon lange wenden. Auch wenn die Talfahrten bis
   zu 10 Minuten vom gleichmäßigen Abstand abweichen dürfen, bleibt es bei 6 Kursen.
-- **Puffer:** Der sechste Kurs ist nicht ausgelastet; rund 50 Minuten je Stunde bleiben als
-  Wendezeit über.
-- **Kürzer:** Mit 6 Kursen gehen auch 19 Minuten (57 Minuten Periode), mit 18 Minuten 7 Kurse.
+- **Puffer:** Der sechste Kurs ist nicht ausgelastet; 40 Minuten je Stunde bleiben als Wendezeit
+  über.
+- **Kürzer:** Für 19 Minuten (57 Minuten Periode) fand die Rechnung keinen Fahrplan, für 18 Minuten
+  einen mit 7 Kursen.
 - **Zum Vergleich, heutiger Fahrplan mit Verstärkern bis Mutters:** eine zusätzliche Fahrt je Stunde
   bis Mutters (ab Stubaitalbahnhof :15) braucht 7 Kurse, mit 30/20 km/h in den Bahnhöfen 6; zwei
-  (Mutters im 15-Minuten-Takt) 8 bzw. 7 Kurse.
+  (Mutters im 15-Minuten-Takt) 8 Kurse, auch mit 30/20 km/h.
 
 ## Kursbedarf je Taktzeit und Maßnahme
 
@@ -472,10 +501,12 @@ Kreuzungsaufenthalte je Umlauf:
 
 | Taktzeit | Geschwindigkeiten heute | a_q 0,65 m/s², 40 km/h | a_q 0,65 m/s², 50 km/h | a_q 0,65 m/s², 60 km/h | a_q 1,0 m/s², 70 km/h |
 | -------- | ----------------------- | ---------------------- | ---------------------- | ---------------------- | --------------------- |
-| 60 min   | 3                       | 3                      | 3                      | 2                      | 2                     |
-| 30 min   | 5 (2 min)               | 5 (8 min)              | 5 (10 min)             | 5 (6 min)              | 4 (0 min)             |
+| 60 min   | 3                       | 3                      | 3                      | 3                      | 3                     |
+| 30 min   | 6 (2 min)¹              | 5 (8 min)              | 5 (10 min)             | 5 (6 min)              | 5 (0 min)             |
 | 20 min   | 8 (12 min)              | 7 (7 min)              | 7 (9 min)              | 7 (10 min)             | 7 (8 min)             |
-| 15 min   | 12 (43 min)             | 11 (38 min)            | 10 (27 min)            | 10 (28 min)            | 10 (31 min)           |
+| 15 min   | 13 (43 min)             | 12 (29 min)            | 11 (27 min)            | 11 (28 min)            | 11 (31 min)           |
+
+¹ nach dem heutigen Fahrplan 5 (Variante A).
 
 Eine V_zul-Erhöhung verkürzt die Fahrzeit und kann andere Ausweichen als Kreuzungsstellen passend
 machen. Beim 15-Minuten-Takt mit V_max 50 km/h sinkt die Fahrzeit um 15,3 Minuten je Umlauf und der
@@ -487,16 +518,22 @@ größten Fahrzeitgewinn je Meter, bis die Kreuzungsbedingung für die Taktzeit 
 
 | Taktzeit | Kurse heute | Kurse | 40 km/h | 50 km/h | a_q 1,0 m/s², 70 km/h | Kreuzungsstellen                                                                     |
 | -------- | ----------- | ----- | ------- | ------- | --------------------- | ------------------------------------------------------------------------------------ |
-| 60 min   | 3           | 2     | –       | –       | 7,9 km                | Kreith                                                                               |
-| 30 min   | 5           | 4     | –       | –       | 8,2 km                | Mutters, Telfer Wiesen                                                               |
-| 20 min   | 8           | 7     | 0,3 km  | 0,3 km  | 0,2 km                | Sonnenburgerhof, Mutters, Feldeler, Telfer Wiesen, Telfes                            |
-| 15 min   | 12          | 11    | 1,2 km  | 1,3 km  | 1,1 km                | Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Luimes, Telfes |
-| 15 min   | 12          | 10    | –       | 3,0 km  | 2,3 km                | Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Telfes         |
+| 30 min   | 6¹          | 5     | 440 m   | 440 m   | 260 m                 | Sonnenburgerhof, Nockhofweg, Telfer Wiesen                                           |
+| 20 min   | 8           | 7     | 4,3 km  | 3,3 km  | 3,3 km                | Hölltal, Nockhofweg, Kreith, Luimes                                                  |
+| 15 min   | 13          | 12    | 1,2 km  | 1,3 km  | 1,1 km                | Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Luimes, Telfes |
+| 15 min   | 13          | 11    | –       | 3,0 km  | 2,3 km                | Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Telfes         |
 
-„–“: auch bei V_zul-Erhöhung auf der ganzen freien Strecke nicht erreichbar. Mit 20/15 km/h in den
-Bahnhöfen ist in keinem Fall ein geringerer Kursbedarf als angegeben erreichbar. Für einen
-60-Minuten-Takt bis Fulpmes genügen mit 30/20 km/h in den Bahnhöfen und 5,7 km Erhöhungslänge 2
-statt 3 Kurse, ohne weitere Pufferzeit.
+„–“: auch bei V_zul-Erhöhung auf der ganzen freien Strecke nicht erreichbar. ¹ nach dem heutigen
+Fahrplan 5. Mit 20/15 km/h in den Bahnhöfen ist in keinem Fall ein geringerer Kursbedarf als
+angegeben erreichbar, auch nicht 2 statt 3 Kurse im 60-Minuten-Takt. Mit höherer
+Bahnhofsgeschwindigkeit (V_max 50 km/h):
+
+| Taktzeit | Bahnhöfe 30/20 km/h | Bahnhöfe 40/30 km/h         |
+| -------- | ------------------- | --------------------------- |
+| 60 min   | 3                   | 2 mit 4,0 km                |
+| 30 min   | 5 ohne Erhöhung     | 4 mit 5,8 km                |
+| 20 min   | 7 mit 1,5 km        | 7 mit 0,8 km                |
+| 15 min   | 10 mit 3,9 km       | 10 mit 1,6 km, 9 mit 4,6 km |
 
 ## Abendverkehr
 
@@ -509,7 +546,9 @@ Minuten, Wendezeit in Kreith 19–22 Minuten); das sind 2 Kurse. Bis Fulpmes (he
 
 **Variante A**, der 30-Minuten-Takt bis Fulpmes:
 
-- gleicher Kursbedarf (5) und gleiche Dienststunden, unveränderter Fahrplan Innsbruck – Kreith;
+- gleicher Kursbedarf (5) und gleiche Dienststunden, unveränderter Fahrplan Innsbruck – Kreith,
+  sofern die heutigen Fahrzeiten Hölltal – Feldeler gehalten werden (die Rechnung mit 5 %
+  Regelzuschlag ergibt 6 Kurse, mit 30/20 km/h in den Bahnhöfen 5);
 - nur Kreuzungsstellen, die schon heute genutzt werden (Hölltal, Feldeler, Luimes);
 - doppeltes Angebot in Telfer Wiesen, Luimes, Telfes, StuBay und Fulpmes.
 
@@ -518,22 +557,22 @@ gegenüber.
 
 **Variante D** (20 Minuten bis Kreith, 40 Minuten bis Fulpmes) verdichtet das Angebot zwischen
 Innsbruck und Kreith, wo die Buslinien nach Fulpmes nicht halten; Fulpmes erreicht der Bus in etwa
-der halben Fahrzeit. Sie braucht 7 Kurse, mit 40/30 km/h in den Bahnhöfen 6, also 1–2 mehr als
-heute.
+der halben Fahrzeit. Sie braucht 7 Kurse, mit 40 km/h auf der ganzen freien Strecke 6, also 1–2
+mehr als heute.
 
 **Freie Taktzeiten** zeigen, wo die Ausweichen günstig liegen: Mit den heutigen 5 Kursen sind
-21 Minuten bis Kreith oder 29–30 Minuten bis Fulpmes möglich, mit 6 Kursen 25–26 Minuten bis
+23 Minuten bis Kreith oder 30–31 Minuten bis Fulpmes möglich, mit 6 Kursen 25–26 Minuten bis
 Fulpmes. Taktzeiten, die nicht in 60 Minuten aufgehen, kosten dafür die gleichbleibenden
 Abfahrtsminuten und Übergänge am Hbf.
 
 **Variante E** (20/60 Minuten) braucht ebenso viele Kurse wie D und bietet Fulpmes weniger.
 
 **Variante F** (je eine Fahrt bis Mutters, Kreith und Fulpmes) gibt Mutters einen 20-Minuten-Takt
-für einen Kurs mehr als heute, mit viel Puffer; Kreith verliert dafür den gleichmäßigen
+für einen Kurs mehr als heute, mit 40 Minuten Puffer je Stunde; Kreith verliert dafür den gleichmäßigen
 30-Minuten-Abstand.
 
 **Varianten B und C** (20- und 15-Minuten-Takt bis Fulpmes) bleiben auch mit V_zul-Erhöhung
-aufwendig (7 bzw. 10 Kurse). Eine Ausweiche Brandeck senkt den Kursbedarf nicht.
+aufwendig (7 bzw. 10–11 Kurse). Eine Ausweiche Brandeck senkt den Kursbedarf nicht.
 
 **Maßnahmen:** Höhere Geschwindigkeiten verkürzen die Fahrzeit; in Variante A verlängern sie die
 Wendezeiten:
@@ -543,8 +582,10 @@ Wendezeiten:
 2. **V_zul-Erhöhung auf 40 km/h** an den langsamsten Abschnitten der freien Strecke: 2,3 km in
    zwölf Abschnitten mit heute 15–25 km/h, davon 140 m im Innsbrucker Tunnel und acht Abschnitte an
    Eisenbahnkreuzungen; rund 5 Minuten je Umlauf.
-3. **4 statt 5 Kurse** im 30-Minuten-Takt ergibt die Rechnung erst mit beidem und rund 6 km
-   Erhöhungslänge, und dann ohne Pufferzeit über die Mindestwendezeiten hinaus.
+3. **Für Variante A nach der Rechnung:** Mit 30/20 km/h in den Bahnhöfen passen die Kreuzungen in
+   Hölltal, Feldeler und Luimes auch mit 5 % Regelzuschlag in den 30-Minuten-Takt.
+4. **4 statt 5 Kurse** im 30-Minuten-Takt ergibt die Rechnung erst mit 40/30 km/h in den Bahnhöfen
+   und 5,8 km Erhöhungslänge auf 50 km/h, und dann mit nur 2 Minuten Puffer.
 
 Ob und mit welchem Aufwand V_zul an Eisenbahnkreuzungen, im Tunnel und in den Bahnhöfen erhöht werden
 darf, ist örtlich und betrieblich zu prüfen; die Rechnung beziffert nur den Fahrzeitgewinn.

@@ -24,11 +24,23 @@ Bahnhaltestellen at 25 km/h; `STB_BF_V=30,20` sets the speed in stations and ove
 time per round trip, today, 30/20 and 40/30 km/h in stations, 40 km/h on the open line);
 `STB_MINBUF=2` only counts results with at least 2 min buffer, `-v` lists all.
 
-`pattern.py` hands its brute-force search to the Rust binary `pattern-search`
-(`crates/zugx/src/bin/pattern-search.rs`) when it is built: `cargo build --release --bin
-pattern-search`. It runs in parallel, keeps a heap of the next block entries and stops a simulation
-once its waits alone need more trams than the best result so far; results are identical to the
-Python search, which runs without the binary or with `STB_PY=1` (several hundred times slower).
-`STB_CHECK=1` runs both and compares (use a coarse `STB_STEP`). `STB_STEP=1` coarsens the search
-grid for long periods, `STB_SLACK` sets the allowed deviation of the downhill trips from a regular
-interval (default 2 min), `STB_HORIZON` the simulated periods (default 8; fewer change the waits).
+`plan.py`, `scan.py` and `upgrade.py` share the crossing rule `plan.best`: inner blocks exactly one
+interval, and the turnarounds fixed by the outer crossings (last block plus turnaround in Fulpmes,
+first block plus city section and Hbf stand, each a whole number of intervals). It is exact for a
+single pattern.
+
+`pattern.py` searches mixed patterns by brute force over the downhill departures. Each candidate is
+laid out twice: by a first-come-first-served simulation over several periods (counted only when the
+next period runs the same, i.e. the timetable is periodic) and, for up to 5 trip types, by placing
+the trips one after another in every priority order, each at its earliest free time modulo the
+period. Both give feasible timetables, not necessarily the best one: the trams are an upper bound.
+For a single pattern they match `plan.best` wherever they find a timetable.
+
+The search runs in the Rust binary `pattern-search` (`crates/zugx/src/bin/pattern-search.rs`) when
+it is built: `cargo build --release --bin pattern-search`. It runs in parallel and stops a
+simulation once its waits alone need more trams than the best result so far; results are identical
+to the Python search, which runs without the binary or with `STB_PY=1` (several hundred times
+slower). `STB_CHECK=1` runs both and compares (use a coarse `STB_STEP`). `STB_STEP=1` coarsens the
+search grid for long periods, `STB_SLACK` sets the allowed deviation of the downhill trips from a
+regular interval (default 2 min), `STB_HORIZON` the simulated periods (default: enough for a round
+trip twice over).

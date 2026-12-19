@@ -36,6 +36,12 @@ struct Problem {
     /// only simulate these offsets and print per trip (start, end, wait, [[block, wait]])
     #[serde(default)]
     eval: Option<Vec<f64>>,
+    /// with `eval`: the placement order that produced the offsets (else the greedy simulation)
+    #[serde(default)]
+    order: Option<Vec<usize>>,
+    /// also try periodic placement in every priority order (default: up to 5 trip types)
+    #[serde(default)]
+    orders: Option<bool>,
 }
 
 /// steady-state result per trip: start, end, total wait, waits per block
@@ -49,7 +55,9 @@ struct Train {
     k: usize,
 }
 
-/// steady-state trips of period horizon / 2; None once the waits of those trips exceed max_wait
+/// steady-state trips of period horizon / 2; None once the waits of those trips exceed max_wait,
+/// or (if `log` is off) when the next period runs differently: the greedy dispatching has then
+/// not settled into a periodic timetable and the middle period alone would hide conflicts
 fn simulate(
     p: &Problem,
     down_off: &[f64],
@@ -184,6 +192,19 @@ fn simulate(
         }
     }
     let kp = kk as f64 * p.period;
+    if !log {
+        let mut run = vec![(0.0f64, 0.0f64); nu + p.downs.len()];
+        for (i, tr) in trains.iter().enumerate() {
+            if tr.k == kk {
+                run[tr.kind].0 = end[i] - tr.release;
+            } else if tr.k == kk + 1 {
+                run[tr.kind].1 = end[i] - tr.release;
+            }
+        }
+        if run.iter().any(|&(a, b)| (a - b).abs() > 1e-6) {
+            return None;
+        }
+    }
     let mut res: Vec<Trip> = vec![(0.0, 0.0, 0.0, Vec::new()); nu + p.downs.len()];
     for (i, tr) in trains.iter().enumerate() {
         if tr.k == kk {
@@ -194,6 +215,71 @@ fn simulate(
                 std::mem::take(&mut wlog[i]),
             );
         }
+    }
+    Some(res)
+}
+
+/// Exact periodic placement: the trips (ups, then downs, as indexes) are placed one after another
+/// in `order`, each at the earliest time in every block that does not conflict with the blocks
+/// already taken, all modulo the period. For one trip against fixed others the earliest passage is
+/// optimal (it can always wait in a loop), so this finds the best timetable for that priority
+/// order; trying all orders also finds timetables the first-come-first-served simulation misses.
+fn place(p: &Problem, down_off: &[f64], order: &[usize], max_wait: f64) -> Option<Vec<Trip>> {
+    let nu = p.ups.len();
+    let per = p.period;
+    let mut occ: Vec<Vec<(f64, f64, bool)>> = vec![Vec::new(); p.blocks.len()];
+    let mut res: Vec<Trip> = vec![(0.0, 0.0, 0.0, Vec::new()); nu + p.downs.len()];
+    let mut total_wait = 0.0;
+    for &kind in order {
+        let (up, nblk, start) = if kind < nu {
+            (true, p.ups[kind].1, p.ups[kind].0)
+        } else {
+            (false, p.downs[kind - nu].0, down_off[kind - nu])
+        };
+        let mut t = start;
+        let mut wl = Vec::new();
+        let mut wait = 0.0;
+        for pos in 0..nblk {
+            let blk = if up { pos } else { nblk - 1 - pos };
+            let dur = p.blocks[blk][if up { 0 } else { 1 }];
+            let double = p.double.get(blk).copied().unwrap_or(false);
+            let mut e = t;
+            loop {
+                let mut changed = false;
+                for &(s, d2, dir) in &occ[blk] {
+                    if double && dir != up {
+                        continue;
+                    }
+                    // copies of that occupation, latest first, that start before we leave
+                    let mut s3 = s + ((e + dur + p.buf - s) / per).floor() * per;
+                    while s3 + d2 + p.buf > e {
+                        if s3 < e + dur + p.buf {
+                            e = s3 + d2 + p.buf;
+                            changed = true;
+                            break;
+                        }
+                        s3 -= per;
+                    }
+                }
+                if e - t > per {
+                    return None; // no free slot in this block
+                }
+                if !changed {
+                    break;
+                }
+            }
+            if e - t > 1e-9 {
+                wl.push((blk, e - t));
+                wait += e - t;
+                total_wait += e - t;
+                if total_wait > max_wait {
+                    return None;
+                }
+            }
+            occ[blk].push((e, dur, up));
+            t = e + dur;
+        }
+        res[kind] = (start, t, wait, wl);
     }
     Some(res)
 }
@@ -302,7 +388,10 @@ fn main() {
     std::io::stdin().read_to_string(&mut s).expect("stdin");
     let p: Problem = serde_json::from_str(&s).expect("problem JSON");
     if let Some(offs) = &p.eval {
-        let r = simulate(&p, offs, &mut Vec::new(), f64::INFINITY, true).unwrap();
+        let r = match &p.order {
+            Some(o) => place(&p, offs, o, f64::INFINITY).unwrap(),
+            None => simulate(&p, offs, &mut Vec::new(), f64::INFINITY, true).unwrap(),
+        };
         println!("{}", serde_json::to_string(&r).unwrap());
         return;
     }
@@ -319,6 +408,8 @@ fn main() {
         .sum::<f64>()
         + p.downs.iter().map(|&(n, _)| run(n, 1) + p.city_back).sum::<f64>();
     let best_k = AtomicI64::new(i64::MAX);
+    let ntypes = p.ups.len() + nd;
+    let orders = if p.orders.unwrap_or(ntypes <= 5) { permutations(ntypes) } else { Vec::new() };
     // best per chunk: (trams, waits, combo index), lowest wins; same order as itertools.product
     let best = (0..combos)
         .into_par_iter()
@@ -336,14 +427,26 @@ fn main() {
             } else {
                 k as f64 * p.period - floor + 1e-6
             };
-            let r = simulate(&p, &offs, trains, max_wait, false)?;
-            let (total, waits) = evaluate(&p, &r, &perms);
-            if total.is_infinite() {
-                return None;
+            let mut best: Option<(i64, f64, Option<usize>)> = None;
+            let mut consider = |r: Option<Vec<Trip>>, o: Option<usize>| {
+                if let Some(r) = r {
+                    let (total, waits) = evaluate(&p, &r, &perms);
+                    if total.is_finite() {
+                        let k = (total / p.period - 1e-9).ceil() as i64;
+                        if best.map_or(true, |b| (k, waits) < (b.0, b.1)) {
+                            best = Some((k, waits, o));
+                            best_k.fetch_min(k, Ordering::Relaxed);
+                        }
+                    }
+                }
+            };
+            consider(simulate(&p, &offs, trains, max_wait, false), None);
+            for (oi, o) in orders.iter().enumerate() {
+                let k = best_k.load(Ordering::Relaxed);
+                let mw = if k == i64::MAX { f64::INFINITY } else { k as f64 * p.period - floor + 1e-6 };
+                consider(place(&p, &offs, o, mw), Some(oi));
             }
-            let k = (total / p.period - 1e-9).ceil() as i64;
-            best_k.fetch_min(k, Ordering::Relaxed);
-            Some((k, waits, idx, offs))
+            best.map(|(k, w, o)| (k, w, idx, offs, o))
         })
         .flatten()
         .reduce_with(|a, b| {
@@ -356,7 +459,10 @@ fn main() {
             }
         });
     match best {
-        Some((k, w, _, offs)) => println!("{}", serde_json::json!({"trams": k, "waits": w, "offsets": offs})),
+        Some((k, w, _, offs, o)) => println!(
+            "{}",
+            serde_json::json!({"trams": k, "waits": w, "offsets": offs, "order": o.map(|i| &orders[i])})
+        ),
         None => println!("null"),
     }
 }

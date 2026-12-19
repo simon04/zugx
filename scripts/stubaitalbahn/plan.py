@@ -23,40 +23,45 @@ def S(o, b):
         res.append(acc)
     return res
 
-def best(s, H):
-    """crossing loops for interval H: first block (from the double track at Stubaitalbf) ≤ H, inner
-    blocks exactly H (waits fill up), last block (to the 3 tracks of Fulpmes) ≤ H.
-    → (total wait min, crossing loops) or None"""
-    end = len(s) - 1
-    total = s[end]
-    if total <= H:
-        return 0.0, []
-    bestv = None
-    # DP over loops: state = last crossing loop, value = waits so far
+def best(s, H, end=None, turn=FUL_MIN):
+    """crossing loops for interval H up to stop index end (default Fulpmes): first block (from the
+    double track at Stubaitalbf) ≤ H, inner blocks exactly H (waits fill up), last block ≤ H.
+
+    The turnarounds are not free: the tram that crossed at the last loop c_m must, after its
+    turnaround, meet the next uphill tram there again, so the last block plus turnaround take
+    ceil((last block + turn) / H) intervals; likewise the first block plus city section and Hbf
+    stand. Trams = (m - 1) + both. → (trams, total wait, crossing loops, round trip) or None"""
+    end = len(s) - 1 if end is None else end
+    lp = [i for i in loops if i <= end]
+    city = CITY_OUT + CITY_BACK + HBF_MIN
+    ivs = lambda x: math.ceil(x / H - 1e-9)
+    if s[end] <= H:
+        k = ivs(city + s[end] + turn)
+        return k, 0.0, [], city + s[end] + turn
+    # DP over loops in km order: state = last crossing loop, value = (intervals so far, waits)
     dp = {}
-    for j in loops[1:-1]:
-        if s[j] + BUF <= H:
-            dp[j] = (0.0, [j])
-    # the cumulative time with waits: after crossing at loop j with waits w, position = s[j] + w
-    for _ in range(len(loops)):
-        new = dict(dp)
-        for j, (w, path) in dp.items():
-            for k in loops:
-                if k <= j or k == end:
-                    continue
-                blk = s[k] - s[j] + BUF
-                if blk <= H:
-                    w2 = w + (H - blk)
-                    if k not in new or new[k][0] > w2:
-                        new[k] = (w2, path + [k])
-        if new == dp:
-            break
-        dp = new
-    for j, (w, path) in dp.items():
-        if s[end] - s[j] + BUF <= H:
-            if bestv is None or w < bestv[0]:
-                bestv = (w, path)
-    return bestv
+    for j in lp[1:]:
+        if j != end and s[j] + BUF <= H:
+            dp[j] = ((ivs(city + s[j] + BUF), 0.0), [j])
+    for j in lp:
+        if j not in dp:
+            continue
+        (n, w), path = dp[j]
+        for k in lp:
+            if k <= j or k == end:
+                continue
+            blk = s[k] - s[j] + BUF
+            if blk <= H:
+                key = (n + 1, w + H - blk)
+                if k not in dp or key < (dp[k][0][0], dp[k][0][1] - 1e-9):
+                    dp[k] = (key, path + [k])
+    res = None
+    for j, ((n, w), path) in dp.items():  # the crossing at j is already counted in its block
+        if s[end] - s[j] <= H:
+            key = (n + ivs(s[end] - s[j] + turn), w)
+            if res is None or key < res[:2]:
+                res = (*key, path, city + s[end] + turn + w)
+    return res
 
 def report(label, o, b):
     s = S(o, b)
@@ -68,10 +73,8 @@ def report(label, o, b):
         if r is None:
             print(f"   {H:2} min: keine Kreuzungsfolge möglich")
             continue
-        w, path = r
-        cyc = CITY_OUT + up + FUL_MIN + down + CITY_BACK + HBF_MIN + w
-        veh = math.ceil(cyc / H - 1e-9)
-        print(f"   {H:2} min: Kreuzungen {', '.join(names[i] for i in path) or '–'}; Wartezeit {w:.1f} min/Umlauf; Umlauf ≥ {cyc:.0f} min → {veh} Fahrzeuge")
+        veh, w, path, cyc = r
+        print(f"   {H:2} min: Kreuzungen {', '.join(names[i] for i in path) or '–'}; Wartezeit {w:.1f} min/Umlauf; Umlauf ≥ {cyc:.0f} min → {veh} Fahrzeuge, Puffer {veh * H - cyc:.1f} min")
     return s
 
 if __name__ == "__main__":

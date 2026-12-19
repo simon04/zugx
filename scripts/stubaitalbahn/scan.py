@@ -9,38 +9,13 @@ plan.py; the terminus is a station with a passing loop where the tram turns."""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run
-from plan import times, S, BUF, CITY_OUT, CITY_BACK, HBF_MIN, FUL_MIN, names, loops
+from plan import times, S, best, FUL_MIN, names
 
 TURN = {"Fulpmes": FUL_MIN}  # elsewhere: KREITH_MIN
 MINBUF = float(os.environ.get("STB_MINBUF", "0"))  # min buffer per round trip to count a result
 TURN_OTHER = 3  # min turnaround at an intermediate terminus (change of cab, assumption)
 TERMINI = ["Mutters", "Mu Kreith", "Telfer Wiesen", "Luimes", "Ort", "Fulpmes"]
 LABEL = {"Mu Kreith": "Kreith", "Ort": "Telfes"}
-
-def best(s, end, H):
-    """crossing loops up to stop index end; → (wait, path) or None"""
-    lp = [i for i in loops if i <= end]
-    if s[end] <= H:
-        return 0.0, []
-    dp = {j: (0.0, [j]) for j in lp[1:] if j != end and s[j] + BUF <= H}
-    changed = True
-    while changed:
-        changed = False
-        for j, (w, path) in list(dp.items()):
-            for k in lp:
-                if k <= j or k == end:
-                    continue
-                blk = s[k] - s[j] + BUF
-                if blk <= H:
-                    w2 = w + H - blk
-                    if k not in dp or dp[k][0] > w2 + 1e-9:
-                        dp[k] = (w2, path + [k])
-                        changed = True
-    res = None
-    for j, (w, path) in dp.items():
-        if s[end] - s[j] + BUF <= H and (res is None or w < res[0]):
-            res = (w, path)
-    return res
 
 def scenarios():
     yield "heute", times(run.profile(+1, "now"), run.profile(-1, "now"))
@@ -57,12 +32,10 @@ def scan(o, b, t0, t1):
         end = names.index(term)
         up, down = sum(o[:end]), sum(b[:end])
         for H in range(t0, t1 + 1):
-            r = best(s, end, H)
+            r = best(s, H, end, TURN.get(term, TURN_OTHER))
             if r is None:
                 continue
-            w, path = r
-            cyc = CITY_OUT + up + TURN.get(term, TURN_OTHER) + down + CITY_BACK + HBF_MIN + w
-            k = math.ceil(cyc / H - 1e-9)
+            k, w, path, cyc = r
             out[term, H] = (k, k * H - cyc, w, [names[i] for i in path])
     return out
 

@@ -95,15 +95,21 @@ if "--gain" in sys.argv:
                 mark = next(marks, math.inf)
     sys.exit()
 
+CITY = CITY_OUT + CITY_BACK + HBF_MIN
+ivs = lambda x, H: math.ceil(x / H - 1e-9)
 for H in (60, 30, 20, 15):
+    # trams = (n - 1) inner blocks + intervals of (city section, Hbf, first block) + intervals of
+    # (last block, Fulpmes turnaround); see plan.best
     res = {}
+    def keep(v, m, cyc, combo, ch):
+        if v not in res or res[v][0] > m: res[v] = (m, cyc, combo, ch)
     for n in range(0, len(inner) + 1):
         for combo in itertools.combinations(inner, n):
             pts = [0, *combo, end]
             if n == 0:
                 for v in range(1, 15):
                     r = fix(0, end, min(H, v * H - FIX))
-                    if r and (v not in res or res[v][0] > r[0]): res[v] = (r[0], FIX + r[1], combo, r[2])
+                    if r: keep(v, r[0], FIX + r[1], combo, r[2])
                 continue
             m, ch, ok = 0, [], True
             for i, j in zip(pts[1:-1], pts[2:-1]):
@@ -112,18 +118,13 @@ for H in (60, 30, 20, 15):
                 m += r[0]; ch += r[2]
             if not ok: continue
             a, z = pts[1], pts[-2]
-            inner_t = (n - 1) * (H - BUF)
-            fa, fz = C[(0, a)], C[(z, end)]
-            for v in range(1, 15):
-                R = v * H - FIX - inner_t
-                bestm = None
-                for m1, t1, c1 in fa:
-                    if t1 > H - BUF: continue
-                    r2 = fix(z, end, min(H - BUF, R - t1))
-                    if r2 and (bestm is None or m1 + r2[0] < bestm[0]): bestm = (m1 + r2[0], t1 + r2[1], c1 + r2[2])
-                if bestm is None: continue
-                if v not in res or res[v][0] > m + bestm[0]:
-                    res[v] = (m + bestm[0], FIX + inner_t + bestm[1], combo, ch + bestm[2])
+            inner_t = (n - 1) * H
+            for m1, t1, c1 in C[(0, a)]:
+                if t1 > H - BUF: continue
+                A = ivs(CITY + t1 + BUF, H)
+                for B in (1, 2):
+                    r2 = fix(z, end, min(H, B * H - FUL_MIN))
+                    if r2: keep(n - 1 + A + B, m + m1 + r2[0], CITY + t1 + BUF + inner_t + r2[1] + FUL_MIN, combo, ch + c1 + r2[2])
     print(f"\nH={H}")
     for v in sorted(res):
         m, cyc, combo, ch = res[v]
