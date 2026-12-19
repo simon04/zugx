@@ -25,6 +25,9 @@ struct Problem {
     city_back: f64,
     hbf_min: f64,
     horizon: usize,
+    /// debug: only simulate these offsets and print (start, end, wait) per trip
+    #[serde(default)]
+    eval: Option<Vec<f64>>,
 }
 
 struct Train {
@@ -76,9 +79,11 @@ fn simulate(p: &Problem, down_off: &[f64], trains: &mut Vec<Train>) -> Vec<(f64,
     let mut active: Vec<usize> = (0..n).collect();
     let block_of = |tr: &Train, pos: usize| if tr.up { pos } else { tr.nblk - 1 - pos };
     // earliest entry into the next block per train; recomputed only when that block changes
-    let entry = |i: usize, blk: usize, time: &[f64], occ: &[Vec<(f64, f64)>], head: &[usize]| {
+    // `now`: the last chosen entry; no entry can be earlier, so searching from there keeps the
+    // pruned occupations irrelevant
+    let entry = |i: usize, blk: usize, now: f64, time: &[f64], occ: &[Vec<(f64, f64)>], head: &[usize]| {
         let dur = p.blocks[blk][if trains[i].up { 0 } else { 1 }];
-        let mut enter = time[i];
+        let mut enter = time[i].max(now);
         loop {
             let mut changed = false;
             for &(e, x) in &occ[blk][head[blk]..] {
@@ -95,7 +100,7 @@ fn simulate(p: &Problem, down_off: &[f64], trains: &mut Vec<Train>) -> Vec<(f64,
     let mut next: Vec<(f64, f64, usize)> = (0..n)
         .map(|i| {
             let blk = block_of(&trains[i], 0);
-            let (e, d) = entry(i, blk, &time, &occ, &head);
+            let (e, d) = entry(i, blk, f64::NEG_INFINITY, &time, &occ, &head);
             (e, d, blk)
         })
         .collect();
@@ -121,12 +126,12 @@ fn simulate(p: &Problem, down_off: &[f64], trains: &mut Vec<Train>) -> Vec<(f64,
             active.remove(slot); // keeps ascending order, as Python's set of small ints
         } else {
             let b = block_of(&trains[i], pos[i]);
-            let (e, d) = entry(i, b, &time, &occ, &head);
+            let (e, d) = entry(i, b, enter, &time, &occ, &head);
             next[i] = (e, d, b);
         }
         for &j in &active {
             if j != i && next[j].2 == blk {
-                let (e, d) = entry(j, blk, &time, &occ, &head);
+                let (e, d) = entry(j, blk, enter, &time, &occ, &head);
                 next[j] = (e, d, blk);
             }
         }
@@ -212,7 +217,7 @@ fn evaluate(p: &Problem, r: &[(f64, f64, f64)], perms: &[Vec<usize>]) -> (f64, f
                 if g == 0.0 { p.period } else { g }
             })
             .fold(f64::INFINITY, f64::min);
-        if min_gap < p.period / n as f64 - p.slack {
+        if min_gap < p.period / n as f64 - p.slack - 1e-6 {
             return (f64::INFINITY, waits);
         }
     }
@@ -223,6 +228,11 @@ fn main() {
     let mut s = String::new();
     std::io::stdin().read_to_string(&mut s).expect("stdin");
     let p: Problem = serde_json::from_str(&s).expect("problem JSON");
+    if let Some(offs) = &p.eval {
+        let r = simulate(&p, offs, &mut Vec::new());
+        println!("{}", serde_json::to_string(&r).unwrap());
+        return;
+    }
     let g = (p.period / p.step) as usize;
     let nd = p.downs.len();
     let combos = g.pow(nd as u32);

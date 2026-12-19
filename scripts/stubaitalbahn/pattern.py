@@ -15,14 +15,15 @@ from plan import times, CITY_OUT, CITY_BACK, HBF_MIN, FUL_MIN, BUF, names
 
 KREITH_MIN = 3  # min turnaround in Kreith (change of driving cab)
 STEP = float(os.environ.get("STB_STEP", "0.5"))  # min, search grid for downhill departures
-SLACK = 2  # min deviation from the regular interval for downhill trips at Stubaitalbf
+SLACK = float(os.environ.get("STB_SLACK", "2"))  # min deviation from the regular interval for downhill trips at Stubaitalbf
 
 args = sys.argv[1:]
 P = float(args[0])
 sep = args.index("--")
 UPS = [(float(a.split("@")[0]), a.split("@")[1]) for a in args[1:sep]]
 DOWNS = args[sep + 1:]
-TERM = {"Kreith": "Mu Kreith", "Fulpmes": "Fulpmes"}
+TERM = {"Mutters": "Mutters", "Kreith": "Mu Kreith", "Fulpmes": "Fulpmes"}
+TURN_MIN = {"Mutters": KREITH_MIN, "Kreith": KREITH_MIN, "Fulpmes": FUL_MIN}
 
 CAP = os.environ.get("STB_CAP")  # e.g. 40: open line raised to curve speed, capped
 if CAP:
@@ -109,7 +110,7 @@ def evaluate(down_offsets):
     for t, (off, term) in enumerate(UPS):
         _, e, _ = r[("U", t)]
         cands = [r[("D", u)][0] for u, tm in enumerate(DOWNS) if tm == term]
-        mn = KREITH_MIN if term == "Kreith" else FUL_MIN
+        mn = TURN_MIN[term]
         total += min((c - e - mn) % P + mn for c in cands)
     # Hbf: best assignment of arrivals to departures
     best = math.inf
@@ -120,7 +121,7 @@ def evaluate(down_offsets):
     # downhill trips must keep the interval at Stubaitalbf too (±SLACK)
     arr = sorted(r[("D", u)][1] % P for u in range(len(DOWNS)))
     gaps = [(arr[(i + 1) % len(arr)] - arr[i]) % P or P for i in range(len(arr))]
-    if len(arr) > 1 and min(gaps) < P / len(arr) - SLACK:
+    if len(arr) > 1 and min(gaps) < P / len(arr) - SLACK - 1e-6:  # tolerance: same verdict as Rust
         return math.inf, waits, r
     return total, waits, r
 
@@ -130,11 +131,11 @@ def search_rust():
     exe = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../target/release/stb-pattern")
     if not os.path.exists(exe) or os.environ.get("STB_PY") == "1":
         return None
-    tid = {"Fulpmes": 0, "Kreith": 1}
+    tid = {t: n for n, t in enumerate(TERM)}
     nblk = {t: sum(1 for (i, j, _, _) in blocks if j <= idx[TERM[t]]) for t in TERM}
     prob = {"period": P, "blocks": [[u, d] for (_, _, u, d) in blocks],
             "ups": [[off, nblk[t], tid[t]] for off, t in UPS], "downs": [[nblk[t], tid[t]] for t in DOWNS],
-            "turn_min": [FUL_MIN, KREITH_MIN], "buf": BUF, "step": STEP, "slack": SLACK,
+            "turn_min": [TURN_MIN[t] for t in TERM], "buf": BUF, "step": STEP, "slack": SLACK,
             "city_out": CITY_OUT, "city_back": CITY_BACK, "hbf_min": HBF_MIN, "horizon": 8}
     out = json.loads(subprocess.run([exe], input=json.dumps(prob), capture_output=True, text=True, check=True).stdout)
     if out is None:
@@ -162,7 +163,7 @@ for (kind, t), (s, e, w) in sorted(r.items()):
 
 run_min = sum(e - s - w for s, e, w in r.values())
 floor = run_min + len(UPS) * CITY_OUT + len(DOWNS) * CITY_BACK + len(UPS) * HBF_MIN + sum(
-    KREITH_MIN if t == "Kreith" else FUL_MIN for _, t in UPS)
+    TURN_MIN[t] for _, t in UPS)
 print(f"  Fahrzeit + Mindestwendezeiten ohne Kreuzungsaufenthalte: {floor:.1f} min je {P:g} min → ≥ {math.ceil(floor / P - 1e-9)} Kurse")
 evaluate(offs)  # refill LOG for the chosen timetable
 for key, log in sorted(LOG.items()):
@@ -170,16 +171,17 @@ for key, log in sorted(LOG.items()):
     term = UPS[t][1] if kind == "U" else DOWNS[t]
     ws = [f"{n} {b - a:.1f}" for n, a, b in log if b - a > 0.05]
     print(f"  {'Berg' if kind == 'U' else 'Tal '} {term:8} Kreuzungsaufenthalte: {', '.join(ws) or '–'}")
-# occupancy of each loop: passing trams (arrive → depart) plus the tram turning in Kreith
+# occupancy of each loop: passing trams (arrive → depart) plus trams turning short of Fulpmes
 occ = {}
 for key, log in LOG.items():
     for n, a, b in log[1:-1]:
         occ.setdefault(n, []).append((a, b + BUF, key))
 for t, (off, term) in enumerate(UPS):
-    if term == "Kreith":
+    if term != "Fulpmes":
         a = LOG[("U", t)][-1][1]
-        d = min((LOG[("D", u)][0][2] - a - KREITH_MIN) % P + KREITH_MIN + a for u, tm in enumerate(DOWNS) if tm == "Kreith")
-        occ.setdefault("Mu Kreith", []).append((a, d, "Wende"))
+        mn = TURN_MIN[term]
+        d = min((LOG[("D", u)][0][2] - a - mn) % P + mn + a for u, tm in enumerate(DOWNS) if tm == term)
+        occ.setdefault(TERM[term], []).append((a, d, "Wende"))
 for n, iv in occ.items():
     pts = [x % P for a, _, _ in iv for x in (a,)]
     most = 0
