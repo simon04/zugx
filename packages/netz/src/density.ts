@@ -103,6 +103,31 @@ export function trafficDensity(
         }
     return best;
   };
+  /**
+   * a shape resampled every stepKm along its polyline: the samples near a section (point index,
+   * fraction of the segment before it, section key), in order; the same for every trip on it
+   */
+  const sampled = new Map<Shape, { i: number; f: number; sec: Section; key: string }[]>();
+  const samplesOf = (sh: Shape) => {
+    let out = sampled.get(sh);
+    if (out) return out;
+    out = [];
+    let carry = 0;
+    for (let i = 1; i < sh.lat.length; i++) {
+      const a: Coord = [sh.lat[i - 1]!, sh.lon[i - 1]!];
+      const b: Coord = [sh.lat[i]!, sh.lon[i]!];
+      const kx = Math.cos((a[0] * Math.PI) / 180);
+      const len = Math.hypot((b[0] - a[0]) * KM_LAT, (b[1] - a[1]) * KM_LAT * kx);
+      for (let s = carry; s < len; s += stepKm) {
+        const f = len ? s / len : 0;
+        const sec = near([a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])]);
+        if (sec) out.push({ i, f, sec, key: `${sec.line}@${sec.km}` });
+      }
+      carry = (((carry - len) % stepKm) + stepKm) % stepKm;
+    }
+    sampled.set(sh, out);
+    return out;
+  };
   const counts = new Map<string, number>();
   /** section → passing times (minutes) towards increasing / decreasing km */
   const times = new Map<string, [number[], number[]]>();
@@ -113,26 +138,13 @@ export function trafficDensity(
     const timeAt = timeAlong(trip);
     /** first time at each section, in the order passed */
     const passed: { line: string; km: number; t: number }[] = [];
-    // resample the shape every stepKm along its polyline
-    let carry = 0;
-    for (let i = 1; i < sh.lat.length; i++) {
-      const a: Coord = [sh.lat[i - 1]!, sh.lon[i - 1]!];
-      const b: Coord = [sh.lat[i]!, sh.lon[i]!];
-      const kx = Math.cos((a[0] * Math.PI) / 180);
-      const len = Math.hypot((b[0] - a[0]) * KM_LAT, (b[1] - a[1]) * KM_LAT * kx);
-      for (let s = carry; s < len; s += stepKm) {
-        const f = len ? s / len : 0;
-        const sec = near([a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])]);
-        if (!sec) continue;
-        const key = `${sec.line}@${sec.km}`;
-        if (!hit.has(key) && timeAt) {
-          const m = sh.dist[i - 1]! + f * (sh.dist[i]! - sh.dist[i - 1]!);
-          const t = Number.isFinite(m) ? timeAt(m) : undefined;
-          if (t !== undefined) passed.push({ line: sec.line, km: sec.km, t });
-        }
-        hit.add(key);
+    for (const { i, f, sec, key } of samplesOf(sh)) {
+      if (!hit.has(key) && timeAt) {
+        const m = sh.dist[i - 1]! + f * (sh.dist[i]! - sh.dist[i - 1]!);
+        const t = Number.isFinite(m) ? timeAt(m) : undefined;
+        if (t !== undefined) passed.push({ line: sec.line, km: sec.km, t });
       }
-      carry = (((carry - len) % stepKm) + stepKm) % stepKm;
+      hit.add(key);
     }
     for (const k of hit) counts.set(k, (counts.get(k) ?? 0) + 1);
     // direction on each line: from the next (or previous) section passed on the same line
