@@ -55,12 +55,40 @@ export interface Feed {
 export type TableSource = (name: string) => Iterable<string> | undefined;
 /** GTFS tables as records (column → value text), e.g. rows of the local SQLite (@zugx/db) */
 export interface RecordSource {
-  records(name: string): Iterable<Record<string, string>>;
+  /** a table's records; `columns`: only these are read (a source may give more) */
+  records(name: string, columns?: readonly string[]): Iterable<Record<string, string>>;
 }
 export type Source = TableSource | RecordSource;
 /** the records of a table from either kind of source */
-const table = (src: Source, name: string): Iterable<Record<string, string>> =>
-  typeof src === "function" ? csvRecords(src(name) ?? []) : src.records(name);
+const table = (
+  src: Source,
+  name: string,
+  columns?: readonly string[],
+): Iterable<Record<string, string>> =>
+  typeof src === "function" ? csvRecords(src(name) ?? []) : src.records(name, columns);
+
+/** the columns readFeed reads (a database has some 20 per stop time) */
+const COLUMNS = {
+  stops: ["stop_id", "stop_name", "stop_lat", "stop_lon", "location_type", "parent_station"],
+  routes: ["route_id", "route_type"],
+  trips: [
+    "route_id",
+    "service_id",
+    "trip_id",
+    "trip_headsign",
+    "trip_short_name",
+    "shape_id",
+    "block_id",
+  ],
+  stop_times: [
+    "trip_id",
+    "arrival_time",
+    "departure_time",
+    "stop_id",
+    "stop_sequence",
+    "shape_dist_traveled",
+  ],
+} as const;
 
 /** the calendar tables per source, read once (every day loaded asks for them) */
 const calendars = new WeakMap<object, Map<string, Record<string, string>[]>>();
@@ -205,7 +233,7 @@ function readFeed(src: Source): Feed {
   const stations = new Map<string, Station>();
   const parentOf = new Map<string, string>();
   const orphans: Station[] = [];
-  for (const r of table(src, "stops")) {
+  for (const r of table(src, "stops", COLUMNS.stops)) {
     const id = r.stop_id!;
     const st = {
       id,
@@ -232,7 +260,7 @@ function readFeed(src: Source): Feed {
   for (const o of orphans) if (!stations.has(o.id)) stations.set(o.id, o);
 
   const busRoutes = new Set<string>();
-  for (const r of table(src, "routes")) {
+  for (const r of table(src, "routes", COLUMNS.routes)) {
     // 2 = rail; 3 = bus (Schienenersatzverkehr), everything else non-rail too
     if (r.route_type !== "2" && !(Number(r.route_type) >= 100 && Number(r.route_type) < 200)) {
       busRoutes.add(r.route_id!);
@@ -240,7 +268,7 @@ function readFeed(src: Source): Feed {
   }
 
   const trips = new Map<string, Trip>();
-  for (const r of table(src, "trips")) {
+  for (const r of table(src, "trips", COLUMNS.trips)) {
     if (busRoutes.has(r.route_id!)) continue;
     const short = (r.trip_short_name ?? "").trim();
     if (!short) continue;
@@ -262,7 +290,7 @@ function readFeed(src: Source): Feed {
   }
 
   const seq = new Map<Trip, number[]>();
-  for (const r of table(src, "stop_times")) {
+  for (const r of table(src, "stop_times", COLUMNS.stop_times)) {
     const trip = trips.get(r.trip_id!);
     if (!trip) continue;
     const arr = parseGtfsTime(r.arrival_time || r.departure_time!);

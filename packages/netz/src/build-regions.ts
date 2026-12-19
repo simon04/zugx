@@ -5,7 +5,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { COUNTRIES, dataDir, dbPath, sourceLabel } from "@zugx/gtfs/country";
-import { openZugxDb, recordSource, textRecords, type Db } from "@zugx/db/query";
+import { openZugxDb, recordSource, selectList, textRecords, type Db } from "@zugx/db/query";
 import { decodePolyline } from "@zugx/vzg/geo";
 import { readToml, toToml } from "@zugx/toml";
 import { feedPeriod, loadFeed, shortStationName, type Feed, type RecordSource } from "./gtfs.ts";
@@ -66,11 +66,11 @@ function boxSource(db: Db, box: [number, number, number, number]): RecordSource 
   ).run(...box);
   const all = recordSource(db);
   return {
-    *records(name: string) {
-      if (name !== "trips" && name !== "stop_times") return yield* all.records(name);
+    *records(name: string, columns?: readonly string[]) {
+      if (name !== "trips" && name !== "stop_times") return yield* all.records(name, columns);
       yield* textRecords(
         db,
-        `select x.* from ${name} x join temp.keep k on k.trip_id = x.trip_id order by x.rowid`,
+        `select ${selectList(columns, "x.")} from ${name} x join temp.keep k on k.trip_id = x.trip_id order by x.rowid`,
       );
     },
   };

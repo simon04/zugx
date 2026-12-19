@@ -171,7 +171,9 @@ export function gtfsFromDb(
  * GTFS tables as records (column → value as text, null → ""), rows in file order (rowid): for
  * readers written against the CSV files (packages/netz)
  */
-export function recordSource(db: Db): { records(name: string): Iterable<Record<string, string>> } {
+export function recordSource(db: Db): {
+  records(name: string, columns?: readonly string[]): Iterable<Record<string, string>>;
+} {
   const TABLES = new Set([
     "agency",
     "stops",
@@ -182,11 +184,18 @@ export function recordSource(db: Db): { records(name: string): Iterable<Record<s
     "stop_times",
   ]);
   return {
-    *records(name: string) {
+    *records(name: string, columns?: readonly string[]) {
       if (!TABLES.has(name)) return;
-      yield* textRecords(db, `select * from ${name} order by rowid`);
+      yield* textRecords(db, `select ${selectList(columns)} from ${name} order by rowid`);
     },
   };
+}
+
+/** a select list: the given columns (quoted), else all; `prefix` a table alias ("x.") */
+export function selectList(columns?: readonly string[], prefix = ""): string {
+  if (!columns) return `${prefix}*`;
+  for (const c of columns) if (!/^\w+$/.test(c)) throw new Error(`bad column name: ${c}`);
+  return columns.map((c) => `${prefix}"${c}"`).join(", ");
 }
 
 /** the rows of a query as records of text (SQLite text, integer, real; null → "") */
