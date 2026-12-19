@@ -1,8 +1,16 @@
 import vue from "@vitejs/plugin-vue";
 import UnoCSS from "unocss/vite";
 import { VitePWA } from "vite-plugin-pwa";
-import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  writeFileSync,
+} from "node:fs";
+import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite-plus";
 import { toml } from "@zugx/toml/vite";
 import { precompress } from "./precompress.ts";
@@ -203,8 +211,30 @@ function preloadApp(): Plugin {
   };
 }
 
+/**
+ * Empties the output directory by moving it into node_modules/.cache and deleting it there in the
+ * background: Vite's own emptying of the ~45,000 files (data chunks and their .gz/.zst) took over a
+ * second of each build
+ */
+function emptyOutDirAside(): Plugin {
+  return {
+    name: "zugx:empty-out-dir",
+    apply: "build",
+    configResolved(c) {
+      const dir = resolve(c.root, c.build.outDir);
+      if (c.build.emptyOutDir === false || !existsSync(dir)) return;
+      const trash = resolve(c.root, "node_modules/.cache/zugx-old-dist");
+      mkdirSync(trash, { recursive: true });
+      renameSync(dir, resolve(trash, String(Date.now())));
+      // also what an earlier, interrupted deletion left
+      spawn("rm", ["-rf", trash], { detached: true, stdio: "ignore" }).unref();
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
+    emptyOutDirAside(),
     preloadApp(),
     wasmLicenses(),
     departureIds(),
