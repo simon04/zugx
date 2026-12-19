@@ -1367,14 +1367,15 @@ export function shapeOnLine(
   };
 }
 
-/** a station's projection onto a shape, kept per shape across the sheets (stations repeat) */
-const projections = new WeakMap<Shape, Map<string, { km: number; alongM: number }>>();
+/** a station's projection onto a shape, kept per search radius and shape across the sheets */
+const projections = new Map<number, WeakMap<Shape, Map<string, { km: number; alongM: number }>>>();
 function projectionOf(shape: Shape, id: string, lat: number, lon: number, near: number) {
-  let m = projections.get(shape);
-  if (!m) projections.set(shape, (m = new Map()));
-  const key = `${id}|${near}`;
-  let p = m.get(key);
-  if (!p) m.set(key, (p = shapeProjection(shape, lat, lon, near)));
+  let byShape = projections.get(near);
+  if (!byShape) projections.set(near, (byShape = new WeakMap()));
+  let m = byShape.get(shape);
+  if (!m) byShape.set(shape, (m = new Map()));
+  let p = m.get(id);
+  if (!p) m.set(id, (p = shapeProjection(shape, lat, lon, near)));
   return p;
 }
 
