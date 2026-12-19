@@ -69,25 +69,24 @@ export function railGroups(db: Db): Map<string, GroupStats> {
     `select t.trip_id id, trim(coalesce(t.trip_short_name, '')) name, t.service_id service
        from trips t join routes r using (route_id) where ${RAIL_ROUTE_TYPES} order by t.rowid`,
   );
-  type St = { trip: string; stopId: string; pickup: number; dropoff: number };
-  const stopTimes = new Map<string, St[]>();
+  type St = { trip: string; stopId: string; pickup: number; dropoff: number; seq: number };
+  // the rail trips' stop times: the table as stored, each trip's sorted by stop_sequence here (a
+  // join in trip order read it by index, a row at a time)
+  const stopTimes = new Map<string, St[]>(trips.map((t) => [t.id, []]));
   for (const r of rows<St>(
     db,
-    `select st.trip_id trip, st.stop_id stopId, coalesce(st.pickup_type, 0) pickup,
-            coalesce(st.drop_off_type, 0) dropoff
-       from stop_times st join trips t using (trip_id) join routes r using (route_id)
-      where ${RAIL_ROUTE_TYPES} order by st.trip_id, st.stop_sequence`,
-  )) {
-    const list = stopTimes.get(r.trip) ?? [];
-    list.push(r);
-    stopTimes.set(r.trip, list);
-  }
+    `select trip_id trip, stop_id stopId, coalesce(pickup_type, 0) pickup,
+            coalesce(drop_off_type, 0) dropoff, stop_sequence seq
+       from stop_times`,
+  ))
+    stopTimes.get(r.trip)?.push(r);
+  for (const list of stopTimes.values()) list.sort((a, b) => a.seq - b.seq);
   const group = (id: string) => stops.get(id)?.parent || id;
 
   const groups = new Map<string, GroupStats & { n: number; sLat: number; sLon: number }>();
   for (const trip of trips) {
     const sts = stopTimes.get(trip.id);
-    if (!sts) continue;
+    if (!sts?.length) continue;
     const days = services.get(trip.service)?.length ?? 0;
     const cat = parseTrainName(trip.name)?.cat;
     const ld = LONG_DISTANCE_CATEGORIES.includes(cat ?? "");
