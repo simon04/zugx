@@ -41,7 +41,7 @@ The native data tools (`crates/`) need a Rust toolchain (`brew install rustup &&
 ```sh
 pnpm install
 vp run dev                  # SPA on :5173, /api/mgate proxied to ÖBB
-vp check                    # format, lint, type check (+ vp run -r typecheck for .vue files)
+vp check                    # format, lint, type check (+ vp run -r typecheck: tsrs for .vue files)
 vp run -r test              # unit tests
 vp run --filter @zugx/e2e e2e
 vp run stations:build       # rebuild station index (downloads ÖBB GTFS, queries HAFAS)

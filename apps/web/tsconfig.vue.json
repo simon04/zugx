@@ -1,0 +1,7 @@
+{
+  // tsconfig.json with the .vue files mapped to TypeScript, for `vp run typecheck` (tsrs
+  // --runExternalCode); vp check's tsrs-lint can't run content mappers, so it reads them as the
+  // "*.vue" shim of src/env.d.ts
+  "extends": "./tsconfig.json",
+  "contentMappers": [{ "package": "@vue/content-mapper", "extensions": [".vue"] }]
+}

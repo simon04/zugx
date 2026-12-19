@@ -252,18 +252,18 @@ deploy/             Containerfile (node build stage → caddy:2-alpine), Caddyfi
 
 Use **all of Vite+** (VoidZero's unified toolchain, https://viteplus.dev) — no separate ESLint/Prettier/Husky/lint-staged/Turbo/tsup:
 
-| Concern                                   | Vite+ command                                              | Wraps             |
-| ----------------------------------------- | ---------------------------------------------------------- | ----------------- |
-| dev server / build / preview (`apps/web`) | `vp dev`, `vp build`, `vp preview`                         | Vite (Rolldown)   |
-| unit tests                                | `vp test`                                                  | Vitest            |
-| lint (type-aware)                         | `vp lint`                                                  | Oxlint + tsgolint |
-| format                                    | `vp fmt`                                                   | Oxfmt             |
-| all checks (fmt + lint + types)           | `vp check` (`--fix` locally)                               |                   |
-| library builds (`packages/hafas`)         | `vp pack`                                                  | tsdown            |
-| monorepo tasks with caching               | `vp run -r build`, `vp run --filter …`                     | Vite Task         |
-| git hooks                                 | `vp config` → `.vite-hooks/pre-commit` running `vp staged` | lint-staged       |
-| deps                                      | `vp install`, `vp add`, `vp outdated` → pnpm               |                   |
-| Node + pnpm versions                      | global `vp` (`vp env`)                                     |                   |
+| Concern                                   | Vite+ command                                              | Wraps              |
+| ----------------------------------------- | ---------------------------------------------------------- | ------------------ |
+| dev server / build / preview (`apps/web`) | `vp dev`, `vp build`, `vp preview`                         | Vite (Rolldown)    |
+| unit tests                                | `vp test`                                                  | Vitest             |
+| lint (type-aware)                         | `vp lint`                                                  | Oxlint + tsrs-lint |
+| format                                    | `vp fmt`                                                   | Oxfmt              |
+| all checks (fmt + lint + types)           | `vp check` (`--fix` locally)                               |                    |
+| library builds (`packages/hafas`)         | `vp pack`                                                  | tsdown             |
+| monorepo tasks with caching               | `vp run -r build`, `vp run --filter …`                     | Vite Task          |
+| git hooks                                 | `vp config` → `.vite-hooks/pre-commit` running `vp staged` | lint-staged        |
+| deps                                      | `vp install`, `vp add`, `vp outdated` → pnpm               |                    |
+| Node + pnpm versions                      | global `vp` (`vp env`)                                     |                    |
 
 - Always use the **latest** `vite-plus` and **pnpm**: `packageManager: "pnpm@<latest>"` in the root `package.json`, Node 24 LTS in `.node-version`; Renovate (or Dependabot) keeps `vite-plus`, pnpm and `voidzero-dev/setup-vp` current.
 - Scaffold with `vp create` (Vue template, monorepo) in M1 rather than hand-writing configs.
@@ -526,7 +526,7 @@ Findings from the API and data, and deviations from the plan:
 - **Open data:** the ÖBB GTFS (CC BY 4.0) is freely downloadable and has train numbers in `trip_short_name`, but covers only ÖBB-PV, CAT and Montafonerbahn; the Austria-wide GTFS on mobilitydata.gv.at needs registration and a licence agreement, so it is not used (builds accept `GTFS_ZIP=` to merge more feeds later). It is the December snapshot, so mid-year changes are missing, and foreign termini are cut at ÖBB's part of the run.
 - **Data built:** 1016 stations (1142/1146 GTFS stations mapped to HAFAS ids), train index 715 default / 7938 full trains (16 KB / 113 KB gzip), Netzgrafik 44 nodes / 63 lines (+ NGE export, not yet test-imported into NGE), 68 Bildfahrplan corridors (all ÖBB Fahrplanbilder, plus the original Westbahn, Südbahn, Koralmbahn, Brenner).
 - **Station search** runs on the main thread (2–5 ms for 1k stations), no Web Worker needed. Extra package `packages/gtfs` holds shared GTFS/CSV/zip/HAFAS-throttling code.
-- **Type checking:** tsgolint (TypeScript 7) can't read `.vue` files, so the web app additionally runs `vue-tsc` (pinned to TypeScript 6 in `apps/web`, since TS 7 has no JS API yet) via `vp run -r typecheck`.
+- **Type checking:** TypeScript is [tsrs](https://github.com/oxc-project/tsrs), the Rust port of TypeScript 7 (`typescript` is an alias of it). `vp check`'s tsrs-lint can't run content mappers, so it reads `.vue` imports through a shim; `vp run -r typecheck` checks the `.vue` files for real with tsrs and `@vue/content-mapper` (`apps/web/tsconfig.vue.json`, `--runExternalCode`). Vue's DOM types lack the Popover API and `<search>`: `apps/web/src/html.d.ts`.
 - **Running-days bitsets** are MSB-first per byte (like HAFAS `sDaysB`).
 
 ## 14. Later: custom station plans from OpenRailwayMap vector tiles
@@ -596,7 +596,7 @@ To watch:
 
 - **SIRI4AT** (06/2026 – 11/2027): may bring open realtime feeds for Austrian rail; until then realtime only via HAFAS.
 - **Neighbours' GTFS** (DB, SBB) if cross-border trains matter.
-- **TypeScript 7 for `apps/web`** once `vue-tsc` supports it (needs a JS API or a Go-based Vue language tool).
+- **`vp check` for `.vue` files** once tsrs-lint can run content mappers; then `typecheck` can go.
 
 ### Prebuilt data as TOML instead of JSON — done
 

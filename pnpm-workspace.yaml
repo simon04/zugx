@@ -8,7 +8,8 @@ catalogMode: prefer
 catalog:
   "@types/node": ^26.6.12
   fflate: ^0.8.4
-  typescript: ^7.1.2
+  # tsrs: the Rust port of TypeScript 7, with the JS API that the Vue content mapper needs
+  typescript: npm:tsrs@^7.1.0
   vite-plus: ^1.11.1
   vite: npm:@voidzero-dev/vite-plus-core@^8.4.4001
   maplibre-gl: ^6.22.0
@@ -18,7 +19,8 @@ catalog:
   "@vitejs/plugin-vue": ^6.1.2
   unocss: ^66.14.0
   vite-plugin-pwa: ^2.0.0
-  vue-tsc: ^3.4.3
+  # turns .vue files into TypeScript for tsrs (apps/web/tsconfig.vue.json)
+  "@vue/content-mapper": 4.0.0-alpha.15
   "@types/geojson": ^7946.0.16
   "@playwright/test": ^1.66.1
   "@vueuse/core": ^15.1.0
@@ -42,3 +44,14 @@ onlyBuiltDependencies:
 
 minimumReleaseAgeExclude:
   - gtfs@4.21.2
+  # released a day before the migration to tsrs; can go once older than the release age
+  - "@tsrs/darwin-arm64@7.1.0"
+  - "@tsrs/darwin-x64@7.1.0"
+  - "@tsrs/linux-arm64-gnu@7.1.0"
+  - "@tsrs/linux-arm64-musl@7.1.0"
+  - "@tsrs/linux-x64-gnu@7.1.0"
+  - "@tsrs/linux-x64-musl@7.1.0"
+  - "@tsrs/win32-arm64@7.1.0"
+  - "@tsrs/win32-x64@7.1.0"
+  - "@vue/content-mapper@4.0.0-alpha.15"
+  - tsrs@7.1.0

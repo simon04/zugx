@@ -8,7 +8,7 @@
     "dev": "vp dev",
     "preview": "vp preview",
     "test": "vp test run",
-    "typecheck": "vue-tsc --noEmit -p ."
+    "typecheck": "tsrs --noEmit -p tsconfig.vue.json --runExternalCode"
   },
   "dependencies": {
     "@vueuse/core": "catalog:",
@@ -28,12 +28,12 @@
     "@types/geojson": "catalog:",
     "@unocss/preset-wind4": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
+    "@vue/content-mapper": "catalog:",
     "@zugx/toml": "workspace:*",
-    "typescript": "^6.0.3",
+    "typescript": "catalog:",
     "unocss": "catalog:",
     "vite": "catalog:",
     "vite-plugin-pwa": "catalog:",
-    "vite-plus": "catalog:",
-    "vue-tsc": "catalog:"
+    "vite-plus": "catalog:"
   }
 }

@@ -6,7 +6,8 @@ interface ImportMetaEnv {
   /** committer date and time (YYYY-MM-DD HH:MM, Vienna) of the last commit at build time */
   readonly VITE_COMMIT_DATE?: string;
 }
-// Shim for tools without SFC support (tsgolint); vue-tsc type-checks .vue files for real.
+// Shim for vp check's tsrs-lint, which runs no content mapper; `vp run typecheck` checks the .vue files
+// for real (tsconfig.vue.json).
 declare module "*.vue" {
   import type { DefineComponent } from "vue";
   const component: DefineComponent<object, object, unknown>;
