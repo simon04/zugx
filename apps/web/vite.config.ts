@@ -118,8 +118,56 @@ function departureFiles(): Plugin {
   };
 }
 
+/**
+ * Preloads the app's chunks from index.html: main.ts imports the app dynamically (after the
+ * Temporal check), so without these the browser would find them only once main.ts has run, a
+ * round trip later
+ */
+function preloadApp(): Plugin {
+  return {
+    name: "zugx:preload-app",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        const bundle = ctx.bundle;
+        if (!bundle) return;
+        const app = Object.values(bundle).find(
+          (c) => c.type === "chunk" && c.facadeModuleId?.endsWith("/src/app.ts"),
+        );
+        if (app?.type !== "chunk") throw new Error("preload-app: no chunk of src/app.ts");
+        const js = new Set<string>();
+        const css = new Set<string>();
+        const visit = (file: string) => {
+          const c = bundle[file];
+          if (c?.type !== "chunk" || js.has(file)) return;
+          js.add(file);
+          for (const f of c.viteMetadata?.importedCss ?? []) css.add(f);
+          c.imports.forEach(visit);
+        };
+        visit(app.fileName);
+        return [
+          ...[...css].map((f) => ({
+            tag: "link",
+            attrs: { rel: "stylesheet", crossorigin: true, href: `/${f}` },
+            injectTo: "head" as const,
+          })),
+          ...[...js]
+            .filter((f) => !html.includes(`/${f}"`))
+            .map((f) => ({
+              tag: "link",
+              attrs: { rel: "modulepreload", crossorigin: true, href: `/${f}` },
+              injectTo: "head" as const,
+            })),
+        ];
+      },
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
+    preloadApp(),
     wasmLicenses(),
     departureIds(),
     departureFiles(),
