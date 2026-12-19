@@ -1,0 +1,332 @@
+//! The Netzgrafik model (`packages/netz/data/netz.toml` and `regions/*/netz.toml`) as periodic
+//! line directions with fixed running and dwell times: the input of every experiment here.
+//!
+//! A *direction* is one direction of a trainrun with a Takt. Its events (arrival and departure at
+//! each node) are minutes relative to the departure at its first node; the experiment only moves
+//! the whole direction in time (its *offset*), so running and dwell times stay as today.
+
+use std::collections::HashMap;
+use toml::Value;
+
+/// all events repeat within this many minutes (120′ is the longest Takt in the data)
+pub const H: i32 = 120;
+
+#[derive(Clone, Debug)]
+pub struct Node {
+    pub id: String,
+    pub code: String,
+    pub name: String,
+    /// schematic position, km east / south of 47.6°N 13.3°E
+    pub x: f64,
+    pub y: f64,
+    /// number of line directions here (size class)
+    pub trainruns: u32,
+    /// abroad: times there are fixed by the neighbour
+    pub border: bool,
+}
+
+#[derive(Clone, Debug)]
+pub struct Stop {
+    pub node: usize,
+    /// relative minutes from the departure at the first stop (consecutive, not modulo)
+    pub arr: Option<i32>,
+    pub dep: Option<i32>,
+    pub non_stop: bool,
+}
+
+#[derive(Clone, Debug)]
+pub struct Direction {
+    pub line: usize,
+    /// 0 = fwd, 1 = back
+    pub dir: u8,
+    pub category: String,
+    pub period: i32,
+    pub trips: u32,
+    pub stops: Vec<Stop>,
+    /// departure minute at the first stop today (0..period)
+    pub today: i32,
+    /// intermediate halts (stations that are no node) per segment
+    pub halts: Vec<u32>,
+}
+
+impl Direction {
+    pub fn run_time(&self) -> i32 {
+        self.stops.last().and_then(|s| s.arr).unwrap_or(0)
+    }
+    pub fn first(&self) -> usize {
+        self.stops[0].node
+    }
+    pub fn last(&self) -> usize {
+        self.stops.last().unwrap().node
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Line {
+    pub id: String,
+    pub category: String,
+    pub name: String,
+    /// indexes into `Net::dirs`
+    pub dirs: Vec<usize>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Edge {
+    pub a: usize,
+    pub b: usize,
+    pub km: Option<f64>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Net {
+    pub day: String,
+    pub source: String,
+    pub nodes: Vec<Node>,
+    pub lines: Vec<Line>,
+    pub dirs: Vec<Direction>,
+    pub edges: Vec<Edge>,
+    /// lines without Takt (not optimised, listed for completeness)
+    pub irregular: Vec<String>,
+    /// the parsed file, to write a modified copy (`write_json`)
+    pub raw: Value,
+}
+
+/// border points: their times are set abroad (Grenzzeiten)
+pub const BORDER: &[&str] = &[
+    "BRN",
+    "BUC",
+    "BRV",
+    "HEG",
+    "PAS",
+    "SUM",
+    "SPF",
+    "Brennero/Brenner",
+    "Buchs SG",
+    "Břeclav",
+    "Hegyeshalom",
+    "Passau Hbf",
+    "Summerau",
+    "München Hbf",
+    "Lindau-Reutin",
+    "Rosenheim",
+    "Freilassing",
+    "Tarvisio Boscoverde",
+    "Sopron",
+    "Jesenice",
+    "Maribor",
+    "St. Margrethen",
+    "Lindau Hbf",
+    "Lindau-Insel",
+];
+
+pub fn category_group(cat: &str) -> usize {
+    match cat {
+        "RJX" | "RJ" | "ICE" | "EC" | "IC" | "D" | "IR" | "WB" | "EN" | "NJ" => 0,
+        "REX" | "CJX" => 1,
+        _ => 2,
+    }
+}
+
+pub const GROUP_NAMES: [&str; 3] = ["Fernverkehr", "REX/CJX", "S/R/Privatbahn"];
+
+fn int(v: Option<&Value>) -> Option<i32> {
+    match v {
+        Some(Value::Integer(i)) => Some(*i as i32),
+        _ => None,
+    }
+}
+
+fn str_of(v: Option<&Value>) -> String {
+    v.and_then(|v| v.as_str()).unwrap_or("").to_string()
+}
+
+pub fn load(path: &str) -> Net {
+    let text = std::fs::read_to_string(path).unwrap_or_else(|e| panic!("{path}: {e}"));
+    let raw: Value = toml::from_str(&text).unwrap_or_else(|e| panic!("{path}: {e}"));
+    let mut nodes = Vec::new();
+    let mut index = HashMap::new();
+    for n in raw["nodes"].as_array().unwrap() {
+        let code = str_of(n.get("code"));
+        let name = str_of(n.get("name"));
+        let border = BORDER.contains(&code.as_str()) || BORDER.contains(&name.as_str());
+        index.insert(str_of(n.get("id")), nodes.len());
+        nodes.push(Node {
+            id: str_of(n.get("id")),
+            code,
+            name,
+            x: n["x"].as_float().unwrap_or(0.0),
+            y: n["y"].as_float().unwrap_or(0.0),
+            trainruns: int(n.get("trainruns")).unwrap_or(0) as u32,
+            border,
+        });
+    }
+    let mut lines = Vec::new();
+    let mut dirs = Vec::new();
+    let mut irregular = Vec::new();
+    for t in raw["trainruns"].as_array().unwrap() {
+        let id = str_of(t.get("id"));
+        let category = str_of(t.get("category"));
+        let li = lines.len();
+        let mut line = Line {
+            id: id.clone(),
+            category: category.clone(),
+            name: str_of(t.get("name")),
+            dirs: vec![],
+        };
+        for (k, key) in ["fwd", "back"].iter().enumerate() {
+            let Some(d) = t.get(*key) else { continue };
+            let Some(period) = int(d.get("frequency")) else {
+                irregular.push(format!("{id} {key}"));
+                continue;
+            };
+            let travel: Vec<i32> = d["travel"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|v| v.as_integer().unwrap_or(0) as i32)
+                .collect();
+            let halts: Vec<u32> = d
+                .get("halts")
+                .and_then(|h| h.as_array())
+                .map(|a| a.iter().map(|v| v.as_integer().unwrap_or(0) as u32).collect())
+                .unwrap_or_else(|| vec![0; travel.len()]);
+            let raw_stops = d["stops"].as_array().unwrap();
+            let mut stops = Vec::new();
+            let mut t0 = 0;
+            let today = int(raw_stops[0].get("dep")).unwrap_or(0);
+            let mut ok = true;
+            for (i, s) in raw_stops.iter().enumerate() {
+                let Some(&node) = index.get(&str_of(s.get("node"))) else {
+                    ok = false;
+                    break;
+                };
+                let non_stop = s.get("nonStop").and_then(|v| v.as_bool()).unwrap_or(false);
+                let (arr, dep) = if i == 0 {
+                    (None, Some(0))
+                } else {
+                    let arr = t0 + travel[i - 1];
+                    let last = i + 1 == raw_stops.len();
+                    let dwell = match (int(s.get("arr")), int(s.get("dep"))) {
+                        (Some(a), Some(d)) => (d - a).rem_euclid(60),
+                        _ => 0,
+                    };
+                    (Some(arr), if last { None } else { Some(arr + dwell) })
+                };
+                if let Some(d) = dep {
+                    t0 = d;
+                }
+                stops.push(Stop {
+                    node,
+                    arr,
+                    dep,
+                    non_stop,
+                });
+            }
+            if !ok || stops.len() < 2 {
+                continue;
+            }
+            line.dirs.push(dirs.len());
+            dirs.push(Direction {
+                line: li,
+                dir: k as u8,
+                category: category.clone(),
+                period,
+                trips: int(d.get("trips")).unwrap_or(0) as u32,
+                stops,
+                today: today.rem_euclid(period),
+                halts,
+            });
+        }
+        lines.push(line);
+    }
+    let edges = raw
+        .get("edges")
+        .and_then(|e| e.as_array())
+        .map(|a| {
+            a.iter()
+                .filter_map(|e| {
+                    Some(Edge {
+                        a: *index.get(&str_of(e.get("source")))?,
+                        b: *index.get(&str_of(e.get("target")))?,
+                        km: e.get("km").and_then(|k| k.as_float()),
+                    })
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    Net {
+        day: str_of(raw.get("day")),
+        source: str_of(raw.get("source")),
+        nodes,
+        lines,
+        dirs,
+        edges,
+        irregular,
+        raw,
+    }
+}
+
+impl Net {
+    pub fn node_by_code(&self, code: &str) -> Option<usize> {
+        self.nodes.iter().position(|n| n.code == code)
+    }
+
+    /// the model with the given offsets as JSON in the shape of `NetzModel` (packages/netz/src/types.ts),
+    /// so that the TypeScript NGE export can read it
+    pub fn to_json(&self, offsets: &[i32], title: &str) -> serde_json::Value {
+        let mut raw = self.raw.clone();
+        let mut di = 0;
+        let trainruns = raw.get_mut("trainruns").unwrap().as_array_mut().unwrap();
+        for (li, t) in trainruns.iter_mut().enumerate() {
+            for d in self.lines[li].dirs.iter() {
+                let dir = &self.dirs[*d];
+                let key = if dir.dir == 0 { "fwd" } else { "back" };
+                let off = offsets[*d];
+                let td = t.get_mut(key).unwrap();
+                let stops = td.get_mut("stops").unwrap().as_array_mut().unwrap();
+                for (s, st) in stops.iter_mut().zip(dir.stops.iter()) {
+                    let tbl = s.as_table_mut().unwrap();
+                    if let Some(a) = st.arr {
+                        tbl.insert("arr".into(), Value::Integer(((a + off).rem_euclid(60)) as i64));
+                    }
+                    if let Some(d) = st.dep {
+                        tbl.insert("dep".into(), Value::Integer(((d + off).rem_euclid(60)) as i64));
+                    }
+                }
+                // first departure keeps its hour
+                let first = td
+                    .get("first")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("06:00")
+                    .to_string();
+                let h: i32 = first[..2].parse().unwrap_or(6);
+                td.as_table_mut().unwrap().insert(
+                    "first".into(),
+                    Value::String(format!("{:02}:{:02}", h, off.rem_euclid(60))),
+                );
+                di += 1;
+            }
+        }
+        let _ = di;
+        let mut j: serde_json::Value = serde_json::to_value(&raw).unwrap();
+        // `""` (no time) → null, as NetzModel expects
+        fn nullify(v: &mut serde_json::Value) {
+            match v {
+                serde_json::Value::Object(m) => {
+                    for (k, x) in m.iter_mut() {
+                        if (k == "arr" || k == "dep" || k == "frequency" || k == "symmetry") && x == "" {
+                            *x = serde_json::Value::Null;
+                        } else {
+                            nullify(x);
+                        }
+                    }
+                }
+                serde_json::Value::Array(a) => a.iter_mut().for_each(nullify),
+                _ => {}
+            }
+        }
+        nullify(&mut j);
+        j["title"] = serde_json::Value::String(title.to_string());
+        j
+    }
+}
