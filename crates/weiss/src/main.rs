@@ -8,6 +8,7 @@ mod basemap;
 mod check;
 mod figures;
 mod grow;
+mod minutes;
 mod model;
 mod opt;
 mod svg;
@@ -36,6 +37,9 @@ fn params(args: &[String]) -> Params {
     if args.iter().any(|a| a == "--sym") {
         p.sym = true;
     }
+    if let Some(v) = arg(args, "--headway-weight") {
+        p.w_headway = v.parse().unwrap();
+    }
     if let Some(v) = arg(args, "--t0") {
         p.t0 = v.parse().unwrap();
     }
@@ -51,6 +55,7 @@ fn main() {
         Some("pesp") => pesp(&args),
         Some("check") => check_cmd(&args),
         Some("explore") => explore(&args),
+        Some("minutes") => minutes_cmd(&args),
         _ => {
             eprintln!(
                 "usage: weiss pesp <netz.toml> [--out dir] [--iter n] [--restarts n] [--vehicle w] [--free-border]"
@@ -378,4 +383,40 @@ fn explore(args: &[String]) {
         med(&mut ro2)
     );
     let _ = &mut fr;
+}
+
+fn minutes_cmd(args: &[String]) {
+    let net = model::load(&args[1]);
+    let p = params(args);
+    let out = PathBuf::from(arg(args, "--out").unwrap_or_else(|| "/tmp/weiss".into()));
+    std::fs::create_dir_all(&out).unwrap();
+    let m: i32 = arg(args, "--minutes").map(|v| v.parse().unwrap()).unwrap_or(3);
+    let seeds: u64 = arg(args, "--seeds").map(|v| v.parse().unwrap()).unwrap_or(8);
+    let t = std::time::Instant::now();
+    let (c_base, v_base, mut gains) = minutes::run(&net, &p, m, seeds);
+    eprintln!("minutes {:.1} s", t.elapsed().as_secs_f64());
+    gains.sort_by(|a, b| b.gain.total_cmp(&a.gain));
+    let mut md = format!(
+        "Basis (optimiert): Kosten {c_base:.0}, {v_base:.0} Fahrzeuge.\n\n| Abschnitt | Fahrten | Kostengewinn | Fahrzeuge |\n| --- | --- | --- | --- |\n"
+    );
+    for g in &gains {
+        md.push_str(&format!(
+            "| {} – {} | {} | {:+.0} | {:+.0} |\n",
+            net.nodes[g.a].name, net.nodes[g.b].name, g.runs, g.gain, -g.vehicles
+        ));
+    }
+    std::fs::write(out.join("minuten.md"), &md).unwrap();
+    println!("{md}");
+    let base = basemap::load(&arg(args, "--root").unwrap_or_else(|| ".".into()));
+    std::fs::write(
+        out.join("minuten.svg"),
+        minutes::map(
+            &net,
+            &base,
+            &gains,
+            &format!("Wo ist eine Minute am meisten wert? {m}′ schneller je Abschnitt"),
+            "Je Abschnitt alle Fahrten 3′ schneller, Minuten aller Linien neu optimiert (symmetrisch, ohne Zugfolgeprüfung). Breite: Betrag der Kostenänderung gegenüber der optimierten Basis.",
+        ),
+    )
+    .unwrap();
 }

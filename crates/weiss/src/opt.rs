@@ -106,6 +106,25 @@ fn md(x: i32, m: i32) -> i32 {
 
 impl<'a> Problem<'a> {
     pub fn new(net: &'a Net, p: Params) -> Self {
+        Self::with_headways(net, p, None)
+    }
+
+    /// headway pairs (d1, d2, edge) that count; None: those today's timetable keeps
+    pub fn headway_pairs(&self) -> std::collections::HashSet<(usize, usize, (usize, usize))> {
+        self.terms
+            .iter()
+            .filter_map(|t| match t {
+                Term::Headway { d1, d2, edge, .. } => Some((*d1, *d2, *edge)),
+                _ => None,
+            })
+            .collect()
+    }
+
+    pub fn with_headways(
+        net: &'a Net,
+        p: Params,
+        allowed: Option<&std::collections::HashSet<(usize, usize, (usize, usize))>>,
+    ) -> Self {
         let mut terms = Vec::new();
         let nd = net.dirs.len();
         // transfers
@@ -202,7 +221,13 @@ impl<'a> Problem<'a> {
         let terms: Vec<Term> = terms
             .iter()
             .enumerate()
-            .filter(|(k, t)| !matches!(t, Term::Headway { .. }) || probe.term_cost(*k, &today) == 0.0)
+            .filter(|(k, t)| match t {
+                Term::Headway { d1, d2, edge, .. } => match allowed {
+                    Some(set) => set.contains(&(*d1, *d2, *edge)),
+                    None => probe.term_cost(*k, &today) == 0.0,
+                },
+                _ => true,
+            })
             .map(|(_, t)| t.clone())
             .collect();
         let mut touch = vec![Vec::new(); nd];

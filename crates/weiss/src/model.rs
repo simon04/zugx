@@ -338,3 +338,32 @@ impl Net {
         j
     }
 }
+
+impl Net {
+    /// the same net with every run over the stopping segment a–b (either direction) `m` minutes
+    /// faster; later stops of that run move up accordingly. Returns the number of runs changed.
+    pub fn faster(&self, a: usize, b: usize, m: i32) -> (Net, usize) {
+        let mut n = self.clone();
+        let mut changed = 0;
+        for d in n.dirs.iter_mut() {
+            let mut shift = 0;
+            for i in 0..d.stops.len() {
+                if i > 0 {
+                    let (p, q) = (d.stops[i - 1].node, d.stops[i].node);
+                    if (p == a && q == b) || (p == b && q == a) {
+                        let run = d.stops[i].arr.unwrap() - d.stops[i - 1].dep.unwrap();
+                        let s = m.min(run - 1).max(0);
+                        if s > 0 {
+                            shift += s;
+                            changed += 1;
+                        }
+                    }
+                }
+                let st = &mut d.stops[i];
+                st.arr = st.arr.map(|x| x - shift);
+                st.dep = st.dep.map(|x| x - shift);
+            }
+        }
+        (n, changed)
+    }
+}
