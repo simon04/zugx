@@ -5,7 +5,7 @@
 // One table for the whole window, scrolling horizontally (station and an/ab columns stay put).
 import type { CorridorTrain } from "@zugx/netz";
 import { computed, ref, useTemplateRef, watch } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter, type LocationQuery, type RouteLocationRaw } from "vue-router";
 import { categoryColor } from "../lib/products.ts";
 import { trainSlug } from "../lib/url.ts";
 import { tableRuns, type TableRun, type TableStation } from "../lib/bf-table.ts";
@@ -41,13 +41,43 @@ const stationLink = (k: number) => {
     ? { path: `/station/${h}/plan`, query: { d: props.date } }
     : `/station/${h}`;
 };
-/** date and time window carry over to another sheet (not its station range or options) */
+/**
+ * Links are plain anchors (hrefs from router.resolve, a click handler on the table pushes them),
+ * not RouterLinks: each of those follows the current route, so any route change (a train picked,
+ * a #hash) updated all of them, ~50,000 in the Kursbuch (12 s). The hrefs depend on the query only
+ * through these, which stay the same object while their content does.
+ */
 const route = useRoute();
-const viewQuery = computed(() =>
-  Object.fromEntries(
-    ["d", "from", "h"].flatMap((k) => (route.query[k] ? [[k, route.query[k]]] : [])),
+const router = useRouter();
+const sameQuery = (prev: LocationQuery | undefined, q: LocationQuery) =>
+  prev && JSON.stringify(prev) === JSON.stringify(q) ? prev : q;
+/** the query without the train (its links set that) */
+const baseQuery = computed<LocationQuery>((prev) => {
+  const { train: _, ...q } = route.query;
+  return sameQuery(prev, q);
+});
+/** date and time window carry over to another sheet (not its station range or options) */
+const viewQuery = computed<LocationQuery>((prev) =>
+  sameQuery(
+    prev,
+    Object.fromEntries(
+      ["d", "from", "h"].flatMap((k) => (route.query[k] ? [[k, route.query[k]]] : [])),
+    ),
   ),
 );
+const href = (to: RouteLocationRaw) => router.resolve(to).href;
+const trainHref = (r: TableRun) =>
+  href({ query: { ...baseQuery.value, train: trainSlug(`${r.t.cat} ${r.t.nr}`) } });
+/** a click on one of the links: in the app, as a RouterLink (not with a modifier key) */
+function onLinkClick(e: MouseEvent) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+    return;
+  const a = (e.target as Element | null)?.closest?.("a");
+  const to = a?.getAttribute("href");
+  if (!to?.startsWith("/") || a!.target) return;
+  e.preventDefault();
+  void router.push(to);
+}
 const emit = defineEmits<{ hover: [t: CorridorTrain | undefined] }>();
 
 const runs = computed(() => tableRuns(props.stations, props.trains, props.dir, props.t0, props.t1));
@@ -150,6 +180,7 @@ watch(
     ref="root"
     class="bf-table bf-book"
     :class="perPage ? 'printed' : 'card mt-2 p-1'"
+    @click="onLinkClick"
   >
     <h2 v-if="!perPage" class="m-0 px-1 text-sm font-semibold">
       {{ stations[0]?.name }} – {{ stations.at(-1)?.name }}
@@ -185,13 +216,10 @@ watch(
               :class="hover === r.t && 'hovered'"
               :style="{ color: categoryColor(r.t.cat, r.t.nr) }"
             >
-              <RouterLink
-                :to="{ query: { ...$route.query, train: trainSlug(`${r.t.cat} ${r.t.nr}`) } }"
-                class="train-link"
-              >
+              <a :href="trainHref(r)" class="train-link">
                 <span class="cat mono">{{ lineFor(r.t.cat, r.t.nr) ?? r.t.cat }}</span>
                 <span class="mono block">{{ r.t.nr }}</span>
-              </RouterLink>
+              </a>
             </th>
           </tr>
           <tr v-if="anyFrom" class="note">
@@ -214,18 +242,18 @@ watch(
                 rows[j - 1]?.name !== row.name && row.name && sheets?.[row.name] && 'has-sheets'
               "
             >
-              <RouterLink v-if="stationLink(row.k)" :to="stationLink(row.k)!" class="stn-link">{{
+              <a v-if="stationLink(row.k)" :href="href(stationLink(row.k)!)" class="stn-link">{{
                 row.name
-              }}</RouterLink>
+              }}</a>
               <template v-else>{{ row.name }}</template>
               <template v-if="rows[j - 1]?.name !== row.name"
-                ><RouterLink
+                ><a
                   v-for="sh in (row.name && sheets?.[row.name]) || []"
                   :key="sh.id"
-                  :to="{ path: `/bf/${sh.id}`, query: viewQuery }"
+                  :href="href({ path: `/bf/${sh.id}`, query: viewQuery })"
                   class="sheet mono"
                   v-tip="sh.name"
-                  >{{ sh.id }}</RouterLink
+                  >{{ sh.id }}</a
                 ></template
               >
             </th>
