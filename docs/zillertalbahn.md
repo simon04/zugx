@@ -12,7 +12,7 @@ stammen aus den genannten Quellen; alles andere ist Rechnung unter den genannten
 - **Streckendaten** aus der VzG-Grafik von zugx (OpenStreetMap): zulässige Geschwindigkeit je
   Fahrtrichtung, Bogenhalbmesser, Geländehöhen im Abstand von 100 m. Die Kilometrierung ist aus der
   OSM-Geometrie ab Jenbach berechnet und weicht von der im Wikipedia-Streckenband um bis zu 0,1 km
-  ab.
+  ab; Ausnahme ist Angererbach-Ahrnbach (OSM km 18,55, Streckenband km 19,000).
 - **TU Wien, „Bewertung Dekarbonisierung Zillertalbahn“** (Mai 2024, im Auftrag des Landes Tirol):
   [Studie](https://www.tirol.gv.at/fileadmin/buergerservice/Beauftragte_Gutachten_Studien_Umfragen/TUW_Zillertalbahn-Dekarbonisierung_.pdf),
   [Zusammenfassung](https://www.tirol.gv.at/fileadmin/presse/downloads/Zillertalbahn_TUWien/Zusammenfassung_Bewertung_Dekarbonisierung_Zillertalbahn_TU_Wien.pdf).
@@ -56,15 +56,14 @@ Von 08:09 bis 19:09 (ab Jenbach) bzw. 08:17 bis 18:17 (ab Mayrhofen) gilt ein
   sondern der eine halbe Stunde vorher angekommene („überschlagende Wende“ laut Wikipedia):
   Wendezeit 31 Minuten. In Mayrhofen 18 Minuten (an :59, ab :17).
 - **Garniturenbedarf:** 50 + 51 Minuten Fahrzeit und 31 + 18 Minuten Wendezeit ergeben 150
-  Minuten Umlaufzeit, also **5 Garnituren** im 30-Minuten-Takt. Wikipedia nennt ebenfalls fünf.
+  Minuten Umlaufzeit, also **5 Garnituren** im 30-Minuten-Takt. Wikipedia: „Für den Halbstundentakt sind fünf Kompositionen erforderlich.“
 
 ### Fahrzeuge
 
 - **Wendezüge** aus Diesellokomotive Gmeinder D75 BB-SE und Wagen; die Studie rechnet mit Lok und
   drei Wagen: 68,5 m, 151,4 t, 174 Sitzplätze, 746 kW Motorleistung, „am Rad 500 kW (Annahme)“,
   80 km/h.
-- **Dieseltriebwagen** VT 1 und VT 3–8 (Wikipedia), 70 km/h. Laut Wikipedia haben VT 3 und VT 4 mit
-  Beiwagen „nicht das notwendige Beschleunigungsvermögen“ für höhere Streckengeschwindigkeiten.
+- **Dieseltriebwagen** VT 1 und VT 3–8 (Wikipedia).
 
 ## Neue Züge: Ausschreibung
 
@@ -86,7 +85,10 @@ Von 08:09 bis 19:09 (ab Jenbach) bzw. 08:17 bis 18:17 (ab Mayrhofen) gilt ein
   und Zillertalbahn. Laut
   [LOK Report](https://www.lok-report.de/news/europa/item/59559-oesterreich-markterkundung-schmalspurschienenfahrzeuge-fuer-die-murtalbahn-pinzgauer-lokalbahn-und-zillertalbahn.html)
   für die Zillertalbahn 6 vierteilige Akku-Hybrid-Triebzüge,
-  Vergabe im ersten Quartal 2027, Betrieb im Zillertal ab Dezember 2030.
+  Vergabe im ersten Quartal 2027, Betrieb im Zillertal ab Dezember 2030. Wikipedia nennt aus der
+  Markterkundung eine „betriebliche Höchstgeschwindigkeit von 80 km/h“, alle Achsen beider Endwagen
+  angetrieben, mindestens 204 Sitzplätze und 18 Fahrradstellplätze; die Zahlen des Landes Tirol
+  (oben) weichen davon ab.
 - **Ausschreibung:** TED **647851-2026** (21.09.2026,
   [Bekanntmachung](https://ted.europa.eu/de/notice/647851-2026/html)), „Schmalspurschienenfahrzeuge
   für die Murtalbahn, Pinzgauer Lokalbahn und Zillertalbahn“: Rahmenvereinbarung mit einem
