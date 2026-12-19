@@ -24,7 +24,11 @@ Bahnhaltestellen at 25 km/h; `STB_BF_V=30,20` sets the speed in stations and ove
 time per round trip, today, 30/20 and 40/30 km/h in stations, 40 km/h on the open line);
 `STB_MINBUF=2` only counts results with at least 2 min buffer, `-v` lists all.
 
-`pattern.py` hands its brute-force search to the Rust binary `stb-pattern`
-(`crates/zugx/src/bin/stb-pattern.rs`, parallel, same algorithm and results) when it is built:
-`cargo build --release --bin stb-pattern`. Without it, or with `STB_PY=1`, the search runs in
-Python (about 100 times slower). `STB_STEP=1` coarsens the search grid for long periods.
+`pattern.py` hands its brute-force search to the Rust binary `pattern-search`
+(`crates/zugx/src/bin/pattern-search.rs`) when it is built: `cargo build --release --bin
+pattern-search`. It runs in parallel, keeps a heap of the next block entries and stops a simulation
+once its waits alone need more trams than the best result so far; results are identical to the
+Python search, which runs without the binary or with `STB_PY=1` (several hundred times slower).
+`STB_CHECK=1` runs both and compares (use a coarse `STB_STEP`). `STB_STEP=1` coarsens the search
+grid for long periods, `STB_SLACK` sets the allowed deviation of the downhill trips from a regular
+interval (default 2 min), `STB_HORIZON` the simulated periods (default 8; fewer change the waits).
