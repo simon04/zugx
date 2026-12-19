@@ -190,17 +190,16 @@ watch(
 );
 const speed = (r: Row) => (r.hours ? r.km / r.hours : 0);
 const value = (r: Row, c: Col) => (c === "speed" ? speed(r) : r[c]);
-const sorted = computed(() =>
-  [...rows.value].sort((a, b) => {
+const sorted = computed(() => {
+  // one collator per sort, not per comparison (thousands of rows)
+  const text = new Intl.Collator(locale.value, { numeric: true }).compare;
+  return [...rows.value].sort((a, b) => {
     const x = value(a, sortCol.value);
     const y = value(b, sortCol.value);
-    const o =
-      typeof x === "string"
-        ? x.localeCompare(String(y), locale.value, { numeric: true })
-        : x - (y as number);
+    const o = typeof x === "string" ? text(x, String(y)) : x - (y as number);
     return sortDesc.value ? -o : o;
-  }),
-);
+  });
+});
 function sortBy(c: Col) {
   if (sortCol.value === c) sortDesc.value = !sortDesc.value;
   else {

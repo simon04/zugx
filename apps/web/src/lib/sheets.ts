@@ -7,8 +7,9 @@ export const sheetNumber = (c: Pick<CorridorIndexEntry, "id" | "oebb">): string 
   c.oebb ?? /^[a-z]{2}-([a-z]?\d+[a-z]?(?:-\d|\.\d+)?)$/.exec(c.id)?.[1]?.toUpperCase();
 
 /** book order of sheet numbers: alphabetical, numbers by value ("2" < "10", "L101" < "M101") */
-export const compareSheetNumbers = (a: string, b: string): number =>
-  a.localeCompare(b, "en", { numeric: true });
+export const compareSheetNumbers: (a: string, b: string) => number = new Intl.Collator("en", {
+  numeric: true,
+}).compare;
 
 /** a sheet number's section in the book: hundreds (1xx), tens for two digits, else its letter (M, R) */
 export function sheetGroup(nr: string): string {

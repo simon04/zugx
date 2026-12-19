@@ -151,11 +151,12 @@ const occs = computed<Occ[]>(() => {
   return out;
 });
 /** platforms in natural order ("1", "2", "10", "1A"), unknown last */
-const platforms = computed(() =>
-  [...new Set(occs.value.map((o) => o.platform))].sort((a, b) =>
-    !a ? 1 : !b ? -1 : a.localeCompare(b, undefined, { numeric: true }),
-  ),
-);
+const platforms = computed(() => {
+  const natural = new Intl.Collator(undefined, { numeric: true }).compare;
+  return [...new Set(occs.value.map((o) => o.platform))].sort((a, b) =>
+    !a ? 1 : !b ? -1 : natural(a, b),
+  );
+});
 const conflicts = computed(() => occs.value.filter((o) => o.conflict).length);
 
 // ---- drawing ----

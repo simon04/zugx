@@ -79,11 +79,12 @@ function defaultLine() {
   const def = index.value.lines.find((l) => l.id === "141-01") ?? index.value.lines[0]!;
   update({ line: def.id, track: def.tracks[0] ?? "1" });
 }
-const lines = computed(() =>
-  [...(index.value?.lines ?? [])].sort((a, b) =>
-    (a.ref ?? a.name ?? a.id).localeCompare(b.ref ?? b.name ?? b.id, "de", { numeric: true }),
-  ),
-);
+const lines = computed(() => {
+  const natural = new Intl.Collator("de", { numeric: true }).compare;
+  return [...(index.value?.lines ?? [])].sort((a, b) =>
+    natural(a.ref ?? a.name ?? a.id, b.ref ?? b.name ?? b.id),
+  );
+});
 const line = shallowRef<VzgLine>();
 const elevation = shallowRef<VzgElevation>();
 watch(
