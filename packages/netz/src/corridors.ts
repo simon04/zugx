@@ -1544,6 +1544,22 @@ function shapeBoxList(f: Feed, shapes: Map<string, Shape>): Float64Array {
   return b;
 }
 
+/** per list of workings: their indexes by the trip they start from */
+const workingIndexes = new WeakMap<Working[], Map<string, number[]>>();
+function workingsByFrom(ws: Working[]) {
+  let m = workingIndexes.get(ws);
+  if (!m) {
+    m = new Map();
+    ws.forEach((w, i) => {
+      let l = m!.get(w.from.id);
+      if (!l) m!.set(w.from.id, (l = []));
+      l.push(i);
+    });
+    workingIndexes.set(ws, m);
+  }
+  return m;
+}
+
 /** per feed: the trips (indexes) stopping at each station, once per stop, and per shape */
 const tripIndexes = new WeakMap<
   Feed,
@@ -1787,7 +1803,11 @@ export function buildCorridor(
     string,
     { a: number; b: number; days: Set<number>; inferred: boolean }
   >();
-  for (const w of year?.workings ?? []) {
+  // only workings from a trip whose run ends on the sheet: from the index, in their order
+  const ws = year?.workings ?? [];
+  const byFrom = workingsByFrom(ws);
+  const mine = [...endKey.keys()].flatMap((id) => byFrom.get(id) ?? []).sort((x, y) => x - y);
+  for (const w of mine.map((i) => ws[i]!)) {
     const ka = endKey.get(w.from.id);
     const kb = startKey.get(w.to.id);
     const a = ka ? trainOf.get(ka) : undefined;
