@@ -1117,7 +1117,14 @@ export function corridorStations(
     return own === 0 && stops.filter((st) => !listed.has(st)).length > stops.length / 2;
   };
   const collect = (from: Feed, only?: Set<number>) => {
-    for (const trip of from.trips) {
+    // the trips with two anchor stops (no hop without), in feed order
+    const ix = tripIndex(from);
+    const anchorStops = new Uint8Array(from.trips.length);
+    const withHops = new Set<number>();
+    for (const id of anchorIdx.keys())
+      for (const i of ix.byStation.get(id) ?? []) if (++anchorStops[i]! === 2) withHops.add(i);
+    for (const n of [...withHops].sort((a, b) => a - b)) {
+      const trip = from.trips[n]!;
       const idx = trip.stops.map((s) => anchorIdx.get(s.st));
       for (let i = 0; i < trip.stops.length; i++) {
         const ai = idx[i];
