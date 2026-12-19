@@ -4,17 +4,18 @@ Scripts behind [docs/stubaitalbahn-takt.md](../../docs/stubaitalbahn-takt.md). P
 dependencies. They read `packages/vzg/data/` (speed limits, curves, elevation) and, for `now.py`,
 the local `.cache/zugx.sqlite` (read-only). Run from anywhere with `python3 -I`:
 
-| Script                | Does                                                                                 |
-| --------------------- | ------------------------------------------------------------------------------------ |
-| `now.py [yyyymmdd]`   | lists the day's STB trips from the timetable database                                |
-| `run.py`              | running-time model: vehicle, gradients, per-section minimum times                    |
-| `cmp.py`              | timetable vs model, per section                                                      |
-| `plan.py`             | crossing loops, waits and trams for 60/30/20/15 min, today and raised to curve speed |
-| `upgrade.py a_q vmax` | metres of track to raise per tram saved                                              |
+| Script                      | Does                                                                                   |
+| --------------------------- | -------------------------------------------------------------------------------------- |
+| `now.py [yyyymmdd]`         | lists the day's STB trips from the timetable database                                  |
+| `run.py`                    | running-time model: vehicle, gradients, per-section minimum times                      |
+| `cmp.py`                    | timetable vs model, per section                                                        |
+| `plan.py`                   | crossing loops, waits and trams for 60/30/20/15 min, today and raised to curve speed   |
+| `pattern.py P UP… -- DOWN…` | periodic simulation of mixed patterns, e.g. `40 0@Fulpmes 20@Kreith -- Fulpmes Kreith` |
+| `upgrade.py a_q vmax`       | metres of track to raise per tram saved                                                |
 
 `upgrade.py 0.65 60 -v` lists the raised stretches; `--gain` prints minutes saved against metres
 raised for the whole line. Model assumptions are in the doc.
 
 Environment variables (all scripts): `STB_ALL_STOPS=1` stops at every halt instead of passing the
 Bahnhaltestellen at 25 km/h; `STB_BF_V=30,20` sets the speed in stations and over their switches
-(default `20,15`); `STB_EXTRA_BF="Mu Raitis"` turns halts into stations with a passing loop.
+(default `20,15`); `STB_EXTRA_BF="Mu Raitis"` turns halts into stations with a passing loop; `STB_CAP=40` (`pattern.py` only) raises the open line to curve speed, capped at 40 km/h.

@@ -13,6 +13,8 @@ alles andere ist Rechnung unter den genannten Annahmen.
   2027-03-14 und Samstag 2027-07-10. Alle vier Verkehrstage haben 71 Fahrten mit denselben
   Abfahrtszeiten an den Anfangshaltestellen. Dienstag und die beiden Samstage sind identisch; am
   Sonntag weichen nur die Zeiten an den Innsbrucker Stadthaltestellen um ein bis zwei Minuten ab.
+- **Busverkehr:** derselbe Verbund-GTFS, Dienstag 2027-03-09, Fahrten ab Innsbruck Hauptbahnhof
+  zwischen 10 und 11 Uhr.
 - **Wikipedia-Artikel „Stubaitalbahn“:**
   - Bahnhöfe mit Ausweiche: Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Feldeler, Kreith, Telfer
     Wiesen, Luimes und Telfes, „im Regelfall im Linksverkehr befahren“; der Endbahnhof Fulpmes ist
@@ -60,6 +62,25 @@ eine Minute später ab Hbf (:18/:48):
   „fünf Kursen“ im Wikipedia-Artikel.
 
 Gut ein Fünftel der Einsatzzeit (61 von 300 Minuten) sind Wendezeiten in Kreith und Fulpmes.
+
+### Bus Innsbruck – Stubaital
+
+Zwischen 10 und 11 Uhr fahren ab Innsbruck Hauptbahnhof vier Buslinien nach Fulpmes, jede
+stündlich:
+
+| Linie | ab Hbf | Telfes Ort | Fulpmes Bahnhof | Fulpmes Ortsmitte/Hypo |
+| ----- | ------ | ---------- | --------------- | ---------------------- |
+| 590   | :05    | –          | –               | +34 min                |
+| 591   | :20    | +27 min    | +29 min         | +37 min                |
+| 592   | :35    | –          | –               | +34 min                |
+| 593   | :50    | +28 min    | +30 min         | +38 min                |
+| STB   | :47    | +57 min    | +63 min         | –                      |
+
+- Nach Fulpmes ist der Bus etwa halb so lang unterwegs wie die STB und fährt viermal je Stunde.
+- Diese vier Linien halten zwischen Innsbruck und Telfes bzw. Schönberg nur an der Natterer
+  Auffahrt. Natters und Mutters bedienen am Dienstag auch die Linien 401 und 405 (405: 35 Fahrten in
+  beiden Richtungen über Mutters Dorfstraße). Bushaltestellen mit den Namen der STB-Stationen
+  Raitis bis Brandeck, darunter Feldeler und Kreith, enthält der Fahrplan nicht.
 
 ## Variante A: 30-Minuten-Takt bis Fulpmes ohne zusätzliche Kurse ✅
 
@@ -341,6 +362,39 @@ Bahnhöfen ist in keinem Fall ein geringerer Kursbedarf als angegeben erreichbar
   Telfer Wiesen und Telfes, Umlaufzeit 149 Minuten. Das ist der doppelte Kursbedarf von heute.
 - **Weniger als 10 Kurse** sind mit 20/15 km/h in den Bahnhöfen nicht erreichbar.
 
+## Variante D: 20 Minuten bis Kreith, 40 Minuten bis Fulpmes – 7 Kurse, mit 40/30 km/h in den Bahnhöfen 6
+
+Jede zweite Fahrt des 20-Minuten-Takts fährt über Kreith hinaus nach Fulpmes. Das verdichtet das
+Angebot zwischen Innsbruck und Kreith, wo der Bus nach Fulpmes nicht hält (3 statt 2 Fahrten je
+Stunde), und erhöht es in Fulpmes nur wenig (1,5 statt 1 Fahrt je Stunde).
+
+**Rechnung** (`pattern.py`): periodische Simulation über 40 Minuten mit den Fahrzeiten aus der
+Fahrzeitrechnung. Ein Abschnitt zwischen zwei Ausweichen nimmt nur einen Zug auf, 0,5 Minuten
+Sperrzeit je Kreuzung; die Bergfahrten verlassen den Stubaitalbahnhof im Abstand von genau 20
+Minuten, die Abfahrten der Talfahrten werden in Schritten von 0,5 Minuten gesucht, die Talfahrten
+erreichen den Stubaitalbahnhof im 20-Minuten-Abstand ±2 Minuten. Mindestwendezeiten: Hbf 5, Fulpmes
+4, Kreith 3 Minuten (Annahme). Zur Kontrolle ergibt dieselbe Rechnung für den 30-Minuten-Takt bis
+Fulpmes 5 Kurse wie Variante A.
+
+| Annahme                                         | Kurse | Fahrzeit + Mindestwendezeiten je 40 min | Kreuzungsaufenthalte je 40 min |
+| ----------------------------------------------- | ----- | --------------------------------------- | ------------------------------ |
+| Ist-Zustand (Bahnhöfe 20/15 km/h)               | 7     | 232 min                                 | 10 min                         |
+| Bahnhöfe 30/20 km/h                             | 7     | 223 min                                 | 10 min                         |
+| Bahnhöfe 40/30 km/h                             | 6     | 218 min                                 | 10 min                         |
+| freie Strecke 40 km/h (10,4 km), Bahnhöfe 20/15 | 6     | 212 min                                 | 10 min                         |
+| freie Strecke 40 km/h, Bahnhöfe 30/20 km/h      | 6     | 201 min                                 | 10 min                         |
+
+- **Kursbedarf:** Schon Fahrzeit und Mindestwendezeiten ergeben in allen Fällen mehr als 200
+  Minuten je 40 Minuten, also mindestens 6 Kurse; 5 Kurse wie heute sind mit diesem Muster nicht
+  erreichbar. Im Ist-Zustand liegen die Ausweichen so, dass die Kreuzungen 7 Kurse erfordern.
+- **Kreuzungsstellen** (Ist-Zustand): Sonnenburgerhof, Mutters, Feldeler und Telfer Wiesen; keine
+  Ausweiche ist mit mehr als zwei Zügen gleichzeitig belegt, auch Kreith nicht, wo jede zweite
+  Fahrt wendet.
+- **Vergleich:** Ein reiner 20-Minuten-Takt bis Kreith ohne Fulpmes ergibt in derselben Rechnung
+  6 Kurse; die Verlängerung jeder zweiten Fahrt nach Fulpmes kostet also einen Kurs.
+- **Anschlüsse:** Am Hbf wiederholen sich die Übergangszeiten wie in Variante B erst nach einer
+  Stunde, in Fulpmes erst nach zwei Stunden (40-Minuten-Takt).
+
 ## Abendverkehr
 
 Ab 21:18 (ab Hbf) verkehrt stündlich eine Fahrt bis Kreith (Bergfahrt 42 Minuten, Talfahrt 43–46
@@ -369,7 +423,12 @@ Höhere Geschwindigkeiten verkürzen die Fahrzeit und verlängern in Variante A 
 3. **4 statt 5 Kurse** im 30-Minuten-Takt ergibt die Rechnung erst mit beidem und rund 6 km
    Erhöhungslänge, und dann ohne Pufferzeit über die Mindestwendezeiten hinaus.
 
-20- und 15-Minuten-Takt bleiben auch mit V_zul-Erhöhung aufwendig (7 bzw. 10 Kurse). Eine Ausweiche
+**Variante D** (20 Minuten bis Kreith, 40 Minuten bis Fulpmes) verdichtet das Angebot zwischen
+Innsbruck und Kreith, wo die Buslinien nach Fulpmes nicht halten; Fulpmes erreicht der Bus in etwa
+der halben Fahrzeit. Sie braucht 7 Kurse, mit
+40/30 km/h in den Bahnhöfen 6, also 1–2 mehr als heute.
+
+20- und 15-Minuten-Takt bis Fulpmes bleiben auch mit V_zul-Erhöhung aufwendig (7 bzw. 10 Kurse). Eine Ausweiche
 Brandeck senkt den Kursbedarf nicht.
 
 Ob und mit welchem Aufwand V_zul an Eisenbahnkreuzungen, im Tunnel und in den Bahnhöfen erhöht werden
