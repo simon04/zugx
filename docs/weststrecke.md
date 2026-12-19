@@ -21,6 +21,11 @@ lösen, ohne an diesen zwei Stellen anzuecken. Es ist die erste Anwendung des Ge
   im ÖBB-Zugindex 2026 stehen.
 - **Infrastruktur:** VzG-Daten von zugx (OpenStreetMap, Stand 2026-12-16): Gleiszahl und zulässige
   Geschwindigkeit je Abschnitt.
+- **Bestellungen:** Vorinformationen des Verkehrsministeriums zu den Verkehrsdiensteverträgen
+  ([aktuelle](https://www.bmimi.gv.at/themen/mobilitaet/transport/nahverkehr/finanzierung/verkehrsdienstevertraege/aktuelle_vergaben.html)
+  und [bisherige Vergaben](https://www.bmimi.gv.at/themen/mobilitaet/transport/nahverkehr/finanzierung/verkehrsdienstevertraege/bisherige_vergaben.html)),
+  vor allem „AT0 Fernverkehr“ (Direktvergabe an ÖBB-Personenverkehr, TED 2018/S 229-524862, mit
+  Systemangebot je Linie und Musterfahrplan). Hier nur zusammengefasst; © BMIMI.
 - **Skripte:** `scripts/weststrecke/`.
 
 Alle Zeiten sind Plandaten. Wo dieses Dokument eine Fahrzeit für eine Variante nennt, ist das eine
@@ -177,6 +182,72 @@ Das dreht die Frage um. Nicht „Wie baut man ein neues IC-Grundsystem?“, sond
 bestehende 30′-System der WESTbahn Knotenlage, und was passiert dann mit dem ÖBB-IC?** Die WESTbahn
 muss dann nicht verlieren, sie wäre Teil der Lösung.
 
+### 2.6 Was der Bund bestellt – und was nicht
+
+Der Verkehrsdienstevertrag Fernverkehr (AT0) läuft seit Dezember 2019 und endet mit dem
+Fahrplanwechsel 2029/30; nur die fünf IR-Linien (Aichfeld, Ennstal + Pinzgau, Pyhrn, Alpe-Adria,
+Mur-Drau) laufen bis 2034/35. Er ist als Nettovertrag konzipiert (Erlösrisiko beim Betreiber), mit
+Verbundtarif und ±15 % Spielraum bei den Zug-km. Für die Weststrecke steht darin:
+
+- **Wien – Salzburg ist nicht bestellt** (Stand der Vorinformation 2018; spätere Vertragsänderungen
+  im Rahmen der ±15 % sind hier nicht bekannt). Die Linie „FV HB Ost<>West inkl. Ausläufern“ (rund
+  4,25 Mio. Zug-km pro Jahr) beginnt in Salzburg: Stundentakt Salzburg – Korridorstrecke – Innsbruck
+  – Feldkirch, weiter zweistündlich nach Buchs (– Zürich) und Bregenz (ein Zugpaar bis Lindau), ein
+  Zugpaar Innsbruck – Brenner. Dazu der Satz: „Eine Durchbindung dieser Linie über Salzburg hinaus
+  in einer beschleunigten Trasse Richtung Wien (und ggf. weiter) ist erwünscht.“
+- Zwischen Wien und Salzburg bestellt der Vertrag nur Nachtzüge. Railjet, IC und ICE zwischen Wien
+  und Salzburg fahren demnach **eigenwirtschaftlich**, wie die WESTbahn. Der Bund bezahlt erst ab
+  Salzburg.
+- Die Musterfahrplan-Taktkarte legt Salzburg für diese Linie auf :57/:03 – das ist genau der heutige
+  RJX-Knoten :00 (§ 2.3).
+
+Das erklärt die Mischung, die § 2 beschreibt. Der RJX Wien – Bregenz ist zwei Produkte in einem Zug:
+östlich von Salzburg ein schneller eigenwirtschaftlicher Fernzug, westlich davon ein bestellter Zug
+mit Interregio-Halten. Und es verschiebt die Frage der Varianten:
+
+- **Es gibt einen natürlichen Zeitpunkt.** Mit dem Fahrplanwechsel 2029/30 läuft der Vertrag aus.
+  Eine Neuordnung muss vorher in die Vorinformation (spätestens ein Jahr vor Beginn des
+  Vergabeverfahrens) und den Musterfahrplan.
+- **Das Grundprodukt Wien – Salzburg wäre eine neue Bestellung**, keine Umordnung bestehender
+  Leistung. Heute fahren WESTbahn und ÖBB dort ohne Bestellung im Wettbewerb. Wer das Grundprodukt
+  als Systemtrassen mit Knotenlage will (V3), muss es bestellen oder die Trassen so vergeben, dass
+  sich Eigenwirtschaftlichkeit und Knotenlage nicht widersprechen.
+- **Die Express-Ebene westlich von Salzburg ist schon bestellt**, mit Halten, die zum Interregio
+  passen. Die Entkopplung aus V4 kann man im Vertrag fortschreiben: Der bestellte Zug Salzburg –
+  Vorarlberg muss nicht mit einem schnellen Zug aus Wien durchgebunden werden, wenn die
+  Anschlüsse in Salzburg :00 sitzen.
+
+**Regionalverkehr** (Vorinformationen „AT1 Ostregion 2024+“ und „AT31 Oberösterreich 2024+“, beide
+Direktvergabe an ÖBB-Personenverkehr ab Dezember 2023 für zehn Jahre; „AT32 Salzburg 2023+“ betrifft
+nur die Strecke nach Saalfelden):
+
+- **St. Pölten:** Der REX51 Wien Westbahnhof – Neulengbach – St. Pölten fährt im Halbstundentakt und
+  kommt laut Taktkarte 2024 um :25/:55 an, ab :05/:35 – er sitzt also im Knoten :00/:30. Die S40
+  Tullnerfeld – St. Pölten fährt stündlich; Anschlüsse in Tullnerfeld sind „in Abhängigkeit der
+  Trassenlagen und des Fernverkehrsangebotes erwünscht“. Die äußere Westbahn (IRX5 Wien Westbahnhof
+  – St. Pölten – Amstetten, R52, R53) liegt in einem älteren Vertrag von 2020 und fehlt in dieser
+  Vorinformation; für St. Pölten – Amstetten gibt es dort keine Minuten.
+- **Attnang:** Die Salzkammergutbahn kommt um :53 an und fährt um :07 ab, Knoten :00. Eine
+  zusätzliche Linie Attnang – Gmunden ist optional „in Abhängigkeit des Fernverkehrsangebotes auf der
+  Weststrecke im Knoten Attnang-Puchheim (Voraussetzung direkter Umsteigerelationen)“. Der Knoten
+  Attnang :00 ist also auch aus Sicht der Landesbestellung an den Fernverkehr gebunden.
+- **Linz – Wels:** Oberösterreich plant ab Fahrplan 2032 mit dem viergleisigen Ausbau bei Linz und
+  der Neubaustrecke Linz – Wels: S-Bahn Linz – Wels im Halbstundentakt, Regionalzug Linz – Wels –
+  Attnang „beschleunigt“ zwischen Linz und Wels.
+- **Attnang – Salzburg:** Für den Regionalzug Attnang – Vöcklabruck – Salzburg – Freilassing ist
+  „zum Fahrplanwechsel 2029/30 eine ordentliche Kündigungsmöglichkeit vorzusehen“ – derselbe
+  Zeitpunkt, zu dem der Fernverkehrsvertrag endet.
+
+Für die Varianten heißt das:
+
+- **2029/30** ist der Zeitpunkt, an dem Fernverkehr Salzburg – West und Regionalverkehr Attnang –
+  Salzburg gleichzeitig neu geordnet werden können.
+- **Ab 2032** ändert die Neubaustrecke Linz – Wels die Kantenzeiten. Die fehlenden Minuten aus § 5
+  können genau dort entstehen und sind dann neu zu rechnen.
+- **St. Pölten :00/:30** ist im Regionalverkehr schon bestellt (REX51). Das stützt V2: Das
+  Grundprodukt muss den Knoten St. Pölten nicht tragen, wenn REX51 und Express ihn bedienen – es
+  muss dort nur halten.
+
 ## 3. Varianten
 
 Gemeinsamer Rahmen für alle Varianten: zwei Ebenen wie in der Idee.
@@ -228,7 +299,8 @@ Knotenlage), nicht als Produkt eines Betreibers. Wer darauf fährt, ist eine zwe
   gelten und Anschlüsse in beide Richtungen garantiert sind. Ohne Tarifintegration ist ein
   ITF-Knoten für die Hälfte der Fahrgäste nichts wert.
 - **V3c, Bestellung:** Der Bund bestellt das Grundprodukt (Verkehrsdienstevertrag) und vergibt es im
-  Wettbewerb; Tarifanerkennung ist Teil des Vertrags.
+  Wettbewerb; Tarifanerkennung ist Teil des Vertrags. Heute ist Wien – Salzburg nicht bestellt
+  (§ 2.6); der nächste Anlass ist der Fahrplanwechsel 2029/30.
 
 Welche Unterform rechtlich und politisch geht, ist keine Fahrplanfrage. Der Fahrplan ist bei allen
 dreien derselbe, und darum taugt V3 als Verhandlungsbasis: Die Knotenlage wird festgelegt, bevor
@@ -299,7 +371,8 @@ St. Pölten bis Salzburg 2:02, für die Knoten St. Pölten :00 und Salzburg :00 
 - Reserven: Wie viel der heutigen WESTbahn-Fahrzeit ist Zuschlag? Die zugx-Fahrdynamik (Buchfahrplan)
   kann die technische Fahrzeit für einen KISS-ähnlichen Zug rechnen.
 - Halte: Vöcklabruck dem Regionalverkehr überlassen (≈ 2–3′)?
-- Infrastruktur: Auf Attnang – Salzburg (90–160 km/h) liegt das größte Potenzial. Geplant ist dort
+- Infrastruktur: Die Neubaustrecke Linz – Wels (laut Oberösterreichs Vorinformation ab Fahrplan 2032)
+  verkürzt Linz – Wels. Auf Attnang – Salzburg (90–160 km/h) liegt weiteres Potenzial. Geplant ist dort
   eine Neubaustrecke Köstendorf – Salzburg; wie viele Minuten sie bringt, ist nachzulesen.
 
 Wenn die 7 Minuten da sind, kann das Grundprodukt St. Pölten :00/:30 **und** Salzburg :00/:30 bedienen,
