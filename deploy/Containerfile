@@ -3,7 +3,7 @@
 # base images pinned to a minor version (Renovate/Dependabot bump them)
 FROM docker.io/library/node:26-alpine AS build
 WORKDIR /app
-RUN npm install -g pnpm@12.18.0
+RUN npm install -g pnpm@12.30.1
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY apps/web/package.json apps/web/
 COPY packages/hafas/package.json packages/hafas/
