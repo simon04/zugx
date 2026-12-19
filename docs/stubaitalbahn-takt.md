@@ -21,23 +21,6 @@ der zulässigen Geschwindigkeit dazu beiträgt.
   Bogenhalbmesser und Weichen aus OpenStreetMap, Höhen im Abstand von 100 m. Die Kilometrierung (km)
   beginnt am Stubaitalbahnhof.
 
-## Begriffe
-
-| Begriff                               | Bedeutung in diesem Dokument                                                                                                                 |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| zulässige Geschwindigkeit (V_zul)     | die heute signalisierte bzw. in den Streckendaten hinterlegte Höchstgeschwindigkeit eines Abschnitts, je Fahrtrichtung                       |
-| bogenzulässige Geschwindigkeit (V_Bo) | V_Bo = √(r · a_q), abgerundet auf 5 km/h; r = Bogenhalbmesser, a_q = freie Seitenbeschleunigung. Überhöhung ist in den Daten nicht enthalten |
-| V_zul-Erhöhung                        | Erhöhung von V_zul auf V_Bo, höchstens auf eine vorgegebene Obergrenze (V_max), ohne Änderung der Trassierung                                |
-| Erhöhungslänge                        | Summe der Gleislängen, auf denen V_zul erhöht wird                                                                                           |
-| Mindestfahrzeit                       | fahrdynamisch kürzeste Fahrzeit bei V_zul                                                                                                    |
-| Regelfahrzeit                         | Mindestfahrzeit + 5 % Regelzuschlag + Haltezeiten                                                                                            |
-| Kreuzungsstelle                       | Ausweiche, in der sich zwei Fahrten der Gegenrichtung begegnen                                                                               |
-| Kreuzungsaufenthalt                   | Zeit, die eine Fahrt in der Kreuzungsstelle auf die Gegenfahrt wartet                                                                        |
-| Wendezeit                             | Zeit zwischen Ankunft und Abfahrt an einer Endstelle                                                                                         |
-| Umlaufzeit                            | Zeit, bis ein Fahrzeug wieder an derselben Stelle zur selben Taktminute steht (Hin- und Rückfahrt, Kreuzungsaufenthalte und Wendezeiten)     |
-| Kurse                                 | gleichzeitig eingesetzte Fahrzeuge = Umlaufzeit / Taktzeit, aufgerundet; ohne Betriebsreserve                                                |
-| Bergfahrt / Talfahrt                  | Fahrt Richtung Fulpmes / Richtung Innsbruck                                                                                                  |
-
 ## Ist-Zustand
 
 Tagsüber (ca. 07–21 Uhr) gilt jede Stunde derselbe Fahrplan:
@@ -135,9 +118,12 @@ voraus.**
 
 ## V_zul-Erhöhung ohne Trassierungsänderung
 
-Auf vielen Abschnitten liegt V_zul unter V_Bo, zum Beispiel Hölltal – Natters (20 km/h), Kreith –
+Auf vielen Abschnitten liegt die zulässige Geschwindigkeit V_zul unter der bogenzulässigen
+Geschwindigkeit V_Bo = √(r · a_q) (r = Bogenhalbmesser, a_q = freie Seitenbeschleunigung, abgerundet
+auf 5 km/h; Überhöhung ist in den Daten nicht enthalten), zum Beispiel Hölltal – Natters (20 km/h), Kreith –
 Telfer Wiesen (25–30 km/h) und Nockhofweg – Raitis (20–30 km/h). Regelfahrzeit Stubaitalbahnhof –
-Fulpmes, wenn V_zul auf ganzer Länge auf V_Bo erhöht wird:
+Fulpmes, wenn V_zul auf ganzer Länge auf V_Bo erhöht wird, höchstens auf V_max (Erhöhungslänge =
+Gleislänge mit erhöhter V_zul):
 
 | Fall                                             | Bergfahrt | Talfahrt | Fahrzeitgewinn je Richtung | Erhöhungslänge |
 | ------------------------------------------------ | --------- | -------- | -------------------------- | -------------- |
