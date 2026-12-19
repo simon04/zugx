@@ -374,6 +374,15 @@ usePageTitle(() => [t("kursbuch.title"), date.value]);
 .sheet {
   margin-top: 1rem;
 }
+/* on screen, sheets out of view skip style, layout and paint: the whole book is ~700,000 elements
+   (finished in 2.7 instead of 9.8 s); printing lays out every sheet anyway. ~11,000 px: the median
+   sheet's height, until it has been shown once */
+@media screen {
+  .sheet {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 11000px;
+  }
+}
 .pick-groups {
   columns: 18rem;
   column-gap: 1rem;
