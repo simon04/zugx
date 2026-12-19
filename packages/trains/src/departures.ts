@@ -89,22 +89,29 @@ async function main() {
       where ${RAIL_ROUTE_TYPES} and trim(coalesce(t.trip_short_name, '')) <> ''
       order by t.rowid`,
   );
-  type St = { stopId: string; arr: number; dep: number; pickup: number; dropoff: number };
+  type St = {
+    stopId: string;
+    arr: number;
+    dep: number;
+    pickup: number;
+    dropoff: number;
+    seq: number;
+  };
+  // the trips' stop times: the table in storage order, each trip's sorted by stop_sequence here (a
+  // join in trip order read it by index, a row at a time)
   const stopTimes = new Map<string, St[]>();
+  for (const t of trips) stopTimes.set(t.id, []);
   for (const r of rows<St & { trip: string }>(
     db,
-    `select st.trip_id trip, st.stop_id stopId,
-            coalesce(st.arrival_timestamp, st.departure_timestamp) arr,
-            coalesce(st.departure_timestamp, st.arrival_timestamp) dep,
-            coalesce(st.pickup_type, 0) pickup, coalesce(st.drop_off_type, 0) dropoff
-       from stop_times st join trips t using (trip_id) join routes r using (route_id)
-      where ${RAIL_ROUTE_TYPES} and trim(coalesce(t.trip_short_name, '')) <> ''
-      order by st.trip_id, st.stop_sequence`,
-  )) {
-    const list = stopTimes.get(r.trip) ?? [];
-    list.push(r);
-    stopTimes.set(r.trip, list);
-  }
+    `select trip_id trip, stop_id stopId,
+            coalesce(arrival_timestamp, departure_timestamp) arr,
+            coalesce(departure_timestamp, arrival_timestamp) dep,
+            coalesce(pickup_type, 0) pickup, coalesce(drop_off_type, 0) dropoff,
+            stop_sequence seq
+       from stop_times`,
+  ))
+    stopTimes.get(r.trip)?.push(r);
+  for (const list of stopTimes.values()) list.sort((a, b) => a.seq - b.seq);
 
   // station id → departure key → { row, day indexes }
   const byStation = new Map<
