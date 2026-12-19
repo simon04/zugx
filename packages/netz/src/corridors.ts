@@ -1369,11 +1369,12 @@ export function shapeOnLine(
 
 /** a station's projection onto a shape, kept per shape across the sheets (stations repeat) */
 const projections = new WeakMap<Shape, Map<string, { km: number; alongM: number }>>();
-function projectionOf(shape: Shape, id: string, lat: number, lon: number) {
+function projectionOf(shape: Shape, id: string, lat: number, lon: number, near: number) {
   let m = projections.get(shape);
   if (!m) projections.set(shape, (m = new Map()));
-  let p = m.get(id);
-  if (!p) m.set(id, (p = shapeProjection(shape, lat, lon)));
+  const key = `${id}|${near}`;
+  let p = m.get(key);
+  if (!p) m.set(key, (p = shapeProjection(shape, lat, lon, near)));
   return p;
 }
 
@@ -1462,7 +1463,9 @@ export function passingPoints(
           c.lon > e + c.padLon
         )
           continue;
-        const p = projectionOf(shape, c.id, c.lat, c.lon);
+        // only segments within maxKm can give p.km <= maxKm: a search that far (a hair more)
+        // finds the same nearest point, skipping more of the shape
+        const p = projectionOf(shape, c.id, c.lat, c.lon, maxKm * 1.01 + 0.001);
         if (p.km <= maxKm && Number.isFinite(p.alongM)) r.push({ id: c.id, alongM: p.alongM });
       }
     r.sort((x, y) => x.alongM - y.alongM);
