@@ -12,6 +12,7 @@ mod minutes;
 mod model;
 mod opt;
 mod svg;
+mod taktmap;
 mod travel;
 
 use opt::{Params, Problem};
@@ -58,6 +59,24 @@ fn main() {
         Some("explore") => explore(&args),
         Some("minutes") => minutes_cmd(&args),
         Some("travel") => travel_cmd(&args),
+        Some("taktmap") => {
+            let root = arg(&args, "--root").unwrap_or_else(|| ".".into());
+            let out = PathBuf::from(arg(&args, "--out").unwrap_or_else(|| "/tmp/weiss".into()));
+            std::fs::create_dir_all(&out).unwrap();
+            let segs = taktmap::load(&root);
+            let base = basemap::load(&root);
+            std::fs::write(
+                out.join("takt-km.svg"),
+                taktmap::map(
+                    &base,
+                    &segs,
+                    "Grundtakt je Streckenkilometer heute (Dienstag 2027-03-09)",
+                    "Alle Personenzüge, Takt aus der Netzgrafik-Dichte (packages/netz/data/density.toml), gezeichnet an den km-Steinen der VzG-Strecken.",
+                ),
+            )
+            .unwrap();
+            eprintln!("{} km", segs.len());
+        }
         _ => {
             eprintln!(
                 "usage: weiss pesp <netz.toml> [--out dir] [--iter n] [--restarts n] [--vehicle w] [--free-border]"
