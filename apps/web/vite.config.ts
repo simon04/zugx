@@ -239,7 +239,11 @@ export default defineConfig({
     departurePlans(),
     // prebuilt data (packages/*/data/*.toml) imported like JSON
     toml(),
-    vue(),
+    vue({
+      // <search> is an HTML element (the search landmark) Vue's compiler doesn't know yet: without
+      // this, each render looked it up as a component (and warned in dev)
+      template: { compilerOptions: { isCustomElement: (tag) => tag === "search" } },
+    }),
     UnoCSS(),
     // .gz/.zst siblings of the text assets for Caddy's precompressed file_server
     precompress(),
