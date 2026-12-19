@@ -128,33 +128,42 @@ function main() {
   const named =
     `${RAIL_ROUTE_TYPES} and trim(coalesce(t.trip_short_name, '')) <> ''` +
     skip.map((c) => ` and trim(t.trip_short_name) not like ${c}`).join("");
-  const st = rows<{
+  // trips → patterns (same train, destination, stops and times): their running days merged. The
+  // stop times as stored, each trip's sorted by stop_sequence here (a join in trip order read the
+  // table by index, a row at a time); the trips in trip_id order as that join gave them
+  const namedTrips = rows<{ trip: string; train: string; to: string | null; service: string }>(
+    db,
+    `select t.trip_id trip, trim(t.trip_short_name) train, t.trip_headsign "to",
+            t.service_id service
+       from trips t join routes r using (route_id) where ${named}`,
+  );
+  type St = {
     trip: string;
     stop: string;
     arr: string | null;
     dep: string | null;
     p: number | null;
     o: number | null;
-    train: string;
-    to: string | null;
-    service: string;
-  }>(
+    seq: number;
+  };
+  const byTrip = new Map<string, St[]>(namedTrips.map((t) => [t.trip, []]));
+  for (const r of rows<St>(
     db,
-    `select st.trip_id trip, st.stop_id stop, st.arrival_time arr, st.departure_time dep,
-            st.pickup_type p, st.drop_off_type o, trim(t.trip_short_name) train,
-            t.trip_headsign "to", t.service_id service
-       from stop_times st join trips t using (trip_id) join routes r using (route_id)
-      where ${named} order by st.trip_id, st.stop_sequence`,
-  );
-  // trips → patterns (same train, destination, stops and times): their running days merged
+    `select trip_id trip, stop_id stop, arrival_time arr, departure_time dep, pickup_type p,
+            drop_off_type o, stop_sequence seq from stop_times`,
+  ))
+    byTrip.get(r.trip)?.push(r);
   const trips = new Map<string, { train: string; to: string; service: string; stops: string[] }>();
-  for (const r of st) {
-    let x = trips.get(r.trip);
-    if (!x)
-      trips.set(r.trip, (x = { train: r.train, to: r.to ?? "", service: r.service, stops: [] }));
-    const arr = minutes(r.arr ?? r.dep ?? "0:0");
-    const dep = minutes(r.dep ?? r.arr ?? "0:0");
-    x.stops.push(stopEntry(r.stop, arr, dep, r.p ?? 0, r.o ?? 0));
+  for (const t of namedTrips.sort((a, b) => (a.trip < b.trip ? -1 : a.trip > b.trip ? 1 : 0))) {
+    const sts = byTrip.get(t.trip)!.sort((a, b) => a.seq - b.seq);
+    if (!sts.length) continue;
+    const x = { train: t.train, to: t.to ?? "", service: t.service, stops: [] as string[] };
+    trips.set(t.trip, x);
+    for (const r of sts) {
+      const arr = minutes(r.arr ?? r.dep ?? "0:0");
+      const dep = minutes(r.dep ?? r.arr ?? "0:0");
+      x.stops.push(stopEntry(r.stop, arr, dep, r.p ?? 0, r.o ?? 0));
+    }
   }
   const patterns = new Map<string, { trip: RouteTrip; days: Set<number> }>();
   const used = new Set<string>();
