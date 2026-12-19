@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Zusatzexperimente auf dem nationalen Modell (FV + REX/CJX): Fahrzeugpreis, Systemzeiten,
+# Durchbindung, Umsteigewiderstand. Aufruf aus dem Repository (≈ 30–40 min auf 10 Kernen).
+set -euo pipefail
+cargo build --release -q -p zugx-weiss
+W=target/release/weiss
+OUT=docs/weisser-fahrplan/at
+NETZ=packages/netz/data/netz.toml
+mkdir -p "$OUT/umsteigen-10"
+
+$W scenarios "$NETZ" --sym --rounds 6 --out "$OUT" > /dev/null 2> "$OUT/scenarios.log"
+$W durch "$NETZ" --sym --rounds 4 --out "$OUT" > /dev/null 2> "$OUT/durch.log"
+# dieselben Fragen mit 10′ Umsteigewiderstand je Umstieg
+$W durch "$NETZ" --sym --rounds 4 --penalty 10 --out "$OUT/umsteigen-10" > /dev/null 2> "$OUT/umsteigen-10/durch.log"
+$W travel "$NETZ" --sym --penalty 10 --iter 3000000 --restarts 16 --rounds 8 --random 2 \
+  --out "$OUT/umsteigen-10" > "$OUT/umsteigen-10/travel.md" 2> "$OUT/umsteigen-10/travel.log"
+$W knots "$NETZ" --sym --penalty 10 --out "$OUT/umsteigen-10" > /dev/null 2> "$OUT/umsteigen-10/knots.log"
+rm -f "$OUT"/umsteigen-10/model-*.json
