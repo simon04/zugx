@@ -397,9 +397,17 @@ fn explore(args: &[String]) {
             &[
                 ("Fernverkehr zuerst".into(), curve(&steps_pl), 0),
                 ("Regionalverkehr zuerst".into(), curve(&steps_rv), 1),
-                ("Zufallsreihenfolge (Median)".into(), median, 2),
+                ("Zufallsreihenfolge (Median)".into(), median.clone(), 2),
             ],
-            100.0,
+            {
+                let top = curve(&steps_pl)
+                    .iter()
+                    .chain(curve(&steps_rv).iter())
+                    .chain(median.iter())
+                    .map(|p| p.1)
+                    .fold(0.0, f64::max);
+                ((top / 10.0).ceil() * 10.0 + 10.0).min(100.0)
+            },
             &|v| format!("{v:.0}"),
         ),
     )

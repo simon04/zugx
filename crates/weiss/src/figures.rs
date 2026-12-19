@@ -132,26 +132,46 @@ pub fn knot_clocks(
     let cols = 3;
     let (cw, ch) = (330.0, 190.0);
     let rows = nodes.len().div_ceil(cols);
-    let mut svg = Svg::new(cols as f64 * cw + 20.0, rows as f64 * ch + 110.0);
+    let mut svg = Svg::new(cols as f64 * cw + 20.0, rows as f64 * ch + 120.0);
     svg.text(16.0, 28.0, title, 16.0, "start", TEXT, 600);
     svg.text(
         16.0,
         48.0,
-        "Striche innen: Ankünfte, außen: Abfahrten je Minute der Stunde (30′-Linien doppelt). Zahl: Anteil der Halte im besten Knoten (Ankunft ≤ 10′ vor, Abfahrt ≤ 10′ nach :k bzw. :k+30), Zufall ≈ 37 %.",
+        "Striche innen: Ankünfte, außen: Abfahrten je Minute der Stunde (30′-Linien doppelt).",
+        11.0,
+        "start",
+        TEXT2,
+        400,
+    );
+    svg.text(
+        16.0,
+        62.0,
+        "Zahl: Anteil der Halte im besten Knoten :k/:k+30 (Ankunft ≤ 10′ vor, Abfahrt ≤ 10′ nach); zufällige Minuten ergäben ≈ 37 %.",
         11.0,
         "start",
         TEXT2,
         400,
     );
     let mut lx = 16.0;
+    // legend only for the groups that occur
+    let present: Vec<bool> = (0..GROUP_NAMES.len())
+        .map(|g| {
+            net.dirs
+                .iter()
+                .any(|d| crate::model::category_group(&d.category) == g)
+        })
+        .collect();
     for (g, name) in GROUP_NAMES.iter().enumerate() {
-        svg.line(lx, 68.0, lx + 14.0, 68.0, SERIES[g], 4.0);
-        svg.text(lx + 20.0, 72.0, name, 11.0, "start", TEXT, 400);
+        if !present[g] {
+            continue;
+        }
+        svg.line(lx, 80.0, lx + 14.0, 80.0, SERIES[g], 4.0);
+        svg.text(lx + 20.0, 84.0, name, 11.0, "start", TEXT, 400);
         lx += 30.0 + name.len() as f64 * 6.5;
     }
     for (i, &n) in nodes.iter().enumerate() {
         let x0 = 10.0 + (i % cols) as f64 * cw;
-        let y0 = 90.0 + (i / cols) as f64 * ch;
+        let y0 = 100.0 + (i / cols) as f64 * ch;
         svg.text(
             x0 + cw / 2.0,
             y0 + 14.0,
