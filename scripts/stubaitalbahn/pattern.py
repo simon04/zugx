@@ -22,8 +22,11 @@ P = float(args[0])
 sep = args.index("--")
 UPS = [(float(a.split("@")[0]), a.split("@")[1]) for a in args[1:sep]]
 DOWNS = args[sep + 1:]
-TERM = {"Mutters": "Mutters", "Kreith": "Mu Kreith", "Fulpmes": "Fulpmes"}
-TURN_MIN = {"Mutters": KREITH_MIN, "Kreith": KREITH_MIN, "Fulpmes": FUL_MIN}
+# termini: every station with a passing loop (short names); turnaround 3 min, Fulpmes 4
+TERM = {"Sonnenburgerhof": "Sonnenburgerhof", "Hölltal": "Na Hölltal", "Mutters": "Mutters",
+        "Nockhofweg": "Mu Nockhofweg/Muttereralmbahn", "Feldeler": "Mu Feldeler", "Kreith": "Mu Kreith",
+        "Telfer Wiesen": "Telfer Wiesen", "Luimes": "Luimes", "Telfes": "Ort", "Fulpmes": "Fulpmes"}
+TURN_MIN = {t: FUL_MIN if t == "Fulpmes" else KREITH_MIN for t in TERM}
 
 CAP = os.environ.get("STB_CAP")  # e.g. 40: open line raised to curve speed, capped
 if CAP:
@@ -195,6 +198,8 @@ def search_rust():
             "ups": [[off, nblk[t], tid[t]] for off, t in UPS], "downs": [[nblk[t], tid[t]] for t in DOWNS],
             "turn_min": [TURN_MIN[t] for t in TERM], "buf": BUF, "step": STEP, "slack": SLACK,
             "city_out": CITY_OUT, "city_back": CITY_BACK, "hbf_min": HBF_MIN, "horizon": HORIZON}
+    if os.environ.get("STB_ORDERS"):  # placement in every priority order also above 5 trip types
+        prob["orders"] = os.environ["STB_ORDERS"] == "1"
     out = json.loads(subprocess.run([exe], input=json.dumps(prob), capture_output=True, text=True, check=True).stdout)
     if out is None:
         sys.exit("keine Lösung")

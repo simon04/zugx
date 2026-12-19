@@ -14,8 +14,10 @@ from plan import times, S, best, FUL_MIN, names
 TURN = {"Fulpmes": FUL_MIN}  # elsewhere: KREITH_MIN
 MINBUF = float(os.environ.get("STB_MINBUF", "0"))  # min buffer per round trip to count a result
 TURN_OTHER = 3  # min turnaround at an intermediate terminus (change of cab, assumption)
-TERMINI = ["Mutters", "Mu Kreith", "Telfer Wiesen", "Luimes", "Ort", "Fulpmes"]
-LABEL = {"Mu Kreith": "Kreith", "Ort": "Telfes"}
+TERMINI = ["Na Hölltal", "Mutters", "Mu Nockhofweg/Muttereralmbahn", "Mu Feldeler", "Mu Kreith", "Telfer Wiesen", "Luimes",
+           "Ort", "Fulpmes"]
+LABEL = {"Na Hölltal": "Hölltal", "Mu Nockhofweg/Muttereralmbahn": "Nockhofweg", "Mu Feldeler": "Feldeler",
+         "Mu Kreith": "Kreith", "Ort": "Telfes"}
 
 def scenarios():
     yield "heute", times(run.profile(+1, "now"), run.profile(-1, "now"))

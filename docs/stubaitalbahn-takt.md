@@ -30,6 +30,9 @@ Variante A).
   26 Minuten bis Fulpmes; gemischt mit 5 Kursen 25 Minuten bis Kreith und jede zweite Fahrt bis
   Fulpmes (knapp), mit 6 Kursen 24/48 Minuten; solche Taktzeiten geben aber nicht jede Stunde
   dieselben Abfahrtsminuten (siehe [Freie Taktzeiten](#freie-taktzeiten-und-endstellen)).
+- **Andere Wendebahnhöfe:** Mit den heutigen 5 Kursen kann die zweite Fahrt je Stunde bis Telfes
+  statt Kreith fahren; wendet sie in Nockhofweg, genügen 4 Kurse (siehe
+  [Andere Wendebahnhöfe](#andere-wendebahnhöfe)).
 - **Bus:** Nach Fulpmes fährt der Bus viermal je Stunde in etwa der halben Fahrzeit; zwischen
   Natters und Kreith halten diese Buslinien nicht (siehe [Bus](#bus-innsbruck--stubaital)).
 
@@ -455,6 +458,62 @@ Klammern der Puffer je Periode (2h bzw. 3h):
 - Wie bei den einfachen Taktzeiten ist der Verlauf nicht stetig: Heute braucht 25/75 Minuten
   5 Kurse, 26/78 und 27/81 Minuten aber 6.
 
+### Andere Wendebahnhöfe
+
+Wendet ein Teil der Fahrten statt in Kreith in einer anderen Ausweiche, ändert sich der Kursbedarf
+oft stärker als durch die Maßnahmen. Gerechnet wurde jede Ausweiche als Wendebahnhof
+(Mindestwendezeit 3 Minuten, in Fulpmes 4; ob Gleisanlage und Signalisierung dort Wenden
+zulassen, ist nicht geprüft), periodische Rechnung wie in Variante D, Talfahrten am
+Stubaitalbahnhof im regelmäßigen Abstand ±2 Minuten.
+
+**Zwei Fahrten je Stunde**, eine bis Fulpmes, die andere 30 Minuten später bis zum Wendebahnhof
+(heute: Kreith):
+
+| Wendebahnhof der zweiten Fahrt | Kurse, heute | Puffer je Stunde | mit Bahnhöfen 30/20 km/h |
+| ------------------------------ | ------------ | ---------------- | ------------------------ |
+| Hölltal                        | 4            | 45 min           | 4 (52 min)               |
+| Mutters                        | 4            | 30 min           | 4 (38 min)               |
+| Nockhofweg                     | 4            | 20 min           | 4 (30 min)               |
+| Feldeler                       | 5            | 71 min           | 5 (77 min)               |
+| Kreith (heute)                 | 5            | 64 min           | 5 (71 min)               |
+| Telfer Wiesen                  | 5            | 53 min           | 5 (59 min)               |
+| Luimes                         | 5            | 37 min           | 5 (42 min)               |
+| Telfes                         | 5            | 31 min           | 5 (36 min)               |
+| Fulpmes (Variante A)           | 6            | 80 min           | 5 (26 min)               |
+
+- **Mit den heutigen 5 Kursen bis Telfes:** Wendet die zweite Fahrt in Telfes statt in Kreith,
+  erhalten Telfer Wiesen, Luimes und Telfes den 30-Minuten-Takt; nur StuBay und Fulpmes bleiben beim
+  60-Minuten-Takt. Die Rechnung lässt noch 31 Minuten Puffer je Stunde, anders als Variante A auch
+  mit 5 % Regelzuschlag und ohne höhere Bahnhofsgeschwindigkeit. Kreuzungsstellen
+  Sonnenburgerhof, Nockhofweg und Telfer Wiesen.
+- **Mit 4 Kursen bis Nockhofweg:** Wendet die zweite Fahrt in Nockhofweg (Talstation der
+  Muttereralmbahn) statt in Kreith, genügen 4 Kurse, einer weniger als heute, mit 20 Minuten
+  Puffer je Stunde; Raitis, Feldeler, Außerkreith und Kreith verlieren dafür den 30-Minuten-Takt.
+  Kreuzungen in Hölltal und Feldeler.
+- **Der Kreith-Ast ist teuer:** Von Nockhofweg nach Feldeler steigt der Bedarf von 4 auf 5 Kurse;
+  von Feldeler bis Telfes bleibt er bei 5.
+
+**Drei Fahrten je Stunde** (20-Minuten-Abstand), eine bis Fulpmes:
+
+| Weitere Fahrten bis             | Kurse, heute | Puffer je Stunde | mit Bahnhöfen 30/20 km/h |
+| ------------------------------- | ------------ | ---------------- | ------------------------ |
+| Mutters und Mutters             | 6            | 78 min           | 5 (28 min)               |
+| Hölltal und Mutters             | 6            | 92 min           | 5 (42 min)               |
+| Nockhofweg und Nockhofweg       | 6            | 44 min           | 6 (66 min)               |
+| Kreith und Mutters (Variante F) | 6            | 40 min           | 6 (60 min)               |
+| Telfer Wiesen und Mutters       | 6            | 28 min           | 6 (46 min)               |
+| Mutters und Telfes              | 7            | 69 min           | 6 (23 min)               |
+
+- **20-Minuten-Takt bis Mutters mit 5 Kursen**, Fulpmes stündlich, ergibt die Rechnung mit 30/20 km/h
+  in den Bahnhöfen; mit den heutigen Geschwindigkeiten 6.
+- **Mit 6 Kursen** ein 20-Minuten-Takt bis Nockhofweg und Fulpmes stündlich, oder Mutters im
+  20-Minuten-Takt mit zwei Fahrten je Stunde bis Telfer Wiesen (Abstand 20/40 Minuten).
+- Viele dieser Muster haben 60–100 Minuten Puffer und trotzdem einen Kurs mehr, als Fahrzeit und
+  Mindestwendezeiten ergeben. Es fehlt die gleichmäßige Folge der Talfahrten: Mit ±5 statt ±2
+  Minuten Abweichung genügen zum Beispiel für Fulpmes, Hölltal und Telfes 6 statt 7 Kurse.
+- **15-Minuten-Takt im Innenast** (30-Minuten-Takt bis Kreith oder weiter, dazwischen Fahrten bis
+  Hölltal, Mutters oder Nockhofweg) braucht in allen gerechneten Fällen mindestens 7 Kurse.
+
 ## Variante E: 20 Minuten bis Kreith, 60 Minuten bis Fulpmes
 
 Jede dritte Fahrt des 20-Minuten-Takts fährt bis Fulpmes (Rechnung wie Variante D, 60 Minuten
@@ -564,6 +623,11 @@ mehr als heute.
 23 Minuten bis Kreith oder 30–31 Minuten bis Fulpmes möglich, mit 6 Kursen 25–26 Minuten bis
 Fulpmes. Taktzeiten, die nicht in 60 Minuten aufgehen, kosten dafür die gleichbleibenden
 Abfahrtsminuten und Übergänge am Hbf.
+
+**Andere Wendebahnhöfe** bringen mehr als die Maßnahmen: Mit den heutigen 5 Kursen fährt die
+zweite Fahrt je Stunde bis Telfes statt Kreith (30-Minuten-Takt auch in Telfer Wiesen, Luimes und
+Telfes, 31 Minuten Puffer); mit Wende in Nockhofweg statt Kreith genügen 4 Kurse. Mit 30/20 km/h in
+den Bahnhöfen ergibt die Rechnung einen 20-Minuten-Takt bis Mutters mit 5 Kursen.
 
 **Variante E** (20/60 Minuten) braucht ebenso viele Kurse wie D und bietet Fulpmes weniger.
 

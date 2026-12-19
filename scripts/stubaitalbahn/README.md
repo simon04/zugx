@@ -4,14 +4,14 @@ Scripts behind [docs/stubaitalbahn-takt.md](../../docs/stubaitalbahn-takt.md). P
 dependencies. They read `packages/vzg/data/` (speed limits, curves, elevation) and, for `now.py`,
 the local `.cache/zugx.sqlite` (read-only). Run from anywhere with `python3 -I`:
 
-| Script                      | Does                                                                                   |
-| --------------------------- | -------------------------------------------------------------------------------------- |
-| `now.py [yyyymmdd]`         | lists the day's STB trips from the timetable database                                  |
-| `run.py`                    | running-time model: vehicle, gradients, per-section minimum times                      |
-| `cmp.py`                    | timetable vs model, per section                                                        |
-| `plan.py`                   | crossing loops, waits and trams for 60/30/20/15 min, today and raised to curve speed   |
-| `pattern.py P UP… -- DOWN…` | periodic simulation of mixed patterns, e.g. `40 0@Fulpmes 20@Kreith -- Fulpmes Kreith` |
-| `upgrade.py a_q vmax`       | metres of track to raise per tram saved                                                |
+| Script                      | Does                                                                                                      |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `now.py [yyyymmdd]`         | lists the day's STB trips from the timetable database                                                     |
+| `run.py`                    | running-time model: vehicle, gradients, per-section minimum times                                         |
+| `cmp.py`                    | timetable vs model, per section                                                                           |
+| `plan.py`                   | crossing loops, waits and trams for 60/30/20/15 min, today and raised to curve speed                      |
+| `pattern.py P UP… -- DOWN…` | mixed patterns, termini: any station with a passing loop, e.g. `40 0@Fulpmes 20@Kreith -- Fulpmes Kreith` |
+| `upgrade.py a_q vmax`       | metres of track to raise per tram saved                                                                   |
 
 `upgrade.py 0.65 60 -v` lists the raised stretches; `--gain` prints minutes saved against metres
 raised for the whole line. Model assumptions are in the doc.
@@ -42,5 +42,6 @@ simulation once its waits alone need more trams than the best result so far; res
 to the Python search, which runs without the binary or with `STB_PY=1` (several hundred times
 slower). `STB_CHECK=1` runs both and compares (use a coarse `STB_STEP`). `STB_STEP=1` coarsens the
 search grid for long periods, `STB_SLACK` sets the allowed deviation of the downhill trips from a
-regular interval (default 2 min), `STB_HORIZON` the simulated periods (default: enough for a round
+regular interval (default 2 min), `STB_ORDERS=1` tries every priority order also above 5 trip types
+(slow), `STB_HORIZON` the simulated periods (default: enough for a round
 trip twice over).
