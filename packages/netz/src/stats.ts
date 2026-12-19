@@ -67,6 +67,9 @@ export function tripMinutes(trip: Trip): number {
   return Number.isFinite(dep) && Number.isFinite(arr) && arr > dep ? arr - dep : 0;
 }
 
+/** train numbers in numeric order (as localeCompare with these options, without a collator each) */
+const byNumber = new Intl.Collator("en", { numeric: true }).compare;
+
 /**
  * The statistics of a timetable year: trips with the same train, length, running time and stops
  * are merged (their days united).
@@ -107,7 +110,7 @@ export function buildStats(
   const list = [...rows.values()].sort(
     (a, b) =>
       a.row[0].localeCompare(b.row[0]) ||
-      a.row[1].localeCompare(b.row[1], "en", { numeric: true }) ||
+      byNumber(a.row[1], b.row[1]) ||
       a.row[2] - b.row[2] ||
       a.row[3] - b.row[3],
   );

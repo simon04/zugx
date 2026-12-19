@@ -9,6 +9,9 @@ import { join } from "node:path";
 import { currentCountry, dataDir, feedYear, parseTrainName, timer } from "@zugx/gtfs";
 import { openZugxDb, RAIL_ROUTE_TYPES, rows, serviceDays } from "@zugx/db/query";
 
+/** train numbers in numeric order (as localeCompare with these options, without a collator each) */
+const byNumber = new Intl.Collator("en", { numeric: true }).compare;
+
 const COUNTRY = currentCountry();
 const DATA = dataDir("trains", COUNTRY);
 
@@ -53,7 +56,7 @@ function main() {
   }
   const out = [...votes]
     .map(([k, m]) => [k, [...m].sort((a, b) => b[1] - a[1])[0]![0]] as const)
-    .sort((a, b) => a[0].localeCompare(b[0], "en", { numeric: true }));
+    .sort((a, b) => byNumber(a[0], b[0]));
   const file = join(DATA, `lines-${year}.toml`);
   if (!out.length) {
     console.log(`lines: ${COUNTRY.id}: no regional lines in the route names — nothing written`);

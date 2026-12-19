@@ -23,6 +23,9 @@ import {
 } from "@zugx/gtfs";
 import { encodeDays } from "@zugx/trains";
 
+/** train numbers in numeric order (as localeCompare with these options, without a collator each) */
+const byNumber = new Intl.Collator("en", { numeric: true }).compare;
+
 /** a stop of the routing input: platform or station (location_type 1) */
 export interface RouteStop {
   id: string;
@@ -182,7 +185,7 @@ function main() {
   const first = (r: RouteTrip) => parseStopEntry(r.stops[0]!).dep;
   out.sort(
     (a, b) =>
-      a.train.localeCompare(b.train, "en", { numeric: true }) ||
+      byNumber(a.train, b.train) ||
       first(a) - first(b) ||
       a.stops.join().localeCompare(b.stops.join()),
   );
