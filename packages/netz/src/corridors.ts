@@ -67,6 +67,12 @@ export interface CorridorDef {
    * the two otherwise
    */
   categories?: string[];
+  /**
+   * anchors whose segment to the next anchor keeps only the stations served in both directions:
+   * where the two directions take different streets (the Stubaitalbahn's loop through Innsbruck),
+   * the one-way stops would put every train past half of the stations; the trains run past them
+   */
+  bothWays?: string[];
 }
 
 /** Corridors spanning several Fahrplanbilder (or none), defined by zugx. */
@@ -152,6 +158,9 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
   // private railways (MVO's Verbund feeds), with the number of the ÖBB Fahrplanbild that has them
   {
     id: "stubaitalbahn",
+    // its loop through Innsbruck: to Fulpmes via Triumphpforte and Anichstraße, back via Terminal
+    // Marktplatz, Maria-Theresien-Straße and Museumstraße
+    bothWays: ["Pat:47:1187"],
     name: "Stubaitalbahn Innsbruck – Fulpmes",
     categories: ["STB"],
     anchors: [
@@ -1117,10 +1126,13 @@ export function corridorStations(
    * e.g. Finnentrop – Siegen on 2026-11-24): their stations from these
    */
   fallback?: Feed,
+  /** gets the stations left out by `bothWays` */
+  oneWay?: Set<string>,
 ) {
   const anchorIdx = new Map(def.anchors.map((a, i) => [a, i]));
-  // station → list of relative positions (0..1) within anchor segment k
-  const between = new Map<string, { k: number; f: number[] }>();
+  // station → relative positions (0..1) within anchor segment k, and the directions it's served
+  // in (1 forward, 2 backward)
+  const between = new Map<string, { k: number; f: number[]; d: number }>();
 
   // pass 1: every trip hop between two consecutive anchors
   interface Hop {
@@ -1238,8 +1250,11 @@ export function corridorStations(
       }
       if (!forward) f = 1 - f;
       let e = between.get(s.st);
-      if (!e) between.set(s.st, (e = { k, f: [] }));
-      if (e.k === k) e.f.push(Math.min(1, Math.max(0, f)));
+      if (!e) between.set(s.st, (e = { k, f: [], d: 0 }));
+      if (e.k === k) {
+        e.f.push(Math.min(1, Math.max(0, f)));
+        e.d |= forward ? 1 : 2;
+      }
     }
   }
 
@@ -1261,7 +1276,7 @@ export function corridorStations(
       const [lo, hi] = x < y ? [x, y] : [y, x];
       return !sortedG.some((v) => v > lo + 1e-9 && v < hi - 1e-9);
     };
-    const found = new Map<string, { k: number; f: number[] }>();
+    const found = new Map<string, { k: number; f: number[]; d: number }>();
     // only trips with two stops at known stations place any: from the station index, in feed order
     const ix = tripIndex(feed);
     const knownStops = new Uint32Array(feed.trips.length);
@@ -1301,8 +1316,11 @@ export function corridorStations(
           }
           const f = gp + Math.min(1, Math.max(0, frac)) * (gq - gp) - k;
           let e = found.get(st.st);
-          if (!e) found.set(st.st, (e = { k, f: [] }));
-          if (e.k === k) e.f.push(f);
+          if (!e) found.set(st.st, (e = { k, f: [], d: 0 }));
+          if (e.k === k) {
+            e.f.push(f);
+            e.d |= gq > gp ? 1 : 2;
+          }
         }
       }
     }
@@ -1329,8 +1347,13 @@ export function corridorStations(
     km: anchorKm[i]!,
     major: true,
   }));
-  for (const [id, { k, f }] of between) {
+  const bothWays = new Set((def.bothWays ?? []).map((a) => def.anchors.indexOf(a)));
+  for (const [id, { k, f, d }] of between) {
     if (anchorIdx.has(id)) continue;
+    if (bothWays.has(k) && d !== 3) {
+      oneWay?.add(id);
+      continue;
+    }
     // positions from trips without a usable shape distance come out NaN (MVO's Austrian feed
     // lacks the shapes of about half its trips): leave them out, and the station if nothing is left
     const fs = f.filter(Number.isFinite);
@@ -1762,7 +1785,8 @@ export function buildCorridor(
     feed = only(feed);
     if (year) year = { ...year, feed: only(year.feed) };
   }
-  const stations = corridorStations(feed, def, names, year?.feed);
+  const oneWay = new Set<string>();
+  const stations = corridorStations(feed, def, names, year?.feed, oneWay);
   const idx = new Map(stations.map((s, i) => [s.id, i]));
   const onLine = shapes
     ? shapeOnLine(year?.feed ?? feed, stations, shapes, tolerance?.line)
@@ -1809,7 +1833,9 @@ export function buildCorridor(
     const tripBits = year ? serviceBits(year.days, n).get(trip.service)! : dayBits([0], n);
     const first = trip.stops[0]!.st;
     const origin = src.stations.get(first)?.name ?? first;
-    const tp = withPassing ? withPassing(trip) : trip;
+    let tp = withPassing ? withPassing(trip) : trip;
+    // the stops left out by bothWays: the train runs past them
+    if (oneWay.size) tp = { ...tp, stops: tp.stops.filter((s) => !oneWay.has(s.st)) };
     const runs = corridorRuns(tp, idx, onLine, (lo, hi) => {
       const k = `${lo}-${hi}`;
       bypass.set(k, (bypass.get(k) ?? 0) + tripDays.size);

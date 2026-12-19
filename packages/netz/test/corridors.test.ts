@@ -305,3 +305,36 @@ describe("passing points (trains running through a sheet without stopping)", () 
     expect(t.stops.map((s) => s.st)).toEqual(["X", "Y"]);
   });
 });
+
+describe("bothWays", () => {
+  // a loop: out via o1, back via r1; s1 is served both ways
+  const st0 = lineStations(["H", "o1", "r1", "s1", "T"], [2, 0.5, 2, 10]);
+  const out = trip("STB", "1", [
+    ["H", 0, 0, 0],
+    ["o1", 3, 3, 2],
+    ["s1", 6, 6, 5],
+    ["T", 20, 20, 15],
+  ]);
+  const back = trip("STB", "2", [
+    ["T", 30, 30, 0],
+    ["s1", 44, 44, 10],
+    ["r1", 47, 47, 12.5],
+    ["H", 50, 50, 15],
+  ]);
+  const f = feed(st0, [out, back]);
+  const loop = { id: "t", name: "T", anchors: ["H", "T"] };
+
+  it("lists the one-way stops without it", () => {
+    expect(corridorStations(f, loop).map((s) => s.id)).toEqual(["H", "o1", "r1", "s1", "T"]);
+  });
+
+  it("keeps the stations served both ways, the trains run past the others", () => {
+    const c = buildCorridor(f, { ...loop, bothWays: ["H"] }, "2026-03-10", "test");
+    expect(c.stations.map((s) => s.id)).toEqual(["H", "s1", "T"]);
+    // one run each, from end to end
+    expect(c.trains.map((t) => t.pts.map((p) => p[0]))).toEqual([
+      [0, 1, 2],
+      [2, 1, 0],
+    ]);
+  });
+});
