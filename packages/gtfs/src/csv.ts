@@ -19,9 +19,34 @@ export class CsvParser {
       this.first = false;
       if (s.charCodeAt(0) === 0xfeff) s = s.slice(1);
     }
-    let start = 0;
     const n = s.length;
-    for (let i = 0; i < n; i++) {
+    let pos = 0;
+    while (pos < n) {
+      // fast path: a whole line without quotes, starting a row: its fields are the line split at
+      // commas (CRs dropped), as the state machine below would give them
+      if (!this.inQuotes && !this.row.length && this.field === "" && !this.quoted) {
+        const nl = s.indexOf("\n", pos);
+        if (nl >= 0) {
+          const q = s.indexOf('"', pos);
+          if (q < 0 || q > nl) {
+            let line = s.slice(pos, nl);
+            if (line.includes("\r")) line = line.replaceAll("\r", "");
+            const row = line.split(",");
+            if (!(row.length === 1 && row[0] === "")) this.onRow(row);
+            pos = nl + 1;
+            continue;
+          }
+        }
+      }
+      pos = this.scan(s, pos);
+    }
+  }
+
+  /** the state machine, from `i0` to the end of the next row or of the chunk; returns where it stopped */
+  private scan(s: string, i0: number): number {
+    let start = i0;
+    const n = s.length;
+    for (let i = i0; i < n; i++) {
       const c = s.charCodeAt(i);
       if (this.inQuotes) {
         if (this.quotePending) {
@@ -51,7 +76,7 @@ export class CsvParser {
       } else if (c === 10 /* \n */) {
         this.field += s.slice(start, i);
         this.endRow();
-        start = i + 1;
+        return i + 1;
       } else if (c === 13 /* \r */) {
         this.field += s.slice(start, i);
         start = i + 1;
@@ -62,6 +87,7 @@ export class CsvParser {
       }
     }
     this.field += s.slice(start);
+    return n;
   }
 
   end(): void {
