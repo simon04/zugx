@@ -79,6 +79,31 @@ pub fn run(net: &Net, p: &Params, m: i32, seeds: u64) -> (f64, f64, Vec<Gain>) {
 }
 
 pub fn map(net: &Net, base: &Basemap, gains: &[Gain], title: &str, sub: &str) -> String {
+    map_with(
+        net,
+        base,
+        gains,
+        title,
+        sub,
+        "Gewinn an Kosten (Hundert) bei 3′ kürzerer Fahrzeit auf dem Abschnitt, nach neuer Optimierung:",
+        "blau: Fahrplan wird besser · rot: schlechter (Kante passt danach schlechter in den Knoten) · |Wert| < 1,5 ≈ Rauschen",
+        150.0,
+        &|v| format!("{:+.0}", v / 100.0),
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn map_with(
+    net: &Net,
+    base: &Basemap,
+    gains: &[Gain],
+    title: &str,
+    sub: &str,
+    legend: &str,
+    note: &str,
+    threshold: f64,
+    fmt: &dyn Fn(f64) -> String,
+) -> String {
     let f = Frame::austria(20.0, 90.0, 2.0);
     let mut svg = Svg::new(f.width() + 40.0, f.height() + 160.0);
     svg.text(20.0, 30.0, title, 16.0, "start", TEXT, 600);
@@ -100,14 +125,14 @@ pub fn map(net: &Net, base: &Basemap, gains: &[Gain], title: &str, sub: &str) ->
         svg.line(x1, y1, x2, y2, &diverging(-g.gain / max), 3.0 + 9.0 * v);
         svg.raw("</g>");
     }
-    for g in sorted.iter().rev().filter(|g| g.gain.abs() >= 150.0) {
+    for g in sorted.iter().rev().filter(|g| g.gain.abs() >= threshold) {
         let (x1, y1) = f.p(net.nodes[g.a].x, net.nodes[g.a].y);
         let (x2, y2) = f.p(net.nodes[g.b].x, net.nodes[g.b].y);
         svg.raw(&format!(
             r##"<text x="{:.1}" y="{:.1}" font-size="10" text-anchor="middle" fill="{TEXT}" stroke="#ffffff" stroke-width="3" paint-order="stroke" font-weight="600">{}</text>"##,
             (x1 + x2) / 2.0,
             (y1 + y2) / 2.0 + 3.5,
-            if g.gain > 0.0 { format!("+{:.0}", g.gain / 100.0) } else { format!("{:.0}", g.gain / 100.0) }
+            fmt(g.gain)
         ));
     }
     for n in &net.nodes {
@@ -121,29 +146,29 @@ pub fn map(net: &Net, base: &Basemap, gains: &[Gain], title: &str, sub: &str) ->
         ));
     }
     let ly = f.height() + 120.0;
-    svg.text(
-        20.0,
-        ly - 8.0,
-        "Gewinn an Kosten (Hundert) bei 3′ kürzerer Fahrzeit auf dem Abschnitt, nach neuer Optimierung:",
-        11.0,
-        "start",
-        TEXT,
-        400,
-    );
+    svg.text(20.0, ly - 8.0, legend, 11.0, "start", TEXT, 400);
     for i in 0..9 {
         let v = (i as f64 - 4.0) / 4.0;
         svg.rect(20.0 + i as f64 * 44.0, ly, 40.0, 12.0, &diverging(-v));
         svg.text(
             40.0 + i as f64 * 44.0,
             ly + 26.0,
-            &format!("{:+.0}", v * max / 100.0),
+            &fmt(v * max),
             10.0,
             "middle",
             TEXT2,
             400,
         );
     }
-    svg.text(20.0 + 9.0 * 44.0 + 10.0, ly + 10.0, "blau: Fahrplan wird besser · rot: schlechter (Kante passt danach schlechter in den Knoten) · |Wert| < 1,5 ≈ Rauschen", 11.0, "start", TEXT2, 400);
+    svg.text(
+        20.0 + 9.0 * 44.0 + 10.0,
+        ly + 10.0,
+        note,
+        11.0,
+        "start",
+        TEXT2,
+        400,
+    );
     svg.finish()
 }
 
@@ -214,14 +239,19 @@ pub fn pax_map(net: &Net, base: &Basemap, gains: &[PaxGain], title: &str, sub: &
             b: g.b,
             runs: g.runs,
             cost: 0.0,
-            gain: g.total * 100.0,
+            gain: g.total,
             vehicles: 0.0,
         })
         .collect();
-    map(net, base, &as_gain, title, sub)
-        .replace(
-            "Gewinn an Kosten (Hundert) bei 3′ kürzerer Fahrzeit auf dem Abschnitt, nach neuer Optimierung:",
-            "Änderung der mittleren Reisezeit im Netz (Minuten, positiv = schneller) bei 3′ kürzerer Fahrzeit, Linien neu gelegt:",
-        )
-        .replace("|Wert| &lt; 1,5 ≈ Rauschen", "Zahlen in Hundertstel-Minuten")
+    map_with(
+        net,
+        base,
+        &as_gain,
+        title,
+        sub,
+        "Mittlere Reisezeit im ganzen Netz bei 3′ kürzerer Fahrzeit auf dem Abschnitt, Linien neu gelegt (Minuten):",
+        "blau: Netz wird schneller · rot: langsamer",
+        0.5,
+        &|v| format!("{v:+.1}′"),
+    )
 }

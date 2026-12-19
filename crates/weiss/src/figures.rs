@@ -36,6 +36,20 @@ pub fn knot_share(ev: &[(i32, bool, usize)]) -> (i32, f64) {
     }
     let mut best = (0, 0.0);
     for k in 0..30 {
+        let s = knot_share_at(ev, k);
+        if s > best.1 {
+            best = (k, s);
+        }
+    }
+    best
+}
+
+/// share of events in the knot at minute k and k+30 (arrivals −6..+1, departures −1..+6)
+pub fn knot_share_at(ev: &[(i32, bool, usize)], k: i32) -> f64 {
+    if ev.is_empty() {
+        return 0.0;
+    }
+    {
         let hit = ev
             .iter()
             .filter(|(m, arr, _)| {
@@ -50,12 +64,8 @@ pub fn knot_share(ev: &[(i32, bool, usize)]) -> (i32, f64) {
                 })
             })
             .count();
-        let s = hit as f64 / ev.len() as f64;
-        if s > best.1 {
-            best = (k, s);
-        }
+        hit as f64 / ev.len() as f64
     }
-    best
 }
 
 fn clock(svg: &mut Svg, cx: f64, cy: f64, r: f64, ev: &[(i32, bool, usize)], label: &str) {
@@ -314,6 +324,70 @@ pub fn lines(
         let yy = yy.max(last + 15.0);
         svg.text(w - right + 10.0, yy + 4.0, &label, 11.0, "start", TEXT, 400);
         last = yy;
+    }
+    svg.finish()
+}
+
+/// horizontal bars with value labels; one series
+pub fn bars(
+    title: &str,
+    sub: &str,
+    xlabel: &str,
+    rows: &[(String, f64)],
+    fmt: &dyn Fn(f64) -> String,
+) -> String {
+    let (left, right, top, rowh) = (210.0, 80.0, 76.0, 26.0);
+    let w = 860.0;
+    let h = top + rows.len() as f64 * rowh + 60.0;
+    let max = rows.iter().map(|r| r.1).fold(0.0, f64::max).max(1e-9);
+    let min = rows.iter().map(|r| r.1).fold(0.0, f64::min);
+    let x = |v: f64| left + (v - min) / (max - min) * (w - left - right);
+    let mut svg = Svg::new(w, h);
+    svg.text(16.0, 28.0, title, 16.0, "start", TEXT, 600);
+    svg.text(16.0, 48.0, sub, 11.0, "start", TEXT2, 400);
+    let step = nice_step((max - min) / 6.0);
+    let mut g = (min / step).ceil() * step;
+    while g <= max + 1e-9 {
+        svg.line(
+            x(g),
+            top - 6.0,
+            x(g),
+            top + rows.len() as f64 * rowh,
+            crate::svg::GRID,
+            1.0,
+        );
+        svg.text(
+            x(g),
+            top + rows.len() as f64 * rowh + 16.0,
+            &fmt(g),
+            10.0,
+            "middle",
+            TEXT2,
+            400,
+        );
+        g += step;
+    }
+    svg.text(
+        (left + w - right) / 2.0,
+        h - 14.0,
+        xlabel,
+        11.0,
+        "middle",
+        TEXT2,
+        400,
+    );
+    for (i, (label, v)) in rows.iter().enumerate() {
+        let y = top + i as f64 * rowh;
+        svg.text(left - 10.0, y + rowh / 2.0 + 4.0, label, 12.0, "end", TEXT, 400);
+        let (x0, x1) = (x(0.0).min(x(*v)), x(0.0).max(x(*v)));
+        svg.raw(&format!(
+            r#"<rect x="{x0:.1}" y="{:.1}" width="{:.1}" height="{:.1}" rx="3" fill="{}"/>"#,
+            y + 5.0,
+            (x1 - x0).max(1.0),
+            rowh - 10.0,
+            SERIES[0]
+        ));
+        svg.text(x1 + 6.0, y + rowh / 2.0 + 4.0, &fmt(*v), 11.0, "start", TEXT, 600);
     }
     svg.finish()
 }

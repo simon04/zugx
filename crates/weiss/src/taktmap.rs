@@ -93,14 +93,19 @@ pub fn map(base: &Basemap, segs: &[Segment], title: &str, sub: &str) -> String {
     svg.text(20.0, 50.0, sub, 11.0, "start", TEXT2, 400);
     basemap::draw(&mut svg, &f, base);
     let class = |t: i64| CLASSES.iter().position(|c| c.0 == t).unwrap_or(4);
-    // draw sparse first so that dense lines stay on top
-    let mut order: Vec<&Segment> = segs.iter().collect();
-    order.sort_by_key(|s| std::cmp::Reverse(class(s.takt)));
-    for s in order {
-        let c = CLASSES[class(s.takt)];
-        let (x1, y1) = f.p(s.a.0, s.a.1);
-        let (x2, y2) = f.p(s.b.0, s.b.1);
-        svg.line(x1, y1, x2, y2, c.1, c.2);
+    // one path per class, sparse classes first so that dense lines stay on top
+    for ci in (0..CLASSES.len()).rev() {
+        let c = CLASSES[ci];
+        let mut d = String::new();
+        for s in segs.iter().filter(|s| class(s.takt) == ci) {
+            let (x1, y1) = f.p(s.a.0, s.a.1);
+            let (x2, y2) = f.p(s.b.0, s.b.1);
+            d.push_str(&format!("M{x1:.0} {y1:.0}L{x2:.0} {y2:.0}"));
+        }
+        svg.raw(&format!(
+            r#"<path d="{d}" fill="none" stroke="{}" stroke-width="{}" stroke-linecap="round"/>"#,
+            c.1, c.2
+        ));
     }
     let ly = f.height() + 110.0;
     let mut km = [0usize; 5];

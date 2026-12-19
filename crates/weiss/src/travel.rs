@@ -159,7 +159,7 @@ pub fn node_map(net: &Net, base: &Basemap, delta: &[f64], title: &str, sub: &str
     svg.text(20.0, 30.0, title, 16.0, "start", TEXT, 600);
     svg.text(20.0, 50.0, sub, 11.0, "start", TEXT2, 400);
     basemap::draw(&mut svg, &f, base);
-    let max = 6.0;
+    let max = 15.0;
     let mut idx: Vec<usize> = (0..net.nodes.len()).collect();
     idx.sort_by(|a, b| delta[*a].abs().total_cmp(&delta[*b].abs()));
     for &i in &idx {
@@ -173,7 +173,7 @@ pub fn node_map(net: &Net, base: &Basemap, delta: &[f64], title: &str, sub: &str
         ));
         svg.circle(x, y, r, &diverging(delta[i] / max), "#ffffff", 1.5);
         svg.raw("</g>");
-        if delta[i].abs() >= 1.0 || n.trainruns >= 16 {
+        if delta[i].abs() >= 2.0 || n.trainruns >= 16 {
             svg.raw(&format!(
                 r##"<text x="{:.1}" y="{:.1}" font-size="10" fill="{TEXT}" stroke="#ffffff" stroke-width="3" paint-order="stroke">{} {:+.1}′</text>"##,
                 x + r + 3.0,
@@ -225,6 +225,8 @@ pub struct Pax<'a> {
     pub tr: &'a Travel,
     pub w_vehicle: f64,
     pub w_conflict: f64,
+    /// forced knot: node, penalty per unit of (1 − knot share at :00/:30)
+    pub knot: Option<(usize, f64)>,
 }
 
 impl<'a> Pax<'a> {
@@ -234,10 +236,22 @@ impl<'a> Pax<'a> {
             tr,
             w_vehicle: 0.2,
             w_conflict: 1.0,
+            knot: None,
         }
     }
 
     pub fn j(&self, o: &[i32]) -> f64 {
+        let k = match self.knot {
+            Some((n, w)) => {
+                w * (1.0 - crate::figures::knot_share_at(&crate::figures::events(self.prob.net, o, n), 0))
+            }
+            None => 0.0,
+        };
+        self.j_plain(o) + k
+    }
+
+    /// J without the knot penalty
+    pub fn j_plain(&self, o: &[i32]) -> f64 {
         let m = self.prob.metrics(o);
         self.tr.mean(&self.tr.matrix(self.prob.net, o))
             + self.w_vehicle * m.vehicles

@@ -8,7 +8,7 @@ pub fn decode(s: &str) -> Vec<(f64, f64)> {
     let b = s.as_bytes();
     let (mut i, mut lat, mut lon) = (0usize, 0i64, 0i64);
     let mut out = Vec::new();
-    let mut next = |i: &mut usize| -> i64 {
+    let next = |i: &mut usize| -> i64 {
         let (mut shift, mut result) = (0, 0i64);
         loop {
             let c = b[*i] as i64 - 63;
@@ -34,6 +34,41 @@ pub fn decode(s: &str) -> Vec<(f64, f64)> {
         out.push((lat as f64 / 1e5, lon as f64 / 1e5));
     }
     out
+}
+
+/// Douglas–Peucker simplification, tolerance in km
+pub fn simplify(pts: &[(f64, f64)], tol: f64) -> Vec<(f64, f64)> {
+    if pts.len() < 3 {
+        return pts.to_vec();
+    }
+    let mut keep = vec![false; pts.len()];
+    keep[0] = true;
+    keep[pts.len() - 1] = true;
+    let mut stack = vec![(0, pts.len() - 1)];
+    while let Some((a, b)) = stack.pop() {
+        let (ax, ay) = pts[a];
+        let (bx, by) = pts[b];
+        let (dx, dy) = (bx - ax, by - ay);
+        let len = (dx * dx + dy * dy).sqrt().max(1e-9);
+        let mut best = (0.0, a);
+        for i in a + 1..b {
+            let (px, py) = pts[i];
+            let d = ((px - ax) * dy - (py - ay) * dx).abs() / len;
+            if d > best.0 {
+                best = (d, i);
+            }
+        }
+        if best.0 > tol {
+            keep[best.1] = true;
+            stack.push((a, best.1));
+            stack.push((best.1, b));
+        }
+    }
+    pts.iter()
+        .zip(keep)
+        .filter(|(_, k)| *k)
+        .map(|(p, _)| *p)
+        .collect()
 }
 
 pub fn project(lat: f64, lon: f64) -> (f64, f64) {
@@ -73,7 +108,10 @@ pub fn load(root: &str) -> Basemap {
         .unwrap()
         .iter()
         .filter_map(|l| l.get("line").and_then(|s| s.as_str()))
-        .map(|s| decode(s).into_iter().map(|(la, lo)| project(la, lo)).collect())
+        .map(|s| {
+            let pts: Vec<_> = decode(s).into_iter().map(|(la, lo)| project(la, lo)).collect();
+            simplify(&pts, 0.6)
+        })
         .collect();
     Basemap { outline, rails }
 }
@@ -116,7 +154,7 @@ fn path(f: &Frame, pts: &[(f64, f64)]) -> String {
     let mut s = String::new();
     for (i, (x, y)) in pts.iter().enumerate() {
         let (px, py) = f.p(*x, *y);
-        s.push_str(&format!("{}{:.1},{:.1}", if i == 0 { "M" } else { "L" }, px, py));
+        s.push_str(&format!("{}{:.0} {:.0}", if i == 0 { "M" } else { "L" }, px, py));
     }
     s
 }

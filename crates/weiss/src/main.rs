@@ -59,6 +59,7 @@ fn main() {
         Some("explore") => explore(&args),
         Some("minutes") => minutes_cmd(&args),
         Some("travel") => travel_cmd(&args),
+        Some("knots") => knots_cmd(&args),
         Some("taktmap") => {
             let root = arg(&args, "--root").unwrap_or_else(|| ".".into());
             let out = PathBuf::from(arg(&args, "--out").unwrap_or_else(|| "/tmp/weiss".into()));
@@ -655,4 +656,71 @@ fn travel_cmd(args: &[String]) {
         100.0 * st / 12.0,
         100.0 * sb / 12.0
     );
+}
+
+/// § 6.5: what does a forced knot at :00/:30 cost at each major node, in passenger travel time?
+fn knots_cmd(args: &[String]) {
+    let net = model::load(&args[1]);
+    let p = params(args);
+    let out = PathBuf::from(arg(args, "--out").unwrap_or_else(|| "/tmp/weiss".into()));
+    let name = arg(args, "--name").unwrap_or_else(|| "Österreich".into());
+    std::fs::create_dir_all(&out).unwrap();
+    let prob = Problem::new(&net, p.clone());
+    let tr = travel::Travel::new(&net, p.mct);
+    let pax = travel::Pax::new(&prob, &tr);
+    let base = pax.search(&prob.today(), 4, 1);
+    let j0 = pax.j(&base);
+    let codes: Vec<String> = arg(args, "--nodes")
+        .unwrap_or_else(|| "WHB,WME,STP,LZ,WEL,SBG,IBK,WÖR,GRZ,BRM,KLU,VIL,BIS,ATT,WRN".into())
+        .split(',')
+        .map(String::from)
+        .collect();
+    let mut md = format!(
+        "Basis: Reisezeitoptimum ohne Knotenvorgabe, J = {j0:.2}.\n\n| Knoten | Knotenanteil :00/:30 heute | Basis | erzwungen | Preis (Reisezeit im Netz) |\n| --- | --- | --- | --- | --- |\n"
+    );
+    let mut rows = Vec::new();
+    for c in &codes {
+        let Some(n) = net.node_by_code(c) else { continue };
+        let mut pk = travel::Pax::new(&prob, &tr);
+        pk.knot = Some((n, 30.0));
+        let o = pk.search(&base, 3, 7);
+        let share = |o: &[i32]| figures::knot_share_at(&figures::events(&net, o, n), 0);
+        let price = pax.j(&o) - j0;
+        eprintln!(
+            "{c}: {:.0} % → {:.0} %, Preis {price:+.2}",
+            100.0 * share(&base),
+            100.0 * share(&o)
+        );
+        md.push_str(&format!(
+            "| {} | {:.0} % | {:.0} % | {:.0} % | {:+.2}′ |\n",
+            net.nodes[n].name,
+            100.0 * share(&prob.today()),
+            100.0 * share(&base),
+            100.0 * share(&o),
+            price
+        ));
+        rows.push((
+            format!(
+                "{} ({:.0} → {:.0} %)",
+                net.nodes[n].name,
+                100.0 * share(&base),
+                100.0 * share(&o)
+            ),
+            price,
+        ));
+    }
+    rows.sort_by(|a, b| a.1.total_cmp(&b.1));
+    std::fs::write(out.join("knoten.md"), &md).unwrap();
+    println!("{md}");
+    std::fs::write(
+        out.join("knotenpreis.svg"),
+        figures::bars(
+            &format!("Was kostet ein Vollknoten :00/:30? ({name})"),
+            "Mittlere Reisezeit im Netz, wenn an einem Knoten Ankünfte vor und Abfahrten nach :00/:30 erzwungen werden, gegenüber dem Reisezeitoptimum ohne Vorgabe. In Klammern: Knotenanteil vorher → nachher.",
+            "zusätzliche mittlere Reisezeit im Netz (Minuten); negativ: der Knoten hilft",
+            &rows,
+            &|v| format!("{v:+.2}′"),
+        ),
+    )
+    .unwrap();
 }
