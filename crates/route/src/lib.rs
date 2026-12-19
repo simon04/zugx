@@ -160,8 +160,11 @@ pub extern "C" fn stops_json() -> *const u8 {
 }
 
 /// the source stop id's stop, -1 if unknown
+///
+/// # Safety
+/// `ptr`/`len` must come from `alloc` and hold the id (UTF-8)
 #[unsafe(no_mangle)]
-pub extern "C" fn stop_by_source(ptr: *mut u8, len: usize) -> i32 {
+pub unsafe extern "C" fn stop_by_source(ptr: *mut u8, len: usize) -> i32 {
     let b = unsafe { take(ptr, len) };
     let id = String::from_utf8_lossy(&b);
     STOPS.with(|s| {
