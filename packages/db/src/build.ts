@@ -25,8 +25,12 @@ async function main() {
   const country = currentCountry();
   const db = openZugxDb(DB_PATH);
   for (const sql of country.fixups ?? []) {
+    const t0 = performance.now();
     const r = db.prepare(sql).run();
-    console.log(`db: fix-up: ${r.changes} rows — ${sql.replace(/\s+/g, " ").slice(0, 80)}…`);
+    const ms = (performance.now() - t0).toFixed(0);
+    console.log(
+      `db: fix-up: ${r.changes} rows, ${ms} ms — ${sql.replace(/\s+/g, " ").slice(0, 80)}…`,
+    );
   }
   const filled = interpolateStopTimes(db);
   if (filled) console.log(`db: ${filled} stop times without a time interpolated`);

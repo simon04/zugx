@@ -193,6 +193,7 @@ fixups = [
   select station, min(stop_name), avg(stop_lat), avg(stop_lon), 1 from dh
   where station <> stop_id group by station
   """,
+  "create unique index temp.dh_stop on dh (stop_id)",
   """
   update stops set parent_station = (select station from dh where dh.stop_id = stops.stop_id)
   where stop_id in (select stop_id from dh where station <> stop_id)
@@ -248,27 +249,30 @@ fixups = [
   create temp table grp as select stop_id, coalesce(nullif(parent_station, ''), stop_id) as station from stops
   """,
   "create unique index temp.grp_stop on grp (stop_id)",
+  # per trip, for de_dup: its number of stops, and the stations and departure of its first and
+  # last stop (as CTEs inside de_dup, unindexed, they took 20 s)
+  "create temp table de_n as select trip_id, count(*) as stops from stop_times group by trip_id",
+  "create unique index temp.de_n_trip on de_n (trip_id)",
+  """
+  create temp table de_ends as
+  select f.trip_id, gf.station as first, f.departure_time as dep, gl.station as last
+  from (select trip_id, stop_id, departure_time, min(stop_sequence) from stop_times group by trip_id) f
+  join grp gf on gf.stop_id = f.stop_id
+  join (select trip_id, stop_id, max(stop_sequence) from stop_times group by trip_id) l on l.trip_id = f.trip_id
+  join grp gl on gl.stop_id = l.stop_id
+  """,
+  "create unique index temp.de_ends_trip on de_ends (trip_id)",
   """
   create temp table de_dup as
-  with
-    n(trip_id, stops) as (select trip_id, count(*) from stop_times group by trip_id),
-    first(trip_id, station, dep) as (
-      select trip_id, station, departure_time from (
-        select trip_id, stop_id, departure_time, min(stop_sequence) from stop_times group by trip_id)
-      join grp using (stop_id)),
-    last(trip_id, station) as (
-      select trip_id, station from (
-        select trip_id, stop_id, max(stop_sequence) from stop_times group by trip_id)
-      join grp using (stop_id))
   select distinct l.trip_id, tl.service_id as svc, tw.service_id as win
   from de_cat l join de_cat w on w.nr = l.nr and w.trip_id <> l.trip_id
-  join n nl on nl.trip_id = l.trip_id join n nw on nw.trip_id = w.trip_id
+  join de_n nl on nl.trip_id = l.trip_id join de_n nw on nw.trip_id = w.trip_id
   join trips tl on tl.trip_id = l.trip_id join trips tw on tw.trip_id = w.trip_id
-  join first fl on fl.trip_id = l.trip_id join last ll on ll.trip_id = l.trip_id
-  join stop_times a on a.trip_id = w.trip_id and a.departure_time = fl.dep
-  join grp ga on ga.stop_id = a.stop_id and ga.station = fl.station
+  join de_ends e on e.trip_id = l.trip_id
+  join stop_times a on a.trip_id = w.trip_id and a.departure_time = e.dep
+  join grp ga on ga.stop_id = a.stop_id and ga.station = e.first
   join stop_times b on b.trip_id = w.trip_id and b.stop_sequence > a.stop_sequence
-  join grp gb on gb.stop_id = b.stop_id and gb.station = ll.station
+  join grp gb on gb.stop_id = b.stop_id and gb.station = e.last
   where tw.route_id <> tl.route_id and (w.named, nw.stops, w.trip_id) > (l.named, nl.stops, l.trip_id)
   """,
   """
