@@ -120,6 +120,8 @@ Mindestfahrzeit aus zulässiger Geschwindigkeit und Längsneigung (`scripts/zill
 | Akku-Hybrid-Zug, V_zul heute   | 46,0 min        | 48,4 min         |
 | Akku-Hybrid-Zug im Akkubetrieb | 46,2 min        | 48,6 min         |
 | Akku-Hybrid-Zug, 70 → 80 km/h  | 45,0 min        | 47,4 min         |
+| stärkerer Zug, V_zul heute     | 45,7 min        | 48,1 min         |
+| stärkerer Zug, 70 → 80 km/h    | 44,6 min        | 46,9 min         |
 
 - **Abgleich:** Mit Zuschlag entspricht die Rechnung für den heutigen Wendezug dem Fahrplan (50 bzw.
   51 Minuten); zwischen den Kreuzungsstellen weicht sie um bis zu rund eine Minute ab (`cmp.py`).
@@ -132,6 +134,31 @@ Mindestfahrzeit aus zulässiger Geschwindigkeit und Längsneigung (`scripts/zill
   Die Studie rechnet mit 80 km/h und nennt die Neutrassierung Aschau – Zell als geplantes Projekt;
   welche Streckengeschwindigkeiten und Haltezeiten sie im Einzelnen annimmt, ist hier nicht
   nachgerechnet.
+
+### Beschleunigung im Vergleich mit Schmalspur-Triebzügen
+
+Datenblätter des Herstellers Stadler:
+
+| Triebzug                                       | Spurweite | Länge  | Leistung       | Anfahrzugkraft | Anfahrbeschleunigung | V_max    |
+| ---------------------------------------------- | --------- | ------ | -------------- | -------------- | -------------------- | -------- |
+| RhB ABe 4/16 „Capricorn“, vierteilig           | 1000 mm   | 76,4 m | 1600 kW max.   | 142 kN         | 0,95 m/s² brutto     | 120 km/h |
+| NÖVOG Be 4/8 „Himmelstreppe“, Mariazellerbahn  | 760 mm    | 50,7 m | 1200 kW am Rad | 140 kN         | nicht angegeben      | 80 km/h  |
+| Akku-Hybrid-Zug Zillertalbahn (Annahme Studie) | 760 mm    | 75,5 m | 1400 kW am Rad | 180 kN         | 1,0 m/s²             | 100 km/h |
+
+Quellen:
+[Capricorn, TMRHB0522d](https://www.bahnonline.ch/wp-content/uploads/2022/10/Datenblatt-Capricorn_Stadler.pdf),
+[Himmelstreppe, TMNÖVOG1211d](https://web.archive.org/web/20120316164029/http://www.stadlerrail.com:80/media/uploads/TMNOVOG1211_d.pdf)
+(Dienstmasse tara ca. 75 t).
+
+- **Anfahrbeschleunigung:** 1,0 m/s² entspricht dem Capricorn, dem vierteiligen Triebzug gleicher
+  Länge.
+- **Beschleunigung bei höherer Geschwindigkeit:** Die Kurve der Studie (a · v ≈ 7,7 W/kg bei 28 und
+  bei 100 km/h) entspricht bei rund 120 t etwa 925 kW Beschleunigungsleistung, rund zwei Dritteln der
+  angenommenen 1400 kW am Rad. Die Himmelstreppe hat 1200 kW am Rad bei rund 75 t Leergewicht
+  (16 W/kg). Die Studie liegt hier also eher vorsichtig.
+- **Stärkerer Zug** (obere Variante der Rechnung, `neu-stark`): 1,0 m/s² bis 40 km/h, danach
+  abfallend mit 11 W/kg, wie beim Capricorn mit voller Anfahrzugkraft bis rund 40 km/h. Er ist
+  gegenüber der Studienkurve rund 0,3 Minuten je Fahrt schneller (Tabelle oben).
 
 ## Takt und Garniturenbedarf
 
@@ -171,6 +198,11 @@ Garnituren je Taktzeit; in Klammern mit der heutigen Wende in Jenbach.
   Garnituren (Umlaufzeit höchstens 105 Minuten) sind auch mit einer zweiten zusätzlichen
   Kreuzungsstelle in der Rechnung nicht erreichbar. Die Studie nennt für einen 15-Minuten-Takt „bis
   zu 8 Einheiten“ plus Reserve und empfiehlt „10 Zügen (6 + 4 Angebotsverdichtung)“.
+- **Stärkerer Zug:** Mit 80 km/h ergibt die Rechnung schon ohne zusätzliche Kreuzungsstelle
+  8 Garnituren (Kreuzungen in Strass, Gagering, Uderns, Kaltenbach-Stumm, Aschau, Zell am Ziller und
+  Ramsau-Hippach); beim 30- und 20-Minuten-Takt ändert sich nichts. Der Unterschied zur Studienkurve
+  von 0,3 Minuten je Fahrt reicht hier, damit die Kreuzungen in die vorhandenen Bahnhöfe passen; das
+  Ergebnis hängt also empfindlich an den Annahmen.
 
 ## Ergebnis
 
@@ -179,13 +211,16 @@ Garnituren je Taktzeit; in Klammern mit der heutigen Wende in Jenbach.
   6; 15-Minuten-Takt mit 9.
 - **Die Akku-Hybrid-Züge** verkürzen die Fahrt Jenbach – Mayrhofen nach dieser Rechnung um rund
   2 Minuten, mit 80 km/h um rund 3 Minuten (Studie: rund 5 Minuten). Am Garniturenbedarf der
-  Taktzeiten ändert das allein nichts; beim 20-Minuten-Takt entfallen die Kreuzungsaufenthalte.
+  Taktzeiten ändert das allein nichts; beim 20-Minuten-Takt entfallen die Kreuzungsaufenthalte. Die
+  angenommene Beschleunigung liegt im Bereich vergleichbarer Schmalspur-Triebzüge, bei höherer
+  Geschwindigkeit eher vorsichtig; ein stärkerer Zug spart rund 0,3 Minuten mehr.
 - **Sechs neue Züge** reichen für den 30-Minuten-Takt mit 4–5 Garnituren und 1–2 Reservezügen und
   rechnerisch für einen 20-Minuten-Takt ohne Reserve. Ein 15-Minuten-Takt braucht 8–9 Garnituren
   und damit mehr Züge als ausgeschrieben, wie auch die Studie mit ihrer Empfehlung von 10 Zügen
   zeigt.
 - **Für den 15-Minuten-Takt** ist eine Kreuzungsstelle bei Kapfing – Uderns die wirksamste einzelne
-  Ergänzung der Rechnung (9 → 8 Garnituren).
+  Ergänzung der Rechnung (9 → 8 Garnituren); mit einem stärkeren Zug und 80 km/h ergibt die Rechnung
+  8 Garnituren auch ohne sie.
 
 Ob und mit welchem Aufwand V_zul angehoben oder Ausweichen gebaut werden können, ist örtlich und
 betrieblich zu prüfen; die Rechnung beziffert nur Fahrzeit und Garniturenbedarf.

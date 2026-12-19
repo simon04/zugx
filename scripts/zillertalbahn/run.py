@@ -20,6 +20,8 @@ VEHICLES = {
     "heute": {"a0": 0.65, "pm": 5.0, "b": 0.8, "v": 80, "len": 69},
     # battery-hybrid train: 1.0 m/s² up to 28 km/h, falling to 0.275 m/s² at 100 km/h, 1.0 m/s²
     "neu": {"a0": 1.0, "pm": 7.7, "b": 1.0, "v": 100, "len": 76},
+    # upper variant: 1.0 m/s² up to 40 km/h (as RhB Capricorn: 142 kN up to 41 km/h)
+    "neu-stark": {"a0": 1.0, "pm": 11.1, "b": 1.0, "v": 100, "len": 76},
     # the same on battery (0.9 m/s²)
     "neu-akku": {"a0": 0.9, "pm": 7.7, "b": 1.0, "v": 100, "len": 76},
 }
