@@ -1416,10 +1416,17 @@ export function passingPoints(
 ): ((trip: Trip) => Trip) & {
   /** the trip's shape passes sheet stations (else the function returns the trip unchanged) */
   passes(trip: Trip): boolean;
+  /** the sheet's stations' bounding box, padded: shapes not overlapping it pass none */
+  box: { s: number; n: number; w: number; e: number };
 } {
+  // per station: maxKm in degrees (a hair more), in shapeProjection's metric (km per degree at
+  // the station's latitude): a shape's bounding box farther away has no point within maxKm
+  const padLat = (maxKm / 110.57) * 1.01 + 1e-6;
   const coords = stations.flatMap((s) => {
     const st = feed.stations.get(s.id);
-    return st ? [{ id: s.id, lat: st.lat, lon: st.lon }] : [];
+    if (!st) return [];
+    const padLon = (maxKm / (111.32 * Math.cos((st.lat * Math.PI) / 180))) * 1.01 + 1e-6;
+    return [{ id: s.id, lat: st.lat, lon: st.lon, padLon }];
   });
   const pad = 0.02; // ≈ 2 km
   const box = coords.reduce(
@@ -1441,6 +1448,13 @@ export function passingPoints(
     const [s, n, w, e] = shapeBox(shape);
     if (s <= box.n && n >= box.s && w <= box.e && e >= box.w)
       for (const c of coords) {
+        if (
+          c.lat < s - padLat ||
+          c.lat > n + padLat ||
+          c.lon < w - c.padLon ||
+          c.lon > e + c.padLon
+        )
+          continue;
         const p = projectionOf(shape, c.id, c.lat, c.lon);
         if (p.km <= maxKm && Number.isFinite(p.alongM)) r.push({ id: c.id, alongM: p.alongM });
       }
@@ -1499,7 +1513,28 @@ export function passingPoints(
     const stops = [...trip.stops, ...extra].sort((x, y) => x.dist - y.dist);
     return { ...trip, stops };
   };
-  return Object.assign(add, { passes: (trip: Trip) => passedOf(trip).length > 0 });
+  return Object.assign(add, { passes: (trip: Trip) => passedOf(trip).length > 0, box });
+}
+
+/**
+ * per feed and shapes: the bounding box of each shape of tripIndex's byShape, in its order (s, n,
+ * w, e; NaN without geometry), so a sheet tests them all without a call each
+ */
+const shapeBoxLists = new WeakMap<Feed, WeakMap<Map<string, Shape>, Float64Array>>();
+function shapeBoxList(f: Feed, shapes: Map<string, Shape>): Float64Array {
+  let perFeed = shapeBoxLists.get(f);
+  if (!perFeed) shapeBoxLists.set(f, (perFeed = new WeakMap()));
+  let b = perFeed.get(shapes);
+  if (!b) {
+    const ids = [...tripIndex(f).byShape.keys()];
+    b = new Float64Array(ids.length * 4).fill(NaN);
+    ids.forEach((id, k) => {
+      const sh = shapes.get(id);
+      if (sh) b!.set(shapeBox(sh), k * 4);
+    });
+    perFeed.set(shapes, b);
+  }
+  return b;
 }
 
 /** per feed: the trips (indexes) stopping at each station, once per stop, and per shape */
@@ -1665,9 +1700,18 @@ export function buildCorridor(
   const candidates = new Set<number>();
   for (const id of idx.keys())
     for (const i of ix.byStation.get(id) ?? []) if (++stopsOn[i]! === 2) candidates.add(i);
-  if (withPassing)
-    for (const ts of ix.byShape.values())
+  if (withPassing) {
+    // shapes whose box misses the sheet's pass none of its stations (passes() is false for them)
+    const sb = shapeBoxList(src, shapes!);
+    const { box } = withPassing;
+    let k = 0;
+    for (const ts of ix.byShape.values()) {
+      const o = 4 * k++;
+      if (!(sb[o]! <= box.n && sb[o + 1]! >= box.s && sb[o + 2]! <= box.e && sb[o + 3]! >= box.w))
+        continue;
       if (withPassing.passes(src.trips[ts[0]!]!)) for (const i of ts) candidates.add(i);
+    }
+  }
   for (const i of [...candidates].sort((a, b) => a - b)) {
     const trip = src.trips[i]!;
     const tripDays = year ? year.days.get(trip.service) : new Set([0]);
