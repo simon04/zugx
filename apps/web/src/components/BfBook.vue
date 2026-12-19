@@ -11,7 +11,7 @@ import { trainSlug } from "../lib/url.ts";
 import { tableRuns, type TableRun, type TableStation } from "../lib/bf-table.ts";
 import { trainKey, type LiveRun } from "../lib/bf-live.ts";
 import { lineFor } from "../lib/lines.ts";
-import { posterStations } from "../lib/departure-files.ts";
+import { posterStations } from "../lib/poster-stations.ts";
 
 const props = defineProps<{
   stations: TableStation[];

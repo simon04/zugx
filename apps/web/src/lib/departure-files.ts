@@ -9,6 +9,3 @@ const files = usableFiles(
 
 /** the departure plan files (path → loader), of the countries whose data may be shown */
 export const departureFiles = <T>() => files as Record<string, () => Promise<{ default: T }>>;
-
-/** HAFAS ids of the stations with a departure plan */
-export const posterStations = new Set(Object.keys(files).map((p) => /([^/]+)\.toml$/.exec(p)?.[1]));

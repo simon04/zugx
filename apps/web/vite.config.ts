@@ -2,7 +2,7 @@ import vue from "@vitejs/plugin-vue";
 import UnoCSS from "unocss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite-plus";
 import { toml } from "@zugx/toml/vite";
 import { precompress } from "./precompress.ts";
@@ -50,9 +50,38 @@ function wasmLicenses(): Plugin {
   };
 }
 
+/**
+ * `virtual:departure-ids`: the ids of the stations with a departure plan
+ * (packages/trains/data[/<country>]/departures/<id>.toml) per data directory, for links to them
+ * without the glob's map of ~15,000 file loaders
+ */
+function departureIds(): Plugin {
+  const id = "virtual:departure-ids";
+  const data = new URL("../../packages/trains/data/", import.meta.url).pathname;
+  return {
+    name: "zugx:departure-ids",
+    resolveId: (s) => (s === id ? `\0${id}` : undefined),
+    load(s) {
+      if (s !== `\0${id}`) return;
+      const ids: Record<string, string[]> = {};
+      for (const sub of ["", ...readdirSync(data).filter((d) => /^[a-z]{2}$/.test(d))]) {
+        const dir = `${data}${sub ? `${sub}/` : ""}departures`;
+        if (!existsSync(dir)) continue;
+        this.addWatchFile(dir);
+        ids[`/data/${sub ? `${sub}/` : ""}`] = readdirSync(dir)
+          .filter((f) => f.endsWith(".toml"))
+          .map((f) => f.slice(0, -5))
+          .sort();
+      }
+      return `export default JSON.parse(${JSON.stringify(JSON.stringify(ids))});\n`;
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     wasmLicenses(),
+    departureIds(),
     // prebuilt data (packages/*/data/*.toml) imported like JSON
     toml(),
     vue(),

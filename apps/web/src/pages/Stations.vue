@@ -12,7 +12,7 @@ import { loadStations, type Station } from "../lib/stations.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { liveMode } from "../lib/live.ts";
 import { country, countryOfStation, loadPerCountry } from "../lib/country.ts";
-import { posterStations } from "../lib/departure-files.ts";
+import { posterStations } from "../lib/poster-stations.ts";
 
 const { t } = useI18n();
 /**

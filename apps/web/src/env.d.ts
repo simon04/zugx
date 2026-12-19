@@ -18,3 +18,10 @@ declare module "*.toml" {
   const data: Record<string, unknown>;
   export default data;
 }
+
+// station ids with a departure plan per data directory ("/data/", "/data/si/", …), listed at build
+// time (vite.config.ts)
+declare module "virtual:departure-ids" {
+  const ids: Record<string, string[]>;
+  export default ids;
+}
