@@ -437,6 +437,33 @@ Strecke; Fahrzeit und Mindestwendezeiten allein ergeben mindestens 6 Kurse. Vari
 (jede zweite Fahrt bis Fulpmes) braucht ebenso viele Kurse und bietet Fulpmes 1,5 statt 1 Fahrt je
 Stunde; E hat dafür den Vorteil gleicher Abfahrtsminuten in jeder Stunde bis Fulpmes.
 
+## Variante F: je eine Fahrt bis Mutters, Kreith und Fulpmes
+
+Drei Fahrten je Stunde im 20-Minuten-Abstand: eine wendet in Mutters, eine in Kreith, eine fährt bis
+Fulpmes (Rechnung wie Variante D, 60 Minuten Periode; Mindestwendezeit in Mutters 3 Minuten,
+Annahme). Mutters erhält einen 20-Minuten-Takt, Kreith zwei Fahrten je Stunde im Abstand von 20 und
+40 Minuten statt 30 und 30, Fulpmes eine.
+
+| Annahme                         | Kurse | Fahrzeit + Mindestwendezeiten je Stunde | Puffer je Stunde |
+| ------------------------------- | ----- | --------------------------------------- | ---------------- |
+| Geschwindigkeiten heute         | 6     | 303 min                                 | 47–51 min        |
+| Bahnhöfe 30/20 km/h             | 6     | 292 min                                 | 60–64 min        |
+| Bahnhöfe 40/30 km/h             | 6     | 286 min                                 | –                |
+| freie Strecke 40 km/h (10,4 km) | 6     | 279 min                                 | –                |
+
+- **Kursbedarf:** 6 Kurse, einer mehr als heute, unabhängig von den Maßnahmen und von der
+  Reihenfolge (Mutters vor oder nach Kreith). Mit den Geschwindigkeiten von heute ergeben schon
+  Fahrzeit und Mindestwendezeiten mehr als 300 Minuten je Stunde. Mit den Maßnahmen wären es weniger,
+  aber die in Mutters und Kreith wendenden Fahrten kommen fast gleichzeitig zurück; damit die
+  Talfahrten im 20-Minuten-Abstand fahren, muss eine davon lange wenden. Auch wenn die Talfahrten bis
+  zu 10 Minuten vom gleichmäßigen Abstand abweichen dürfen, bleibt es bei 6 Kursen.
+- **Puffer:** Der sechste Kurs ist nicht ausgelastet; rund 50 Minuten je Stunde bleiben als
+  Wendezeit über.
+- **Kürzer:** Mit 6 Kursen gehen auch 19 Minuten (57 Minuten Periode), mit 18 Minuten 7 Kurse.
+- **Zum Vergleich, heutiger Fahrplan mit Verstärkern bis Mutters:** eine zusätzliche Fahrt je Stunde
+  bis Mutters (ab Stubaitalbahnhof :15) braucht 7 Kurse, mit 30/20 km/h in den Bahnhöfen 6; zwei
+  (Mutters im 15-Minuten-Takt) 8 bzw. 7 Kurse.
+
 ## Kursbedarf je Taktzeit und Maßnahme
 
 Gleicher Takt bis Fulpmes (Varianten A–C und 60-Minuten-Takt zum Vergleich). Kursbedarf bei
@@ -500,6 +527,10 @@ Fulpmes. Taktzeiten, die nicht in 60 Minuten aufgehen, kosten dafür die gleichb
 Abfahrtsminuten und Übergänge am Hbf.
 
 **Variante E** (20/60 Minuten) braucht ebenso viele Kurse wie D und bietet Fulpmes weniger.
+
+**Variante F** (je eine Fahrt bis Mutters, Kreith und Fulpmes) gibt Mutters einen 20-Minuten-Takt
+für einen Kurs mehr als heute, mit viel Puffer; Kreith verliert dafür den gleichmäßigen
+30-Minuten-Abstand.
 
 **Varianten B und C** (20- und 15-Minuten-Takt bis Fulpmes) bleiben auch mit V_zul-Erhöhung
 aufwendig (7 bzw. 10 Kurse). Eine Ausweiche Brandeck senkt den Kursbedarf nicht.
