@@ -69,8 +69,10 @@ export function trafficDensity(
   stepKm = 0.5,
 ): Density {
   // km sections from consecutive whole-km posts of each line's first track, in a 0.02° grid
-  const grid = new Map<string, Section[]>();
-  const cell = (la: number, lo: number) => `${Math.floor(la / 0.02)},${Math.floor(lo / 0.02)}`;
+  const grid = new Map<number, Section[]>();
+  // a cell's number (row and column of 0.02°: |row| ≤ 4500, |column| ≤ 9000)
+  const key = (i: number, j: number) => (i + 5000) * 20000 + (j + 10000);
+  const cell = (la: number, lo: number) => key(Math.floor(la / 0.02), Math.floor(lo / 0.02));
   for (const l of lines) {
     const posts = l.tracks[0]?.geo?.posts ?? [];
     for (let i = 1; i < posts.length; i++) {
@@ -94,7 +96,7 @@ export function trafficDensity(
     let dmin = maxKm;
     for (let i = ci - 1; i <= ci + 1; i++)
       for (let j = cj - 1; j <= cj + 1; j++)
-        for (const s of grid.get(`${i},${j}`) ?? []) {
+        for (const s of grid.get(key(i, j)) ?? []) {
           const d = segDist(p, s.a, s.b, kx);
           if (d < dmin) {
             dmin = d;
