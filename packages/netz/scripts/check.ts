@@ -64,6 +64,23 @@ function tripsOn(day: string) {
   tripCache.set(day, t);
   return t;
 }
+/** per day: the trips (indexes into tripsOn) stopping at each station, once per station */
+const stationIndexes = new Map<string, Map<string, number[]>>();
+function tripsAt(day: string) {
+  let m = stationIndexes.get(day);
+  if (!m) {
+    m = new Map();
+    tripsOn(day).forEach((t, i) => {
+      for (const st of t.stops) {
+        let l = m!.get(st);
+        if (!l) m!.set(st, (l = []));
+        if (l.at(-1) !== i) l.push(i);
+      }
+    });
+    stationIndexes.set(day, m);
+  }
+  return m;
+}
 const stopNames = new Map(
   rows<{ id: string; name: string }>(db, "select stop_id id, stop_name name from stops").map(
     (r) => [r.id, r.name],
@@ -111,7 +128,17 @@ for (const def of defs.values()) {
   };
   const cut = new Map<string, number>();
   const dropped = new Map<string, number>();
-  for (const trip of tripsOn(c.day)) {
+  // only trips with two stops on the sheet have stretches on it: from the station index, in order
+  const at = tripsAt(c.day);
+  const stopsOn = new Map<number, number>();
+  for (const id of idx.keys())
+    for (const i of at.get(id) ?? []) stopsOn.set(i, (stopsOn.get(i) ?? 0) + 1);
+  const all = tripsOn(c.day);
+  const mine = [...stopsOn]
+    .filter(([, n]) => n >= 2)
+    .map(([i]) => i)
+    .sort((a, b) => a - b);
+  for (const trip of mine.map((i) => all[i]!)) {
     const on = trip.stops.flatMap((st, i) => (idx.has(st) ? [[i, idx.get(st)!] as const] : []));
     if (on.length < 2) continue;
     // stretches where the trip's sheet stops go one way (a loop or a turn splits them)
@@ -136,7 +163,7 @@ for (const def of defs.values()) {
     }
   }
   // the diagram's stations served that day, not on the sheet; sheet stations not in the diagram
-  const servedToday = new Set(tripsOn(c.day).flatMap((t) => t.stops));
+  const servedToday = at;
   const line = new Set(def.lineStations ?? []);
   const missingFromSheet = [...line]
     .filter((id) => !idx.has(id) && servedToday.has(id))
@@ -146,11 +173,12 @@ for (const def of defs.values()) {
     : [];
   // neighbouring stations no run connects on any day (the reference day may have works)
   const empty: string[] = [];
+  const spans = c.trains.map((t) => {
+    const ix = t.pts.map((p) => p[0]);
+    return [Math.min(...ix), Math.max(...ix)] as const;
+  });
   for (let i = 0; i + 1 < c.stations.length; i++) {
-    const any = c.trains.some((t) => {
-      const ix = t.pts.map((p) => p[0]);
-      return Math.min(...ix) <= i && Math.max(...ix) >= i + 1;
-    });
+    const any = spans.some(([lo, hi]) => lo <= i && hi >= i + 1);
     if (!any) empty.push(`${nm(i)} – ${nm(i + 1)}`);
   }
   const dupOf = (key: (s: Corridor["stations"][number]) => string | undefined) => {
