@@ -18,7 +18,13 @@ const TITLES: Record<string, MessageKey> = {
 
 export const router = createRouter({
   history: createWebHistory(),
-  scrollBehavior: (_to, _from, saved) => saved ?? { top: 0 },
+  // an in-page link (#kb-502 in the Kursbuch's contents, the skip link): to its element; other
+  // hashes are page state (/j/…#3) and scroll to the top as any navigation
+  scrollBehavior: (to, _from, saved) =>
+    saved ??
+    (to.hash && document.getElementById(decodeURIComponent(to.hash.slice(1)))
+      ? { el: to.hash }
+      : { top: 0 }),
   routes: [
     { path: "/", component: () => import("./pages/Home.vue") },
     { path: "/s", component: () => import("./pages/StationSearch.vue") },

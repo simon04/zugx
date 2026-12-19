@@ -57,15 +57,18 @@ const picked = computed(
       (typeof route.query.bilder === "string" ? route.query.bilder.split(",") : []).filter(Boolean),
     ),
 );
-const sheets = computed(() =>
-  allSheets.value.filter((c) =>
+const sheets = computed<typeof allSheets.value>((prev) => {
+  const list = allSheets.value.filter((c) =>
     picked.value.size
       ? picked.value.has(c.nr)
       : // the range (?von/?bis) counts the numeric part (M101 → 101)
         +c.nr.replace(/^[A-Z]|[A-Z]$|-\d$/g, "") >= from.value &&
         +c.nr.replace(/^[A-Z]|[A-Z]$|-\d$/g, "") <= to.value,
-  ),
-);
+  );
+  // the same sheets (any route change, e.g. a contents link's #hash): the same list, so the book
+  // is neither loaded nor rendered again
+  return prev?.length === list.length && prev.every((c, i) => c === list[i]) ? prev : list;
+});
 /** the selection by hundreds (1xx, 2xx …), as the book's sections */
 const groups = computed(() => {
   const m = new Map<string, typeof allSheets.value>();
