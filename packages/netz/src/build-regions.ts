@@ -59,9 +59,10 @@ export function coveredDays(
 function boxSource(db: Db, box: [number, number, number, number]): RecordSource {
   db.exec("drop table if exists temp.keep; create temp table keep (trip_id text primary key)");
   db.prepare(
-    `insert or ignore into temp.keep select distinct s.trip_id from stop_times s
-     join stops p on p.stop_id = s.stop_id
-     where p.stop_lat between ? and ? and p.stop_lon between ? and ?`,
+    // stops first, then their stop times by the (stop_id, trip_id, …) index: a join scanned all
+    // stop times
+    `insert or ignore into temp.keep select distinct trip_id from stop_times where stop_id in
+     (select stop_id from stops where stop_lat between ? and ? and stop_lon between ? and ?)`,
   ).run(...box);
   const all = recordSource(db);
   return {
