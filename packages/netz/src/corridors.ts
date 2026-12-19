@@ -1222,7 +1222,14 @@ export function corridorStations(
       return !sortedG.some((v) => v > lo + 1e-9 && v < hi - 1e-9);
     };
     const found = new Map<string, { k: number; f: number[] }>();
-    for (const trip of feed.trips) {
+    // only trips with two stops at known stations place any: from the station index, in feed order
+    const ix = tripIndex(feed);
+    const knownStops = new Uint32Array(feed.trips.length);
+    const withTwo: number[] = [];
+    for (const id of g.keys())
+      for (const i of ix.byStation.get(id) ?? []) if (++knownStops[i]! === 2) withTwo.push(i);
+    for (const t of withTwo.sort((a, b) => a - b)) {
+      const trip = feed.trips[t]!;
       const known: number[] = [];
       trip.stops.forEach((st, i) => g.has(st.st) && known.push(i));
       for (let n = 0; n + 1 < known.length; n++) {
