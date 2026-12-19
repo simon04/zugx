@@ -20,7 +20,11 @@ pub fn per_node(net: &Net, m: &[Vec<f64>], size: &[f64]) -> Vec<f64> {
             let (mut d, mut t) = (0.0, 0.0);
             for v in 0..n {
                 let k = dist(net, u, v);
-                if u == v || k < 30.0 || m[u][v] >= 720.0 || m[v][u] >= 720.0 {
+                if u == v
+                    || k < 30.0
+                    || m[u][v] >= crate::travel::WINDOW as f64
+                    || m[v][u] >= crate::travel::WINDOW as f64
+                {
                     continue;
                 }
                 d += size[v] * 2.0 * k;

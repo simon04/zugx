@@ -28,7 +28,7 @@ pub struct Travel {
     pub size: Vec<f64>,
 }
 
-const WINDOW: i32 = 720;
+pub const WINDOW: i32 = 960;
 
 /// default Umsteigewiderstand for every `Travel` (set once from `--penalty`)
 pub static PENALTY: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);

@@ -578,7 +578,8 @@ fn travel_cmd(args: &[String]) {
         for v in u + 1..net.nodes.len() {
             let a = (m_today[u][v] + m_today[v][u]) / 2.0;
             let b = (m_best[u][v] + m_best[v][u]) / 2.0;
-            if a < 700.0 && b < 700.0 {
+            let lim = (travel::WINDOW - 30) as f64;
+            if a < lim && b < lim {
                 pairs.push((b - a, a, u, v));
             }
         }
@@ -608,12 +609,12 @@ fn travel_cmd(args: &[String]) {
     for (x, d) in shifts.iter().filter(|x| x.0 != 0) {
         let dir = &net.dirs[*d];
         md.push_str(&format!(
-            "| {} {} | → {} | :{:02} | :{:02} | {:+}′ |\n",
+            "| {} {} | → {} | {} | {} | {:+}′ |\n",
             dir.category,
             net.lines[dir.line].name,
             net.nodes[dir.last()].name,
-            today[*d],
-            best[*d],
+            minute(today[*d], dir.period),
+            minute(best[*d], dir.period),
             x
         ));
     }
@@ -1005,7 +1006,7 @@ fn speed_cmd(args: &[String]) {
         for v in u + 1..net.nodes.len() {
             let k = speed::dist(&net, u, v);
             let t = (m[u][v] + m[v][u]) / 2.0;
-            if big(u) && big(v) && k >= 40.0 && t < 720.0 {
+            if big(u) && big(v) && k >= 40.0 && t < travel::WINDOW as f64 {
                 rel.push((k / t * 60.0, k, t, u, v));
             }
         }
@@ -1034,4 +1035,13 @@ fn speed_cmd(args: &[String]) {
     }
     std::fs::write(out.join("tempo.md"), &md).unwrap();
     println!("{md}");
+}
+
+/// departure minute within the Takt; for a 120′ Takt with the hour parity (`:51` or `1:51`)
+fn minute(m: i32, period: i32) -> String {
+    if period > 60 {
+        format!("{}:{:02} (2h)", m / 60, m % 60)
+    } else {
+        format!(":{m:02}")
+    }
 }
