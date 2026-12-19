@@ -149,21 +149,36 @@ export function gtfsFromDb(
     dep: number | null;
     pu: number | null;
     dr: number | null;
+    seq: number;
   };
+  // trips in the order of their first row in stop_times.txt (as the streaming reader), each one's
+  // stops by stop_sequence: the table as stored, grouped and sorted here (in SQL, a window function
+  // over the primary key index and a sort of the whole table took seconds)
+  const byTrip = new Map<string, ST[]>();
   for (const r of rows<ST>(
     db,
-    // trips in the order of their first row in stop_times.txt (as the streaming reader)
     `select trip_id trip, stop_id stop, arrival_timestamp arr, departure_timestamp dep,
-            pickup_type pu, drop_off_type dr
-       from stop_times order by min(rowid) over (partition by trip_id), stop_sequence`,
+            pickup_type pu, drop_off_type dr, stop_sequence seq
+       from stop_times order by rowid`,
   )) {
     if (!g.trips.has(r.trip)) continue;
-    let list = g.stopTimes.get(r.trip);
-    if (!list) g.stopTimes.set(r.trip, (list = []));
-    const arr = r.arr ?? r.dep ?? NaN;
-    const dep = r.dep ?? r.arr ?? NaN;
-    list.push({ stopId: r.stop, arr, dep, pickup: r.pu ?? 0, dropoff: r.dr ?? 0 });
+    let list = byTrip.get(r.trip);
+    if (!list) byTrip.set(r.trip, (list = []));
+    list.push(r);
   }
+  for (const [trip, list] of byTrip)
+    g.stopTimes.set(
+      trip,
+      list
+        .sort((a, b) => a.seq - b.seq)
+        .map((r) => ({
+          stopId: r.stop,
+          arr: r.arr ?? r.dep ?? NaN,
+          dep: r.dep ?? r.arr ?? NaN,
+          pickup: r.pu ?? 0,
+          dropoff: r.dr ?? 0,
+        })),
+    );
   return g;
 }
 
