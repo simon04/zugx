@@ -27,7 +27,7 @@ packages/toml       prebuilt data as TOML: writer/reader (null ⇔ "") + Vite pl
 packages/netz       Netzgrafik / Bildfahrplan build (ÖBB GTFS, VzG speed limits) + committed data
 packages/vzg        VzG-Grafik build (OpenStreetMap PBF) + committed data (ODbL)
 e2e                 Playwright smoke tests (API mocked from fixtures)
-crates/zugx         native data build tools (Rust): vzg:extract (OSM PBF → .cache/osm-rail.json), vzg:build, vzg:platforms
+crates/zugx         native data build tools (Rust): vzg:extract (OSM PBF → .cache/osm-rail.json), vzg:build, vzg:platforms, stations:abbr
 crates/route        journey router for the timetable search (Rust → WebAssembly, port of minotor; committed as apps/web/src/lib/route.wasm)
 crates/route-build  route:build's GTFS parser (Rust → WebAssembly, port of minotor's; committed as packages/route/wasm/route-build.wasm)
 deploy              Containerfile, Caddyfile, Quadlet unit, host Caddy snippet

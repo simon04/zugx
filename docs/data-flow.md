@@ -219,7 +219,7 @@ flowchart LR
   dbb(["db:build<br/>packages/db/src/build.ts (node-gtfs)"])
   sqlite[(".cache/zugx.sqlite<br/>GTFS tables, standard schema<br/>(intermediate, not committed)")]
   sb(["stations:build<br/>packages/stations/src/build.ts"])
-  sab(["stations:abbr<br/>packages/stations/src/abbr.ts"])
+  sab(["stations:abbr<br/>crates/zugx (Rust)"])
   tb(["trains:build<br/>packages/trains/src/build.ts"])
   dep(["departures:build<br/>packages/trains/src/departures.ts"])
   lb(["lines:build<br/>packages/trains/src/lines.ts"])
