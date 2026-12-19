@@ -1,0 +1,189 @@
+# Zillertalbahn: Takt, Fahrzeit und neue Akku-Hybrid-Züge
+
+Untersucht wird, welcher Takt auf der Zillertalbahn (ZB, Jenbach – Mayrhofen, 31,7 km, Spurweite
+760 mm) mit der heutigen Infrastruktur und den heutigen Zügen möglich ist und was die
+ausgeschriebenen Akku-Hybrid-Züge daran ändern. Aussagen über Planungen, Fahrzeuge und Infrastruktur
+stammen aus den genannten Quellen; alles andere ist Rechnung unter den genannten Annahmen.
+
+## Grundlagen
+
+- **Fahrplan 2027:** Verbund-GTFS der Mobilitätsverbünde Österreich (feed_version 2026-12-12), wie
+  in zugx verarbeitet; ausgewertet für Dienstag 2027-03-09.
+- **Streckendaten** aus der VzG-Grafik von zugx (OpenStreetMap): zulässige Geschwindigkeit je
+  Fahrtrichtung, Bogenhalbmesser, Geländehöhen im Abstand von 100 m. Die Kilometrierung ist aus der
+  OSM-Geometrie ab Jenbach berechnet und weicht von der im Wikipedia-Streckenband um bis zu 0,1 km
+  ab.
+- **TU Wien, „Bewertung Dekarbonisierung Zillertalbahn“** (Mai 2024, im Auftrag des Landes Tirol):
+  [Studie](https://www.tirol.gv.at/fileadmin/buergerservice/Beauftragte_Gutachten_Studien_Umfragen/TUW_Zillertalbahn-Dekarbonisierung_.pdf),
+  [Zusammenfassung](https://www.tirol.gv.at/fileadmin/presse/downloads/Zillertalbahn_TUWien/Zusammenfassung_Bewertung_Dekarbonisierung_Zillertalbahn_TU_Wien.pdf).
+  Quelle der Beschleunigungswerte beider Fahrzeuge (siehe Fahrzeitrechnung).
+- **Wikipedia-Artikel „Zillertalbahn“** (de): Streckenband, zweigleisige Abschnitte, Fahrzeuge.
+- **Ausschreibung und Beschlüsse:** EU-Amtsblatt (TED), Land Tirol, Zillertaler Verkehrsbetriebe
+  (ZVB), Bundesministerium für Innovation, Mobilität und Infrastruktur (BMIMI); einzeln unter
+  [Neue Züge](#neue-züge-ausschreibung) verlinkt.
+
+## Ist-Zustand
+
+### Infrastruktur
+
+- **Eingleisig mit drei zweigleisigen Abschnitten** (Wikipedia):
+  - Zell am Ziller – Ramsau-Hippach (km 24,4–27,6), laut Wikipedia seit 2008 in Betrieb;
+  - Kaltenbach-Stumm – Aschau (km 16,5–20,3, rund 3,8 km), 2008 bis April 2010 gebaut, mit der
+    Haltestelle Angererbach-Ahrnbach; „Planmäßig finden die Kreuzungen während der Fahrt auf dem
+    zweigleisigen Abschnitt bis Aschau statt“;
+  - Schlitters – Gagering (km 6,4–8,2), 2025 gebaut.
+- **Bahnhöfe** laut Streckenband: Rotholz, Strass, Schlitters-Bruck, Gagering, Fügen-Hart, Uderns,
+  Kaltenbach-Stumm, Aschau, Zell am Ziller und Ramsau-Hippach; die übrigen Stationen sind
+  Haltestellen. In Rotholz wird seit Dezember 2021 nicht mehr gekreuzt (Wikipedia).
+- **Zulässige Geschwindigkeit** (OSM): auf der freien Strecke überwiegend 60–70 km/h, in den
+  meisten Bahnhöfen 25–40 km/h (Jenbach, Zell am Ziller und Mayrhofen 25 km/h).
+
+### Fahrplan
+
+Von 08:09 bis 19:09 (ab Jenbach) bzw. 08:17 bis 18:17 (ab Mayrhofen) gilt ein
+**30-Minuten-Takt** mit gleicher Fahrplanlage in jeder halben Stunde:
+
+| Fahrt               | ab            | an            | Fahrzeit |
+| ------------------- | ------------- | ------------- | -------- |
+| Jenbach → Mayrhofen | Jenbach :09   | Mayrhofen :59 | 50 min   |
+| Mayrhofen → Jenbach | Mayrhofen :17 | Jenbach :08   | 51 min   |
+
+- **Kreuzungen:** in Jenbach (an :08, ab :09), in Fügen-Hart (:23/:53), auf dem zweigleisigen
+  Abschnitt Kaltenbach-Stumm – Aschau bei Angererbach-Ahrnbach (beide Richtungen :07/:37, ohne Halt
+  zum Kreuzen) und in Ramsau-Hippach am Ende des zweigleisigen Abschnitts von Zell (:22/:52). Der
+  2025 gebaute Abschnitt Schlitters – Gagering ist im Fahrplan 2027 keine Kreuzungsstelle.
+- **Wendezeiten:** In Jenbach fährt nicht der eben angekommene Zug wieder ab (an :08, ab :09),
+  sondern der eine halbe Stunde vorher angekommene („überschlagende Wende“ laut Wikipedia):
+  Wendezeit 31 Minuten. In Mayrhofen 18 Minuten (an :59, ab :17).
+- **Garniturenbedarf:** 50 + 51 Minuten Fahrzeit und 31 + 18 Minuten Wendezeit ergeben 150
+  Minuten Umlaufzeit, also **5 Garnituren** im 30-Minuten-Takt. Wikipedia nennt ebenfalls fünf.
+
+### Fahrzeuge
+
+- **Wendezüge** aus Diesellokomotive Gmeinder D75 BB-SE und Wagen; die Studie rechnet mit Lok und
+  drei Wagen: 68,5 m, 151,4 t, 174 Sitzplätze, 746 kW Motorleistung, „am Rad 500 kW (Annahme)“,
+  80 km/h.
+- **Dieseltriebwagen** VT 1 und VT 3–8 (Wikipedia), 70 km/h. Laut Wikipedia haben VT 3 und VT 4 mit
+  Beiwagen „nicht das notwendige Beschleunigungsvermögen“ für höhere Streckengeschwindigkeiten.
+
+## Neue Züge: Ausschreibung
+
+- **Wasserstoff (eingestellt):** 2018 gewann Stadler die Ausschreibung über fünf
+  Brennstoffzellen-Triebzüge (TED 104106-2018), bestellt wurde laut Wikipedia nicht. Am 2. April 2024 entschied
+  sich das Land nach der TU-Wien-Studie gegen Wasserstoff
+  ([Land Tirol](https://www.tirol.gv.at/presse/meldungen/meldung/zillertalbahn-dekarbonisierung-mittels-akku-technologie/)):
+  „so viel Ladeinfrastruktur wie notwendig, so wenig Oberleitung wie möglich“.
+- **Akku-Hybrid:** Im April 2025 beschloss der Aufsichtsrat der ZVB die „Akku-Hybrid-Variante“ mit
+  Oberleitung „im Bereich Jenbach–Kaltenbach/Uderns sowie im hinteren Tal bei Mayrhofen“
+  ([ZVB](https://www.zillertalbahn.at/page.cfm?vpath=aktuell%2Faktuelles&genericpageid=3201)). Die
+  Oberleitungsabschnitte werden laut [ORF](https://tirol.orf.at/stories/3363808/) (22.07.2026) neu
+  geplant; Umstellung bis Ende 2030.
+- **Fahrzeuge laut Land Tirol** (20.11.2025,
+  [Pressemeldung](https://www.tirol.gv.at/presse/meldungen/meldung/dekarbonisierung-zillertalbahn/)):
+  „sechs Stück vierteilige Akku-Hybrid-Schmalspurschienenfahrzeuge“, rund 80 m lang, mindestens
+  180 Sitzplätze und 24 Fahrradstellplätze.
+- **Markterkundung:** TED 418590-2025 (30.06.2025), gemeinsam für Murtalbahn, Pinzgauer Lokalbahn
+  und Zillertalbahn. Laut
+  [LOK Report](https://www.lok-report.de/news/europa/item/59559-oesterreich-markterkundung-schmalspurschienenfahrzeuge-fuer-die-murtalbahn-pinzgauer-lokalbahn-und-zillertalbahn.html)
+  für die Zillertalbahn 6 vierteilige Akku-Hybrid-Triebzüge,
+  Vergabe im ersten Quartal 2027, Betrieb im Zillertal ab Dezember 2030.
+- **Ausschreibung:** TED **647851-2026** (21.09.2026,
+  [Bekanntmachung](https://ted.europa.eu/de/notice/647851-2026/html)), „Schmalspurschienenfahrzeuge
+  für die Murtalbahn, Pinzgauer Lokalbahn und Zillertalbahn“: Rahmenvereinbarung mit einem
+  Auftragnehmer über Entwicklung, Herstellung, Lieferung, Zulassung und Instandhaltung von EMU und
+  BEMU, Verhandlungsverfahren mit vorherigem Teilnahmewettbewerb, Höchstwert 569 Mio. €, Laufzeit
+  96 Monate, Teilnahmeanträge bis 27.10.2026. Stückzahlen und technische Anforderungen stehen in den
+  nicht öffentlichen Ausschreibungsunterlagen; die Bekanntmachung nennt weder Höchstgeschwindigkeit
+  noch Beschleunigung. **Ein Zuschlag ist noch nicht bekanntgemacht.**
+- **Finanzierung:** Der Bund erhöht das Investitionsprogramm für Privatbahnen ab 2027 um 25 Mio. €
+  jährlich, unter anderem für Oberleitung, Ladeinfrastruktur und Unterwerke der Zillertalbahn
+  ([BMIMI, 17.07.2026](https://www.bmimi.gv.at/en/service/press/releases/2026/0717-zillertalbahn.html)).
+
+## Fahrzeitrechnung
+
+Mindestfahrzeit aus zulässiger Geschwindigkeit und Längsneigung (`scripts/zillertalbahn/run.py`):
+
+- **Beschleunigung** nach den Annahmen der TU-Wien-Studie (S. 46 ff.), als Nettowerte:
+  - heutiger Wendezug: „0,65 m/s² bis 30 km/h, danach abfallend auf 0,225 m/s² bis 80 km/h“,
+    Bremsverzögerung 0,8 m/s²;
+  - Akku-Hybrid-Zug unter Oberleitung: „1,0 m/s² bis 28 km/h, danach abfallend auf 0,275 m/s² bis
+    100 km/h“, im Akkubetrieb 0,9 m/s², Bremsverzögerung 1,0 m/s².
+- **Zuglänge:** Eine Geschwindigkeitserhöhung gilt erst, wenn der ganze Zug den langsameren
+  Abschnitt verlassen hat (Wendezug 69 m, neuer Zug 76 m).
+- **Halte:** 30 Sekunden an allen 16 Zwischenhalten; 5 % Fahrzeitzuschlag auf die Mindestfahrzeit.
+
+| Fahrzeug, Geschwindigkeit      | Mindestfahrzeit | mit 5 % Zuschlag |
+| ------------------------------ | --------------- | ---------------- |
+| Wendezug heute, V_zul heute    | 47,9 min        | 50,4 min         |
+| Akku-Hybrid-Zug, V_zul heute   | 46,0 min        | 48,4 min         |
+| Akku-Hybrid-Zug im Akkubetrieb | 46,2 min        | 48,6 min         |
+| Akku-Hybrid-Zug, 70 → 80 km/h  | 45,0 min        | 47,4 min         |
+
+- **Abgleich:** Mit Zuschlag entspricht die Rechnung für den heutigen Wendezug dem Fahrplan (50 bzw.
+  51 Minuten); zwischen den Kreuzungsstellen weicht sie um bis zu rund eine Minute ab (`cmp.py`).
+- **Neue Züge:** Die höhere Beschleunigung verkürzt die Fahrt um rund 2 Minuten, mit 80 statt
+  70 km/h auf allen heutigen 70-km/h-Abschnitten um rund 3 Minuten. Grund ist der kurze Halteabstand
+  (im Mittel 1,9 km) mit den Bahnhofsbereichen von 25–40 km/h; der Akkubetrieb kostet 0,2 Minuten.
+- **Vergleich mit der Studie:** Die Studie simuliert 50:17/51:06 Minuten für den Wendezug und
+  45:17/45:34 Minuten für den Akku-Hybrid-Zug und schreibt: „Der Fahrzeit-Unterschied zwischen
+  a = 0,65 m/s² und a = 1,0 m/s² beträgt rund 5 Minuten.“ Die Rechnung hier ergibt rund 3 Minuten.
+  Die Studie rechnet mit 80 km/h und nennt die Neutrassierung Aschau – Zell als geplantes Projekt;
+  welche Streckengeschwindigkeiten und Haltezeiten sie im Einzelnen annimmt, ist hier nicht
+  nachgerechnet.
+
+## Takt und Garniturenbedarf
+
+Kreuzungsbedingung im symmetrischen Taktfahrplan (`scripts/zillertalbahn/plan.py`): Zwischen zwei
+Kreuzungen eines Zuges liegt eine Taktzeit an Berg- plus Talfahrzeit. Gekreuzt wird in einem Bahnhof
+mit Ausweiche (1 Minute Zuschlag) oder ohne Halt irgendwo auf einem zweigleisigen Abschnitt.
+Mindestwendezeit 5 Minuten an jedem Endbahnhof (Annahme).
+
+Annahme Ausweichen: alle Bahnhöfe des Streckenbands außer Rotholz. Ob jeder dieser Bahnhöfe eine für
+Kreuzungen nutzbare Ausweiche hat, ist nicht aus einer Quelle belegt; die Fahrplanaufenthalte von
+1–2 Minuten in Strass, Fügen-Hart, Uderns, Kaltenbach-Stumm, Aschau, Zell am Ziller und
+Ramsau-Hippach deuten darauf hin.
+
+| Taktzeit | Wendezug heute | Akku-Hybrid-Zug | Akku-Hybrid-Zug, 80 km/h | Akku-Hybrid-Zug, 80 km/h, Kreuzungsstelle bei Kapfing |
+| -------- | -------------- | --------------- | ------------------------ | ----------------------------------------------------- |
+| 30 min   | 4 (5)          | 4 (5)           | 4 (5)                    | 4 (5)                                                 |
+| 20 min   | 6              | 6               | 6                        | 6                                                     |
+| 15 min   | 9              | 9               | 9                        | 8                                                     |
+
+Garnituren je Taktzeit; in Klammern mit der heutigen Wende in Jenbach.
+
+- **30-Minuten-Takt:** Fahrzeit und Mindestwendezeiten ergeben 111 Minuten Umlaufzeit, also
+  4 Garnituren. Heute sind es 5, weil in Jenbach 31 Minuten gewendet wird. Bleibt die Fahrplanlage
+  in Jenbach (an :08, ab :09), sind 4 Garnituren erst mit einer Fahrzeit von höchstens 42 Minuten je
+  Richtung möglich (2 × Fahrzeit + 31 + 5 ≤ 120); die neuen Züge verlängern sonst nur die Wendezeit
+  in Mayrhofen. Die Studie: Weniger Umläufe gehen nur, wenn die Fahrzeit „deutlich unter 45 min“
+  liegt.
+- **20-Minuten-Takt:** 6 Garnituren mit allen Fahrzeugen. Mit dem Akku-Hybrid-Zug und 80 km/h liegen
+  die Kreuzungen so, dass praktisch keine Kreuzungsaufenthalte entstehen (Umlaufzeit 105 Minuten).
+  Am Knoten Jenbach wiederholen sich die Übergangszeiten zu den Zügen im 30-Minuten-Takt erst nach
+  einer Stunde.
+- **15-Minuten-Takt:** 9 Garnituren, mit Kreuzungen in acht Bahnhöfen und 22–27 Minuten
+  Kreuzungsaufenthalt je Umlauf, weil Bahnhöfe und zweigleisige Abschnitte nicht im
+  Fahrzeitabstand von 7,5 Minuten liegen. Eine zusätzliche Kreuzungsstelle zwischen Kapfing und
+  Uderns (km 11,7–12,5) senkt den Bedarf auf 8 Garnituren: mit den heutigen Zügen als zweigleisiger
+  Abschnitt Kapfing – Uderns, mit dem Akku-Hybrid-Zug auch schon als Ausweiche in Kapfing. 7
+  Garnituren (Umlaufzeit höchstens 105 Minuten) sind auch mit einer zweiten zusätzlichen
+  Kreuzungsstelle in der Rechnung nicht erreichbar. Die Studie nennt für einen 15-Minuten-Takt „bis
+  zu 8 Einheiten“ plus Reserve und empfiehlt „10 Zügen (6 + 4 Angebotsverdichtung)“.
+
+## Ergebnis
+
+- **Heute** sind auf der bestehenden Infrastruktur rechnerisch möglich: 30-Minuten-Takt mit 4
+  Garnituren statt 5, wenn die Wende in Jenbach nicht überschlagend sein muss; 20-Minuten-Takt mit
+  6; 15-Minuten-Takt mit 9.
+- **Die Akku-Hybrid-Züge** verkürzen die Fahrt Jenbach – Mayrhofen nach dieser Rechnung um rund
+  2 Minuten, mit 80 km/h um rund 3 Minuten (Studie: rund 5 Minuten). Am Garniturenbedarf der
+  Taktzeiten ändert das allein nichts; beim 20-Minuten-Takt entfallen die Kreuzungsaufenthalte.
+- **Sechs neue Züge** reichen für den 30-Minuten-Takt mit 4–5 Garnituren und 1–2 Reservezügen und
+  rechnerisch für einen 20-Minuten-Takt ohne Reserve. Ein 15-Minuten-Takt braucht 8–9 Garnituren
+  und damit mehr Züge als ausgeschrieben, wie auch die Studie mit ihrer Empfehlung von 10 Zügen
+  zeigt.
+- **Für den 15-Minuten-Takt** ist eine Kreuzungsstelle bei Kapfing – Uderns die wirksamste einzelne
+  Ergänzung der Rechnung (9 → 8 Garnituren).
+
+Ob und mit welchem Aufwand V_zul angehoben oder Ausweichen gebaut werden können, ist örtlich und
+betrieblich zu prüfen; die Rechnung beziffert nur Fahrzeit und Garniturenbedarf.
