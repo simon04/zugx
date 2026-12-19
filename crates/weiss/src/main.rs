@@ -12,6 +12,7 @@ mod minutes;
 mod model;
 mod opt;
 mod svg;
+mod travel;
 
 use opt::{Params, Problem};
 use rayon::prelude::*;
@@ -56,6 +57,7 @@ fn main() {
         Some("check") => check_cmd(&args),
         Some("explore") => explore(&args),
         Some("minutes") => minutes_cmd(&args),
+        Some("travel") => travel_cmd(&args),
         _ => {
             eprintln!(
                 "usage: weiss pesp <netz.toml> [--out dir] [--iter n] [--restarts n] [--vehicle w] [--free-border]"
@@ -419,4 +421,182 @@ fn minutes_cmd(args: &[String]) {
         ),
     )
     .unwrap();
+}
+
+/// travel-time matrix today vs optimised, and passenger-oriented search
+fn travel_cmd(args: &[String]) {
+    let net = model::load(&args[1]);
+    let p = params(args);
+    let out = PathBuf::from(arg(args, "--out").unwrap_or_else(|| "/tmp/weiss".into()));
+    let name = arg(args, "--name").unwrap_or_else(|| "Österreich".into());
+    std::fs::create_dir_all(&out).unwrap();
+    let prob = Problem::new(&net, p.clone());
+    let tr = travel::Travel::new(&net, p.mct);
+    let today = prob.today();
+    let (opt, _) = (0..p.restarts as u64)
+        .into_par_iter()
+        .map(|s| prob.anneal(&today, 900 + s))
+        .min_by(|a, b| a.1.total_cmp(&b.1))
+        .unwrap();
+    let pax = travel::Pax::new(&prob, &tr);
+    let rounds: usize = arg(args, "--rounds").map(|v| v.parse().unwrap()).unwrap_or(12);
+    let n_random: u64 = arg(args, "--random").map(|v| v.parse().unwrap()).unwrap_or(6);
+    let t = std::time::Instant::now();
+    let from_today = pax.search(&today, rounds, 1);
+    eprintln!(
+        "from today {:.0} s: J {:.2}",
+        t.elapsed().as_secs_f64(),
+        pax.j(&from_today)
+    );
+    let from_opt = pax.search(&opt, rounds, 2);
+    let randoms: Vec<Vec<i32>> = (0..n_random)
+        .map(|k| pax.search(&prob.random(4000 + k), rounds, 10 + k))
+        .collect();
+    eprintln!("travel search {:.0} s", t.elapsed().as_secs_f64());
+    let best_random = randoms
+        .iter()
+        .min_by(|a, b| pax.j(a).total_cmp(&pax.j(b)))
+        .unwrap()
+        .clone();
+    println!("| {name} | J | mittlere Reisezeit | Fahrzeuge | Konfliktminuten | Kosten Umsteigemodell |");
+    println!("| --- | --- | --- | --- | --- | --- |");
+    let row = |l: &str, o: &[i32]| {
+        let m = prob.metrics(o);
+        println!(
+            "| {l} | {:.2} | {:.1}′ | {:.0} | {:.0} | {:.0} |",
+            pax.j(o),
+            tr.mean(&tr.matrix(&net, o)),
+            m.vehicles,
+            m.conflict_min,
+            m.cost
+        );
+    };
+    row("heute", &today);
+    row("Umsteigeoptimum", &opt);
+    row("Reisezeitsuche ab heute", &from_today);
+    row("Reisezeitsuche ab Umsteigeoptimum", &from_opt);
+    for (k, r) in randoms.iter().enumerate() {
+        row(&format!("Reisezeitsuche ab Zufall {}", k + 1), r);
+    }
+    let best = [from_today.clone(), from_opt.clone(), best_random.clone()]
+        .into_iter()
+        .min_by(|a, b| pax.j(a).total_cmp(&pax.j(b)))
+        .unwrap();
+    let m_today = tr.matrix(&net, &today);
+    let m_best = tr.matrix(&net, &best);
+    // largest changes between node pairs (both directions averaged)
+    let mut pairs = Vec::new();
+    for u in 0..net.nodes.len() {
+        for v in u + 1..net.nodes.len() {
+            let a = (m_today[u][v] + m_today[v][u]) / 2.0;
+            let b = (m_best[u][v] + m_best[v][u]) / 2.0;
+            if a < 700.0 && b < 700.0 {
+                pairs.push((b - a, a, u, v));
+            }
+        }
+    }
+    pairs.sort_by(|x, y| x.0.total_cmp(&y.0));
+    let mut md =
+        String::from("\n| Relation | heute | Reisezeitoptimum | Änderung |\n| --- | --- | --- | --- |\n");
+    for (dlt, a, u, v) in pairs.iter().take(12).chain(pairs.iter().rev().take(8)) {
+        md.push_str(&format!(
+            "| {} – {} | {:.0}′ | {:.0}′ | {:+.0}′ |\n",
+            net.nodes[*u].name,
+            net.nodes[*v].name,
+            a,
+            a + dlt,
+            dlt
+        ));
+    }
+    md.push_str("\n| Linie | Richtung | Minute heute | Reisezeitoptimum | Verschiebung |\n| --- | --- | --- | --- | --- |\n");
+    let mut shifts: Vec<(i32, usize)> = (0..net.dirs.len())
+        .map(|d| {
+            let per = net.dirs[d].period;
+            let x = (best[d] - today[d]).rem_euclid(per);
+            (if x > per / 2 { x - per } else { x }, d)
+        })
+        .collect();
+    shifts.sort_by_key(|x| std::cmp::Reverse(x.0.abs()));
+    for (x, d) in shifts.iter().filter(|x| x.0 != 0) {
+        let dir = &net.dirs[*d];
+        md.push_str(&format!(
+            "| {} {} | → {} | :{:02} | :{:02} | {:+}′ |\n",
+            dir.category,
+            net.lines[dir.line].name,
+            net.nodes[dir.last()].name,
+            today[*d],
+            best[*d],
+            x
+        ));
+    }
+    md.push_str(&format!(
+        "\n{} von {} Richtungen verschoben.\n",
+        shifts.iter().filter(|x| x.0 != 0).count(),
+        net.dirs.len()
+    ));
+    std::fs::write(out.join("reisezeit.md"), &md).unwrap();
+    println!("{md}");
+    let base = basemap::load(&arg(args, "--root").unwrap_or_else(|| ".".into()));
+    let sym = if p.sym { "symmetrisch" } else { "frei" };
+    std::fs::write(
+        out.join("reisezeit-umsteigeoptimum.svg"),
+        travel::node_map(
+            &net,
+            &base,
+            &tr.per_node(&m_today, &tr.matrix(&net, &opt)),
+            &format!("Gewinner und Verlierer: Umsteigeoptimum gegen heute ({name})"),
+            &format!("Reisezeiten zwischen allen Knoten (Takt-Linien, Start alle 5′, 4′ Umsteigen). Minuten der Linien optimiert auf gewichtete Umsteigewartezeit ({sym})."),
+        ),
+    )
+    .unwrap();
+    std::fs::write(
+        out.join("reisezeit-reisezeitoptimum.svg"),
+        travel::node_map(
+            &net,
+            &base,
+            &tr.per_node(&m_today, &m_best),
+            &format!("Gewinner und Verlierer: Reisezeitoptimum gegen heute ({name})"),
+            &format!("Minuten der Linien so gelegt, dass die mittlere Reisezeit (Gewicht Linienzahl × Linienzahl) am kleinsten ist; Fahrzeuge und Konflikte kosten ({sym})."),
+        ),
+    )
+    .unwrap();
+    std::fs::write(
+        out.join("model-reisezeit.json"),
+        net.to_json(&best, "Reisezeitoptimum").to_string(),
+    )
+    .unwrap();
+    std::fs::write(
+        out.join("model-reisezeit-zufall.json"),
+        net.to_json(&best_random, "Reisezeitoptimum ab Zufall")
+            .to_string(),
+    )
+    .unwrap();
+    // knot clocks today vs passenger optimum
+    let mut nodes: Vec<usize> = (0..net.nodes.len()).filter(|&n| !net.nodes[n].border).collect();
+    nodes.sort_by_key(|&n| std::cmp::Reverse(figures::events(&net, &today, n).len()));
+    nodes.truncate(12);
+    std::fs::write(
+        out.join("knotenuhren-reisezeit.svg"),
+        figures::knot_clocks(
+            &net,
+            &nodes,
+            &today,
+            &best,
+            "heute",
+            "Reisezeit",
+            &format!("Knotenuhren: heute und Reisezeitoptimum ({name})"),
+        ),
+    )
+    .unwrap();
+    let mut st = 0.0;
+    let mut sb = 0.0;
+    for &n in &nodes {
+        st += figures::knot_share(&figures::events(&net, &today, n)).1;
+        sb += figures::knot_share(&figures::events(&net, &best, n)).1;
+    }
+    eprintln!(
+        "Knotenanteil heute {:.0} %, Reisezeitoptimum {:.0} %",
+        100.0 * st / 12.0,
+        100.0 * sb / 12.0
+    );
 }
