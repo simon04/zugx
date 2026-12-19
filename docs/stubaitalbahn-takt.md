@@ -164,10 +164,13 @@ V_zul):
 ## Geschwindigkeit in den Bahnhöfen
 
 In den zwölf Bahnhöfen gilt Fahren auf Sicht mit 20 km/h, über die Weichen 15 km/h. Jede Fahrt
-fährt damit auf rund 3,3 km der 18,2 km langen Strecke mit höchstens 20 km/h. Eine höhere
-Bahnhofsgeschwindigkeit setzt eine signaltechnisch gesicherte Ein- und Ausfahrt voraus (Fahren nach
-Signal statt auf Sicht, Weichen mit Endlagenüberwachung) und ist damit eine Änderung der
-Sicherungstechnik und der Betriebsvorschrift, nicht des Gleises.
+fährt damit auf rund 3,3 km der 18,2 km langen Strecke mit höchstens 20 km/h.
+
+Die Weichen haben bereits eine Endlagenüberwachung, angezeigt durch ein blaues Licht. Eine höhere
+Bahnhofsgeschwindigkeit erfordert damit vor allem eine Änderung der Betriebsvorschrift (Fahren nach
+Weichensignal statt auf Sicht im ganzen Bahnhofsbereich) und gegebenenfalls Ergänzungen der
+Signalisierung, aber keinen Gleisbau. Grenzen setzen der Weichenradius im abzweigenden Strang und
+der Sichtraum an Eisenbahnkreuzungen in den Bahnhofsbereichen; beides ist je Bahnhof zu prüfen.
 
 | Bahnhofsbereich / Weichenbereich | Bergfahrt | Talfahrt | Fahrzeitgewinn je Richtung |
 | -------------------------------- | --------- | -------- | -------------------------- |
@@ -343,12 +346,13 @@ gegenüber.
 
 Als zweiter Schritt, in dieser Reihenfolge:
 
-1. **V_zul-Erhöhung auf 40 km/h an den langsamsten Abschnitten der freien Strecke:** rund 2,3 km in
-   zwölf Abschnitten mit heute 15–25 km/h, davon 240 m im Innsbrucker Tunnel. Fahrzeitgewinn gut
-   5 Minuten je Umlauf; Hbf – Fulpmes in rund 60 Minuten; die Pufferzeit, die Variante A durch
-   kürzere Wendezeiten verliert, wird ausgeglichen.
-2. **Höhere Bahnhofsgeschwindigkeit (30/20 km/h):** knapp 6 Minuten je Umlauf ohne Gleisbau, aber
-   mit signaltechnisch gesicherter Ein- und Ausfahrt in zwölf Bahnhöfen.
+1. **Höhere Bahnhofsgeschwindigkeit (30/20 km/h):** knapp 6 Minuten je Umlauf ohne Gleisbau. Da die
+   Weichen bereits endlagenüberwacht sind, ist das vor allem eine Änderung der Betriebsvorschrift;
+   damit kehrt die Pufferzeit zurück, die Variante A durch kürzere Wendezeiten verliert, und
+   Hbf – Fulpmes dauert rund 60 Minuten.
+2. **V_zul-Erhöhung auf 40 km/h an den langsamsten Abschnitten der freien Strecke:** rund 2,3 km in
+   zwölf Abschnitten mit heute 15–25 km/h, davon 240 m im Innsbrucker Tunnel. Weitere 5 Minuten je
+   Umlauf; Hbf – Fulpmes in rund 57–58 Minuten.
 3. **4 statt 5 Kurse** im 30-Minuten-Takt erst mit beidem und rund 6 km Erhöhungslänge, dann ohne
    Pufferzeit über die Mindestwendezeiten hinaus.
 
