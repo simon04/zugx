@@ -5,10 +5,21 @@ import { dayNumber, recordSource, serviceDays, type Db } from "../src/query.ts";
 function fakeDb(tables: Record<string, Record<string, unknown>[]>): Db {
   const rowsFor = (sql: string) => tables[/from (\w+)/.exec(sql)?.[1] ?? ""] ?? [];
   return {
-    prepare: (sql: string) => ({
-      all: () => rowsFor(sql),
-      iterate: () => rowsFor(sql)[Symbol.iterator](),
-    }),
+    prepare: (sql: string) => {
+      const rows = rowsFor(sql);
+      // better-sqlite3's raw mode: rows as arrays in column order
+      const cols = Object.keys(rows[0] ?? {});
+      const stmt = {
+        all: () => rows,
+        iterate: () => rows[Symbol.iterator](),
+        columns: () => cols.map((name) => ({ name })),
+        raw: () => ({
+          ...stmt,
+          iterate: () => rows.map((r) => cols.map((c) => r[c]))[Symbol.iterator](),
+        }),
+      };
+      return stmt;
+    },
   } as unknown as Db;
 }
 

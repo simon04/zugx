@@ -184,13 +184,22 @@ export function recordSource(db: Db): { records(name: string): Iterable<Record<s
   return {
     *records(name: string) {
       if (!TABLES.has(name)) return;
-      for (const row of db.prepare(`select * from ${name} order by rowid`).iterate()) {
-        const out: Record<string, string> = {};
-        // SQLite values: text, integer, real or null
-        for (const [k, v] of Object.entries(row as Record<string, string | number | null>))
-          out[k] = v === null ? "" : String(v);
-        yield out;
-      }
+      yield* textRecords(db, `select * from ${name} order by rowid`);
     },
   };
+}
+
+/** the rows of a query as records of text (SQLite text, integer, real; null → "") */
+export function* textRecords(db: Db, sql: string): Generator<Record<string, string>> {
+  // rows as arrays: no per-row object to take apart
+  const stmt = db.prepare(sql).raw(true);
+  const cols = stmt.columns().map((c: { name: string }) => c.name);
+  for (const row of stmt.iterate() as Iterable<(string | number | null)[]>) {
+    const out: Record<string, string> = {};
+    for (let i = 0; i < cols.length; i++) {
+      const v = row[i]!;
+      out[cols[i]!] = v === null ? "" : String(v);
+    }
+    yield out;
+  }
 }

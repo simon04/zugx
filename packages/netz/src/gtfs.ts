@@ -62,6 +62,16 @@ export type Source = TableSource | RecordSource;
 const table = (src: Source, name: string): Iterable<Record<string, string>> =>
   typeof src === "function" ? csvRecords(src(name) ?? []) : src.records(name);
 
+/** the calendar tables per source, read once (every day loaded asks for them) */
+const calendars = new WeakMap<object, Map<string, Record<string, string>[]>>();
+function calendarTable(src: Source, name: "calendar" | "calendar_dates") {
+  let m = calendars.get(src);
+  if (!m) calendars.set(src, (m = new Map()));
+  let rows = m.get(name);
+  if (!rows) m.set(name, (rows = [...table(src, name)]));
+  return rows;
+}
+
 /**
  * Local path of the GTFS zip with the shapes: the first feed of the country (env GTFS_ZIP or
  * countries.toml; downloaded into .cache if missing).
@@ -89,10 +99,10 @@ export function activeServices(src: Source, day: string): Set<string> {
   const d = gtfsDate(day);
   const weekday = WEEKDAYS[Temporal.PlainDate.from(day).dayOfWeek - 1]!;
   const active = new Set<string>();
-  for (const r of table(src, "calendar")) {
+  for (const r of calendarTable(src, "calendar")) {
     if (r[weekday] === "1" && r.start_date! <= d && d <= r.end_date!) active.add(r.service_id!);
   }
-  for (const r of table(src, "calendar_dates")) {
+  for (const r of calendarTable(src, "calendar_dates")) {
     if (r.date !== d) continue;
     if (r.exception_type === "1") active.add(r.service_id!);
     else if (r.exception_type === "2") active.delete(r.service_id!);
@@ -124,12 +134,12 @@ export function parentDhid(stopId: string): string {
 export function feedPeriod(src: Source): { begin: string; end: string } {
   let lo = "99999999";
   let hi = "00000000";
-  for (const r of table(src, "calendar")) {
+  for (const r of calendarTable(src, "calendar")) {
     if (r.start_date! < lo) lo = r.start_date!;
     if (r.end_date! > hi) hi = r.end_date!;
   }
   // feeds with calendar_dates only (one service per day, e.g. BDZ): the added days
-  for (const r of table(src, "calendar_dates")) {
+  for (const r of calendarTable(src, "calendar_dates")) {
     if (r.exception_type !== "1") continue;
     if (r.date! < lo) lo = r.date!;
     if (r.date! > hi) hi = r.date!;
@@ -155,14 +165,14 @@ export function serviceDays(src: Source, begin: string, end: string): Map<string
     if (!set) out.set(id, (set = new Set()));
     return set;
   };
-  for (const r of table(src, "calendar")) {
+  for (const r of calendarTable(src, "calendar")) {
     const set = get(r.service_id!);
     days.forEach(({ d, wd }, i) => {
       if (r[wd] === "1" && r.start_date! <= d && d <= r.end_date!) set.add(i);
     });
   }
   const index = new Map(days.map(({ d }, i) => [d, i]));
-  for (const r of table(src, "calendar_dates")) {
+  for (const r of calendarTable(src, "calendar_dates")) {
     const i = index.get(r.date!);
     if (i === undefined) continue;
     if (r.exception_type === "1") get(r.service_id!).add(i);
