@@ -11,8 +11,10 @@ uic = "81"
 timezone = "Europe/Vienna"
 # 2027: MVO "Fahrplandaten Eisenbahn (GTFS) – aktuell" (data.mobilitaetsverbuende.at dataset 66;
 # downloads need an account: unzip the file by hand into .cache/at-mvo-2027). The ÖBB GTFS 2027
-# (static.web.oebb.at, CC BY 4.0) was not published by the timetable change. Licence check and MVO's
-# written answer: docs/licence-requests/at-mvo.md. The 2026 files stay from the ÖBB GTFS 2026.
+# (static.web.oebb.at, CC BY 4.0) was not published by the timetable change; it came on 2026-12-18,
+# also exported by MVO, but with the trains of ÖBB, CAT and Montafonerbahn only (no WESTbahn, GYSEV
+# or foreign railways), so MVO's stays the source. Licence check and MVO's written answer:
+# docs/licence-requests/at-mvo.md. The 2026 files stay from the ÖBB GTFS 2026.
 # The private railways come from MVO's Verbund GTFS (datasets 52 VOR, 53 Steiermark, 54 Salzburg,
 # 56 OÖVV, 57 Tirol; same licence), their rail part only, with prefixed ids (shared service ids
 # like "TA+hC" mean other days there):
