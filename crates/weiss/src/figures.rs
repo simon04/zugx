@@ -27,7 +27,7 @@ pub fn events(net: &Net, o: &[i32], node: usize) -> Vec<(i32, bool, usize)> {
     ev
 }
 
-/// Knotenanteil: best minute k (0..29); share of events within ±5′ of k or k+30.
+/// Knotenanteil: best minute k (0..29) and its share (see `knot_share_at`).
 /// Arrivals count before k, departures after it (a knot is "arrive, change, depart").
 /// Random minutes give about 0.37.
 pub fn knot_share(ev: &[(i32, bool, usize)]) -> (i32, f64) {
@@ -44,7 +44,8 @@ pub fn knot_share(ev: &[(i32, bool, usize)]) -> (i32, f64) {
     best
 }
 
-/// share of events in the knot at minute k and k+30 (arrivals −6..+1, departures −1..+6)
+/// share of events in the knot at minute k and k+30 (arrivals up to 10′ before, departures up
+/// to 10′ after); random minutes give 22/60 ≈ 37 %
 pub fn knot_share_at(ev: &[(i32, bool, usize)], k: i32) -> f64 {
     if ev.is_empty() {
         return 0.0;
@@ -57,9 +58,9 @@ pub fn knot_share_at(ev: &[(i32, bool, usize)], k: i32) -> f64 {
                     let d = (m - c).rem_euclid(60);
                     let d = if d > 30 { d - 60 } else { d };
                     if *arr {
-                        (-6..=1).contains(&d)
+                        (-10..=0).contains(&d)
                     } else {
-                        (-1..=6).contains(&d)
+                        (0..=10).contains(&d)
                     }
                 })
             })
@@ -136,7 +137,7 @@ pub fn knot_clocks(
     svg.text(
         16.0,
         48.0,
-        "Striche innen: Ankünfte, außen: Abfahrten je Minute der Stunde (30′-Linien doppelt). Zahl: Anteil der Halte im besten Knoten (:k/:k+30 ±6′), Zufall ≈ 37 %.",
+        "Striche innen: Ankünfte, außen: Abfahrten je Minute der Stunde (30′-Linien doppelt). Zahl: Anteil der Halte im besten Knoten (Ankunft ≤ 10′ vor, Abfahrt ≤ 10′ nach :k bzw. :k+30), Zufall ≈ 37 %.",
         11.0,
         "start",
         TEXT2,
