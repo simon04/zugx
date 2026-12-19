@@ -62,7 +62,7 @@ export default defineConfig({
   run: {
     cache: true,
     tasks: {
-      "gtfs:rail": { command: "vpx packages/gtfs/src/rail-extract.ts", cache: false },
+      "gtfs:rail": { command: "cargo run --release -q --bin rail-extract --", cache: false },
       "gtfs:ro": { command: "vpx packages/gtfs/src/ro-xml.ts", cache: false },
       "gtfs:it": { command: "vpx packages/gtfs/src/it-netex.ts", cache: false },
       "gtfs:hafas-numbers": { command: "vpx packages/gtfs/src/hafas-numbers.ts", cache: false },
