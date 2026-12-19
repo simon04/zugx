@@ -40,7 +40,7 @@ jobs:
       - id: pw
         run: echo "version=$(pnpm --filter @zugx/e2e exec playwright --version)" >> "$GITHUB_OUTPUT"
       - id: browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ steps.pw.outputs.version }}
@@ -80,14 +80,14 @@ jobs:
       # from the committed routing input of every country (packages/route/data, route:export).
       # The same input on the same day gives the same files: kept for the day's later pushes
       - id: route
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: apps/web/public/route
           key: route-${{ steps.version.outputs.day }}-${{ hashFiles('packages/route/**', 'packages/gtfs/countries.toml', 'pnpm-lock.yaml') }}
       - if: steps.route.outputs.cache-hit != 'true'
         run: DAYS=14 vp run route:build
       # gzip/zstd of the assets by content (apps/web/precompress.ts): only changed files compressed
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6.1.0
         with:
           path: apps/web/node_modules/.cache/zugx-precompress
           key: precompress-${{ github.sha }}
