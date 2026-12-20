@@ -375,7 +375,9 @@ const view = computed(() => {
     kmPerPx: 111.32 / k,
   };
 });
-const FOOT = computed(() => 34 + Math.ceil(legend.value.length / 5) * 18);
+/** legend rows; entries fill column by column, up to 5 columns */
+const LEG_ROWS = computed(() => Math.ceil(legend.value.length / 5));
+const FOOT = computed(() => 34 + LEG_ROWS.value * 18);
 const H = computed(() => (view.value ? HEAD + view.value.mapH + FOOT.value : 300));
 const d = (pts: [number, number][]) => {
   const v = view.value!;
@@ -644,7 +646,7 @@ const url = computed(() => {
           <g
             v-for="([c, w, label], i) in legend"
             :key="i"
-            :transform="`translate(${(i % 5) * 210} ${Math.floor(i / 5) * 18})`"
+            :transform="`translate(${Math.floor(i / LEG_ROWS) * 210} ${(i % LEG_ROWS) * 18})`"
           >
             <line x1="0" x2="26" y1="-4" y2="-4" :stroke="c" :stroke-width="w + 1" />
             <text x="32">{{ label }}</text>
