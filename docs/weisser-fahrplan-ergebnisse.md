@@ -55,8 +55,8 @@ für ein echtes weißes Blatt?
 7. **Ein Stundentakt auf allen regionalen 2-Stunden-Linien kostet ≈ 31 Fahrzeuge und +4 %
    Zug-km**; teuer sind die zweistündlichen Fernzüge und der Halbstundentakt auf allen S-Bahnen
    (§ 12).
-8. **Das Modell hat Löcher, die man zuerst stopfen muss:** keine Linie über die Tauernachse, keine
-   Wiener Stammstrecke, zweistündliche Fernzüge ohne Takt. Die Tempo-Karte findet sie (§ 3.2, § 14).
+8. **Der Referenztag hat Baustellen:** Tauernbahn und Wiener Stammstrecke sind am 9. März 2027
+   gesperrt; zweistündliche Fernzüge hatten im Modell keinen Takt. Die Tempo-Karte findet sie (§ 3.2, § 14).
 
 Die nächsten Schritte stehen in § 15: Datenlücken schließen, echte Nachfrage, exakter Solver als
 Gegenprobe, dann Linienplanung.
@@ -527,16 +527,9 @@ Was die Zahlen **nicht** sind, und wo die Daten Löcher haben:
 - **Grundtakt statt Tagesfahrplan.** Ein Stundenbild, keine Betriebszeiten, keine Verstärker, keine
   Nachtzüge.
 - **Datenlücken im Netzgrafik-Modell**, gefunden mit der Tempo-Karte (§ 3.2):
-  - **Tauernachse:** Zwischen Schwarzach-St. Veit und Spittal-Millstätter See gibt es im nationalen
-    Modell keine einzige Linie; die Tauern-EC/IC fehlen ganz. Darum sind Spittal, Villach und
-    Kärnten im Modell nach Westen viel zu langsam (Spittal – Schwarzach: 63 km Luftlinie, im
-    Modell 394′). Das liegt im Netzgrafik-Build (`packages/netz`), nicht in `weiss`.
-  - **Zweistündliche Fernzüge ohne strengen Takt** (Arlberg, Innsbruck–Graz, Wien–Spittal) waren
-    im Modell nicht drin; `weiss` nimmt sie jetzt als 120′-Takt (§ 2). Besser wäre, das im Build
-    zu lösen.
-  - **An Ländergrenzen geschnittene Linien:** Eine Handvoll Regionallinien sind in zwei Stücke
-    geteilt (Hochfilzen, Wien Praterstern, Kledering, Badner Bahn in Wien); im ganzen Netz sind sie
-    zwei Linien mit Umstieg statt einer.
+  - **Tauernachse – Baustelle, kein Datenfehler:** Zwischen Schwarzach-St. Veit und Spittal fährt
+    am Referenztag kein Zug. Die Tauern-EC/IC/RJ stehen im GTFS, sind aber vom 8. Februar bis 9. Juli 2027 an allen Tagen gestrichen (Sperre). Darum ist Kärnten im Modell nach Westen viel
+    zu langsam (Spittal – Schwarzach: 63 km Luftlinie, im Modell 394′).
   - **Wiener S-Bahn-Stammstrecke:** Die S-Linien aus dem Norden enden im Modell in Praterstern; die
     Stammstrecke Praterstern – Wien Mitte – Meidling fehlt als Verbindung (Wien Mitte ist kein
     Knoten), die Linien aus dem Süden fahren nur über Wien Hbf. Darum Wiener
@@ -548,9 +541,11 @@ Was die Zahlen **nicht** sind, und wo die Daten Löcher haben:
 
 Was die Experimente nahelegen, in der Reihenfolge, in der es sich lohnt:
 
-1. **Datenlücken schließen** (§ 14): Tauernachse im Netzgrafik-Build, zweistündliche Linien als Takt
-   im Build statt in `weiss`, an Ländergrenzen geschnittene Linien zusammennähen, Wiener S-Bahn-Stammstrecke
-   durchgehend, Fußwege bzw. Straßenbahn zwischen nahen Knoten (Linz Hbf – Urfahr). Sonst optimiert man um Löcher herum.
+1. **Datenlücken schließen** (§ 14): für den weißen Fahrplan ein Netz ohne Baustellen bauen –
+   Tauernlinien von einem Tag außerhalb der Sperre (z. B. Oktober 2027), Stammstrecke aus dem
+   Fahrplan 2026 (lokal als `zugx-2026-backup.sqlite` vorhanden) –, zweistündliche Linien als Takt
+   im Build statt in `weiss`, an Ländergrenzen geschnittene Linien zusammennähen, Fußweg bzw.
+   Straßenbahn Linz Hbf – Urfahr als Umstieg. Alles mit vorhandenen Daten machbar.
 2. **Nachfrage statt Linienzahl:** ein Gravitationsmodell aus Einwohnern (Statistik Austria,
    Gemeinden) oder Pendlerströmen. Erst prüfen, unter welcher Lizenz die Daten stehen. Mit einer
    echten Nachfrage werden die Gewinner-/Verliererkarten belastbar, und die Frage „Vollknoten
