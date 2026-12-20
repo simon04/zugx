@@ -59,6 +59,9 @@ fn main() {
     if args.iter().any(|a| a == "--strict-takt") {
         model::STRICT.store(1, std::sync::atomic::Ordering::Relaxed);
     }
+    if args.iter().any(|a| a == "--coarse") {
+        travel::COARSE.store(1, std::sync::atomic::Ordering::Relaxed);
+    }
     if let Some(v) = arg(&args, "--penalty") {
         travel::PENALTY.store(v.parse().unwrap(), std::sync::atomic::Ordering::Relaxed);
     }
@@ -544,10 +547,20 @@ fn travel_cmd(args: &[String]) {
         t.elapsed().as_secs_f64(),
         pax.j(&from_today)
     );
-    let from_opt = pax.search(&opt, rounds, 2);
-    let randoms: Vec<Vec<i32>> = (0..n_random)
-        .map(|k| pax.search(&prob.random(4000 + k), rounds, 10 + k))
-        .collect();
+    // `--only-today`: one search from today's minutes (big nets)
+    let only = args.iter().any(|a| a == "--only-today");
+    let from_opt = if only {
+        from_today.clone()
+    } else {
+        pax.search(&opt, rounds, 2)
+    };
+    let randoms: Vec<Vec<i32>> = if only {
+        vec![from_today.clone()]
+    } else {
+        (0..n_random)
+            .map(|k| pax.search(&prob.random(4000 + k), rounds, 10 + k))
+            .collect()
+    };
     eprintln!("travel search {:.0} s", t.elapsed().as_secs_f64());
     let best_random = randoms
         .iter()
@@ -570,9 +583,11 @@ fn travel_cmd(args: &[String]) {
     row("heute", &today);
     row("Umsteigeoptimum", &opt);
     row("Reisezeitsuche ab heute", &from_today);
-    row("Reisezeitsuche ab Umsteigeoptimum", &from_opt);
-    for (k, r) in randoms.iter().enumerate() {
-        row(&format!("Reisezeitsuche ab Zufall {}", k + 1), r);
+    if !only {
+        row("Reisezeitsuche ab Umsteigeoptimum", &from_opt);
+        for (k, r) in randoms.iter().enumerate() {
+            row(&format!("Reisezeitsuche ab Zufall {}", k + 1), r);
+        }
     }
     let best = [from_today.clone(), from_opt.clone(), best_random.clone()]
         .into_iter()

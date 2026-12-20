@@ -33,6 +33,9 @@ pub const WINDOW: i32 = 960;
 /// default Umsteigewiderstand for every `Travel` (set once from `--penalty`)
 pub static PENALTY: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
 
+/// 1: `Pax::coarse` for every search (set once from `--coarse`)
+pub static COARSE: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
+
 impl Travel {
     pub fn new(net: &Net, mct: i32) -> Self {
         Travel {
@@ -261,6 +264,8 @@ pub struct Pax<'a> {
     pub w_conflict: f64,
     /// forced knot: node, penalty per unit of (1 − knot share at :00/:30)
     pub knot: Option<(usize, f64)>,
+    /// try only every 5th minute and ±5′ around the current one (big nets)
+    pub coarse: bool,
 }
 
 impl<'a> Pax<'a> {
@@ -271,6 +276,7 @@ impl<'a> Pax<'a> {
             w_vehicle: 0.2,
             w_conflict: 1.0,
             knot: None,
+            coarse: COARSE.load(std::sync::atomic::Ordering::Relaxed) == 1,
         }
     }
 
@@ -312,7 +318,14 @@ impl<'a> Pax<'a> {
                     continue;
                 }
                 let per = net.dirs[d].period;
-                let (jv, v) = (0..per)
+                let cur_v = o[d];
+                let cand: Vec<i32> = (0..per)
+                    .filter(|&v| {
+                        let dist = (v - cur_v).rem_euclid(per).min((cur_v - v).rem_euclid(per));
+                        !self.coarse || v % 5 == 0 || dist <= 5
+                    })
+                    .collect();
+                let (jv, v) = cand
                     .into_par_iter()
                     .map(|v| {
                         let mut x = o.clone();
