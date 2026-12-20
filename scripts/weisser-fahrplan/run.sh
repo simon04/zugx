@@ -32,7 +32,7 @@ region() {
     --name "${1#*:}" --out "$OUT/$r" > "$OUT/$r/travel.md" 2> "$OUT/$r/travel.log"
 }
 export -f region
-export W OUT
+export W OUT D
 printf '%s\n' at-1:Burgenland at-2:Kärnten at-3:Niederösterreich at-4:Oberösterreich at-5:Salzburg \
   at-6:Steiermark at-7:Tirol at-8:Vorarlberg at-9:Wien | xargs -P 3 -I{} bash -c 'region "$@"' _ {}
 python3 -I scripts/weisser-fahrplan/regionen.py "$OUT" > "$OUT/regionen.md"
