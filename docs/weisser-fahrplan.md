@@ -6,6 +6,10 @@ Integralen Taktfahrplan (ITF) bildet, auf jeder Strecke ein Mindestangebot erfü
 möglichst wenig Fahrzeuge, Zug-km und Personal braucht. Wie viel weniger (oder mehr) wäre das als
 heute? Was lernt man daraus über den heutigen Fahrplan?
 
+Erste Rechnungen dazu (Minuten der Linien neu gelegt, Wert einer Minute, Preis eines Vollknotens,
+Durchbindungen, Mindestangebot, Datenlücken, wie weiter):
+[weisser-fahrplan-ergebnisse.md](weisser-fahrplan-ergebnisse.md).
+
 Dieses Dokument ist der Plan dazu: was zugx heute schon weiß, was man daraus als De-facto-Standard
 ablesen kann, was man wirklich erfragen oder beschaffen muss und wie der algorithmische Ablauf
 aussieht. Alle Zahlen sind eigene Auswertungen der genannten Daten; Aussagen über Absichten von
@@ -716,6 +720,9 @@ committet. Lizenzen: HiGHS MIT, OR-Tools Apache-2.0 – beide unproblematisch.
   Für weiß und heute dieselbe Datenbasis nehmen.
 
 ## 10. Nächste Schritte
+
+Stand der Experimente und daraus abgeleitete nächste Schritte:
+[weisser-fahrplan-ergebnisse.md § 16](weisser-fahrplan-ergebnisse.md#16-wie-weiter).
 
 1. Die fünf Abschätzungen aus § 7 rechnen (Wende-Luft, Durchbindungspotenzial, ITF-Kantencheck,
    Doppelbedienung) und hier eintragen.

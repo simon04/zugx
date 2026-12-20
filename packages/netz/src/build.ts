@@ -155,6 +155,20 @@ function loadVzg(): VzgLine[] {
     .filter((l) => Array.isArray(l.tracks)); // not geometry.toml
 }
 
+/**
+ * Foreign lines that carry domestic trains, for the traffic density: Austria's Korridor Salzburg –
+ * Freilassing – Rosenheim – Kufstein runs on DB lines 5703 and 5702 (packages/vzg/data/de).
+ */
+const CROSS_BORDER: Record<string, string[]> = { at: ["de/5702.toml", "de/5703.toml"] };
+
+function loadCrossBorder(): VzgLine[] {
+  return (CROSS_BORDER[COUNTRY.id] ?? [])
+    .map((f) => join(vzgDir, f))
+    .filter((p) => existsSync(p))
+    .map((p) => readToml<VzgLine>(p, {} as VzgLine))
+    .filter((l) => Array.isArray(l.tracks));
+}
+
 function loadSpeeds(
   lines: VzgLine[],
   stations: Map<string, { lat: number; lon: number }>,
@@ -183,6 +197,8 @@ async function main() {
       candidates: { type: "boolean", default: false },
       // only the Netzgrafik models (no corridors, density): quick rebuild
       "netz-only": { type: "boolean", default: false },
+      // only the traffic density of --day (density.toml), from the day's trips: quick rebuild
+      "density-only": { type: "boolean", default: false },
       // federal states to rebuild (AT-7,AT-8), default all; "none" skips them
       regions: { type: "string" },
     },
@@ -194,6 +210,16 @@ async function main() {
   const src = recordSource(openZugxDb());
   const feed = loadFeed(src, day);
   console.log(`${day}: ${feed.trips.length} rail trips (${Date.now() - t0} ms)`);
+
+  if (values["density-only"]) {
+    const shapes = await loadShapes(new Set(feed.trips.flatMap((t) => (t.shape ? [t.shape] : []))));
+    const density = trafficDensity([...loadVzg(), ...loadCrossBorder()], feed.trips, shapes, day);
+    writeFileSync(join(out, "density.toml"), toToml({ ...density, source: SOURCE }));
+    console.log(
+      `density: ${feed.trips.length} trips on ${day}, ${density.lines.length} lines (${Date.now() - t0} ms)`,
+    );
+    return;
+  }
 
   if (values.candidates) {
     for (const c of nodeCandidates(feed, new Set(cats))) {
@@ -622,7 +648,7 @@ async function main() {
   // traffic density: trains per day on each km of the VzG lines (reference day)
   if (vzgLines.length) {
     const onDay = year.feed.trips.filter((t) => year.days.get(t.service)?.has(dayIdx));
-    const density = trafficDensity(vzgLines, onDay, shapes, day);
+    const density = trafficDensity([...vzgLines, ...loadCrossBorder()], onDay, shapes, day);
     writeFileSync(join(out, "density.toml"), toToml({ ...density, source: SOURCE }));
     console.log(
       `density: ${onDay.length} trips on ${day}, ${density.lines.length} lines (${Date.now() - t0} ms)`,
