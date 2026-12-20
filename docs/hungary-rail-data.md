@@ -1,6 +1,6 @@
 # Hungary: rail timetable data
 
-Status 2026-12-20: **usable for zugx's own passenger information and analysis, but whether zugx may publish what it derives is a matter of interpretation.** The data exists, is free and covers MÁV, GYSEV and HÉV. MÁV's terms of use allow one's own passenger information, analysis and development, and forbid republishing "the data" publicly without permission. No written confirmation has been requested.
+Status 2026-12-20: **usable for zugx's own passenger information and analysis, but whether zugx may publish what it derives is a matter of interpretation.** The data exists, is free and covers MÁV, GYSEV and HÉV. MÁV's terms of use allow one's own passenger information, analysis and development, and forbid republishing "the data" publicly without permission. No written confirmation has been requested. Access key received 2026-12-20, valid to 2027-12-20 ([licence-requests/hu-mav.md](licence-requests/hu-mav.md)).
 
 ## The official source: MÁV's GTFS portal
 
@@ -13,7 +13,7 @@ MÁV Személyszállítási Zrt. runs a GTFS and GTFS-RT portal at [nap.mavcsopor
   - "Felhasználó: Azok a magán és jogi személyek, akik a Rendszert … igénybe veszik": **private persons may apply**, not only companies.
 - **Download:** send `X-API-Key` to `https://nap.mavcsoport.hu/mav/download.php?file=gtfsMavMenetrend.zip`. A `.last-modified` file tells you whether the zip changed.
   - The zip is usually regenerated nightly, sometimes only every 2–3 days.
-  - Limits: at most 10 zip downloads per hour (more blocks the key for 8 h), and 55 GTFS-RT requests per minute.
+  - Limits: at most 10 zip downloads per hour (more blocks the key for 8 h), and 55 GTFS-RT requests per minute. MÁV's key mail adds: at least 10 s between requests, and download the zip only when `.last-modified` changed.
 - **Free of charge:** "a szolgáltatás igénybevétele díjmentes". The application does not create a contract: "A feliratkozás Szolgáltató általi elfogadásával nem jön létre szerződés."
 - **The portal is marked "! Teszt rendszer !"** (test system) on 2026-12-20.
 
