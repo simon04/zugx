@@ -879,26 +879,30 @@ fixups = [
 name = { de = "Ungarn", en = "Hungary", it = "Ungheria", sl = "Madžarska", es = "Hungría" }
 uic = "55"
 timezone = "Europe/Budapest"
-# MÁV's and GYSEV's GTFS from the jbb.ghsq.de mirror (Transitous), downloaded by hand into
-# .cache/hu-jbb; MÁV's terms of use: docs/hungary-rail-data.md
-feeds = [".cache/hu-jbb/mav.zip", ".cache/hu-jbb/gysev.zip"]
-licence = { name = "MÁV GTFS terms of use", url = "https://www.mavcsoport.hu/sites/default/files/gtfs_zip_gtfs-rt_felhasznalasi_feltetelek_v1_0.pdf", source = "MÁV-START / GYSEV GTFS (jbb.ghsq.de mirror)", page = "https://nap.mavcsoport.hu" }
+# MÁV's GTFS from its portal nap.mavcsoport.hu (MÁV, GYSEV, HÉV, Gyermekvasút): needs an access key
+# (X-API-Key; .env.local: MAV_API_KEY, never in the repo). Download the zip into .cache/hu-mav
+# only when gtfsMavMenetrend.zip.last-modified has changed: more than 10 zips an hour block the key
+# for 8 hours. Terms of use: docs/hungary-rail-data.md
+feeds = [".cache/hu-mav/gtfsMavMenetrend.zip"]
+licence = { name = "MÁV GTFS terms of use", url = "https://www.mavcsoport.hu/sites/default/files/gtfs_zip_gtfs-rt_felhasznalasi_feltetelek_v1_0.pdf", source = "MÁV GTFS (nap.mavcsoport.hu)", page = "https://nap.mavcsoport.hu" }
 day = "2027-03-09"
 trainRuns = true
 fixups = [
-  # the Szeged tram-train is a tram (403): rail, so its stations and trains are built
+  # the Szeged tram-train is a tram (403), the HÉV suburban rail (109): rail, so their stations
+  # and trains are built
   "update routes set route_type = 2 where route_type = 403",
-  # trip_short_name "<category word> <number>": MÁV's words → short categories
+  # trip_short_name "<number> <category words>" ("37630 személyvonat", "702 NAPFÉNY InterCity",
+  # "60 railjet xpress", "H4767 HÉV"): category first, as short code (by the last word)
   """
   update trips set trip_short_name = (
-    case substr(trip_short_name, 1, instr(trip_short_name, ' ') - 1)
-      when 'SZ' then 'SZ' when 'InterCity' then 'IC' when 'IR' then 'IR'
-      when 'TramTrain' then 'TT' when 'gyorsvonat' then 'GY' when 'SV' then 'SV'
-      when 'EC' then 'EC' when 'EuroRegio' then 'ER' when 'xpress' then 'Z'
-      when 'EuroNight' then 'EN' when 'railjet' then 'RJ' when 'Expresszvonat' then 'EX'
-      when 'S-Bahn' then 'S'
-      else substr(trip_short_name, 1, instr(trip_short_name, ' ') - 1) end
-    ) || substr(trip_short_name, instr(trip_short_name, ' '))
+    case replace(trip_short_name, rtrim(trip_short_name, replace(trip_short_name, ' ', '')), '')
+      when 'személyvonat' then 'SZ' when 'InterCity' then 'IC' when 'InterRégió' then 'IR'
+      when 'sebesvonat' then 'SV' when 'gyorsvonat' then 'GY' when 'Expresszvonat' then 'EX'
+      when 'EuroCity' then 'EC' when 'EuroRegio' then 'ER' when 'EuroNight' then 'EN'
+      when 'railjet' then 'RJ' when 'xpress' then 'RJX' when 'TramTrain' then 'TT'
+      when 'HÉV' then 'HÉV' when 'S-Bahn' then 'S'
+      else 'R' end
+    ) || ' ' || substr(trip_short_name, 1, instr(trip_short_name, ' ') - 1)
   where instr(trip_short_name, ' ') > 0
   """,
 ]

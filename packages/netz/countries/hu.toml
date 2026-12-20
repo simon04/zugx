@@ -4,816 +4,816 @@
 # between them come from the trains); see CorridorDef in src/corridors.ts.
 
 # Netzgrafik nodes (hubs and line ends), parent station ids of MÁV's GTFS; codes are zugx-internal
-netzCats = ["RJ", "EC", "EN", "IC", "IR", "EX", "GY", "SV", "Z", "ER"]
+netzCats = ["RJ", "EC", "EN", "IC", "IR", "EX", "GY", "SV", "ER", "RJX"]
 nodes = [
-  { id = "1:005510017", code = "BPK", name = "Budapest-Keleti" },
-  { id = "1:005510033", code = "BPN", name = "Budapest-Nyugati" },
-  { id = "1:005501016", code = "BPD", name = "Budapest-Déli" },
-  { id = "1:005501024", code = "KFD", name = "Budapest-Kelenföld" },
-  { id = "1:005501362", code = "HEG", name = "Hegyeshalom" },
-  { id = "1:005501289", code = "GYŐ", name = "Győr" },
-  { id = "1:005501131", code = "TAT", name = "Tatabánya" },
-  { id = "1:005501222", code = "KOM", name = "Komárom" },
-  { id = "1:004302725", code = "SOP", name = "Sopron" },
-  { id = "1:004302246", code = "SZH", name = "Szombathely" },
-  { id = "1:005502170", code = "CEL", name = "Celldömölk" },
-  { id = "1:005502121", code = "PÁP", name = "Pápa" },
-  { id = "1:005503269", code = "SZF", name = "Székesfehérvár" },
-  { id = "1:005503947", code = "VES", name = "Veszprém" },
-  { id = "1:005504598", code = "TAP", name = "Tapolca" },
-  { id = "1:005504895", code = "ZEG", name = "Zalaegerszeg" },
-  { id = "1:005503350", code = "SIÓ", name = "Siófok" },
-  { id = "1:005503566", code = "BSZ", name = "Balatonszentgyörgy" },
-  { id = "1:005503624", code = "NKA", name = "Nagykanizsa" },
-  { id = "1:005506437", code = "GYÉ", name = "Gyékényes" },
-  { id = "1:005506288", code = "KAP", name = "Kaposvár" },
-  { id = "1:005505876", code = "PSZ", name = "Pusztaszabolcs" },
-  { id = "1:005505926", code = "SÁR", name = "Sárbogárd" },
-  { id = "1:005506189", code = "DOM", name = "Dombóvár" },
-  { id = "1:005507294", code = "PÉC", name = "Pécs" },
-  { id = "1:005510447", code = "VÁC", name = "Vác" },
-  { id = "1:005510504", code = "SZO", name = "Szob" },
-  { id = "1:005501511", code = "EST", name = "Esztergom" },
-  { id = "1:005511205", code = "HAT", name = "Hatvan" },
-  { id = "1:005511916", code = "SAL", name = "Salgótarján" },
-  { id = "1:005511239", code = "VGY", name = "Vámosgyörk" },
-  { id = "1:005512096", code = "GYS", name = "Gyöngyös" },
-  { id = "1:005511296", code = "FÜZ", name = "Füzesabony" },
-  { id = "1:005512401", code = "EGR", name = "Eger" },
-  { id = "1:005511387", code = "MIS", name = "Miskolc-Tiszai" },
-  { id = "1:005511445", code = "SZE", name = "Szerencs" },
-  { id = "1:005513482", code = "SÁT", name = "Sátoraljaújhely" },
-  { id = "1:005513243", code = "HNÉ", name = "Hidasnémeti" },
-  { id = "1:005513722", code = "CEG", name = "Cegléd" },
-  { id = "1:005513748", code = "SZL", name = "Szolnok" },
-  { id = "1:005511692", code = "ÚSZ", name = "Újszász" },
-  { id = "1:005513862", code = "PÜS", name = "Püspökladány" },
-  { id = "1:005513912", code = "DEB", name = "Debrecen" },
-  { id = "1:005514019", code = "NYH", name = "Nyíregyháza" },
-  { id = "1:005514175", code = "ZÁH", name = "Záhony" },
-  { id = "1:005515495", code = "MÁT", name = "Mátészalka" },
-  { id = "1:005514449", code = "BIH", name = "Biharkeresztes" },
-  { id = "1:005518036", code = "BCS", name = "Békéscsaba" },
-  { id = "1:005518069", code = "LŐK", name = "Lőkösháza" },
-  { id = "1:005517111", code = "KEC", name = "Kecskemét" },
-  { id = "1:005517137", code = "KKF", name = "Kiskunfélegyháza" },
-  { id = "1:005517228", code = "SZG", name = "Szeged" },
-  { id = "1:005518572", code = "HMV", name = "Hódmezővásárhely" },
-  { id = "1:005518614", code = "ORO", name = "Orosháza" },
-  { id = "1:005516311", code = "KHA", name = "Kiskunhalas" },
-  { id = "1:005516709", code = "BAJ", name = "Baja" },
+  { id = "005510017", code = "BPK", name = "Budapest-Keleti" },
+  { id = "005510033", code = "BPN", name = "Budapest-Nyugati" },
+  { id = "005501016", code = "BPD", name = "Budapest-Déli" },
+  { id = "005501024", code = "KFD", name = "Budapest-Kelenföld" },
+  { id = "005501362", code = "HEG", name = "Hegyeshalom" },
+  { id = "005501289", code = "GYŐ", name = "Győr" },
+  { id = "005501131", code = "TAT", name = "Tatabánya" },
+  { id = "005501222", code = "KOM", name = "Komárom" },
+  { id = "004302725", code = "SOP", name = "Sopron" },
+  { id = "004302246", code = "SZH", name = "Szombathely" },
+  { id = "005502170", code = "CEL", name = "Celldömölk" },
+  { id = "005502121", code = "PÁP", name = "Pápa" },
+  { id = "005503269", code = "SZF", name = "Székesfehérvár" },
+  { id = "005503947", code = "VES", name = "Veszprém" },
+  { id = "005504598", code = "TAP", name = "Tapolca" },
+  { id = "005504895", code = "ZEG", name = "Zalaegerszeg" },
+  { id = "005503350", code = "SIÓ", name = "Siófok" },
+  { id = "005503566", code = "BSZ", name = "Balatonszentgyörgy" },
+  { id = "005503624", code = "NKA", name = "Nagykanizsa" },
+  { id = "005506437", code = "GYÉ", name = "Gyékényes" },
+  { id = "005506288", code = "KAP", name = "Kaposvár" },
+  { id = "005505876", code = "PSZ", name = "Pusztaszabolcs" },
+  { id = "005505926", code = "SÁR", name = "Sárbogárd" },
+  { id = "005506189", code = "DOM", name = "Dombóvár" },
+  { id = "005507294", code = "PÉC", name = "Pécs" },
+  { id = "005510447", code = "VÁC", name = "Vác" },
+  { id = "005510504", code = "SZO", name = "Szob" },
+  { id = "005501511", code = "EST", name = "Esztergom" },
+  { id = "005511205", code = "HAT", name = "Hatvan" },
+  { id = "005511916", code = "SAL", name = "Salgótarján" },
+  { id = "005511239", code = "VGY", name = "Vámosgyörk" },
+  { id = "005512096", code = "GYS", name = "Gyöngyös" },
+  { id = "005511296", code = "FÜZ", name = "Füzesabony" },
+  { id = "005512401", code = "EGR", name = "Eger" },
+  { id = "005511387", code = "MIS", name = "Miskolc-Tiszai" },
+  { id = "005511445", code = "SZE", name = "Szerencs" },
+  { id = "005513482", code = "SÁT", name = "Sátoraljaújhely" },
+  { id = "005513243", code = "HNÉ", name = "Hidasnémeti" },
+  { id = "005513722", code = "CEG", name = "Cegléd" },
+  { id = "005513748", code = "SZL", name = "Szolnok" },
+  { id = "005511692", code = "ÚSZ", name = "Újszász" },
+  { id = "005513862", code = "PÜS", name = "Püspökladány" },
+  { id = "005513912", code = "DEB", name = "Debrecen" },
+  { id = "005514019", code = "NYH", name = "Nyíregyháza" },
+  { id = "005514175", code = "ZÁH", name = "Záhony" },
+  { id = "005515495", code = "MÁT", name = "Mátészalka" },
+  { id = "005514449", code = "BIH", name = "Biharkeresztes" },
+  { id = "005518036", code = "BCS", name = "Békéscsaba" },
+  { id = "005518069", code = "LŐK", name = "Lőkösháza" },
+  { id = "005517111", code = "KEC", name = "Kecskemét" },
+  { id = "005517137", code = "KKF", name = "Kiskunfélegyháza" },
+  { id = "005517228", code = "SZG", name = "Szeged" },
+  { id = "005518572", code = "HMV", name = "Hódmezővásárhely" },
+  { id = "005518614", code = "ORO", name = "Orosháza" },
+  { id = "005516311", code = "KHA", name = "Kiskunhalas" },
+  { id = "005516709", code = "BAJ", name = "Baja" },
 ]
 
 [[corridors]]
 id = "hu-1"
 name = "Budapest – Hegyeshalom – Rajka"
 anchors = [
-  "1:005501024", # Budapest-Kelenföld
-  "1:005501131", # Tatabánya
-  "1:005501289", # Győr
-  "1:005501362", # Hegyeshalom
-  "1:004301974", # Rajka
+  "005501024", # Budapest-Kelenföld
+  "005501131", # Tatabánya
+  "005501289", # Győr
+  "005501362", # Hegyeshalom
+  "004301974", # Rajka
 ]
 
 [[corridors]]
 id = "hu-2"
 name = "Budapest – Esztergom"
 anchors = [
-  "1:005510033", # Budapest-Nyugati
-  "1:005501511", # Esztergom
+  "005510033", # Budapest-Nyugati
+  "005501511", # Esztergom
 ]
 
 [[corridors]]
 id = "hu-4"
 name = "Esztergom – Almásfüzitő"
 anchors = [
-  "1:005501511", # Esztergom
-  "1:005501172", # Almásfüzitő
+  "005501511", # Esztergom
+  "005501172", # Almásfüzitő
 ]
 
 [[corridors]]
 id = "hu-5"
 name = "Székesfehérvár – Komárom"
 anchors = [
-  "1:005503269", # Székesfehérvár
-  "1:005501222", # Komárom
+  "005503269", # Székesfehérvár
+  "005501222", # Komárom
 ]
 
 [[corridors]]
 id = "hu-8"
 name = "Győr – Sopron"
 anchors = [
-  "1:005501289", # Győr
-  "1:004302725", # Sopron
+  "005501289", # Győr
+  "004302725", # Sopron
 ]
 
 [[corridors]]
 id = "hu-9"
 name = "Fertőszentmiklós – Pamhagen"
 anchors = [
-  "1:004302667", # Fertőszentmiklós
-  "1:008133028", # Pamhagen-Pomogy
+  "004302667", # Fertőszentmiklós
+  "008133028", # Pamhagen-Pomogy
 ]
 
 [[corridors]]
 id = "hu-10"
 name = "Győr – Celldömölk"
 anchors = [
-  "1:005501289", # Győr
-  "1:005502121", # Pápa
-  "1:005502170", # Celldömölk
+  "005501289", # Győr
+  "005502121", # Pápa
+  "005502170", # Celldömölk
 ]
 
 [[corridors]]
 id = "hu-11"
 name = "Győr – Veszprém"
 anchors = [
-  "1:005501289", # Győr
-  "1:005503947", # Veszprém
+  "005501289", # Győr
+  "005503947", # Veszprém
 ]
 
 [[corridors]]
 id = "hu-12"
 name = "Tatabánya – Oroszlány"
 anchors = [
-  "1:005501131", # Tatabánya
-  "1:005501768", # Oroszlány
+  "005501131", # Tatabánya
+  "005501768", # Oroszlány
 ]
 
 [[corridors]]
 id = "hu-14"
 name = "Pápa – Csorna"
 anchors = [
-  "1:005502121", # Pápa
-  "1:005502576", # Csorna
+  "005502121", # Pápa
+  "005502576", # Csorna
 ]
 
 [[corridors]]
 id = "hu-15"
 name = "Sopron – Szombathely"
 anchors = [
-  "1:004302725", # Sopron
-  "1:004302246", # Szombathely
+  "004302725", # Sopron
+  "004302246", # Szombathely
 ]
 
 [[corridors]]
 id = "hu-16"
 name = "Hegyeshalom – Szombathely"
 anchors = [
-  "1:005501362", # Hegyeshalom
-  "1:005502576", # Csorna
-  "1:004302246", # Szombathely
+  "005501362", # Hegyeshalom
+  "005502576", # Csorna
+  "004302246", # Szombathely
 ]
 
 [[corridors]]
 id = "hu-17"
 name = "Szombathely – Nagykanizsa"
 anchors = [
-  "1:004302246", # Szombathely
-  "1:005505371", # Zalaszentiván
-  "1:005503624", # Nagykanizsa
+  "004302246", # Szombathely
+  "005505371", # Zalaszentiván
+  "005503624", # Nagykanizsa
 ]
 
 [[corridors]]
 id = "hu-18"
 name = "Szombathely – Kőszeg"
 anchors = [
-  "1:004302246", # Szombathely
-  "1:004305538", # Kőszeg
+  "004302246", # Szombathely
+  "004305538", # Kőszeg
 ]
 
 [[corridors]]
 id = "hu-20"
 name = "Székesfehérvár – Szombathely"
 anchors = [
-  "1:005503269", # Székesfehérvár
-  "1:005503947", # Veszprém
-  "1:005502170", # Celldömölk
-  "1:004302246", # Szombathely
+  "005503269", # Székesfehérvár
+  "005503947", # Veszprém
+  "005502170", # Celldömölk
+  "004302246", # Szombathely
 ]
 
 [[corridors]]
 id = "hu-21"
 name = "Szombathely – Szentgotthárd"
 anchors = [
-  "1:004302246", # Szombathely
-  "1:004302329", # Szentgotthárd
+  "004302246", # Szombathely
+  "004302329", # Szentgotthárd
 ]
 
 [[corridors]]
 id = "hu-23"
 name = "Zalaegerszeg – Rédics"
 anchors = [
-  "1:005504895", # Zalaegerszeg
-  "1:005504994", # Rédics
+  "005504895", # Zalaegerszeg
+  "005504994", # Rédics
 ]
 
 [[corridors]]
 id = "hu-25"
 name = "Celldömölk – Boba – Zalaegerszeg – Bajánsenye"
 anchors = [
-  "1:005502170", # Celldömölk
-  "1:005504093", # Boba
-  "1:005504895", # Zalaegerszeg
-  "1:005505082", # Bajánsenye
+  "005502170", # Celldömölk
+  "005504093", # Boba
+  "005504895", # Zalaegerszeg
+  "005505082", # Bajánsenye
 ]
 
 [[corridors]]
 id = "hu-26"
 name = "Balatonszentgyörgy – Tapolca – Ukk"
 anchors = [
-  "1:005503566", # Balatonszentgyörgy
-  "1:005504598", # Tapolca
-  "1:005504689", # Ukk
+  "005503566", # Balatonszentgyörgy
+  "005504598", # Tapolca
+  "005504689", # Ukk
 ]
 
 [[corridors]]
 id = "hu-29"
 name = "Székesfehérvár – Tapolca"
 anchors = [
-  "1:005503269", # Székesfehérvár
-  "1:005504416", # Balatonfüred
-  "1:005504598", # Tapolca
+  "005503269", # Székesfehérvár
+  "005504416", # Balatonfüred
+  "005504598", # Tapolca
 ]
 
 [[corridors]]
 id = "hu-30a"
 name = "Budapest – Székesfehérvár"
 anchors = [
-  "1:005501024", # Budapest-Kelenföld
-  "1:005503269", # Székesfehérvár
+  "005501024", # Budapest-Kelenföld
+  "005503269", # Székesfehérvár
 ]
 
 [[corridors]]
 id = "hu-30"
 name = "Székesfehérvár – Nagykanizsa – Gyékényes"
 anchors = [
-  "1:005503269", # Székesfehérvár
-  "1:005503350", # Siófok
-  "1:005503624", # Nagykanizsa
-  "1:005506437", # Gyékényes
+  "005503269", # Székesfehérvár
+  "005503350", # Siófok
+  "005503624", # Nagykanizsa
+  "005506437", # Gyékényes
 ]
 
 [[corridors]]
 id = "hu-35"
 name = "Kaposvár – Siófok"
 anchors = [
-  "1:005506288", # Kaposvár
-  "1:005503350", # Siófok
+  "005506288", # Kaposvár
+  "005503350", # Siófok
 ]
 
 [[corridors]]
 id = "hu-36"
 name = "Kaposvár – Fonyód"
 anchors = [
-  "1:005506288", # Kaposvár
-  "1:005503491", # Fonyód
+  "005506288", # Kaposvár
+  "005503491", # Fonyód
 ]
 
 [[corridors]]
 id = "hu-40a"
 name = "Budapest – Pusztaszabolcs"
 anchors = [
-  "1:005501024", # Budapest-Kelenföld
-  "1:005505876", # Pusztaszabolcs
+  "005501024", # Budapest-Kelenföld
+  "005505876", # Pusztaszabolcs
 ]
 
 [[corridors]]
 id = "hu-40"
 name = "Pusztaszabolcs – Pécs"
 anchors = [
-  "1:005505876", # Pusztaszabolcs
-  "1:005505926", # Sárbogárd
-  "1:005506189", # Dombóvár
-  "1:005507294", # Pécs
+  "005505876", # Pusztaszabolcs
+  "005505926", # Sárbogárd
+  "005506189", # Dombóvár
+  "005507294", # Pécs
 ]
 
 [[corridors]]
 id = "hu-41"
 name = "Dombóvár – Gyékényes"
 anchors = [
-  "1:005506189", # Dombóvár
-  "1:005506288", # Kaposvár
-  "1:005506437", # Gyékényes
+  "005506189", # Dombóvár
+  "005506288", # Kaposvár
+  "005506437", # Gyékényes
 ]
 
 [[corridors]]
 id = "hu-42"
 name = "Pusztaszabolcs – Dunaújváros"
 anchors = [
-  "1:005505876", # Pusztaszabolcs
-  "1:005506502", # Dunaújváros
+  "005505876", # Pusztaszabolcs
+  "005506502", # Dunaújváros
 ]
 
 [[corridors]]
 id = "hu-43"
 name = "Dunaújváros – Rétszilas"
 anchors = [
-  "1:005506502", # Dunaújváros
-  "1:005505942", # Rétszilas
+  "005506502", # Dunaújváros
+  "005505942", # Rétszilas
 ]
 
 [[corridors]]
 id = "hu-44"
 name = "Pusztaszabolcs – Börgönd – Székesfehérvár"
 anchors = [
-  "1:005505876", # Pusztaszabolcs
-  "1:005504101", # Börgönd
-  "1:005503269", # Székesfehérvár
+  "005505876", # Pusztaszabolcs
+  "005504101", # Börgönd
+  "005503269", # Székesfehérvár
 ]
 
 [[corridors]]
 id = "hu-45"
 name = "Székesfehérvár – Sárbogárd"
 anchors = [
-  "1:005503269", # Székesfehérvár
-  "1:005505926", # Sárbogárd
+  "005503269", # Székesfehérvár
+  "005505926", # Sárbogárd
 ]
 
 [[corridors]]
 id = "hu-46"
 name = "Sárbogárd – Baja"
 anchors = [
-  "1:005505926", # Sárbogárd
-  "1:005516709", # Baja
+  "005505926", # Sárbogárd
+  "005516709", # Baja
 ]
 
 [[corridors]]
 id = "hu-47"
 name = "Dombóvár – Komló"
 anchors = [
-  "1:005506189", # Dombóvár
-  "1:005507542", # Komló
+  "005506189", # Dombóvár
+  "005507542", # Komló
 ]
 
 [[corridors]]
 id = "hu-50"
 name = "Dombóvár – Bátaszék"
 anchors = [
-  "1:005506189", # Dombóvár
-  "1:005507146", # Bátaszék
+  "005506189", # Dombóvár
+  "005507146", # Bátaszék
 ]
 
 [[corridors]]
 id = "hu-60"
 name = "Nagykanizsa – Pécs"
 anchors = [
-  "1:005503624", # Nagykanizsa
-  "1:005505660", # Barcs
-  "1:005507294", # Pécs
+  "005503624", # Nagykanizsa
+  "005505660", # Barcs
+  "005507294", # Pécs
 ]
 
 [[corridors]]
 id = "hu-61"
 name = "Szentlőrinc – Sellye"
 anchors = [
-  "1:005507260", # Szentlőrinc
-  "1:005508078", # Sellye
+  "005507260", # Szentlőrinc
+  "005508078", # Sellye
 ]
 
 [[corridors]]
 id = "hu-65"
 name = "Pécs – Villány – Magyarbóly"
 anchors = [
-  "1:005507294", # Pécs
-  "1:005507468", # Villány
-  "1:005507476", # Magyarbóly
+  "005507294", # Pécs
+  "005507468", # Villány
+  "005507476", # Magyarbóly
 ]
 
 [[corridors]]
 id = "hu-66"
 name = "Villány – Mohács"
 anchors = [
-  "1:005507468", # Villány
-  "1:005507781", # Mohács
+  "005507468", # Villány
+  "005507781", # Mohács
 ]
 
 [[corridors]]
 id = "hu-70"
 name = "Budapest – Szob"
 anchors = [
-  "1:005510033", # Budapest-Nyugati
-  "1:005510447", # Vác
-  "1:005510504", # Szob
+  "005510033", # Budapest-Nyugati
+  "005510447", # Vác
+  "005510504", # Szob
 ]
 
 [[corridors]]
 id = "hu-71"
 name = "Budapest – Vácrátót – Vác"
 anchors = [
-  "1:005510033", # Budapest-Nyugati
-  "1:005510835", # Vácrátót
-  "1:005510447", # Vác
+  "005510033", # Budapest-Nyugati
+  "005510835", # Vácrátót
+  "005510447", # Vác
 ]
 
 [[corridors]]
 id = "hu-75"
 name = "Vác – Balassagyarmat"
 anchors = [
-  "1:005510447", # Vác
-  "1:005510967", # Balassagyarmat
+  "005510447", # Vác
+  "005510967", # Balassagyarmat
 ]
 
 [[corridors]]
 id = "hu-77"
 name = "Galgamácsa – Vácrátót"
 anchors = [
-  "1:005510827", # Galgamácsa
-  "1:005510835", # Vácrátót
+  "005510827", # Galgamácsa
+  "005510835", # Vácrátót
 ]
 
 [[corridors]]
 id = "hu-78"
 name = "Aszód – Balassagyarmat – Ipolytarnóc"
 anchors = [
-  "1:005511163", # Aszód
-  "1:005510967", # Balassagyarmat
+  "005511163", # Aszód
+  "005510967", # Balassagyarmat
 ]
 
 [[corridors]]
 id = "hu-80a"
 name = "Budapest – Hatvan"
 anchors = [
-  "1:005510017", # Budapest-Keleti
-  "1:005511130", # Gödöllő
-  "1:005511205", # Hatvan
+  "005510017", # Budapest-Keleti
+  "005511130", # Gödöllő
+  "005511205", # Hatvan
 ]
 
 [[corridors]]
 id = "hu-80"
 name = "Hatvan – Miskolc – Szerencs – Sátoraljaújhely"
 anchors = [
-  "1:005511205", # Hatvan
-  "1:005511296", # Füzesabony
-  "1:005511387", # Miskolc-Tiszai
-  "1:005511445", # Szerencs
-  "1:005513482", # Sátoraljaújhely
+  "005511205", # Hatvan
+  "005511296", # Füzesabony
+  "005511387", # Miskolc-Tiszai
+  "005511445", # Szerencs
+  "005513482", # Sátoraljaújhely
 ]
 
 [[corridors]]
 id = "hu-81"
 name = "Hatvan – Somoskőújfalu"
 anchors = [
-  "1:005511205", # Hatvan
-  "1:005511916", # Salgótarján
-  "1:005511924", # Somoskőújfalu
+  "005511205", # Hatvan
+  "005511916", # Salgótarján
+  "005511924", # Somoskőújfalu
 ]
 
 [[corridors]]
 id = "hu-82"
 name = "Hatvan – Szolnok"
 anchors = [
-  "1:005511205", # Hatvan
-  "1:005511692", # Újszász
-  "1:005513748", # Szolnok
+  "005511205", # Hatvan
+  "005511692", # Újszász
+  "005513748", # Szolnok
 ]
 
 [[corridors]]
 id = "hu-85"
 name = "Vámosgyörk – Gyöngyös"
 anchors = [
-  "1:005511239", # Vámosgyörk
-  "1:005512096", # Gyöngyös
+  "005511239", # Vámosgyörk
+  "005512096", # Gyöngyös
 ]
 
 [[corridors]]
 id = "hu-86"
 name = "Vámosgyörk – Újszász – Szolnok"
 anchors = [
-  "1:005511239", # Vámosgyörk
-  "1:005511692", # Újszász
-  "1:005513748", # Szolnok
+  "005511239", # Vámosgyörk
+  "005511692", # Újszász
+  "005513748", # Szolnok
 ]
 
 [[corridors]]
 id = "hu-87a"
 name = "Füzesabony – Eger"
 anchors = [
-  "1:005511296", # Füzesabony
-  "1:005512401", # Eger
+  "005511296", # Füzesabony
+  "005512401", # Eger
 ]
 
 [[corridors]]
 id = "hu-87"
 name = "Eger – Szilvásvárad"
 anchors = [
-  "1:005512401", # Eger
-  "1:005512492", # Szilvásvárad
+  "005512401", # Eger
+  "005512492", # Szilvásvárad
 ]
 
 [[corridors]]
 id = "hu-89"
 name = "Tiszaújváros – Nyékládháza"
 anchors = [
-  "1:005512567", # Tiszaújváros
-  "1:005511361", # Nyékládháza
+  "005512567", # Tiszaújváros
+  "005511361", # Nyékládháza
 ]
 
 [[corridors]]
 id = "hu-90"
 name = "Miskolc – Hidasnémeti"
 anchors = [
-  "1:005511387", # Miskolc-Tiszai
-  "1:005513243", # Hidasnémeti
+  "005511387", # Miskolc-Tiszai
+  "005513243", # Hidasnémeti
 ]
 
 [[corridors]]
 id = "hu-92"
 name = "Miskolc – Bánréve – Ózd"
 anchors = [
-  "1:005511387", # Miskolc-Tiszai
-  "1:005512849", # Bánréve
-  "1:005512880", # Ózd
+  "005511387", # Miskolc-Tiszai
+  "005512849", # Bánréve
+  "005512880", # Ózd
 ]
 
 [[corridors]]
 id = "hu-94"
 name = "Miskolc – Tornanádaska"
 anchors = [
-  "1:005511387", # Miskolc-Tiszai
-  "1:005513045", # Tornanádaska
+  "005511387", # Miskolc-Tiszai
+  "005513045", # Tornanádaska
 ]
 
 [[corridors]]
 id = "hu-98"
 name = "Szerencs – Hidasnémeti"
 anchors = [
-  "1:005511445", # Szerencs
-  "1:005513243", # Hidasnémeti
+  "005511445", # Szerencs
+  "005513243", # Hidasnémeti
 ]
 
 [[corridors]]
 id = "hu-100a"
 name = "Budapest – Cegléd – Szolnok"
 anchors = [
-  "1:005510033", # Budapest-Nyugati
-  "1:005513722", # Cegléd
-  "1:005513748", # Szolnok
+  "005510033", # Budapest-Nyugati
+  "005513722", # Cegléd
+  "005513748", # Szolnok
 ]
 
 [[corridors]]
 id = "hu-100"
 name = "Szolnok – Debrecen – Nyíregyháza – Záhony"
 anchors = [
-  "1:005513748", # Szolnok
-  "1:005513862", # Püspökladány
-  "1:005513912", # Debrecen
-  "1:005514019", # Nyíregyháza
-  "1:005514175", # Záhony
+  "005513748", # Szolnok
+  "005513862", # Püspökladány
+  "005513912", # Debrecen
+  "005514019", # Nyíregyháza
+  "005514175", # Záhony
 ]
 
 [[corridors]]
 id = "hu-100c"
 name = "Szerencs – Nyíregyháza"
 anchors = [
-  "1:005511445", # Szerencs
-  "1:005514019", # Nyíregyháza
+  "005511445", # Szerencs
+  "005514019", # Nyíregyháza
 ]
 
 [[corridors]]
 id = "hu-101"
 name = "Püspökladány – Biharkeresztes"
 anchors = [
-  "1:005513862", # Püspökladány
-  "1:005514449", # Biharkeresztes
+  "005513862", # Püspökladány
+  "005514449", # Biharkeresztes
 ]
 
 [[corridors]]
 id = "hu-102"
 name = "Kál-Kápolna – Kisújszállás"
 anchors = [
-  "1:005511288", # Kál-Kápolna
-  "1:005513821", # Kisújszállás
+  "005511288", # Kál-Kápolna
+  "005513821", # Kisújszállás
 ]
 
 [[corridors]]
 id = "hu-103"
 name = "Karcag – Tiszafüred"
 anchors = [
-  "1:005513847", # Karcag
-  "1:005514563", # Tiszafüred
+  "005513847", # Karcag
+  "005514563", # Tiszafüred
 ]
 
 [[corridors]]
 id = "hu-105"
 name = "Debrecen – Nyírábrány"
 anchors = [
-  "1:005513912", # Debrecen
-  "1:005515180", # Nyírábrány
+  "005513912", # Debrecen
+  "005515180", # Nyírábrány
 ]
 
 [[corridors]]
 id = "hu-108"
 name = "Debrecen – Füzesabony"
 anchors = [
-  "1:005513912", # Debrecen
-  "1:005514563", # Tiszafüred
-  "1:005511296", # Füzesabony
+  "005513912", # Debrecen
+  "005514563", # Tiszafüred
+  "005511296", # Füzesabony
 ]
 
 [[corridors]]
 id = "hu-109"
 name = "Debrecen – Tiszalök"
 anchors = [
-  "1:005513912", # Debrecen
-  "1:005514860", # Tiszalök
+  "005513912", # Debrecen
+  "005514860", # Tiszalök
 ]
 
 [[corridors]]
 id = "hu-110"
 name = "Debrecen – Nyírbátor – Mátészalka"
 anchors = [
-  "1:005513912", # Debrecen
-  "1:005515453", # Nyírbátor
-  "1:005515495", # Mátészalka
+  "005513912", # Debrecen
+  "005515453", # Nyírbátor
+  "005515495", # Mátészalka
 ]
 
 [[corridors]]
 id = "hu-111"
 name = "Mátészalka – Záhony"
 anchors = [
-  "1:005515495", # Mátészalka
-  "1:005514175", # Záhony
+  "005515495", # Mátészalka
+  "005514175", # Záhony
 ]
 
 [[corridors]]
 id = "hu-113"
 name = "Nyíregyháza – Mátészalka – Zajta"
 anchors = [
-  "1:005514019", # Nyíregyháza
-  "1:005515495", # Mátészalka
-  "1:005515826", # Zajta
+  "005514019", # Nyíregyháza
+  "005515495", # Mátészalka
+  "005515826", # Zajta
 ]
 
 [[corridors]]
 id = "hu-115"
 name = "Tiborszállás – Mátészalka"
 anchors = [
-  "1:005515990", # Tiborszállás
-  "1:005515495", # Mátészalka
+  "005515990", # Tiborszállás
+  "005515495", # Mátészalka
 ]
 
 [[corridors]]
 id = "hu-116"
 name = "Nyíregyháza – Vásárosnamény"
 anchors = [
-  "1:005514019", # Nyíregyháza
-  "1:005515933", # Vásárosnamény
+  "005514019", # Nyíregyháza
+  "005515933", # Vásárosnamény
 ]
 
 [[corridors]]
 id = "hu-117"
 name = "Tiszalök – Görögszállás"
 anchors = [
-  "1:005514860", # Tiszalök
-  "1:005511494", # Görögszállás
+  "005514860", # Tiszalök
+  "005511494", # Görögszállás
 ]
 
 [[corridors]]
 id = "hu-120a"
 name = "Budapest – Újszász – Szolnok"
 anchors = [
-  "1:005510017", # Budapest-Keleti
-  "1:005511692", # Újszász
-  "1:005513748", # Szolnok
+  "005510017", # Budapest-Keleti
+  "005511692", # Újszász
+  "005513748", # Szolnok
 ]
 
 [[corridors]]
 id = "hu-120"
 name = "Szolnok – Békéscsaba – Lőkösháza"
 anchors = [
-  "1:005513748", # Szolnok
-  "1:005517848", # Mezőtúr
-  "1:005518036", # Békéscsaba
-  "1:005518069", # Lőkösháza
+  "005513748", # Szolnok
+  "005517848", # Mezőtúr
+  "005518036", # Békéscsaba
+  "005518069", # Lőkösháza
 ]
 
 [[corridors]]
 id = "hu-121"
 name = "Békéscsaba – Kétegyháza – Mezőhegyes – Újszeged"
 anchors = [
-  "1:005518036", # Békéscsaba
-  "1:005518051", # Kétegyháza
-  "1:005519166", # Mezőhegyes
+  "005518036", # Békéscsaba
+  "005518051", # Kétegyháza
+  "005519166", # Mezőhegyes
 ]
 
 [[corridors]]
 id = "hu-125"
 name = "Mezőtúr – Orosháza – Mezőhegyes – Battonya"
 anchors = [
-  "1:005517848", # Mezőtúr
-  "1:005518614", # Orosháza
-  "1:005519166", # Mezőhegyes
+  "005517848", # Mezőtúr
+  "005518614", # Orosháza
+  "005519166", # Mezőhegyes
 ]
 
 [[corridors]]
 id = "hu-127"
 name = "Vésztő – Gyoma"
 anchors = [
-  "1:005518465", # Vésztő
-  "1:005517863", # Gyoma
+  "005518465", # Vésztő
+  "005517863", # Gyoma
 ]
 
 [[corridors]]
 id = "hu-128"
 name = "Békéscsaba – Kötegyán – Vésztő – Püspökladány"
 anchors = [
-  "1:005518036", # Békéscsaba
-  "1:005518747", # Kötegyán
-  "1:005518465", # Vésztő
-  "1:005513862", # Püspökladány
+  "005518036", # Békéscsaba
+  "005518747", # Kötegyán
+  "005518465", # Vésztő
+  "005513862", # Püspökladány
 ]
 
 [[corridors]]
 id = "hu-130"
 name = "Szolnok – Hódmezővásárhely"
 anchors = [
-  "1:005513748", # Szolnok
-  "1:005518135", # Kunszentmárton
-  "1:005518572", # Hódmezővásárhely
+  "005513748", # Szolnok
+  "005518135", # Kunszentmárton
+  "005518572", # Hódmezővásárhely
 ]
 
 [[corridors]]
 id = "hu-131"
 name = "Szeged – Hódmezővásárhely (TramTrain)"
 anchors = [
-  "1:005517228", # Szeged
-  "1:005518572", # Hódmezővásárhely
+  "005517228", # Szeged
+  "005518572", # Hódmezővásárhely
 ]
 
 [[corridors]]
 id = "hu-135"
 name = "Szeged – Békéscsaba"
 anchors = [
-  "1:005517228", # Szeged
-  "1:005518572", # Hódmezővásárhely
-  "1:005518614", # Orosháza
-  "1:005518036", # Békéscsaba
+  "005517228", # Szeged
+  "005518572", # Hódmezővásárhely
+  "005518614", # Orosháza
+  "005518036", # Békéscsaba
 ]
 
 [[corridors]]
 id = "hu-136"
 name = "Szeged – Röszke"
 anchors = [
-  "1:005517228", # Szeged
-  "1:005517673", # Röszke
+  "005517228", # Szeged
+  "005517673", # Röszke
 ]
 
 [[corridors]]
 id = "hu-140"
 name = "Cegléd – Szeged"
 anchors = [
-  "1:005513722", # Cegléd
-  "1:005517111", # Kecskemét
-  "1:005517137", # Kiskunfélegyháza
-  "1:005517228", # Szeged
+  "005513722", # Cegléd
+  "005517111", # Kecskemét
+  "005517137", # Kiskunfélegyháza
+  "005517228", # Szeged
 ]
 
 [[corridors]]
 id = "hu-142"
 name = "Budapest – Lajosmizse – Kecskemét"
 anchors = [
-  "1:005510033", # Budapest-Nyugati
-  "1:005516915", # Lajosmizse
-  "1:005517111", # Kecskemét
+  "005510033", # Budapest-Nyugati
+  "005516915", # Lajosmizse
+  "005517111", # Kecskemét
 ]
 
 [[corridors]]
 id = "hu-145"
 name = "Kecskemét – Szolnok"
 anchors = [
-  "1:005517111", # Kecskemét
-  "1:005513748", # Szolnok
+  "005517111", # Kecskemét
+  "005513748", # Szolnok
 ]
 
 [[corridors]]
 id = "hu-146"
 name = "Kiskunfélegyháza – Kunszentmárton"
 anchors = [
-  "1:005517137", # Kiskunfélegyháza
-  "1:005518135", # Kunszentmárton
+  "005517137", # Kiskunfélegyháza
+  "005518135", # Kunszentmárton
 ]
 
 [[corridors]]
 id = "hu-147"
 name = "Kiskunfélegyháza – Orosháza"
 anchors = [
-  "1:005517137", # Kiskunfélegyháza
-  "1:005518614", # Orosháza
+  "005517137", # Kiskunfélegyháza
+  "005518614", # Orosháza
 ]
 
 [[corridors]]
 id = "hu-154"
 name = "Baja – Kiskunhalas"
 anchors = [
-  "1:005516709", # Baja
-  "1:005516311", # Kiskunhalas
+  "005516709", # Baja
+  "005516311", # Kiskunhalas
 ]
 
 [[corridors]]
 id = "hu-155"
 name = "Kiskunhalas – Kiskunfélegyháza"
 anchors = [
-  "1:005516311", # Kiskunhalas
-  "1:005517137", # Kiskunfélegyháza
+  "005516311", # Kiskunhalas
+  "005517137", # Kiskunfélegyháza
 ]

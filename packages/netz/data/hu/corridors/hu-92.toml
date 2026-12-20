@@ -3,28 +3,28 @@ name = "Miskolc – Bánréve – Ózd"
 day = "2027-03-09"
 begin = "2026-12-14"
 end = "2027-06-13"
-source = "MÁV-START / GYSEV GTFS (jbb.ghsq.de mirror) 2027 (MÁV GTFS terms of use)"
+source = "MÁV GTFS (nap.mavcsoport.hu) 2027 (MÁV GTFS terms of use)"
 stations = [
-  { id = "1:005511387", name = "Miskolc-Tiszai", km = 0, major = true, hafasId = "5500018" },
-  { id = "1:005512674", name = "Miskolc-Gömöri", km = 1.4, major = false, hafasId = "5500860" },
-  { id = "1:005512708", name = "Sajókeresztúr", km = 9, major = false, hafasId = "5501143" },
-  { id = "1:005512716", name = "Sajóecseg", km = 11, major = false, hafasId = "5501141" },
-  { id = "1:005512740", name = "Sajószentpéter", km = 16.9, major = false, hafasId = "5501145" },
-  { id = "1:005543026", name = "Kazincbarcika alsó", km = 22.7, major = false, hafasId = "5500624" },
-  { id = "1:005512781", name = "Kazincbarcika", km = 24.6, major = false, hafasId = "5500623" },
-  { id = "1:005512799", name = "Sajókaza", km = 28, major = false, hafasId = "5501142" },
-  { id = "1:005512807", name = "Vadna", km = 30.1, major = false, hafasId = "5501418" },
-  { id = "1:005512815", name = "Dubicsány", km = 34, major = false, hafasId = "5500444" },
-  { id = "1:005512823", name = "Putnok", km = 39.4, major = false, hafasId = "5501100" },
-  { id = "1:005543158", name = "Pogonyipuszta", km = 44.3, major = false, hafasId = "5501074" },
-  { id = "1:005512849", name = "Bánréve", km = 46.8, major = true, hafasId = "5500265" },
-  { id = "1:005541558", name = "Bánrévei Vízmű", km = 49.1, major = false, hafasId = "5500266" },
-  { id = "1:005512872", name = "Ózd alsó", km = 56.7, major = false, hafasId = "5501005" },
-  { id = "1:005512880", name = "Ózd", km = 57.8, major = true, hafasId = "5501004" },
+  { id = "005511387", name = "Miskolc-Tiszai", km = 0, major = true, hafasId = "5500018" },
+  { id = "005512674", name = "Miskolc-Gömöri", km = 1.4, major = false, hafasId = "5500860" },
+  { id = "005512708", name = "Sajókeresztúr", km = 9, major = false, hafasId = "5501143" },
+  { id = "005512716", name = "Sajóecseg", km = 11, major = false, hafasId = "5501141" },
+  { id = "005512740", name = "Sajószentpéter", km = 16.9, major = false, hafasId = "5501145" },
+  { id = "005543026", name = "Kazincbarcika alsó", km = 22.7, major = false, hafasId = "5500624" },
+  { id = "005512781", name = "Kazincbarcika", km = 24.6, major = false, hafasId = "5500623" },
+  { id = "005512799", name = "Sajókaza", km = 28, major = false, hafasId = "5501142" },
+  { id = "005512807", name = "Vadna", km = 30.1, major = false, hafasId = "5501418" },
+  { id = "005512815", name = "Dubicsány", km = 34, major = false, hafasId = "5500444" },
+  { id = "005512823", name = "Putnok", km = 39.4, major = false, hafasId = "5501100" },
+  { id = "005543158", name = "Pogonyipuszta", km = 44.3, major = false, hafasId = "5501074" },
+  { id = "005512849", name = "Bánréve", km = 46.8, major = true, hafasId = "5500265" },
+  { id = "005541558", name = "Bánrévei Vízmű", km = 49.1, major = false, hafasId = "5500266" },
+  { id = "005512872", name = "Ózd alsó", km = 56.7, major = false, hafasId = "5501005" },
+  { id = "005512880", name = "Ózd", km = 57.8, major = true, hafasId = "5501004" },
 ]
 blocks = { up = [], down = [], known = [[16.9, 22.7], [22.7, 24.6], [24.6, 28], [28, 30.1], [30.1, 34], [34, 39.4], [39.4, 44.3], [44.3, 46.8]], places = [20.712] }
 minRun = { SZ = [["", ""], ["", ""], ["", ""], ["", ""], [3.5, 3.5], [1.1, 1.1], [2, 2], [1.3, 1.3], [2.3, 2.3], [3.2, 3.2], [2.9, 2.9], [1.6, 1.6], ["", ""], ["", ""], ["", ""]], EX = [["", ""], ["", ""], ["", ""], ["", ""], [3.5, 3.5], [1.1, 1.1], [2, 2], [1.3, 1.3], [2.3, 2.3], [3.2, 3.2], [2.9, 2.9], [1.6, 1.6], ["", ""], ["", ""], ["", ""]] }
-tracks = [[16.9, 46.8, 1]]
+tracks = [[0.19, 0.75, 1], [0.84, 16.9, 2], [16.9, 57.8, 1]]
 format = 2
 texts = ["Ózd", "Miskolc-Tiszai", "Tornanádaska", "Szendrő", "Kazincbarcika", "Budapest-Keleti"]
 calendars = ["//////////////////////////////w=", "/+/f//////////////////////////w=", "+cPHz58+fPnz58+PPDz58+fPnx58+fA=", "/ePn79+/fv379+/Pvj79+/fv359+/fg=", "AAAIECBAgQIECBAQQEECBAgQICCBAgQ=", "CAAAQIECBAgQIECBBAQIECBAgQIECBA=", "/9+///////////////////////////w=", "8YOHjx48ePHjx48OODjx48ePHhx48eA=", "Dnx4cOHDhw4cOHDxx8cOHDhw4eOHDhw=", "AAAgAAAAAAAAAAAAAAAAAAAAAAAAAAA=", "/ePH79+/fv379+/Pvj79+/fv359+/fg=", "AhwYECBAgQIECBAwQcECBAgQIGCBAgQ="]

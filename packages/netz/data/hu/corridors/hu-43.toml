@@ -3,20 +3,20 @@ name = "Dunaújváros – Rétszilas"
 day = "2027-03-09"
 begin = "2026-12-14"
 end = "2027-06-13"
-source = "MÁV-START / GYSEV GTFS (jbb.ghsq.de mirror) 2027 (MÁV GTFS terms of use)"
+source = "MÁV GTFS (nap.mavcsoport.hu) 2027 (MÁV GTFS terms of use)"
 stations = [
-  { id = "1:005506502", name = "Dunaújváros", km = 0, major = true, hafasId = "5500119" },
-  { id = "1:005506528", name = "Újvenyim", km = 5, major = false, hafasId = "5501406" },
-  { id = "1:005506536", name = "Mezőfalva", km = 11.4, major = false, hafasId = "5500844" },
-  { id = "1:005506619", name = "Nagykarácsony felső", km = 16.3, major = false, hafasId = "5500901" },
-  { id = "1:005506627", name = "Nagykarácsony", km = 18.6, major = false, hafasId = "5500900" },
-  { id = "1:005506635", name = "Alap", km = 27.7, major = false, hafasId = "5500169" },
-  { id = "1:005506676", name = "Rétszilas alsó", km = 29.3, major = false, hafasId = "5501135" },
-  { id = "1:005505942", name = "Rétszilas", km = 33.1, major = true, hafasId = "5501134" },
+  { id = "005506502", name = "Dunaújváros", km = 0, major = true, hafasId = "5500119" },
+  { id = "005506528", name = "Újvenyim", km = 5, major = false, hafasId = "5501406" },
+  { id = "005506536", name = "Mezőfalva", km = 11.4, major = false, hafasId = "5500844" },
+  { id = "005506619", name = "Nagykarácsony felső", km = 16.3, major = false, hafasId = "5500901" },
+  { id = "005506627", name = "Nagykarácsony", km = 18.6, major = false, hafasId = "5500900" },
+  { id = "005506635", name = "Alap", km = 27.7, major = false, hafasId = "5500169" },
+  { id = "005506676", name = "Rétszilas alsó", km = 29.3, major = false, hafasId = "5501135" },
+  { id = "005505942", name = "Rétszilas", km = 33.1, major = true, hafasId = "5501134" },
 ]
 blocks = { up = [], down = [], known = [[0, 5], [5, 11.4], [16.3, 18.6], [18.6, 27.7], [27.7, 29.3], [29.3, 33.1]] }
 minRun = { SZ = [[3, 3], [3.8, 3.8], ["", ""], [1.4, 1.4], [5.5, 5.5], [1, 1], [2.3, 2.3]] }
-tracks = [[0, 11.4, 1], [16.3, 33.1, 1]]
+tracks = [[0, 33.1, 1]]
 format = 2
 texts = ["Simontornya", "Dunaújváros"]
 calendars = ["/+/f//////////////////////////w=", "//////////////////////////////w=", "/9+///////////////////////////w="]

@@ -29,11 +29,10 @@ export const CATEGORY_ORDER = [
   "IR",
   "IRN",
   "D",
-  // Hungary: expressz, gyors, sebes, zónázó (MÁV)
+  // Hungary: expressz, gyors, sebes (MÁV)
   "EX",
   "GY",
   "SV",
-  "Z",
   "WB",
   "FLX",
   "AVANT",
@@ -55,9 +54,10 @@ export const CATEGORY_ORDER = [
   "RR",
   "OS",
   "R",
-  // Hungary: személyvonat, tram-train (MÁV)
+  // Hungary: személyvonat, tram-train, HÉV (MÁV)
   "SZ",
   "TT",
+  "HÉV",
   "RM",
   "CC",
   "REG",
@@ -84,11 +84,10 @@ export const LONG_DISTANCE_CATEGORIES: readonly string[] = [
   "ES",
   "IR",
   "D",
-  // Hungary: expressz, gyors, sebes, zónázó (MÁV)
+  // Hungary: expressz, gyors, sebes (MÁV)
   "EX",
   "GY",
   "SV",
-  "Z",
   "WB",
   // Germany: Eurostar (ex Thalys), FlixTrain
   "EUR",
