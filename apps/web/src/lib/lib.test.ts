@@ -182,8 +182,6 @@ describe("countries are independent", () => {
     const hu = { name, uic: "55", timezone: "Europe/Budapest" };
     expect(completeCountry(hu)).toBe(false);
     expect(completeCountry({ ...hu, vzgOnly: true })).toBe(true);
-    expect(COUNTRIES.find((c) => c.id === "hu")?.vzgOnly).toBe(true);
-    expect(countryOfStation("5500017")).toBeUndefined();
     expect(countryOfStation("8100002")).toBe("at");
   });
   it("a country whose file fails to load is left out, the others load", async () => {

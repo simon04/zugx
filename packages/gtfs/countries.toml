@@ -879,11 +879,29 @@ fixups = [
 name = { de = "Ungarn", en = "Hungary", it = "Ungheria", sl = "Madžarska", es = "Hungría" }
 uic = "55"
 timezone = "Europe/Budapest"
-# no timetable data yet: MÁV's GTFS (nap.mavcsoport.hu) is free after registration, but its terms
-# forbid republishing the data without permission (docs/hungary-rail-data.md). Only the VzG lines
-# from OpenStreetMap.
-vzgOnly = true
-feeds = []
+# MÁV's and GYSEV's GTFS from the jbb.ghsq.de mirror (Transitous), downloaded by hand into
+# .cache/hu-jbb; MÁV's terms of use: docs/hungary-rail-data.md
+feeds = [".cache/hu-jbb/mav.zip", ".cache/hu-jbb/gysev.zip"]
+licence = { name = "MÁV GTFS terms of use", url = "https://www.mavcsoport.hu/sites/default/files/gtfs_zip_gtfs-rt_felhasznalasi_feltetelek_v1_0.pdf", source = "MÁV-START / GYSEV GTFS (jbb.ghsq.de mirror)", page = "https://nap.mavcsoport.hu" }
+day = "2027-03-09"
+trainRuns = true
+fixups = [
+  # the Szeged tram-train is a tram (403): rail, so its stations and trains are built
+  "update routes set route_type = 2 where route_type = 403",
+  # trip_short_name "<category word> <number>": MÁV's words → short categories
+  """
+  update trips set trip_short_name = (
+    case substr(trip_short_name, 1, instr(trip_short_name, ' ') - 1)
+      when 'SZ' then 'SZ' when 'InterCity' then 'IC' when 'IR' then 'IR'
+      when 'TramTrain' then 'TT' when 'gyorsvonat' then 'GY' when 'SV' then 'SV'
+      when 'EC' then 'EC' when 'EuroRegio' then 'ER' when 'xpress' then 'Z'
+      when 'EuroNight' then 'EN' when 'railjet' then 'RJ' when 'Expresszvonat' then 'EX'
+      when 'S-Bahn' then 'S'
+      else substr(trip_short_name, 1, instr(trip_short_name, ' ') - 1) end
+    ) || substr(trip_short_name, instr(trip_short_name, ' '))
+  where instr(trip_short_name, ' ') > 0
+  """,
+]
 osm = "hungary"
 # MÁV and GYSEV line numbers on route=railway relations ("1", "30a", "80"; split lines "17 (1)");
 # 200 and up are connecting curves and branches. Neighbours' refs (ÖBB "118 01", ŽSR "120A", HŽ

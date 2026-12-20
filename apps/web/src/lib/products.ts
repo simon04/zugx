@@ -21,6 +21,10 @@ export const LONG_DISTANCE = new Set([
   "FR",
   "EX",
   "SC",
+  // Hungary (MÁV): gyors, sebes, zónázó
+  "GY",
+  "SV",
+  "Z",
   // Spain (Renfe): AVE, AVLO (low-cost AVE), Euromed
   "AVE",
   "AVLO",
