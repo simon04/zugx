@@ -171,11 +171,21 @@ COUNTRY=dk TRAINS_YEAR=2027 vp run route:export
 vp run route:build
 ```
 
-Hungary: VzG only (`vzgOnly = true`, no feeds, no licence). MÁV's GTFS may not be republished without permission ([hungary-rail-data.md](hungary-rail-data.md)), so only the OSM steps run. The lines are MÁV's and GYSEV's numbers on `route=railway` relations (`osmRailwayRoutes`); km positions are sparse, so a line's ends come from its ways (`osmFewPositions`). The app offers Hungary for the lines and the network map; stations, trains and Bildfahrplan say there is no timetable, and Hungarian stations stay "abroad" (their departure plans come from Austria's feed). `route:build` leaves the country out.
+Hungary: MÁV's GTFS from its portal nap.mavcsoport.hu (MÁV, GYSEV, HÉV, Gyermekvasút; terms in [hungary-rail-data.md](hungary-rail-data.md), access in [licence-requests/hu-mav.md](licence-requests/hu-mav.md)). The access key is in `.env.local` as `MAV_API_KEY`. Check `gtfsMavMenetrend.zip.last-modified` first and download the zip only when it changed: more than 10 zips an hour block the key for 8 hours, and requests must be at least 10 s apart. Train names are "<number> <category words>" ("702 NAPFÉNY InterCity"); a fixup turns them into "IC 702" by the last word (SZ személyvonat, GY gyors, SV sebes, EX expressz, RJX railjet xpress, HÉV, TT the Szeged tram-train, which is made rail). HÉV stops are not in ÖBB HAFAS and get no station of their own. The Bildfahrplan sheets follow MÁV's timetable table numbers, the Netzgrafik nodes are listed in `packages/netz/countries/hu.toml` (`nodes`, `netzCats`). The OSM lines are MÁV's and GYSEV's numbers on `route=railway` relations (`osmRailwayRoutes`); km positions are sparse, so a line's ends come from its ways (`osmFewPositions`):
 
 ```sh
+set -a; . ./.env.local; set +a
+curl -sS -H "X-API-Key: $MAV_API_KEY" -o .cache/hu-mav/gtfsMavMenetrend.zip.last-modified \
+  "https://nap.mavcsoport.hu/mav/download.php?file=gtfsMavMenetrend.zip.last-modified"
+# only if that changed:
+curl -sS -H "X-API-Key: $MAV_API_KEY" -o .cache/hu-mav/gtfsMavMenetrend.zip \
+  "https://nap.mavcsoport.hu/mav/download.php?file=gtfsMavMenetrend.zip"
+COUNTRY=hu vp run db:build && COUNTRY=hu vp run stations:build
+COUNTRY=hu vp run trains:build && COUNTRY=hu vp run departures:build && COUNTRY=hu vp run lines:build
 curl -L -o .cache/hungary-YYMMDD.osm.pbf https://download.geofabrik.de/europe/hungary-latest.osm.pbf
 COUNTRY=hu vp run vzg:extract && COUNTRY=hu vp run vzg:build && COUNTRY=hu vp run vzg:boundaries && COUNTRY=hu vp run vzg:platforms
+COUNTRY=hu vp run stations:abbr && COUNTRY=hu vp run netz:build && COUNTRY=hu vp run route:export
+vp run route:build
 ```
 
 Known OSM gaps (2026-12-19) are listed in the hand-made `packages/vzg/data/hu/problems.toml`: the VzG page shows its note above the chart, the line index marks the line with ⚠. Any country can have one; `vzg:build` keeps it. Fix the gaps in OSM, rebuild, then remove the entries.

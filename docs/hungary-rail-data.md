@@ -1,6 +1,6 @@
 # Hungary: rail timetable data
 
-Status 2026-12-20: **usable for zugx's own passenger information and analysis, but whether zugx may publish what it derives is a matter of interpretation.** The data exists, is free and covers MÁV, GYSEV and HÉV. MÁV's terms of use allow one's own passenger information, analysis and development, and forbid republishing "the data" publicly without permission. No written confirmation has been requested. Access key received 2026-12-20, valid to 2027-12-20 ([licence-requests/hu-mav.md](licence-requests/hu-mav.md)).
+Status 2026-12-20: **in zugx since 2026-12-20, from MÁV's own GTFS, on zugx's reading of the terms as own passenger information and analysis.** The data is free and covers MÁV, GYSEV, HÉV and the Gyermekvasút. MÁV's terms of use allow one's own passenger information, analysis and development, and forbid republishing "the data" publicly without permission. No written confirmation has been requested. Access key received 2026-12-20, valid to 2027-12-20 ([licence-requests/hu-mav.md](licence-requests/hu-mav.md)).
 
 ## The official source: MÁV's GTFS portal
 
@@ -79,11 +79,13 @@ A general ban on public republication is hard to square with "as few restriction
 
 Not checked: the Hungarian transposition of the Open Data Directive (EU) 2019/1024 (2012. évi LXIII. törvény as amended). njt.hu could not be reached.
 
-## What zugx can do without MÁV
+## In zugx
 
-- **VzG for Hungary from OpenStreetMap** (lines, permitted speeds, curves; ODbL), like the other VzG countries. Done 2026-12-20: 240 lines in `packages/vzg/data/hu`, Hungary a VzG-only country in the app ([data-flow.md](data-flow.md)). No gradients yet (elevation only for Austria).
-- **Cross-border trains** already in Austria's data (Railjets to Budapest, GYSEV to Sopron) keep showing their Austrian part.
+Built 2026-12-20 from `gtfsMavMenetrend.zip` of 2026-12-19 (valid 2026-12-12 – 2027-06-19); how to rebuild: [data-flow.md](data-flow.md).
 
-## Next step
+- **Timetable:** stations, train index, departure plans, journey search, 84 Bildfahrplan sheets by MÁV's timetable table numbers, and a Netzgrafik.
+- **VzG lines** from OpenStreetMap (ODbL), independent of MÁV: 240 lines in `packages/vzg/data/hu`. No gradients yet (elevation only for Austria). Known OSM gaps are flagged in `packages/vzg/data/hu/problems.toml`.
+- **Not yet:** HÉV stops have no station pages (not in ÖBB HAFAS); no realtime (GTFS-RT would need the same key).
+- **What is public:** the derived data files (`packages/*/data/hu`) are in the public repository, as for every country. The GTFS zip itself and the key are not.
 
-Not decided. A written confirmation from MÁV (`gtfs@mavcsoport.hu`) that zugx's use counts as own passenger information and analysis would remove the doubt, but is not planned. Without it, using Hungarian GTFS rests on zugx's own reading above. Prefer pages rendered from the data over publicly downloadable data files, and keep the GTFS itself private.
+A written confirmation from MÁV (`gtfs@mavcsoport.hu`) that this counts as own passenger information and analysis would remove the doubt; it has not been requested.
