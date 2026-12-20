@@ -9,8 +9,8 @@ Modellzahlen: gut für Vergleiche und Richtungen, nicht für Fahrplanentwürfe.
 
 **Stand:** Referenztag Dienstag 2027-11-16 (Netzgrafik-Modelle mit
 `scripts/weisser-fahrplan/netz-tag.sh`), nicht der Standardtag der Netzgrafik: Am 9. März 2027 sind
-Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). **§§ 2–8.1, 8.3–13 und 15 sind neu gerechnet; die
-Zahlen in §§ 1 und 8.2 stammen noch vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
+Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). **§§ 1–8.1, 8.3–13 und 15 sind neu gerechnet; die
+Zahlen in § 8.2 stammen noch vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
 `NETZ_DIR=.cache/netz-2027-11-16 scripts/weisser-fahrplan/run.sh` (ebenso `run-more.sh`,
 `run-full.sh`).
 
@@ -38,28 +38,31 @@ Zahlen in §§ 1 und 8.2 stammen noch vom 9. März und werden gerade neu gerechn
 Gleiche Linien, gleiche Fahrzeiten, nur die Minuten neu gelegt – was bringt das, und was lernt man
 für ein echtes weißes Blatt?
 
-1. **Mit denselben Linien und Fahrzeiten ginge es national ≈ 6′ (2,3 %) schneller und mit 5
-   Fahrzeugen weniger** (mittlere Reisezeit zwischen allen Knoten 252,7′ → 246,8′, 135 → 130
-   Fahrzeuge im Grundtakt). In den Ländern 1–8 % (§ 13). Im ganzen Netz mit
-   S-Bahnen und Regionalzügen (16. November) sind es −4,1′ (−1,9 %) und 23 Fahrzeuge weniger (§ 11).
-2. **Das Gerüst ist gut, die Ränder nicht.** Westbahn-RJX, Südbahn-RJ und CJX bleiben fast auf
-   ihrer Minute; was sich bewegt, sind die zweistündlichen Linien (oft um genau eine Stunde) und
-   die REX-Zubringer. Die Gewinne landen in Kärnten und der Steiermark (§ 5).
-3. **Das Lehrbuch-Ziel führt in die Irre.** Das Umsteigemodell (gewichtete Wartezeit) wird um 15 %
-   besser, die Reisezeit fast nicht (−1,5′), und es erzeugt Verlierer. Ein weißer Fahrplan sollte
-   auf Reisezeit optimieren (§ 4, § 5).
-4. **Vollknoten sind je Knoten eine eigene Frage.** Salzburg, Graz, Klagenfurt, Attnang gibt es
-   fast umsonst als :00/:30-Knoten; Linz, Wien Hbf und Innsbruck kosten 0,6–1,8′ Netzreisezeit
-   und erreichen trotzdem keinen sauberen Knoten (Innsbruck ist ein :15/:45-Knoten) (§ 7).
-5. **Fahrzeitgewinn wirkt nur, wenn man die Abfahrtsminuten neu legt.** 3′ schneller auf einem Westbahn-Abschnitt
-   bringen mit neu gelegten Linien ≈ 1,2′ für das ganze Netz, ohne sie kosten sie ≈ 2′. Züge
-   absichtlich auf ITF-Systemzeiten zu verlangsamen schadet (§ 6, § 8).
-6. **Fahrzeuge sind billig zu sparen, Symmetrie ist billig zu halten.** Acht Fahrzeuge weniger als
-   heute kosten ≈ 1′ gegenüber dem Reisezeitoptimum; Symmetrie kostet mit Fahrzeugpreis fast
-   nichts. Die Wende-Luft heute: 13 % der Fahrzeuge im Grundtakt (§ 3, § 8).
-7. **Ein Stundentakt auf allen regionalen 2-Stunden-Linien kostet ≈ 31 Fahrzeuge und +4 %
+1. **Mit denselben Linien und Fahrzeiten ginge es national 3,5′ (1,7 %) schneller und mit 5
+   Fahrzeugen weniger** (mittlere Reisezeit zwischen allen Knoten 201,8′ → 198,3′, 122 → 117
+   Fahrzeuge im Grundtakt). In den Ländern 1–9 % (§ 13), im ganzen Netz mit S-Bahnen und
+   Regionalzügen −4,1′ (−1,9 %) und 23 Fahrzeuge weniger (§ 11).
+2. **Das Gerüst ist gut, die Ränder nicht.** Kein RJX, RJ oder CJX bewegt sich um mehr als 2′;
+   was wandert, sind die REX-Zubringer (Selzthal–Linz −45′) und die zweistündlichen Fernzüge
+   abseits der Westbahn (IR Klagenfurt–Graz ±27′). Kein Knoten verliert; am meisten gewinnen
+   Krems (−14,8′) und Selzthal (−9,2′) (§ 5).
+3. **Das Lehrbuch-Ziel führt in die Irre.** Das Umsteigemodell senkt die gewichtete Wartezeit um
+   12 %, macht die Reisezeit aber 0,8′ länger und erzeugt Verlierer (Bregenz +9,4′). Ein weißer
+   Fahrplan sollte auf Reisezeit optimieren (§ 4, § 5).
+4. **Vollknoten sind je Knoten eine eigene Frage.** Attnang wird für +0,28′ ein vollständiger
+   :00/:30-Knoten, Bischofshofen kostet +3,26′, Linz und Innsbruck lassen sich gar nicht dazu
+   zwingen (Innsbruck ist ein :15/:45-Knoten). Im ganzen Netz kostet kein Knoten mehr als +0,22′
+   (§ 7, § 11).
+5. **Fahrzeitgewinn wirkt nur, wenn man die Abfahrtsminuten neu legt.** 3′ schneller zwischen
+   St. Pölten und Amstetten bringen mit neu gelegten Minuten +1,03′ fürs ganze Netz, ohne nur
+   +0,29′; auf 19 von 39 Abschnitten schadet der Fahrzeitgewinn ohne Neulegen. Züge auf
+   ITF-Systemzeiten zu verlangsamen kostet +3,8′ (§ 6, § 8.3).
+6. **Fahrzeuge sind billig zu sparen, Symmetrie ist billig zu halten.** Neun Fahrzeuge weniger
+   als heute kosten 1,5′ gegenüber dem Reisezeitoptimum; Symmetrie kostet 0,5′. Die Wende-Luft
+   heute: 14 % der Fahrzeuge im Grundtakt (§ 3.4, § 8.1).
+7. **Ein Stundentakt auf allen regionalen 2-Stunden-Linien kostet 34 Fahrzeuge und +3,6 %
    Zug-km**; teuer sind die zweistündlichen Fernzüge und der Halbstundentakt auf allen S-Bahnen
-   (§ 12).
+   (+105 Fahrzeuge) (§ 12).
 
 Die nächsten Schritte stehen in § 16: echte Nachfrage, exakter Solver als Gegenprobe, dann
 Linienplanung.
