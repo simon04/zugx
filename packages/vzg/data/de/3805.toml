@@ -31,7 +31,6 @@ points = [
   { km = 3.109, kind = "station", label = "Bebra", uic = "8005606", pos = [50.969, 9.79822] },
   { km = 3.402, kind = "signal", label = "R52", signal = "distant,main,minor,traversable", dir = -1 },
   { km = 4.171, kind = "signal", signal = "main,minor,traversable", dir = 1 },
-  { km = 4.176, kind = "halt", label = "Weiterode-West", pos = [50.96022, 9.80699] },
   { km = 4.367, kind = "signal", signal = "distant", dir = 1 },
   { km = 4.496, kind = "signal", signal = "distant,main,traversable", dir = -1 },
   { km = 4.801, kind = "signal", signal = "distant", dir = 1 },
@@ -60,12 +59,5 @@ km = 3.109
 station = "Bebra"
 lines = [
   { id = "3600", ref = "3600", name = "3600 Frankfurt (M) Hbf - Göttingen", km = 166.585 },
-]
-
-[[connections]]
-km = 4.176
-station = "Weiterode-West"
-lines = [
-  { id = "3600", ref = "3600", name = "3600 Frankfurt (M) Hbf - Göttingen", km = 165.522 },
-  { id = "6340", ref = "6340", name = "6340 Halle (Saale) Hbf - Baunatal-Guntershausen", km = 209.152 },
+  { id = "6340", ref = "6340", name = "6340 Halle (Saale) Hbf - Baunatal-Guntershausen", km = 210.342 },
 ]

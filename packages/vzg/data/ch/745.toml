@@ -25,12 +25,7 @@ points = [
   { km = 1.473, kind = "signal", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
   { km = 1.782, kind = "stop", label = "Zürich Hauptbahnhof (Museumstrasse)", uic = "8515163", pos = [47.37874, 8.539] },
   { km = 1.834, kind = "station", label = "Zürich Hauptbahnhof", uic = "8503000", ele = 408, pos = [47.3781, 8.53936] },
-  { km = 2.25, kind = "station", label = "Central Polybahn", uic = "8503499", ele = 411, pos = [47.37652, 8.54417] },
-  { km = 2.351, kind = "station", label = "Polyterrasse ETH", uic = "8503500", ele = 449, pos = [47.37683, 8.54632] },
   { km = 3.51, kind = "station", label = "Zürich Stadelhofen", uic = "8503003", pos = [47.36656, 8.54839], ele = 411 },
-  { km = 4.605, kind = "station", label = "Römerhof", uic = "8519525", ele = 445, pos = [47.36844, 8.56087] },
-  { km = 5.042, kind = "halt", label = "Titlisstrasse", uic = "8591394", ele = 484, pos = [47.3711, 8.56516] },
-  { km = 5.396, kind = "halt", label = "Waldhaus Dolder", uic = "8591421", ele = 543, pos = [47.37326, 8.56862] },
   { km = 8.646, kind = "signal", signal = "combined", dir = 1 },
   { km = 8.677, kind = "signal", signal = "combined,speed_limit", dir = -1 },
   { km = 8.85, kind = "station", label = "Stettbach", uic = "8503147", pos = [47.39715, 8.59611], ele = 450 },
@@ -77,10 +72,10 @@ lines = [
 ]
 
 [[connections]]
-km = 2.351
-station = "Polyterrasse ETH"
+km = 1.782
+station = "Zürich Hauptbahnhof"
 lines = [
-  { id = "748", ref = "748", km = 4.298 },
+  { id = "748", ref = "748", km = 3.569 },
 ]
 
 [[connections]]

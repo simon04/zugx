@@ -54,7 +54,6 @@ points = [
   { km = 33.775, kind = "station", label = "Roche VD", uic = "8501304", pos = [46.35874, 6.92714], ele = 380 },
   { km = 39.269, kind = "station", label = "Aigle", uic = "8501400", pos = [46.31684, 6.96377], ele = 415 },
   { km = 43.543, kind = "stop", label = "St-Triphon", uic = "8501401", pos = [46.27868, 6.97183] },
-  { km = 43.623, kind = "halt", label = "Saint-Triphon-Gare", uic = "8501452", ele = 405, pos = [46.27832, 6.97365] },
   { km = 47.492, kind = "station", label = "Bex", uic = "8501402", pos = [46.25145, 7.00072], ele = 411 },
   { km = 51.497, kind = "stop", label = "St-Maurice", uic = "8501403", pos = [46.21639, 7.00192] },
   { km = 51.499, kind = "station", label = "Saint-Maurice", uic = "8501403", ele = 422, pos = [46.21637, 7.00215] },
@@ -345,7 +344,6 @@ points = [
   { km = 33.782, kind = "station", label = "Roche VD", uic = "8501304", pos = [46.35874, 6.92714], ele = 380 },
   { km = 39.276, kind = "station", label = "Aigle", uic = "8501400", pos = [46.31684, 6.96377], ele = 415 },
   { km = 43.55, kind = "stop", label = "St-Triphon", uic = "8501401", pos = [46.27867, 6.97177] },
-  { km = 43.63, kind = "halt", label = "Saint-Triphon-Gare", uic = "8501452", ele = 405, pos = [46.27832, 6.97365] },
   { km = 47.499, kind = "station", label = "Bex", uic = "8501402", pos = [46.25145, 7.00072], ele = 411 },
   { km = 51.504, kind = "stop", label = "St-Maurice", uic = "8501403", pos = [46.21639, 7.00186] },
   { km = 51.506, kind = "station", label = "Saint-Maurice", uic = "8501403", ele = 422, pos = [46.21637, 7.00215] },
@@ -632,13 +630,6 @@ station = "Aigle"
 lines = [
   { id = "123", ref = "123", km = 0 },
   { id = "129", ref = "129", km = 0 },
-]
-
-[[connections]]
-km = 43.623
-station = "Saint-Triphon-Gare"
-lines = [
-  { id = "129", ref = "129", km = 6.76 },
 ]
 
 [[connections]]

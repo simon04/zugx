@@ -20,17 +20,14 @@ points = [
   { km = 24.896, kind = "signal", label = "89P2", signal = "combined,speed_limit,speed_limit_distant,traversable,wrong_road", dir = -1 },
   { km = 24.897, kind = "signal", signal = "route", dir = -1 },
   { km = 25.059, kind = "signal", signal = "distant,speed_limit_distant", dir = -1 },
-  { km = 25.271, kind = "halt", label = "Eichgestell", pos = [52.45976, 13.55288] },
   { km = 25.33, kind = "signal", signal = "route", dir = 1 },
   { km = 25.355, kind = "signal", label = "89N2", signal = "combined,speed_limit,speed_limit_distant,traversable,wrong_road", dir = 1 },
   { km = 26, kind = "signal", signal = "distant,speed_limit_distant", dir = 1 },
   { km = 26.055, kind = "signal", signal = "distant,speed_limit_distant", dir = 1 },
   { km = 26.064, kind = "signal", signal = "speed_limit", dir = 1 },
   { km = 26.129, kind = "signal", signal = "distant,speed_limit_distant", dir = 1 },
-  { km = 26.155, kind = "station", label = "Badesee", pos = [52.46649, 13.54842] },
   { km = 26.222, kind = "signal", label = "2911", signal = "main,speed_limit,traversable,wrong_road", dir = 1 },
   { km = 26.229, kind = "signal", label = "89GG", signal = "combined,speed_limit,traversable", dir = -1 },
-  { km = 26.463, kind = "station", label = "Wuhlheide Parkeisenbahn", pos = [52.46837, 13.55404] },
   { km = 26.489, kind = "station", label = "Wuhlheide", uic = "8089097", pos = [52.46855, 13.55434] },
   { km = 26.554, kind = "signal", signal = "crossing_info", dir = 1 },
   { km = 26.599, kind = "signal", signal = "crossing_info", dir = -1 },
@@ -86,26 +83,12 @@ segments = [
 posts = [[35, 52.54353, 13.53025], [34, 52.53491, 13.53341], [33, 52.52595, 13.5367], [32, 52.51685, 13.53874], [31, 52.50801, 13.53989], [30, 52.49921, 13.543], [29, 52.49159, 13.54909], [28, 52.48277, 13.55181], [27, 52.47356, 13.55333], [26, 52.46479, 13.55079], [25, 52.45819, 13.55627]]
 
 [[connections]]
-km = 25.271
-station = "Eichgestell"
-lines = [
-  { id = "6345", ref = "6345", name = "Bahnstrecke 6345 Halle (Saale) - Guben", km = 4.25 },
-]
-
-[[connections]]
-km = 26.463
-station = "Wuhlheide Parkeisenbahn"
-lines = [
-  { id = "6004", ref = "6004", name = "6004 Berlin Ostbahnhof - Erkner", km = 9.557 },
-  { id = "6153", ref = "6153", name = "6153 Berlin - Guben", km = 9.551 },
-]
-
-[[connections]]
 km = 26.489
 station = "Wuhlheide"
 lines = [
   { id = "6004", ref = "6004", name = "6004 Berlin Ostbahnhof - Erkner", km = 9.484 },
   { id = "6153", ref = "6153", name = "6153 Berlin - Guben", km = 9.555 },
+  { id = "6345", ref = "6345", name = "Bahnstrecke 6345 Halle (Saale) - Guben", km = 4.897 },
 ]
 
 [[connections]]

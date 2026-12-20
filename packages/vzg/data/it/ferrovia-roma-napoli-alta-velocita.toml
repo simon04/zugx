@@ -16,12 +16,9 @@ speeds = [[0, 0.532, 60, 60], [0.532, 0.566, "", ""], [0.566, 1.623, 60, 60], [1
 curves = [[1.23, 1.5, 460], [1.76, 1.82, 870], [1.83, 2.28, 230], [2.29, 2.33, 810], [2.74, 2.93, 1130], [2.94, 3.16, 470], [3.23, 3.96, 480], [4.33, 4.74, 1340], [5.03, 6.35, 1120], [7.34, 7.69, 1030], [7.89, 9.14, 1370], [9.67, 10.53, 2210], [11.51, 11.92, 1540], [50.5, 50.61, 1690], [51.5, 51.81, 1910], [61.88, 61.99, 1260], [77.48, 77.62, 1270], [137.38, 137.5, 1500], [139.85, 140, 1840], [141.42, 141.55, 1620], [142.38, 142.51, 840], [154.57, 154.69, 1590], [170.44, 170.78, 2380], [185.98, 186.21, 1940], [186.22, 186.33, 810], [190.69, 190.83, 1750], [191.35, 191.49, 1340], [191.69, 192.04, 2080], [219.24, 219.47, 590], [219.48, 219.66, 630], [219.96, 220.43, 500], [220.44, 220.6, 3070], [220.94, 221.08, 600], [221.21, 221.35, 530]]
 points = [
   { km = 0, kind = "station", label = "Napoli Piazza Garibaldi", uic = "8309109", pos = [40.85245, 14.27047] },
-  { km = 0.004, kind = "station", label = "Napoli Garibaldi", pos = [40.85104, 14.27328] },
   { km = 0.033, kind = "station", label = "Napoli Centrale", pos = [40.85302, 14.27314], uic = "8309218" },
   { km = 1.256, kind = "station", label = "Napoli Gianturco", uic = "8309110", pos = [40.85389, 14.2878] },
   { km = 2.648, kind = "halt", label = "Traccia", uic = "8309122", pos = [40.85833, 14.29738] },
-  { km = 3.524, kind = "station", label = "Poggioreale", pos = [40.86653, 14.29319] },
-  { km = 5.403, kind = "station", label = "Botteghelle", pos = [40.87219, 14.3156] },
   { km = 10.175, kind = "station", label = "Casalnuovo (RFI)", pos = [40.91215, 14.32807] },
   { km = 115.595, kind = "station", label = "Isoletta-San Giovanni Incarico", pos = [41.52781, 13.54736] },
   { km = 117.65, kind = "station", label = "Ceprano-Falvaterra", uic = "8308666", pos = [41.52392, 13.52334] },
@@ -368,6 +365,7 @@ lines = [
 km = 0.033
 station = "Napoli Centrale"
 lines = [
+  { id = "ferrovia-napoli-nola-baiano", name = "Ferrovia Napoli – Nola – Baiano", km = 0.391 },
   { id = "ferrovia-napoli-ottaviano-sarno", name = "Ferrovia Napoli – Ottaviano – Sarno", km = 0.373 },
   { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", km = 25.433 },
   { id = "ferrovia-roma-cassino-napoli-partenza", name = "Ferrovia Roma – Cassino – Napoli (partenza)", km = 25.439 },
@@ -382,18 +380,11 @@ lines = [
 ]
 
 [[connections]]
-km = 3.524
-station = "Poggioreale"
+km = 2.648
+station = "Traccia"
 lines = [
-  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", km = 193.575 },
-]
-
-[[connections]]
-km = 5.403
-station = "Botteghelle"
-lines = [
-  { id = "ferrovia-napoli-nola-baiano", name = "Ferrovia Napoli – Nola – Baiano", km = 5.416 },
-  { id = "ferrovia-napoli-salerno-alta-velocita", name = "Ferrovia Napoli-Salerno (alta velocità)", km = 5.402 },
+  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", km = 194.401 },
+  { id = "ferrovia-napoli-salerno-alta-velocita", name = "Ferrovia Napoli-Salerno (alta velocità)", km = 2.647 },
 ]
 
 [[connections]]

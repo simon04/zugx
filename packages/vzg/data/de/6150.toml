@@ -23,7 +23,6 @@ points = [
   { km = 0.516, kind = "signal", signal = "distant,speed_limit_distant", dir = -1 },
   { km = 0.594, kind = "signal", signal = "distant,speed_limit_distant", dir = 1 },
   { km = 0.681, kind = "signal", label = "89H", signal = "combined,speed_limit,speed_limit_distant,traversable", dir = 1 },
-  { km = 0.721, kind = "station", label = "Badesee", pos = [52.46649, 13.54842] },
   { km = 0.943, kind = "signal", signal = "speed_limit", dir = -1 },
 ]
 
@@ -32,11 +31,3 @@ segments = [
   { line = "wog_IaptqAtGgOrH_J`JeDjNItG_E", v = 80 },
 ]
 posts = [[0, 52.47211, 13.54584], [1, 52.46401, 13.55115]]
-
-[[connections]]
-km = 0.721
-station = "Badesee"
-lines = [
-  { id = "6080", ref = "6080", name = "6080 Berlin Eichgestell - Biesdorfer Kreuz Nord", km = 26.155 },
-  { id = "6345", ref = "6345", name = "Bahnstrecke 6345 Halle (Saale) - Guben", km = 4.69 },
-]

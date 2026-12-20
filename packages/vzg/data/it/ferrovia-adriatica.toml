@@ -120,9 +120,7 @@ points = [
   { km = 644.253, kind = "stop", label = "Bari Zona Industriale", pos = [41.10281, 16.81248] },
   { km = 646.467, kind = "halt", label = "Francesco Crispi", pos = [41.12025, 16.84648] },
   { km = 646.999, kind = "halt", label = "Brigata Bari", pos = [41.11805, 16.85202] },
-  { km = 647.265, kind = "station", label = "Bari Scalo", pos = [41.11495, 16.8543] },
   { km = 647.901, kind = "halt", label = "Quintino Sella", pos = [41.11807, 16.86221] },
-  { km = 648.407, kind = "station", label = "Bari Centrale (FAL)", pos = [41.11846, 16.86813] },
   { km = 648.407, kind = "station", label = "Bari Centrale (FT)", pos = [41.11831, 16.86815] },
   { km = 648.571, kind = "station", label = "Bari Centrale", pos = [41.11767, 16.87007], uic = "8311119" },
   { km = 648.608, kind = "station", label = "Bari Centrale (FSE)", pos = [41.11723, 16.87063] },
@@ -749,15 +747,9 @@ lines = [
 km = 646.999
 station = "Brigata Bari"
 lines = [
+  { id = "ferrovia-bari-matera", name = "Ferrovia Bari – Matera", km = 73.113 },
   { id = "ferrovia-bari-taranto", name = "Ferrovia Bari-Taranto", km = 1.545 },
   { id = "ferrovia-taranto-bari", name = "Ferrovia Taranto-Bari", km = 102.449 },
-]
-
-[[connections]]
-km = 647.265
-station = "Bari Scalo"
-lines = [
-  { id = "ferrovia-bari-matera", name = "Ferrovia Bari – Matera", km = 72.766 },
 ]
 
 [[connections]]

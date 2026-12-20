@@ -135,8 +135,13 @@ lines = [
 km = 0.391
 station = "Napoli Centrale"
 lines = [
+  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", km = 0.033 },
+  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", km = 196.485 },
+  { id = "passante-ferroviario-di-napoli", ref = "129", name = "Passante Ferroviario di Napoli", km = 2.787 },
+  { id = "ferrovia-napoli-salerno-alta-velocita", name = "Ferrovia Napoli-Salerno (alta velocità)", km = 0.033 },
   { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", km = 25.433 },
   { id = "ferrovia-roma-cassino-napoli-partenza", name = "Ferrovia Roma – Cassino – Napoli (partenza)", km = 25.439 },
+  { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", km = 0.033 },
   { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 304.08 },
 ]
 
@@ -144,27 +149,7 @@ lines = [
 km = 0.461
 station = "Napoli Garibaldi"
 lines = [
-  { id = "passante-ferroviario-di-napoli", ref = "129", name = "Passante Ferroviario di Napoli", km = 2.767 },
   { id = "ferrovia-napoli-ottaviano-sarno", name = "Ferrovia Napoli – Ottaviano – Sarno", km = 0.449 },
-]
-
-[[connections]]
-km = 3.413
-station = "Poggioreale"
-lines = [
-  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", km = 2.942 },
-  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", km = 193.575 },
-]
-
-[[connections]]
-km = 5.416
-station = "Botteghelle"
-lines = [
-  { id = "ferrovia-napoli-salerno-alta-velocita", name = "Ferrovia Napoli-Salerno (alta velocità)", km = 5.402 },
-  { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", km = 20.777 },
-  { id = "ferrovia-roma-cassino-napoli-partenza", name = "Ferrovia Roma – Cassino – Napoli (partenza)", km = 20.782 },
-  { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", km = 5.403 },
-  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 299.423 },
 ]
 
 [[connections]]

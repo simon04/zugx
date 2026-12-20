@@ -48,8 +48,6 @@ points = [
   { km = 130.034, kind = "station", label = "Piano Orizzontale dei Giovi", pos = [44.53097, 8.91925] },
   { km = 141.628, kind = "station", label = "Genova Rivarolo", pos = [44.43614, 8.89104] },
   { km = 141.709, kind = "station", label = "Rivarolo", pos = [44.4363, 8.89286] },
-  { km = 144.773, kind = "halt", label = "Principe", pos = [44.41733, 8.91772] },
-  { km = 144.773, kind = "halt", label = "Salita San Rocco", pos = [44.41816, 8.91732] },
 ]
 structures = [
   { kind = "bridge", kmFrom = 1.678, kmTo = 1.893, length = 215 },
@@ -387,11 +385,11 @@ lines = [
 ]
 
 [[connections]]
-km = 144.773
-station = "Salita San Rocco"
+km = 141.709
+station = "Rivarolo"
 lines = [
-  { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", km = 2.833 },
-  { id = "ferrovia-torino-genova", name = "Ferrovia Torino-Genova", km = 158.99 },
-  { id = "ferrovia-torino-genova-alta-velocita", name = "Ferrovia Torino-Genova (alta velocità)", km = 2.835 },
-  { id = "linea-storica-dei-giovi", name = "Linea Storica dei Giovi", km = 5.085 },
+  { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", km = 6.094 },
+  { id = "ferrovia-torino-genova", name = "Ferrovia Torino-Genova", km = 155.078 },
+  { id = "ferrovia-torino-genova-alta-velocita", name = "Ferrovia Torino-Genova (alta velocità)", km = 6.098 },
+  { id = "linea-storica-dei-giovi", name = "Linea Storica dei Giovi", km = 8.207 },
 ]

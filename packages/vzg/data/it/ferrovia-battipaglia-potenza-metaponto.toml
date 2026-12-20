@@ -29,10 +29,7 @@ points = [
   { km = 69.314, kind = "station", label = "Franciosa", pos = [40.67849, 15.6247] },
   { km = 74.38, kind = "station", label = "Picerno", pos = [40.64016, 15.64153], uic = "8309833" },
   { km = 81.171, kind = "station", label = "Tito", pos = [40.60734, 15.69823], uic = "8309834" },
-  { km = 90.581, kind = "station", label = "Terminal Gallitello", pos = [40.62795, 15.79734] },
-  { km = 91.02, kind = "station", label = "Potenza Inferiore Scalo", pos = [40.62817, 15.80251] },
   { km = 91.432, kind = "station", label = "Potenza Centrale", pos = [40.62947, 15.80679], uic = "8311420" },
-  { km = 91.468, kind = "halt", label = "Potenza Inferiore", pos = [40.63013, 15.80663] },
   { km = 113.442, kind = "station", label = "Trivigno", pos = [40.58858, 15.99783], uic = "8311452" },
   { km = 115.974, kind = "station", label = "Albano di Lucania", pos = [40.57471, 16.02132], uic = "8311453" },
   { km = 138.31, kind = "station", label = "Grassano-Garaguso-Tricarico", pos = [40.59334, 16.24111], uic = "8311456" },
@@ -317,25 +314,11 @@ lines = [
 ]
 
 [[connections]]
-km = 90.581
-station = "Terminal Gallitello"
+km = 91.432
+station = "Potenza Centrale"
 lines = [
-  { id = "ferrovia-altamura-avigliano-potenza", name = "Ferrovia Altamura – Avigliano – Potenza", km = 0.015 },
-]
-
-[[connections]]
-km = 91.02
-station = "Potenza Inferiore Scalo"
-lines = [
-  { id = "ferrovia-foggia-potenza", ref = "134", name = "Ferrovia Foggia – Potenza", km = 111.272 },
-]
-
-[[connections]]
-km = 91.468
-station = "Potenza Inferiore"
-lines = [
-  { id = "ferrovia-foggia-potenza", ref = "134", name = "Ferrovia Foggia – Potenza", km = 110.928 },
-  { id = "ferrovia-altamura-avigliano-potenza", name = "Ferrovia Altamura – Avigliano – Potenza", km = 0.883 },
+  { id = "ferrovia-foggia-potenza", ref = "134", name = "Ferrovia Foggia – Potenza", km = 110.963 },
+  { id = "ferrovia-altamura-avigliano-potenza", name = "Ferrovia Altamura – Avigliano – Potenza", km = 0.881 },
 ]
 
 [[connections]]

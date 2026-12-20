@@ -17,7 +17,6 @@ points = [
   { km = 3.631, kind = "halt", label = "Genova Via Di Francia", pos = [44.40944, 8.90111] },
   { km = 4.647, kind = "station", label = "Dinegro", pos = [44.41396, 8.91223] },
   { km = 5.085, kind = "station", label = "Principe", pos = [44.41733, 8.91772] },
-  { km = 5.085, kind = "halt", label = "Salita San Rocco", pos = [44.41816, 8.91732] },
   { km = 8.207, kind = "station", label = "Rivarolo", pos = [44.4363, 8.89286] },
   { km = 8.272, kind = "station", label = "Genova Rivarolo", pos = [44.43614, 8.89104] },
   { km = 10.981, kind = "station", label = "Genova Bolzaneto", pos = [44.45921, 8.90032] },
@@ -154,9 +153,15 @@ lines = [
 km = 5.085
 station = "Principe"
 lines = [
-  { id = "ferrovia-milano-genova", name = "Ferrovia Milano-Genova", km = 144.773 },
   { id = "ferrovia-milano-genova-alta-velocita", name = "Ferrovia Milano-Genova (alta velocità)", km = 2.75 },
   { id = "ferrovia-torino-genova-alta-velocita", name = "Ferrovia Torino-Genova (alta velocità)", km = 2.776 },
+]
+
+[[connections]]
+km = 8.207
+station = "Rivarolo"
+lines = [
+  { id = "ferrovia-milano-genova", name = "Ferrovia Milano-Genova", km = 141.709 },
 ]
 
 [[connections]]

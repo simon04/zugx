@@ -29,7 +29,6 @@ points = [
   { km = 0.198, kind = "signal", label = "P 919", signal = "main", dir = 1 },
   { km = 0.502, kind = "signal", signal = "distant", dir = -1 },
   { km = 0.594, kind = "halt", label = "Börsenplatz", pos = [48.78015, 9.1764] },
-  { km = 0.608, kind = "halt", label = "Schlossplatz", pos = [48.77886, 9.17898] },
   { km = 0.77, kind = "signal", signal = "distant", dir = 1 },
   { km = 0.778, kind = "signal", signal = "distant", dir = -1 },
   { km = 0.817, kind = "signal", signal = "distant", dir = 1 },
@@ -43,7 +42,6 @@ points = [
   { km = 1.099, kind = "signal", signal = "stop", dir = 1 },
   { km = 1.135, kind = "signal", signal = "stop", dir = 1 },
   { km = 1.139, kind = "signal", label = "929", signal = "main", dir = 1 },
-  { km = 1.197, kind = "halt", label = "Rotebühlplatz", pos = [48.77447, 9.17277] },
   { km = 1.306, kind = "signal", signal = "distant", dir = 1 },
   { km = 1.361, kind = "signal", signal = "distant", dir = 1 },
   { km = 1.434, kind = "signal", signal = "distant", dir = 1 },
@@ -236,15 +234,6 @@ lines = [
   { id = "4800", ref = "4800", name = "4800 Stuttgart - Bretten Strw 4130/4800", km = 0.213 },
   { id = "4801", ref = "4801", name = "4801 Stuttgart Hbf - Bietigheim-Bissingen", km = 0.261 },
   { id = "4860", ref = "4860", name = "Gäubahn", km = 0.203 },
-]
-
-[[connections]]
-km = 0.086
-station = "Hauptbahnhof"
-lines = [
-  { id = "4700", ref = "4700", name = "4700 Stuttgart - Neu-Ulm", km = 0.105 },
-  { id = "4800", ref = "4800", name = "4800 Stuttgart - Bretten Strw 4130/4800", km = 0.146 },
-  { id = "4801", ref = "4801", name = "4801 Stuttgart Hbf - Bietigheim-Bissingen", km = 0.261 },
 ]
 
 [[connections]]

@@ -15,7 +15,6 @@ points = [
   { km = 0.349, kind = "signal", label = "n5", signal = "distant", dir = 1, measured = true },
   { km = 0.563, kind = "signal", label = "T5/h", signal = "distant,main,shunting", dir = -1, measured = true },
   { km = 0.772, kind = "signal", label = "P5/q", signal = "distant,main,shunting", dir = 1, measured = true },
-  { km = 0.857, kind = "station", label = "Innsbruck Stubaitalbf", pos = [47.25354, 11.39771] },
   { km = 0.865, kind = "signal", label = "V627H", signal = "shunting", dir = -1, measured = true },
   { km = 0.932, kind = "signal", label = "V627R", signal = "shunting", dir = 1, measured = true },
   { km = 1.02, kind = "signal", label = "V637H", signal = "shunting", dir = -1, measured = true },
@@ -33,14 +32,6 @@ segments = [
   { line = "{ol_HmzqdAx@tD|A~OM|D}C~RYzEhBj`A", v = 60 },
 ]
 posts = [[1, 47.25473, 11.39593], [2, 47.25495, 11.38304]]
-
-[[connections]]
-km = 0.857
-station = "Innsbruck Stubaitalbf"
-lines = [
-  { id = "101-05", ref = "101 05", name = "Arlbergbahn", km = 0.863 },
-  { id = "stubaitalbahn", name = "Stubaitalbahn", km = 0.014 },
-]
 
 [[connections]]
 km = 1.355

@@ -16,10 +16,8 @@ curves = [[1.08, 1.5, 690], [12.05, 12.36, 2100], [17.56, 17.9, 2080], [21.54, 2
 points = [
   { km = 0, kind = "station", label = "Bari Centrale", pos = [41.11767, 16.87007], uic = "8311119" },
   { km = 0, kind = "station", label = "Bari Centrale (FSE)", pos = [41.11723, 16.87063] },
-  { km = 0.161, kind = "station", label = "Bari Centrale (FAL)", pos = [41.11846, 16.86813] },
   { km = 0.161, kind = "station", label = "Bari Centrale (FT)", pos = [41.11831, 16.86815] },
   { km = 0.659, kind = "halt", label = "Quintino Sella", pos = [41.11807, 16.86221] },
-  { km = 1.286, kind = "station", label = "Bari Scalo", pos = [41.11495, 16.8543] },
   { km = 1.548, kind = "halt", label = "Brigata Bari", pos = [41.11805, 16.85202] },
   { km = 2.072, kind = "halt", label = "Francesco Crispi", pos = [41.12025, 16.84648] },
   { km = 4.253, kind = "stop", label = "Bari Zona Industriale", pos = [41.10281, 16.81248] },
@@ -57,8 +55,6 @@ points = [
   { km = 292.365, kind = "station", label = "Napoli Afragola", pos = [40.93182, 14.33157], uic = "8309988" },
   { km = 294.542, kind = "stop", label = "Casalnuovo", pos = [40.91215, 14.32809] },
   { km = 294.542, kind = "station", label = "Casalnuovo (RFI)", pos = [40.91215, 14.32807] },
-  { km = 299.423, kind = "station", label = "Botteghelle", pos = [40.87219, 14.3156] },
-  { km = 301.345, kind = "station", label = "Poggioreale", pos = [40.86653, 14.29319] },
   { km = 302.179, kind = "halt", label = "Traccia", uic = "8309122", pos = [40.85833, 14.29738] },
   { km = 303.031, kind = "station", label = "Napoli Gianturco", uic = "8309110", pos = [40.85389, 14.2878] },
   { km = 304.08, kind = "station", label = "Napoli Centrale", pos = [40.85302, 14.27314], uic = "8309218" },
@@ -222,16 +218,10 @@ lines = [
 ]
 
 [[connections]]
-km = 1.286
-station = "Bari Scalo"
-lines = [
-  { id = "ferrovia-bari-matera", name = "Ferrovia Bari – Matera", km = 72.766 },
-]
-
-[[connections]]
 km = 1.548
 station = "Brigata Bari"
 lines = [
+  { id = "ferrovia-bari-matera", name = "Ferrovia Bari – Matera", km = 73.113 },
   { id = "ferrovia-bari-taranto", name = "Ferrovia Bari-Taranto", km = 1.545 },
   { id = "ferrovia-taranto-bari", name = "Ferrovia Taranto-Bari", km = 102.449 },
 ]
@@ -306,18 +296,11 @@ lines = [
 ]
 
 [[connections]]
-km = 299.423
-station = "Botteghelle"
+km = 302.179
+station = "Traccia"
 lines = [
-  { id = "ferrovia-napoli-nola-baiano", name = "Ferrovia Napoli – Nola – Baiano", km = 5.416 },
-  { id = "ferrovia-napoli-salerno-alta-velocita", name = "Ferrovia Napoli-Salerno (alta velocità)", km = 5.402 },
-]
-
-[[connections]]
-km = 301.345
-station = "Poggioreale"
-lines = [
-  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", km = 2.942 },
+  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", km = 2.116 },
+  { id = "ferrovia-napoli-salerno-alta-velocita", name = "Ferrovia Napoli-Salerno (alta velocità)", km = 2.647 },
 ]
 
 [[connections]]

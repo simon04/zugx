@@ -51,7 +51,6 @@ points = [
   { km = 106.411, kind = "stop", label = "Cuzzago", pos = [45.99384, 8.37276] },
   { km = 110.087, kind = "station", label = "Premosello-Chiovenda", pos = [46.00248, 8.32718], ele = 222 },
   { km = 112.668, kind = "stop", label = "Vogogna Ossola", pos = [46.00581, 8.29456] },
-  { km = 125.504, kind = "station", label = "Domodossola SSIF", pos = [46.11443, 8.29752] },
   { km = 125.601, kind = "station", label = "Domodossola", pos = [46.11542, 8.2964], uic = "8501607", ele = 270 },
   { km = 125.897, kind = "signal", label = "D S3", signal = "main", dir = 1 },
 ]
@@ -283,8 +282,8 @@ lines = [
 ]
 
 [[connections]]
-km = 125.504
-station = "Domodossola SSIF"
+km = 112.668
+station = "Vogogna Ossola"
 lines = [
-  { id = "ferrovia-domodossola-novara", name = "Ferrovia Domodossola-Novara", km = 0 },
+  { id = "ferrovia-domodossola-novara", name = "Ferrovia Domodossola-Novara", km = 14.323 },
 ]

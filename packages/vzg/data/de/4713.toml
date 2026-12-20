@@ -28,7 +28,6 @@ points = [
   { km = -0.729, kind = "signal", label = "S522", signal = "distant,main,speed_limit_distant,traversable", dir = 1 },
   { km = -0.592, kind = "signal", label = "N 524", signal = "distant,main", dir = -1 },
   { km = -0.428, kind = "signal", signal = "speed_limit", dir = -1 },
-  { km = -0.36, kind = "station", label = "Milchhof", pos = [48.79349, 9.18986] },
   { km = -0.359, kind = "signal", signal = "minor", dir = 1 },
   { km = -0.324, kind = "signal", signal = "speed_limit_distant", dir = 1 },
   { km = -0.205, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = 1 },
@@ -36,7 +35,6 @@ points = [
   { km = -0.059, kind = "signal", signal = "route", dir = 1 },
   { km = -0.057, kind = "signal", signal = "speed_limit", dir = -1 },
   { km = 0.013, kind = "signal", signal = "speed_limit", dir = 1 },
-  { km = 0.076, kind = "station", label = "Budapester Platz", pos = [48.79047, 9.18572] },
   { km = 0.218, kind = "signal", label = "R 025", signal = "distant,main,minor,speed_limit", dir = -1 },
   { km = 0.25, kind = "signal", label = "XXIV", signal = "speed_limit", dir = 1 },
   { km = 0.265, kind = "signal", signal = "departure", dir = -1 },
@@ -70,12 +68,10 @@ points = [
   { km = 1.002, kind = "signal", signal = "speed_limit", dir = -1 },
   { km = 1.002, kind = "signal", label = "B 529", signal = "distant,main,traversable", dir = -1 },
   { km = 1.002, kind = "signal", label = "WVa", signal = "distant", dir = 1 },
-  { km = 1.002, kind = "halt", label = "Mineralbäder", pos = [48.79687, 9.20562] },
   { km = 1.003, kind = "signal", signal = "combined,train_protection,traversable", dir = -1 },
   { km = 1.003, kind = "signal", label = "P3", signal = "distant,main,minor,speed_limit,traversable", dir = -1 },
   { km = 1.003, kind = "signal", label = "II", signal = "wrong_road", dir = -1 },
   { km = 1.003, kind = "signal", signal = "minor", dir = 1 },
-  { km = 1.003, kind = "halt", label = "Mercedesstraße", pos = [48.80003, 9.21182] },
   { km = 1.003, kind = "halt", label = "Bad Cannstatt Wilhelmsplatz", pos = [48.80272, 9.21574] },
   { km = 1.004, kind = "signal", signal = "speed_limit", dir = 1 },
   { km = 1.004, kind = "signal", signal = "minor", dir = -1 },
@@ -194,20 +190,10 @@ segments = [
 posts = [[8, 48.82523, 9.2945], [7, 48.82301, 9.28039], [6, 48.8196, 9.26858], [5, 48.81636, 9.25487], [4, 48.81398, 9.24213], [3, 48.80928, 9.23254], [2, 48.80221, 9.24037], [1, 48.79119, 9.18994], [0, 48.79016, 9.18747], [-1, 48.79564, 9.19827], [-2, 48.80113, 9.20905]]
 
 [[connections]]
-km = -0.36
-station = "Milchhof"
-lines = [
-  { id = "4700", ref = "4700", name = "4700 Stuttgart - Neu-Ulm", km = 1.14 },
-  { id = "4701", ref = "4701", name = "4701 Stuttgart Hbf - Plochingen", km = 1.166 },
-  { id = "4800", ref = "4800", name = "4800 Stuttgart - Bretten Strw 4130/4800", km = 1.221 },
-  { id = "4801", ref = "4801", name = "4801 Stuttgart Hbf - Bietigheim-Bissingen", km = 1.166 },
-  { id = "4860", ref = "4860", name = "Gäubahn", km = 1.192 },
-]
-
-[[connections]]
 km = 0.423
 station = "Stuttgart Hauptbahnhof"
 lines = [
+  { id = "4700", ref = "4700", name = "4700 Stuttgart - Neu-Ulm", km = 0.196 },
   { id = "4800", ref = "4800", name = "4800 Stuttgart - Bretten Strw 4130/4800", km = 0.213 },
   { id = "4801", ref = "4801", name = "4801 Stuttgart Hbf - Bietigheim-Bissingen", km = 0.261 },
   { id = "4860", ref = "4860", name = "Gäubahn", km = 0.203 },
@@ -216,9 +202,10 @@ lines = [
 
 [[connections]]
 km = 1.003
-station = "Mercedesstraße"
+station = "Bad Cannstatt Wilhelmsplatz"
 lines = [
-  { id = "4710", ref = "4710", name = "4710 Stuttgart-Bad Cannstatt - Nördlingen", km = -0.442 },
+  { id = "4701", ref = "4701", name = "4701 Stuttgart Hbf - Plochingen", km = 3.313 },
+  { id = "4710", ref = "4710", name = "4710 Stuttgart-Bad Cannstatt - Nördlingen", km = -0.153 },
 ]
 
 [[connections]]

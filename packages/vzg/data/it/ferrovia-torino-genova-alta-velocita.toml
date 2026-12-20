@@ -19,7 +19,6 @@ points = [
   { km = 2.593, kind = "station", label = "Genova Piazza Principe", pos = [44.41702, 8.92113], uic = "8304700" },
   { km = 2.685, kind = "halt", label = "Genova Piazza Principe sotterranea", uic = "8304701", pos = [44.41605, 8.91973] },
   { km = 2.776, kind = "station", label = "Principe", pos = [44.41733, 8.91772] },
-  { km = 2.835, kind = "halt", label = "Salita San Rocco", pos = [44.41816, 8.91732] },
   { km = 6.098, kind = "station", label = "Rivarolo", pos = [44.4363, 8.89286] },
   { km = 6.18, kind = "station", label = "Genova Rivarolo", pos = [44.43614, 8.89104] },
   { km = 17.779, kind = "station", label = "Piano Orizzontale dei Giovi", pos = [44.53097, 8.91925] },
@@ -254,8 +253,14 @@ lines = [
 km = 2.776
 station = "Principe"
 lines = [
-  { id = "ferrovia-milano-genova", name = "Ferrovia Milano-Genova", km = 144.773 },
   { id = "linea-storica-dei-giovi", name = "Linea Storica dei Giovi", km = 5.085 },
+]
+
+[[connections]]
+km = 6.098
+station = "Rivarolo"
+lines = [
+  { id = "ferrovia-milano-genova", name = "Ferrovia Milano-Genova", km = 141.709 },
 ]
 
 [[connections]]

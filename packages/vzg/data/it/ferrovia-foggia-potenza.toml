@@ -34,11 +34,8 @@ points = [
   { km = 106.228, kind = "stop", label = "Potenza Macchia Romana", pos = [40.65188, 15.80246] },
   { km = 107.172, kind = "station", label = "Potenza Superiore", pos = [40.64578, 15.80107], uic = "8311217" },
   { km = 107.185, kind = "station", label = "Potenza Santa Maria", pos = [40.64557, 15.80101] },
-  { km = 107.582, kind = "halt", label = "Potenza Rione Mancusi", pos = [40.64149, 15.80339] },
   { km = 108.213, kind = "stop", label = "Potenza Università", pos = [40.64323, 15.81171], uic = "8311001" },
-  { km = 110.928, kind = "halt", label = "Potenza Inferiore", pos = [40.63013, 15.80663] },
   { km = 110.963, kind = "station", label = "Potenza Centrale", pos = [40.62947, 15.80679], uic = "8311420" },
-  { km = 111.272, kind = "station", label = "Potenza Inferiore Scalo", pos = [40.62817, 15.80251] },
 ]
 structures = [
   { kind = "bridge", kmFrom = 0.463, kmTo = 0.478, length = 15 },
@@ -252,16 +249,9 @@ lines = [
 ]
 
 [[connections]]
-km = 110.928
-station = "Potenza Inferiore"
+km = 110.963
+station = "Potenza Centrale"
 lines = [
-  { id = "ferrovia-battipaglia-potenza-metaponto", ref = "124;135", name = "Ferrovia Battipaglia – Potenza – Metaponto", km = 91.468 },
-]
-
-[[connections]]
-km = 111.272
-station = "Potenza Inferiore Scalo"
-lines = [
-  { id = "ferrovia-battipaglia-potenza-metaponto", ref = "124;135", name = "Ferrovia Battipaglia – Potenza – Metaponto", km = 91.02 },
-  { id = "ferrovia-altamura-avigliano-potenza", name = "Ferrovia Altamura – Avigliano – Potenza", km = 0.46 },
+  { id = "ferrovia-battipaglia-potenza-metaponto", ref = "124;135", name = "Ferrovia Battipaglia – Potenza – Metaponto", km = 91.432 },
+  { id = "ferrovia-altamura-avigliano-potenza", name = "Ferrovia Altamura – Avigliano – Potenza", km = 0.881 },
 ]

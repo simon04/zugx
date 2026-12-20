@@ -542,7 +542,6 @@ points = [
   { km = 96.4, kind = "signal", signal = "crossing_distant", dir = -1 },
   { km = 96.616, kind = "signal", signal = "crossing_distant", dir = 1 },
   { km = 96.861, kind = "signal", signal = "crossing_distant", dir = 1 },
-  { km = 97.275, kind = "halt", label = "Kitzsteinhornstraße", pos = [47.302, 12.79417] },
   { km = 97.6, kind = "signal", label = "a", signal = "distant", dir = 1, measured = true },
   { km = 97.839, kind = "signal", signal = "speed_limit", dir = -1 },
   { km = 97.934, kind = "signal", signal = "snowplow", dir = 1 },
@@ -1734,7 +1733,6 @@ points = [
   { km = 96.4, kind = "signal", signal = "crossing_distant", dir = -1 },
   { km = 96.616, kind = "signal", signal = "crossing_distant", dir = 1 },
   { km = 96.861, kind = "signal", signal = "crossing_distant", dir = 1 },
-  { km = 97.275, kind = "halt", label = "Kitzsteinhornstraße", pos = [47.302, 12.79417] },
   { km = 97.6, kind = "signal", label = "a", signal = "distant", dir = 1, measured = true },
   { km = 97.839, kind = "signal", signal = "speed_limit", dir = -1 },
   { km = 97.934, kind = "signal", signal = "snowplow", dir = 1 },
@@ -2420,13 +2418,6 @@ km = 66.505
 station = "Schwarzach-St. Veit"
 lines = [
   { id = "222-01", ref = "222 01", name = "Tauernbahn", km = -0.018 },
-]
-
-[[connections]]
-km = 97.275
-station = "Kitzsteinhornstraße"
-lines = [
-  { id = "267-01", ref = "267 01", name = "267 01 Pinzgauer Lokalbahn", km = 2.216 },
 ]
 
 [[connections]]

@@ -12,10 +12,8 @@ length = 4.843
 speeds = [[0, 2.283, 55, 55], [2.283, 4.843, 30, 30]]
 curves = [[0.73, 1.13, 680], [3.09, 3.14, 1210], [3.15, 3.32, 220], [3.33, 3.47, 920], [3.48, 3.7, 310]]
 points = [
-  { km = 0, kind = "station", label = "Bari Centrale (FAL)", pos = [41.11846, 16.86813] },
   { km = 0, kind = "station", label = "Bari Centrale (FT)", pos = [41.11831, 16.86815] },
   { km = 0.314, kind = "halt", label = "Quintino Sella", pos = [41.11807, 16.86221] },
-  { km = 0.937, kind = "station", label = "Bari Scalo", pos = [41.11495, 16.8543] },
   { km = 1.205, kind = "halt", label = "Brigata Bari", pos = [41.11805, 16.85202] },
   { km = 1.73, kind = "halt", label = "Francesco Crispi", pos = [41.12025, 16.84648] },
   { km = 3.974, kind = "halt", label = "Bari Zona Industriale", pos = [41.12928, 16.82339] },
@@ -47,13 +45,6 @@ lines = [
   { id = "ferrovia-bari-taranto", name = "Ferrovia Bari-Taranto", km = 0 },
   { id = "ferrovia-taranto-bari", name = "Ferrovia Taranto-Bari", km = 103.83 },
   { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 0 },
-]
-
-[[connections]]
-km = 0.937
-station = "Bari Scalo"
-lines = [
-  { id = "ferrovia-bari-matera", name = "Ferrovia Bari – Matera", km = 72.766 },
 ]
 
 [[connections]]

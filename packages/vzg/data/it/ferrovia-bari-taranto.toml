@@ -16,10 +16,8 @@ curves = [[0.21, 0.38, 1720], [0.39, 0.54, 580], [0.75, 0.9, 2140], [0.91, 1.1, 
 points = [
   { km = 0, kind = "station", label = "Bari Centrale", pos = [41.11767, 16.87007], uic = "8311119" },
   { km = 0, kind = "station", label = "Bari Centrale (FSE)", pos = [41.11723, 16.87063] },
-  { km = 0.161, kind = "station", label = "Bari Centrale (FAL)", pos = [41.11846, 16.86813] },
   { km = 0.161, kind = "station", label = "Bari Centrale (FT)", pos = [41.11831, 16.86815] },
   { km = 0.66, kind = "halt", label = "Quintino Sella", pos = [41.11807, 16.86221] },
-  { km = 1.297, kind = "station", label = "Bari Scalo", pos = [41.11495, 16.8543] },
   { km = 1.545, kind = "halt", label = "Brigata Bari", pos = [41.11805, 16.85202] },
   { km = 4.695, kind = "station", label = "Bari Villaggio del Lavoratore", pos = [41.10415, 16.82273], uic = "8311003" },
   { km = 9.69, kind = "station", label = "Modugno", pos = [41.07176, 16.78517] },
@@ -153,17 +151,11 @@ lines = [
 ]
 
 [[connections]]
-km = 1.297
-station = "Bari Scalo"
-lines = [
-  { id = "ferrovia-bari-matera", name = "Ferrovia Bari – Matera", km = 72.766 },
-]
-
-[[connections]]
 km = 1.545
 station = "Brigata Bari"
 lines = [
   { id = "ferrovia-adriatica", ref = "84;102;103;104;132;133", name = "Ferrovia Adriatica", km = 646.999 },
+  { id = "ferrovia-bari-matera", name = "Ferrovia Bari – Matera", km = 73.113 },
   { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 1.548 },
 ]
 

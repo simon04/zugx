@@ -14,12 +14,9 @@ speeds = [[0, 1.623, 60, 60], [1.623, 5.359, 80, 80], [5.359, 7.868, 145, 145], 
 curves = [[1.23, 1.5, 460], [1.76, 1.82, 870], [1.83, 2.28, 230], [2.29, 2.33, 820], [2.74, 2.93, 1130], [2.94, 3.16, 470], [3.23, 3.96, 480], [4.33, 4.74, 1340], [5.03, 6.34, 1120], [7.5, 9.35, 1180], [9.82, 10.34, 1360], [35.09, 35.57, 2240], [35.77, 36.76, 2240], [37.14, 37.66, 2300], [43.3, 43.97, 1210], [44.13, 45.15, 1250], [53.17, 53.34, 2330], [53.35, 53.74, 930], [53.98, 54.2, 300]]
 points = [
   { km = 0, kind = "station", label = "Napoli Piazza Garibaldi", uic = "8309109", pos = [40.85245, 14.27047] },
-  { km = 0.004, kind = "station", label = "Napoli Garibaldi", pos = [40.85104, 14.27328] },
   { km = 0.033, kind = "station", label = "Napoli Centrale", pos = [40.85302, 14.27314], uic = "8309218" },
   { km = 1.256, kind = "station", label = "Napoli Gianturco", uic = "8309110", pos = [40.85389, 14.2878] },
   { km = 2.647, kind = "halt", label = "Traccia", uic = "8309122", pos = [40.85833, 14.29738] },
-  { km = 3.524, kind = "station", label = "Poggioreale", pos = [40.86653, 14.29319] },
-  { km = 5.402, kind = "station", label = "Botteghelle", pos = [40.87219, 14.3156] },
   { km = 53.874, kind = "station", label = "Duomo-Via Vernieri", pos = [40.6814, 14.76235] },
   { km = 54.874, kind = "station", label = "Salerno", pos = [40.6755, 14.77262], uic = "8309818" },
 ]
@@ -86,6 +83,7 @@ lines = [
 km = 0.033
 station = "Napoli Centrale"
 lines = [
+  { id = "ferrovia-napoli-nola-baiano", name = "Ferrovia Napoli – Nola – Baiano", km = 0.391 },
   { id = "ferrovia-napoli-ottaviano-sarno", name = "Ferrovia Napoli – Ottaviano – Sarno", km = 0.373 },
   { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", km = 25.433 },
   { id = "ferrovia-roma-cassino-napoli-partenza", name = "Ferrovia Roma – Cassino – Napoli (partenza)", km = 25.439 },
@@ -100,22 +98,15 @@ lines = [
 ]
 
 [[connections]]
-km = 3.524
-station = "Poggioreale"
+km = 2.647
+station = "Traccia"
 lines = [
-  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", km = 2.942 },
-  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", km = 193.575 },
-]
-
-[[connections]]
-km = 5.402
-station = "Botteghelle"
-lines = [
-  { id = "ferrovia-napoli-nola-baiano", name = "Ferrovia Napoli – Nola – Baiano", km = 5.416 },
-  { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", km = 20.777 },
-  { id = "ferrovia-roma-cassino-napoli-partenza", name = "Ferrovia Roma – Cassino – Napoli (partenza)", km = 20.782 },
-  { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", km = 5.403 },
-  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 299.423 },
+  { id = "ferrovia-roma-formia-napoli", ref = "117;122", name = "Ferrovia Roma – Formia – Napoli", km = 2.116 },
+  { id = "ferrovia-foggia-napoli", ref = "126", name = "Ferrovia Foggia – Napoli", km = 194.401 },
+  { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", km = 23.537 },
+  { id = "ferrovia-roma-cassino-napoli-partenza", name = "Ferrovia Roma – Cassino – Napoli (partenza)", km = 23.538 },
+  { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", km = 2.648 },
+  { id = "napoli-bari-av-ac", name = "Napoli-Bari AV/AC", km = 302.179 },
 ]
 
 [[connections]]

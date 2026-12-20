@@ -14,7 +14,6 @@ speeds = [[6.645, 11.205, 120, 120], [11.205, 18.606, 80, 80], [18.606, 19.565, 
 curves = [[6.839, 7.514, 830], [7.605, 7.973, 790], [8.525, 9.373, 800], [9.68, 10.456, 920], [11.263, 11.539, 1270], [12.217, 12.55, 1930], [13.244, 13.649, 1870], [14.16, 14.796, 970], [14.899, 15.445, 980], [16.33, 16.951, 1140], [17.099, 17.76, 600], [17.923, 18.362, 750], [18.706, 19.277, 740], [19.485, 19.933, 560], [21.722, 21.939, 1320], [22.061, 22.504, 1040], [23.366, 23.526, 1930], [24.745, 25.33, 1010], [25.605, 26.391, 990], [28.047, 28.368, 960], [29.657, 30.005, 1210], [31.776, 32.106, 850], [33.484, 33.936, 1000], [34.037, 34.49, 1040], [35.479, 36.774, 990], [36.907, 37.33, 850]]
 points = [
   { km = 6.375, kind = "station", label = "Huopalahti", uic = "1000072", pos = [60.21834, 24.8935], measured = true },
-  { km = 6.645, kind = "station", label = "Huopalahden asema", pos = [60.2187, 24.89262] },
   { km = 6.652, kind = "signal", label = "P201", signal = "distant,main", dir = 1 },
   { km = 7.48, kind = "station", label = "Valimo", uic = "1000847", pos = [60.22203, 24.87583], measured = true },
   { km = 8.12, kind = "signal", label = "E281", signal = "distant,main,station_distant", dir = -1 },
@@ -23,11 +22,8 @@ points = [
   { km = 9.28, kind = "signal", label = "E351", signal = "distant,main", dir = -1 },
   { km = 9.511, kind = "station", label = "Mäkkylä", uic = "1000693", pos = [60.22125, 24.8431], measured = true },
   { km = 9.762, kind = "signal", label = "P351", signal = "distant,main,station_distant", dir = 1 },
-  { km = 10.196, kind = "station", label = "Vermo", pos = [60.21696, 24.83246] },
-  { km = 10.69, kind = "station", label = "Perkkaa", pos = [60.21734, 24.823] },
   { km = 11.019, kind = "signal", label = "E301", signal = "distant,main", dir = -1 },
   { km = 11.148, kind = "station", label = "Leppävaara", pos = [60.21936, 24.81352], uic = "1000068" },
-  { km = 11.211, kind = "station", label = "Leppävaaran asema", pos = [60.21784, 24.81381] },
   { km = 11.46, kind = "signal", label = "P301", signal = "distant,main", dir = 1 },
   { km = 12.01, kind = "signal", signal = "catenary_mast,electricity", dir = 1 },
   { km = 12.364, kind = "signal", signal = "catenary_mast,station_distant", dir = 1 },
@@ -149,11 +145,8 @@ points = [
   { km = 10.952, kind = "signal", label = "P282", signal = "distant,main", dir = 1 },
   { km = 11.558, kind = "signal", label = "E352", signal = "distant,main", dir = -1 },
   { km = 11.966, kind = "signal", label = "P352", signal = "distant,main,station_distant", dir = 1 },
-  { km = 12.335, kind = "station", label = "Vermo", pos = [60.21696, 24.83246] },
-  { km = 12.755, kind = "station", label = "Perkkaa", pos = [60.21734, 24.823] },
   { km = 13.033, kind = "signal", label = "E302", signal = "distant,main", dir = -1 },
   { km = 13.143, kind = "station", label = "Leppävaara", pos = [60.21936, 24.81352], uic = "1000068" },
-  { km = 13.195, kind = "station", label = "Leppävaaran asema", pos = [60.21784, 24.81381] },
   { km = 13.406, kind = "signal", label = "P302", signal = "distant,main", dir = 1 },
   { km = 13.863, kind = "signal", signal = "catenary_mast,electricity", dir = 1 },
   { km = 14.166, kind = "signal", signal = "catenary_mast,station_distant", dir = 1 },
@@ -255,10 +248,3 @@ segments = [
   { line = "uy|mJchftCqC~OiAxLqBxiA", v = 110 },
 ]
 posts = [[7, 60.21751, 24.89613], [8, 60.21188, 24.91297], [9, 60.21759, 24.89567], [10, 60.22222, 24.87747], [11, 60.22377, 24.85701], [12, 60.21967, 24.83868], [13, 60.21911, 24.8183], [14, 60.21924, 24.79746], [15, 60.21731, 24.77693], [16, 60.21649, 24.75616], [17, 60.2125, 24.73711], [18, 60.20947, 24.71735], [19, 60.20726, 24.69846], [20, 60.2066, 24.67809], [21, 60.20548, 24.65836], [22, 60.20175, 24.63884], [23, 60.19718, 24.62041], [24, 60.19071, 24.60409], [25, 60.18588, 24.58952], [26, 60.18443, 24.57234], [27, 60.17867, 24.55939], [28, 60.17166, 24.5489], [29, 60.16336, 24.54231], [30, 60.155, 24.53591], [31, 60.14742, 24.52629], [32, 60.13972, 24.51712], [33, 60.13396, 24.50343], [34, 60.12754, 24.49133], [35, 60.12117, 24.47913], [36, 60.11642, 24.46428], [37, 60.11874, 24.4475], [38, 60.11994, 24.42995]]
-
-[[connections]]
-km = 6.645
-station = "Huopalahden asema"
-lines = [
-  { id = "123", ref = "123", name = "Vantaankosken rata", km = 6.627 },
-]

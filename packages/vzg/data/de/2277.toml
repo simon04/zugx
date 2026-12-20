@@ -54,7 +54,6 @@ points = [
   { km = 82.096, kind = "station", label = "Essen-Altenessen", uic = "8001900", pos = [51.48428, 7.00684] },
   { km = 82.104, kind = "signal", label = "N3", signal = "distant,main,minor", dir = 1 },
   { km = 82.233, kind = "signal", signal = "minor", dir = -1 },
-  { km = 82.237, kind = "station", label = "Altenessen Bf", pos = [51.48408, 7.00908] },
 ]
 structures = [
   { kind = "bridge", kmFrom = 76.815, kmTo = 76.834, length = 20 },
@@ -95,8 +94,8 @@ lines = [
 ]
 
 [[connections]]
-km = 82.237
-station = "Altenessen Bf"
+km = 82.096
+station = "Essen-Altenessen"
 lines = [
-  { id = "2650", ref = "2650", name = "2650 Köln-Deutz - Hamm", km = 82.274 },
+  { id = "2650", ref = "2650", name = "2650 Köln-Deutz - Hamm", km = 82.125 },
 ]

@@ -121,7 +121,6 @@ points = [
   { km = 34.069, kind = "signal", label = "62 C", signal = "combined,speed_limit", dir = 1 },
   { km = 34.188, kind = "signal", signal = "shunting", dir = -1 },
   { km = 34.402, kind = "signal", signal = "distant,speed_limit_distant" },
-  { km = 34.473, kind = "station", label = "Zittau (SOEG)", ele = 263, pos = [50.90384, 14.80723] },
 ]
 structures = [
   { kind = "bridge", kmFrom = 11.583, kmTo = 11.623, length = 40 },
@@ -152,12 +151,4 @@ km = 11.117
 station = "Hagenwerder"
 lines = [
   { id = "6590", ref = "6590", name = "6590 Görlitz - Hagenwerder", km = 9.795 },
-]
-
-[[connections]]
-km = 34.473
-station = "Zittau"
-lines = [
-  { id = "6214", ref = "6214", name = "6214 Zittau Grenze - Löbau (Sachs)", km = -11.718 },
-  { id = "6960", ref = "6960", name = "Bahnstrecke Zittau - Oybin", km = 0.266 },
 ]

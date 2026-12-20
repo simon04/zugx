@@ -241,18 +241,14 @@ points = [
   { km = 63.922, kind = "signal", signal = "speed_limit", dir = 1 },
   { km = 63.922, kind = "signal", label = "63ZR3", signal = "combined,minor,speed_limit", dir = 1 },
   { km = 63.988, kind = "signal", signal = "minor", dir = 1 },
-  { km = 64.008, kind = "halt", label = "Weinheim Hbf", pos = [49.55159, 8.6654] },
   { km = 64.048, kind = "signal", label = "63ZS3", signal = "combined,minor,speed_limit", dir = 1 },
   { km = 64.111, kind = "signal", signal = "minor", dir = -1 },
   { km = 64.198, kind = "signal", signal = "speed_limit", dir = 1 },
   { km = 64.199, kind = "signal", signal = "speed_limit", dir = 1 },
   { km = 64.201, kind = "signal", signal = "speed_limit", dir = -1 },
-  { km = 64.298, kind = "station", label = "Weinheim Alter OEG-Bf", pos = [49.54888, 8.66496] },
-  { km = 64.301, kind = "halt", label = "Weinheim Alter OEG-Bahnhof", pos = [49.54917, 8.66503] },
   { km = 64.4, kind = "signal", label = "63ZU103", signal = "combined,speed_limit", dir = -1, measured = true },
   { km = 64.982, kind = "signal", label = "63N103", signal = "combined", dir = 1 },
   { km = 65.192, kind = "signal", signal = "minor", dir = 1 },
-  { km = 65.213, kind = "halt", label = "Rosenbrunnen", pos = [49.54125, 8.66097] },
   { km = 65.289, kind = "signal", signal = "speed_limit_distant", dir = -1 },
   { km = 65.307, kind = "signal", signal = "speed_limit", dir = 1 },
   { km = 65.521, kind = "signal", label = "63FF", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
@@ -643,18 +639,14 @@ points = [
   { km = 63.922, kind = "signal", signal = "speed_limit", dir = 1 },
   { km = 63.922, kind = "signal", label = "63ZR3", signal = "combined,minor,speed_limit", dir = 1 },
   { km = 63.988, kind = "signal", signal = "minor", dir = 1 },
-  { km = 64.008, kind = "halt", label = "Weinheim Hbf", pos = [49.55159, 8.6654] },
   { km = 64.048, kind = "signal", label = "63ZS3", signal = "combined,minor,speed_limit", dir = 1 },
   { km = 64.111, kind = "signal", signal = "minor", dir = -1 },
   { km = 64.198, kind = "signal", signal = "speed_limit", dir = 1 },
   { km = 64.199, kind = "signal", signal = "speed_limit", dir = 1 },
   { km = 64.201, kind = "signal", signal = "speed_limit", dir = -1 },
-  { km = 64.298, kind = "station", label = "Weinheim Alter OEG-Bf", pos = [49.54888, 8.66496] },
-  { km = 64.301, kind = "halt", label = "Weinheim Alter OEG-Bahnhof", pos = [49.54917, 8.66503] },
   { km = 64.4, kind = "signal", label = "63ZU103", signal = "combined,speed_limit", dir = -1, measured = true },
   { km = 64.982, kind = "signal", label = "63N103", signal = "combined", dir = 1 },
   { km = 65.192, kind = "signal", signal = "minor", dir = 1 },
-  { km = 65.213, kind = "halt", label = "Rosenbrunnen", pos = [49.54125, 8.66097] },
   { km = 65.289, kind = "signal", signal = "speed_limit_distant", dir = -1 },
   { km = 65.307, kind = "signal", signal = "speed_limit", dir = 1 },
   { km = 65.521, kind = "signal", label = "63FF", signal = "combined,speed_limit,speed_limit_distant", dir = -1 },
@@ -869,21 +861,6 @@ km = 63.823
 station = "Weinheim Hbf"
 lines = [
   { id = "9400", ref = "9400", name = "1", km = 16.299 },
-]
-
-[[connections]]
-km = 64.298
-station = "Weinheim Alter OEG-Bf"
-lines = [
-  { id = "9400", ref = "9400", name = "1", km = 16.692 },
-  { id = "9401", ref = "9401", km = 0 },
-]
-
-[[connections]]
-km = 65.213
-station = "Rosenbrunnen"
-lines = [
-  { id = "9401", ref = "9401", km = 0.886 },
 ]
 
 [[connections]]

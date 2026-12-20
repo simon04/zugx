@@ -23,7 +23,6 @@ points = [
   { km = -12.1, kind = "signal", label = "62L201X", signal = "minor", dir = 1 },
   { km = -11.952, kind = "signal", signal = "distant,speed_limit_distant" },
   { km = -11.723, kind = "signal", label = "62P2", signal = "main,minor,route,speed_limit", dir = -1 },
-  { km = -11.718, kind = "station", label = "Zittau (SOEG)", ele = 263, pos = [50.90384, 14.80723] },
   { km = -11.666, kind = "station", label = "Zittau", pos = [50.90446, 14.80574], uic = "8006113" },
   { km = -11.594, kind = "signal", label = "62ZR2", signal = "main,minor,speed_limit,wrong_road", dir = 1 },
   { km = -11.506, kind = "signal", label = "62ZU22", signal = "main,minor,route,speed_limit", dir = -1 },
@@ -159,10 +158,9 @@ lines = [
 ]
 
 [[connections]]
-km = -11.718
+km = -11.666
 station = "Zittau"
 lines = [
-  { id = "6589", ref = "6589", name = "6589 Zittau - Hagenwerder", km = 34.473 },
   { id = "6960", ref = "6960", name = "Bahnstrecke Zittau - Oybin", km = 0.266 },
 ]
 

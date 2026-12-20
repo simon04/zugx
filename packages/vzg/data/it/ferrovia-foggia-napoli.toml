@@ -46,11 +46,9 @@ points = [
   { km = 181.139, kind = "station", label = "Sant'Antimo-Sant'Arpino", pos = [40.94914, 14.24744], uic = "8309007" },
   { km = 182.856, kind = "station", label = "Frattamaggiore-Grumo", pos = [40.94001, 14.26363], uic = "8309008" },
   { km = 187.536, kind = "station", label = "Casoria-Afragola", pos = [40.90775, 14.29869], uic = "8309009" },
-  { km = 193.575, kind = "station", label = "Poggioreale", pos = [40.86653, 14.29319] },
   { km = 194.401, kind = "halt", label = "Traccia", uic = "8309122", pos = [40.85833, 14.29738] },
   { km = 195.262, kind = "station", label = "Napoli Gianturco", uic = "8309110", pos = [40.85389, 14.2878] },
   { km = 196.485, kind = "station", label = "Napoli Centrale", pos = [40.85302, 14.27314], uic = "8309218" },
-  { km = 196.513, kind = "station", label = "Napoli Garibaldi", pos = [40.85104, 14.27328] },
   { km = 196.517, kind = "station", label = "Napoli Piazza Garibaldi", uic = "8309109", pos = [40.85245, 14.27047] },
 ]
 structures = [
@@ -251,14 +249,13 @@ lines = [
 ]
 
 [[connections]]
-km = 193.575
-station = "Poggioreale"
+km = 194.401
+station = "Traccia"
 lines = [
-  { id = "ferrovia-napoli-nola-baiano", name = "Ferrovia Napoli – Nola – Baiano", km = 3.413 },
-  { id = "ferrovia-napoli-salerno-alta-velocita", name = "Ferrovia Napoli-Salerno (alta velocità)", km = 3.524 },
-  { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", km = 22.701 },
-  { id = "ferrovia-roma-cassino-napoli-partenza", name = "Ferrovia Roma – Cassino – Napoli (partenza)", km = 22.703 },
-  { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", km = 3.524 },
+  { id = "ferrovia-napoli-salerno-alta-velocita", name = "Ferrovia Napoli-Salerno (alta velocità)", km = 2.647 },
+  { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", km = 23.537 },
+  { id = "ferrovia-roma-cassino-napoli-partenza", name = "Ferrovia Roma – Cassino – Napoli (partenza)", km = 23.538 },
+  { id = "ferrovia-roma-napoli-alta-velocita", name = "Ferrovia Roma – Napoli (alta velocità)", km = 2.648 },
 ]
 
 [[connections]]
@@ -272,6 +269,7 @@ lines = [
 km = 196.485
 station = "Napoli Centrale"
 lines = [
+  { id = "ferrovia-napoli-nola-baiano", name = "Ferrovia Napoli – Nola – Baiano", km = 0.391 },
   { id = "ferrovia-napoli-ottaviano-sarno", name = "Ferrovia Napoli – Ottaviano – Sarno", km = 0.373 },
   { id = "ferrovia-roma-cassino-napoli-arrivo", name = "Ferrovia Roma – Cassino – Napoli (arrivo)", km = 25.433 },
   { id = "ferrovia-roma-cassino-napoli-partenza", name = "Ferrovia Roma – Cassino – Napoli (partenza)", km = 25.439 },
