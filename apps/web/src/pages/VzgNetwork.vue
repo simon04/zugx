@@ -11,6 +11,7 @@ import { usePageTitle } from "../lib/title.ts";
 import { COUNTRIES, country } from "../lib/country.ts";
 import { densityOf, vzgFile } from "../lib/vzg-data.ts";
 import { download } from "../lib/svg-export.ts";
+import { speedColor } from "../lib/turbo.ts";
 import type { TipContent } from "../lib/tip.ts";
 
 const route = useRoute();
@@ -110,7 +111,7 @@ const densitySegments = computed(() => {
   return out.sort((a, b) => a.n - b.n);
 });
 
-// ---- attributes and their colours (ColorBrewer: RdYlBu for speed, Dark2/Set1 categorical)
+// ---- attributes and their colours (OpenRailwayMap's Turbo scale for speed, Dark2/Set1 categorical)
 const ATTRS = [
   "speed",
   "density",
@@ -134,18 +135,8 @@ const setAttr = (a: Attr) =>
 const GREY = "#b8bcc2";
 /** train protection, in OpenRailwayMap's colours: ETCS blue (darker = higher level), PZB amber */
 const PROTECTION = { etcs2: "#0052cc", etcs1: "#3d8bff", pzb: "#ffb900", none: "#4b4f55" };
-const SPEED_BINS = [40, 60, 80, 100, 120, 140, 160, 200, Infinity];
-const SPEED_COLORS = [
-  "#d73027",
-  "#f46d43",
-  "#fdae61",
-  "#fee090",
-  "#ffffbf",
-  "#e0f3f8",
-  "#abd9e9",
-  "#74add1",
-  "#4575b4",
-];
+/** speeds shown in the legend: a subset of OpenRailwayMap's legend steps */
+const SPEED_LEGEND = [20, 40, 60, 80, 100, 120, 140, 160, 200, 240, 300];
 const GAUGES: Record<string, string> = {
   "1435": "#4d4d4d",
   "1000": "#1b9e77",
@@ -188,8 +179,7 @@ function style(p: NetPiece, operator?: string): Style {
       return { color: "#d5d8dc", width: 1.2, key: "base" };
     case "speed": {
       if (p.v === undefined) return { color: GREY, width: 1.4, key: "?" };
-      const i = SPEED_BINS.findIndex((b) => p.v! <= b);
-      return { color: SPEED_COLORS[i]!, width: 2.2, key: String(i) };
+      return { color: speedColor(p.v), width: 2.2, key: String(p.v) };
     }
     case "electrified":
       return p.e === undefined
@@ -258,18 +248,7 @@ const legend = computed<[string, number, string][]>(() => {
       ];
     case "speed":
       return [
-        ...SPEED_COLORS.map(
-          (c, i) =>
-            [
-              c,
-              2.2,
-              i === 0
-                ? `≤ ${SPEED_BINS[0]} km/h`
-                : i === SPEED_BINS.length - 1
-                  ? `> ${SPEED_BINS[i - 1]} km/h`
-                  : `≤ ${SPEED_BINS[i]} km/h`,
-            ] as [string, number, string],
-        ),
+        ...SPEED_LEGEND.map((v) => [speedColor(v), 2.2, `${v} km/h`] as [string, number, string]),
         [GREY, 1.4, t("vzg.mapSpeedUnknown")],
       ];
     case "electrified":
@@ -578,7 +557,7 @@ const url = computed(() => {
             class="net-line"
             @click="go(l.id, $event)"
           >
-            <!-- speed: a dark edge, the pale middle classes would vanish on white -->
+            <!-- speed: a dark edge, the light yellow-green classes would vanish on white -->
             <template v-if="attr === 'speed'">
               <path
                 v-for="(x, i) in l.pieces"

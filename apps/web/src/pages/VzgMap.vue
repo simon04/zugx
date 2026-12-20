@@ -13,6 +13,7 @@ import { usePageTitle } from "../lib/title.ts";
 import { lineCountry, vzgFile, vzgLine } from "../lib/vzg-data.ts";
 import { download } from "../lib/svg-export.ts";
 import { loadStations, nearestStations } from "../lib/stations.ts";
+import { speedColor as turboSpeedColor } from "../lib/turbo.ts";
 
 type Coord = [number, number];
 
@@ -70,31 +71,13 @@ const HEAD = 78; // title block
 const FOOT_BASE = 74; // legend + sources
 const FOOT = computed(() => FOOT_BASE + (bySpeed.value ? 30 : 0));
 
-// ---- colour mode: one colour, or by permitted speed (?farbe=v). Scale: ColorBrewer RdYlBu,
-// 9 classes (colorbrewer2.org; ordered, colour-blind safe), red = slow → blue = fast; the pale
-// middle classes get a dark edge on the light background
+// ---- colour mode: one colour, or by permitted speed (?farbe=v). Scale: OpenRailwayMap's (Turbo,
+// continuous over 10–380 km/h, lib/turbo.ts); the light yellow-green speeds get a dark edge
 const bySpeed = computed(() => route.query.farbe === "v");
-const SPEED_BINS = [40, 60, 80, 100, 120, 140, 160, 200, Infinity];
-const SPEED_COLORS = [
-  "#d73027",
-  "#f46d43",
-  "#fdae61",
-  "#fee090",
-  "#ffffbf",
-  "#e0f3f8",
-  "#abd9e9",
-  "#74add1",
-  "#4575b4",
-];
+/** speeds shown in the legend */
+const SPEED_LEGEND = [40, 60, 80, 100, 120, 140, 160, 200, 300];
 const NO_SPEED = "#9aa0a6";
-const speedColor = (v?: number) =>
-  v === undefined ? NO_SPEED : SPEED_COLORS[SPEED_BINS.findIndex((b) => v <= b)]!;
-const speedLabel = (i: number) =>
-  i === 0
-    ? `≤ ${SPEED_BINS[0]}`
-    : i === SPEED_BINS.length - 1
-      ? `> ${SPEED_BINS[i - 1]}`
-      : `≤ ${SPEED_BINS[i]}`;
+const speedColor = (v?: number) => (v === undefined ? NO_SPEED : turboSpeedColor(v));
 function setMode(speed: boolean) {
   void router.replace({ query: { ...route.query, farbe: speed ? "v" : undefined } });
 }
@@ -610,9 +593,16 @@ const print = () => window.print();
           :fill="C.text"
         >
           <text y="0">{{ $t("vzg.mapSpeedScale") }}</text>
-          <g v-for="(c, i) in SPEED_COLORS" :key="c" :transform="`translate(${190 + i * 58} 0)`">
-            <rect y="-9" width="22" height="10" :fill="c" stroke="#3a3f45" stroke-width="0.8" />
-            <text x="26">{{ speedLabel(i) }}</text>
+          <g v-for="(v, i) in SPEED_LEGEND" :key="v" :transform="`translate(${190 + i * 58} 0)`">
+            <rect
+              y="-9"
+              width="22"
+              height="10"
+              :fill="speedColor(v)"
+              stroke="#3a3f45"
+              stroke-width="0.8"
+            />
+            <text x="26">{{ v }}</text>
           </g>
           <g :transform="`translate(${190 + 9 * 58} 0)`">
             <rect
