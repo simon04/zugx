@@ -15,12 +15,12 @@ def num(s):
     return float(s.strip().rstrip("′").replace(",", "."))
 
 
-print("| Land | mittlere Reisezeit heute | Reisezeitoptimum | Änderung | Fahrzeuge heute → Optimum | Knotenanteil heute → Optimum |")
-print("| --- | ---: | ---: | ---: | ---: | ---: |")
+print("| Land | mittlere Reisezeit heute | Reisezeitoptimum | Änderung | Fahrzeuge heute → Optimum | Knotenanteil heute → Optimum | Konfliktminuten |")
+print("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
 for code, name in names.items():
     md, log = root / code / "travel.md", root / code / "travel.log"
     if not md.exists() or not md.read_text().strip():
-        print(f"| {name} | – | – | – | – | – |")
+        print(f"| {name} | – | – | – | – | – | – |")
         continue
     rows = {}
     for line in md.read_text().splitlines():
@@ -28,10 +28,10 @@ for code, name in names.items():
         if len(c) == 6 and c[1] and c[1][0].isdigit():
             rows[c[0]] = (num(c[1]), num(c[2]), int(c[3]), int(c[4]))
     today = rows["heute"]
-    # best travel time among the searches without conflicts
-    _, best = min(((k, v) for k, v in rows.items() if k.startswith("Reisezeitsuche") and v[3] == 0),
-                          key=lambda kv: kv[1][0])
+    # fewest conflict minutes first (Wien never reaches 0), then travel time
+    _, best = min(((k, v) for k, v in rows.items() if k.startswith("Reisezeitsuche")),
+                  key=lambda kv: (kv[1][3], kv[1][1]))
     knots = re.search(r"Knotenanteil heute (\d+) %, Reisezeitoptimum (\d+) %", log.read_text())
     k = f"{knots[1]} % → {knots[2]} %" if knots else "–"
     d = best[1] - today[1]
-    print(f"| {name} | {today[1]:.1f}′ | {best[1]:.1f}′ | {d:+.1f}′ ({100 * d / today[1]:+.1f} %) | {today[2]} → {best[2]} | {k} |")
+    print(f"| {name} | {today[1]:.1f}′ | {best[1]:.1f}′ | {d:+.1f}′ ({100 * d / today[1]:+.1f} %) | {today[2]} → {best[2]} | {k} | {best[3]} |")
