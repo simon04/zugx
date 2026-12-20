@@ -174,8 +174,8 @@ Details und alle Kanten: [at/check.md](weisser-fahrplan/at/check.md).
 ## 4. Umsteigemodell: der klassische PESP-Ansatz
 
 **Was PESP ist.** Das _Periodic Event Scheduling Problem_ (Serafini und Ukovich, 1989) ist das
-Standardmodell der Forschung für Taktfahrpläne und Grundlage der Fahrplanoptimierung bei mehreren
-Bahnen. Jeder Zug erzeugt in jedem Knoten **Ereignisse** (Ankunft, Abfahrt), jedes kommt einmal je
+Standardmodell der Forschung für Taktfahrpläne; die niederländische NS hat damit den Fahrplan 2007
+berechnet (CADANS). Jeder Zug erzeugt in jedem Knoten **Ereignisse** (Ankunft, Abfahrt), jedes kommt einmal je
 Takt vor; gesucht ist für jedes Ereignis eine Minute modulo Takt (0–59 bei 60′). Zwischen
 Ereignissen stehen **Aktivitäten** mit einem erlaubten Zeitfenster, ebenfalls modulo Takt:
 
