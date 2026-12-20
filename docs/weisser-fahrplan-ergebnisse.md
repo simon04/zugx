@@ -51,7 +51,7 @@ für ein echtes weißes Blatt?
 4. **Vollknoten sind je Knoten eine eigene Frage.** Salzburg, Graz, Klagenfurt, Attnang gibt es
    fast umsonst als :00/:30-Knoten; Linz, Wien Hbf und Innsbruck kosten 0,6–1,8′ Netzreisezeit
    und erreichen trotzdem keinen sauberen Knoten (Innsbruck ist ein :15/:45-Knoten) (§ 7).
-5. **Fahrzeitgewinn wirkt nur mit neuer Netzgrafik.** 3′ schneller auf einem Westbahn-Abschnitt
+5. **Fahrzeitgewinn wirkt nur, wenn man die Abfahrtsminuten neu legt.** 3′ schneller auf einem Westbahn-Abschnitt
    bringen mit neu gelegten Linien ≈ 1,2′ für das ganze Netz, ohne sie kosten sie ≈ 2′. Züge
    absichtlich auf ITF-Systemzeiten zu verlangsamen schadet (§ 6, § 8).
 6. **Fahrzeuge sind billig zu sparen, Symmetrie ist billig zu halten.** Acht Fahrzeuge weniger als
@@ -65,6 +65,12 @@ Die nächsten Schritte stehen in § 16: echte Nachfrage, exakter Solver als Gege
 Linienplanung.
 
 ## 2. Modell und Werkzeug
+
+**Netzgrafik** heißt hier, wie in der Schweizer Planung, der Taktfahrplan selbst, nicht seine
+Zeichnung: welche Linie in welcher Minute an welchem Knoten ankommt und abfährt, und damit welche
+Anschlüsse es gibt. Die Grafik (Knoten als Kreise, Linien mit Minuten, etwa im Netzgrafik-Editor)
+ist nur die übliche Darstellung davon. „Netzgrafik neu legen“ heißt: die Abfahrtsminuten der Linien
+neu festlegen.
 
 **Netz.** Zwei Modelle:
 
@@ -313,10 +319,10 @@ ohne neue Lage (nur die schnelleren Züge), einmal mit.
 
 (positiv = Netz wird schneller; alle Abschnitte: [at/minuten-reisezeit.md](weisser-fahrplan/at/minuten-reisezeit.md))
 
-- **Ohne neue Netzgrafik schadet Fahrzeitgewinn oft.** In einem abgestimmten Fahrplan kommen die
+- **Ohne neu gelegte Minuten schadet Fahrzeitgewinn oft.** In einem abgestimmten Fahrplan kommen die
   Züge 3′ früher an und fahren an den folgenden Knoten 3′ früher ab – die Zubringer, die genau auf
   sie abgestimmt waren, verpassen sie. Auf der Westbahn kostet das ≈ 2′ im Netzmittel.
-- **Mit neuer Netzgrafik bringen 3′ auf der Westbahn je Abschnitt ≈ 1,2′ für das ganze Netz** –
+- **Mit neu gelegten Minuten bringen 3′ auf der Westbahn je Abschnitt ≈ 1,2′ für das ganze Netz** –
   der ganze Nutzen und mehr entsteht durch das Neulegen. Das ist die ITF-Grundregel in Zahlen:
   Ausbau ohne Fahrplankonzept ist wertlos oder schädlich, Ausbau mit Konzept wirkt im ganzen Netz.
 - Die Westbahn ist der Abschnitt, auf dem Minuten am meisten wert sind (viele Fahrten, viele
@@ -619,9 +625,11 @@ Linienrichtungen), wenn nicht anders angegeben. Quelle jeder Zahl in Klammern.
    :00/:30-Knoten (62 % → 100 % der Halte), Graz kostet +0,86′ (32 % → 64 %), Bruck/Mur +1,31′,
    Bischofshofen +3,26′. Innsbruck hat heute 0 % Halte um :00/:30 (es ist ein :15/:45-Knoten) und
    kommt auch erzwungen nur auf 25 %. ([at/knoten.md](weisser-fahrplan/at/knoten.md))
-5. **Schneller fahren bringt nur mit neuer Netzgrafik viel.** 3′ schneller auf St. Pölten –
-   Amstetten senken die mittlere Reisezeit um 0,29′, mit neu gelegten Minuten um 1,03′ – 72 % des
-   Gewinns kommen aus der Netzgrafik. Auf Wien Hbf – Flughafen wird es ohne neue Lage sogar
+5. **Schneller fahren bringt wenig, solange die anderen Linien ihre Minuten behalten.** Fährt jeder
+   Zug zwischen St. Pölten und Amstetten 3′ schneller und alles andere bleibt, wie es ist, sinkt die
+   mittlere Reisezeit um 0,29′: Die Züge kommen früher an und warten dann auf dieselben
+   Anschlüsse wie vorher. Legt man danach die Abfahrtsminuten aller Linien neu, sind es 1,03′ –
+   72 % des Gewinns kommen aus dem Neulegen. Auf Wien Hbf – Flughafen wird es ohne neue Lage sogar
    0,55′ schlechter, mit neuer Lage 0,31′ besser.
    ([at/minuten-reisezeit.md](weisser-fahrplan/at/minuten-reisezeit.md))
 6. **Bei den Wenden liegen 17 Fahrzeuge.** Die 32 Linien mit Wende an beiden Enden brauchen heute
