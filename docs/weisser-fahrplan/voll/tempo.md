@@ -1,42 +1,42 @@
-| Relation                                      | Luftlinie | Reisezeit heute (Mittel über die Startminute) | km/h |
-| --------------------------------------------- | --------- | --------------------------------------------- | ---- |
-| Schwarzach-St. Veit – Spittal-Millstätter See | 63 km     | 394′                                          | 10   |
-| Zell am See – Spittal-Millstätter See         | 78 km     | 424′                                          | 11   |
-| Bischofshofen – Spittal-Millstätter See       | 72 km     | 374′                                          | 12   |
-| Spittal-Millstätter See – Kufstein            | 132 km    | 525′                                          | 15   |
-| Schwarzach-St. Veit – Villach Hbf             | 93 km     | 366′                                          | 15   |
-| Spittal-Millstätter See – Wörgl Hbf           | 132 km    | 510′                                          | 16   |
-| Salzburg Hbf – Spittal-Millstätter See        | 117 km    | 430′                                          | 16   |
-| Spittal-Millstätter See – Jenbach             | 144 km    | 524′                                          | 16   |
-| Zell am See – Villach Hbf                     | 111 km    | 396′                                          | 17   |
-| Bruck/Leitha – Wien Heiligenstadt             | 40 km     | 144′                                          | 17   |
-| Kufstein – Bürmoos                            | 72 km     | 252′                                          | 17   |
-| Bischofshofen – Villach Hbf                   | 100 km    | 346′                                          | 17   |
-| Spittal-Millstätter See – Bürmoos             | 138 km    | 464′                                          | 18   |
-| Bruck/Leitha – Korneuburg                     | 49 km     | 164′                                          | 18   |
-| Spittal-Millstätter See – Innsbruck Hbf       | 165 km    | 544′                                          | 18   |
-| Salzburg Hbf – Kufstein                       | 71 km     | 219′                                          | 19   |
-| Wiener Neustadt Hbf – Wien Praterstern        | 47 km     | 142′                                          | 20   |
-| Kufstein – Villach Hbf                        | 165 km    | 497′                                          | 20   |
-| Wörgl Hbf – Villach Hbf                       | 165 km    | 482′                                          | 21   |
-| Wiener Neustadt Hbf – Wien Leopoldau          | 54 km     | 156′                                          | 21   |
-| Attnang-Puchheim – Spittal-Millstätter See    | 136 km    | 392′                                          | 21   |
-| Schwarzach-St. Veit – Klagenfurt Hbf          | 117 km    | 331′                                          | 21   |
-| Jenbach – Villach Hbf                         | 177 km    | 497′                                          | 21   |
-| Wiener Neustadt Hbf – Wien Floridsdorf        | 51 km     | 142′                                          | 22   |
-| Spittal-Millstätter See – Landeck-Zams        | 222 km    | 615′                                          | 22   |
+| Relation                                                 | Luftlinie | Reisezeit heute (Mittel über die Startminute) | km/h |
+| -------------------------------------------------------- | --------- | --------------------------------------------- | ---- |
+| Selzthal – Kastenreith                                   | 41 km     | 268′                                          | 9    |
+| Kastenreith – St.Michael in Oberstmk                     | 62 km     | 270′                                          | 14   |
+| Leoben Hbf – Kastenreith                                 | 62 km     | 265′                                          | 14   |
+| Kastenreith – Kapfenberg                                 | 67 km     | 261′                                          | 15   |
+| Fehring – Werndorf                                       | 40 km     | 158′                                          | 15   |
+| Bruck/Mur – Kastenreith                                  | 68 km     | 257′                                          | 16   |
+| Payerbach-Reichenau an der Rax – Gleisdorf               | 67 km     | 252′                                          | 16   |
+| Semmering – Fehring                                      | 78 km     | 272′                                          | 17   |
+| Payerbach-Reichenau an der Rax – Fehring                 | 83 km     | 285′                                          | 18   |
+| Flughafen Graz-Feldkirchen b.Graz – Fehring              | 43 km     | 144′                                          | 18   |
+| Kastenreith – Frohnleiten                                | 83 km     | 274′                                          | 18   |
+| Parndorf Ort – Wien Franz-Josefs-Bahnhof                 | 45 km     | 147′                                          | 18   |
+| Kastenreith – Gleisdorf                                  | 116 km    | 376′                                          | 18   |
+| Semmering – Gleisdorf                                    | 60 km     | 196′                                          | 19   |
+| Schärding – Bürmoos                                      | 66 km     | 212′                                          | 19   |
+| Payerbach-Reichenau an der Rax – Frohnleiten             | 62 km     | 200′                                          | 19   |
+| Kastenreith – Peggau-Deutschfeistritz                    | 89 km     | 284′                                          | 19   |
+| Graz Puntigam – Fehring                                  | 45 km     | 140′                                          | 19   |
+| Fehring – Lieboch                                        | 50 km     | 156′                                          | 19   |
+| Felixdorf – Wien Heiligenstadt                           | 41 km     | 128′                                          | 19   |
+| Mürzzuschlag – Kastenreith                               | 82 km     | 255′                                          | 19   |
+| Bruck/Leitha – Wien Heiligenstadt                        | 40 km     | 123′                                          | 20   |
+| Payerbach-Reichenau an der Rax – Peggau-Deutschfeistritz | 67 km     | 202′                                          | 20   |
+| Mürzzuschlag – Fehring                                   | 77 km     | 234′                                          | 20   |
+| Kastenreith – Lieboch                                    | 111 km    | 335′                                          | 20   |
 
-| langsamste Knoten              | km/h | schnellste Knoten                       | km/h |
-| ------------------------------ | ---- | --------------------------------------- | ---- |
-| Rottenegg OÖ                   | 18   | Wien Meidling                           | 57   |
-| Aigen-Schlägl                  | 19   | Wien Hbf                                | 56   |
-| Linz/Donau Urfahr              | 19   | Wien Matzleinsdorfer Platz              | 55   |
-| Tamsweg                        | 22   | Wien Aßmayergasse (Flurschützstraße)    | 55   |
-| Weißenbach/Enns-St.Gallen      | 22   | Wien Inzersdorf Lokalbahn (Badner Bahn) | 53   |
-| Obertraun Dachsteinhöhlen      | 24   | Flughafen Wien                          | 52   |
-| Mariazell                      | 25   | Wien Stadlau                            | 52   |
-| Wolfsberg in Ktn               | 25   | Wien Aspern Nord                        | 51   |
-| Scheibbs                       | 26   | Wien Resselgasse                        | 51   |
-| Kleinreifling                  | 26   | Wien Liesing                            | 51   |
-| St.Nikola-Struden              | 27   | Wien Oper (Kärntner Ring/Lokalbahn)     | 51   |
-| Payerbach-Reichenau an der Rax | 27   | Kledering                               | 51   |
+| langsamste Knoten         | km/h | schnellste Knoten                       | km/h |
+| ------------------------- | ---- | --------------------------------------- | ---- |
+| Tamsweg                   | 25   | Landeck-Zams                            | 62   |
+| Mariazell                 | 25   | Wien Meidling                           | 61   |
+| Emmersdorf/Donau          | 26   | Feldkirch                               | 61   |
+| Weißenbach/Enns-St.Gallen | 27   | Bludenz                                 | 61   |
+| Weiz Nord                 | 27   | Wien Hbf                                | 60   |
+| Weiz                      | 28   | Innsbruck Hbf                           | 60   |
+| Hartberg                  | 28   | St. Anton am Arlberg                    | 60   |
+| Kleinreifling             | 28   | Wien Matzleinsdorfer Platz              | 59   |
+| Scheibbs                  | 29   | Ötztal                                  | 59   |
+| České Velenice            | 29   | Wien Aßmayergasse (Flurschützstraße)    | 58   |
+| Szentgotthárd             | 30   | Salzburg Hbf                            | 57   |
+| Friedberg in Stmk         | 30   | Wien Inzersdorf Lokalbahn (Badner Bahn) | 56   |
