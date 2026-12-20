@@ -1,8 +1,8 @@
 | Österreich                                       | Kosten          |
 | ------------------------------------------------ | --------------- |
-| heute                                            | 170813          |
-| Suche ab heute (beste von 8)                     | 145808          |
-| Suche ab Zufall, Median / beste von 48           | 158456 / 146785 |
-| Aufbau Fernverkehr zuerst / danach Suche         | 161204 / 146264 |
-| Aufbau Regionalverkehr zuerst / danach Suche     | 207061 / 147715 |
-| Aufbau Zufallsreihenfolge, Median / danach Suche | 188498 / 149184 |
+| heute                                            | 198255          |
+| Suche ab heute (beste von 8)                     | 175229          |
+| Suche ab Zufall, Median / beste von 48           | 182597 / 175229 |
+| Aufbau Fernverkehr zuerst / danach Suche         | 204802 / 180941 |
+| Aufbau Regionalverkehr zuerst / danach Suche     | 218269 / 178970 |
+| Aufbau Zufallsreihenfolge, Median / danach Suche | 211843 / 182427 |

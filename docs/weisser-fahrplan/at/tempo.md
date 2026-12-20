@@ -1,42 +1,42 @@
-| Relation                                      | Luftlinie | Reisezeit heute (Mittel über die Startminute) | km/h |
-| --------------------------------------------- | --------- | --------------------------------------------- | ---- |
-| Schwarzach-St. Veit – Spittal-Millstätter See | 63 km     | 404′                                          | 9    |
-| Zell am See – Spittal-Millstätter See         | 78 km     | 450′                                          | 10   |
-| Bischofshofen – Spittal-Millstätter See       | 72 km     | 386′                                          | 11   |
-| Schwarzach-St. Veit – Villach Hbf             | 93 km     | 392′                                          | 14   |
-| Spittal-Millstätter See – Kufstein            | 132 km    | 540′                                          | 15   |
-| Zell am See – Villach Hbf                     | 111 km    | 436′                                          | 15   |
-| Spittal-Millstätter See – Wörgl Hbf           | 132 km    | 517′                                          | 15   |
-| Spittal-Millstätter See – Jenbach             | 144 km    | 539′                                          | 16   |
-| Bischofshofen – Villach Hbf                   | 100 km    | 374′                                          | 16   |
-| Salzburg Hbf – Spittal-Millstätter See        | 117 km    | 432′                                          | 16   |
-| Spittal-Millstätter See – Innsbruck Hbf       | 165 km    | 570′                                          | 17   |
-| Attnang-Puchheim – Spittal-Millstätter See    | 136 km    | 438′                                          | 19   |
-| Kufstein – Villach Hbf                        | 165 km    | 526′                                          | 19   |
-| Salzburg Hbf – Kufstein                       | 71 km     | 219′                                          | 19   |
-| Schwarzach-St. Veit – Klagenfurt Hbf          | 117 km    | 359′                                          | 19   |
-| Wörgl Hbf – Villach Hbf                       | 165 km    | 504′                                          | 20   |
-| Jenbach – Villach Hbf                         | 177 km    | 526′                                          | 20   |
-| Zell am See – Klagenfurt Hbf                  | 138 km    | 404′                                          | 20   |
-| Spittal-Millstätter See – Landeck-Zams        | 222 km    | 640′                                          | 21   |
-| Innsbruck Hbf – Villach Hbf                   | 197 km    | 556′                                          | 21   |
-| Bischofshofen – Klagenfurt Hbf                | 121 km    | 341′                                          | 21   |
-| Amstetten – Leoben Hbf                        | 83 km     | 233′                                          | 21   |
-| Salzburg Hbf – Villach Hbf                    | 145 km    | 403′                                          | 22   |
-| Attnang-Puchheim – Selzthal                   | 68 km     | 187′                                          | 22   |
-| Spittal-Millstätter See – Selzthal            | 104 km    | 284′                                          | 22   |
+| Relation                           | Luftlinie | Reisezeit heute (Mittel über die Startminute) | km/h |
+| ---------------------------------- | --------- | --------------------------------------------- | ---- |
+| Attnang-Puchheim – Selzthal        | 68 km     | 204′                                          | 20   |
+| Amstetten – Selzthal               | 76 km     | 218′                                          | 21   |
+| St. Valentin – Selzthal            | 71 km     | 200′                                          | 21   |
+| Amstetten – Leoben Hbf             | 83 km     | 233′                                          | 21   |
+| Wels Hbf – Selzthal                | 71 km     | 193′                                          | 22   |
+| Amstetten – Bruck/Mur              | 84 km     | 209′                                          | 24   |
+| St. Valentin – Leoben Hbf          | 97 km     | 242′                                          | 24   |
+| Spittal-Millstätter See – Selzthal | 104 km    | 246′                                          | 25   |
+| Amstetten – Mürzzuschlag           | 83 km     | 192′                                          | 26   |
+| St. Valentin – Bruck/Mur           | 102 km    | 230′                                          | 27   |
+| Leoben Hbf – Weststeiermark        | 65 km     | 139′                                          | 28   |
+| Selzthal – Villach Hbf             | 109 km    | 231′                                          | 28   |
+| Salzburg Hbf – Selzthal            | 100 km    | 210′                                          | 28   |
+| St. Pölten Hbf – Mürzzuschlag      | 67 km     | 140′                                          | 29   |
+| Attnang-Puchheim – Leoben Hbf      | 124 km    | 252′                                          | 30   |
+| Selzthal – Klagenfurt Hbf          | 103 km    | 209′                                          | 30   |
+| Wels Hbf – Leoben Hbf              | 117 km    | 238′                                          | 30   |
+| St. Valentin – Mürzzuschlag        | 107 km    | 212′                                          | 30   |
+| Attnang-Puchheim – Bruck/Mur       | 134 km    | 259′                                          | 31   |
+| Amstetten – Graz Hbf               | 123 km    | 235′                                          | 31   |
+| Wien Westbf – Wiener Neustadt Hbf  | 43 km     | 82′                                           | 32   |
+| Linz Hbf – Selzthal                | 82 km     | 155′                                          | 32   |
+| Schwarzach-St. Veit – Kufstein     | 80 km     | 150′                                          | 32   |
+| Amstetten – Weststeiermark         | 148 km    | 276′                                          | 32   |
+| Wels Hbf – Bruck/Mur               | 126 km    | 234′                                          | 32   |
 
 | langsamste Knoten       | km/h | schnellste Knoten   | km/h |
 | ----------------------- | ---- | ------------------- | ---- |
-| Spittal-Millstätter See | 31   | Wien Meidling       | 61   |
-| Villach Hbf             | 35   | Wien Hbf            | 60   |
-| Klagenfurt Hbf          | 37   | Flughafen Wien      | 56   |
-| Selzthal                | 40   | Bruck/Leitha        | 55   |
-| Weststeiermark          | 40   | Wien Westbf         | 54   |
-| Kufstein                | 40   | St. Pölten Hbf      | 54   |
-| Krems                   | 42   | Wiener Neustadt Hbf | 53   |
-| Leoben Hbf              | 42   | Neusiedl am See     | 52   |
-| Graz Hbf                | 42   | Linz Hbf            | 51   |
-| Mürzzuschlag            | 43   | Salzburg Hbf        | 49   |
-| Bregenz                 | 44   | Landeck-Zams        | 49   |
-| Attnang-Puchheim        | 44   | Feldkirch           | 49   |
+| Selzthal                | 39   | Wien Meidling       | 70   |
+| Leoben Hbf              | 42   | Wien Hbf            | 68   |
+| Bruck/Mur               | 44   | Landeck-Zams        | 64   |
+| Mürzzuschlag            | 45   | Bludenz             | 64   |
+| Krems                   | 45   | Feldkirch           | 63   |
+| Graz Hbf                | 46   | Flughafen Wien      | 63   |
+| Weststeiermark          | 46   | Innsbruck Hbf       | 63   |
+| Klagenfurt Hbf          | 48   | Bruck/Leitha        | 61   |
+| Spittal-Millstätter See | 48   | Salzburg Hbf        | 61   |
+| Zell am See             | 49   | St. Pölten Hbf      | 61   |
+| Amstetten               | 49   | Wien Westbf         | 60   |
+| Villach Hbf             | 50   | Wiener Neustadt Hbf | 59   |

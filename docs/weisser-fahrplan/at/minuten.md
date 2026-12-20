@@ -1,41 +1,43 @@
-Basis (optimiert): Kosten 139179, 132 Fahrzeuge.
+Basis (optimiert): Kosten 158786, 119 Fahrzeuge.
 
-| Abschnitt                             | Fahrten | Kostengewinn | Fahrzeuge |
-| ------------------------------------- | ------- | ------------ | --------- |
-| Linz Hbf – Selzthal                   | 4       | +1129        | -2        |
-| Leoben Hbf – Selzthal                 | 4       | +1048        | -2        |
-| Bruck/Mur – Graz Hbf                  | 15      | +857         | -2        |
-| Graz Hbf – Weststeiermark             | 8       | +588         | +1        |
-| Weststeiermark – Klagenfurt Hbf       | 7       | +588         | +1        |
-| Klagenfurt Hbf – Villach Hbf          | 7       | +493         | +1        |
-| Wiener Neustadt Hbf – Mürzzuschlag    | 7       | +210         | +1        |
-| Mürzzuschlag – Bruck/Mur              | 9       | +210         | +1        |
-| Wien Meidling – Wiener Neustadt Hbf   | 13      | +180         | +1        |
-| Wien Hbf – Flughafen Wien             | 9       | +60          | -1        |
-| St. Pölten Hbf – Krems                | 2       | +0           | -0        |
-| Spittal-Millstätter See – Villach Hbf | 6       | +0           | -0        |
-| Feldkirch – Bregenz                   | 6       | +0           | -0        |
-| Bruck/Leitha – Neusiedl am See        | 2       | +0           | -0        |
-| Attnang-Puchheim – Selzthal           | 2       | -156         | -0        |
-| Wien Westbf – St. Pölten Hbf          | 5       | -234         | -0        |
-| Bischofshofen – Selzthal              | 2       | -249         | -0        |
-| Wörgl Hbf – Kufstein                  | 8       | -300         | -1        |
-| Wörgl Hbf – Jenbach                   | 13      | -351         | -1        |
-| Jenbach – Innsbruck Hbf               | 13      | -351         | -1        |
-| Leoben Hbf – Klagenfurt Hbf           | 2       | -369         | -0        |
-| Bruck/Mur – Leoben Hbf                | 6       | -570         | -1        |
-| Linz Hbf – Wels Hbf                   | 16      | -603         | -3        |
-| Bludenz – Feldkirch                   | 6       | -680         | -3        |
-| Landeck-Zams – Bludenz                | 3       | -698         | -3        |
-| Innsbruck Hbf – Landeck-Zams          | 5       | -730         | -3        |
-| Wien Hbf – Bruck/Leitha               | 11      | -790         | +1        |
-| Schwarzach-St. Veit – Zell am See     | 7       | -870         | +1        |
-| Zell am See – Wörgl Hbf               | 7       | -870         | +1        |
-| Salzburg Hbf – Bischofshofen          | 9       | -919         | -2        |
-| Attnang-Puchheim – Salzburg Hbf       | 6       | -921         | -1        |
-| Bischofshofen – Schwarzach-St. Veit   | 11      | -924         | -0        |
-| Wels Hbf – Attnang-Puchheim           | 8       | -997         | -2        |
-| Amstetten – St. Valentin              | 10      | -1584        | -1        |
-| St. Valentin – Linz Hbf               | 10      | -1584        | -1        |
-| Wien Meidling – St. Pölten Hbf        | 10      | -1884        | -1        |
-| St. Pölten Hbf – Amstetten            | 12      | -1891        | -1        |
+| Abschnitt                                     | Fahrten | Kostengewinn | Fahrzeuge |
+| --------------------------------------------- | ------- | ------------ | --------- |
+| Wiener Neustadt Hbf – Mürzzuschlag            | 5       | +941         | +1        |
+| Mürzzuschlag – Bruck/Mur                      | 7       | +941         | +1        |
+| Graz Hbf – Weststeiermark                     | 8       | +917         | -0        |
+| Weststeiermark – Klagenfurt Hbf               | 7       | +917         | -0        |
+| Wien Meidling – Wiener Neustadt Hbf           | 11      | +875         | +1        |
+| Klagenfurt Hbf – Villach Hbf                  | 7       | +463         | -0        |
+| Bruck/Mur – Graz Hbf                          | 13      | +299         | -1        |
+| Attnang-Puchheim – Selzthal                   | 2       | +146         | -0        |
+| Wien Hbf – Flughafen Wien                     | 8       | +0           | -0        |
+| St. Pölten Hbf – Krems                        | 2       | +0           | -0        |
+| Feldkirch – Bregenz                           | 5       | +0           | -0        |
+| Bruck/Leitha – Neusiedl am See                | 2       | +0           | -0        |
+| Leoben Hbf – Klagenfurt Hbf                   | 2       | -161         | -0        |
+| Bischofshofen – Selzthal                      | 2       | -225         | -0        |
+| Wien Westbf – St. Pölten Hbf                  | 5       | -234         | -0        |
+| Bischofshofen – Schwarzach-St. Veit           | 12      | -238         | +1        |
+| Leoben Hbf – Selzthal                         | 4       | -313         | -2        |
+| Schwarzach-St. Veit – Spittal-Millstätter See | 6       | -343         | +1        |
+| Spittal-Millstätter See – Villach Hbf         | 6       | -343         | +1        |
+| Bruck/Mur – Leoben Hbf                        | 6       | -391         | -2        |
+| Linz Hbf – Selzthal                           | 4       | -469         | -2        |
+| Salzburg Hbf – Bischofshofen                  | 10      | -595         | +1        |
+| Schwarzach-St. Veit – Zell am See             | 4       | -621         | -0        |
+| Zell am See – Wörgl Hbf                       | 4       | -621         | -0        |
+| Wörgl Hbf – Jenbach                           | 13      | -838         | -2        |
+| Jenbach – Innsbruck Hbf                       | 13      | -838         | -2        |
+| Wörgl Hbf – Kufstein                          | 11      | -1099        | -2        |
+| Bludenz – Feldkirch                           | 8       | -1114        | -2        |
+| Salzburg Hbf – Kufstein                       | 5       | -1126        | -2        |
+| Landeck-Zams – Bludenz                        | 5       | -1126        | -2        |
+| Innsbruck Hbf – Landeck-Zams                  | 7       | -1152        | -2        |
+| Wien Hbf – Bruck/Leitha                       | 11      | -1316        | +1        |
+| Amstetten – St. Valentin                      | 11      | -2255        | -1        |
+| St. Valentin – Linz Hbf                       | 11      | -2255        | -1        |
+| Attnang-Puchheim – Salzburg Hbf               | 9       | -2263        | -2        |
+| Wels Hbf – Attnang-Puchheim                   | 11      | -2291        | -2        |
+| St. Pölten Hbf – Amstetten                    | 13      | -2626        | -2        |
+| Linz Hbf – Wels Hbf                           | 16      | -2802        | -1        |
+| Wien Meidling – St. Pölten Hbf                | 11      | -3334        | -2        |
