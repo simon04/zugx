@@ -332,10 +332,11 @@ const { locale } = useI18n();
         </li>
         <li>
           <strong>Infrastrukturnetzkarte</strong> (<code>/vzg/netz</code>): alle Strecken
-          Österreichs, eingefärbt nach Geschwindigkeit, Elektrifizierung, ETCS, PZB, Gleisanzahl,
-          Spurweite, Betreiber oder <strong>Züge pro Tag</strong> (Verkehrsstärke aus dem Fahrplan);
-          mit Staats- und Landesgrenzen, für ganz Österreich oder ein einzelnes Bundesland.
-          Darüberfahren zeigt die Werte, ein Klick öffnet die Streckenkarte; als SVG herunterladbar.
+          Österreichs, eingefärbt nach Geschwindigkeit, Elektrifizierung, Zugsicherung (ETCS, PZB),
+          Gleisanzahl, Spurweite, Betreiber oder <strong>Züge pro Tag</strong> (Verkehrsstärke aus
+          dem Fahrplan); mit Staats- und Landesgrenzen, für ganz Österreich oder ein einzelnes
+          Bundesland. Darüberfahren zeigt die Werte, ein Klick öffnet die Streckenkarte; als SVG
+          herunterladbar.
         </li>
         <li>
           Die Daten stammen aus OpenStreetMap, nicht aus dem amtlichen VzG: Bremswege, Neigungen und
@@ -787,11 +788,11 @@ const { locale } = useI18n();
         </li>
         <li>
           <strong>Zemljevid infrastrukturnega omrežja</strong> (<code>/vzg/netz</code>): vse proge
-          izbrane države, obarvane po hitrosti, elektrifikaciji, ETCS, PZB, številu tirov, tirni
-          širini, upravljavcu ali <strong>vlakih na dan</strong> (gostota prometa iz voznega reda);
-          z državno mejo (v Avstriji tudi z mejami zveznih dežel), za celo državo ali eno zvezno
-          deželo. Pomaknite se nad progo za vrednosti, kliknite za zemljevid proge; za prenos kot
-          SVG.
+          izbrane države, obarvane po hitrosti, elektrifikaciji, varovanju vlakov (ETCS, PZB),
+          številu tirov, tirni širini, upravljavcu ali <strong>vlakih na dan</strong> (gostota
+          prometa iz voznega reda); z državno mejo (v Avstriji tudi z mejami zveznih dežel), za celo
+          državo ali eno zvezno deželo. Pomaknite se nad progo za vrednosti, kliknite za zemljevid
+          proge; za prenos kot SVG.
         </li>
         <li>
           Podatki iz OpenStreetMap, ne uradni VzG: brez zavornih poti, vzponov ali opomb; polmeri
@@ -1257,11 +1258,12 @@ const { locale } = useI18n();
         </li>
         <li>
           <strong>Mapa de la red de infraestructura</strong> (<code>/vzg/netz</code>): todas las
-          líneas del país seleccionado, coloreadas por velocidad, electrificación, ETCS, PZB, número
-          de vías, ancho de vía, administrador o <strong>trenes al día</strong> (densidad de tráfico
-          según el horario); con la frontera nacional (en Austria también los límites de los estados
-          federados), para todo el país o un solo estado federado. Pase el ratón por encima para ver
-          los valores, haga clic para el mapa de la línea; descargable como SVG.
+          líneas del país seleccionado, coloreadas por velocidad, electrificación, protección del
+          tren (ETCS, PZB), número de vías, ancho de vía, administrador o
+          <strong>trenes al día</strong> (densidad de tráfico según el horario); con la frontera
+          nacional (en Austria también los límites de los estados federados), para todo el país o un
+          solo estado federado. Pase el ratón por encima para ver los valores, haga clic para el
+          mapa de la línea; descargable como SVG.
         </li>
         <li>
           Datos de OpenStreetMap, no el VzG oficial: sin distancias de frenado, rampas ni
@@ -1715,10 +1717,10 @@ const { locale } = useI18n();
         </li>
         <li>
           <strong>Infrastructure network map</strong> (<code>/vzg/netz</code>): all lines in
-          Austria, coloured by speed, electrification, ETCS, PZB, track count, gauge, operator or
-          <strong>trains per day</strong> (traffic density from the timetable); with national and
-          federal-state borders, for all of Austria or one federal state. Hover for the values,
-          click for the line map; downloadable as SVG.
+          Austria, coloured by speed, electrification, train protection (ETCS, PZB), track count,
+          gauge, operator or <strong>trains per day</strong> (traffic density from the timetable);
+          with national and federal-state borders, for all of Austria or one federal state. Hover
+          for the values, click for the line map; downloadable as SVG.
         </li>
         <li>
           Data from OpenStreetMap, not the official VzG: no braking distances, gradients or remarks;

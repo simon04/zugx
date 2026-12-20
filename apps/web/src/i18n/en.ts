@@ -816,6 +816,7 @@ export default {
     netTitle: "Infrastructure network map",
     netSubtitle: "{n} lines · data from OpenStreetMap · click a line for its map",
     netSpeed: "Speed",
+    netProtection: "Train protection",
     netElectrification: "Electrification",
     netTracks: "Tracks",
     netGauge: "Gauge",

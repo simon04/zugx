@@ -818,6 +818,7 @@ export default {
     netTitle: "Zemljevid infrastrukturnega omrežja",
     netSubtitle: "{n} prog · podatki iz OpenStreetMap · kliknite progo za njen zemljevid",
     netSpeed: "Hitrost",
+    netProtection: "Varovanje vlakov",
     netElectrification: "Elektrifikacija",
     netTracks: "Tiri",
     netGauge: "Tirna širina",

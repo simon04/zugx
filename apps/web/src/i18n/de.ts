@@ -827,6 +827,7 @@ export default {
     netTitle: "Infrastrukturnetzkarte",
     netSubtitle: "{n} Strecken · Daten aus OpenStreetMap · Linie anklicken für die Streckenkarte",
     netSpeed: "Geschwindigkeit",
+    netProtection: "Zugsicherung",
     netElectrification: "Elektrifizierung",
     netTracks: "Gleise",
     netGauge: "Spurweite",

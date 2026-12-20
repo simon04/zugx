@@ -827,6 +827,7 @@ export default {
     netTitle: "Mappa dell’infrastruttura di rete",
     netSubtitle: "{n} linee · dati da OpenStreetMap · clic su una linea per la sua mappa",
     netSpeed: "Velocità",
+    netProtection: "Protezione della marcia",
     netElectrification: "Elettrificazione",
     netTracks: "Binari",
     netGauge: "Scartamento",
