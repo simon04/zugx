@@ -34,6 +34,7 @@ import BfCapacity from "../components/BfCapacity.vue";
 import BfPath, { type PathForm } from "../components/BfPath.vue";
 import BfPossessions from "../components/BfPossessions.vue";
 import BfConflicts from "../components/BfConflicts.vue";
+import SectionPicker from "../components/SectionPicker.vue";
 import {
   duplicateItems,
   pairItems,
@@ -1216,34 +1217,15 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
       </select>
     </div>
     <div v-if="data" class="mt-2 flex flex-wrap items-center gap-1 text-xs">
-      <label class="flex items-center gap-1">
-        {{ $t("search.from") }}
-        <select
-          class="input max-w-56 text-xs"
-          :value="shownStations[0]?.id"
-          @change="setSection(($event.target as HTMLSelectElement).value, shownStations.at(-1)!.id)"
-        >
-          <option v-for="st in orderedStations" :key="st.id" :value="st.id">{{ st.name }}</option>
-        </select>
-      </label>
-      <button class="btn" v-tip="$t('bf.swap')" :aria-label="$t('bf.swap')" @click="swap">⇄</button>
-      <label class="flex items-center gap-1">
-        {{ $t("search.to") }}
-        <select
-          class="input max-w-56 text-xs"
-          :value="shownStations.at(-1)?.id"
-          @change="setSection(shownStations[0]!.id, ($event.target as HTMLSelectElement).value)"
-        >
-          <option v-for="st in orderedStations" :key="st.id" :value="st.id">{{ st.name }}</option>
-        </select>
-      </label>
-      <button
-        v-if="route.query.a || route.query.b || route.query.rev"
-        class="btn"
-        @click="resetSection"
-      >
-        {{ $t("bf.fullRoute") }}
-      </button>
+      <SectionPicker
+        :stations="orderedStations"
+        :first="shownStations[0]?.id"
+        :last="shownStations.at(-1)?.id"
+        :modified="!!(route.query.a || route.query.b || route.query.rev)"
+        @section="setSection"
+        @swap="swap"
+        @reset="resetSection"
+      />
       <span class="muted"
         >{{ Math.round(Math.abs(kmHi - kmLo)) }} km · {{ shownStations.length }}
         {{ $t("bf.stations") }}</span
