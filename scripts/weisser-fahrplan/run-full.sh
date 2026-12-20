@@ -10,18 +10,20 @@ if [ -z "${W:-}" ]; then
   W=target/release/weiss
 fi
 OUT=docs/weisser-fahrplan/voll
+# NETZ_DIR=.cache/netz-2027-11-16: Modelle eines anderen Tages (netz-tag.sh)
+F=full${NETZ_DIR:+:$NETZ_DIR}
 mkdir -p "$OUT"
 
-$W bench full --sym > "$OUT/bench.txt"
-$W check full --out "$OUT" > /dev/null
-$W speed full --name "ganzes Netz" --out "$OUT" > /dev/null
-$W angebot full > "$OUT/angebot.md"
-$W pesp full --sym --iter 4000000 --restarts 16 --clocks 15 \
+$W bench "$F" --sym > "$OUT/bench.txt"
+$W check "$F" --out "$OUT" > /dev/null
+$W speed "$F" --name "ganzes Netz" --out "$OUT" > /dev/null
+$W angebot "$F" > "$OUT/angebot.md"
+$W pesp "$F" --sym --iter 4000000 --restarts 16 --clocks 15 \
   --title "Knotenuhren: heute und Umsteigeoptimum (ganzes Netz)" --out "$OUT" > "$OUT/pesp.md" 2> "$OUT/pesp.log"
 # die Reisezeitsuche ist hier ≈ 100× teurer als national: nur ab heute, grobe Minutenwahl
-$W travel full --sym --coarse --only-today --iter 4000000 --restarts 8 --rounds 2 --name "Ganzes Netz" \
+$W travel "$F" --sym --coarse --only-today --iter 4000000 --restarts 8 --rounds 2 --name "Ganzes Netz" \
   --out "$OUT" > "$OUT/travel.md" 2> "$OUT/travel.log"
-$W knots full --sym --coarse --rounds 0 --nodes WHB,LZ,SBG,GRZ,IBK,KLU --out "$OUT" > /dev/null 2> "$OUT/knots.log"
+$W knots "$F" --sym --coarse --rounds 0 --nodes WHB,LZ,SBG,GRZ,IBK,KLU --out "$OUT" > /dev/null 2> "$OUT/knots.log"
 
 # NGE=0 (Rechner ohne Node, siehe remote.sh): Modelle liegen lassen, NGE-Links später lokal
 if [ "${NGE:-1}" = 1 ]; then

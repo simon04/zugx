@@ -7,7 +7,9 @@ set -euo pipefail
 cargo build --release -q -p zugx-weiss
 W=target/release/weiss
 OUT=docs/weisser-fahrplan
-NETZ=packages/netz/data/netz.toml
+# NETZ_DIR=.cache/netz-2027-11-16: Modelle eines anderen Tages (netz-tag.sh)
+D=${NETZ_DIR:-packages/netz/data}
+NETZ=$D/netz.toml
 mkdir -p "$OUT/at"
 
 $W taktmap --out "$OUT"
@@ -26,7 +28,7 @@ $W knots "$NETZ" --sym --out "$OUT/at" > /dev/null 2> "$OUT/at/knots.log"
 region() {
   r=${1%%:*}
   mkdir -p "$OUT/$r"
-  $W travel "packages/netz/data/regions/$r/netz.toml" --sym --iter 2000000 --restarts 8 --rounds 4 --random 2 \
+  $W travel "$D/regions/$r/netz.toml" --sym --iter 2000000 --restarts 8 --rounds 4 --random 2 \
     --name "${1#*:}" --out "$OUT/$r" > "$OUT/$r/travel.md" 2> "$OUT/$r/travel.log"
 }
 export -f region

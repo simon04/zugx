@@ -5,7 +5,9 @@ set -euo pipefail
 cargo build --release -q -p zugx-weiss
 W=target/release/weiss
 OUT=docs/weisser-fahrplan/at
-NETZ=packages/netz/data/netz.toml
+# NETZ_DIR=.cache/netz-2027-11-16: Modelle eines anderen Tages (netz-tag.sh)
+D=${NETZ_DIR:-packages/netz/data}
+NETZ=$D/netz.toml
 mkdir -p "$OUT/umsteigen-10"
 
 $W scenarios "$NETZ" --sym --rounds 6 --out "$OUT" > /dev/null 2> "$OUT/scenarios.log"

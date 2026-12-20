@@ -154,10 +154,14 @@ fn read(path: &str) -> Value {
     toml::from_str(&text).unwrap_or_else(|e| panic!("{path}: {e}"))
 }
 
-/// `path` is a netz.toml, or `full` for the whole of Austria (see `merge_full`)
+/// `path` is a netz.toml, or `full` for the whole of Austria (see `merge_full`), or `full:DIR` for
+/// the same from another build (`DIR/netz.toml`, `DIR/regions/at-*/netz.toml`; netz-tag.sh)
 pub fn load(path: &str) -> Net {
     if path == "full" {
         return from_value(merge_full("packages/netz/data"));
+    }
+    if let Some(dir) = path.strip_prefix("full:") {
+        return from_value(merge_full(dir));
     }
     from_value(read(path))
 }

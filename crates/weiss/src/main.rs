@@ -289,7 +289,10 @@ fn check_cmd(args: &[String]) {
         &base,
         &edges,
         "ITF-Kantencheck: Fernverkehr und REX/CJX, heute",
-        "Schnellste haltende Fahrt je Knotenpaar (Netzgrafik 2027-03-09). Eine Kante passt in den ITF, wenn Fahrzeit + 4′ Umsteigen ein Vielfaches von 30′ ist.",
+        &format!(
+            "Schnellste haltende Fahrt je Knotenpaar (Netzgrafik {}). Eine Kante passt in den ITF, wenn Fahrzeit + 4′ Umsteigen ein Vielfaches von 30′ ist.",
+            net.day
+        ),
     );
     std::fs::write(out.join("itf-kanten.svg"), svg).unwrap();
     let mut md = String::from(
