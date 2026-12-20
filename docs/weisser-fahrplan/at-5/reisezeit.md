@@ -1,66 +1,62 @@
-| Relation                                       | heute | Reisezeitoptimum | Änderung |
-| ---------------------------------------------- | ----- | ---------------- | -------- |
-| Hochfilzen – Vöcklamarkt                       | 248′  | 213′             | -36′     |
-| Salzburg Taxham Europark – Hochfilzen          | 184′  | 152′             | -33′     |
-| Leogang – Vöcklamarkt                          | 239′  | 208′             | -31′     |
-| Leogang – Salzburg Taxham Europark             | 175′  | 145′             | -30′     |
-| Hochfilzen – Freilassing (Oberbayern)          | 190′  | 161′             | -29′     |
-| Leogang – Freilassing (Oberbayern)             | 180′  | 156′             | -25′     |
-| Bruck/Glocknerstraße-Fusch – Ostermiething     | 184′  | 162′             | -22′     |
-| Mittersill – Ostermiething                     | 272′  | 251′             | -21′     |
-| Werfen – Hochfilzen                            | 125′  | 104′             | -21′     |
-| Taxenbach-Rauris – Ostermiething               | 174′  | 154′             | -20′     |
-| Bruckberg im Pinzgau – Ostermiething           | 202′  | 182′             | -19′     |
-| Schüttdorf Kitzsteinhornstraße – Ostermiething | 200′  | 181′             | -19′     |
-| Schladming – Friedburg                         | 160′  | 194′             | +34′     |
-| Bürmoos – Schladming                           | 156′  | 174′             | +18′     |
-| Neumarkt/Wallersee – Schladming                | 152′  | 169′             | +18′     |
-| Schladming – Ostermiething                     | 178′  | 194′             | +15′     |
-| Lamprechtshausen – Schladming                  | 166′  | 180′             | +14′     |
-| Leogang – Friedburg                            | 180′  | 192′             | +13′     |
-| Golling/Salzach-Abtenau – Schladming           | 100′  | 112′             | +12′     |
-| Lamprechtshausen – Vöcklamarkt                 | 130′  | 141′             | +11′     |
+| Relation                                     | heute | Reisezeitoptimum | Änderung |
+| -------------------------------------------- | ----- | ---------------- | -------- |
+| Böckstein – Ostermiething                    | 240′  | 202′             | -38′     |
+| Leogang – Salzburg Taxham Europark           | 175′  | 146′             | -30′     |
+| Bruck/Glocknerstraße-Fusch – Böckstein       | 160′  | 131′             | -29′     |
+| Taxenbach-Rauris – Böckstein                 | 151′  | 122′             | -29′     |
+| Salzburg Taxham Europark – Hochfilzen        | 184′  | 156′             | -29′     |
+| Böckstein – Lamprechtshausen                 | 212′  | 184′             | -28′     |
+| Böckstein – Schüttdorf Kitzsteinhornstraße   | 176′  | 149′             | -27′     |
+| Böckstein – Bürmoos                          | 208′  | 183′             | -26′     |
+| Böckstein – Neumarkt/Wallersee               | 197′  | 172′             | -24′     |
+| Böckstein – Mittersill                       | 248′  | 223′             | -24′     |
+| Böckstein – Niedernsill                      | 196′  | 172′             | -24′     |
+| Böckstein – Bruckberg im Pinzgau             | 177′  | 152′             | -24′     |
+| Lamprechtshausen – Vöcklamarkt               | 130′  | 139′             | +9′      |
+| Bürmoos – Vöcklamarkt                        | 126′  | 132′             | +6′      |
+| Bruckberg im Pinzgau – Hochfilzen            | 59′   | 65′              | +6′      |
+| Bischofshofen – Schladming                   | 63′   | 68′              | +5′      |
+| Niedernsill – Hochfilzen                     | 79′   | 83′              | +4′      |
+| Mittersill – Hochfilzen                      | 130′  | 134′             | +4′      |
+| Leogang – Bruckberg im Pinzgau               | 50′   | 54′              | +4′      |
+| Mallnitz-Obervellach im Mölltal – Schladming | 173′  | 178′             | +4′      |
 
-| Linie                                                     | Richtung                       | Minute heute | Reisezeitoptimum | Verschiebung |
-| --------------------------------------------------------- | ------------------------------ | ------------ | ---------------- | ------------ |
-| R Bischofshofen – Schladming                              | → Schladming                   | 0:07 (2h)    | 1:07 (2h)        | +60′         |
-| IR Salzburg Hbf – Hochfilzen                              | → Hochfilzen                   | 1:11 (2h)    | 0:10 (2h)        | +59′         |
-| R Bischofshofen – Schladming                              | → Bischofshofen                | 1:04 (2h)    | 0:05 (2h)        | -59′         |
-| IR Salzburg Hbf – Hochfilzen                              | → Salzburg Hbf                 | 0:48 (2h)    | 1:50 (2h)        | -58′         |
-| REX Salzburg Hbf – Schwarzach im Pongau-St.Veit           | → Schwarzach im Pongau-St.Veit | 0:31 (2h)    | 1:37 (2h)        | -54′         |
-| IR Hochfilzen – Schladming                                | → Hochfilzen                   | 0:20 (2h)    | 1:11 (2h)        | +51′         |
-| IR Hochfilzen – Schladming                                | → Schladming                   | 1:47 (2h)    | 0:57 (2h)        | -50′         |
-| WB Salzburg Hbf – Salzburg Taxham Europark                | → Salzburg Taxham Europark     | 1:39 (2h)    | 0:25 (2h)        | +46′         |
-| R Tamsweg – Unzmarkt                                      | → Tamsweg                      | 0:38 (2h)    | 1:18 (2h)        | +40′         |
-| REX Salzburg Hbf – Schwarzach im Pongau-St.Veit           | → Salzburg Hbf                 | 1:58 (2h)    | 0:30 (2h)        | +32′         |
-| S Vöcklamarkt – Freilassing (Oberbayern)                  | → Freilassing (Oberbayern)     | :31          | :01              | +30′         |
-| S Vöcklamarkt – Freilassing (Oberbayern)                  | → Vöcklamarkt                  | :19          | :49              | +30′         |
-| IC Salzburg Hbf – Neumarkt/Wallersee                      | → Neumarkt/Wallersee           | :11          | :40              | +29′         |
-| IC Salzburg Hbf – Neumarkt/Wallersee                      | → Salzburg Hbf                 | :32          | :03              | -29′         |
-| S Schwarzach im Pongau-St.Veit – Freilassing (Oberbayern) | → Freilassing (Oberbayern)     | 0:26 (2h)    | 0:05 (2h)        | -21′         |
-| S Schwarzach im Pongau-St.Veit – Freilassing (Oberbayern) | → Schwarzach im Pongau-St.Veit | 0:06 (2h)    | 0:22 (2h)        | +16′         |
-| PLB Mittersill – Zell am See                              | → Zell am See                  | :10          | :25              | +15′         |
-| SLB Salzburg Hbf – Ostermiething                          | → Ostermiething                | :23          | :09              | -14′         |
-| SLB Salzburg Hbf – Ostermiething                          | → Salzburg Hbf                 | :19          | :03              | +14′         |
-| PLB Mittersill – Zell am See                              | → Mittersill                   | :02          | :19              | -13′         |
-| S Zell am See – Hochfilzen                                | → Hochfilzen                   | :03          | :16              | +13′         |
-| R Salzburg Hbf – Saalfelden                               | → Saalfelden                   | :37          | :25              | -12′         |
-| R Salzburg Hbf – Saalfelden                               | → Salzburg Hbf                 | :26          | :38              | +12′         |
-| R Tamsweg – Unzmarkt                                      | → Unzmarkt                     | 0:50 (2h)    | 1:02 (2h)        | +12′         |
-| REX Salzburg Taxham Europark – Friedburg                  | → Friedburg                    | :03          | :15              | +12′         |
-| REX Salzburg Taxham Europark – Friedburg                  | → Salzburg Taxham Europark     | :17          | :05              | -12′         |
-| S Zell am See – Hochfilzen                                | → Zell am See                  | :28          | :16              | -12′         |
-| SLB Bürmoos – Ostermiething                               | → Ostermiething                | :13          | :02              | -11′         |
-| SLB Ostermiething – Bürmoos                               | → Ostermiething                | :43          | :32              | -11′         |
-| SLB Bürmoos – Salzburg Hbf                                | → Lamprechtshausen             | :23          | :13              | -10′         |
-| SLB Salzburg Hbf – Lamprechtshausen                       | → Salzburg Hbf                 | :17          | :27              | +10′         |
-| SLB Bürmoos – Salzburg Hbf                                | → Salzburg Hbf                 | :27          | :05              | +8′          |
-| SLB Ostermiething – Bürmoos                               | → Bürmoos                      | :03          | :10              | +7′          |
-| S Golling/Salzach-Abtenau – Freilassing (Oberbayern)      | → Freilassing (Oberbayern)     | :07          | :10              | +3′          |
-| S Golling/Salzach-Abtenau – Freilassing (Oberbayern)      | → Golling/Salzach-Abtenau      | :01          | :29              | -2′          |
-| SLB Salzburg Hbf – Lamprechtshausen                       | → Lamprechtshausen             | :08          | :10              | +2′          |
-| IC Schwarzach im Pongau-St.Veit – Salzburg Hbf            | → Salzburg Hbf                 | 1:59 (2h)    | 0:00 (2h)        | +1′          |
-| IC Schwarzach im Pongau-St.Veit – Salzburg Hbf            | → Schwarzach im Pongau-St.Veit | 1:07 (2h)    | 1:06 (2h)        | -1′          |
-| R Friedburg – Salzburg Hbf                                | → Salzburg Hbf                 | :32          | :33              | +1′          |
+| Linie                                                     | Richtung                          | Minute heute | Reisezeitoptimum | Verschiebung |
+| --------------------------------------------------------- | --------------------------------- | ------------ | ---------------- | ------------ |
+| WB Freilassing (Oberbayern) – Salzburg Hbf                | → Salzburg Hbf                    | 1:17 (2h)    | 0:27 (2h)        | -50′         |
+| WB Freilassing (Oberbayern) – Salzburg Hbf                | → Freilassing (Oberbayern)        | 0:39 (2h)    | 1:29 (2h)        | +50′         |
+| S Zell am See – Hochfilzen                                | → Hochfilzen                      | :03          | :26              | +23′         |
+| S Zell am See – Hochfilzen                                | → Zell am See                     | :28          | :06              | -22′         |
+| REX Salzburg Hbf – Schwarzach im Pongau-St.Veit           | → Schwarzach im Pongau-St.Veit    | 0:31 (2h)    | 0:10 (2h)        | -21′         |
+| ATB Böckstein – Mallnitz-Obervellach im Mölltal           | → Mallnitz-Obervellach im Mölltal | :20          | :02              | -18′         |
+| PLB Mittersill – Zell am See                              | → Zell am See                     | :10          | :18              | +8′          |
+| SLB Bürmoos – Salzburg Hbf                                | → Lamprechtshausen                | :23          | :15              | -8′          |
+| SLB Salzburg Hbf – Lamprechtshausen                       | → Salzburg Hbf                    | :17          | :25              | +8′          |
+| SLB Salzburg Hbf – Lamprechtshausen                       | → Lamprechtshausen                | :08          | :00              | +7′          |
+| IC Salzburg Hbf – Neumarkt/Wallersee                      | → Neumarkt/Wallersee              | :11          | :05              | -6′          |
+| IC Salzburg Hbf – Neumarkt/Wallersee                      | → Salzburg Hbf                    | :32          | :38              | +6′          |
+| IR Schladming – Hochfilzen                                | → Schladming                      | 1:47 (2h)    | 1:53 (2h)        | +6′          |
+| PLB Mittersill – Zell am See                              | → Mittersill                      | :02          | :26              | -6′          |
+| SLB Bürmoos – Ostermiething                               | → Ostermiething                   | :13          | :07              | -6′          |
+| SLB Bürmoos – Salzburg Hbf                                | → Salzburg Hbf                    | :27          | :03              | +6′          |
+| SLB Ostermiething – Bürmoos                               | → Ostermiething                   | :43          | :37              | -6′          |
+| IR Schladming – Hochfilzen                                | → Hochfilzen                      | 0:20 (2h)    | 0:15 (2h)        | -5′          |
+| S Schwarzach im Pongau-St.Veit – Freilassing (Oberbayern) | → Freilassing (Oberbayern)        | 0:26 (2h)    | 0:22 (2h)        | -4′          |
+| S Vöcklamarkt – Freilassing (Oberbayern)                  | → Freilassing (Oberbayern)        | :31          | :35              | +4′          |
+| S Vöcklamarkt – Freilassing (Oberbayern)                  | → Vöcklamarkt                     | :19          | :15              | -4′          |
+| ATB Böckstein – Mallnitz-Obervellach im Mölltal           | → Böckstein                       | :50          | :47              | -3′          |
+| R Bischofshofen – Schladming                              | → Bischofshofen                   | 1:04 (2h)    | 1:07 (2h)        | +3′          |
+| R Friedburg – Salzburg Hbf                                | → Salzburg Hbf                    | :32          | :35              | +3′          |
+| RJX Freilassing (Oberbayern) – Salzburg Hbf               | → Salzburg Hbf                    | 0:52 (2h)    | 0:55 (2h)        | +3′          |
+| R Bischofshofen – Schladming                              | → Schladming                      | 0:07 (2h)    | 0:05 (2h)        | -2′          |
+| R Friedburg – Salzburg Hbf                                | → Friedburg                       | :55          | :53              | -2′          |
+| R Salzburg Hbf – Saalfelden                               | → Saalfelden                      | :37          | :35              | -2′          |
+| R Salzburg Hbf – Saalfelden                               | → Salzburg Hbf                    | :26          | :28              | +2′          |
+| REX Salzburg Taxham Europark – Friedburg                  | → Friedburg                       | :03          | :01              | -2′          |
+| REX Salzburg Taxham Europark – Friedburg                  | → Salzburg Taxham Europark        | :17          | :19              | +2′          |
+| SLB Ostermiething – Bürmoos                               | → Bürmoos                         | :03          | :05              | +2′          |
+| IR Hochfilzen – Salzburg Hbf                              | → Hochfilzen                      | 1:11 (2h)    | 1:12 (2h)        | +1′          |
+| REX Salzburg Hbf – Schwarzach im Pongau-St.Veit           | → Salzburg Hbf                    | 1:58 (2h)    | 1:57 (2h)        | -1′          |
+| S Schwarzach im Pongau-St.Veit – Freilassing (Oberbayern) | → Schwarzach im Pongau-St.Veit    | 0:06 (2h)    | 0:05 (2h)        | -1′          |
 
-39 von 42 Richtungen verschoben.
+35 von 47 Richtungen verschoben.

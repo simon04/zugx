@@ -1,50 +1,49 @@
 | Vorarlberg                        | J     | mittlere Reisezeit | Fahrzeuge | Konfliktminuten | Kosten Umsteigemodell |
 | --------------------------------- | ----- | ------------------ | --------- | --------------- | --------------------- |
-| heute                             | 52.20 | 46.8′              | 27        | 0               | 5738                  |
-| Umsteigeoptimum                   | 52.46 | 46.9′              | 28        | 0               | 5408                  |
-| Reisezeitsuche ab heute           | 51.60 | 46.2′              | 27        | 0               | 5810                  |
-| Reisezeitsuche ab Umsteigeoptimum | 51.53 | 46.1′              | 27        | 0               | 6277                  |
-| Reisezeitsuche ab Zufall 1        | 51.72 | 46.3′              | 27        | 0               | 5886                  |
-| Reisezeitsuche ab Zufall 2        | 52.30 | 46.9′              | 27        | 0               | 6340                  |
+| heute                             | 55.93 | 50.9′              | 25        | 0               | 5175                  |
+| Umsteigeoptimum                   | 57.29 | 52.1′              | 26        | 0               | 4797                  |
+| Reisezeitsuche ab heute           | 55.05 | 50.1′              | 25        | 0               | 5336                  |
+| Reisezeitsuche ab Umsteigeoptimum | 54.95 | 50.0′              | 25        | 0               | 5212                  |
+| Reisezeitsuche ab Zufall 1        | 55.95 | 50.9′              | 25        | 0               | 5155                  |
+| Reisezeitsuche ab Zufall 2        | 54.95 | 50.0′              | 25        | 0               | 5212                  |
 
 | Relation                                   | heute | Reisezeitoptimum | Änderung |
 | ------------------------------------------ | ----- | ---------------- | -------- |
-| Lauterach in Vlbg – Buchs                  | 89′   | 83′              | -5′      |
-| Schruns – Lauterach in Vlbg                | 104′  | 100′             | -4′      |
-| Bludenz – Lauterach in Vlbg                | 78′   | 74′              | -4′      |
-| Schruns – Buchs                            | 88′   | 84′              | -4′      |
-| Feldkirch – Lauterach in Vlbg              | 52′   | 48′              | -4′      |
-| Lindau-Reutin – Buchs                      | 100′  | 96′              | -4′      |
+| St.Anton am Arlberg – Buchs                | 115′  | 98′              | -17′     |
+| Schruns – Buchs                            | 95′   | 80′              | -15′     |
+| Bludenz – Buchs                            | 67′   | 55′              | -12′     |
+| Lauterach in Vlbg – Buchs                  | 88′   | 82′              | -6′      |
+| Schruns – Lauterach in Vlbg                | 104′  | 99′              | -6′      |
+| Feldkirch – Lauterach in Vlbg              | 52′   | 47′              | -5′      |
 | Feldkirch – Buchs                          | 35′   | 32′              | -3′      |
-| Bludenz – Lindau-Reutin                    | 95′   | 92′              | -3′      |
-| Dornbirn – Buchs                           | 62′   | 60′              | -2′      |
-| Bregenz – Buchs                            | 75′   | 73′              | -2′      |
-| Dornbirn – Lauterach in Vlbg               | 22′   | 20′              | -2′      |
-| Bregenz Riedenburg – Buchs                 | 72′   | 70′              | -2′      |
-| Schruns – St.Anton am Arlberg              | 115′  | 135′             | +20′     |
-| Schruns – Bregenz Hafen                    | 98′   | 101′             | +4′      |
-| Feldkirch – Bregenz Hafen                  | 56′   | 58′              | +2′      |
+| Dornbirn – Lauterach in Vlbg               | 22′   | 19′              | -3′      |
+| Schruns – Feldkirch                        | 55′   | 52′              | -3′      |
+| Feldkirch – St.Anton am Arlberg            | 72′   | 70′              | -3′      |
+| Bludenz – Lauterach in Vlbg                | 78′   | 75′              | -2′      |
+| Lindau-Reutin – Buchs                      | 97′   | 95′              | -2′      |
+| Hard/Bodensee-Fußach – Buchs               | 81′   | 84′              | +3′      |
+| Buchs – St. Margrethen SG                  | 88′   | 90′              | +3′      |
+| St.Anton am Arlberg – St. Margrethen SG    | 124′  | 126′             | +2′      |
+| Hard/Bodensee-Fußach – St.Anton am Arlberg | 117′  | 119′             | +2′      |
+| Lauterach in Vlbg – St.Anton am Arlberg    | 118′  | 119′             | +2′      |
+| Bregenz Riedenburg – Buchs                 | 71′   | 73′              | +2′      |
 | Lindau-Reutin – St. Margrethen SG          | 49′   | 50′              | +2′      |
-| St.Anton am Arlberg – St. Margrethen SG    | 140′  | 142′             | +2′      |
-| Hard/Bodensee-Fußach – Lindau-Reutin       | 42′   | 43′              | +2′      |
-| Hard/Bodensee-Fußach – St.Anton am Arlberg | 136′  | 137′             | +2′      |
-| Lauterach in Vlbg – St.Anton am Arlberg    | 136′  | 138′             | +2′      |
+| St.Anton am Arlberg – Lindau-Reutin        | 137′  | 138′             | +2′      |
 
-| Linie                           | Richtung            | Minute heute | Reisezeitoptimum | Verschiebung |
-| ------------------------------- | ------------------- | ------------ | ---------------- | ------------ |
-| R Bregenz Hafen – Bludenz       | → Bludenz           | 0:23 (2h)    | 0:53 (2h)        | +30′         |
-| S Buchs – Feldkirch             | → Feldkirch         | :18          | :02              | -16′         |
-| S Buchs – Feldkirch             | → Buchs             | :48          | :35              | -13′         |
-| S Bludenz – Schruns             | → Bludenz           | :04          | :09              | +5′          |
-| IC Bregenz – Bludenz            | → Bregenz           | 0:31 (2h)    | 0:35 (2h)        | +4′          |
-| R Feldkirch – Buchs             | → Buchs             | :15          | :19              | +4′          |
-| R Feldkirch – St. Margrethen SG | → St. Margrethen SG | :52          | :55              | +3′          |
-| S Bludenz – Schruns             | → Schruns           | :35          | :32              | -3′          |
-| S St. Margrethen SG – Bregenz   | → St. Margrethen SG | :17          | :20              | +3′          |
-| R Feldkirch – Buchs             | → Feldkirch         | :18          | :20              | +2′          |
-| IC Bregenz – Bludenz            | → Bludenz           | 0:39 (2h)    | 0:38 (2h)        | -1′          |
-| R Feldkirch – St. Margrethen SG | → Feldkirch         | :18          | :17              | -1′          |
-| RJX Buchs – St.Anton am Arlberg | → Buchs             | 0:57 (2h)    | 0:58 (2h)        | +1′          |
-| S St. Margrethen SG – Bregenz   | → Bregenz           | :25          | :26              | +1′          |
+| Linie                             | Richtung              | Minute heute | Reisezeitoptimum | Verschiebung |
+| --------------------------------- | --------------------- | ------------ | ---------------- | ------------ |
+| R Feldkirch – St. Margrethen SG   | → Feldkirch           | :18          | :47              | +29′         |
+| R Feldkirch – St. Margrethen SG   | → St. Margrethen SG   | :52          | :25              | -27′         |
+| S Buchs – Feldkirch               | → Feldkirch           | :18          | :02              | -16′         |
+| S Buchs – Feldkirch               | → Buchs               | :48          | :35              | -13′         |
+| R Feldkirch – Buchs               | → Buchs               | :15          | :22              | +7′          |
+| RJX Bregenz – St.Anton am Arlberg | → Bregenz             | 0:31 (2h)    | 0:34 (2h)        | +3′          |
+| RJX St.Anton am Arlberg – Buchs   | → St.Anton am Arlberg | 1:54 (2h)    | 1:57 (2h)        | +3′          |
+| S St. Margrethen SG – Bregenz     | → St. Margrethen SG   | :17          | :20              | +3′          |
+| R Bregenz Hafen – Bludenz         | → Bludenz             | 0:23 (2h)    | 0:25 (2h)        | +2′          |
+| RJX St.Anton am Arlberg – Buchs   | → Buchs               | 0:57 (2h)    | 0:55 (2h)        | -2′          |
+| S Bludenz – Schruns               | → Bludenz             | :04          | :06              | +2′          |
+| R Feldkirch – Buchs               | → Feldkirch           | :18          | :17              | -1′          |
+| S St. Margrethen SG – Bregenz     | → Bregenz             | :25          | :26              | +1′          |
 
-14 von 21 Richtungen verschoben.
+13 von 20 Richtungen verschoben.
