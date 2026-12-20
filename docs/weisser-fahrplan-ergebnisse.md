@@ -9,8 +9,8 @@ Modellzahlen: gut für Vergleiche und Richtungen, nicht für Fahrplanentwürfe.
 
 **Stand:** Referenztag Dienstag 2027-11-16 (Netzgrafik-Modelle mit
 `scripts/weisser-fahrplan/netz-tag.sh`), nicht der Standardtag der Netzgrafik: Am 9. März 2027 sind
-Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). **§§ 2–7, 11–13 und 15 sind neu gerechnet; die
-Zahlen in §§ 1 und 8–10 stammen noch vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
+Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). **§§ 2–8.1, 8.3–13 und 15 sind neu gerechnet; die
+Zahlen in §§ 1 und 8.2 stammen noch vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
 `NETZ_DIR=.cache/netz-2027-11-16 scripts/weisser-fahrplan/run.sh` (ebenso `run-more.sh`,
 `run-full.sh`).
 
@@ -401,20 +401,20 @@ symmetrisch, einmal ohne Symmetrie:
 
 | Preis je Fahrzeug | symmetrisch: Reisezeit | Fahrzeuge | asymmetrisch: Reisezeit | Fahrzeuge |
 | ----------------: | ---------------------: | --------: | ----------------------: | --------: |
-|             heute |                 252,7′ |       135 |                       – |         – |
-|                0′ |                 247,9′ |       133 |                  244,8′ |       134 |
-|              0,2′ |                 246,8′ |       130 |                  246,6′ |       127 |
-|                1′ |                 247,9′ |       127 |                  247,3′ |       126 |
-|                4′ |                 249,1′ |       126 |                       – |         – |
+|             heute |                 201,8′ |       122 |                       – |         – |
+|                0′ |                 198,5′ |       121 |                  198,0′ |       120 |
+|              0,2′ |                 198,3′ |       118 |                  198,3′ |       114 |
+|                1′ |                 199,7′ |       115 |                  199,5′ |       113 |
+|                4′ |                 199,8′ |       113 |                       – |         – |
 
-- **Das Optimum ist flach.** Zwischen 126 und 133 Fahrzeugen ändert sich die mittlere Reisezeit um
-  gut 2′. Acht Fahrzeuge weniger als heute (127) kosten ≈ 1′ gegenüber dem Reisezeitoptimum – und
-  sind immer noch ≈ 5′ schneller als heute. Wer Fahrzeuge sparen will, verliert durch eine neue Lage der
-  Linien wenig.
-- **Symmetrie kostet ≈ 3′ bei Fahrzeugpreis 0** (244,8′ statt 247,9′), mit Fahrzeugpreis aber fast
-  nichts (0,2′: 246,6′ gegen 246,8′, dafür 3 Fahrzeuge weniger asymmetrisch). Die
-  Symmetrieregel ist im Modell also vor allem dann teuer, wenn man Fahrzeuge für umsonst hält.
-- Der Punkt „0′ symmetrisch“ liegt über „0,1′“ – Suchrauschen von ≈ 1′ (§ 14).
+- **Das Optimum ist flach.** Zwischen 113 und 121 Fahrzeugen ändert sich die mittlere Reisezeit
+  um 1,6′. Neun Fahrzeuge weniger als heute (113) kosten 1,5′ gegenüber dem Reisezeitoptimum –
+  und sind immer noch 2′ schneller als heute. Wer Fahrzeuge sparen will, verliert durch eine neue
+  Lage der Linien wenig.
+- **Symmetrie kostet wenig Reisezeit, aber Fahrzeuge.** Bei Fahrzeugpreis 0 ist asymmetrisch nur
+  0,5′ schneller (198,0′ gegen 198,5′); bei 0,2′ gleich schnell (198,3′), aber mit 4 Fahrzeugen
+  weniger (114 gegen 118).
+- Der Punkt „0′ symmetrisch“ liegt über „0,2′“ – Suchrauschen von ≈ 0,3′ (§ 14).
 
 ### 8.2 Was kosten die festen Grenzzeiten?
 
@@ -432,22 +432,23 @@ gelegt für Reisezeit:
 
 | Fahrzeiten                      | Minuten mehr | weniger | mittlere Reisezeit | Fahrzeuge | Knotenanteil |
 | ------------------------------- | -----------: | ------: | -----------------: | --------: | -----------: |
-| wie heute                       |            0 |       0 |             248,1′ |       128 |         60 % |
-| strecken bis 4′                 |          125 |       0 |             252,5′ |       130 |         56 % |
-| strecken bis 8′                 |          273 |       0 |             252,9′ |       134 |         53 % |
-| kürzen bis 4′ (Ausbau)          |            0 |      45 |             246,7′ |       127 |         56 % |
-| strecken bis 4′ + kürzen bis 4′ |          125 |      45 |             249,1′ |       131 |         56 % |
+| wie heute                       |            0 |       0 |             198,2′ |       118 |         59 % |
+| strecken bis 4′                 |          125 |       0 |             202,0′ |       117 |         56 % |
+| strecken bis 8′                 |          288 |       0 |             202,8′ |       121 |         53 % |
+| kürzen bis 4′ (Ausbau)          |            0 |      37 |             198,3′ |       116 |         57 % |
+| strecken bis 4′ + kürzen bis 4′ |          125 |      37 |             201,3′ |       117 |         55 % |
 
 (Minuten summiert über alle Linienrichtungen, je eine Fahrt; Knotenanteil im Mittel der 12 größten
 Knoten.)
 
-**Strecken schadet, und die Knoten werden dadurch nicht einmal deutlicher.** Mit Systemzeiten
-werden die Kanten zwar „ITF-gerecht“, aber die Minuten sitzen nicht dort, wo die Reisezeitsuche sie
-braucht: Sie legt ohnehin keine Vollknoten (§ 7), also hilft die Systemzeit nicht. Kürzen hilft
-(−1,4′ mit 45 Minuten Ausbau, verteilt über viele Kanten), ähnlich viel wie 3′ auf einem einzigen
-Westbahn-Abschnitt (§ 6). Für ein
-weißes Blatt heißt das: **Systemzeiten sind kein Selbstzweck**; sie lohnen dort, wo ein Knoten aus
-anderen Gründen (Nachfrage, eingleisige Zulaufstrecken, Bahnsteige) ohnehin gewollt ist.
+**Strecken schadet (+3,8′ bei bis zu 4′ je Kante), und die Knoten werden dadurch nicht einmal
+deutlicher (59 % → 56 %).** Mit Systemzeiten werden die Kanten zwar „ITF-gerecht“, aber die
+Minuten sitzen nicht dort, wo die Reisezeitsuche sie braucht: Sie legt ohnehin keine Vollknoten
+(§ 5), also hilft die Systemzeit nicht. **Kürzen auf die Systemzeit bringt hier nichts** (198,3′
+gegen 198,2′, 37 Minuten Ausbau verteilt über viele Kanten), spart aber 2 Fahrzeuge – weniger als
+3′ auf einem einzigen Westbahn-Abschnitt (+1,0′, § 6). Für ein weißes Blatt heißt das:
+**Systemzeiten sind kein Selbstzweck**; Ausbau gehört dorthin, wo viele Relationen fahren, nicht
+dorthin, wo eine Kante knapp an k · 30′ vorbeigeht.
 
 ## 9. Durchbindungen
 
@@ -458,17 +459,23 @@ Durchbindung. Zugfolgen gelten wie vorher; eine Durchbindung kann also keinen Ko
 
 | Knoten  | Durchbindung                                      | Δ Reisezeit | Δ Fahrzeuge | Konflikte | mit 10′ Umsteigewiderstand |
 | ------- | ------------------------------------------------- | ----------: | ----------: | --------: | -------------------------: |
-| Linz    | REX Selzthal – Linz + REX Linz – Wels             |      −0,72′ |          +1 |         – |              +0,27′, ±0 Fz |
-| Wien    | REX Flughafen – Wien + REX Wien – Neusiedl        |      +0,34′ |          −1 |         – |              +0,40′, −1 Fz |
-| Villach | RJX Břeclav – Villach + D Villach – Spittal       |      −0,31′ |          −1 |     4 min |              −0,46′, −1 Fz |
-| Wien    | CJX Wiener Neustadt – Wien + REX Wien – Neusiedl  |      +1,25′ |          −1 |     3 min |              +1,42′, −2 Fz |
-| Wien    | CJX Wiener Neustadt – Wien + REX Wien – Flughafen |      −0,73′ |          +1 |    14 min |              −0,31′, ±0 Fz |
+| Graz    | ICE Salzburg – Graz + IR Graz – Innsbruck         |      −0,34′ |          −1 |     1 min |              −0,19′, −1 Fz |
+| Wien    | REX Flughafen – Wien + REX Wien – Neusiedl        |      −0,04′ |          −1 |     1 min |              −0,39′, ±0 Fz |
+| Graz    | ICE Salzburg – Graz + IR Graz – Linz              |      +0,15′ |          ±0 |     1 min |              −0,25′, ±0 Fz |
+| Wien    | CJX Wiener Neustadt – Wien + REX Wien – Neusiedl  |      +0,15′ |          −2 |     4 min |              +0,06′, −2 Fz |
+| Villach | RJX Břeclav – Villach + IC Villach – Salzburg     |      −0,15′ |          −4 |     9 min |              −0,44′, −4 Fz |
+| Wien    | CJX Wiener Neustadt – Wien + REX Wien – Flughafen |      +1,03′ |          −1 |    10 min |              +0,56′, ±0 Fz |
 
-**Keine der fünf Durchbindungen im nationalen Modell lohnt eindeutig.** Die Reisezeitänderungen
-liegen im Suchrauschen und wechseln mit dem Umsteigewiderstand das Vorzeichen; die
-Fahrzeugersparnis ist höchstens eins. Durch Wien Hbf verbunden entstehen Zugfolgekonflikte, weil
-die durchgebundene Linie die Lagen beider Teile erben muss. Durchbindung ist in diesem Modell eine
-Umlauf- und Betriebsfrage, keine Reisezeitfrage – die Rechnung im ganzen Netz (dort viele S-Bahn-Paare; 57 Kandidaten schon nach dem einfachen Check in § 3.4) steht noch aus (§ 16).
+(Bezug: Reisezeitoptimum mit gleich langer Nachsuche, 198,3′ und 118 Fahrzeuge;
+[at/durchbindung.md](weisser-fahrplan/at/durchbindung.md).)
+
+**Keine der sechs Durchbindungen im nationalen Modell lohnt ohne Weiteres.** Jede erzeugt
+mindestens eine Konfliktminute, weil die durchgebundene Linie die Lagen beider Teile erben muss.
+Die Reisezeitänderungen liegen im Suchrauschen (±0,3′). Interessant ist **Villach: RJX Břeclav –
+Villach und IC Villach – Salzburg durchgebunden sparen 4 Fahrzeuge** bei gleicher Reisezeit, aber
+mit 9 Konfliktminuten – ein Fall für eine Prüfung mit echten Trassen. Durchbindung ist in diesem
+Modell eine Umlauf- und Betriebsfrage, keine Reisezeitfrage – die Rechnung im ganzen Netz (76
+Kandidaten nach dem einfachen Check in § 3.4) steht noch aus (§ 16).
 
 ## 10. Umsteigewiderstand
 
@@ -476,18 +483,19 @@ Fahrgäste meiden Umstiege mehr, als die Wartezeit allein sagt; Verkehrsmodelle 
 Umstieg dazu. Mit `--penalty 10` zählt jede Reisezeit 10′ je Umstieg mehr (der Connection Scan
 führt die Strafminuten je Startminute mit). Dieselben Rechnungen, national:
 
-| mit 10′ je Umstieg                | wahrgenommene Reisezeit | Fahrzeuge |
-| --------------------------------- | ----------------------: | --------: |
-| heute                             |                  259,5′ |       135 |
-| Umsteigeoptimum                   |                  258,3′ |       131 |
-| Reisezeitsuche ab heute           |                  255,2′ |       128 |
-| Reisezeitsuche ab Umsteigeoptimum |              **254,3′** |       129 |
+| mit 10′ je Umstieg         | wahrgenommene Reisezeit | Fahrzeuge |
+| -------------------------- | ----------------------: | --------: |
+| heute                      |                  208,5′ |       122 |
+| Umsteigeoptimum            |                  209,1′ |       118 |
+| Reisezeitsuche ab heute    |                  205,7′ |       117 |
+| Reisezeitsuche ab Zufall 1 |              **205,1′** |       119 |
 
-Der Gewinn gegenüber heute (−5,2′) ist so groß wie ohne Umsteigewiderstand (−5,9′), der
-Knotenanteil fällt wieder (59 % → 55 %), die Knotenpreise ändern sich kaum (Salzburg +0,12′,
-Graz +0,13′, Linz +1,02′, Innsbruck +1,88′), und die Durchbindungen bleiben im Rauschen (§ 9).
-**Die Ergebnisse hängen also nicht an der Annahme „Umsteigen kostet nur Wartezeit“.**
-Tabellen: [at/umsteigen-10/](weisser-fahrplan/at/umsteigen-10/travel.md).
+Der Gewinn gegenüber heute (−3,4′) ist so groß wie ohne Umsteigewiderstand (−3,5′), der
+Knotenanteil bleibt (59 % → 58 %), die Knotenpreise ändern sich wenig (Attnang +0,16′, Graz
++0,75′, Bruck/Mur +1,06′, Bischofshofen +2,90′; Linz und Innsbruck wieder ohne Wirkung), und die
+Durchbindungen bleiben im Rauschen (§ 9). Neu oben auf der Gewinnerliste: Selzthal – Summerau
+287′ → 226′. **Die Ergebnisse hängen also nicht an der Annahme „Umsteigen kostet nur
+Wartezeit“.** Tabellen: [at/umsteigen-10/](weisser-fahrplan/at/umsteigen-10/travel.md).
 
 ## 11. Das ganze Netz
 
