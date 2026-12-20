@@ -90,8 +90,26 @@ symmetrisch wie heute.
 | **Umsteigemodell** (PESP) | gewichtete Wartezeit an allen Umstiegen (Fernverkehr × Fernverkehr zählt 9, × REX 6, … S × S 1), Mindestumsteigezeit 4′; Zugfolge 3′ auf gemeinsamen Kanten; Fahrzeuge nach Umlaufformel mit Mindestwende 10/6/4′                              |
 | **Reisezeit** (J)         | mittlere Reisezeit von Tür zu Tür zwischen allen Knotenpaaren, gemittelt über die Startminute (also inklusive Warten auf den ersten Zug), gewichtet mit Größe × Größe der Knoten (Zahl der Linien); + 0,2′ je Fahrzeug, + 1′ je Konfliktminute |
 
-Das Umsteigemodell ist die Lehrbuch-Formulierung (Periodic Event Scheduling Problem); die Reisezeit
-ist das, was Fahrgäste merken. Beide brauchen keine Nachfrage; die Knotengröße steht für sie.
+Das Umsteigemodell ist die Lehrbuch-Formulierung (Periodic Event Scheduling Problem, § 4); die
+Reisezeit ist das, was Fahrgäste merken. Beide brauchen keine Nachfrage; die Knotengröße steht für
+sie.
+
+**Was „kostet“ heißt.** Das Wort kommt in zwei Bedeutungen vor, beide ohne Euro:
+
+- **„Kosten“ des Umsteigemodells** (Tabellen in § 4): eine dimensionslose Punktzahl je Stunde
+  Grundtakt, kleiner ist besser. Sie zählt jede Umsteigebeziehung an jedem Knoten mit
+  _Gewicht × (Wartezeit − 4′)_, dazu 60 Punkte je Fahrzeug und 1 000 Punkte je Minute
+  Zugfolgekonflikt. Das Gewicht ist das Produkt der Gattungsgewichte (Fernverkehr 3, REX/CJX 2,
+  S/R 1): ein Umstieg FV → FV zählt 9, FV → REX 6, S → S 1. 60 Punkte je Fahrzeug heißt: ein
+  Fahrzeug ist so viel wert wie 20 Minuten Warten bei einem FV-Umstieg (60 / 3) oder 60 Minuten bei
+  einem S-Bahn-Umstieg. Die Zahl taugt nur zum Vergleich zweier Fahrpläne im selben Modell.
+- **„kostet x′“ überall sonst**: so viel Minuten steigt die mittlere Reisezeit zwischen allen
+  Knotenpaaren (J, Tabelle oben), wenn man eine Bedingung erzwingt – etwa einen Vollknoten (§ 7),
+  ein Fahrzeug weniger (§ 8.1) oder feste Grenzzeiten (§ 8.2). „Linz kostet +1′“ heißt: Mit Linz
+  als Vollknoten braucht die durchschnittliche Reise im Netz 1 Minute länger als im besten
+  Fahrplan ohne diese Vorgabe. Der **Fahrzeugpreis** (§ 8.1) ist der Kurs, zu dem die Suche
+  Fahrzeuge gegen Reisezeit tauscht: Bei 0,2′ ist ein Fahrzeug weniger so viel wert wie 0,2′
+  kürzere mittlere Reisezeit.
 
 **Verfahren.** Simulated Annealing auf dem Umsteigemodell (16 Läufe parallel), iterierte lokale Suche
 auf der Reisezeit (je Linie die beste Minute, dann drei Linien zufällig umlegen und wiederholen).
@@ -154,6 +172,29 @@ Details und alle Kanten: [at/check.md](weisser-fahrplan/at/check.md).
   Attnang 2 Züge/h im Abstand von 4′ und dann 56′ nichts.
 
 ## 4. Umsteigemodell: der klassische PESP-Ansatz
+
+**Was PESP ist.** Das _Periodic Event Scheduling Problem_ (Serafini und Ukovich, 1989) ist das
+Standardmodell der Forschung für Taktfahrpläne und Grundlage der Fahrplanoptimierung bei mehreren
+Bahnen. Jeder Zug erzeugt in jedem Knoten **Ereignisse** (Ankunft, Abfahrt), jedes kommt einmal je
+Takt vor; gesucht ist für jedes Ereignis eine Minute modulo Takt (0–59 bei 60′). Zwischen
+Ereignissen stehen **Aktivitäten** mit einem erlaubten Zeitfenster, ebenfalls modulo Takt:
+
+| Aktivität | von → nach                    | Fenster, Beispiel                        |
+| --------- | ----------------------------- | ---------------------------------------- |
+| Fahrt     | Abfahrt A → Ankunft B         | Fahrzeit 41′, mit Reserve bis 44′        |
+| Halt      | Ankunft → Abfahrt im Knoten   | 1–3′                                     |
+| Umstieg   | Ankunft Zug 1 → Abfahrt Zug 2 | ≥ 4′ (Mindestumsteigezeit), Warten zählt |
+| Zugfolge  | Abfahrt Zug 1 → Abfahrt Zug 2 | ≥ 3′ auf derselben Strecke               |
+| Wende     | Ankunft → Abfahrt am Endpunkt | ≥ 10′ (FV), 6′ (REX), 4′ (S)             |
+
+Ziel ist meist, die gewichtete Länge der Umstiege (Wartezeit) und die Fahrzeuge klein zu halten,
+ohne ein Fenster zu verletzen. Das „modulo Takt“ macht das Problem schwer (NP-schwer): Ein Umstieg
+mit 2′ Abstand ist im Takt einer mit 62′ – der Anschluss ist dann eben eine Stunde später.
+
+**Hier vereinfacht:** Fahr- und Haltezeiten sind fest wie heute, frei ist nur die Minute jeder
+Linienrichtung (alle Ereignisse einer Linie verschieben sich gemeinsam). Damit wird PESP zu einer
+Suche über ≈ 90 Zahlen statt Tausenden, und Simulated Annealing reicht. Die „Kosten“ in der Tabelle
+sind die Punktzahl aus § 2.
 
 | national                                 |  Kosten | Ø Umsteigewartezeit | Anschlüsse ≤ 9′ | Fahrzeuge |
 | ---------------------------------------- | ------: | ------------------: | --------------: | --------: |
