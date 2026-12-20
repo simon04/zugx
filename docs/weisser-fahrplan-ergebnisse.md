@@ -20,8 +20,8 @@ Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). Alle Zahlen gelte
 3. [Ausgangslage ohne Optimierung](#3-ausgangslage-ohne-optimierung)
 4. [Umsteigemodell: der klassische PESP-Ansatz](#4-umsteigemodell-der-klassische-pesp-ansatz)
 5. [Reisezeit als Ziel](#5-reisezeit-als-ziel)
-6. [Was ist eine Minute wert?](#6-was-ist-eine-minute-wert)
-7. [Was kostet ein Vollknoten?](#7-was-kostet-ein-vollknoten)
+6. [Wo bringt schnellere Fahrzeit am meisten?](#6-wo-bringt-schnellere-fahrzeit-am-meisten)
+7. [Wie viel Reisezeit kostet ein Vollknoten?](#7-wie-viel-reisezeit-kostet-ein-vollknoten)
 8. [Fahrzeuge, Symmetrie, Systemzeiten](#8-fahrzeuge-symmetrie-systemzeiten)
 9. [Durchbindungen](#9-durchbindungen)
 10. [Umsteigewiderstand](#10-umsteigewiderstand)
@@ -308,11 +308,26 @@ Alle Tabellen (größte Gewinne und Verluste je Relation, Verschiebung jeder Lin
 Das ganze Netz ist für einen Link zu groß (≈ 115 000 Zeichen); die Links stehen in
 `docs/weisser-fahrplan/voll/model-*.link.txt` (in die Adresszeile kopieren).
 
-## 6. Was ist eine Minute wert?
+## 6. Wo bringt schnellere Fahrzeit am meisten?
 
-Jeder Abschnitt zwischen zwei Knoten (≥ 10′) wird für alle Fahrten darüber 3′ schneller; danach
-wird die Netzgrafik für Reisezeit neu gelegt. Gemessen: mittlere Reisezeit im ganzen Netz, einmal
-ohne neue Lage (nur die schnelleren Züge), einmal mit.
+**Frage.** Ausbau macht die Züge auf einem Abschnitt schneller. Auf welchem Abschnitt bringen ein
+paar Minuten Fahrzeitgewinn den Fahrgästen im ganzen Netz am meisten? Und bringt der Gewinn
+allein schon etwas, oder erst, wenn man danach den Fahrplan neu abstimmt?
+
+**Rechnung.** Für jeden Abschnitt zwischen zwei Knoten (≥ 10′ Fahrzeit) einzeln: Alle Fahrten über
+diesen Abschnitt werden 3′ schneller. Dann wird die mittlere Reisezeit zwischen allen Knotenpaaren
+(§ 2) zweimal gemessen:
+
+- **ohne neue Lage:** Die Linien fahren zur selben Minute ab wie vorher, die Züge kommen nur früher
+  an. Das ist ein Ausbau ohne neues Fahrplankonzept.
+- **mit neuer Lage:** Die Abfahrtsminuten aller Linien werden für die neuen Fahrzeiten neu gelegt
+  (Reisezeitsuche wie in § 5).
+
+**Lesart.** Die Zahlen sind die Verkürzung der mittleren Reisezeit im Netz gegenüber dem
+Reisezeitoptimum ohne Ausbau. „St. Pölten – Amstetten +1,03′“ heißt: 3′ schneller auf diesem einen
+Abschnitt machen die durchschnittliche Reise zwischen zwei beliebigen Knoten um gut 1 Minute
+kürzer – vorausgesetzt, die Minuten werden neu gelegt. Ein negativer Wert heißt: Das Netz wird
+langsamer, weil Anschlüsse verloren gehen.
 
 ![Wert von 3′ je Abschnitt](weisser-fahrplan/at/minuten-reisezeit.svg)
 
@@ -351,12 +366,24 @@ Klagenfurt) am meisten wert, die Westbahn erscheint gar nicht unter den ersten s
 Modelle sind sich hier wieder nicht einig (§ 5); für Ausbau-Fragen ist die Reisezeit das richtige
 Maß.
 
-## 7. Was kostet ein Vollknoten?
+## 7. Wie viel Reisezeit kostet ein Vollknoten?
 
-Die Reisezeitsuche legt von sich aus keine Vollknoten (§ 5). Was kostet es, einen zu erzwingen?
-Je Knoten wird ein Strafterm für „Halte außerhalb des Knotens :00/:30“ (Ankunft ≤ 10′ vor, Abfahrt
-≤ 10′ nach) zur Reisezeit addiert, ab dem Reisezeitoptimum neu gesucht und die Reisezeit ohne
-Strafterm verglichen.
+**Frage.** Im klassischen Taktfahrplan (ITF) kommen an einem Knotenbahnhof alle Züge kurz vor :00
+(oder :30) an und fahren kurz danach wieder ab; so hat jeder Zug Anschluss an jeden anderen. Das
+heißt **Vollknoten**. Die Reisezeitsuche baut solche Knoten nicht von selbst (§ 5). Wenn man an
+einem Bahnhof trotzdem einen Vollknoten vorschreibt: Um wie viel wird die Reise im übrigen Netz
+im Mittel länger, weil die Linien dafür anders liegen müssen?
+
+**Rechnung.** Je Bahnhof einzeln: Die Suche bekommt eine Strafe für jeden Halt dort, der nicht in
+das Knotenfenster fällt (Ankunft ≤ 10′ vor, Abfahrt ≤ 10′ nach :00 oder :30). Sie startet beim
+Reisezeitoptimum (§ 5) und sucht neu. Danach wird die mittlere Reisezeit ohne Strafe gemessen und
+mit dem Reisezeitoptimum verglichen.
+
+**Lesart.** Der **Preis** ist die Differenz in Minuten mittlerer Reisezeit. „Graz +0,86′“ heißt:
+Mit Graz als Vollknoten dauert die durchschnittliche Reise zwischen zwei beliebigen Knoten 0,86
+Minuten länger als im besten Fahrplan ohne diese Vorgabe. Der **Knotenanteil** zeigt, wie weit
+die Suche den Knoten erreicht (100 % = alle Halte im Knotenfenster). Werte um 0 oder leicht
+negativ heißen: kein messbarer Preis (die Suche ist nicht exakt, ±0,1′ ist Rauschen).
 
 ![Preis eines Vollknotens :00/:30](weisser-fahrplan/at/knotenpreis.svg)
 
@@ -394,10 +421,24 @@ zufällige Minuten ergäben ≈ 37 %. Alle 15 Knoten: [at/knoten.md](weisser-fah
 
 ## 8. Fahrzeuge, Symmetrie, Systemzeiten
 
-### 8.1 Was kostet ein Fahrzeug an Reisezeit?
+### 8.1 Wie viel Reisezeit kostet es, Fahrzeuge zu sparen?
 
-Die Reisezeitsuche mit verschiedenen Preisen je Fahrzeug (in Minuten mittlerer Reisezeit), einmal
-symmetrisch, einmal ohne Symmetrie:
+**Frage.** Wie viele Fahrzeuge (Zuggarnituren) ein Fahrplan braucht, hängt auch an den Minuten: Kommt
+ein Zug kurz vor der nächsten Abfahrt in Gegenrichtung an, wendet er gleich; kommt er kurz danach
+an, steht er fast einen ganzen Takt herum, und ein weiteres Fahrzeug muss einspringen. Legt man
+die Minuten so, dass die Wenden kurz sind, spart man Fahrzeuge – aber vielleicht passen dann
+Anschlüsse schlechter. Wie viele Fahrzeuge lassen sich sparen, und wie viel längere Reisezeit
+kostet das?
+
+**Rechnung.** Die Reisezeitsuche (§ 5) bekommt einen **Preis je Fahrzeug**: Ein Fahrzeug mehr
+zählt so viel wie x Minuten längere mittlere Reisezeit. Bei x = 0 sind Fahrzeuge gratis und die
+Suche achtet nur auf Reisezeit; bei x = 4 spart sie Fahrzeuge fast um jeden Preis. Jede Zeile der
+Tabelle ist eine eigene Suche mit einem anderen x. Dazu einmal **symmetrisch** (Hin- und
+Rückrichtung liegen spiegelbildlich um dieselbe Minute, wie in Österreich üblich) und einmal ohne
+diese Vorgabe.
+
+**Lesart.** Man liest die Tabelle als Tauschkurs: Von Zeile zu Zeile sieht man, wie viele
+Fahrzeuge weniger es gibt und wie viel länger die durchschnittliche Reise dafür wird.
 
 ![Fahrzeuge gegen Reisezeit](weisser-fahrplan/at/fahrzeuge-reisezeit.svg)
 
@@ -418,21 +459,40 @@ symmetrisch, einmal ohne Symmetrie:
   weniger (114 gegen 118).
 - Der Punkt „0′ symmetrisch“ liegt über „0,2′“ – Suchrauschen von ≈ 0,3′ (§ 14).
 
-### 8.2 Was kosten die festen Grenzzeiten?
+### 8.2 Wie viel kostet es, dass Züge über die Grenze ihre Minuten behalten müssen?
 
-Gibt man auch die Linien an der Grenze frei (`--free-border`), erreicht die Reisezeitsuche ab
-heute 197,3′ mit 115 Fahrzeugen statt 198,3′ mit 117. Die festen Minuten an Brenner, Passau,
-Buchs, Břeclav & Co. kosten im Modell also ≈ 1′ und 2 Fahrzeuge
+**Frage.** Züge aus dem Ausland (Brenner, Passau, Buchs, Břeclav, Hegyeshalom …) sind mit den
+Nachbarbahnen abgestimmt; ihre Minuten kann Österreich nicht allein verschieben. In allen
+bisherigen Rechnungen bleiben diese Linien deshalb fest. Wie viel besser könnte der Fahrplan in
+Österreich sein, wenn man auch sie frei legen dürfte?
+
+**Rechnung.** Dieselbe Reisezeitsuche wie in § 5, aber auch die Linien an der Grenze dürfen ihre
+Minute ändern (`--free-border`). Verglichen wird mit der Suche, in der sie fest bleiben.
+
+**Ergebnis.** Die Reisezeitsuche ab heute erreicht 197,3′ mit 115 Fahrzeugen statt 198,3′ mit 117. Die festen Grenzminuten kosten im Modell also ≈ 1′ mittlere Reisezeit und 2 Fahrzeuge – wenig
+im Vergleich zum Gewinn der Suche selbst (−3,5′, § 5)
 ([at/grenze-frei/travel.md](weisser-fahrplan/at/grenze-frei/travel.md)). Das Umsteigemodell nutzt
 die Freiheit dagegen schlecht: Seine Kosten sinken auf 140 665, die Reisezeit steigt aber auf
 209,6′ (+7,8′ gegen heute), mit 5 Konfliktminuten.
 
-### 8.3 Systemzeiten: lohnt es, Züge langsamer zu machen?
+### 8.3 Lohnt es, Fahrzeiten auf ein ITF-Raster zu bringen?
 
-Klassische ITF-Idee: Kanten auf die Systemzeit (Fahrzeit + Umsteigezeit = k · 30′) bringen, damit
-die Knoten aufgehen. Wo ein paar Minuten Luft sind, streckt man die Fahrzeit (kostet nur Fahrzeit),
-wo ein paar fehlen, braucht es Ausbau. Je FV/REX-Fahrt zwischen zwei Knoten (≥ 10′), danach neu
-gelegt für Reisezeit:
+**Frage.** Damit an zwei Knoten Vollknoten (§ 7) möglich sind, muss die Fahrzeit zwischen ihnen
+plus Umsteigezeit ein Vielfaches von 30′ sein, die **Systemzeit** (etwa 26′ Fahrzeit + 4′
+Umsteigen = 30′). Die klassische ITF-Regel: Wo eine Kante etwas zu schnell ist, streckt man die
+Fahrzeit auf die Systemzeit (Zug fährt langsamer, kostet nichts außer Fahrzeit); wo sie etwas zu
+langsam ist, baut man aus, bis sie passt. Bringt das den Fahrgästen etwas, wenn der Fahrplan
+danach auf Reisezeit optimiert wird?
+
+**Rechnung.** Für jede Fernverkehrs- und REX-Fahrt zwischen zwei Knoten (≥ 10′): Fehlen bis zur
+nächsten Systemzeit höchstens 4′ (bzw. 8′), wird die Fahrzeit auf die Systemzeit **gestreckt**; ist
+sie höchstens 4′ zu lang, wird sie auf die Systemzeit **gekürzt** (das entspricht Ausbau). Danach
+werden die Minuten aller Linien für Reisezeit neu gelegt (§ 5) und mit unveränderten Fahrzeiten
+verglichen.
+
+**Lesart.** „Minuten mehr / weniger“ ist die Summe über alle Linienrichtungen, um wie viel ihre
+Fahrten länger bzw. kürzer wurden. Der Knotenanteil zeigt, ob dadurch mehr Halte in die
+Knotenfenster :00/:30 fallen (§ 7).
 
 | Fahrzeiten                      | Minuten mehr | weniger | mittlere Reisezeit | Fahrzeuge | Knotenanteil |
 | ------------------------------- | -----------: | ------: | -----------------: | --------: | -----------: |
