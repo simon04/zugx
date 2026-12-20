@@ -858,6 +858,8 @@ export default {
     exportData:
       "Data: © OpenStreetMap contributors (ODbL 1.0), as of {date}. Not official, no guarantee.",
     exportMadeWith: "Made with zugx – {url}",
+    problem: "Known data problem",
+    problemAsOf: "Data problem (as of {date})",
     coverage:
       "OpenStreetMap has a speed limit for only {p} % of this line; the speed diagram has gaps elsewhere.",
     wikidataTip: "This railway line on Wikidata (DinoData)",

@@ -2,6 +2,7 @@
 // traffic density of the netz build: the index, network, geometry and boundaries per country,
 // the line files by their id ("101-01", "10"). Ids repeat across countries (Romania's "109" is
 // also Switzerland's), so a line is looked up in the selected country first.
+import type { VzgProblems } from "@zugx/vzg";
 import { country, countryOfPath, ofCountry, usableFiles } from "./country.ts";
 
 const FILES = import.meta.glob<{ default: unknown }>([
@@ -38,6 +39,12 @@ export function lineCountry(id: string): string | undefined {
 export async function vzgLine<T>(id: string): Promise<T | undefined> {
   const f = fileOf(FILES, id)?.[1];
   return f ? ((await f()).default as T) : undefined;
+}
+
+/** the known data problem of a line (problems.toml of its country), if any */
+export async function vzgProblem(id: string): Promise<VzgProblems[string] | undefined> {
+  const c = lineCountry(id);
+  return c ? (await vzgFile<VzgProblems>("problems", c))?.[id] : undefined;
 }
 
 /** trains per day on each km of a country's lines (netz build, reference day) */

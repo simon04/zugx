@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Index of the VzG lines (Streckennummern): filter by number/name/station, sortable, keyboard
 // navigation — like the Bildfahrplan index.
-import type { VzgIndex, VzgIndexEntry } from "@zugx/vzg";
+import type { VzgIndex, VzgIndexEntry, VzgProblems } from "@zugx/vzg";
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { isImeEnter, useKeys } from "../lib/keys.ts";
@@ -10,7 +10,11 @@ import SortHeader from "./SortHeader.vue";
 import VzgAbbr from "./VzgAbbr.vue";
 import { useI18n } from "../i18n/index.ts";
 
-const props = defineProps<{ index: VzgIndex }>();
+const props = defineProps<{
+  index: VzgIndex;
+  /** known data problems by line id (problems.toml): marked with ⚠ */
+  problems?: VzgProblems;
+}>();
 const route = useRoute();
 const router = useRouter();
 
@@ -153,6 +157,13 @@ const kmText = (km: number) =>
             <RouterLink :to="`/vzg/${l.id}`" class="font-medium text-[var(--fg)]" @click.stop>{{
               l.oebb ? l.ref : (l.ref ?? "–")
             }}</RouterLink>
+            <span
+              v-if="problems?.[l.id]"
+              class="text-[var(--warn)]"
+              v-tip="`${$t('vzg.problem')}: ${problems[l.id]!.note}`"
+              :aria-label="$t('vzg.problem')"
+              >⚠</span
+            >
           </td>
           <td>
             {{ l.name ?? "–" }}

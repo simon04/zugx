@@ -268,6 +268,12 @@ export interface VzgNetwork {
   }[];
 }
 
+/**
+ * `data/problems.toml` (hand-made, kept by vzg:build): lines with known data problems, by line id;
+ * the VzG page shows the note above the chart
+ */
+export type VzgProblems = Record<string, { note: string; checked?: string }>;
+
 /** `data/boundaries.toml` (scripts/extract-boundaries.ts): Austria and its federal states */
 export interface VzgBoundaries {
   source: string;

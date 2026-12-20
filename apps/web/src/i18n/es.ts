@@ -867,6 +867,8 @@ export default {
     exportData:
       "Datos: © colaboradores de OpenStreetMap (ODbL 1.0), a fecha de {date}. No oficial, sin garantía.",
     exportMadeWith: "Hecho con zugx – {url}",
+    problem: "Problema de datos conocido",
+    problemAsOf: "Problema de datos (a {date})",
     coverage:
       "OpenStreetMap solo tiene limitación de velocidad para el {p} % de esta línea; en el resto, el diagrama de velocidades tiene huecos.",
     wikidataTip: "Esta línea ferroviaria en Wikidata (DinoData)",

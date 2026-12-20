@@ -859,6 +859,8 @@ export default {
     exportData:
       "Podatki: © sodelavci OpenStreetMap (ODbL 1.0), stanje {date}. Neuradno, brez jamstva.",
     exportMadeWith: "Izdelano z zugx – {url}",
+    problem: "Znana težava s podatki",
+    problemAsOf: "Težava s podatki (stanje {date})",
     coverage:
       "OpenStreetMap ima omejitev hitrosti le za {p} % te proge; drugje ima diagram hitrosti vrzeli.",
     wikidataTip: "Ta železniška proga na Wikipodatkih (DinoData)",

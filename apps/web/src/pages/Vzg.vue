@@ -3,7 +3,15 @@
 // Regelgleis, modelled on ÖBB's VzG pages — vertical km axis in the direction of travel, columns
 // km · operating points/signals · km of the speed changes · speed diagram · curve radii · km.
 // Data: packages/vzg/data (from OpenStreetMap, ODbL).
-import type { VzgElevation, VzgIndex, VzgLine, VzgPoint, VzgStructure, VzgTrack } from "@zugx/vzg";
+import type {
+  VzgElevation,
+  VzgIndex,
+  VzgLine,
+  VzgPoint,
+  VzgProblems,
+  VzgStructure,
+  VzgTrack,
+} from "@zugx/vzg";
 import { computed, nextTick, onMounted, ref, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import VzgIndexView from "../components/VzgIndex.vue";
@@ -15,7 +23,7 @@ import SectionPicker from "../components/SectionPicker.vue";
 import { useI18n } from "../i18n/index.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { country } from "../lib/country.ts";
-import { lineCountry, vzgElevation, vzgFile, vzgLine } from "../lib/vzg-data.ts";
+import { lineCountry, vzgElevation, vzgFile, vzgLine, vzgProblem } from "../lib/vzg-data.ts";
 import { itemWikidata } from "../lib/wikidata.ts";
 import { download, standaloneSvg } from "../lib/svg-export.ts";
 import type { TipContent } from "../lib/tip.ts";
@@ -35,6 +43,10 @@ const index = shallowRef<VzgIndex>();
 const data = shallowRef<VzgLine>();
 /** elevation profile of the line (Austria; absent where not built) */
 const elevation = shallowRef<VzgElevation>();
+/** a known problem of the line's data (problems.toml), shown above the chart */
+const problem = shallowRef<VzgProblems[string]>();
+/** the known problems of the index's country, marked in the line list */
+const problems = shallowRef<VzgProblems>();
 const missing = ref(false);
 
 const slug = computed(() => (route.params.line ? String(route.params.line) : undefined));
@@ -44,7 +56,10 @@ const slug = computed(() => (route.params.line ? String(route.params.line) : und
 watch(
   country,
   async (c) => {
-    index.value = await vzgFile<VzgIndex>("index", c);
+    [index.value, problems.value] = await Promise.all([
+      vzgFile<VzgIndex>("index", c),
+      vzgFile<VzgProblems>("problems", c),
+    ]);
   },
   { immediate: true },
 );
@@ -54,14 +69,16 @@ watch(
   async (s) => {
     data.value = undefined;
     elevation.value = undefined;
+    problem.value = undefined;
     missing.value = false;
     if (!s) return;
     const c = lineCountry(s);
     if (!c) return void (missing.value = true);
     country.value = c;
-    [data.value, elevation.value] = await Promise.all([
+    [data.value, elevation.value, problem.value] = await Promise.all([
       vzgLine<VzgLine>(s),
       vzgElevation<VzgElevation>(s),
+      vzgProblem(s),
     ]);
   },
   { immediate: true },
@@ -567,7 +584,7 @@ const fmt = (km: number) => kmText(km, 3);
 </script>
 
 <template>
-  <VzgIndexView v-if="!slug && index" :index="index" />
+  <VzgIndexView v-if="!slug && index" :index="index" :problems="problems" />
   <section v-else-if="slug">
     <div class="flex flex-wrap items-center gap-2">
       <h1 class="m-0 text-xl">
@@ -740,6 +757,15 @@ const fmt = (km: number) => kmText(km, 3);
     </div>
     <p v-if="missing" class="muted">{{ $t("vzg.noData") }}</p>
     <template v-if="data && track">
+      <p v-if="problem" class="card my-2 border-[var(--warn)] p-2 text-sm" role="note">
+        <strong class="text-[var(--warn)]"
+          >⚠
+          {{
+            problem.checked ? $t("vzg.problemAsOf", { date: problem.checked }) : $t("vzg.problem")
+          }}:</strong
+        >
+        {{ problem.note }}
+      </p>
       <p class="muted my-1 text-xs">
         <span v-if="data.ref" class="mono">{{ data.ref }}</span>
         {{ data.name }}

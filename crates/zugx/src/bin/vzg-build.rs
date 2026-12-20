@@ -37,10 +37,11 @@ fn main() {
     }
     std::fs::create_dir_all(&out).expect("output directory");
     // old line files (lines may disappear); boundaries.toml and platforms.toml come from their
-    // own scripts and stay
+    // own scripts, problems.toml is hand-made: they stay
+    const KEEP: [&str; 3] = ["boundaries.toml", "platforms.toml", "problems.toml"];
     for f in std::fs::read_dir(&out).expect("output directory").flatten() {
         let name = f.file_name().to_string_lossy().into_owned();
-        if name.ends_with(".toml") && name != "boundaries.toml" && name != "platforms.toml" {
+        if name.ends_with(".toml") && !KEEP.contains(&name.as_str()) {
             std::fs::remove_file(f.path()).expect("remove old line file");
         }
     }

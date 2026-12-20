@@ -869,6 +869,8 @@ export default {
     exportData:
       "Daten: © OpenStreetMap-Mitwirkende (ODbL 1.0), Stand {date}. Nicht amtlich, ohne Gewähr.",
     exportMadeWith: "Erstellt mit zugx – {url}",
+    problem: "Bekanntes Datenproblem",
+    problemAsOf: "Datenproblem (Stand {date})",
     coverage:
       "OpenStreetMap kennt nur für {p} % dieser Strecke die zulässige Geschwindigkeit; im übrigen Teil hat das Geschwindigkeitsband Lücken.",
     wikidataTip: "Diese Strecke auf Wikidata (DinoData)",
