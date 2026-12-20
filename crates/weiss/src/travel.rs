@@ -199,26 +199,73 @@ pub fn node_map(net: &Net, base: &Basemap, delta: &[f64], title: &str, sub: &str
     let max = 15.0;
     let mut idx: Vec<usize> = (0..net.nodes.len()).collect();
     idx.sort_by(|a, b| delta[*a].abs().total_cmp(&delta[*b].abs()));
+    let radius = |n: &crate::model::Node| {
+        if net.nodes.len() > 100 {
+            3.0 + (n.trainruns as f64).sqrt() * 1.2
+        } else {
+            4.0 + (n.trainruns as f64).sqrt() * 1.6
+        }
+    };
     for &i in &idx {
         let n = &net.nodes[i];
         let (x, y) = f.p(n.x, n.y);
-        let r = 4.0 + (n.trainruns as f64).sqrt() * 1.6;
         svg.raw("<g>");
         svg.title(&format!(
             "{}: {:+.1}′ im Mittel zu allen anderen Knoten",
             n.name, delta[i]
         ));
-        svg.circle(x, y, r, &diverging(delta[i] / max), "#ffffff", 1.5);
+        svg.circle(x, y, radius(n), &diverging(delta[i] / max), "#ffffff", 1.5);
         svg.raw("</g>");
-        if delta[i].abs() >= 2.0 || n.trainruns >= 16 {
-            svg.raw(&format!(
-                r##"<text x="{:.1}" y="{:.1}" font-size="10" fill="{TEXT}" stroke="#ffffff" stroke-width="3" paint-order="stroke">{} {:+.1}′</text>"##,
-                x + r + 3.0,
-                y + 4.0,
-                crate::svg::esc(&n.code),
-                delta[i]
-            ));
+    }
+    // labels: big nodes first, then the largest changes; none that would overlap another
+    let mut order: Vec<usize> = (0..net.nodes.len())
+        .filter(|&i| delta[i].abs() >= 2.0 || net.nodes[i].trainruns >= 16)
+        .collect();
+    order.sort_by(|&a, &b| {
+        // big nodes by size, the rest by size of the change
+        let big = |i: usize| net.nodes[i].trainruns >= 16;
+        big(b).cmp(&big(a)).then(if big(a) && big(b) {
+            net.nodes[b].trainruns.cmp(&net.nodes[a].trainruns)
+        } else {
+            delta[b].abs().total_cmp(&delta[a].abs())
+        })
+    });
+    let mut boxes: Vec<(f64, f64, f64, f64)> = Vec::new();
+    let max_labels = if net.nodes.len() > 100 { 45 } else { 60 };
+    for i in order {
+        if boxes.len() >= max_labels {
+            break;
         }
+        let n = &net.nodes[i];
+        let (x, y) = f.p(n.x, n.y);
+        let r = radius(n);
+        // big nets: regional codes are cryptic, names are clearer
+        let name = if net.nodes.len() > 100 {
+            let s: String = n.name.chars().take(18).collect();
+            if n.name.chars().count() > 18 {
+                format!("{s}…")
+            } else {
+                s
+            }
+        } else {
+            n.code.clone()
+        };
+        let label = format!("{name} {:+.1}′", delta[i]);
+        let w = 6.0 * label.chars().count() as f64;
+        let b = (x + r + 2.0, y - 6.0, x + r + 4.0 + w, y + 6.0);
+        if boxes
+            .iter()
+            .any(|o| b.0 < o.2 && o.0 < b.2 && b.1 < o.3 && o.1 < b.3)
+        {
+            continue;
+        }
+        boxes.push(b);
+        svg.raw(&format!(
+            r##"<text x="{:.1}" y="{:.1}" font-size="10" fill="{TEXT}" stroke="#ffffff" stroke-width="3" paint-order="stroke">{}</text>"##,
+            x + r + 3.0,
+            y + 4.0,
+            crate::svg::esc(&label)
+        ));
     }
     let ly = f.height() + 120.0;
     svg.text(
