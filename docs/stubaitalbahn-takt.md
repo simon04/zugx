@@ -13,10 +13,10 @@ nur, wo eine Quelle genannt ist; alles andere ist Rechnung unter den genannten A
 | ------------------------------------------------------------- | --------------- | ---------------- | ---------------------------------- | ------------------------------ | -------------------------------------------------------------- |
 | Ist-Zustand                                                   | 30 min          | 60 min           | 2 / 1                              | 5                              | –                                                              |
 | [A](#variante-a-30-minuten-takt-bis-fulpmes)                  | 30 min          | 30 min           | 2 / 2                              | **5**¹                         | 5 nach der Rechnung mit 0,5 km auf 40 km/h; 4 nicht erreichbar |
-| [B](#variante-b-20-minuten-takt-bis-fulpmes)                  | 20 min          | 20 min           | 3 / 3                              | 8                              | 7 mit Bahnhöfen 30/20 km/h und 1,8 km oder 40/30 und 0,9 km    |
-| [C](#variante-c-15-minuten-takt-bis-fulpmes)                  | 15 min          | 15 min           | 4 / 4                              | 13                             | 11 mit Bahnhöfen 30/20 km/h und 1,2 km oder 40/30 und 0,5 km   |
-| [D](#variante-d-20-minuten-bis-kreith-40-minuten-bis-fulpmes) | 20 min          | 40 min           | 3 / 1,5                            | 7                              | 6 mit Bahnhöfen 30/20 km/h und 7,2 km auf 40 km/h              |
-| [E](#variante-e-20-minuten-bis-kreith-60-minuten-bis-fulpmes) | 20 min          | 60 min           | 3 / 1                              | 7                              | 6 mit Bahnhöfen 30/20 km/h und 7,2 km auf 40 km/h              |
+| [B](#variante-b-20-minuten-takt-bis-fulpmes)                  | 20 min          | 20 min           | 3 / 3                              | 8                              | 7 mit Bahnhöfen 30/20 km/h und 2,2 km oder 40/30 und 1,0 km    |
+| [C](#variante-c-15-minuten-takt-bis-fulpmes)                  | 15 min          | 15 min           | 4 / 4                              | 13                             | 11 mit Bahnhöfen 30/20 km/h und 1,6 km oder 40/30 und 0,6 km   |
+| [D](#variante-d-20-minuten-bis-kreith-40-minuten-bis-fulpmes) | 20 min          | 40 min           | 3 / 1,5                            | 7                              | 6 mit Bahnhöfen 30/20 km/h und 6,3 km auf 40 km/h              |
+| [E](#variante-e-20-minuten-bis-kreith-60-minuten-bis-fulpmes) | 20 min          | 60 min           | 3 / 1                              | 7                              | 6 mit Bahnhöfen 30/20 km/h und 6,3 km auf 40 km/h              |
 | [F](#variante-f-je-eine-fahrt-bis-mutters-kreith-und-fulpmes) | 20 / 40 min     | 60 min           | 2 / 1, Mutters 3                   | 6                              | 6                                                              |
 
 ¹ nach dem heutigen Fahrplan; die Fahrzeitrechnung ergibt 6, mit Bahnhöfen 30/20 km/h 5 (siehe
@@ -173,8 +173,8 @@ Gerechnet wurde, was höhere Bahnhofsgeschwindigkeiten brächten:
 | 30 / 20 km/h                     | 44,3 min  | 44,3 min | 2,9 min                    |
 | 40 / 30 km/h                     | 42,8 min  | 42,9 min | 4,4 min                    |
 
-30/20 km/h in den Bahnhöfen bringen fast so viel Fahrzeitgewinn wie eine V_zul-Erhöhung auf 40 km/h
-auf der ganzen freien Strecke (5,9 gegenüber 6,7 Minuten je Umlauf, siehe unten).
+30/20 km/h in den Bahnhöfen bringen mehr Fahrzeitgewinn als eine V_zul-Erhöhung auf 40 km/h auf
+der ganzen freien Strecke (5,9 gegenüber 5,5 Minuten je Umlauf, siehe unten).
 
 Die Weichen sind mit einer Endlagenüberwachung ausgestattet, angezeigt durch ein blaues Licht
 (mündlicher Hinweis; in den genannten Quellen nicht belegt). Welche Voraussetzungen eine höhere
@@ -195,23 +195,25 @@ erhöhter V_zul):
 | Fall                                                         | Bergfahrt | Talfahrt | Fahrzeitgewinn je Richtung | Erhöhungslänge |
 | ------------------------------------------------------------ | --------- | -------- | -------------------------- | -------------- |
 | Ist-Zustand (V_zul heute)                                    | 47,2 min  | 47,3 min | –                          | –              |
-| a_q = 0,65 m/s², V_max = 40 km/h                             | 43,9 min  | 44,0 min | 3,3 min                    | 7,2 km         |
-| a_q = 0,65 m/s², V_max = 50 km/h                             | 43,0 min  | 43,1 min | 4,2 min                    | 9,5 km         |
-| a_q = 0,65 m/s², V_max = 60 km/h                             | 42,9 min  | 42,9 min | 4,3 min                    | 9,5 km         |
-| a_q = 1,0 m/s², V_max = 70 km/h (angenommene Fahrzeuggrenze) | 41,0 min  | 41,0 min | 6,2 min                    | 11,5 km        |
+| a_q = 0,65 m/s², V_max = 40 km/h                             | 44,5 min  | 44,6 min | 2,7 min                    | 6,3 km         |
+| a_q = 0,65 m/s², V_max = 50 km/h                             | 43,7 min  | 43,7 min | 3,5 min                    | 8,7 km         |
+| a_q = 0,65 m/s², V_max = 60 km/h                             | 43,5 min  | 43,6 min | 3,7 min                    | 8,7 km         |
+| a_q = 1,0 m/s², V_max = 70 km/h (angenommene Fahrzeuggrenze) | 41,8 min  | 41,9 min | 5,4 min                    | 10,4 km        |
 
 - **a_q:** 0,65 m/s² und 1,0 m/s² sind zwei Rechenannahmen, keine geprüften Grenzwerte dieser
   Strecke. Physikalisch entspricht der Unterschied von 0,35 m/s² bei Meterspur (Stützweite
   ≈ 1,06 m) rund 40 mm Überhöhung: Mit 40 mm Überhöhung bleibt die freie Seitenbeschleunigung bei
   einer Bogenfahrt mit a = 1,0 m/s² auf 0,65 m/s².
 - **Über 40–50 km/h hinaus** bringt eine V_zul-Erhöhung kaum Fahrzeitgewinn (50 → 60 km/h:
-  0,1 Minuten je Richtung): Mit a_q = 0,65 m/s² lassen nur wenige Bögen mehr als 50 km/h zu, und
+  0,2 Minuten je Richtung): Mit a_q = 0,65 m/s² lassen nur wenige Bögen mehr als 50 km/h zu, und
   zwischen den Bahnhöfen mit 20/15 km/h und den Bahnhaltestellen mit 25 km/h sind die Abschnitte zu
   kurz, um höhere Geschwindigkeiten zu erreichen.
-- **Enge Bögen:** Mit Bogenhalbmessern um 40–50 m (Natters km 4,6–4,7, Burgstall – Mutters
-  km 5,15–5,23 und 5,58–5,87, Birchfeld km 7,0–7,1) ergibt V_Bo mit a_q = 0,65 m/s² nur 20 km/h,
-  weniger als die heutige V_zul von 25–30 km/h; dort sind Überhöhung oder eine höhere freie
-  Seitenbeschleunigung schon heute ausgenutzt. Die Rechnung senkt V_zul nirgends, sie erhöht nur.
+- **Enge Bögen:** Bogenhalbmesser um 40–50 m hat die Rechnung an über 15 Stellen, zum Beispiel
+  Natters km 4,6–4,7, Burgstall – Mutters km 5,15–5,23 und 5,58–5,87, Birchfeld km 7,13–7,28,
+  Brandeck km 11,71–12,05 und vor Fulpmes km 17,39–17,80. Dort ergibt V_Bo mit a_q = 0,65 m/s²
+  nur 15–20 km/h, oft weniger als die heutige V_zul von 25–30 km/h; dort sind Überhöhung oder eine
+  höhere freie Seitenbeschleunigung schon heute ausgenutzt. Die Rechnung senkt V_zul nirgends, sie
+  erhöht nur.
 - **Nicht jede Beschränkung liegt in einem engen Bogen.** 20 km/h bei km 1,00–1,15 gelten im
   Innsbrucker Tunnel. Viele der langsamsten Abschnitte liegen an Eisenbahnkreuzungen (Tabelle
   unten), zum Beispiel 15 km/h bei km 7,05–7,17 an der Eisenbahnkreuzung Dorfstraße (L 304,
@@ -225,33 +227,31 @@ Talfahrt):
 
 | Erhöhungslänge | V_max 40 km/h    | V_max 50 km/h    |
 | -------------- | ---------------- | ---------------- |
-| 0,3 km         | 0,8 min          | 0,8 min          |
-| 0,6 km         | 1,7 min          | 1,7 min          |
-| 1,2 km         | 2,6 min          | 2,6 min          |
-| 1,5–1,6 km     | 3,1 min          | 3,1 min          |
-| 3,1–3,2 km     | 4,7 min          | 4,7 min          |
-| 4,0 km         | 5,3 min          | 5,6 min          |
-| 6,1–6,4 km     | 6,3 min          | 7,3 min          |
-| ganze Länge    | 6,7 min (7,2 km) | 8,5 min (9,5 km) |
+| 0,3 km         | 0,9 min          | 0,9 min          |
+| 0,5 km         | 1,5 min          | 1,5 min          |
+| 1,1–1,2 km     | 2,3 min          | 2,4 min          |
+| 1,6 km         | 2,8 min          | 2,9 min          |
+| 2,1 km         | 3,3 min          | 3,5 min          |
+| 3,0–3,1 km     | 4,1 min          | 4,3 min          |
+| 4,0 km         | 4,6 min          | 5,1 min          |
+| 6,0–6,1 km     | 5,4 min          | 6,4 min          |
+| ganze Länge    | 5,5 min (6,3 km) | 7,2 min (8,7 km) |
 
-Die ersten 1,5 km bringen 3,1 Minuten, die folgenden 4,6 km noch 3,2 Minuten. Es sind Abschnitte
-mit heute 15–30 km/h; sieben davon liegen an Eisenbahnkreuzungen:
+Die ersten 1,1 km bringen 2,3 Minuten, die folgenden 4,9 km noch 3,1 Minuten. Es sind Abschnitte
+mit heute 15–25 km/h; sechs davon liegen an Eisenbahnkreuzungen:
 
 | km          | Länge | V_zul heute | V_zul neu  | zwischen                           | Eisenbahnkreuzung (Wikipedia-km) |
 | ----------- | ----- | ----------- | ---------- | ---------------------------------- | -------------------------------- |
-| 1,08–1,15   | 70 m  | 20 km/h     | 40 km/h    | Stubaitalbahnhof – Sonnenburgerhof | – (im Innsbrucker Tunnel)        |
-| 2,80–2,87   | 70 m  | 25 km/h     | 35 km/h    | Sonnenburgerhof – Gärberbach       | –                                |
-| 3,70–3,88   | 180 m | 20 km/h     | 35–40 km/h | Hölltal – Natters                  | Natterer Landesstraße (3,707)    |
+| 1,08–1,15   | 70 m  | 20 km/h     | 35–40 km/h | Stubaitalbahnhof – Sonnenburgerhof | – (im Innsbrucker Tunnel)        |
+| 3,72–3,88   | 160 m | 20 km/h     | 35–40 km/h | Hölltal – Natters                  | Natterer Landesstraße (3,707)    |
 | 5,23–5,42   | 190 m | 25 km/h     | 40 km/h    | Natters – Burgstall                | Innsbrucker Straße (5,387)       |
 | 5,47–5,58   | 115 m | 25 km/h     | 40 km/h    | Burgstall – Mutters                | Innsbrucker Straße (5,387)       |
 | 6,16–6,24   | 80 m  | 25 km/h     | 35–40 km/h | Mutters – Birchfeld                | Innsbrucker Straße (6,082)       |
-| 6,66–6,78   | 115 m | 25–30 km/h  | 40 km/h    | Mutters – Birchfeld                | –                                |
-| 7,05–7,17   | 115 m | 15 km/h     | 20–40 km/h | Birchfeld – Nockhofweg             | Dorfstraße (7,050)               |
+| 7,05–7,13   | 80 m  | 15 km/h     | 25–40 km/h | Birchfeld – Nockhofweg             | Dorfstraße (7,050)               |
 | 7,80–8,01   | 210 m | 20 km/h     | 35–40 km/h | Nockhofweg – Raitis                | Schulgasse (7,791)               |
-| 10,09–10,11 | 20 m  | 20 km/h     | 25 km/h    | Außerkreith – Kreith               | Zufahrt (10,060)                 |
-| 11,30–11,66 | 355 m | 25 km/h     | 35–40 km/h | Kreith – Brandeck                  | –                                |
+| 11,47–11,66 | 185 m | 25 km/h     | 35–40 km/h | Kreith – Brandeck                  | –                                |
 
-(beide Fahrtrichtungen; Erhöhungslänge zusammen 1,5 km, Fahrzeitgewinn 3,1 Minuten je Umlauf.
+(beide Fahrtrichtungen; Erhöhungslänge zusammen 1,1 km, Fahrzeitgewinn 2,3 Minuten je Umlauf.
 Zugeordnet sind Eisenbahnkreuzungen innerhalb von 0,1 km, wegen der abweichenden Kilometrierung.)
 
 ## Variante A: 30-Minuten-Takt bis Fulpmes
@@ -279,8 +279,8 @@ Fulpmes-Fahrten, um 30 Minuten verschoben:
   und Feldeler nicht mehr in den 30-Minuten-Takt. Variante A setzt also voraus, dass die heutigen
   Fahrzeiten dort gehalten werden. Mit 30/20 km/h in den Bahnhöfen ergibt auch die Rechnung
   5 Kurse mit Kreuzungen in Hölltal, Feldeler und Luimes und 18 Minuten Puffer je Umlauf, ebenso
-  mit 0,5 km V_zul-Erhöhung auf 35–40 km/h (Hölltal – Natters km 3,70–3,88, Dorfstraße
-  km 7,05–7,17, Nockhofweg – Raitis km 7,80–8,01).
+  mit 0,5 km V_zul-Erhöhung auf 25–40 km/h (Hölltal – Natters km 3,72–3,88, Mutters – Birchfeld
+  km 6,19–6,24, Dorfstraße km 7,05–7,13, Nockhofweg – Raitis km 7,80–8,01).
 - **Fahrpersonal:** Gleich viele Kurse sind gleich lange im Einsatz; die Dienststunden bleiben
   gleich. Die heutigen Wendezeiten in Kreith (19 Minuten) und Fulpmes (42 Minuten) entfallen; wo sie
   heute für Pausen genutzt werden, sind Pausen anders zu legen, etwa über Ablösen.
@@ -298,15 +298,15 @@ Fahrzeitgewinn verlängert die Wendezeiten in Fulpmes und am Hbf (ohne Maßnahme
 | Maßnahme                          | Fahrzeitgewinn je Umlauf | Hbf → Fulpmes | Wendezeiten zusammen |
 | --------------------------------- | ------------------------ | ------------- | -------------------- |
 | keine                             | –                        | 63 min        | 21 min               |
-| 1,5 km V_zul-Erhöhung auf 40 km/h | 3,1 min                  | rund 61 min   | rund 24 min          |
+| 1,1 km V_zul-Erhöhung auf 40 km/h | 2,3 min                  | rund 62 min   | rund 23 min          |
 | 30/20 km/h in den Bahnhöfen       | 6,0 min                  | rund 60 min   | rund 27 min          |
-| beides                            | rund 9 min               | rund 58 min   | rund 30 min          |
+| beides                            | rund 8 min               | rund 59 min   | rund 29 min          |
 
 **4 statt 5 Kurse** ergibt die Rechnung mit keiner der Maßnahmen. Für 4 Kurse dürfte die
 Umlaufzeit höchstens 120 Minuten betragen; mit V_zul-Erhöhung auf der ganzen freien Strecke auf
-40 oder 50 km/h sinkt sie nur auf 133 bzw. 132 Minuten. Auch zusammen mit 30/20 oder 40/30 km/h in
-den Bahnhöfen, selbst mit a_q = 1,0 m/s² und V_max 70 km/h, passen Kreuzungen und Wendezeiten nicht
-in einen Umlauf mit 4 Kursen.
+40 oder 50 km/h sinkt sie nur auf 133 Minuten. Auch zusammen mit 30/20 oder 40/30 km/h in den
+Bahnhöfen, selbst mit a_q = 1,0 m/s² und V_max 70 km/h, passen Kreuzungen und Wendezeiten nicht in
+einen Umlauf mit 4 Kursen.
 
 **Offene Punkte:**
 
@@ -332,10 +332,10 @@ in einen Umlauf mit 4 Kursen.
   Kreuzungsaufenthalt in Hölltal, Nockhofweg, Kreith und Luimes aus; mit den heutigen Fahrzeiten ist
   das nicht möglich.)
 - **7 Kurse** mit Kreuzungen in Hölltal, Nockhofweg, Kreith und Luimes: mit 30/20 km/h in den
-  Bahnhöfen und 1,8 km Erhöhungslänge auf 40–50 km/h oder mit 40/30 km/h in den Bahnhöfen und
-  0,9 km. Höhere Bahnhofsgeschwindigkeit allein genügt nicht, V_zul-Erhöhung allein mit
-  a_q = 0,65 m/s² auch auf der ganzen freien Strecke nicht; mit a_q = 1,0 m/s² und V_max 70 km/h
-  genügen 3,5 km.
+  Bahnhöfen und 2,2 km Erhöhungslänge auf 50 km/h (2,7 km auf 40 km/h) oder mit 40/30 km/h in den
+  Bahnhöfen und 1,0–1,2 km. Höhere Bahnhofsgeschwindigkeit allein genügt nicht, V_zul-Erhöhung
+  allein mit a_q = 0,65 m/s² auch auf der ganzen freien Strecke nicht; mit a_q = 1,0 m/s² und
+  V_max 70 km/h genügen 3,7 km.
 - **Fahrzeuge:** Mit Zugleitsystem ausgerüstet sind laut Wikipedia 8 Fahrzeuge (351–356 und zwei
   Stadtfahrzeuge). 8 Kurse brauchen alle 8 ohne Reserve, 7 Kurse lassen eines als Reserve.
   Gegenüber heute sind 2–3 Kurse mehr mit Fahrpersonal zu besetzen.
@@ -350,17 +350,17 @@ in einen Umlauf mit 4 Kursen.
   Kreuzungsaufenthalt je Umlauf, weil die Ausweichen nicht im Fahrzeitabstand von 7,5 Minuten
   liegen. Das ergibt **13 Kurse**, mehr als Fahrzeuge mit Zugleitsystem vorhanden sind (8).
 - **V_zul-Erhöhung allein** mit a_q = 0,65 m/s² senkt den Kursbedarf auch auf der ganzen freien
-  Strecke nicht. Mit a_q = 1,0 m/s² und V_max 70 km/h: **11 Kurse** mit 3,1 km Erhöhungslänge, vor
-  allem Nockhofweg – Feldeler (km 7,80–8,98), Feldeler – Kreith (km 9,59–10,25) und Telfer Wiesen –
-  Telfes (km 12,92–15,50), Kreuzungsstellen Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith,
-  Telfer Wiesen und Telfes; 12 Kurse mit 1,1 km.
+  Strecke nicht. Mit a_q = 1,0 m/s² und V_max 70 km/h: **11 Kurse** mit 3,6 km Erhöhungslänge, vor
+  allem Nockhofweg – Feldeler (km 7,80–8,98), Feldeler – Kreith (km 9,39–10,40) und Telfer Wiesen –
+  Telfes (km 12,92–16,09), Kreuzungsstellen Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith,
+  Telfer Wiesen und Telfes; 12 Kurse mit 1,4 km.
 - **Mit höherer Bahnhofsgeschwindigkeit** (a_q = 0,65 m/s², V_max 50 km/h): **11 Kurse** mit
-  30/20 km/h in den Bahnhöfen und 1,2 km oder mit 40/30 km/h und 0,5 km; weniger nicht. Mit
+  30/20 km/h in den Bahnhöfen und 1,6 km oder mit 40/30 km/h und 0,6 km; weniger nicht. Mit
   40/30 km/h und a_q = 1,0 m/s², V_max 70 km/h: **10 Kurse**, der doppelte Kursbedarf von heute,
-  mit 1,9 km, **9 Kurse** mit 4,9 km.
+  mit 2,1 km.
 - **Zusätzliche Ausweiche** (gerechnet als Bahnhof mit 20/15 km/h): In Raitis sinkt der Kursbedarf
-  mit a_q = 0,65 m/s² und V_max 50 km/h auf 12 Kurse mit 0,7 km Erhöhungslänge; mit a_q = 1,0 m/s²
-  sinkt die Erhöhungslänge für 11 Kurse von 3,1 auf 2,4 km. In Brandeck hat sie keine Wirkung auf
+  mit a_q = 0,65 m/s² und V_max 50 km/h auf 12 Kurse mit 1,1 km Erhöhungslänge; mit a_q = 1,0 m/s²
+  sinkt die Erhöhungslänge für 11 Kurse von 3,6 auf 2,9 km. In Brandeck hat sie keine Wirkung auf
   den Kursbedarf; die Fahrzeit steigt sogar, weil Brandeck in der Rechnung heute als
   Bahnhaltestelle mit 25 km/h durchfahren wird.
 
@@ -388,8 +388,8 @@ Fulpmes ergibt sie dieselben Werte wie die Kreuzungsbedingung, zum Beispiel 6 Ku
 | Geschwindigkeiten heute (Bahnhöfe 20/15 km/h)  | 7     | 232 min                                 | 21 min                         |
 | Bahnhöfe 30/20 km/h                            | 7     | 223 min                                 | 12 min                         |
 | Bahnhöfe 40/30 km/h                            | 7     | 218 min                                 | 13 min                         |
-| freie Strecke 40 km/h (7,2 km), Bahnhöfe 20/15 | 7     | 221 min                                 | 15 min                         |
-| freie Strecke 40 km/h, Bahnhöfe 30/20 km/h     | 6     | 211 min                                 | 10 min                         |
+| freie Strecke 40 km/h (6,3 km), Bahnhöfe 20/15 | 7     | 223 min                                 | 14 min                         |
+| freie Strecke 40 km/h, Bahnhöfe 30/20 km/h     | 6     | 213 min                                 | 9 min                          |
 
 - **Kursbedarf:** Schon Fahrzeit und Mindestwendezeiten ergeben in allen Fällen mehr als 200
   Minuten je 40 Minuten, also mindestens 6 Kurse; 5 Kurse wie heute sind mit diesem Muster nicht
@@ -547,7 +547,7 @@ Annahme). Mutters erhält einen 20-Minuten-Takt, Kreith zwei Fahrten je Stunde i
 | Geschwindigkeiten heute        | 6     | 303 min                                 | 40 min           |
 | Bahnhöfe 30/20 km/h            | 6     | 292 min                                 | 60–64 min        |
 | Bahnhöfe 40/30 km/h            | 6     | 286 min                                 | 70 min           |
-| freie Strecke 40 km/h (7,2 km) | 6     | 290 min                                 | 66 min           |
+| freie Strecke 40 km/h (6,3 km) | 6     | 292 min                                 | 63 min           |
 
 - **Kursbedarf:** 6 Kurse, einer mehr als heute, unabhängig von den Maßnahmen. In der Reihenfolge
   Mutters vor Kreith fand die Rechnung mit den heutigen Geschwindigkeiten nur einen Fahrplan mit
@@ -573,16 +573,16 @@ Kreuzungsaufenthalte je Umlauf:
 | Taktzeit | Geschwindigkeiten heute | a_q 0,65 m/s², 40 km/h | a_q 0,65 m/s², 50 km/h | a_q 0,65 m/s², 60 km/h | a_q 1,0 m/s², 70 km/h |
 | -------- | ----------------------- | ---------------------- | ---------------------- | ---------------------- | --------------------- |
 | 60 min   | 3                       | 3                      | 3                      | 3                      | 3                     |
-| 30 min   | 6 (2 min)¹              | 5 (4 min)              | 5 (5 min)              | 5 (6 min)              | 5 (8 min)             |
-| 20 min   | 8 (12 min)              | 8 (11 min)             | 8 (12 min)             | 8 (13 min)             | 7 (8 min)             |
-| 15 min   | 13 (43 min)             | 13 (49 min)            | 13 (50 min)            | 13 (51 min)            | 11 (25 min)           |
+| 30 min   | 6 (2 min)¹              | 5 (3 min)              | 5 (4 min)              | 5 (5 min)              | 5 (7 min)             |
+| 20 min   | 8 (12 min)              | 8 (10 min)             | 8 (11 min)             | 8 (12 min)             | 7 (7 min)             |
+| 15 min   | 13 (43 min)             | 13 (48 min)            | 13 (49 min)            | 13 (50 min)            | 11 (23 min)           |
 
 ¹ nach dem heutigen Fahrplan 5 (Variante A).
 
 Eine V_zul-Erhöhung verkürzt die Fahrzeit und kann andere Ausweichen als Kreuzungsstellen passend
 machen. Beim 15-Minuten-Takt mit a_q = 1,0 m/s² und V_max 70 km/h sinkt die Fahrzeit um
-12,7 Minuten je Umlauf und der Kreuzungsaufenthalt um 18 Minuten. Mit a_q = 0,65 m/s² sinkt die
-Fahrzeit nur um 6,7–8,8 Minuten; im 20- und 15-Minuten-Takt ergibt sich keine günstigere Folge von
+10,9 Minuten je Umlauf und der Kreuzungsaufenthalt um 20 Minuten. Mit a_q = 0,65 m/s² sinkt die
+Fahrzeit nur um 5,5–7,5 Minuten; im 20- und 15-Minuten-Takt ergibt sich keine günstigere Folge von
 Kreuzungsstellen, die Kreuzungsaufenthalte bleiben gleich oder steigen.
 
 **Erhöhungslänge je eingespartem Kurs:** Die Rechnung erhöht V_zul zuerst auf den Abschnitten mit dem
@@ -591,10 +591,10 @@ größten Fahrzeitgewinn je Meter, bis die Kreuzungsbedingung für die Taktzeit 
 
 | Taktzeit | Kurse heute | Kurse | 40 km/h | 50 km/h | a_q 1,0 m/s², 70 km/h | Kreuzungsstellen                                                                     |
 | -------- | ----------- | ----- | ------- | ------- | --------------------- | ------------------------------------------------------------------------------------ |
-| 30 min   | 6¹          | 5     | 505 m   | 505 m   | 410 m                 | Hölltal, Feldeler, Luimes (a_q 1,0: Sonnenburgerhof, Nockhofweg, Telfer Wiesen)      |
-| 20 min   | 8           | 7     | –       | –       | 3,5 km                | Hölltal, Nockhofweg, Kreith, Luimes                                                  |
-| 15 min   | 13          | 12    | –       | –       | 1,1 km                | Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Luimes, Telfes |
-| 15 min   | 13          | 11    | –       | –       | 3,1 km                | Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Telfes         |
+| 30 min   | 6¹          | 5     | 500 m   | 500 m   | 410 m                 | Hölltal, Feldeler, Luimes (a_q 1,0: Sonnenburgerhof, Nockhofweg, Telfer Wiesen)      |
+| 20 min   | 8           | 7     | –       | –       | 3,7 km                | Hölltal, Nockhofweg, Kreith, Luimes                                                  |
+| 15 min   | 13          | 12    | –       | –       | 1,4 km                | Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Luimes, Telfes |
+| 15 min   | 13          | 11    | –       | –       | 3,6 km                | Sonnenburgerhof, Hölltal, Mutters, Nockhofweg, Kreith, Telfer Wiesen, Telfes         |
 
 „–“: auch bei V_zul-Erhöhung auf der ganzen freien Strecke nicht erreichbar. ¹ nach dem heutigen
 Fahrplan 5. Mit 20/15 km/h in den Bahnhöfen ist in keinem Fall ein geringerer Kursbedarf als
@@ -605,12 +605,11 @@ Bahnhofsgeschwindigkeit (V_max 50 km/h):
 | -------- | ------------------- | ------------------- |
 | 60 min   | 3                   | 3                   |
 | 30 min   | 5 ohne Erhöhung     | 5 ohne Erhöhung     |
-| 20 min   | 7 mit 1,8 km        | 7 mit 0,9 km        |
-| 15 min   | 11 mit 1,2 km       | 11 mit 0,5 km       |
+| 20 min   | 7 mit 2,2 km        | 7 mit 1,0 km        |
+| 15 min   | 11 mit 1,6 km       | 11 mit 0,6 km       |
 
 Mit 40/30 km/h in den Bahnhöfen und a_q = 1,0 m/s², V_max 70 km/h: im 15-Minuten-Takt 10 Kurse mit
-1,9 km und 9 Kurse mit 4,9 km; 4 Kurse im 30-Minuten-Takt und 2 im 60-Minuten-Takt auch dann
-nicht.
+2,1 km, 9 auch dann nicht; ebenso wenig 4 Kurse im 30-Minuten-Takt und 2 im 60-Minuten-Takt.
 
 ## Abendverkehr
 
@@ -654,7 +653,7 @@ für einen Kurs mehr als heute, mit 40 Minuten Puffer je Stunde; Kreith verliert
 30-Minuten-Abstand.
 
 **Varianten B und C** (20- und 15-Minuten-Takt bis Fulpmes) bleiben auch mit den Maßnahmen
-aufwendig (7 bzw. 11 Kurse, mit a_q = 1,0 m/s² und 40/30 km/h in den Bahnhöfen 9–10). V_zul-Erhöhung
+aufwendig (7 bzw. 11 Kurse, mit a_q = 1,0 m/s² und 40/30 km/h in den Bahnhöfen 10). V_zul-Erhöhung
 allein senkt ihren Kursbedarf nur mit a_q = 1,0 m/s². Eine Ausweiche Brandeck senkt den Kursbedarf
 nicht.
 
@@ -663,14 +662,13 @@ Wendezeiten:
 
 1. **Bahnhofsgeschwindigkeit 30/20 km/h:** rund 6 Minuten je Umlauf. Voraussetzungen und Aufwand
    sind nicht untersucht.
-2. **V_zul-Erhöhung auf 40 km/h** an den langsamsten Abschnitten der freien Strecke: 1,5 km in elf
-   Abschnitten mit heute 15–30 km/h, davon 70 m im Innsbrucker Tunnel und sieben Abschnitte an
-   Eisenbahnkreuzungen; rund 3 Minuten je Umlauf. Auf der ganzen freien Strecke (7,2 km) sind es
-   6,7 Minuten, etwas mehr als mit 30/20 km/h in den Bahnhöfen; die engen Bögen begrenzen den
-   Gewinn.
+2. **V_zul-Erhöhung auf 40 km/h** an den langsamsten Abschnitten der freien Strecke: 1,1 km in acht
+   Abschnitten mit heute 15–25 km/h, davon 70 m im Innsbrucker Tunnel und sechs Abschnitte an
+   Eisenbahnkreuzungen; rund 2 Minuten je Umlauf. Auf der ganzen freien Strecke (6,3 km) sind es
+   5,5 Minuten, weniger als mit 30/20 km/h in den Bahnhöfen; die engen Bögen begrenzen den Gewinn.
 3. **Für Variante A nach der Rechnung:** Mit 30/20 km/h in den Bahnhöfen passen die Kreuzungen in
    Hölltal, Feldeler und Luimes auch mit 5 % Regelzuschlag in den 30-Minuten-Takt, ebenso mit
-   0,5 km V_zul-Erhöhung an drei der langsamsten Abschnitte.
+   0,5 km V_zul-Erhöhung an vier der langsamsten Abschnitte.
 4. **4 statt 5 Kurse** im 30-Minuten-Takt ergibt die Rechnung mit keiner der Maßnahmen.
 
 Ob und mit welchem Aufwand V_zul an Eisenbahnkreuzungen, im Tunnel und in den Bahnhöfen erhöht werden
