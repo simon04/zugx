@@ -9,8 +9,8 @@ Modellzahlen: gut für Vergleiche und Richtungen, nicht für Fahrplanentwürfe.
 
 **Stand:** Referenztag Dienstag 2027-11-16 (Netzgrafik-Modelle mit
 `scripts/weisser-fahrplan/netz-tag.sh`), nicht der Standardtag der Netzgrafik: Am 9. März 2027 sind
-Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). **§§ 2–5, 11–13 und 15 sind neu gerechnet; die
-Zahlen in §§ 1 und 6–10 stammen noch vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
+Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). **§§ 2–5, 7, 11–13 und 15 sind neu gerechnet; die
+Zahlen in §§ 1, 6 und 8–10 stammen noch vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
 `NETZ_DIR=.cache/netz-2027-11-16 scripts/weisser-fahrplan/run.sh` (ebenso `run-more.sh`,
 `run-full.sh`).
 
@@ -112,8 +112,8 @@ sie.
   einem S-Bahn-Umstieg. Die Zahl taugt nur zum Vergleich zweier Fahrpläne im selben Modell.
 - **„kostet x′“ überall sonst**: so viel Minuten steigt die mittlere Reisezeit zwischen allen
   Knotenpaaren (J, Tabelle oben), wenn man eine Bedingung erzwingt – etwa einen Vollknoten (§ 7),
-  ein Fahrzeug weniger (§ 8.1) oder feste Grenzzeiten (§ 8.2). „Linz kostet +1′“ heißt: Mit Linz
-  als Vollknoten braucht die durchschnittliche Reise im Netz 1 Minute länger als im besten
+  ein Fahrzeug weniger (§ 8.1) oder feste Grenzzeiten (§ 8.2). „Graz kostet +0,86′“ heißt: Mit Graz
+  als Vollknoten braucht die durchschnittliche Reise im Netz 0,86 Minuten länger als im besten
   Fahrplan ohne diese Vorgabe. Der **Fahrzeugpreis** (§ 8.1) ist der Kurs, zu dem die Suche
   Fahrzeuge gegen Reisezeit tauscht: Bei 0,2′ ist ein Fahrzeug weniger so viel wert wie 0,2′
   kürzere mittlere Reisezeit.
@@ -354,29 +354,37 @@ Strafterm verglichen.
 
 ![Preis eines Vollknotens :00/:30](weisser-fahrplan/at/knotenpreis.svg)
 
-| Knoten        | Knotenanteil heute | Reisezeitoptimum | erzwungen |  Preis |
-| ------------- | -----------------: | ---------------: | --------: | -----: |
-| Salzburg      |               67 % |             53 % |      87 % | +0,16′ |
-| Attnang       |               75 % |             62 % |     100 % | +0,38′ |
-| Graz          |               40 % |             48 % |      72 % | +0,03′ |
-| Klagenfurt    |               56 % |             56 % |      69 % | ±0,00′ |
-| Bischofshofen |               36 % |             55 % |      73 % | +0,44′ |
-| Wien Hbf      |               31 % |             32 % |      50 % | +0,62′ |
-| Linz          |               34 % |             28 % |      50 % | +1,03′ |
-| Innsbruck     |                0 % |              0 % |      36 % | +1,77′ |
+| Knoten           | Knotenanteil heute | Reisezeitoptimum | erzwungen |  Preis |
+| ---------------- | -----------------: | ---------------: | --------: | -----: |
+| Attnang-Puchheim |               75 % |             62 % |     100 % | +0,28′ |
+| Wels             |               31 % |             31 % |      54 % | +0,37′ |
+| Klagenfurt       |               56 % |             50 % |      75 % | +0,52′ |
+| Villach          |               69 % |             38 % |      85 % | +0,60′ |
+| Salzburg         |               58 % |             42 % |      71 % | +0,63′ |
+| Wien Hbf         |               28 % |             32 % |      48 % | +0,74′ |
+| Graz             |               32 % |             32 % |      64 % | +0,86′ |
+| Bruck/Mur        |               41 % |             41 % |      73 % | +1,31′ |
+| Bischofshofen    |               33 % |             58 % |      83 % | +3,26′ |
+| Linz             |               30 % |             24 % |      39 % | −0,03′ |
+| Innsbruck        |                0 % |              0 % |      25 % | −0,11′ |
 
 (Knotenanteil: Anteil der Halte, deren Ankunft ≤ 10′ vor und Abfahrt ≤ 10′ nach :00 oder :30 liegt;
 zufällige Minuten ergäben ≈ 37 %. Alle 15 Knoten: [at/knoten.md](weisser-fahrplan/at/knoten.md).)
 
-- **Salzburg, Graz, Klagenfurt und Attnang gibt es fast umsonst als Vollknoten** (≤ 0,4′ im
-  Netzmittel). Dort liegen die Linien schon nahe an einer gemeinsamen Knotenminute.
-- **Linz, Wien Hbf und vor allem Innsbruck sind teuer,** und selbst mit Strafterm erreicht die
-  Suche dort nur 36–50 %. Innsbruck ist ein natürlicher :15/:45-Knoten (Fahrzeiten aus Wörgl,
-  Brenner, Landeck); ein :00/:30-Knoten widerspricht den Kantenzeiten. Für einen weißen Fahrplan
-  heißt das: Die Knotenminute ist je Knoten zu wählen, nicht landesweit.
-- Diese Preise schwanken mit dem Modell stark: Vor der Aufnahme der zweistündlichen Linien (§ 2)
-  kostete Salzburg noch +2,6′ und Wels +3′. Ein Knotenpreis ist also eine Frage an das ganze Netz,
-  nicht an den Knoten allein – und braucht die Regionallinien, die dort anschließen (§ 11).
+- **Attnang wird für +0,28′ ein vollständiger Knoten (62 % → 100 %).** Wels, Klagenfurt,
+  Villach und Salzburg kosten 0,4–0,6′ und kommen auf 54–85 %.
+- **Bischofshofen ist am teuersten (+3,26′ für 58 % → 83 %),** danach Bruck/Mur (+1,31′). In
+  Bischofshofen treffen Tauern- und Ennstal-Linien mit Zweistundentakten aufeinander, die der
+  Westbahn-Takt festhält.
+- **Linz und Innsbruck lassen sich gar nicht zum :00/:30-Knoten zwingen:** Der Strafterm hebt
+  den Anteil nur auf 39 % bzw. 25 %, die Reisezeit ändert sich kaum (±0,1′, im Rauschen der
+  Suche). Innsbruck ist ein natürlicher :15/:45-Knoten (Fahrzeiten aus Wörgl, Brenner, Landeck);
+  ein :00/:30-Knoten widerspricht den Kantenzeiten. Für einen weißen Fahrplan heißt das: Die
+  Knotenminute ist je Knoten zu wählen, nicht landesweit.
+- **Diese Preise hängen stark am Modell:** Am 9. März (Korridor und Tauernbahn gesperrt) kostete
+  Salzburg +0,16′ und Bischofshofen +0,44′, Linz +1,03′ und Innsbruck +1,77′. Im ganzen Netz
+  kostet kein Knoten mehr als +0,22′ (§ 11). Ein Knotenpreis ist also eine Frage an das ganze
+  Netz, nicht an den Knoten allein.
 
 ## 8. Fahrzeuge, Symmetrie, Systemzeiten
 
