@@ -300,15 +300,85 @@ fn curve_sections(pts: &[Coord], s: &[f64]) -> Vec<[f64; 3]> {
         }
         secs.push((a, b, k));
     }
+    // radius: a circle fitted to the mapped nodes of the section where that fits well; the
+    // median of the chord estimates overstates short arcs (long chords and the transitions at
+    // the ends pull it outwards; on synthetic arcs with clothoids by 15-60 %, the circle fit by
+    // 1-12 %)
     secs.iter()
         .map(|&(a, b, k)| {
-            [
-                a as f64 * step,
-                (b - 1) as f64 * step,
-                crate::js_round(100.0 / k.abs()) * 10.0,
-            ]
+            let (from, to) = (a as f64 * step, (b - 1) as f64 * step);
+            let r_med = 1000.0 / k.abs();
+            let (lo, hi) = (s.partition_point(|&x| x < from), s.partition_point(|&x| x <= to));
+            let r = circle_fit(&pts[lo..hi])
+                .filter(|&(r, rms)| {
+                    rms <= (0.02 * r).max(1.0)
+                        && (0.4..=2.5).contains(&(r / r_med))
+                        && (to - from) * 1000.0 / r >= 0.03
+                })
+                .map_or(r_med, |(r, _)| r);
+            [from, to, crate::js_round(r / 10.0) * 10.0]
         })
         .collect()
+}
+
+/// least-squares circle through points (Kåsa fit, in metres around their centroid): radius (m)
+/// and the RMS distance of the points from the circle (m); None below 4 points or when collinear
+fn circle_fit(pts: &[Coord]) -> Option<(f64, f64)> {
+    if pts.len() < 4 {
+        return None;
+    }
+    let n = pts.len() as f64;
+    let (lat0, lon0) = (
+        pts.iter().map(|p| p[0]).sum::<f64>() / n,
+        pts.iter().map(|p| p[1]).sum::<f64>() / n,
+    );
+    let k = libm::cos(lat0.to_radians());
+    let xy: Vec<(f64, f64)> = pts
+        .iter()
+        .map(|p| ((p[1] - lon0) * 111_320.0 * k, (p[0] - lat0) * 111_320.0))
+        .collect();
+    // x² + y² + D x + E y + F = 0 → normal equations
+    let mut m = [[0.0f64; 3]; 3];
+    let mut v = [0.0f64; 3];
+    for &(x, y) in &xy {
+        let row = [x, y, 1.0];
+        let z = -(x * x + y * y);
+        for i in 0..3 {
+            v[i] += row[i] * z;
+            for j in 0..3 {
+                m[i][j] += row[i] * row[j];
+            }
+        }
+    }
+    let det = |a: &[[f64; 3]; 3]| {
+        a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1]) - a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0])
+            + a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0])
+    };
+    let d = det(&m);
+    if d.abs() <= 1e-12 * (m[0][0] * m[1][1] * m[2][2]).abs() {
+        return None;
+    }
+    let mut sol = [0.0f64; 3];
+    for (i, out) in sol.iter_mut().enumerate() {
+        let mut a = m;
+        for j in 0..3 {
+            a[j][i] = v[j];
+        }
+        *out = det(&a) / d;
+    }
+    let (cx, cy) = (-sol[0] / 2.0, -sol[1] / 2.0);
+    let r2 = cx * cx + cy * cy - sol[2];
+    if r2.is_nan() || r2 <= 0.0 {
+        return None;
+    }
+    let r = r2.sqrt();
+    let rms = (xy
+        .iter()
+        .map(|&(x, y)| ((x - cx).hypot(y - cy) - r).powi(2))
+        .sum::<f64>()
+        / n)
+        .sqrt();
+    Some((r, rms))
 }
 
 /// one step along a track: from node `a` to node `b` on way `way` (index into the extract's ways)
@@ -1563,6 +1633,48 @@ mod tests {
         let [from, to, radius] = curves[0];
         assert!(radius > 470.0 && radius < 530.0);
         assert!(from > 0.8 && to - from > 0.8);
+    }
+
+    #[test]
+    fn short_arc_with_transitions() {
+        // straight, 20 m clothoid, 80 m arc R 100 m, 20 m clothoid, straight; nodes every 5 m:
+        // the chord median alone gave 130 m
+        let k = (47f64).to_radians().cos();
+        let (mut x, mut y, mut h) = (0.0f64, 0.0f64, 0.0f64);
+        let mut xy = vec![(x, y)];
+        let mut acc = 0.0;
+        for (len, k0, k1) in [
+            (300.0, 0.0, 0.0),
+            (20.0, 0.0, 0.01),
+            (80.0, 0.01, 0.01),
+            (20.0, 0.01, 0.0),
+            (300.0, 0.0, 0.0),
+        ] {
+            let n = (len / 0.5) as usize;
+            for i in 0..n {
+                h += (k0 + (k1 - k0) * (i as f64 + 0.5) / n as f64) * 0.5;
+                x += 0.5 * h.cos();
+                y += 0.5 * h.sin();
+                acc += 0.5;
+                if acc >= 5.0 {
+                    xy.push((x, y));
+                    acc = 0.0;
+                }
+            }
+        }
+        let pts: Vec<Coord> = xy
+            .iter()
+            .map(|&(x, y)| [47.0 + y / 111_320.0, 11.0 + x / 111_320.0 / k])
+            .collect();
+        let mut s = vec![0.0];
+        for i in 1..pts.len() {
+            s.push(s[i - 1] + dist_km(pts[i - 1], pts[i]));
+        }
+        let r = curve_sections(&pts, &s)
+            .iter()
+            .map(|c| c[2])
+            .fold(f64::INFINITY, f64::min);
+        assert!((95.0..=110.0).contains(&r), "{r}");
     }
 
     #[test]

@@ -16,6 +16,10 @@ that compares with published methods, and what could be better.
    the radius in tight curves, linear near the straight.
 5. Per section the median curvature; sections with a radius below 3000 m are kept, neighbours
    within 10 % merged.
+6. Radius of each section from a least-squares circle (Kåsa fit) through its mapped nodes, if it
+   has at least 4 nodes, the nodes lie within max(1 m, 2 % of R) of the circle (RMS), the circle
+   radius is 0.4–2.5 times the median estimate and the section turns at least 0.03 rad; otherwise
+   the median estimate.
 
 The first version (±100 m chords, one median per stretch below 3000 m) lost tight curves inside
 S-bends: the R 50 m hairpin at Mutters (Stubaitalbahn) came out as 190 m.
@@ -58,9 +62,42 @@ S-bends: the R 50 m hairpin at Mutters (Stubaitalbahn) came out as 190 m.
 - **The data limits accuracy.** Node spacing and care of mapping vary; no official radius list is
   available for validation (the ÖBB VzG pages do not list radii).
 
-## Improvement
+## Tried: piecewise-linear curvature
 
-Piecewise-linear curvature (equivalently, piecewise-quadratic heading) as the section model, with a
-section classified as an arc where its slope is small and as a transition otherwise; the radius of
-each arc from a circle fitted to the original nodes. See the commit that implements it for the
-effect on the data.
+Fitting piecewise-linear curvature (arcs and clothoids) with the same dynamic programming, weighted
+by the noise of the curvature estimates (estimated per line from the second differences: 100 times
+larger on some lines than on others, depending on how densely the nodes are mapped), and
+alternatively piecewise-linear in asinh(curvature):
+
+- Main line 330 01: clean arcs with clothoids between them.
+- Stubaitalbahn: with a small penalty the line breaks into hundreds of short "transitions"; with a
+  larger one the fit runs a straight line through the R 50 m hairpin at Mutters and reports it as
+  a transition of 790 m. In asinh space the gentle main-line curves disappear.
+
+Hand-mapped tram curves do not follow tangent–clothoid–arc closely enough for this model; it was
+not adopted.
+
+## Adopted: circle fit per section
+
+Synthetic tracks (straight, clothoid, arc, clothoid, straight; nodes every 5–50 m, 0.2–0.5 m
+Gaussian noise; 5 seeds each), radius of the tightest section:
+
+| R      | clothoids | arc   | node spacing | chord median | circle fit on the section |
+| ------ | --------- | ----- | ------------ | ------------ | ------------------------- |
+| 50 m   | 15 m      | 60 m  | 5–10 m       | 60–80 m      | 49–58 m                   |
+| 100 m  | 20 m      | 80 m  | 5–15 m       | 120–130 m    | 99–106 m                  |
+| 300 m  | 40 m      | 150 m | 10–25 m      | 370–430 m    | 305–318 m                 |
+| 1000 m | 80 m      | 400 m | 20–50 m      | 1120–1160 m  | 997–1043 m                |
+| 2500 m | 150 m     | 800 m | 50 m         | 2490–2790 m  | 2515–2527 m               |
+
+The chord median overstates short arcs by 15–60 %; the circle fit is within about 1–12 %. On the
+OSM data (all countries, 140 645 sections) the radius falls by 5 % in the median and by more than
+10 % in 38 % of the sections. On the Stubaitalbahn the circle radii match the local curvature, e.g.
+km 7.13–7.28 (local 40–42 m): 60 → 40 m; km 4.41–4.51 (local 200–220 m): 530 → 250 m.
+
+## Further improvement
+
+Transition curves are still not modelled: a section that contains a tight core and a gentle
+approach gets one radius (the circle fit leans towards the core). A segmentation that finds arcs
+and transitions robustly on hand-mapped geometry, e.g. on the heading diagram with constraints from
+the design rules, remains open.
