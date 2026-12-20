@@ -7,8 +7,12 @@ mit dem Rust-Programm `weiss` (`crates/weiss`, Befehle in
 [scripts/weisser-fahrplan/README.md](../scripts/weisser-fahrplan/README.md)). Die Zahlen sind
 Modellzahlen: gut für Vergleiche und Richtungen, nicht für Fahrplanentwürfe.
 
-**Stand:** Referenztag Dienstag 2027-03-09, Netzgrafik-Modelle aus `packages/netz/data/`. Neu
-rechnen: `scripts/weisser-fahrplan/run.sh`, `run-more.sh`, `run-full.sh`.
+**Stand:** Referenztag Dienstag 2027-11-16 (Netzgrafik-Modelle mit
+`scripts/weisser-fahrplan/netz-tag.sh`), nicht der Standardtag der Netzgrafik: Am 9. März 2027 sind
+Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). **Die Zahlen in §§ 1–13 stammen noch
+vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
+`NETZ_DIR=.cache/netz-2027-11-16 scripts/weisser-fahrplan/run.sh` (ebenso `run-more.sh`,
+`run-full.sh`).
 
 ## Inhalt
 
@@ -25,7 +29,7 @@ rechnen: `scripts/weisser-fahrplan/run.sh`, `run-more.sh`, `run-full.sh`.
 11. [Das ganze Netz](#11-das-ganze-netz)
 12. [Mindestangebot](#12-mindestangebot)
 13. [Regionen](#13-regionen)
-14. [Grenzen des Modells und Datenlücken](#14-grenzen-des-modells-und-datenlücken)
+14. [Grenzen des Modells und Datengrundlage](#14-grenzen-des-modells-und-datengrundlage)
 15. [Wie weiter](#15-wie-weiter)
 
 ## 1. Auf einen Blick
@@ -55,11 +59,9 @@ für ein echtes weißes Blatt?
 7. **Ein Stundentakt auf allen regionalen 2-Stunden-Linien kostet ≈ 31 Fahrzeuge und +4 %
    Zug-km**; teuer sind die zweistündlichen Fernzüge und der Halbstundentakt auf allen S-Bahnen
    (§ 12).
-8. **Der Referenztag hat Baustellen:** Tauernbahn und Wiener Stammstrecke sind am 9. März 2027
-   gesperrt; zweistündliche Fernzüge hatten im Modell keinen Takt. Die Tempo-Karte findet sie (§ 3.2, § 14).
 
-Die nächsten Schritte stehen in § 15: Datenlücken schließen, echte Nachfrage, exakter Solver als
-Gegenprobe, dann Linienplanung.
+Die nächsten Schritte stehen in § 15: echte Nachfrage, exakter Solver als Gegenprobe, dann
+Linienplanung.
 
 ## 2. Modell und Werkzeug
 
@@ -71,11 +73,10 @@ Gegenprobe, dann Linienplanung.
   neun Länder-Modelle (`regions/at-*/netz.toml`), 279 Knoten, 239 Linien, 383 Linienrichtungen.
   Knoten werden über ihre Id vereinigt; eine Linie, die in zwei Ländern steht, zählt einmal.
 
-Einige zweistündliche Fernverkehrsachsen fahren in Wirklichkeit sauber im 2-Stunden-Takt (Arlberg,
-Innsbruck–Graz, Wien–Spittal), stehen im Netzgrafik-Modell aber als mehrere Teil-Linien ohne Takt
-(Build-Artefakt, § 14). Linien ohne Takt in den Daten zählen darum als 120′-Takt, wenn sie den ganzen
-Tag fahren (≥ 4 Fahrten über ≥ 8 Stunden), sonst übernehmen sie den Takt der Gegenrichtung;
-Verstärker und Einzelzüge bleiben draußen. Ohne diese Regel wäre Vorarlberg im Modell vom Osten abgeschnitten (§ 14).
+Linien ohne Takt in den Daten zählen als 120′-Takt, wenn sie den ganzen Tag fahren (≥ 4 Fahrten
+über ≥ 8 Stunden), sonst übernehmen sie den Takt der Gegenrichtung; Verstärker und Einzelzüge
+bleiben draußen. Das betrifft vor allem zweistündliche Achsen, die der Netz-Build in Teilstücke
+zerlegt (§ 14).
 
 **Was frei ist.** Nur die **Minute jeder Linienrichtung** (bei 120′-Linien die Minute in zwei
 Stunden). Fahrzeiten, Halte, Haltezeiten und Linienwege bleiben wie heute; Linien an der Grenze
@@ -119,10 +120,7 @@ braucht keine Optimierung.
 Am schnellsten angebunden ist Wien (Meidling 57 km/h, Hbf 56 km/h im Mittel zu allen Knoten ≥ 30 km),
 am langsamsten die Stichstrecken und Nebenbahnen: Mühlkreisbahn (Rottenegg 18, Aigen-Schlägl 19,
 Linz Urfahr 19 km/h), Tamsweg 22, Gesäuse (Weißenbach-St. Gallen 22), Mariazell 25, Lavanttal
-(Wolfsberg 25). Bei den Relationen zwischen größeren Knoten fallen zwei Gruppen auf, die beide
-**Datenlücken** sind, keine Fahrplanschwächen (§ 14): alles über die Tauernachse (Schwarzach –
-Spittal 63 km in 394′, 10 km/h) und Wiener S-Bahn-Relationen über die Stammstrecke (Wiener Neustadt –
-Praterstern 47 km in 142′).
+(Wolfsberg 25).
 
 Tabellen: [voll/tempo.md](weisser-fahrplan/voll/tempo.md), national:
 [at/tempo.md](weisser-fahrplan/at/tempo.md).
@@ -512,9 +510,9 @@ ist der heutige Fahrplan schon nahe am Modelloptimum (−1,4 % bzw. −1,5 %). N
 Knoten) liegt mit −3,0 % in der Mitte. Fahrzeuge sinken überall leicht (Niederösterreich −7, Wien −4,
 Steiermark −5, Oberösterreich −4). Knoten entstehen auch hier nicht von selbst.
 
-## 14. Grenzen des Modells und Datenlücken
+## 14. Grenzen des Modells und Datengrundlage
 
-Was die Zahlen **nicht** sind, und wo die Daten Löcher haben:
+Was die Zahlen **nicht** sind:
 
 - **Feste Linien, feste Fahrzeiten.** Verschoben werden nur Minuten. Ein echtes weißes Blatt würde
   Linienwege, Takte, Halte und Fahrzeitreserven mitplanen (§ 6.2 der Planung); hier ist es die
@@ -532,62 +530,38 @@ Was die Zahlen **nicht** sind, und wo die Daten Löcher haben:
   sind, ist großzügig für das Bestehende und streng für Neues.
 - **Grundtakt statt Tagesfahrplan.** Ein Stundenbild, keine Betriebszeiten, keine Verstärker, keine
   Nachtzüge.
-- **Datenlücken im Netzgrafik-Modell**, gefunden mit der Tempo-Karte (§ 3.2):
-  - **Tauernachse – Baustelle, kein Datenfehler:** Zwischen Schwarzach-St. Veit und Spittal fährt
-    am Referenztag kein Zug. Die Tauern-EC/IC/RJ stehen im GTFS, sind aber vom 8. Februar bis 9. Juli 2027 an allen Tagen gestrichen (Sperre). Darum ist Kärnten im Modell nach Westen viel
-    zu langsam (Spittal – Schwarzach: 63 km Luftlinie, im Modell 394′).
-  - **Zweistündliche Achsen zerlegt – Build-Artefakt, kein Taktproblem:** Laut ÖBB-GTFS (Fahrplan 2027) fahren Arlberg (St. Anton a. A. :03 nach Osten, :57 nach Westen), Innsbruck–Graz (IR,
-    Selzthal :29/:35) und Wien–Spittal sauber alle zwei Stunden. Der Netz-Build bildet Linien aber
-    nach Gattung, Endbahnhof und Zugnummer: EC 163/164 belegen einzelne Trassen im RJX- bzw.
-    IR-Takt und werden eine eigene Linie; am Referenztag tragen viele Züge wegen der Bauarbeiten
-    Ersatznummern (RJX 13161 statt 161, IR 11514 statt 514, im Süden RJ/IC/D 11xxx); Wien–Kärnten
-    mischt RJ, IC und ICE in derselben Trasse. Jedes Teilstück hat dann Lücken und keinen Takt, und
-    ohne die 120′-Regel in `weiss` (§ 2) fehlten sie ganz. Richtig ist, im Build Linien über die
-    Trasse (gleiche Minuten, gleicher Laufweg) statt über Gattung und Nummer zu bilden.
-  - **An Ländergrenzen geschnittene Linien:** Eine Handvoll Regionallinien sind in zwei Stücke
-    geteilt (Hochfilzen, Wien Praterstern, Kledering, Badner Bahn in Wien); im ganzen Netz sind sie
-    zwei Linien mit Umstieg statt einer.
-  - **Wiener S-Bahn-Stammstrecke – ebenfalls gesperrt:** Am Referenztag hält in Wien Mitte und
-    Rennweg kein Zug; laut GTFS-Kalender sind diese Fahrten 2027 fast das ganze Jahr gestrichen
-    und fahren erst ab November wieder. Die Nordäste enden darum in Praterstern; Wiener Neustadt –
-    Praterstern 47 km in 142′, Bruck/Leitha – Heiligenstadt 40 km in 144′.
-  - **Linz Urfahr – Mühlkreisbahn** hat kein Gleis zum ÖBB-Netz; zum Hbf fahren die Straßenbahnen 3
-    und 4 (11′, mehrmals je Stunde). `weiss` kennt dafür jetzt einen Übergang Linz Hbf ↔ Urfahr mit
-    15′ (Fahrt plus Warten, zählt als Umstieg; `LINKS` in `model.rs`, zum Vergleich abschaltbar mit
-    `WEISS_NO_LINKS=1`). In Oberösterreich sind damit 276 Ortspaare mehr verbunden, im ganzen Netz
-    1 443. Die Läufe oben sind noch ohne diesen Übergang gerechnet.
-  - **WestBahn fehlt im nationalen Modell ganz** (keine einzige WB-Linie in `netz.toml`), obwohl sie
-    auf der Westbahn im 30′-Takt fährt. Die Ergebnisse für die Westbahn sind darum ohne den zweiten
-    Anbieter gerechnet.
-  - **Ganzes Netz: regionale Fern- und REX-Linien fehlten – behoben, Läufe noch alt.** `weiss … full`
-    übernahm aus den Länder-Modellen nur S/R/Privatbahn und verließ sich für Fernverkehr und REX auf
-    das nationale Modell. Das hält aber nur an seinen eigenen Knoten und kennt viele REX nicht
-    (Wien – Bratislava, Wien – Krems, Wien – Laa, Wien – Retz, Eisenstadt, Badner Bahn, WestBahn).
-    37 Knoten waren gar nicht erreichbar (`weiss bench full --unreached`), u. a. Eisenstadt, Retz,
-    Ötztal, St. Anton, Friesach, Bratislava; sie fielen aus dem Mittelwert, weil nur verbundene
-    Paare zählen. Jetzt über die Zugnummern: nationale Linien bekommen die Zwischenhalte derselben
-    Züge aus den Ländern (an Landesgrenzen geschnittene Stücke vorher zusammengefügt) und werden an
-    den Enden in Knoten verlängert, die sonst keine Linie bedient; regionale Stücke kommen dazu,
-    wenn die meisten ihrer Züge noch fehlen oder sie als einzige irgendwo halten. Verbunden sind
-    damit 77 002 von 77 562 Ortspaaren (vorher 59 050); nur Schrambach (5 Fahrten, kein Takt) bleibt
-    abgeschnitten. Heute 251,7′ statt 264,5′ – nicht vergleichbar, weil viele Paare neu zählen.
-    Unschärfen: Stücke mit teils gleichen Zügen (RJX Flughafen Wien – Linz, CJX Payerbach) können
-    einzelne Fahrten doppelt zählen; die WestBahn Linz – Salzburg fehlt weiter. **Die Zahlen für
-    das ganze Netz in §§ 11–12 sind noch mit dem alten Netz gerechnet** und werden mit
-    `run-full.sh` (auch auf einem anderen Rechner: `remote.sh`) neu erzeugt.
-  - **Dünne Linien durch Zerlegung:** Auch Regionallinien zerfallen nach Endbahnhof in Stücke mit 2–3
-    Fahrten (Salzkammergutbahn Attnang – Bad Aussee: 3 Fahrten, Hartberg – Fehring: 2) und fallen
-    dann als Einzelzüge heraus.
+
+**Datengrundlage.** Alles ist gegen das ÖBB-GTFS (Fahrplan 2027) geprüft:
+
+- **Referenztag 2027-11-16 statt 2027-03-09.** Am Standardtag der Netzgrafik laufen drei lange
+  Sperren: der Korridor Kufstein – Rosenheim – Salzburg und die Tauernbahn (9. Februar bis 9. Juli 2027; die RJX Innsbruck – Salzburg fahren dann über Zell am See, Tauernzüge gar nicht) und
+  die Wiener Stammstrecke (bis Oktober). Am 16. November fahren alle drei; allein das senkt die
+  mittlere Reisezeit national von 252,7′ auf 201,8′.
+- **Linienbildung im Netz-Build.** Der Build fasst Züge nach Gattung, Endbahnhof und Zugnummer zu
+  Linien zusammen. Saubere 2-Stunden-Takte (Arlberg, Innsbruck – Graz, Wien – Spittal) zerfallen
+  so in Teilstücke mit Lücken, etwa weil EC 163/164 einzelne Trassen im RJX- bzw. IR-Takt belegen;
+  dünne Regionallinien (Attnang – Bad Aussee, Hartberg – Fehring) zerfallen in Stücke mit 2–3
+  Fahrten. `weiss` fängt das mit der 120′-Regel auf (§ 2); richtig wäre, im Build Linien über die
+  Trasse (gleiche Minuten, gleicher Laufweg) zu bilden.
+- **Ganzes Netz über Zugnummern zusammengeführt.** Das nationale Modell hält nur an seinen 42
+  Knoten. `weiss … full` holt die Zwischenhalte derselben Züge aus den Länder-Modellen, fügt an
+  Landesgrenzen geschnittene Stücke zusammen und nimmt regionale Linien dazu, deren Züge national
+  fehlen (REX Wien – Bratislava, Krems, Laa, Retz, Eisenstadt, Badner Bahn, WestBahn Wien – Linz).
+  Damit sind fast alle Ortspaare verbunden (`weiss bench full --unreached`); nur Schrambach (5
+  Fahrten, kein Takt) bleibt abgeschnitten. Wo sich Züge nur teilweise decken (RJX Flughafen Wien –
+  Linz, CJX Payerbach), können einzelne Fahrten doppelt zählen.
+- **WestBahn fehlt im nationalen Modell.** Die nationalen Rechnungen sind ohne den zweiten Anbieter
+  auf der Westbahn; im ganzen Netz ist er zwischen Wien und Linz dabei.
+- **Linz Hbf – Urfahr.** Die Mühlkreisbahn hat kein Gleis zum ÖBB-Netz; `weiss` kennt einen
+  Übergang mit 15′ (Straßenbahn 3/4, 11′ Fahrt plus Warten, zählt als Umstieg).
 
 ## 15. Wie weiter
 
 Was die Experimente nahelegen, in der Reihenfolge, in der es sich lohnt:
 
-1. **Datenlücken schließen** (§ 14): für den weißen Fahrplan ein Netz ohne Baustellen bauen –
-   Tauernlinien von einem Tag außerhalb der Sperre (z. B. Oktober 2027), Stammstrecke aus dem
-   Fahrplan 2026 (lokal als `zugx-2026-backup.sqlite` vorhanden) –, zweistündliche Linien als Takt
-   im Build statt in `weiss`, an Ländergrenzen geschnittene Linien zusammennähen, Fußweg bzw.
-   Straßenbahn Linz Hbf – Urfahr als Umstieg. Alles mit vorhandenen Daten machbar.
+1. **Linien im Netz-Build über Trassen bilden** (§ 14): zweistündliche Achsen als ein Takt statt
+   Teilstücke, Linien über Landesgrenzen hinweg; dann braucht `weiss` weder die 120′-Regel noch das
+   Zusammenführen über Zugnummern.
 2. **Nachfrage statt Linienzahl:** ein Gravitationsmodell aus Einwohnern (Statistik Austria,
    Gemeinden) oder Pendlerströmen. Erst prüfen, unter welcher Lizenz die Daten stehen. Mit einer
    echten Nachfrage werden die Gewinner-/Verliererkarten belastbar, und die Frage „Vollknoten
