@@ -3,23 +3,26 @@
 How the VzG data estimates curve radii (`curve_sections` in `crates/zugx/src/vzg/lines.rs`), how
 that compares with published methods, and what could be better.
 
-## Current method
+## How it works
 
-1. Resample the track every 10 m along its length.
-2. Signed curvature at each sample from the heading change between the chord before and the chord
-   after it: chords of 100 m, or 30 m where the 100 m chords show a radius below 250 m (long chords
-   smear tight curves).
-3. Ignore curvature within 100 m of a reversal of the routed path (a turn of more than 150° at one
-   node, where the path doubles back at a junction).
-4. Cut the line into sections by a penalised least-squares fit of piecewise-constant curvature
-   (dynamic programming, sections up to 3 km), on asinh(curvature / 0.5 per km): about the log of
-   the radius in tight curves, linear near the straight.
-5. Per section the median curvature; sections with a radius below 3000 m are kept, neighbours
+1. **Curvature:** every 10 m along the track, the heading change between the chord before and the
+   chord after the point. Chords of 100 m, or 30 m where those show R < 250 m (long chords smear
+   tight curves). Within 100 m of a reversal of the routed path (> 150° at one node, where it
+   doubles back at a junction) the curvature is ignored.
+2. **Sections:** a penalised least-squares fit (dynamic programming, sections up to 3 km) cuts
+   the curvature into sections of near-constant curvature. It runs on asinh(curvature / 0.5 per
+   km), about the log of the radius in tight curves and linear near the straight, so tight curves
+   in S-bends and hairpins keep their own section while gentle main-line curves are still found.
+3. **Radius:** a least-squares circle (Kåsa fit) through the mapped nodes of each section, if it
+   fits: at least 4 nodes, RMS distance ≤ max(1 m, 2 % of R), 0.4–2.5 times the median estimate,
+   at least 0.03 rad of turn. Otherwise the median of the chord estimates. On synthetic arcs the
+   circle is within 1–12 %; the median alone overstated short arcs by 15–60 % (see below).
+4. **Output:** sections with R < 3000 m as `[km from, km to, R]`, R rounded to 10 m; neighbours
    within 10 % merged.
-6. Radius of each section from a least-squares circle (Kåsa fit) through its mapped nodes, if it
-   has at least 4 nodes, the nodes lie within max(1 m, 2 % of R) of the circle (RMS), the circle
-   radius is 0.4–2.5 times the median estimate and the section turns at least 0.03 rad; otherwise
-   the median estimate.
+
+**Limits:** transition curves are not detected, so a section with a tight core and a gentle
+approach gets one radius, close to the core's. Accuracy depends on how densely and carefully the
+track is mapped in OSM.
 
 The first version (±100 m chords, one median per stretch below 3000 m) lost tight curves inside
 S-bends: the R 50 m hairpin at Mutters (Stubaitalbahn) came out as 190 m.
