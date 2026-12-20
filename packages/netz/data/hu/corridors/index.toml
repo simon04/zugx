@@ -15,7 +15,7 @@ trains = 314
 file = "hu-1.toml"
 major = ["Budapest-Kelenföld", "Tatabánya", "Győr", "Hegyeshalom", "Rajka"]
 names = ["Budapest-Kelenföld", "Budaörs", "Törökbálint", "Biatorbágy", "Herceghalom", "Bicske alsó", "Bicske", "Szár", "Szárliget", "Alsógalla", "Tatabánya", "Vértesszőlős", "Tóvároskert", "Tata", "Almásfüzitő", "Almásfüzitő felső", "Szőny", "Komárom", "Ács", "Nagyszentjános", "Győrszentiván", "Győr-Gyárváros", "Győr", "Abda", "Öttevény", "Lébény-Mosonszentmiklós", "Kimle-Károlyháza", "Mosonmagyaróvár", "Levél", "Hegyeshalom", "Bezenye", "Rajka"]
-cats = { SZ = 210, IC = 31, EC = 18, ER = 17, RJX = 16, IR = 14, EN = 4, SV = 2, GY = 2 }
+cats = { SZ = 106, S = 96, IC = 31, EC = 18, ER = 17, RJX = 16, IR = 14, Z = 8, EN = 4, SV = 2, GY = 2 }
 lines = [
   { id = "1", ref = "1", name = "1: Budapest-Keleti–Hegyeshalom oh.", stations = 30 },
   { id = "700", ref = "700", name = "Wien Meidling – Parndorf – Győr / Eisenstadt", stations = 7 },
@@ -32,7 +32,7 @@ trains = 318
 file = "hu-2.toml"
 major = ["Budapest-Nyugati", "Esztergom"]
 names = ["Budapest-Nyugati", "Rákosrendező", "Angyalföld", "Újpest", "Aquincum", "Óbuda", "Aranyvölgy", "Üröm", "Solymár", "Szélhegy", "Vörösvárbánya", "Pilisvörösvár", "Szabadságliget", "Klotildliget", "Piliscsaba", "Magdolnavölgy", "Pilisjászfalu", "Piliscsév", "Leányvár", "Dorog", "Esztergom-Kertváros", "Esztergom"]
-cats = { SZ = 318 }
+cats = { S = 236, Z = 82 }
 lines = [
   { id = "2", ref = "2", name = "2: Rákosrendező–Esztergom", stations = 20 },
 ]
@@ -48,7 +48,7 @@ trains = 106
 file = "hu-4.toml"
 major = ["Esztergom", "Almásfüzitő"]
 names = ["Esztergom", "Esztergom-Kertváros", "Tokod", "Tát", "Nyergesújfalu", "Nyergesújfalu felső", "Eternitgyár", "Lábatlan", "Piszke", "Süttő", "Süttő felső", "Várhegyalja", "Neszmély", "Dunaalmás", "Almásfüzitő"]
-cats = { SZ = 106 }
+cats = { Z = 69, S = 37 }
 lines = [
   { id = "4", ref = "4", name = "4: Esztergom – Almásfüzitő", stations = 14 },
 ]
@@ -64,7 +64,7 @@ trains = 16
 file = "hu-5.toml"
 major = ["Székesfehérvár", "Komárom"]
 names = ["Székesfehérvár", "Szárazrét", "Bodajk", "Csókakő", "Mór", "Bakonysárkány", "Kisbér", "Nagyigmánd-Bábolna", "Szőny-Déli", "Komárom"]
-cats = { SZ = 16 }
+cats = { S = 16 }
 lines = [
   { id = "5", ref = "5", name = "5: Székesfehérvár–Komárom", stations = 8 },
 ]
@@ -109,7 +109,7 @@ trains = 119
 file = "hu-10.toml"
 major = ["Győr", "Pápa", "Celldömölk"]
 names = ["Győr", "Győr-Gyárváros", "Győrszabadhegy", "Ménfőcsanak felső", "Gyömöre-Tét", "Szerecseny", "Gecse-Gyarmat", "Vaszar", "Pápa", "Mezőlak", "Mihályháza", "Vinár", "Külsővat", "Celldömölk"]
-cats = { SZ = 103, IR = 14, SV = 2 }
+cats = { SZ = 55, S = 44, IR = 14, Z = 4, SV = 2 }
 lines = [
   { id = "10", ref = "10", name = "10: Győr–Celldömölk", stations = 12 },
 ]
@@ -125,7 +125,7 @@ trains = 117
 file = "hu-11.toml"
 major = ["Győr", "Veszprém"]
 names = ["Győr", "Győr-Gyárváros", "Győrszabadhegy", "Nyúl", "Pannonhalma", "Tarjánpuszta", "Győrasszonyfa", "Veszprémvarsány", "Bakonygyirót", "Bakonyszentlászló", "Vinye", "Porva-Csesznek", "Zirc", "Eplény", "Veszprém"]
-cats = { SZ = 101, IR = 14, SV = 2 }
+cats = { SZ = 53, S = 44, IR = 14, Z = 4, SV = 2 }
 lines = [
   { id = "11", ref = "11", name = "11: Győr–Veszprém", stations = 13 },
 ]
@@ -141,7 +141,7 @@ trains = 37
 file = "hu-12.toml"
 major = ["Tatabánya", "Oroszlány"]
 names = ["Tatabánya", "Bánhida", "Környe", "Kecskéd alsó", "Oroszlány"]
-cats = { SZ = 37 }
+cats = { S = 37 }
 
 [[corridors]]
 id = "hu-14"
@@ -316,7 +316,7 @@ trains = 82
 file = "hu-29.toml"
 major = ["Székesfehérvár", "Balatonfüred", "Tapolca"]
 names = ["Székesfehérvár", "Maroshegy", "Szabadbattyán", "Polgárdi-Ipartelepek", "Polgárdi", "Füle", "Balatonfőkajár felső", "Csajág", "Balatonakarattya", "Csittényhegy", "Balatonkenese", "Balatonfűzfő", "Balatonalmádi", "Káptalanfüred", "Alsóörs", "Csopak", "Balatonarács", "Balatonfüred", "Aszófő", "Örvényes", "Balatonudvari", "Fövenyes", "Balatonakali-Dörgicse", "Zánka-Erzsébettábor", "Zánka-Köveskál", "Balatonszepezd", "Szepezdfürdő", "Révfülöp", "Balatonrendes", "Ábrahámhegy", "Badacsonyörs", "Badacsony", "Badacsonytomaj", "Badacsonylábdihegy", "Badacsonytördemic-Szigliget", "Nemesgulács-Kisapáti", "Tapolca"]
-cats = { SZ = 52, SV = 29, IR = 1 }
+cats = { SZ = 51, SV = 29, S = 1, IR = 1 }
 lines = [
   { id = "29", ref = "29", name = "29: Börgönd–Szabadbattyán–Tapolca", stations = 21 },
   { id = "30", ref = "30", name = "30: Budapest-Déli–Murakeresztúr oh.", stations = 3 },
@@ -333,7 +333,7 @@ trains = 511
 file = "hu-30a.toml"
 major = ["Budapest-Kelenföld", "Székesfehérvár"]
 names = ["Budapest-Kelenföld", "Albertfalva", "Budafok", "Budatétény", "Barosstelep", "Kastélypark", "Tétényliget", "Érdliget", "Érd felső", "Érd alsó", "Tárnok", "Martonvásár", "Baracska", "Pettend", "Kápolnásnyék", "Velence", "Velencefürdő", "Gárdony", "Agárd", "Dinnyés", "Székesfehérvár"]
-cats = { SZ = 422, IC = 64, SV = 23, IR = 2 }
+cats = { S = 272, Z = 140, IC = 64, SV = 23, SZ = 10, IR = 2 }
 lines = [
   { id = "30", ref = "30", name = "30: Budapest-Déli–Murakeresztúr oh.", stations = 18 },
   { id = "40", ref = "40", name = "40: Budapest–Pécs", stations = 8 },
@@ -350,7 +350,7 @@ trains = 105
 file = "hu-30.toml"
 major = ["Székesfehérvár", "Siófok", "Nagykanizsa", "Gyékényes"]
 names = ["Székesfehérvár", "Maroshegy", "Szabadbattyán", "Kiscséripuszta", "Polgárdi-Tekerespuszta", "Lepsény", "Balatonaliga", "Balatonvilágos", "Szabadisóstó", "Szabadifürdő", "Siófok", "Zamárdi", "Balatonföldvár", "Balatonszárszó", "Balatonszemes", "Balatonlelle", "Balatonboglár", "Fonyód", "Balatonfenyves", "Balatonmáriafürdő", "Balatonszentgyörgy", "Vörs", "Zalakomár", "Zalaszentjakab", "Nagykanizsa", "Murakeresztúr", "Őrtilos", "Zákány", "Gyékényes"]
-cats = { SZ = 54, IC = 32, IR = 16, SV = 3 }
+cats = { SZ = 53, IC = 32, IR = 16, SV = 3, S = 1 }
 lines = [
   { id = "30", ref = "30", name = "30: Budapest-Déli–Murakeresztúr oh.", stations = 26 },
 ]
@@ -398,7 +398,7 @@ trains = 265
 file = "hu-40a.toml"
 major = ["Budapest-Kelenföld", "Pusztaszabolcs"]
 names = ["Budapest-Kelenföld", "Budafok", "Háros", "Budatétény", "Barosstelep", "Nagytétény-Diósd", "Tétényliget", "Érdliget", "Érd felső", "Érd alsó", "Érd", "Százhalombatta", "Dunai Finomító", "Ercsi", "Iváncsa", "Pusztaszabolcs"]
-cats = { SZ = 260, SV = 3, IR = 2 }
+cats = { Z = 140, S = 115, SZ = 5, SV = 3, IR = 2 }
 lines = [
   { id = "40", ref = "40", name = "40: Budapest–Pécs", stations = 14 },
   { id = "30", ref = "30", name = "30: Budapest-Déli–Murakeresztúr oh.", stations = 7 },
@@ -416,7 +416,7 @@ trains = 151
 file = "hu-40.toml"
 major = ["Pusztaszabolcs", "Sárbogárd", "Dombóvár", "Pécs"]
 names = ["Pusztaszabolcs", "Szabadegyháza", "Sárosd", "Nagylók", "Sárbogárd", "Rétszilas", "Sáregres", "Simontornya", "Tolnanémedi", "Pincehely", "Belecska", "Keszőhidegkút-Gyönk", "Szárazd", "Regöly", "Szakály-Hőgyész", "Dúzs", "Csibrák", "Kurd", "Döbrököz", "Dombóvár", "Kaposszekcső", "Vásárosdombó", "Sásd", "Godisa", "Szatina-Kishajmás", "Abaliget", "Bükkösd", "Hetvehely", "Cserdi-Helesfa", "Szentlőrinc", "Bicsérd", "Mecsekalja-Cserkút", "Pécs"]
-cats = { SZ = 111, IC = 22, IR = 18 }
+cats = { SZ = 60, S = 49, IC = 22, IR = 18, Z = 2 }
 lines = [
   { id = "40", ref = "40", name = "40: Budapest–Pécs", stations = 31 },
 ]
@@ -448,7 +448,7 @@ trains = 41
 file = "hu-42.toml"
 major = ["Pusztaszabolcs", "Dunaújváros"]
 names = ["Pusztaszabolcs", "Adony", "Kulcs", "Rácalmás", "Dunaújváros"]
-cats = { SZ = 41 }
+cats = { Z = 32, S = 7, SZ = 2 }
 lines = [
   { id = "42", ref = "42", name = "42: Pusztaszabolcs–Paks", stations = 5 },
 ]
@@ -464,7 +464,7 @@ trains = 12
 file = "hu-43.toml"
 major = ["Dunaújváros", "Rétszilas"]
 names = ["Dunaújváros", "Újvenyim", "Mezőfalva", "Nagykarácsony felső", "Nagykarácsony", "Alap", "Rétszilas alsó", "Rétszilas"]
-cats = { SZ = 12 }
+cats = { S = 12 }
 lines = [
   { id = "43", ref = "43", name = "43: Mezőfalva–Rétszilas", stations = 5 },
   { id = "42", ref = "42", name = "42: Pusztaszabolcs–Paks", stations = 3 },
@@ -481,7 +481,7 @@ trains = 24
 file = "hu-44.toml"
 major = ["Pusztaszabolcs", "Börgönd", "Székesfehérvár"]
 names = ["Pusztaszabolcs", "Zichyújfalu", "Seregélyes-Szőlőhegy", "Seregélyes", "Börgönd", "Székesfehérvár"]
-cats = { SZ = 24 }
+cats = { S = 24 }
 lines = [
   { id = "44", ref = "44", name = "44: Székesfehérvár–Pusztaszabolcs", stations = 5 },
 ]
@@ -510,7 +510,7 @@ trains = 60
 file = "hu-46.toml"
 major = ["Sárbogárd", "Baja"]
 names = ["Sárbogárd", "Rétszilas", "Cece", "Vajta", "Nagydorog", "Tengelic", "Fácánkert", "Tolna-Mözs", "Szekszárd-Palánk", "Szekszárd", "Őcsény", "Decs", "Bátaszék", "Alsónyék", "Pörböly", "Baja-Dunafürdő", "Baja"]
-cats = { SZ = 44, IR = 16 }
+cats = { SZ = 24, S = 19, IR = 16, Z = 1 }
 lines = [
   { id = "46", ref = "46", name = "46: Rétszilas–Bátaszék", stations = 12 },
   { id = "154", ref = "154", name = "154: Bátaszék–Kiskunhalas", stations = 5 },
@@ -527,7 +527,7 @@ trains = 20
 file = "hu-47.toml"
 major = ["Dombóvár", "Komló"]
 names = ["Dombóvár", "Sásd", "Magyarhertelend", "Magyarszék", "Mecsekpölöske", "Mecsekjánosi", "Komló"]
-cats = { SZ = 18, IC = 2 }
+cats = { S = 18, IC = 2 }
 lines = [
   { id = "47", ref = "47", name = "47: Godisa–Komló", stations = 5 },
 ]
@@ -621,7 +621,7 @@ trains = 477
 file = "hu-70.toml"
 major = ["Budapest-Nyugati", "Vác", "Szob"]
 names = ["Budapest-Nyugati", "Rákosrendező", "Istvántelek", "Rákospalota-Újpest", "Rákospalota-Kertváros", "Alagimajor", "Dunakeszi alsó", "Fót", "Fótújfalu", "Dunakeszi", "Fótfürdő", "Dunakeszi-Gyártelep", "Csomád", "Ivacs", "Veresegyház", "Erdőkertes", "Vicziántelep", "Alsógöd", "Őrbottyán", "Göd", "Rudnaykert", "Váchartyán", "Felsőgöd", "Vácrátót", "Csörög", "Sződ-Sződliget", "Máriaudvar", "Vác-Alsóváros", "Vác", "Verőce", "Kismaros", "Nagymaros-Visegrád", "Nagymaros", "Zebegény", "Szob alsó", "Szob"]
-cats = { SZ = 460, RJ = 10, EC = 7 }
+cats = { S = 354, Z = 106, RJ = 10, EC = 7 }
 lines = [
   { id = "70", ref = "70", name = "70: Budapest–Szob", stations = 20 },
   { id = "71", ref = "71", name = "71: Budapest–Vácrátót–Vác", stations = 19 },
@@ -639,7 +639,7 @@ trains = 267
 file = "hu-71.toml"
 major = ["Budapest-Nyugati", "Vácrátót", "Vác"]
 names = ["Budapest-Nyugati", "Rákosrendező", "Istvántelek", "Rákospalota-Újpest", "Rákospalota-Kertváros", "Alagimajor", "Fót", "Fótújfalu", "Fótfürdő", "Csomád", "Ivacs", "Veresegyház", "Erdőkertes", "Vicziántelep", "Őrbottyán", "Rudnaykert", "Váchartyán", "Vácrátót", "Csörög", "Máriaudvar", "Vác-Alsóváros", "Vác"]
-cats = { SZ = 267 }
+cats = { S = 229, Z = 38 }
 lines = [
   { id = "71", ref = "71", name = "71: Budapest–Vácrátót–Vác", stations = 19 },
   { id = "70", ref = "70", name = "70: Budapest–Szob", stations = 6 },
@@ -657,7 +657,7 @@ trains = 51
 file = "hu-75.toml"
 major = ["Vác", "Balassagyarmat"]
 names = ["Vác", "Kisvác", "Fenyveshegy", "Magyarkút-Verőce", "Magyarkút", "Szokolya", "Berkenye", "Nógrád", "Diósjenő", "Borsosberény", "Drégelyvár", "Nagyoroszi", "Sáferkút", "Drégely", "Drégelypalánk", "Ipolyvece", "Dejtár", "Ipolyszög", "Balassagyarmat"]
-cats = { SZ = 51 }
+cats = { S = 51 }
 lines = [
   { id = "70", ref = "70", name = "70: Budapest–Szob", stations = 3 },
 ]
@@ -673,7 +673,7 @@ trains = 33
 file = "hu-78.toml"
 major = ["Aszód", "Balassagyarmat"]
 names = ["Aszód", "Iklad-Domony", "Iklad-Domony felső", "Galgamácsa", "Galgagyörk", "Püspökhatvan", "Acsa-Erdőkürt", "Galgaguta", "Nógrádkövesd", "Becske alsó", "Magyarnándor", "Mohora", "Szügy", "Balassagyarmat"]
-cats = { SZ = 33 }
+cats = { S = 33 }
 lines = [
   { id = "75", ref = "75", name = "75: Vác–Balassagyarmat", stations = 8 },
   { id = "78", ref = "78", name = "78: Aszód–Balassagyarmat–Ipolytarnóc", stations = 6 },
@@ -690,7 +690,7 @@ trains = 336
 file = "hu-80a.toml"
 major = ["Budapest-Keleti", "Gödöllő", "Hatvan"]
 names = ["Budapest-Keleti", "Kőbánya felső", "Rákos", "Akadémiaújtelep", "Rákosliget", "Rákoscsaba-Újtelep", "Rákoscsaba", "Pécel", "Isaszeg", "Gödöllő-Állami telepek", "Gödöllő", "Máriabesnyő", "Bag", "Aszód", "Hévízgyörk", "Galgahévíz", "Tura", "Hatvan"]
-cats = { SZ = 217, IR = 71, IC = 44, SV = 2, RJX = 2 }
+cats = { S = 164, IR = 71, Z = 50, IC = 44, SZ = 3, SV = 2, RJX = 2 }
 lines = [
   { id = "80", ref = "80", name = "80: Budapest – Sátoraljaújhely oh.", stations = 18 },
 ]
@@ -706,7 +706,7 @@ trains = 277
 file = "hu-80.toml"
 major = ["Hatvan", "Füzesabony", "Miskolc-Tiszai", "Szerencs", "Sátoraljaújhely"]
 names = ["Hatvan", "Vámosgyörk", "Adács", "Karácsond", "Ludas", "Nagyút", "Kál-Kápolna", "Füzesabony", "Szihalom", "Mezőkövesd", "Mezőkövesd felső", "Mezőkeresztes-Mezőnyárád", "Csincse", "Emőd", "Nyékládháza", "Miskolc-Tiszai", "Felsőzsolca", "Hernádnémeti-Bőcs", "Tiszalúc", "Taktaharkány", "Taktaszada", "Szerencs", "Mezőzombor", "Bodrogkeresztúr", "Szegi", "Erdőbénye", "Olaszliszka-Tolcsva", "Bodrogolaszi", "Sárospatak", "Sátoraljaújhely"]
-cats = { SZ = 142, IR = 71, IC = 60, SV = 2, RJX = 2 }
+cats = { SZ = 120, IR = 71, IC = 60, S = 22, SV = 2, RJX = 2 }
 lines = [
   { id = "80", ref = "80", name = "80: Budapest – Sátoraljaújhely oh.", stations = 15 },
 ]
@@ -738,7 +738,7 @@ trains = 107
 file = "hu-82.toml"
 major = ["Hatvan", "Újszász", "Szolnok"]
 names = ["Hatvan", "Jászfényszaru", "Pusztamonostor", "Jászberény", "Meggyespele", "Portelek", "Jászboldogháza-Jánoshida", "Újszász", "Zagyvarékas", "Abonyi út", "Szolnok"]
-cats = { SZ = 106, SV = 1 }
+cats = { Z = 44, S = 44, SZ = 18, SV = 1 }
 lines = [
   { id = "82", ref = "82", name = "82: Hatvan–Újszász", stations = 7 },
   { id = "120a", ref = "120a", name = "120a: Rákos–Újszász–Szolnok", stations = 4 },
@@ -768,7 +768,7 @@ trains = 111
 file = "hu-86.toml"
 major = ["Vámosgyörk", "Újszász", "Szolnok"]
 names = ["Vámosgyörk", "Jászárokszállás", "Jászdózsa", "Jászapáti", "Jászkisér", "Jászkisér felső", "Szellőhát", "Jászladány", "Szászberek", "Újszász", "Zagyvarékas", "Abonyi út", "Szolnok"]
-cats = { SZ = 110, SV = 1 }
+cats = { Z = 44, S = 44, SZ = 22, SV = 1 }
 lines = [
   { id = "86", ref = "86", name = "86: Vámosgyörk–Újszász", stations = 9 },
   { id = "120a", ref = "120a", name = "120a: Rákos–Újszász–Szolnok", stations = 4 },
@@ -814,7 +814,7 @@ trains = 21
 file = "hu-89.toml"
 major = ["Tiszaújváros", "Nyékládháza"]
 names = ["Tiszaújváros", "Sajószöged", "Hejőkeresztúr", "Nyékládháza"]
-cats = { SZ = 21 }
+cats = { S = 21 }
 
 [[corridors]]
 id = "hu-90"
@@ -875,7 +875,7 @@ trains = 301
 file = "hu-100a.toml"
 major = ["Budapest-Nyugati", "Cegléd", "Szolnok"]
 names = ["Budapest-Nyugati", "Zugló", "Kőbánya alsó", "Kőbánya-Kispest", "Pestszentlőrinc", "Szemeretelep", "Ferihegy", "Vecsés", "Vecsés-Kertekalja", "Üllő", "Hosszúberek-Péteri", "Monor", "Monorierdő", "Pilis", "Albertirsa", "Ceglédbercel", "Ceglédbercel-Cserő", "Budai út", "Cegléd", "Abony", "Szolnok"]
-cats = { SZ = 190, IC = 69, IR = 34, EC = 4, SV = 2, GY = 2 }
+cats = { S = 131, IC = 69, Z = 54, IR = 34, SZ = 5, EC = 4, SV = 2, GY = 2 }
 lines = [
   { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", stations = 21 },
 ]
@@ -1103,7 +1103,7 @@ trains = 316
 file = "hu-120a.toml"
 major = ["Budapest-Keleti", "Újszász", "Szolnok"]
 names = ["Budapest-Keleti", "Kőbánya felső", "Rákos", "Rákoshegy", "Rákoskert", "Ecser", "Maglód", "Maglódi nyaraló", "Gyömrő", "Mende", "Pusztaszentistván", "Sülysáp", "Szőlősnyaraló", "Tápiószecső", "Szentmártonkáta", "Nagykáta", "Tápiószentmárton", "Farmos", "Tápiószele", "Tápiógyörgye", "Újszász", "Zagyvarékas", "Abonyi út", "Szolnok"]
-cats = { SZ = 262, IC = 35, GY = 15, EC = 2, SV = 2 }
+cats = { S = 194, Z = 47, IC = 35, SZ = 21, GY = 15, EC = 2, SV = 2 }
 lines = [
   { id = "120a", ref = "120a", name = "120a: Rákos–Újszász–Szolnok", stations = 20 },
   { id = "80", ref = "80", name = "80: Budapest – Sátoraljaújhely oh.", stations = 3 },
@@ -1255,7 +1255,7 @@ trains = 77
 file = "hu-140.toml"
 major = ["Cegléd", "Kecskemét", "Kiskunfélegyháza", "Szeged"]
 names = ["Cegléd", "Nyársapát", "Nagykőrös", "Katonatelep", "Kecskemét", "Városföld", "Kunszállás", "Kiskunfélegyháza", "Selymes", "Petőfiszállás", "Petőfiszállási tanyák", "Csengele", "Kisteleki szőlők", "Kistelek", "Kapitányság", "Balástya", "Őszeszék", "Vilmaszállás", "Szatymaz", "Jánosszállás", "Kiskundorozsma", "Szeged"]
-cats = { SZ = 41, IC = 34, SV = 2 }
+cats = { IC = 34, SZ = 30, S = 11, SV = 2 }
 lines = [
   { id = "140", ref = "140", name = "140: Cegléd–Szeged", stations = 21 },
 ]
@@ -1271,7 +1271,7 @@ trains = 306
 file = "hu-142.toml"
 major = ["Budapest-Nyugati", "Lajosmizse", "Kecskemét"]
 names = ["Budapest-Nyugati", "Zugló", "Kőbánya alsó", "Kőbánya-Kispest", "Kispest", "Pestszentimre felső", "Pestszentimre", "Gyál felső", "Gyál", "Felsőpakony", "Ócsa", "Inárcs-Kakucs", "Dabas", "Gyón", "Hernád", "Örkény", "Táborfalva", "Felsőlajos", "Lajosmizse", "Lajosmizse alsó", "Klábertelep", "Felsőméntelek", "Méntelek", "Alsóméntelek", "Nagynyír", "Hetényegyháza", "Úrihegy", "Miklóstelep", "Kecskemét-Máriaváros", "Kecskemét alsó", "Kecskemét"]
-cats = { SZ = 201, IC = 69, IR = 34, SV = 2 }
+cats = { S = 142, IC = 69, Z = 54, IR = 34, SZ = 5, SV = 2 }
 lines = [
   { id = "142", ref = "142", name = "142: Budapest–Kecskemét", stations = 25 },
   { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", stations = 4 },
@@ -1288,7 +1288,7 @@ trains = 77
 file = "hu-145.toml"
 major = ["Kecskemét", "Szolnok"]
 names = ["Kecskemét", "Alsóúrrét", "Kisfái", "Nyárlőrinci szőlők", "Nyárlőrinc", "Nyárlőrinc alsó", "Nagykőrös", "Nyárjas", "Világoshegy", "Szikra", "Árpádszállás", "Lakitelek", "Kerekdomb", "Tiszakécske", "Cegléd", "Újbög", "Óbög", "Tiszajenő alsó", "Tiszajenő-Vezseny", "Tiszavárkony", "Abony", "Tószeg", "Piroska", "Szolnok"]
-cats = { SZ = 77 }
+cats = { S = 67, SZ = 10 }
 lines = [
   { id = "145", ref = "145", name = "145: Kecskemét–Szolnok", stations = 19 },
   { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", stations = 3 },

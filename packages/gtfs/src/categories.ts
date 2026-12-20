@@ -54,7 +54,8 @@ export const CATEGORY_ORDER = [
   "RR",
   "OS",
   "R",
-  // Hungary: személyvonat, tram-train, HÉV (MÁV)
+  // Hungary: zónázó, személyvonat, tram-train, HÉV (MÁV)
+  "Z",
   "SZ",
   "TT",
   "HÉV",

@@ -59,12 +59,15 @@ export const REGIONAL = new Set([
   ...["TER", "CC"],
   // Romania: Regio Metropolitan; Italy: Regionale Veloce
   ...["RM", "RV"],
+  // Hungary: zónázó (semi-fast suburban), személyvonat
+  "Z",
+  "SZ",
   // Norway: Flytoget, Sweden: Arlanda Express (airport express trains)
   "FLY",
   "AEX",
 ]);
 /** S-Bahn and suburban trains (Norway: L lokaltog; Bulgaria: KPV крайградски, Spain: C Cercanías/Rodalies, Switzerland: SN night S-Bahn) */
-export const SUBURBAN = new Set(["S", "KPV", "C", "SN", "SFM", "MET", "L"]);
+export const SUBURBAN = new Set(["S", "KPV", "C", "SN", "SFM", "MET", "L", "HÉV", "TT"]);
 export const NIGHT = new Set(["NJ", "EN", "ICN", "EXP"]);
 
 /** private long-distance operators (WESTbahn, RegioJet, Leo Express): orange */
@@ -114,6 +117,16 @@ const CAT_COLORS: Record<string, string> = {
   ITA: PRIVATE_LD,
   SFM: "#1659c9",
   MET: "#1659c9",
+  // Hungary, by MÁV's offer levels: expressz and gyors long-distance (EC/IC), sebes fast
+  // regional (IR/CJX), zónázó semi-fast (REX), személyvonat (R), HÉV and the Szeged tram-train
+  // suburban (S)
+  EX: "#7d1a14",
+  GY: "#7d1a14",
+  SV: "#8448b8",
+  Z: "#2a7a2e",
+  SZ: "#5a7590",
+  HÉV: "#1659c9",
+  TT: "#1659c9",
 };
 
 const PRODUCT_COLORS: Record<ProductId, string> = {

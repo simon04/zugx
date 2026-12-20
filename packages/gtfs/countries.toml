@@ -905,6 +905,15 @@ fixups = [
     ) || ' ' || substr(trip_short_name, 1, instr(trip_short_name, ' ') - 1)
   where instr(trip_short_name, ' ') > 0
   """,
+  # személyvonat on Budapest's suburban lines (route_short_name "S70", "Z72", "G43"): S on the
+  # S lines, Z on the zónázó and gyorsított (semi-fast) ones, like S and REX in Austria
+  """
+  update trips set trip_short_name = (
+    select case when r.route_short_name glob 'S[0-9]*' then 'S' else 'Z' end
+      from routes r where r.route_id = trips.route_id) || substr(trip_short_name, 3)
+  where trip_short_name like 'SZ %'
+    and route_id in (select route_id from routes where route_short_name glob '[SZG][0-9]*')
+  """,
 ]
 osm = "hungary"
 # MÁV and GYSEV line numbers on route=railway relations ("1", "30a", "80"; split lines "17 (1)");
