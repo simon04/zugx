@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Alle Experimente und Abbildungen für docs/weisser-fahrplan-ergebnisse.md neu rechnen.
-# Aufruf aus dem Repository: scripts/weisser-fahrplan/run.sh   (≈ 15 min auf 10 Kernen)
+# Aufruf aus dem Repository: scripts/weisser-fahrplan/run.sh   (≈ 40 min auf 10 Kernen)
 # Die Annealing-Läufe sind mit festen Seeds reproduzierbar; parallele Läufe (rayon) können bei
 # Gleichstand in anderer Reihenfolge enden, die Zahlen weichen dann in der letzten Stelle ab.
 set -euo pipefail
@@ -22,13 +22,18 @@ $W travel "$NETZ" --sym --iter 3000000 --restarts 16 --rounds 12 --random 6 --ou
   > "$OUT/at/travel.md" 2> "$OUT/at/travel.log"
 $W knots "$NETZ" --sym --out "$OUT/at" > /dev/null 2> "$OUT/at/knots.log"
 
-for rn in at-1:Burgenland at-2:Kärnten at-3:Niederösterreich at-4:Oberösterreich at-5:Salzburg \
-  at-6:Steiermark at-7:Tirol at-8:Vorarlberg at-9:Wien; do
-  r=${rn%%:*}
+# Länder, drei zugleich (jede Suche nutzt selbst mehrere Kerne, aber nicht alle)
+region() {
+  r=${1%%:*}
   mkdir -p "$OUT/$r"
-  $W travel "packages/netz/data/regions/$r/netz.toml" --sym --iter 2000000 --restarts 8 --rounds 6 --random 3 \
-    --name "${rn#*:}" --out "$OUT/$r" > "$OUT/$r/travel.md" 2> "$OUT/$r/travel.log"
-done
+  $W travel "packages/netz/data/regions/$r/netz.toml" --sym --iter 2000000 --restarts 8 --rounds 4 --random 2 \
+    --name "${1#*:}" --out "$OUT/$r" > "$OUT/$r/travel.md" 2> "$OUT/$r/travel.log"
+}
+export -f region
+export W OUT
+printf '%s\n' at-1:Burgenland at-2:Kärnten at-3:Niederösterreich at-4:Oberösterreich at-5:Salzburg \
+  at-6:Steiermark at-7:Tirol at-8:Vorarlberg at-9:Wien | xargs -P 3 -I{} bash -c 'region "$@"' _ {}
+python3 -I scripts/weisser-fahrplan/regionen.py "$OUT" > "$OUT/regionen.md"
 
 # Netzgrafik-Editor-Links (die Modelle selbst sind zu groß zum Einchecken)
 node scripts/weisser-fahrplan/nge.ts "$OUT"/at/model-*.json "$OUT"/at-7/model-*.json > /dev/null
