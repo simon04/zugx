@@ -456,10 +456,12 @@ Kitzbühel, Gailtal mit Hermagor, Donauuferbahn); Verlierer gibt es fast
 keine. Alle Tabellen: [voll/travel.md](weisser-fahrplan/voll/travel.md),
 [voll/reisezeit.md](weisser-fahrplan/voll/reisezeit.md).
 
-**Knotenpreise im ganzen Netz** (erste drei Knoten, die Rechnung war bei Redaktionsschluss nicht
-fertig): Wien Hbf 31 % → 46 % für +0,06′, Linz 30 % → 58 % für +0,05′, Salzburg 35 % → 84 % für
-+0,24′. Mit Regionalverkehr ist ein Vollknoten in Linz also fast gratis – national kostete er
-+1,03′ (§ 7). Das stützt die Vermutung, dass das nationale Modell Knoten unterschätzt.
+**Knotenpreise im ganzen Netz** ([voll/knoten.md](weisser-fahrplan/voll/knoten.md)): Wien Hbf
+31 % → 46 % für +0,06′, Linz 30 % → 58 % für +0,05′, Salzburg 35 % → 84 % für +0,24′, Graz 48 % →
+74 % für +0,50′, Innsbruck 14 % → 43 % für +1,02′, Klagenfurt 64 % → 75 % für +0,16′. Mit
+Regionalverkehr ist ein Vollknoten in Linz also fast gratis – national kostete er +1,03′ (§ 7); auch
+Innsbruck wird billiger (national +1,77′), bleibt aber der teuerste Knoten. Das stützt die
+Vermutung, dass das nationale Modell Knoten unterschätzt.
 
 ## 12. Mindestangebot
 
@@ -494,7 +496,7 @@ Reisezeitsuche mit 4 Runden und 2 Zufallsstarts:
 | ---------------- | -----------------------: | ---------------: | -------------: | ------------------------: | ---------------------------: |
 | Burgenland       |                    86.2′ |            80.1′ | -6.1′ (-7.1 %) |                   29 → 27 |                  65 % → 66 % |
 | Kärnten          |                    90.7′ |            84.4′ | -6.3′ (-6.9 %) |                   37 → 36 |                  61 % → 63 % |
-| Niederösterreich |                        – |                – |              – |                         – |                            – |
+| Niederösterreich |                    98.7′ |            95.7′ | -3.0′ (-3.0 %) |                 255 → 248 |                  51 % → 52 % |
 | Oberösterreich   |                   115.9′ |           111.2′ | -4.7′ (-4.1 %) |                   99 → 95 |                  54 % → 55 % |
 | Salzburg         |                    80.5′ |            76.7′ | -3.8′ (-4.7 %) |                   46 → 46 |                  54 % → 56 % |
 | Steiermark       |                   115.3′ |           111.5′ | -3.8′ (-3.3 %) |                   96 → 91 |                  60 % → 56 % |
@@ -504,7 +506,7 @@ Reisezeitsuche mit 4 Runden und 2 Zufallsstarts:
 
 Am meisten gewinnen Wien (−7,9 %), Burgenland (−7,1 %) und Kärnten (−6,9 %); in Tirol und Vorarlberg
 ist der heutige Fahrplan schon nahe am Modelloptimum (−1,4 % bzw. −1,5 %). Niederösterreich (98
-Knoten) war bei Redaktionsschluss noch nicht fertig. Fahrzeuge sinken überall leicht (Wien −4,
+Knoten) liegt mit −3,0 % in der Mitte. Fahrzeuge sinken überall leicht (Niederösterreich −7, Wien −4,
 Steiermark −5, Oberösterreich −4). Knoten entstehen auch hier nicht von selbst.
 
 ## 14. Grenzen des Modells und Datenlücken
