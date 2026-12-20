@@ -30,7 +30,8 @@ vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
 12. [Mindestangebot](#12-mindestangebot)
 13. [Regionen](#13-regionen)
 14. [Grenzen des Modells und Datengrundlage](#14-grenzen-des-modells-und-datengrundlage)
-15. [Wie weiter](#15-wie-weiter)
+15. [Zwischenfazit](#15-zwischenfazit)
+16. [Wie weiter](#16-wie-weiter)
 
 ## 1. Auf einen Blick
 
@@ -60,7 +61,7 @@ für ein echtes weißes Blatt?
    Zug-km**; teuer sind die zweistündlichen Fernzüge und der Halbstundentakt auf allen S-Bahnen
    (§ 12).
 
-Die nächsten Schritte stehen in § 15: echte Nachfrage, exakter Solver als Gegenprobe, dann
+Die nächsten Schritte stehen in § 16: echte Nachfrage, exakter Solver als Gegenprobe, dann
 Linienplanung.
 
 ## 2. Modell und Werkzeug
@@ -440,7 +441,7 @@ Durchbindung. Zugfolgen gelten wie vorher; eine Durchbindung kann also keinen Ko
 liegen im Suchrauschen und wechseln mit dem Umsteigewiderstand das Vorzeichen; die
 Fahrzeugersparnis ist höchstens eins. Durch Wien Hbf verbunden entstehen Zugfolgekonflikte, weil
 die durchgebundene Linie die Lagen beider Teile erben muss. Durchbindung ist in diesem Modell eine
-Umlauf- und Betriebsfrage, keine Reisezeitfrage – die Rechnung im ganzen Netz (dort viele S-Bahn-Paare; 57 Kandidaten schon nach dem einfachen Check in § 3.4) steht noch aus (§ 15).
+Umlauf- und Betriebsfrage, keine Reisezeitfrage – die Rechnung im ganzen Netz (dort viele S-Bahn-Paare; 57 Kandidaten schon nach dem einfachen Check in § 3.4) steht noch aus (§ 16).
 
 ## 10. Umsteigewiderstand
 
@@ -596,7 +597,56 @@ Was die Zahlen **nicht** sind:
 - **Linz Hbf – Urfahr.** Die Mühlkreisbahn hat kein Gleis zum ÖBB-Netz; `weiss` kennt einen
   Übergang mit 15′ (Straßenbahn 3/4, 11′ Fahrt plus Warten, zählt als Umstieg).
 
-## 15. Wie weiter
+## 15. Zwischenfazit
+
+Was nach den ersten Experimenten feststeht – und was nicht. Die Zahlen in §§ 1–13 werden gerade
+auf den 16. November 2027 umgerechnet; die Aussagen hier hängen nicht an einzelnen Minuten.
+
+**Was trägt:**
+
+1. **Das Werkzeug funktioniert.** `weiss` rechnet eine Netzgrafik für Österreich in Millisekunden
+   (national) bis Zehntelsekunden (ganzes Netz) durch und sucht in Minuten bis Stunden nach besseren
+   Minuten. Damit lassen sich Fragen wie „Was kostet ein Vollknoten in Linz?“ in einem Lauf
+   beantworten, statt sie zu schätzen.
+2. **Reisezeit ist das richtige Ziel, nicht die Umsteigewartezeit.** Das Lehrbuchmodell (PESP,
+   § 4) wird deutlich besser, die Fahrgäste merken davon fast nichts. Ein weißer Fahrplan sollte
+   gegen die Reisezeit von Tür zu Tür gerechnet werden.
+3. **Minuten allein bringen wenig.** Mit denselben Linien und Fahrzeiten gewinnt man national einige
+   Minuten, das Gerüst aus Westbahn, Südbahn und CJX bleibt fast, wo es ist. Was sich bewegt, sind
+   zweistündliche Linien und Zubringer. Der große Hebel liegt also nicht in der Netzgrafik bei
+   festem Angebot, sondern bei Linien, Takten und Fahrzeiten.
+4. **Vollknoten sind keine Gratisleistung, aber oft billig.** Einige Knoten kommen fast umsonst,
+   andere kosten spürbar Reisezeit; im ganzen Netz mit Regionalverkehr werden sie billiger als im
+   nationalen Modell. Ob ein Knoten ein Vollknoten sein soll, ist je Knoten zu entscheiden – mit
+   Nachfrage, nicht mit Linienzahlen.
+5. **Fahrzeitgewinne wirken nur mit neuer Netzgrafik.** Schneller fahren ohne neu gelegte Minuten
+   kann Reisezeit kosten, weil Anschlüsse reißen. Ausbau und Fahrplan gehören zusammen gerechnet.
+6. **Fahrzeuge sind ein eigener Hebel.** Die Wende-Luft heute ist groß; ein Fahrplan, der Wenden
+   mitplant, spart Fahrzeuge, ohne dass Fahrgäste es merken.
+
+**Was die Daten gelehrt haben:**
+
+7. **Ein Referenztag muss baustellenfrei sein.** Der Standardtag der Netzgrafik liegt in den Sperren
+   von Korridor, Tauernbahn und Stammstrecke; das verschiebt die mittlere Reisezeit national um
+   rund 50′ und hätte jedes Ergebnis verzerrt. Jeder Tag wird vor dem Rechnen gegen das GTFS
+   geprüft (§ 14).
+8. **Das Netzmodell bildet Linien nach Zugnummern, nicht nach Trassen.** Saubere 2-Stunden-Takte
+   zerfallen, Linien enden an Landesgrenzen. `weiss` gleicht das aus; richtig gehört es in den
+   Netz-Build (§ 14, § 16).
+
+**Was offen ist:**
+
+- **Nachfrage:** Alle Gewichte sind Linienzahlen. Wer gewinnt und wer verliert, ist ohne echte
+  Nachfrage nicht belastbar.
+- **Wie gut die Suche ist:** Ohne exakten Solver ist unbekannt, wie weit die Heuristik vom Optimum
+  liegt; Unterschiede unter ≈ 0,5′ sind Rauschen.
+- **Kapazität:** Zugfolge nur an Knotenkanten; Blockabschnitte, Kreuzungen und Bahnsteige fehlen.
+  Jeder Vollknoten in Wien oder Linz ist bis dahin eine Vermutung.
+
+Der nächste Schritt ist darum nicht mehr Rechenzeit auf dieselbe Frage, sondern ein neuer
+Freiheitsgrad (Linien) und eine neue Zutat (Nachfrage), § 16.
+
+## 16. Wie weiter
 
 Was die Experimente nahelegen, in der Reihenfolge, in der es sich lohnt:
 
@@ -629,7 +679,7 @@ Was die Experimente nahelegen, in der Reihenfolge, in der es sich lohnt:
    Ein Optimum mit lauter 4′-Anschlüssen ist auf dem Papier schnell und im Betrieb fragil; die
    Frage ist, wie viel Reisezeit eine Mindestreserve von 1–2′ kostet.
 
-### 15.1 Sofort rechenbar, ohne neue Daten
+### 16.1 Sofort rechenbar, ohne neue Daten
 
 Mit `weiss` gehen ohne neue Daten noch diese Läufe (jeweils über Nacht auf dem ganzen Netz, Minuten
 national):

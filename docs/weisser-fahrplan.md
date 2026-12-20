@@ -722,7 +722,7 @@ committet. Lizenzen: HiGHS MIT, OR-Tools Apache-2.0 – beide unproblematisch.
 ## 10. Nächste Schritte
 
 Stand der Experimente und daraus abgeleitete nächste Schritte:
-[weisser-fahrplan-ergebnisse.md § 15](weisser-fahrplan-ergebnisse.md#15-wie-weiter).
+[weisser-fahrplan-ergebnisse.md § 16](weisser-fahrplan-ergebnisse.md#16-wie-weiter).
 
 1. Die fünf Abschätzungen aus § 7 rechnen (Wende-Luft, Durchbindungspotenzial, ITF-Kantencheck,
    Doppelbedienung) und hier eintragen.
