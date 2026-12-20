@@ -7,121 +7,105 @@ source = "OpenStreetMap (switzerland-261205.osm.pbf), © OpenStreetMap contribut
 [[tracks]]
 track = "1"
 kmFrom = 0
-kmTo = 13.915
-length = 13.915
-speeds = [[0, 0.501, 60, 60], [0.501, 0.585, 125, 125], [0.585, 1.037, 60, 60], [1.037, 4.584, "", ""], [4.584, 7.312, 60, 60], [7.312, 7.527, 70, 70], [7.527, 7.674, 40, 40], [7.674, 7.768, "", ""], [7.768, 7.82, 40, 40], [7.82, 8.036, 70, 70], [8.036, 13.915, 60, 60]]
-curves = [[0.1, 0.3, 1060], [0.31, 0.39, 420], [0.69, 0.85, 540], [0.9, 1.07, 340], [1.56, 1.7, 1550], [1.71, 2.14, 790], [2.21, 2.43, 410], [2.82, 3.02, 310], [3.11, 3.38, 730], [3.39, 3.53, 1690], [4.09, 4.24, 660], [4.25, 4.71, 1320], [4.72, 4.93, 380], [4.94, 5.31, 1680], [5.68, 6.33, 430], [6.57, 7.23, 960], [8.1, 8.78, 950], [9.02, 9.67, 430], [10.04, 10.19, 1090], [10.2, 10.37, 1010], [10.38, 10.52, 1140], [10.53, 10.77, 1610], [11.16, 11.38, 370], [11.39, 11.7, 790], [11.8, 11.96, 1440], [11.97, 12.25, 360], [12.26, 12.29, 2680], [12.3, 12.39, 1800], [12.4, 12.58, 310], [12.59, 12.92, 1460], [12.93, 13.07, 1360], [13.33, 13.46, 1330], [13.47, 13.72, 580]]
+kmTo = 8.845
+length = 8.845
+speeds = [[0, 0.501, 60, 60], [0.501, 1.275, 125, 125], [1.275, 1.312, "", ""], [1.312, 2.384, 125, 125], [2.384, 2.876, 120, 120], [2.876, 3.807, 125, 125], [3.807, 4.791, 90, 90], [4.791, 8.845, 60, 60]]
+curves = [[0.1, 0.3, 1060], [0.31, 0.39, 420], [0.61, 1.11, 1160], [1.57, 2.05, 1020], [2.06, 2.26, 1030], [4.67, 4.85, 1370], [4.86, 4.97, 1830], [5.6, 5.85, 2030], [6.11, 6.31, 330], [6.32, 6.63, 790], [6.73, 6.89, 1440], [6.9, 7.18, 360], [7.19, 7.22, 2610], [7.23, 7.32, 1820], [7.33, 7.51, 310], [7.52, 7.85, 1460], [7.86, 8, 1350], [8.26, 8.39, 1340], [8.4, 8.65, 580]]
 points = [
-  { km = 5.477, kind = "signal", label = "92S*", signal = "distant", dir = 1 },
-  { km = 5.479, kind = "signal", label = "B6", signal = "distant,main", dir = -1 },
-  { km = 9.871, kind = "signal", label = "B7", signal = "distant,main", dir = 1 },
-  { km = 9.872, kind = "signal", label = "92R*", signal = "distant", dir = -1 },
-  { km = 11.35, kind = "signal", label = "C505", signal = "main", dir = -1 },
-  { km = 11.453, kind = "signal", label = "V505", signal = "distant,main", dir = 1 },
-  { km = 11.795, kind = "signal", label = "U604", signal = "distant,main", dir = 1 },
-  { km = 11.98, kind = "halt", label = "Basel St. Jakob", uic = "8500038", ele = 276, pos = [47.54263, 7.61927] },
+  { km = 2.12, kind = "signal", label = "C375", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 2.642, kind = "signal", signal = "combined", dir = -1 },
+  { km = 3.533, kind = "signal", label = "A302", signal = "combined,speed_limit_distant", dir = -1 },
+  { km = 3.663, kind = "signal", label = "F106", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 4.398, kind = "signal", label = "C**4", signal = "distant,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 4.4, kind = "signal", label = "D4", signal = "combined,speed_limit", dir = -1 },
+  { km = 4.51, kind = "station", label = "Muttenz", uic = "8500020", pos = [47.53356, 7.64785], ele = 281 },
+  { km = 4.645, kind = "signal", label = "C4", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 5.072, kind = "signal", label = "B15", signal = "combined,speed_limit", dir = -1 },
+  { km = 5.523, kind = "signal", label = "B*15", signal = "distant,speed_limit_distant", dir = -1 },
+  { km = 5.529, kind = "signal", label = "H15", signal = "main", dir = 1 },
+  { km = 5.783, kind = "signal", label = "F45", signal = "main", dir = 1 },
+  { km = 6.28, kind = "signal", label = "C505", signal = "main", dir = -1 },
+  { km = 6.383, kind = "signal", label = "V505", signal = "distant,main", dir = 1 },
+  { km = 6.725, kind = "signal", label = "U604", signal = "distant,main", dir = 1 },
+  { km = 6.911, kind = "halt", label = "Basel St. Jakob", uic = "8500038", ele = 276, pos = [47.54263, 7.61927] },
 ]
 structures = [
   { kind = "bridge", kmFrom = 0.42, kmTo = 0.524, length = 104 },
-  { kind = "bridge", kmFrom = 0.646, kmTo = 0.757, length = 112 },
-  { kind = "bridge", kmFrom = 4.931, kmTo = 4.992, length = 61 },
-  { kind = "bridge", kmFrom = 5.26, kmTo = 5.364, length = 105 },
-  { kind = "bridge", kmFrom = 5.602, kmTo = 5.634, length = 31 },
-  { kind = "tunnel", kmFrom = 5.7, kmTo = 6.071, length = 372, name = "Pratteler Tunnel" },
-  { kind = "bridge", kmFrom = 7.08, kmTo = 7.13, length = 50 },
-  { kind = "bridge", kmFrom = 7.312, kmTo = 7.527, length = 216 },
-  { kind = "bridge", kmFrom = 7.633, kmTo = 7.715, length = 83 },
-  { kind = "bridge", kmFrom = 7.82, kmTo = 8.036, length = 216 },
-  { kind = "bridge", kmFrom = 8.213, kmTo = 8.264, length = 51 },
-  { kind = "tunnel", kmFrom = 9.27, kmTo = 9.592, length = 322, name = "Pratteler Tunnel" },
-  { kind = "bridge", kmFrom = 9.717, kmTo = 9.749, length = 31 },
-  { kind = "bridge", kmFrom = 9.987, kmTo = 10.092, length = 104 },
-  { kind = "bridge", kmFrom = 10.363, kmTo = 10.386, length = 22 },
-  { kind = "bridge", kmFrom = 11.359, kmTo = 11.434, length = 74 },
-  { kind = "bridge", kmFrom = 11.672, kmTo = 11.774, length = 102 },
-  { kind = "bridge", kmFrom = 12.018, kmTo = 12.04, length = 22 },
+  { kind = "bridge", kmFrom = 2.083, kmTo = 2.104, length = 21 },
+  { kind = "bridge", kmFrom = 6.29, kmTo = 6.364, length = 74 },
+  { kind = "bridge", kmFrom = 6.602, kmTo = 6.704, length = 102 },
+  { kind = "bridge", kmFrom = 6.949, kmTo = 6.971, length = 22 },
 ]
 
 [tracks.geo]
 segments = [
   { line = "iy`aHsq{m@eBbXeAbFoBhE", v = 60 },
-  { line = "ebaaHakzm@bAgE", v = 125 },
-  { line = "a`aaHiqzm@qDtJsGdJqA~C", v = 60 },
-  { line = "ypaaHmuym@}Uhy@{DfIsMdQyMfe@i@fEo@lUsCdRsIpt@iAfPcCvP" },
-  { line = "qcdaH_pqm@aEvPoAdPuBfO_Kz`@", v = 60 },
-  { line = "y{daH}znm@kEzJ{B`CmDhB", tunnel = true, v = 60 },
-  { line = "okeaHugnm@wHTuTqGgKcA}J|@gKjE", v = 60 },
-  { line = "kogaHkinm@aJfF", v = 70 },
-  { line = "mzgaHcbnm@iFtD", v = 40 },
-  { line = "wahaHm|mm@vCmB" },
-  { line = "_}gaH{_nm@rA}@", v = 40 },
-  { line = "kzgaHyanm@bJiF", v = 70 },
-  { line = "gogaHcinm@`KeE|JaAfKbAtTnGrHQ", v = 60 },
-  { line = "ukeaHignm@hG_E~DkH", tunnel = true, v = 60 },
-  { line = "k}daHuvnm@hLsc@rIee@jF_UiI|YmBbZmHj_@EvLfD|VQ|KsAtOiBxLaFro@yEpU", v = 60 },
+  { line = "ebaaHakzm@nCgMnA{Kj@qMHoS", v = 125 },
+  { line = "oy`aHgi|m@CcB" },
+  { line = "sy`aHkl|m@WrXo@xLmK|l@", v = 125 },
+  { line = "ihaaH_wym@gJld@", v = 120 },
+  { line = "qsaaHqqxm@yV~cA", v = 125 },
+  { line = "kkbaHqlvm@oWhhA", v = 90 },
+  { line = "{ccaHgctm@iUr`AwLrb@{Bp[cHx]Y`KjDxXKhMsAtOiBxLaFro@yEpU", v = 60 },
 ]
-posts = [[0, 47.52293, 7.68298], [1, 47.5265, 7.67376], [2, 47.53123, 7.66247], [3, 47.53625, 7.65182], [4, 47.53853, 7.63899], [5, 47.54123, 7.62637], [6, 47.54571, 7.61516], [7, 47.55451, 7.61632], [8, 47.55746, 7.61486], [9, 47.54874, 7.61498], [10, 47.54231, 7.62201], [11, 47.53961, 7.6314], [12, 47.54273, 7.61904], [13, 47.54294, 7.60616]]
+posts = [[0, 47.52293, 7.68298], [1, 47.52303, 7.68311], [2, 47.52399, 7.67831], [3, 47.52763, 7.66614], [4, 47.53171, 7.65427], [5, 47.53576, 7.64239], [6, 47.53992, 7.63059], [7, 47.54285, 7.61814], [8, 47.5431, 7.60526]]
 
 [[tracks]]
 track = "2"
 kmFrom = 0
-kmTo = 13.915
-length = 13.915
-speeds = [[0, 0.501, 60, 60], [0.501, 0.585, 125, 125], [0.585, 1.037, 60, 60], [1.037, 4.584, "", ""], [4.584, 7.312, 60, 60], [7.312, 7.527, 70, 70], [7.527, 7.674, 40, 40], [7.674, 7.768, "", ""], [7.768, 7.82, 40, 40], [7.82, 8.036, 70, 70], [8.036, 13.915, 60, 60]]
-curves = [[0.1, 0.3, 1060], [0.31, 0.39, 420], [0.69, 0.85, 540], [0.9, 1.07, 340], [1.56, 1.7, 1550], [1.71, 2.14, 790], [2.21, 2.43, 410], [2.82, 3.02, 310], [3.11, 3.38, 730], [3.39, 3.53, 1690], [4.09, 4.24, 660], [4.25, 4.71, 1320], [4.72, 4.93, 380], [4.94, 5.31, 1680], [5.68, 6.33, 430], [6.57, 7.23, 960], [8.1, 8.78, 950], [9.02, 9.67, 430], [10.04, 10.19, 1090], [10.2, 10.37, 1010], [10.38, 10.52, 1140], [10.53, 10.77, 1610], [11.16, 11.38, 370], [11.39, 11.7, 790], [11.8, 11.96, 1440], [11.97, 12.25, 360], [12.26, 12.29, 2680], [12.3, 12.39, 1800], [12.4, 12.58, 310], [12.59, 12.92, 1460], [12.93, 13.07, 1360], [13.33, 13.46, 1330], [13.47, 13.72, 580]]
+kmTo = 8.845
+length = 8.845
+speeds = [[0, 0.501, 60, 60], [0.501, 1.275, 125, 125], [1.275, 1.312, "", ""], [1.312, 2.384, 125, 125], [2.384, 2.876, 120, 120], [2.876, 3.807, 125, 125], [3.807, 4.791, 90, 90], [4.791, 8.845, 60, 60]]
+curves = [[0.1, 0.3, 1060], [0.31, 0.39, 420], [0.61, 1.11, 1160], [1.57, 2.05, 1020], [2.06, 2.26, 1030], [4.67, 4.85, 1370], [4.86, 4.97, 1830], [5.6, 5.85, 2030], [6.11, 6.31, 330], [6.32, 6.63, 790], [6.73, 6.89, 1440], [6.9, 7.18, 360], [7.19, 7.22, 2610], [7.23, 7.32, 1820], [7.33, 7.51, 310], [7.52, 7.85, 1460], [7.86, 8, 1350], [8.26, 8.39, 1340], [8.4, 8.65, 580]]
 points = [
-  { km = 5.477, kind = "signal", label = "92S*", signal = "distant", dir = 1 },
-  { km = 5.479, kind = "signal", label = "B6", signal = "distant,main", dir = -1 },
-  { km = 9.871, kind = "signal", label = "B7", signal = "distant,main", dir = 1 },
-  { km = 9.872, kind = "signal", label = "92R*", signal = "distant", dir = -1 },
-  { km = 11.35, kind = "signal", label = "C505", signal = "main", dir = -1 },
-  { km = 11.453, kind = "signal", label = "V505", signal = "distant,main", dir = 1 },
-  { km = 11.795, kind = "signal", label = "U604", signal = "distant,main", dir = 1 },
-  { km = 11.98, kind = "halt", label = "Basel St. Jakob", uic = "8500038", ele = 276, pos = [47.54263, 7.61927] },
+  { km = 2.12, kind = "signal", label = "C375", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 2.642, kind = "signal", signal = "combined", dir = -1 },
+  { km = 3.533, kind = "signal", label = "A302", signal = "combined,speed_limit_distant", dir = -1 },
+  { km = 3.663, kind = "signal", label = "F106", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 4.398, kind = "signal", label = "C**4", signal = "distant,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 4.4, kind = "signal", label = "D4", signal = "combined,speed_limit", dir = -1 },
+  { km = 4.51, kind = "station", label = "Muttenz", uic = "8500020", pos = [47.53356, 7.64785], ele = 281 },
+  { km = 4.645, kind = "signal", label = "C4", signal = "combined,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 5.072, kind = "signal", label = "B15", signal = "combined,speed_limit", dir = -1 },
+  { km = 5.523, kind = "signal", label = "B*15", signal = "distant,speed_limit_distant", dir = -1 },
+  { km = 5.529, kind = "signal", label = "H15", signal = "main", dir = 1 },
+  { km = 5.783, kind = "signal", label = "F45", signal = "main", dir = 1 },
+  { km = 6.28, kind = "signal", label = "C505", signal = "main", dir = -1 },
+  { km = 6.383, kind = "signal", label = "V505", signal = "distant,main", dir = 1 },
+  { km = 6.725, kind = "signal", label = "U604", signal = "distant,main", dir = 1 },
+  { km = 6.911, kind = "halt", label = "Basel St. Jakob", uic = "8500038", ele = 276, pos = [47.54263, 7.61927] },
 ]
 structures = [
   { kind = "bridge", kmFrom = 0.42, kmTo = 0.524, length = 104 },
-  { kind = "bridge", kmFrom = 0.646, kmTo = 0.757, length = 112 },
-  { kind = "bridge", kmFrom = 4.931, kmTo = 4.992, length = 61 },
-  { kind = "bridge", kmFrom = 5.26, kmTo = 5.364, length = 105 },
-  { kind = "bridge", kmFrom = 5.602, kmTo = 5.634, length = 31 },
-  { kind = "tunnel", kmFrom = 5.7, kmTo = 6.071, length = 372, name = "Pratteler Tunnel" },
-  { kind = "bridge", kmFrom = 7.08, kmTo = 7.13, length = 50 },
-  { kind = "bridge", kmFrom = 7.312, kmTo = 7.527, length = 216 },
-  { kind = "bridge", kmFrom = 7.633, kmTo = 7.715, length = 83 },
-  { kind = "bridge", kmFrom = 7.82, kmTo = 8.036, length = 216 },
-  { kind = "bridge", kmFrom = 8.213, kmTo = 8.264, length = 51 },
-  { kind = "tunnel", kmFrom = 9.27, kmTo = 9.592, length = 322, name = "Pratteler Tunnel" },
-  { kind = "bridge", kmFrom = 9.717, kmTo = 9.749, length = 31 },
-  { kind = "bridge", kmFrom = 9.987, kmTo = 10.092, length = 104 },
-  { kind = "bridge", kmFrom = 10.363, kmTo = 10.386, length = 22 },
-  { kind = "bridge", kmFrom = 11.359, kmTo = 11.434, length = 74 },
-  { kind = "bridge", kmFrom = 11.672, kmTo = 11.774, length = 102 },
-  { kind = "bridge", kmFrom = 12.018, kmTo = 12.04, length = 22 },
+  { kind = "bridge", kmFrom = 2.083, kmTo = 2.104, length = 21 },
+  { kind = "bridge", kmFrom = 6.29, kmTo = 6.364, length = 74 },
+  { kind = "bridge", kmFrom = 6.602, kmTo = 6.704, length = 102 },
+  { kind = "bridge", kmFrom = 6.949, kmTo = 6.971, length = 22 },
 ]
 
 [tracks.geo]
 segments = [
   { line = "iy`aHsq{m@eBbXeAbFoBhE", v = 60 },
-  { line = "ebaaHakzm@bAgE", v = 125 },
-  { line = "a`aaHiqzm@qDtJsGdJqA~C", v = 60 },
-  { line = "ypaaHmuym@}Uhy@{DfIsMdQyMfe@i@fEo@lUsCdRsIpt@iAfPcCvP" },
-  { line = "qcdaH_pqm@aEvPoAdPuBfO_Kz`@", v = 60 },
-  { line = "y{daH}znm@kEzJ{B`CmDhB", tunnel = true, v = 60 },
-  { line = "okeaHugnm@wHTuTqGgKcA}J|@gKjE", v = 60 },
-  { line = "kogaHkinm@aJfF", v = 70 },
-  { line = "mzgaHcbnm@iFtD", v = 40 },
-  { line = "wahaHm|mm@vCmB" },
-  { line = "_}gaH{_nm@rA}@", v = 40 },
-  { line = "kzgaHyanm@bJiF", v = 70 },
-  { line = "gogaHcinm@`KeE|JaAfKbAtTnGrHQ", v = 60 },
-  { line = "ukeaHignm@hG_E~DkH", tunnel = true, v = 60 },
-  { line = "k}daHuvnm@hLsc@rIee@jF_UiI|YmBbZmHj_@EvLfD|VQ|KsAtOiBxLaFro@yEpU", v = 60 },
+  { line = "ebaaHakzm@nCgMnA{Kj@qMHoS", v = 125 },
+  { line = "oy`aHgi|m@CcB" },
+  { line = "sy`aHkl|m@WrXo@xLmK|l@", v = 125 },
+  { line = "ihaaH_wym@gJld@", v = 120 },
+  { line = "qsaaHqqxm@yV~cA", v = 125 },
+  { line = "kkbaHqlvm@oWhhA", v = 90 },
+  { line = "{ccaHgctm@iUr`AwLrb@{Bp[cHx]Y`KjDxXKhMsAtOiBxLaFro@yEpU", v = 60 },
 ]
-posts = [[0, 47.52293, 7.68298], [1, 47.5265, 7.67376], [2, 47.53123, 7.66247], [3, 47.53625, 7.65182], [4, 47.53853, 7.63899], [5, 47.54123, 7.62637], [6, 47.54571, 7.61516], [7, 47.55451, 7.61632], [8, 47.55746, 7.61486], [9, 47.54874, 7.61498], [10, 47.54231, 7.62201], [11, 47.53961, 7.6314], [12, 47.54273, 7.61904], [13, 47.54294, 7.60616]]
+posts = [[0, 47.52293, 7.68298], [1, 47.52303, 7.68311], [2, 47.52399, 7.67831], [3, 47.52763, 7.66614], [4, 47.53171, 7.65427], [5, 47.53576, 7.64239], [6, 47.53992, 7.63059], [7, 47.54285, 7.61814], [8, 47.5431, 7.60526]]
 
 [[connections]]
-km = 11.98
+km = 4.51
+station = "Muttenz"
+lines = [
+  { id = "500", ref = "500", km = 89.305 },
+  { id = "520", ref = "520", name = "Donnerbaum", km = 7.406 },
+]
+
+[[connections]]
+km = 6.911
 station = "Basel St. Jakob"
 lines = [
   { id = "500", ref = "500", km = 91.691 },

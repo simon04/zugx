@@ -82,7 +82,6 @@ lines = [
   { id = "5320", ref = "5320", name = "5320 Treuchtlingen - Nürnberg Hbf, W 44", km = 60.711 },
   { id = "5900", ref = "5900", name = "5900 Nürnberg - Bamberg", km = 1.089 },
   { id = "5902", ref = "5902", name = "5902 Nürnberg Hbf - Schnelldorf Streckenwechsel 4951/5902", km = 1.099 },
-  { id = "5950", ref = "5950", name = "5950 Nürnberg Rbf - Fürth (Bay) Hbf", km = 17.114 },
   { id = "5971", ref = "5971", name = "5971 Nürnberg Hbf - Roth", km = 1.1 },
   { id = "5972", ref = "5972", name = "S-Bahn-Verschwenk Steinach (geplant& beklagt)", km = 1.083 },
 ]
@@ -102,10 +101,17 @@ lines = [
 ]
 
 [[connections]]
+km = 6.033
+station = "Stadtgrenze"
+lines = [
+  { id = "5950", ref = "5950", name = "5950 Nürnberg Rbf - Fürth (Bay) Hbf", km = 8.837 },
+]
+
+[[connections]]
 km = 6.855
 station = "Fürth Jakobinenstraße"
 lines = [
   { id = "5900", ref = "5900", name = "5900 Nürnberg - Bamberg", km = 6.857 },
-  { id = "5950", ref = "5950", name = "5950 Nürnberg Rbf - Fürth (Bay) Hbf", km = 22.902 },
+  { id = "5950", ref = "5950", name = "5950 Nürnberg Rbf - Fürth (Bay) Hbf", km = 9.662 },
   { id = "5972", ref = "5972", name = "S-Bahn-Verschwenk Steinach (geplant& beklagt)", km = 6.869 },
 ]
