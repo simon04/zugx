@@ -503,6 +503,62 @@ struct Ctx<'a> {
     node_tags: FxHashMap<i64, &'a Tags>,
     re_structure: Re,
     re_signal: Re,
+    /// gauge of the track nearest to each station of the extract
+    station_gauge: Vec<Option<&'a str>>,
+}
+
+/// distance (km) of `p` from the segment a-b
+fn seg_dist(p: Coord, a: Coord, b: Coord) -> f64 {
+    let kx = 111.32 * libm::cos((p[0] * std::f64::consts::PI) / 180.0);
+    let ax = (a[1] - p[1]) * kx;
+    let ay = (a[0] - p[0]) * 111.32;
+    let dx = (b[1] - a[1]) * kx;
+    let dy = (b[0] - a[0]) * 111.32;
+    let den = dx * dx + dy * dy;
+    let den = if den == 0.0 || den.is_nan() { 1e-12 } else { den };
+    let f = jmax(0.0, jmin(1.0, -(ax * dx + ay * dy) / den));
+    js::hypot(&[ax + f * dx, ay + f * dy])
+}
+
+/// the gauge of the track nearest to each station (within 250 m): tells another railway's
+/// stations beside a line, e.g. a narrow-gauge terminus next to a main line
+fn station_gauges(ex: &Extract) -> Vec<Option<&str>> {
+    const CELL: f64 = 0.005;
+    let cell = |c: f64| (c / CELL).floor() as i64;
+    // segments (ends, way) per grid cell
+    type Seg = (Coord, Coord, usize);
+    let mut grid: FxHashMap<(i64, i64), Vec<Seg>> = FxHashMap::default();
+    for (wi, w) in ex.ways.iter().enumerate() {
+        for i in 1..w.nodes.len() {
+            let (Some(&a), Some(&b)) = (ex.coords.get(&w.nodes[i - 1]), ex.coords.get(&w.nodes[i])) else {
+                continue;
+            };
+            for y in cell(jmin(a[0], b[0]))..=cell(jmax(a[0], b[0])) {
+                for x in cell(jmin(a[1], b[1]))..=cell(jmax(a[1], b[1])) {
+                    grid.entry((y, x)).or_default().push((a, b, wi));
+                }
+            }
+        }
+    }
+    ex.stations
+        .iter()
+        .map(|st| {
+            let p = [st.lat, st.lon];
+            let (cy, cx) = (cell(st.lat), cell(st.lon));
+            let mut best = (0.25, None);
+            for y in cy - 1..=cy + 1 {
+                for x in cx - 1..=cx + 1 {
+                    for &(a, b, wi) in grid.get(&(y, x)).map_or(&[][..], Vec::as_slice) {
+                        let d = seg_dist(p, a, b);
+                        if d < best.0 {
+                            best = (d, Some(wi));
+                        }
+                    }
+                }
+            }
+            best.1.and_then(|wi| truthy(&ex.ways[wi].tags, "gauge"))
+        })
+        .collect()
 }
 
 fn edge_v(w: &Way) -> Option<f64> {
@@ -684,7 +740,10 @@ fn build_track(cx: &Ctx, track: &str, path: &[Edge]) -> Option<Track> {
             points.push(p);
         }
     }
-    // stations and halts beside the track: nearest point of the path within 250 m
+    // stations and halts beside the track: nearest point of the path within 250 m; those of a
+    // narrow-gauge railway (by the gauge of their nearest track, without an operating point code)
+    // within 50 m, so a main line does not pick up a narrow-gauge terminus next to it
+    let gauge = common(ex, &path.iter().map(|e| e.way).collect::<Vec<_>>(), "gauge");
     let bx = pts.iter().fold([90.0, -90.0, 180.0, -180.0], |b, p| {
         [
             jmin(b[0], p[0]),
@@ -698,7 +757,7 @@ fn build_track(cx: &Ctx, track: &str, path: &[Edge]) -> Option<Track> {
         .filter(|p| p.kind != "signal")
         .filter_map(|p| p.label.clone())
         .collect();
-    for st in &ex.stations {
+    for (si, st) in ex.stations.iter().enumerate() {
         if st.lat < bx[0] - 0.003
             || st.lat > bx[1] + 0.003
             || st.lon < bx[2] - 0.004
@@ -749,7 +808,13 @@ fn build_track(cx: &Ctx, track: &str, path: &[Edge]) -> Option<Track> {
                 km_foot = km_at[i] + f * (km_at[i + 1] - km_at[i]);
             }
         }
-        if best > 0.25 {
+        let mm = |g: &str| g.split(';').next().and_then(|g| g.trim().parse::<f64>().ok());
+        let other = truthy(&st.tags, "railway:ref").is_none()
+            && matches!(
+                (cx.station_gauge[si].and_then(mm), gauge.as_deref().and_then(mm)),
+                (Some(a), Some(b)) if a < b && a < 1435.0
+            );
+        if best > if other { 0.05 } else { 0.25 } {
             continue;
         }
         let pos = position(&st.tags);
@@ -1328,6 +1393,7 @@ pub fn build_lines(ex: &Extract, line_ref: &Re, opts: &Options) -> Vec<Line> {
         node_tags,
         re_structure: Re::new("brücke|viadukt|tunnel|galerie|bridge", "i"),
         re_signal: Re::new("^railway:signal:[a-z_]+$", ""),
+        station_gauge: station_gauges(ex),
     };
     let mut by_id: FxHashMap<i64, usize> = FxHashMap::default();
     for (i, w) in ex.ways.iter().enumerate() {
