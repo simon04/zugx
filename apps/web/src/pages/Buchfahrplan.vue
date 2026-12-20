@@ -103,6 +103,8 @@ watch(stopKey, async () => {
     cs.map(({ s }) => ({
       id: s.stop.id,
       ...(s.stop.lat !== undefined ? { lat: s.stop.lat, lon: s.stop.lon! } : {}),
+      ...(s.arr ? { arr: Date.parse(s.arr.planned) } : {}),
+      ...(s.dep ? { dep: Date.parse(s.dep.planned) } : {}),
     })),
   );
   // chain stop indices → the train's stop list

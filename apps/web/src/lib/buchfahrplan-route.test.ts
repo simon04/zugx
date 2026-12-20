@@ -23,6 +23,34 @@ describe("routing a train over the VzG lines", () => {
     expect(chains[0]!.stops.map((s) => s.i)).toEqual([0, 1, 2, 3, 4]);
   });
 
+  test("Hütteldorf – St. Pölten: the Neue Westbahn, not the old one", () => {
+    const chains = routeStops(routing.lines, [
+      { id: "8100447", lat: 48.19736, lon: 16.26112 }, // Wien Hütteldorf
+      { id: "8100008", lat: 48.20828, lon: 15.62468 }, // St. Pölten Hbf
+    ]);
+    expect(chains[0]!.legs.map((l) => l.line)).toContain("130-01");
+    expect(chains[0]!.legs.map((l) => l.line)).not.toContain("103-01");
+  });
+
+  test("Salzburg – Kufstein in 71 minutes: through Germany, not the Giselabahn", () => {
+    const at = (h: number, m: number) => Date.UTC(2026, 11, 20, h, m);
+    const stops = [
+      { id: "8100002", lat: 47.81306, lon: 13.04586, dep: at(9, 39) }, // Salzburg Hbf
+      { id: "8100001", lat: 47.58297, lon: 12.16573, arr: at(10, 50), dep: at(10, 51) }, // Kufstein
+      { id: "8100099", lat: 47.49151, lon: 12.06062, arr: at(10, 59) }, // Wörgl Hbf
+    ];
+    const chains = routeStops(routing.lines, stops);
+    expect(chains).toHaveLength(1);
+    expect(chains[0]!.stops.map((s) => s.i)).toEqual([1, 2]);
+    // without times: the only way in the data
+    expect(
+      routeStops(
+        routing.lines,
+        stops.map(({ id, lat, lon }) => ({ id, lat, lon })),
+      )[0]!.legs[0]!.line,
+    ).toBe("101-03");
+  });
+
   test("a stop abroad breaks the route", () => {
     const chains = routeStops(routing.lines, [
       { id: "8000261", lat: 48.14, lon: 11.56 }, // München Hbf
