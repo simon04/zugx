@@ -11,6 +11,7 @@ import VzgAbbr from "../components/VzgAbbr.vue";
 import VzgBand from "../components/VzgBand.vue";
 import VzgElevationView from "../components/VzgElevation.vue";
 import VzgProfile from "../components/VzgProfile.vue";
+import SectionPicker from "../components/SectionPicker.vue";
 import { useI18n } from "../i18n/index.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { country } from "../lib/country.ts";
@@ -83,6 +84,62 @@ const trackElevation = computed(() =>
 );
 /** km increase in the direction of travel: Regelgleis 1 → increasing, 2 → decreasing */
 const increasing = computed(() => (track.value?.track === "2") === (route.query.rev === "1"));
+
+// ---- section (?a=, ?b=: names of the stations at its lower and higher km), as in the Bildfahrplan
+/** stations and halts of the track, one per name, in km order */
+const trackStations = computed(() => {
+  const seen = new Set<string>();
+  const tr = track.value;
+  if (!tr) return [];
+  // within the track's km range (as the chart): stray points with a wrong km stay out
+  const [lo, hi] = [Math.min(tr.kmFrom, tr.kmTo) - 1, Math.max(tr.kmFrom, tr.kmTo) + 1];
+  return tr.points
+    .filter(
+      (p): p is VzgPoint & { label: string } =>
+        !!p.label && (p.kind === "station" || p.kind === "halt") && p.km > lo && p.km < hi,
+    )
+    .sort((a, b) => a.km - b.km)
+    .filter((p) => !seen.has(p.label) && !!seen.add(p.label));
+});
+const stationKm = (name: unknown) =>
+  typeof name === "string" ? trackStations.value.find((p) => p.label === name)?.km : undefined;
+/** km range of the chosen section; undefined: the whole track */
+const section = computed(() => {
+  const a = stationKm(route.query.a);
+  const b = stationKm(route.query.b);
+  if (a === undefined && b === undefined) return undefined;
+  const lo = a ?? trackStations.value[0]?.km ?? 0;
+  const hi = b ?? trackStations.value.at(-1)?.km ?? 0;
+  return lo === hi ? undefined : { lo: Math.min(lo, hi), hi: Math.max(lo, hi) };
+});
+/** the pickers' stations in the direction of travel, and the first and last one shown */
+const pickerStations = computed(() => {
+  const st = trackStations.value.map((p) => ({ id: p.label, name: p.label, km: p.km }));
+  return increasing.value ? st : st.reverse();
+});
+const shownStations = computed(() => {
+  const r = section.value;
+  return r
+    ? pickerStations.value.filter((p) => p.km >= r.lo - 1e-6 && p.km <= r.hi + 1e-6)
+    : pickerStations.value;
+});
+/** first/last station as shown: the direction of travel follows from their order */
+function setSection(first: string, last: string) {
+  const a = stationKm(first);
+  const b = stationKm(last);
+  if (a === undefined || b === undefined || first === last) return;
+  const inc = a < b;
+  const [lo, hi] = inc ? [first, last] : [last, first];
+  const st = trackStations.value;
+  const t2 = track.value?.track === "2";
+  setQuery({
+    a: lo === st[0]?.label ? undefined : lo,
+    b: hi === st.at(-1)?.label ? undefined : hi,
+    rev: (inc ? t2 : !t2) ? "1" : undefined,
+  });
+}
+const swapDirection = () => setQuery({ rev: route.query.rev === "1" ? undefined : "1" });
+const resetSection = () => setQuery({ a: undefined, b: undefined, rev: undefined });
 const ZOOMS = [15, 40, 100, 250];
 const z = computed(() => {
   const v = Number(route.query.z);
@@ -99,6 +156,7 @@ const COL = { km: 44, sym: 62, label: 72, change: 366, d0: 384, d1: 770, curve: 
 const domain = computed(() => {
   const t = track.value;
   if (!t) return { lo: 0, hi: 1 };
+  if (section.value) return section.value;
   // points just outside the path's km range (e.g. the first station) still belong on the sheet
   const near = t.points.filter((p) => p.km > t.kmFrom - 1 && p.km < t.kmTo + 1).map((p) => p.km);
   return { lo: Math.min(t.kmFrom, ...near), hi: Math.max(t.kmTo, ...near) };
@@ -141,7 +199,8 @@ function setCurve(k: "top" | "cant" | "deficiency" | "smooth" | "acc", v: string
 const curveLimitPath = computed(() => {
   const tr = track.value;
   if (!curveOn.value || !tr) return "";
-  const secs = curveProfile(tr.curves ?? [], tr.kmFrom, tr.kmTo, curveTop.value, curveParams.value);
+  const { lo, hi } = section.value ?? { lo: tr.kmFrom, hi: tr.kmTo };
+  const secs = curveProfile(tr.curves ?? [], lo, hi, curveTop.value, curveParams.value);
   const pts = secs.flatMap(([a, b, v]) => [
     [vx(v), y(a)],
     [vx(v), y(b)],
@@ -165,14 +224,17 @@ const kmTicks = computed(() => {
 
 // ---- speeds in the direction of travel (solid) and the opposite direction (dash-dot)
 type Sec = { a: number; b: number; v: number | null; o: number | null };
-const sections = computed<Sec[]>(() =>
-  (track.value?.speeds ?? []).map(([a, b, up, down]) => ({
-    a,
-    b,
-    v: increasing.value ? up : down,
-    o: increasing.value ? down : up,
-  })),
-);
+const sections = computed<Sec[]>(() => {
+  const { lo, hi } = section.value ?? { lo: -Infinity, hi: Infinity };
+  return (track.value?.speeds ?? [])
+    .filter(([a, b]) => b > lo && a < hi)
+    .map(([a, b, up, down]) => ({
+      a: Math.max(a, lo),
+      b: Math.min(b, hi),
+      v: increasing.value ? up : down,
+      o: increasing.value ? down : up,
+    }));
+});
 /** step line through the sections: runs of [x, y] points (gaps where the speed is unknown) */
 function stepRuns(pick: (s: Sec) => number | null): [number, number][][] {
   const runs: [number, number][][] = [];
@@ -356,7 +418,16 @@ function curveTip(c: [number, number, number]): TipContent {
 }
 
 const curves = computed(() =>
-  (track.value?.curves ?? []).filter((c) => c[1] >= domain.value.lo && c[0] <= domain.value.hi),
+  (track.value?.curves ?? [])
+    .filter((c) => c[1] >= domain.value.lo && c[0] <= domain.value.hi)
+    .map(
+      (c) =>
+        [Math.max(c[0], domain.value.lo), Math.min(c[1], domain.value.hi), c[2]] as [
+          number,
+          number,
+          number,
+        ],
+    ),
 );
 const curveLabels = computed(() => new Set(place(curves.value, (c) => y((c[0] + c[1]) / 2), 11)));
 const curveOpacity = (r: number) => Math.max(0.15, Math.min(0.9, 300 / r));
@@ -367,8 +438,10 @@ const structures = computed(() =>
     (s) => s.kmTo >= domain.value.lo && s.kmFrom <= domain.value.hi,
   ),
 );
-const structY = (s: VzgStructure) => Math.min(y(s.kmFrom), y(s.kmTo));
-const structH = (s: VzgStructure) => Math.max(1.5, Math.abs(y(s.kmTo) - y(s.kmFrom)));
+const clampKm = (km: number) => Math.max(domain.value.lo, Math.min(domain.value.hi, km));
+const structY = (s: VzgStructure) => Math.min(y(clampKm(s.kmFrom)), y(clampKm(s.kmTo)));
+const structH = (s: VzgStructure) =>
+  Math.max(1.5, Math.abs(y(clampKm(s.kmTo)) - y(clampKm(s.kmFrom))));
 function structureTip(s: VzgStructure): TipContent {
   const kind = t(s.kind === "bridge" ? "vzg.bandBridge" : "vzg.bandTunnel");
   const [a, b] = increasing.value ? [s.kmFrom, s.kmTo] : [s.kmTo, s.kmFrom];
@@ -406,16 +479,22 @@ function exportSvg(ele = false) {
   if (!el || !l || !tr) return;
   // stations in the direction of travel: first and last
   const st = tr.points.filter((p) => p.kind === "station" && p.label).sort((a, b) => a.km - b.km);
-  const ends = increasing.value ? [st[0], st.at(-1)] : [st.at(-1), st[0]];
-  const dir = ends.every(Boolean) ? `${ends[0]!.label} → ${ends[1]!.label}` : "";
+  const ends = increasing.value
+    ? [st[0]?.label, st.at(-1)?.label]
+    : [st.at(-1)?.label, st[0]?.label];
+  if (section.value)
+    [ends[0], ends[1]] = [shownStations.value[0]?.name, shownStations.value.at(-1)?.name];
+  const dir = ends.every(Boolean) ? `${ends[0]} → ${ends[1]}` : "";
   const line = [l.ref, l.name].filter(Boolean).join(" ");
   const kind = ele ? t("vzg.eleProfile") : band.value ? t("vzg.band") : t("vzg.title");
   const caption = `${kind} ${line} – ${t("vzg.track")} ${tr.track}${dir ? `: ${dir}` : ""}`;
   const subtitle = [
     l.operator,
     l.gauge && l.gauge !== "1435" ? `${l.gauge} mm` : "",
-    `km ${kmText(Math.min(tr.kmFrom, tr.kmTo), 1)} – ${kmText(Math.max(tr.kmFrom, tr.kmTo), 1)}`,
-    `${kmText(tr.length, 1)} km`,
+    section.value
+      ? `km ${kmText(section.value.lo, 1)} – ${kmText(section.value.hi, 1)}`
+      : `km ${kmText(Math.min(tr.kmFrom, tr.kmTo), 1)} – ${kmText(Math.max(tr.kmFrom, tr.kmTo), 1)}`,
+    `${kmText(section.value ? section.value.hi - section.value.lo : tr.length, 1)} km`,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -519,13 +598,6 @@ const fmt = (km: number) => kmText(km, 3);
           @click="setQuery({ t: t.track === data.tracks[0]?.track ? undefined : t.track })"
         >
           {{ t.track }}
-        </button>
-        <button
-          class="btn"
-          :aria-pressed="route.query.rev === '1'"
-          @click="setQuery({ rev: route.query.rev === '1' ? undefined : '1' })"
-        >
-          ⇅ {{ $t("bf.swap") }}
         </button>
         <span class="ml-2 flex gap-1">
           <button
@@ -648,6 +720,24 @@ const fmt = (km: number) => kmText(km, 3);
         <button class="btn ml-2" v-tip="$t('vzg.exportTip')" @click="exportSvg()">⤓ SVG</button>
       </span>
     </div>
+    <div
+      v-if="data && trackStations.length > 1"
+      class="mt-2 flex flex-wrap items-center gap-1 text-xs"
+    >
+      <SectionPicker
+        :stations="pickerStations"
+        :first="shownStations[0]?.id"
+        :last="shownStations.at(-1)?.id"
+        :modified="!!(route.query.a || route.query.b || route.query.rev)"
+        @section="setSection"
+        @swap="swapDirection"
+        @reset="resetSection"
+      />
+      <span class="muted">
+        {{ kmText(domain.hi - domain.lo, 1) }} km · {{ shownStations.length }}
+        {{ $t("bf.stations") }}
+      </span>
+    </div>
     <p v-if="missing" class="muted">{{ $t("vzg.noData") }}</p>
     <template v-if="data && track">
       <p class="muted my-1 text-xs">
@@ -696,7 +786,13 @@ const fmt = (km: number) => kmText(km, 3);
         {{ $t("vzg.curvesTip") }}
       </p>
       <div v-if="band" class="overflow-x-auto">
-        <VzgBand ref="bandView" :line="data" :track="track" :increasing="increasing" />
+        <VzgBand
+          ref="bandView"
+          :line="data"
+          :track="track"
+          :increasing="increasing"
+          :range="section"
+        />
       </div>
       <div v-else class="overflow-x-auto">
         <svg
@@ -935,6 +1031,7 @@ const fmt = (km: number) => kmText(km, 3);
         :track="track"
         :elevation="trackElevation"
         :increasing="increasing"
+        :range="section"
         @export="exportSvg(true)"
       />
       <VzgProfile :line="data" :elevation="elevation?.tracks[0]" />

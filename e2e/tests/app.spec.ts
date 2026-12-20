@@ -909,6 +909,27 @@ test("VzG line profile: key figures of the line", async ({ page }) => {
   await expect(prof).toContainText(/(trains per day|Züge pro Tag|treni al giorno)/);
 });
 
+test("VzG chart: section from/to station cuts chart and elevation profile", async ({ page }) => {
+  await page.goto("/vzg/222-01");
+  await page.locator("svg.vzg").waitFor();
+  const from = page.getByLabel(/^(From|Von|Da)/);
+  const to = page.getByLabel(/^(To|Nach|A)\b/);
+  await from.selectOption({ label: "Bad Hofgastein" });
+  await to.selectOption({ label: "Kolbnitz" });
+  await expect(page).toHaveURL(/a=Bad\+Hofgastein&b=Kolbnitz/);
+  await expect(page.locator("svg.vzg")).toContainText("19.262");
+  await expect(page.locator("svg.vzg")).not.toContainText("Schwarzach");
+  // swap: other direction, same section
+  await page
+    .getByRole("button", { name: /swap|tausch/i })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/rev=1/);
+  await expect(from).toHaveValue("Kolbnitz");
+  await page.getByRole("button", { name: /Whole route|Ganze/ }).click();
+  await expect(page).toHaveURL(/\/vzg\/222-01$/);
+});
+
 test("VzG chart links connecting lines at junction stations", async ({ page }) => {
   await page.goto("/vzg/101-03");
   await page.locator("svg.vzg").waitFor();

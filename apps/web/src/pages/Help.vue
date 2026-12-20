@@ -280,7 +280,9 @@ const { locale } = useI18n();
         Streckenkilometer in Fahrtrichtung, daneben Bahnhöfe und Signale, die Kilometer der
         Geschwindigkeitswechsel, das Geschwindigkeitsband (Fahrtrichtung durchgezogen, Gegenrichtung
         strichpunktiert) und die Kurvenradien. Gleis (Regelgleis 1/2), Richtung und Maßstab sind
-        wählbar; Darüberfahren zeigt Details zu Signalen, Abschnitten und Kurven.
+        wählbar, mit <strong>Von/Nach</strong> auch ein Abschnitt zwischen zwei Bahnhöfen (wie im
+        Bildfahrplan; Grafik, Streckenband und Höhenprofil zeigen dann nur ihn); Darüberfahren zeigt
+        Details zu Signalen, Abschnitten und Kurven.
       </p>
       <ul>
         <li>
@@ -1660,7 +1662,9 @@ const { locale } = useI18n();
         Permitted speeds along a line, modelled on ÖBB's VzG (directory of permitted speeds): line
         km downwards in the direction of travel, stations and signals, the km of speed changes, the
         speed band (direction of travel solid, opposite dash-dot) and curve radii. Choose the track
-        (Regelgleis 1/2), direction and scale; hover for details.
+        (Regelgleis 1/2), direction and scale, and with <strong>From/To</strong> a section between
+        two stations (as in the graphic timetable; chart, route diagram and elevation profile then
+        show only that); hover for details.
       </p>
       <ul>
         <li>

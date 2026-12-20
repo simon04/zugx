@@ -8,7 +8,13 @@ import { useRouter } from "vue-router";
 import { useI18n } from "../i18n/index.ts";
 import { loadStations, nearestStations } from "../lib/stations.ts";
 
-const props = defineProps<{ line: VzgLine; track: VzgTrack; increasing: boolean }>();
+const props = defineProps<{
+  line: VzgLine;
+  track: VzgTrack;
+  increasing: boolean;
+  /** km range of a section (rows outside it left out); default: the whole track */
+  range?: { lo: number; hi: number };
+}>();
 const { t, locale } = useI18n();
 const router = useRouter();
 
@@ -83,9 +89,17 @@ const rows = computed<Row[]>(() => {
       });
   // direction of travel; at the same km: station, then its connections, then structures
   const order = { station: 0, halt: 0, connection: 1, bridge: 2, tunnel: 2 };
-  return out.sort(
-    (a, b) => (props.increasing ? a.km - b.km : b.km - a.km) || order[a.kind] - order[b.kind],
-  );
+  const r = props.range;
+  const inside = (row: Row) =>
+    !r ||
+    (row.kind === "bridge" || row.kind === "tunnel"
+      ? row.kmTo >= r.lo && row.km <= r.hi
+      : row.km >= r.lo - 0.05 && row.km <= r.hi + 0.05);
+  return out
+    .filter(inside)
+    .sort(
+      (a, b) => (props.increasing ? a.km - b.km : b.km - a.km) || order[a.kind] - order[b.kind],
+    );
 });
 const H = computed(() => TOP * 2 + rows.value.length * ROW);
 const y = (i: number) => TOP + i * ROW + ROW / 2;

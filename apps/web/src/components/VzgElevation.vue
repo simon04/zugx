@@ -15,6 +15,8 @@ const props = defineProps<{
   track: VzgTrack;
   elevation: VzgTrackElevation;
   increasing: boolean;
+  /** km range of a section (profile, band and summary cut to it); default: the whole track */
+  range?: { lo: number; hi: number };
 }>();
 defineEmits<{ export: [] }>();
 const { t, locale } = useI18n();
@@ -30,7 +32,27 @@ const BAND = 24;
 const H = TOP + PH + 8 + BAND + 26;
 const BOTTOM = TOP + PH;
 
-const e = computed(() => props.elevation);
+/** the elevation data, cut to the section */
+const e = computed<VzgTrackElevation>(() => {
+  const el = props.elevation;
+  const r = props.range;
+  if (!r) return el;
+  const i0 = Math.max(0, Math.ceil((r.lo - el.from) / el.step - 1e-9));
+  const i1 = Math.min(el.ground.length - 1, Math.floor((r.hi - el.from) / el.step + 1e-9));
+  const lo = Math.max(r.lo, el.rail[0]?.[0] ?? r.lo);
+  const hi = Math.min(r.hi, el.rail.at(-1)?.[0] ?? r.hi);
+  const rail: [number, number][] = [
+    [lo, railAt(el.rail, lo)!],
+    ...el.rail.filter((v) => v[0] > lo && v[0] < hi),
+    [hi, railAt(el.rail, hi)!],
+  ];
+  return {
+    ...el,
+    from: el.from + i0 * el.step,
+    ground: i1 >= i0 ? el.ground.slice(i0, i1 + 1) : [],
+    rail,
+  };
+});
 const groundPts = computed(() =>
   e.value.ground.map((m, i) => [e.value.from + i * e.value.step, m] as [number, number]),
 );
@@ -75,15 +97,22 @@ const railPath = (a: number, b: number) => {
   return `M${pts.map(([k, m]) => `${x(k).toFixed(1)},${y(m).toFixed(1)}`).join("L")}`;
 };
 const rail = computed(() => railPath(domain.value.lo, domain.value.hi));
+/** a structure's track, cut to the shown km range (none outside it) */
+const structPath = (a: number, b: number) => {
+  const { lo, hi } = domain.value;
+  return b < lo || a > hi ? "" : railPath(Math.max(a, lo), Math.min(b, hi));
+};
 const tunnels = computed(() =>
   (props.track.structures ?? [])
     .filter((s) => s.kind === "tunnel")
-    .map((s) => ({ s, d: railPath(s.kmFrom, s.kmTo) })),
+    .map((s) => ({ s, d: structPath(s.kmFrom, s.kmTo) }))
+    .filter((x) => x.d),
 );
 const bridges = computed(() =>
   (props.track.structures ?? [])
     .filter((s) => s.kind === "bridge" && s.length >= 20)
-    .map((s) => ({ s, d: railPath(s.kmFrom, s.kmTo) })),
+    .map((s) => ({ s, d: structPath(s.kmFrom, s.kmTo) }))
+    .filter((x) => x.d),
 );
 
 // ---- stations: dot on the track, dotted line up to the name (rotated), no overlaps
