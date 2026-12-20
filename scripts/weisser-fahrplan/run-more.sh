@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Zusatzexperimente auf dem nationalen Modell (FV + REX/CJX): Fahrzeugpreis, Systemzeiten,
-# Durchbindung, Umsteigewiderstand. Aufruf aus dem Repository (≈ 30–40 min auf 10 Kernen).
+# Durchbindung, Umsteigewiderstand, freie Grenzzeiten. Aufruf aus dem Repository (≈ 30–40 min auf 10 Kernen).
 set -euo pipefail
 cargo build --release -q -p zugx-weiss
 W=target/release/weiss
@@ -15,4 +15,8 @@ $W durch "$NETZ" --sym --rounds 4 --penalty 10 --out "$OUT/umsteigen-10" > /dev/
 $W travel "$NETZ" --sym --penalty 10 --iter 3000000 --restarts 16 --rounds 8 --random 2 \
   --out "$OUT/umsteigen-10" > "$OUT/umsteigen-10/travel.md" 2> "$OUT/umsteigen-10/travel.log"
 $W knots "$NETZ" --sym --penalty 10 --out "$OUT/umsteigen-10" > /dev/null 2> "$OUT/umsteigen-10/knots.log"
-rm -f "$OUT"/umsteigen-10/model-*.json
+# Grenzzeiten frei: was kosten die festen Minuten an Brenner, Passau, Buchs, Břeclav …?
+mkdir -p "$OUT/grenze-frei"
+$W travel "$NETZ" --sym --free-border --iter 3000000 --restarts 16 --rounds 8 --random 2 \
+  --out "$OUT/grenze-frei" > "$OUT/grenze-frei/travel.md" 2> "$OUT/grenze-frei/travel.log"
+rm -f "$OUT"/umsteigen-10/model-*.json "$OUT"/grenze-frei/model-*.json
