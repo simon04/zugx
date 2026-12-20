@@ -956,6 +956,8 @@ fn angebot_cmd(args: &[String]) {
     ] {
         let mut rows = Vec::new();
         let (mut veh0, mut veh1, mut zkm, mut nokm) = (0, 0, 0.0, 0);
+        // per category group: lines, extra vehicles, extra train-km
+        let mut by_group = [(0, 0, 0.0); 3];
         for l in &net.lines {
             if l.dirs.len() != 2 {
                 continue;
@@ -977,6 +979,10 @@ fn angebot_cmd(args: &[String]) {
             }
             veh0 += v0;
             veh1 += v1;
+            let g = &mut by_group[model::category_group(&l.category)];
+            g.0 += 1;
+            g.1 += v1 - v0;
+            g.2 += k.map(|k| extra_trips * k).unwrap_or(0.0);
             rows.push(format!(
                 "| {} {} | {}′ | {}′ | {} | {} | {} |",
                 l.category,
@@ -988,12 +994,27 @@ fn angebot_cmd(args: &[String]) {
                 k.map(|k| format!("{:.0}", extra_trips * k)).unwrap_or("–".into())
             ));
         }
+        let groups: Vec<String> = by_group
+            .iter()
+            .enumerate()
+            .filter(|(_, g)| g.0 > 0)
+            .map(|(i, g)| {
+                format!(
+                    "{}: {} Linien, +{} Fahrzeuge, +{:.0} Zug-km",
+                    model::GROUP_NAMES[i],
+                    g.0,
+                    g.1,
+                    g.2
+                )
+            })
+            .collect();
         md.push_str(&format!(
-            "### {title}\n\n{} Linien: {veh0} → {veh1} Fahrzeuge im Grundtakt (+{}), ≈ {:.0} Zug-km mehr je Tag (18 Betriebsstunden{}).\n\n| Linie | Takt heute | Umlauf (Fahrzeit hin + zurück + 2 Wenden) | Fahrzeuge heute | Fahrzeuge danach | Zug-km/Tag mehr |\n| --- | --- | --- | --- | --- | --- |\n{}\n\n",
+            "### {title}\n\n{} Linien: {veh0} → {veh1} Fahrzeuge im Grundtakt (+{}), ≈ {:.0} Zug-km mehr je Tag (18 Betriebsstunden{}).\n\nDavon {}.\n\n| Linie | Takt heute | Umlauf (Fahrzeit hin + zurück + 2 Wenden) | Fahrzeuge heute | Fahrzeuge danach | Zug-km/Tag mehr |\n| --- | --- | --- | --- | --- | --- |\n{}\n\n",
             rows.len(),
             veh1 - veh0,
             zkm,
             if nokm > 0 { format!(", {nokm} Linien ohne km") } else { String::new() },
+            groups.join("; "),
             rows.join("\n")
         ));
     }
