@@ -1,7 +1,7 @@
 /**
  * Build: GTFS (local SQLite, vp run db:build) → data/netz.toml, data/nge.json (Netzgrafik-Editor),
  * data/corridors/*.toml; per country (COUNTRY, default at; others → data/<country>/, sheets from
- * countries/<country>.toml, no Netzgrafik: its nodes are Austrian)
+ * countries/<country>.toml, with a Netzgrafik where that file lists `nodes`)
  *
  *   COUNTRY=si vpx packages/netz/src/build.ts [--day=2026-03-10] [--cats=RJX,RJ,…]
  *
@@ -41,7 +41,7 @@ import {
 } from "./tracks.ts";
 import { toNge } from "./nge.ts";
 import { buildRegions } from "./build-regions.ts";
-import { nodeCandidates, NODES } from "./nodes.ts";
+import { countryNodes, nodeCandidates } from "./nodes.ts";
 import type { CorridorIndex } from "./types.ts";
 
 /** Regular Tuesday outside school holidays. */
@@ -59,6 +59,9 @@ const COUNTRY = currentCountry();
 const DAY = COUNTRY.day ?? DEFAULT_DAY;
 const SOURCE = sourceLabel(DAY.slice(0, 4), COUNTRY);
 const out = dataDir("netz", COUNTRY);
+/** the Netzgrafik nodes and categories (Austria: NODES; others: countries/<id>.toml) */
+const NETZ = countryNodes(COUNTRY.id);
+const NODES = NETZ.nodes;
 const vzgDir = dataDir("vzg", COUNTRY);
 
 function loadHafasMap(): Map<string, string> | undefined {
@@ -176,7 +179,7 @@ async function main() {
   const { values } = parseArgs({
     options: {
       day: { type: "string", default: DAY },
-      cats: { type: "string", default: DEFAULT_CATS.join(",") },
+      cats: { type: "string", default: (NETZ.cats ?? DEFAULT_CATS).join(",") },
       candidates: { type: "boolean", default: false },
       // only the Netzgrafik models (no corridors, density): quick rebuild
       "netz-only": { type: "boolean", default: false },
@@ -201,8 +204,8 @@ async function main() {
 
   mkdirSync(join(out, "corridors"), { recursive: true });
   const hafas = loadHafasMap();
-  // the Netzgrafik's nodes (NODES) are Austrian
-  for (const dt of COUNTRY.id === "at" ? DAY_TYPES : []) {
+  // a Netzgrafik where the country has nodes (Austria; countries/<id>.toml `nodes`)
+  for (const dt of NODES.length ? DAY_TYPES : []) {
     const d = dt.type === "weekday" ? day : dt.day;
     const f = d === day ? feed : loadFeed(src, d);
     const model = buildNetz(f, { day: d, source: SOURCE, cats, nodes: NODES, hafas });

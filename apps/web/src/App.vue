@@ -92,6 +92,13 @@ interface NavItem {
   /** needs timetable data (struck through for a VzG-only country) */
   timetable?: boolean;
 }
+/** the countries with a Netzgrafik (packages/netz/data[/<country>]/netz.toml) */
+const NETZ_COUNTRIES = Object.keys(
+  import.meta.glob([
+    "../../../packages/netz/data/netz.toml",
+    "../../../packages/netz/data/*/netz.toml",
+  ]),
+).map((p) => p.match(/data\/([a-z]{2})\/netz\.toml$/)?.[1] ?? "at");
 const nav: { main?: boolean; items: NavItem[] }[] = [
   {
     main: true,
@@ -111,7 +118,7 @@ const nav: { main?: boolean; items: NavItem[] }[] = [
   {
     items: [
       { to: "/bf", key: "nav.bildfahrplan", timetable: true },
-      { to: "/netz", key: "nav.netz", countries: ["at"] },
+      { to: "/netz", key: "nav.netz", countries: NETZ_COUNTRIES },
     ],
   },
   {

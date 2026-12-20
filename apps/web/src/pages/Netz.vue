@@ -9,17 +9,19 @@ import { categoryColor } from "../lib/products.ts";
 import regionIndex from "../../../../packages/netz/data/regions/index.toml";
 
 // one model per day type: netz.toml (Mon–Fri), netz-saturday.toml, netz-sunday.toml; Austria's in
-// data/, each federal state's in data/regions/<code>/
+// data/, each federal state's in data/regions/<code>/, another country's in data/<country>/
 const files = usableFiles(
   import.meta.glob<{ default: NetzModel }>([
     "../../../../packages/netz/data/netz*.toml",
     "../../../../packages/netz/data/regions/*/netz*.toml",
+    "../../../../packages/netz/data/*/netz*.toml",
   ]),
 );
 const ngeUrls = import.meta.glob<string>(
   [
     "../../../../packages/netz/data/nge*.json",
     "../../../../packages/netz/data/regions/*/nge*.json",
+    "../../../../packages/netz/data/*/nge*.json",
   ],
   { query: "?url", import: "default", eager: true },
 );
@@ -31,7 +33,11 @@ const DAY_TYPES = [
 type DayType = (typeof DAY_TYPES)[number]["id"];
 const pathFor = (prefix: "netz" | "nge", t: DayType, keys: string[], region = "") => {
   const suffix = DAY_TYPES.find((d) => d.id === t)!.suffix;
-  const dir = region ? `/data/regions/${region.toLowerCase()}/` : "/data/";
+  const dir = region
+    ? `/data/regions/${region.toLowerCase()}/`
+    : country.value === "at"
+      ? "/data/"
+      : `/data/${country.value}/`;
   // models are TOML, the Netzgrafik-Editor exports stay JSON (the editor's import format)
   return keys.find((k) =>
     k.endsWith(`${dir}${prefix}${suffix}.${prefix === "nge" ? "json" : "toml"}`),
@@ -54,7 +60,7 @@ const dayType = computed<DayType>(() =>
 const regions = (regionIndex as unknown as RegionIndex).regions;
 const region = computed(() => {
   const r = String(route.query.region ?? "").toUpperCase();
-  return regions.some((x) => x.code === r) ? r : "";
+  return country.value === "at" && regions.some((x) => x.code === r) ? r : "";
 });
 const setRegion = (r: string) =>
   void router.replace({ query: { ...route.query, region: r || undefined } });
@@ -94,7 +100,7 @@ async function load() {
   loading.value = false;
 }
 onMounted(load);
-watch([dayType, region], load);
+watch([dayType, region, country], load);
 const setDayType = (t: DayType) =>
   void router.replace({ query: { ...route.query, day: t === "weekday" ? undefined : t } });
 
@@ -207,7 +213,7 @@ const lineWidth = (l: Trainrun) =>
 
 <template>
   <section>
-    <p v-if="country !== 'at'" class="muted text-sm">{{ $t("netz.onlyAt") }}</p>
+    <p v-if="!availableTypes.length" class="muted text-sm">{{ $t("netz.onlyAt") }}</p>
     <div class="flex flex-wrap items-baseline gap-2">
       <h1 class="m-0 text-xl">{{ $t("netz.title") }}</h1>
       <span class="muted text-sm">{{ $t("netz.subtitle") }}</span>
@@ -223,6 +229,7 @@ const lineWidth = (l: Trainrun) =>
         </button>
       </span>
       <select
+        v-if="country === 'at'"
         :value="region"
         class="btn chip py-0.5 text-xs"
         :class="region && 'btn-on'"

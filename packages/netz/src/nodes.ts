@@ -3,6 +3,8 @@
  * `nodeCandidates`), but the list is fixed by hand so the graph stays readable.
  * Codes are zugx-internal short names (unique, used as NGE betriebspunktName).
  */
+import { join } from "node:path";
+import { readToml } from "@zugx/toml";
 import type { Feed } from "./gtfs.ts";
 
 export interface NodeDef {
@@ -67,6 +69,19 @@ export const NODES: NodeDef[] = [
   { id: "Pde:09163:9", code: "ROS", name: "Rosenheim" },
   { id: "Pde:09162:100", code: "MÜN", name: "München Hbf" },
 ];
+
+/**
+ * a country's Netzgrafik nodes and its Takt-relevant categories: Austria's above, the others'
+ * from `packages/netz/countries/<id>.toml` (`nodes`, `netzCats`; no Netzgrafik without nodes)
+ */
+export function countryNodes(country: string): { nodes: NodeDef[]; cats?: string[] } {
+  if (country === "at") return { nodes: NODES };
+  const f = readToml<{ nodes?: NodeDef[]; netzCats?: string[] }>(
+    join(import.meta.dirname, "..", "countries", `${country}.toml`),
+    {},
+  );
+  return { nodes: f.nodes ?? [], cats: f.netzCats };
+}
 
 /**
  * Data-driven candidates: stations ranked by departures of the given categories
