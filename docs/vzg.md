@@ -4,7 +4,7 @@
 
 ## Data
 
-**OpenStreetMap**, © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Source: the [Geofabrik](https://download.geofabrik.de/europe/austria.html) Austria extract `austria-261216.osm.pbf` (OSM data as of 2026-12-16), extracted 2026-12-17, plus OSM changeset [193429880](https://www.openstreetmap.org/changeset/193429880) (speeds of the Lokalbahn Lambach – Vorchdorf-Eggenberg, applied to the extract by hand). The committed files `packages/vzg/data/*.toml` are a derived database under the ODbL (`packages/vzg/data/LICENSE.md`), separate from the AGPL code.
+**OpenStreetMap**, © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Source: the [Geofabrik](https://download.geofabrik.de/europe/austria.html) Austria extract `austria-261216.osm.pbf` (OSM data as of 2026-12-16), extracted 2026-12-19, plus OSM changesets [193429880](https://www.openstreetmap.org/changeset/193429880) (speeds of the Lokalbahn Lambach – Vorchdorf-Eggenberg) and [193537232](https://www.openstreetmap.org/changeset/193537232) (speeds of the Stubaitalbahn), applied to the extract by hand. The committed files `packages/vzg/data/*.toml` are a derived database under the ODbL (`packages/vzg/data/LICENSE.md`), separate from the AGPL code.
 
 Built manually for now (download the PBF to `.cache/` first):
 
