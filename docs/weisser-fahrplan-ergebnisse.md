@@ -9,8 +9,8 @@ Modellzahlen: gut für Vergleiche und Richtungen, nicht für Fahrplanentwürfe.
 
 **Stand:** Referenztag Dienstag 2027-11-16 (Netzgrafik-Modelle mit
 `scripts/weisser-fahrplan/netz-tag.sh`), nicht der Standardtag der Netzgrafik: Am 9. März 2027 sind
-Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). **§§ 2–5, 7, 11–13 und 15 sind neu gerechnet; die
-Zahlen in §§ 1, 6 und 8–10 stammen noch vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
+Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). **§§ 2–7, 11–13 und 15 sind neu gerechnet; die
+Zahlen in §§ 1 und 8–10 stammen noch vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
 `NETZ_DIR=.cache/netz-2027-11-16 scripts/weisser-fahrplan/run.sh` (ebenso `run-more.sh`,
 `run-full.sh`).
 
@@ -314,36 +314,40 @@ ohne neue Lage (nur die schnelleren Züge), einmal mit.
 
 ![Wert von 3′ je Abschnitt](weisser-fahrplan/at/minuten-reisezeit.svg)
 
-| Abschnitt                       | Fahrten | ohne neue Lage | mit neuer Lage |
-| ------------------------------- | ------: | -------------: | -------------: |
-| St. Pölten – Amstetten          |      12 |         −1,89′ |         +1,27′ |
-| St. Valentin – Linz             |      10 |         −1,94′ |         +1,25′ |
-| Linz – Wels                     |      16 |         −1,99′ |         +1,24′ |
-| Bischofshofen – Schwarzach      |      11 |         +0,23′ |         +1,20′ |
-| Wien Meidling – St. Pölten      |      10 |         −2,11′ |         +1,17′ |
-| Bruck/Mur – Graz                |      15 |         +0,15′ |         +0,99′ |
-| Wien Meidling – Wiener Neustadt |      13 |         −0,38′ |         +0,94′ |
-| Salzburg – Bischofshofen        |       9 |         −2,32′ |         −0,99′ |
-| Wien Hbf – Flughafen            |       9 |         −3,14′ |         −1,30′ |
+| Abschnitt                  | Fahrten | ohne neue Lage | mit neuer Lage |
+| -------------------------- | ------: | -------------: | -------------: |
+| St. Pölten – Amstetten     |      13 |         +0,29′ |         +1,03′ |
+| Wien Meidling – St. Pölten |      11 |         +0,20′ |         +1,00′ |
+| Amstetten – St. Valentin   |      11 |         +0,19′ |         +0,94′ |
+| Linz – Wels                |      16 |         +0,34′ |         +0,90′ |
+| Attnang – Salzburg         |       9 |         −0,07′ |         +0,66′ |
+| Wörgl – Kufstein           |      11 |         −0,22′ |         +0,49′ |
+| Salzburg – Kufstein        |       5 |         −0,25′ |         +0,49′ |
+| Wien Hbf – Flughafen       |       8 |         −0,55′ |         +0,31′ |
+| Innsbruck – Landeck-Zams   |       7 |         −0,64′ |         +0,16′ |
+| Landeck-Zams – Bludenz     |       5 |         −0,74′ |         +0,12′ |
 
-(positiv = Netz wird schneller; alle Abschnitte: [at/minuten-reisezeit.md](weisser-fahrplan/at/minuten-reisezeit.md))
+(positiv = Netz wird schneller; Basis Reisezeitoptimum; alle 39 Abschnitte:
+[at/minuten-reisezeit.md](weisser-fahrplan/at/minuten-reisezeit.md))
 
-- **Ohne neu gelegte Minuten schadet Fahrzeitgewinn oft.** In einem abgestimmten Fahrplan kommen die
-  Züge 3′ früher an und fahren an den folgenden Knoten 3′ früher ab – die Zubringer, die genau auf
-  sie abgestimmt waren, verpassen sie. Auf der Westbahn kostet das ≈ 2′ im Netzmittel.
-- **Mit neu gelegten Minuten bringen 3′ auf der Westbahn je Abschnitt ≈ 1,2′ für das ganze Netz** –
-  der ganze Nutzen und mehr entsteht durch das Neulegen. Das ist die ITF-Grundregel in Zahlen:
-  Ausbau ohne Fahrplankonzept ist wertlos oder schädlich, Ausbau mit Konzept wirkt im ganzen Netz.
-- Die Westbahn ist der Abschnitt, auf dem Minuten am meisten wert sind (viele Fahrten, viele
-  Relationen), danach Südbahn und Tauern–Giselabahn. Salzburg – Bischofshofen und der Flughafenast
-  verlieren auch nach dem Neulegen: Die lokale Suche findet dort keine bessere Lage. Vermutlich
-  hängen diese Linien an festen Grenzlinien (Freilassing, Hegyeshalom); das ist nicht geprüft.
+- **Ohne neu gelegte Minuten bringt Fahrzeitgewinn wenig oder schadet.** Auf 19 von 39
+  Abschnitten wird das Netz mit 3′ schnelleren Zügen langsamer, am stärksten am Arlberg (Landeck
+  – Bludenz −0,74′) und am Flughafenast (−0,55′): Die Züge kommen früher an und fahren an den
+  folgenden Knoten früher ab, die Zubringer, die genau auf sie abgestimmt waren, verpassen sie.
+  Auch auf der Westbahn bleiben ohne Neulegen nur +0,2–0,3′.
+- **Mit neu gelegten Minuten wird jeder Abschnitt nützlich,** auf der Westbahn ≈ +1′ je
+  Abschnitt für das ganze Netz – drei Viertel davon entstehen erst durch das Neulegen (St. Pölten
+  – Amstetten: +0,29′ ohne, +1,03′ mit). Das ist die ITF-Grundregel in Zahlen: Ausbau ohne
+  Fahrplankonzept bringt wenig oder schadet, Ausbau mit Konzept wirkt im ganzen Netz.
+- Am meisten wert sind Minuten auf der Westbahn zwischen Wien und Salzburg (viele Fahrten, viele
+  Relationen), danach Südbahn/Semmering (+0,6′) und das Inntal mit dem Korridor (Wörgl –
+  Kufstein, Salzburg – Kufstein je +0,49′).
 
 Das Umsteigemodell beantwortet dieselbe Frage anders ([at/minuten.md](weisser-fahrplan/at/minuten.md)):
-Dort sind Linz – Selzthal, Leoben – Selzthal und Bruck/Mur – Graz am meisten wert, weil sie die
-großen Wartezeiten zwischen zweistündlichen Linien verkleinern und dabei je 2 Fahrzeuge sparen. Die
-beiden Modelle sind sich hier wieder nicht einig (§ 5); für Ausbau-Fragen ist die Reisezeit das
-richtige Maß, die Fahrzeugersparnis ein eigenes Argument.
+Dort sind Wiener Neustadt – Mürzzuschlag – Bruck/Mur und die Koralmbahn (Graz – Weststeiermark –
+Klagenfurt) am meisten wert, die Westbahn erscheint gar nicht unter den ersten sechs. Die beiden
+Modelle sind sich hier wieder nicht einig (§ 5); für Ausbau-Fragen ist die Reisezeit das richtige
+Maß.
 
 ## 7. Was kostet ein Vollknoten?
 
