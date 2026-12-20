@@ -1380,6 +1380,16 @@ pub struct Options {
     pub few_positions: bool,
 }
 
+/// a line's name without its number in front: OSM names often repeat it ("1: Budapest-Keleti –
+/// Hegyeshalom", "L101 Čakovec – …", "048 - Bifurcación …"); "10: …" is not line "1"
+fn without_ref(name: &str, ref_: Option<&str>) -> String {
+    let sep = |c: char| c.is_whitespace() || matches!(c, ':' | '-' | '–');
+    match ref_.and_then(|r| name.strip_prefix(r)) {
+        Some(rest) if rest.starts_with(sep) => rest.trim_start_matches(sep).to_string(),
+        _ => name.to_string(),
+    }
+}
+
 /// all lines: the national lines by their number (`line_ref`), the other named `route=tracks`
 /// relations, and named railways without relation; merged by name
 pub fn build_lines(ex: &Extract, line_ref: &Re, opts: &Options) -> Vec<Line> {
@@ -1617,8 +1627,10 @@ pub fn build_lines(ex: &Extract, line_ref: &Re, opts: &Options) -> Vec<Line> {
                 };
                 Some(Line {
                     id: line_id(&g.key),
+                    name: name
+                        .map(|n| without_ref(&n, ref_.as_deref()))
+                        .filter(|n| !n.is_empty()),
                     ref_: ref_.filter(|r| !r.is_empty()),
-                    name: name.filter(|n| !n.is_empty()),
                     operator,
                     gauge,
                     wikidata: g
@@ -1640,6 +1652,23 @@ pub fn build_lines(ex: &Extract, line_ref: &Re, opts: &Options) -> Vec<Line> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn names_without_ref() {
+        let w = |n, r| without_ref(n, Some(r));
+        assert_eq!(
+            w("1: Budapest-Keleti–Hegyeshalom oh.", "1"),
+            "Budapest-Keleti–Hegyeshalom oh."
+        );
+        assert_eq!(
+            w("L101 Čakovec – Mursko Središće", "L101"),
+            "Čakovec – Mursko Središće"
+        );
+        assert_eq!(w("048 - Bifurcación Vinalopó", "048"), "Bifurcación Vinalopó");
+        assert_eq!(w("10: Győr–Celldömölk", "1"), "10: Győr–Celldömölk");
+        assert_eq!(w("118 01", "118 01"), "118 01");
+        assert_eq!(without_ref("Raaberbahn", None), "Raaberbahn");
+    }
 
     #[test]
     fn parsing() {
