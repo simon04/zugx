@@ -49,6 +49,8 @@ export default {
       "País de las vistas generales: trenes, gráficos de circulación, líneas, mapa de la red, estaciones (la búsqueda y las conexiones abarcan todos los países)",
     liveNone: "El tiempo real solo está disponible para Austria",
     notInCountry: "aún no disponible para este país",
+    vzgOnly:
+      "Para este país solo hay las líneas de OpenStreetMap (VzG y mapa de la red), sin datos de horarios.",
     liveOnly: "siempre en tiempo real",
   },
   search: {

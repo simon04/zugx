@@ -874,3 +874,21 @@ fixups = [
   where coalesce(trim(trip_headsign), '') = ''
   """,
 ]
+
+[hu]
+name = { de = "Ungarn", en = "Hungary", it = "Ungheria", sl = "Madžarska", es = "Hungría" }
+uic = "55"
+timezone = "Europe/Budapest"
+# no timetable data yet: MÁV's GTFS (nap.mavcsoport.hu) is free after registration, but its terms
+# forbid republishing the data without permission (docs/hungary-rail-data.md). Only the VzG lines
+# from OpenStreetMap.
+vzgOnly = true
+feeds = []
+osm = "hungary"
+# MÁV and GYSEV line numbers on route=railway relations ("1", "30a", "80"; split lines "17 (1)");
+# 200 and up are connecting curves and branches. Neighbours' refs (ÖBB "118 01", ŽSR "120A", HŽ
+# "M201") don't match, nor OSM-only labels such as "135K"
+lineRef = '^\d{1,3}[a-z]?( \(\d\))?$'
+osmRailwayRoutes = true
+# km positions only here and there: a line's ends come from its ways where they span too little
+osmFewPositions = true

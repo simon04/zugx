@@ -47,6 +47,8 @@ export default {
       "Država preglednih strani: vlaki, grafikoni voznega reda, proge, zemljevid omrežja, postaje (iskanje in povezave zajemajo vse države)",
     liveNone: "Podatki v realnem času so na voljo samo za Avstrijo",
     notInCountry: "za to državo še ni na voljo",
+    vzgOnly:
+      "Za to državo so na voljo samo proge iz OpenStreetMap (VzG in zemljevid omrežja), brez voznega reda.",
     liveOnly: "vedno v realnem času",
   },
   search: {

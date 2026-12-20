@@ -23,7 +23,10 @@ const GEOFABRIK: Record<string, string> = {
   ee: "estonia",
   lv: "latvia",
   lt: "lithuania",
+  hu: "hungary",
 };
+/** countries with timetable data (a VzG-only country has no licence to name) */
+const LICENSED = COUNTRIES.flatMap((c) => (c.licence ? [{ ...c, licence: c.licence }] : []));
 /** HŽPP's terms: the "not an official service" notice, in Croatian as they publish it */
 const HR_NOTICE =
   "Ova web-stranica odnosno aplikacija nije službena usluga društva HŽ Putnički prijevoz d.o.o. Za upite, primjedbe i reklamacije povezane s njezinim sadržajem ili radom obratite se administratoru stranice odnosno pružatelju aplikacije. Za službene informacije o putovanju i prigovore vezane uz uslugu prijevoza obratite se HŽ Putničkom prijevozu.";
@@ -34,7 +37,7 @@ const HR_NOTICE =
     <h1>{{ t("copyright.title") }}</h1>
     <p>{{ t("copyright.intro") }}</p>
     <ol>
-      <li v-for="c in COUNTRIES" :key="c.id">
+      <li v-for="c in LICENSED" :key="c.id">
         {{ t("copyright.timetable", { country: c.name[locale] }) }}:
         <a :href="c.licence.page">{{ c.licence.source }}</a>,
         <a :href="c.licence.url" rel="license">{{ c.licence.name }}</a>

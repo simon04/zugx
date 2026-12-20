@@ -49,6 +49,8 @@ export default {
       "Paese delle panoramiche: treni, orari grafici, linee, mappa della rete, stazioni (ricerca e viaggi coprono tutti i paesi)",
     liveNone: "Il tempo reale è disponibile solo per l’Austria",
     notInCountry: "non ancora disponibile per questo paese",
+    vzgOnly:
+      "Per questo paese ci sono solo le linee da OpenStreetMap (VzG e mappa della rete), nessun dato d’orario.",
     liveOnly: "sempre in tempo reale",
   },
   search: {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useResizeObserver } from "@vueuse/core";
-import { nextTick, ref, watch } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import CommandPalette from "./components/CommandPalette.vue";
 import ModalDialog from "./components/ModalDialog.vue";
@@ -10,7 +10,7 @@ import { useKeys } from "./lib/keys.ts";
 import { state } from "./lib/store.ts";
 import { scheme, toggleScheme } from "./lib/theme.ts";
 import { liveAvailable, liveMode } from "./lib/live.ts";
-import { COUNTRIES, country } from "./lib/country.ts";
+import { COUNTRIES, country, hasTimetable } from "./lib/country.ts";
 
 /** each language in its own name (the language menu) */
 const LOCALE_NAMES: Record<Locale, string> = {
@@ -89,6 +89,8 @@ interface NavItem {
   live?: boolean;
   /** only for these countries (the others: struck through in the navbar, still reachable) */
   countries?: string[];
+  /** needs timetable data (struck through for a VzG-only country) */
+  timetable?: boolean;
 }
 const nav: { main?: boolean; items: NavItem[] }[] = [
   {
@@ -102,13 +104,13 @@ const nav: { main?: boolean; items: NavItem[] }[] = [
   {
     main: true,
     items: [
-      { to: "/stations", key: "nav.stations" },
-      { to: "/trains", key: "nav.trains" },
+      { to: "/stations", key: "nav.stations", timetable: true },
+      { to: "/trains", key: "nav.trains", timetable: true },
     ],
   },
   {
     items: [
-      { to: "/bf", key: "nav.bildfahrplan" },
+      { to: "/bf", key: "nav.bildfahrplan", timetable: true },
       { to: "/netz", key: "nav.netz", countries: ["at"] },
     ],
   },
@@ -122,7 +124,18 @@ const nav: { main?: boolean; items: NavItem[] }[] = [
 ];
 /** the entry of the current page (/vzg/netz is the network map, not the line index) */
 /** a feature not (yet) available for the selected country */
-const missing = (n: NavItem) => !!n.countries && !n.countries.includes(country.value);
+const missing = (n: NavItem) =>
+  (!!n.countries && !n.countries.includes(country.value)) || (!!n.timetable && !hasTimetable.value);
+
+/** a page built from timetable data (empty for a VzG-only country) */
+const timetablePage = computed(() =>
+  nav.some((g) =>
+    g.items.some(
+      (n) =>
+        n.timetable && (route.path === n.to || route.path.startsWith(`${n.to.replace(/s$/, "")}/`)),
+    ),
+  ),
+);
 
 function isActive(to: string): boolean {
   const p = route.path;
@@ -303,6 +316,11 @@ const shortcuts: [string, string][] = [
     class="mx-auto px-3 py-3 outline-none"
     :class="route.meta.wide ? 'max-w-none' : 'max-w-6xl'"
   >
+    <p v-if="timetablePage && !hasTimetable" class="card mb-3 p-3 text-sm" role="status">
+      {{ $t("nav.vzgOnly") }}
+      <RouterLink to="/vzg">{{ $t("nav.lines") }}</RouterLink> ·
+      <RouterLink to="/vzg/netz">{{ $t("nav.netmap") }}</RouterLink>
+    </p>
     <RouterView />
   </main>
   <DebugPanel v-if="state.debug" />

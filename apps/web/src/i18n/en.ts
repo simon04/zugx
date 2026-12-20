@@ -47,6 +47,8 @@ export default {
       "Country of the overviews: trains, Bildfahrpläne, lines, network map, stations (search and journeys cover all countries)",
     liveNone: "Realtime is only available for Austria",
     notInCountry: "not available for this country yet",
+    vzgOnly:
+      "For this country there are only the lines from OpenStreetMap (VzG and network map), no timetable data.",
     liveOnly: "always realtime",
   },
   search: {

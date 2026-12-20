@@ -117,7 +117,7 @@ function countryTables(c: Country, days: string[]) {
 /** the routing GTFS of all countries with a routing input, each train a route */
 function writeRoutingGtfs() {
   const days = windowDays();
-  const countries = Object.values(COUNTRIES);
+  const countries = Object.values(COUNTRIES).filter((c) => !c.vzgOnly);
   // each country on its own: one whose input fails to read is left out of the search (with a
   // warning) instead of failing the build — and with it the deploy — for every country
   const parts = countries.flatMap((c) => {

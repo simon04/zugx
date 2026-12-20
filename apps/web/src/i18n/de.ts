@@ -49,6 +49,8 @@ export default {
       "Land der Übersichten: Züge, Bildfahrpläne, Strecken, Netzkarte, Bahnhöfe (Suche und Verbindungen umfassen alle Länder)",
     liveNone: "Echtzeit gibt es nur für Österreich",
     notInCountry: "gibt es für dieses Land noch nicht",
+    vzgOnly:
+      "Für dieses Land gibt es nur die Strecken aus OpenStreetMap (VzG und Netzkarte), keine Fahrplandaten.",
     liveOnly: "immer Echtzeit",
   },
   search: {

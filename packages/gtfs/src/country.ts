@@ -122,6 +122,11 @@ export interface Country {
   dataUntil?: string;
   /** licence of the timetable data, for the data files and the attribution */
   licence: { name: string; url: string; source: string; page: string };
+  /**
+   * only VzG lines from OSM, no timetable data (Hungary): no feeds and no licence — only the vzg
+   * tools run for it, the all-country builds (route) leave it out
+   */
+  vzgOnly?: boolean;
   /** SQL run on the country's database after the import (feed quirks → the expected shape) */
   fixups?: string[];
 }

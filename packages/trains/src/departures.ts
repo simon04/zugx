@@ -29,7 +29,8 @@ const COUNTRY = currentCountry();
  */
 const PRIMARY = Object.keys(COUNTRIES)[0];
 const planHere = (hafasId: string) => {
-  const own = Object.values(COUNTRIES).find((c) => hafasId.startsWith(c.uic));
+  // a VzG-only country (Hungary) has no feed: its stations stay abroad
+  const own = Object.values(COUNTRIES).find((c) => !c.vzgOnly && hafasId.startsWith(c.uic));
   return own ? own.id === COUNTRY.id : COUNTRY.id === PRIMARY;
 };
 const DATA = join(dataDir("trains", COUNTRY), "departures");

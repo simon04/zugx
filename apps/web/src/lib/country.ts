@@ -12,8 +12,13 @@ export interface CountryInfo {
   uic: string;
   /** time zone of its timetable */
   timezone: string;
-  /** licence of its timetable data (attribution) */
-  licence: { name: string; url: string; source: string; page: string };
+  /** licence of its timetable data (attribution); none for a {@link CountryInfo.vzgOnly} country */
+  licence?: { name: string; url: string; source: string; page: string };
+  /**
+   * only VzG lines (from OSM), no timetable data (Hungary: MÁV's terms forbid republishing its
+   * GTFS): the selector offers it, the timetable views say there's nothing
+   */
+  vzgOnly?: boolean;
   /** last day its timetable data may be shown (licence limit; ISO date), see {@link usable} */
   dataUntil?: string;
 }
@@ -26,8 +31,8 @@ export function completeCountry(c: Partial<Omit<CountryInfo, "id">> | undefined)
     !!c.timezone &&
     !!c.name &&
     (["de", "en", "it", "sl", "es"] as const).every((l) => !!c.name![l]) &&
-    !!c.licence &&
-    (["name", "url", "source", "page"] as const).every((k) => !!c.licence![k])
+    (c.vzgOnly === true ||
+      (!!c.licence && (["name", "url", "source", "page"] as const).every((k) => !!c.licence![k])))
   );
 }
 
@@ -42,7 +47,8 @@ export const COUNTRIES: CountryInfo[] = Object.entries(
         name: c.name!,
         uic: c.uic!,
         timezone: c.timezone!,
-        licence: c.licence!,
+        ...(c.licence ? { licence: c.licence } : {}),
+        ...(c.vzgOnly ? { vzgOnly: true } : {}),
         ...(c.dataUntil ? { dataUntil: c.dataUntil } : {}),
       },
     ];
@@ -71,9 +77,15 @@ export function countryOfPath(path: string): string {
   return m && known(m[1]) ? m[1] : DEFAULT_COUNTRY;
 }
 
-/** the country of a HAFAS station id (UIC prefix), undefined for stations abroad */
+/** whether the selected country has timetable data (not only VzG lines) */
+export const hasTimetable = computed(() => !COUNTRIES.find((c) => c.id === country.value)?.vzgOnly);
+
+/**
+ * the country of a HAFAS station id (UIC prefix), undefined for stations abroad — and for a
+ * VzG-only country's, whose plans come from the first country's feed like the others abroad
+ */
 export const countryOfStation = (hafasId: string): string | undefined =>
-  COUNTRIES.find((c) => hafasId.startsWith(c.uic))?.id;
+  COUNTRIES.find((c) => !c.vzgOnly && hafasId.startsWith(c.uic))?.id;
 
 /**
  * whether a country's timetable data may still be shown: false after its `dataUntil` (Austria:

@@ -4,7 +4,14 @@ import { fromLocalInput, toLocalInput, viennaDate, viennaMinutes } from "./forma
 import { normalize, searchKeys } from "./normalize.ts";
 import { categoryBadgeColor } from "./products.ts";
 import countriesToml from "@zugx/gtfs/countries.toml";
-import { COUNTRIES, completeCountry, loadPerCountry, usable, usableFiles } from "./country.ts";
+import {
+  COUNTRIES,
+  completeCountry,
+  countryOfStation,
+  loadPerCountry,
+  usable,
+  usableFiles,
+} from "./country.ts";
 import { _setStations, searchStations } from "./stations.ts";
 import { dayIndex, daysSummary, runsOnDay, type TrainEntry } from "./trains.ts";
 import { b64url, unb64url } from "./url.ts";
@@ -169,6 +176,15 @@ describe("countries are independent", () => {
     for (const [id, c] of Object.entries(countriesToml as Record<string, object>))
       expect(completeCountry(c), id).toBe(true);
     expect(COUNTRIES.length).toBe(Object.keys(countriesToml).length);
+  });
+  it("a VzG-only country needs no licence, and its stations count as abroad", () => {
+    const name = { de: "Ungarn", en: "Hungary", it: "Ungheria", sl: "Madžarska", es: "Hungría" };
+    const hu = { name, uic: "55", timezone: "Europe/Budapest" };
+    expect(completeCountry(hu)).toBe(false);
+    expect(completeCountry({ ...hu, vzgOnly: true })).toBe(true);
+    expect(COUNTRIES.find((c) => c.id === "hu")?.vzgOnly).toBe(true);
+    expect(countryOfStation("5500017")).toBeUndefined();
+    expect(countryOfStation("8100002")).toBe("at");
   });
   it("a country whose file fails to load is left out, the others load", async () => {
     const warn = console.warn;
