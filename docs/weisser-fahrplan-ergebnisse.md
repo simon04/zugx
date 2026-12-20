@@ -599,52 +599,60 @@ Was die Zahlen **nicht** sind:
 
 ## 15. Zwischenfazit
 
-Was nach den ersten Experimenten feststeht – und was nicht. Die Zahlen in §§ 1–13 werden gerade
-auf den 16. November 2027 umgerechnet; die Aussagen hier hängen nicht an einzelnen Minuten.
+Stand 16. November 2027, nationales Modell (Fernverkehr + REX/CJX, 42 Knoten, 86
+Linienrichtungen), wenn nicht anders angegeben. Quelle jeder Zahl in Klammern.
 
-**Was trägt:**
+**Ergebnisse**
 
-1. **Das Werkzeug funktioniert.** `weiss` rechnet eine Netzgrafik für Österreich in Millisekunden
-   (national) bis Zehntelsekunden (ganzes Netz) durch und sucht in Minuten bis Stunden nach besseren
-   Minuten. Damit lassen sich Fragen wie „Was kostet ein Vollknoten in Linz?“ in einem Lauf
-   beantworten, statt sie zu schätzen.
-2. **Reisezeit ist das richtige Ziel, nicht die Umsteigewartezeit.** Das Lehrbuchmodell (PESP,
-   § 4) wird deutlich besser, die Fahrgäste merken davon fast nichts. Ein weißer Fahrplan sollte
-   gegen die Reisezeit von Tür zu Tür gerechnet werden.
-3. **Minuten allein bringen wenig.** Mit denselben Linien und Fahrzeiten gewinnt man national einige
-   Minuten, das Gerüst aus Westbahn, Südbahn und CJX bleibt fast, wo es ist. Was sich bewegt, sind
-   zweistündliche Linien und Zubringer. Der große Hebel liegt also nicht in der Netzgrafik bei
-   festem Angebot, sondern bei Linien, Takten und Fahrzeiten.
-4. **Vollknoten sind keine Gratisleistung, aber oft billig.** Einige Knoten kommen fast umsonst,
-   andere kosten spürbar Reisezeit; im ganzen Netz mit Regionalverkehr werden sie billiger als im
-   nationalen Modell. Ob ein Knoten ein Vollknoten sein soll, ist je Knoten zu entscheiden – mit
-   Nachfrage, nicht mit Linienzahlen.
-5. **Fahrzeitgewinne wirken nur mit neuer Netzgrafik.** Schneller fahren ohne neu gelegte Minuten
-   kann Reisezeit kosten, weil Anschlüsse reißen. Ausbau und Fahrplan gehören zusammen gerechnet.
-6. **Fahrzeuge sind ein eigener Hebel.** Die Wende-Luft heute ist groß; ein Fahrplan, der Wenden
-   mitplant, spart Fahrzeuge, ohne dass Fahrgäste es merken.
+1. **Neu gelegte Minuten bringen national 3,5′ (−1,7 %) und 5 Fahrzeuge.** Mittlere Reisezeit
+   201,8′ → 198,3′, Fahrzeuge im Grundtakt 122 → 117. _Beispiel:_ Linz – Leoben 210′ → 170′
+   (−40′), weil der zweistündliche REX Selzthal – Linz 45′ früher fährt. Verlierer gibt es auch:
+   Leoben – Hegyeshalom 214′ → 248′ (+34′). ([at/travel.md](weisser-fahrplan/at/travel.md))
+2. **Das Umsteigemodell (PESP) optimiert am Fahrgast vorbei.** Sein Optimum senkt die Punktzahl um
+   12 % (198 255 → 175 163), die mittlere Reisezeit steigt dabei um 0,8′ (201,8′ → 202,6′). Das
+   Reisezeitoptimum ist umgekehrt im Umsteigemodell 2 % schlechter als heute (203 092).
+   ([at/travel.md](weisser-fahrplan/at/travel.md))
+3. **Das Gerüst bleibt, die Ränder wandern.** 47 von 86 Richtungen verschieben sich, aber kein RJX,
+   RJ oder CJX um mehr als 2′. Die größten Verschiebungen sind REX und IR: REX Selzthal – Linz −45′,
+   REX Wels – Linz −28′, IR Klagenfurt – Graz ±27′. ([at/travel.md](weisser-fahrplan/at/travel.md))
+4. **Vollknoten kosten je Knoten 0 bis 3,3′.** Attnang-Puchheim wird für +0,28′ ein reiner
+   :00/:30-Knoten (62 % → 100 % der Halte), Graz kostet +0,86′ (32 % → 64 %), Bruck/Mur +1,31′,
+   Bischofshofen +3,26′. Innsbruck hat heute 0 % Halte um :00/:30 (es ist ein :15/:45-Knoten) und
+   kommt auch erzwungen nur auf 25 %. ([at/knoten.md](weisser-fahrplan/at/knoten.md))
+5. **Schneller fahren bringt nur mit neuer Netzgrafik viel.** 3′ schneller auf St. Pölten –
+   Amstetten senken die mittlere Reisezeit um 0,29′, mit neu gelegten Minuten um 1,03′ – 72 % des
+   Gewinns kommen aus der Netzgrafik. Auf Wien Hbf – Flughafen wird es ohne neue Lage sogar
+   0,55′ schlechter, mit neuer Lage 0,31′ besser.
+   ([at/minuten-reisezeit.md](weisser-fahrplan/at/minuten-reisezeit.md))
+6. **Bei den Wenden liegen 17 Fahrzeuge.** Die 32 Linien mit Wende an beiden Enden brauchen heute
+   122 Fahrzeuge, mit Mindestwendezeiten (10/6/4′) 105 (−14 %). _Beispiel:_ Der zweistündliche
+   REX Selzthal – Linz fährt 204′ hin und zurück und wendet 68′ bzw. 88′; mit 6′ Wende reichen 2
+   statt 3 Fahrzeuge. ([at/check.md](weisser-fahrplan/at/check.md), Wende-Luft)
+7. **Ein weißes Blatt landet beim selben Optimum wie heute.** Die beste von 48 Suchen ab
+   Zufallsminuten erreicht im Umsteigemodell genau den Wert der Suche ab heute (175 229); der
+   Median liegt 4 % darüber (182 597). ([at/explore.md](weisser-fahrplan/at/explore.md))
 
-**Was die Daten gelehrt haben:**
+**Daten**
 
-7. **Ein Referenztag muss baustellenfrei sein.** Der Standardtag der Netzgrafik liegt in den Sperren
-   von Korridor, Tauernbahn und Stammstrecke; das verschiebt die mittlere Reisezeit national um
-   rund 50′ und hätte jedes Ergebnis verzerrt. Jeder Tag wird vor dem Rechnen gegen das GTFS
-   geprüft (§ 14).
-8. **Das Netzmodell bildet Linien nach Zugnummern, nicht nach Trassen.** Saubere 2-Stunden-Takte
-   zerfallen, Linien enden an Landesgrenzen. `weiss` gleicht das aus; richtig gehört es in den
-   Netz-Build (§ 14, § 16).
+8. **Der Referenztag entscheidet mehr als jede Optimierung.** Am 9. März 2027 (Korridor, Tauern,
+   Stammstrecke gesperrt) liegt die mittlere Reisezeit national bei 252,7′, am 16. November bei
+   201,8′ – 51′ Unterschied gegenüber 3,5′ durch Optimierung. _Beispiel:_ Die RJX Innsbruck –
+   Salzburg fahren am 9. März über Zell am See, am 16. November über Rosenheim. (§ 14)
+9. **Das Netzmodell zerlegt Takte.** Der IR Innsbruck – Graz fährt laut ÖBB-GTFS alle zwei
+   Stunden (Selzthal :29/:35), steht im Modell aber ohne Takt, weil EC 163/164 einzelne Trassen
+   belegen und eigene Linien werden. Ohne die 120′-Regel in `weiss` fehlte er. (§ 14)
 
-**Was offen ist:**
+**Offen**
 
-- **Nachfrage:** Alle Gewichte sind Linienzahlen. Wer gewinnt und wer verliert, ist ohne echte
-  Nachfrage nicht belastbar.
-- **Wie gut die Suche ist:** Ohne exakten Solver ist unbekannt, wie weit die Heuristik vom Optimum
-  liegt; Unterschiede unter ≈ 0,5′ sind Rauschen.
-- **Kapazität:** Zugfolge nur an Knotenkanten; Blockabschnitte, Kreuzungen und Bahnsteige fehlen.
-  Jeder Vollknoten in Wien oder Linz ist bis dahin eine Vermutung.
-
-Der nächste Schritt ist darum nicht mehr Rechenzeit auf dieselbe Frage, sondern ein neuer
-Freiheitsgrad (Linien) und eine neue Zutat (Nachfrage), § 16.
+- **Nachfrage:** Die Gewichte sind Linienzahlen, nicht Fahrgäste. _Beispiel:_ Der REX St. Pölten –
+  Krems verschiebt sich um 28′; Krems gewinnt nach Westen (Innsbruck – Krems −32′, in 8 der 12
+  größten Gewinnerrelationen) und verliert nach St. Valentin (+28′) und Amstetten (+24′). Ob das
+  gut ist, hängt davon ab, wie viele Menschen in welche Richtung fahren – das weiß das Modell nicht.
+- **Güte der Suche:** Die sechs Suchen ab Zufallsminuten enden zwischen 198,8′ und 201,5′, die
+  beste ab heute bei 198,3′. Wie weit 198,3′ vom echten Optimum liegt, sagt erst eine untere
+  Schranke aus einem exakten Solver (§ 16).
+- **Kapazität:** Wien Hbf als Vollknoten kostet +0,74′ (28 % → 48 %); ob die Bahnsteige dafür
+  reichen, prüft das Modell nicht.
 
 ## 16. Wie weiter
 
