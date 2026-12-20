@@ -1246,20 +1246,31 @@ fn line_tracks(
     for ext in candidates.into_iter().flatten() {
         let mut ts: Vec<Track> = Vec::new();
         let mut paths: Vec<Vec<Edge>> = Vec::new();
+        let mut ratios: Vec<f64> = Vec::new();
+        let ratio_of = |t: &Track| (t.length - 2.0) / jmax(1.0, t.km_to - t.km_from);
         for &(track, d) in &runs {
             let mut path = shortest_path(&g.adj, ext.lo, ext.hi, |e| cost(e, d));
+            // the path the candidate is judged by: a much shorter path over crossovers drops a
+            // detour (via another line's station tracks), but must not change which candidate wins
+            let mut judged: Option<Vec<Edge>> = None;
             if let (Some(p), Some(_)) = (&path, d)
                 && let Some(alt) = shortest_path(&g.paths, ext.lo, ext.hi, |e| cost(e, d))
             {
                 let len = |p: &[Edge]| p.iter().fold(0.0, |s, e| s + e.len);
                 let sum = |p: &[Edge]| p.iter().fold(0.0, |s, e| s + cost(e, d));
-                if sum(&alt) < sum(p) - 1.0 && (len(&alt) - len(p)).abs() <= 0.005 * len(p) + 0.3 {
+                let tol = 0.005 * len(p) + 0.3;
+                if sum(&alt) < sum(p) - 1.0 && len(&alt) - len(p) <= tol {
+                    if len(p) - len(&alt) > tol {
+                        judged = path.take();
+                    }
                     path = Some(alt);
                 }
             }
             if let Some(path) = path
                 && let Some(t) = build_track(cx, &track.to_string(), &path)
             {
+                let judged = judged.and_then(|j| build_track(cx, &track.to_string(), &j));
+                ratios.push(ratio_of(judged.as_ref().unwrap_or(&t)));
                 ts.push(t);
                 paths.push(path);
             }
@@ -1271,10 +1282,7 @@ fn line_tracks(
             .get(1)
             .map(|p| p.iter().map(|e| ex.ways[e.way].id).collect());
         ts[0].net = Some(network_pieces(ex, &paths[0], other.as_ref()));
-        let ratio = ts
-            .iter()
-            .map(|t| (t.length - 2.0) / jmax(1.0, t.km_to - t.km_from))
-            .fold(f64::NEG_INFINITY, jmax);
+        let ratio = ratios.into_iter().fold(f64::NEG_INFINITY, jmax);
         if ratio <= 1.3 {
             return ts;
         }
