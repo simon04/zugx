@@ -86,13 +86,38 @@ fn main() {
             let today = prob.today();
             let t = std::time::Instant::now();
             let m = tr.matrix(&net, &today);
+            let pairs = m
+                .iter()
+                .flatten()
+                .filter(|t| **t > 0.0 && **t < travel::WINDOW as f64)
+                .count();
             println!(
-                "{} nodes, {} directions: mean travel time today {:.2}′, one evaluation {:.1} ms",
+                "{} nodes, {} directions, {pairs} connected pairs: mean travel time today {:.2}′, one evaluation {:.1} ms",
                 net.nodes.len(),
                 net.dirs.len(),
                 tr.mean(&m),
                 t.elapsed().as_secs_f64() * 1000.0
             );
+            // nodes that reach or are reached by the fewest others (islands, gaps)
+            if args.iter().any(|a| a == "--unreached") {
+                let n = net.nodes.len();
+                let mut miss: Vec<(usize, usize)> = (0..n)
+                    .map(|u| {
+                        let c = (0..n)
+                            .filter(|&v| {
+                                v != u
+                                    && (m[u][v] >= travel::WINDOW as f64 || m[v][u] >= travel::WINDOW as f64)
+                            })
+                            .count();
+                        (c, u)
+                    })
+                    .filter(|x| x.0 > 0)
+                    .collect();
+                miss.sort_by(|a, b| b.cmp(a));
+                for (c, u) in miss.iter().take(40) {
+                    println!("{c:4} {}", net.nodes[*u].name);
+                }
+            }
         }
         Some("taktmap") => {
             let root = arg(&args, "--root").unwrap_or_else(|| ".".into());

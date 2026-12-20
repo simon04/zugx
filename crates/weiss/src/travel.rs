@@ -106,6 +106,10 @@ impl Travel {
             for (j, &s) in starts.iter().enumerate() {
                 arr[u * k + j] = s;
                 pen[u * k + j] = 0;
+                for &(w, d) in &net.links[u] {
+                    arr[w * k + j] = s + d;
+                    pen[w * k + j] = 0;
+                }
             }
             for c in &conns[begin..] {
                 let mut m = on[c.trip];
@@ -134,6 +138,14 @@ impl Travel {
                             if g < arr[base + j].saturating_add(pen[base + j]) {
                                 arr[base + j] = c.arr;
                                 pen[base + j] = tpen[tb + j];
+                                // onward by tram/foot: one more change
+                                for &(w, d) in &net.links[c.to] {
+                                    let b = w * k + j;
+                                    if g + d + p < arr[b].saturating_add(pen[b]) {
+                                        arr[b] = c.arr + d;
+                                        pen[b] = tpen[tb + j] + p;
+                                    }
+                                }
                             }
                         }
                     }

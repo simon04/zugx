@@ -87,9 +87,15 @@ pub struct Net {
     pub edges: Vec<Edge>,
     /// lines without Takt (not optimised, listed for completeness)
     pub irregular: Vec<String>,
+    /// transfers between stations off the rail network: per node, (other node, minutes)
+    pub links: Vec<Vec<(usize, i32)>>,
     /// the parsed file, to write a modified copy (`write_json`)
     pub raw: Value,
 }
+
+/// stations without a track between them but a frequent link (node ids, minutes door to door):
+/// Linz Hbf – Urfahr by tram 3/4, 11′ ride plus waiting
+pub const LINKS: &[(&str, &str, i32)] = &[("Pat:44:41164", "Pat:44:41272", 15)];
 
 /// 1: only directions with a Takt in the data (`--strict-takt`), as before
 pub static STRICT: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
@@ -386,6 +392,15 @@ fn from_value(raw: Value) -> Net {
                 .collect()
         })
         .unwrap_or_default();
+    let mut links = vec![Vec::new(); nodes.len()];
+    // WEISS_NO_LINKS=1: without them, to compare
+    let use_links = std::env::var_os("WEISS_NO_LINKS").is_none();
+    for (a, b, m) in LINKS.iter().filter(|_| use_links) {
+        if let (Some(&a), Some(&b)) = (index.get(*a), index.get(*b)) {
+            links[a].push((b, *m));
+            links[b].push((a, *m));
+        }
+    }
     Net {
         day: str_of(raw.get("day")),
         source: str_of(raw.get("source")),
@@ -394,6 +409,7 @@ fn from_value(raw: Value) -> Net {
         dirs,
         edges,
         irregular,
+        links,
         raw,
     }
 }
