@@ -171,6 +171,15 @@ COUNTRY=dk TRAINS_YEAR=2027 vp run route:export
 vp run route:build
 ```
 
+Hungary: VzG only (`vzgOnly = true`, no feeds, no licence). MÁV's GTFS may not be republished without permission ([hungary-rail-data.md](hungary-rail-data.md)), so only the OSM steps run. The lines are MÁV's and GYSEV's numbers on `route=railway` relations (`osmRailwayRoutes`); km positions are sparse, so a line's ends come from its ways (`osmFewPositions`). The app offers Hungary for the lines and the network map; stations, trains and Bildfahrplan say there is no timetable, and Hungarian stations stay "abroad" (their departure plans come from Austria's feed). `route:build` leaves the country out.
+
+```sh
+curl -L -o .cache/hungary-YYMMDD.osm.pbf https://download.geofabrik.de/europe/hungary-latest.osm.pbf
+COUNTRY=hu vp run vzg:extract && COUNTRY=hu vp run vzg:build && COUNTRY=hu vp run vzg:boundaries && COUNTRY=hu vp run vzg:platforms
+```
+
+Known OSM gaps (2026-12-19) that split lines: a few metres at Balassagyarmat (78), Villány (65), Tapolca (26), Öregcsertő (153), 338 m at Szeghalom (127); line 64 Pécs–Bátaszék misses 9 km. Fix them in OSM, then rebuild.
+
 Austria 2027: MVO's rail GTFS (dataset 66, unzipped by hand into `.cache/at-mvo-2027`) plus the rail part of its Verbund feeds for the private railways (Stubaitalbahn, Zillertalbahn, GKB, StH, SLB, NÖVOG, WLB, Steiermarkbahn). `gtfs:rail --lines=…` also keeps the named tram-type lines (STB, BB), `--prefix=…:` keeps the feeds' ids (shared service ids like "TA+hC") apart; the commands are in `countries.toml`. A fix-up gives the Verbund platforms without a parent their station (`Pat:<state>:<nr>`) and numbers the unnumbered STB/WLB trips by their first departure.
 
 **Sheet check** (`COUNTRY=<id> vp run netz:check [sheet …]`, any country): compares every Bildfahrplan sheet with the timetable's trains on its reference day and lists, ranked by a score, runs cut where the train continues, stops between two sheet stations the sheet lacks ("off the sheet": another line, or missing stations), the route diagram's stations missing from the sheet (`lineStations`), stretches no train connects on any day, duplicate stations and runs going backwards. It keeps the scores in `.cache/netz-check-<id>.json` and shows the change against the previous run, so a fix that breaks other sheets stands out.

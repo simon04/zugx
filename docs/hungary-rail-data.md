@@ -81,7 +81,7 @@ Not checked: the Hungarian transposition of the Open Data Directive (EU) 2019/10
 
 ## What zugx can do without MÁV
 
-- **VzG for Hungary from OpenStreetMap** (lines, permitted speeds, curves, gradients; ODbL), like the other VzG countries. This needs no timetable data.
+- **VzG for Hungary from OpenStreetMap** (lines, permitted speeds, curves; ODbL), like the other VzG countries. Done 2026-12-20: 240 lines in `packages/vzg/data/hu`, Hungary a VzG-only country in the app ([data-flow.md](data-flow.md)). No gradients yet (elevation only for Austria).
 - **Cross-border trains** already in Austria's data (Railjets to Budapest, GYSEV to Sopron) keep showing their Austrian part.
 
 ## Next step

@@ -12,8 +12,9 @@ const { locale } = useI18n();
       <p>
         zugx zeigt Fahrplan- und Echtzeitdaten der Züge in Österreich, Deutschland, der Schweiz,
         Italien, Kroatien, Finnland, Norwegen, Schweden, Dänemark, Estland, Lettland, Litauen,
-        Rumänien, Slowenien und Spanien – schnell, kompakt und am Handy wie am Desktop. Diese Seite
-        erklärt alle Ansichten, die Bedienung und woher die Daten stammen.
+        Rumänien, Slowenien und Spanien (für Ungarn nur die Strecken aus OpenStreetMap) – schnell,
+        kompakt und am Handy wie am Desktop. Diese Seite erklärt alle Ansichten, die Bedienung und
+        woher die Daten stammen.
       </p>
       <nav aria-label="Inhalt" class="toc">
         <a href="#suche">Suche &amp; Verbindungen</a> · <a href="#abfahrten">Abfahrtstafel</a> ·
@@ -1415,8 +1416,8 @@ const { locale } = useI18n();
       <p>
         zugx shows timetable and realtime data of trains in Austria, Germany, Switzerland, Italy,
         Croatia, Finland, Norway, Sweden, Denmark, Estonia, Latvia, Lithuania, Romania, Slovenia and
-        Spain – fast, compact, on phone and desktop. This page explains all views, how to use them,
-        and where the data comes from.
+        Spain (for Hungary only the lines from OpenStreetMap) – fast, compact, on phone and desktop.
+        This page explains all views, how to use them, and where the data comes from.
       </p>
       <nav aria-label="Contents" class="toc">
         <a href="#suche">Search &amp; journeys</a> · <a href="#abfahrten">Station board</a> ·
