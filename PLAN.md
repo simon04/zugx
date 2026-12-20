@@ -736,7 +736,7 @@ Goal: a new view "VzG-Grafik" modelled on ÖBB's VzG pages (Strecke 10101 / REGE
    - km extremes: the largest connected component, then the largest run of positions without jumps (> 20 km, or much farther apart than their km difference).
    - chainage: OSM positions on the path → longest monotonic, plausible subsequence (outliers of other lines dropped) → linear interpolation, slope 1 beyond.
    - speeds per edge relative to increasing km, equal sections merged: `[kmFrom, kmTo, v increasing, v decreasing]`.
-   - curves: heading change over ±100 m on a 25 m resample → sections with radius < 3,000 m (median, 10 m).
+   - curves: signed curvature every 10 m from the heading change between the chords before and after (±100 m, ±30 m where that shows R < 250 m), cut into sections by a penalised least-squares fit of piecewise-constant asinh(curvature / 0.5 per km) → sections with radius < 3,000 m (median, 10 m); curvature next to path reversals (> 150° at a node) ignored. The first version (±100 m, one median per curved stretch) lost tight curves inside S-bends, e.g. the R 50 m hairpin at Mutters (Stubaitalbahn) came out as 190 m.
    - points: stations/halts/stops/signals/switches/level crossings on the path, stations beside it within 250 m; `measured` if the km is OSM's own.
 3. `scripts/explore*.ts`, `scripts/diagnose.ts`: the experiments (tag statistics, line coverage, detours).
 

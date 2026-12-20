@@ -172,9 +172,21 @@ fn lms(xs: &[Anchor], dir: f64) -> Vec<Anchor> {
     out
 }
 
-/// curve sections along a polyline: [sFrom, sTo, radius m] for radius < 3000 m
+/// curve sections along a polyline: [sFrom, sTo, radius m] for radius < 3000 m.
+///
+/// Signed curvature every 10 m from the heading change between the chords before and after a
+/// point: chords of 100 m, or 30 m where those show a radius below 250 m (long chords smear tight
+/// curves). A penalised least-squares fit of piecewise-constant curvature then cuts the line into
+/// sections, so an S-bend or a hairpin within a gentler curve keeps its own radius instead of
+/// disappearing in one median. The fit runs on asinh(curvature / 0.5 per km): about the log of
+/// the radius in tight curves and linear near the straight, so it weighs a 50 vs 60 m difference
+/// like a 2000 m curve vs the straight. Curvature next to a reversal of the path (a turn of more
+/// than 150° at one node, where the route doubles back at a junction) is ignored.
 fn curve_sections(pts: &[Coord], s: &[f64]) -> Vec<[f64; 3]> {
-    let (step, half, max) = (0.025, 0.1, 3000.0);
+    // sample step (km), short/long half chord (km), radius for the short chord (m), max radius (m)
+    let (step, short, long, tight, max) = (0.01, 0.03, 0.1, 250.0, 3000.0);
+    // curvature scale (1/km), penalty per section, longest section in samples
+    let (scale, penalty, window) = (0.5, 4.0, 300);
     let len = s[s.len() - 1];
     let mut rs: Vec<Coord> = Vec::new();
     let (mut x, mut i) = (0.0f64, 0usize);
@@ -190,47 +202,113 @@ fn curve_sections(pts: &[Coord], s: &[f64]) -> Vec<[f64; 3]> {
         ]);
         x += step;
     }
-    let k = crate::js_round(half / step) as usize;
+    let n = rs.len();
     let heading = |a: Coord, b: Coord| {
         libm::atan2(
             b[0] - a[0],
             (b[1] - a[1]) * libm::cos((a[0] * std::f64::consts::PI) / 180.0),
         )
     };
-    let mut radii = vec![f64::INFINITY; rs.len()];
-    let mut i = k;
-    while i + k < rs.len() {
-        let mut d = heading(rs[i], rs[i + k]) - heading(rs[i - k], rs[i]);
-        d = libm::atan2(libm::sin(d), libm::cos(d));
-        radii[i] = if d.abs() < 1e-9 {
-            f64::INFINITY
-        } else {
-            (half * 1000.0) / d.abs()
-        };
-        i += 1;
-    }
-    let mut out = Vec::new();
-    let mut start: isize = -1;
-    for i in 0..=radii.len() {
-        let curved = i < radii.len() && radii[i] < max;
-        if curved && start < 0 {
-            start = i as isize;
+    // signed curvature (1/km) with half chord `half`
+    let curvature = |half: f64| {
+        let k = crate::js_round(half / step) as usize;
+        let mut out = vec![0.0; n];
+        for i in k..n.saturating_sub(k) {
+            let d = heading(rs[i], rs[i + k]) - heading(rs[i - k], rs[i]);
+            out[i] = libm::atan2(libm::sin(d), libm::cos(d)) / half;
         }
-        if !curved && start >= 0 {
-            let st = start as usize;
-            let mut sec = radii[st..i].to_vec();
-            sec.sort_by(|a, b| ord(a - b));
-            if i - st >= 3 {
-                out.push([
-                    st as f64 * step,
-                    (i - 1) as f64 * step,
-                    crate::js_round(sec[sec.len() >> 1] / 10.0) * 10.0,
-                ]);
+        out
+    };
+    let (ks, kl) = (curvature(short), curvature(long));
+    let mut kappa: Vec<f64> = ks
+        .iter()
+        .zip(&kl)
+        .map(|(&a, &b)| if a.abs() * tight > 1000.0 { a } else { b })
+        .collect();
+    // reversals of the path: blank the curvature within one long chord
+    let mut prev: Option<f64> = None;
+    for i in 1..pts.len() {
+        if s[i] - s[i - 1] < 1e-6 {
+            continue;
+        }
+        let h = heading(pts[i - 1], pts[i]);
+        if let Some(g) = prev {
+            let d = h - g;
+            if libm::atan2(libm::sin(d), libm::cos(d)).abs() > 150f64.to_radians() {
+                let lo = ((s[i - 1] - long) / step).floor().max(0.0) as usize;
+                let hi = (((s[i - 1] + long) / step).ceil() as usize).min(n);
+                kappa[lo.min(n)..hi].fill(0.0);
             }
-            start = -1;
+        }
+        prev = Some(h);
+    }
+
+    // optimal partition: cost = Σ squared deviation of the scaled curvature from the section
+    // mean + penalty per section; prefix sums of the scaled curvature (u) and its square (q)
+    let (mut u, mut q) = (vec![0.0; n + 1], vec![0.0; n + 1]);
+    for (i, &v) in kappa.iter().enumerate() {
+        let w = libm::asinh(v / scale);
+        u[i + 1] = u[i] + w;
+        q[i + 1] = q[i] + w * w;
+    }
+    let mut best = vec![f64::INFINITY; n + 1];
+    let mut arg = vec![0usize; n + 1];
+    best[0] = 0.0;
+    for j in 1..=n {
+        for i in j.saturating_sub(window)..j {
+            let (m, s1) = ((j - i) as f64, u[j] - u[i]);
+            let v = best[i] + q[j] - q[i] - s1 * s1 / m + penalty;
+            if v < best[j] {
+                best[j] = v;
+                arg[j] = i;
+            }
         }
     }
-    out
+    let mut cuts = vec![n];
+    while let Some(&j) = cuts.last()
+        && j > 0
+    {
+        cuts.push(arg[j]);
+    }
+    cuts.reverse();
+
+    // curved sections (from, to, median curvature: the transitions at the ends of a section
+    // would pull its mean towards the straight), neighbours within 10 % merged
+    let median = |a: usize, b: usize| {
+        let mut v = kappa[a..b].to_vec();
+        v.sort_by(|x, y| ord(x - y));
+        v[v.len() >> 1]
+    };
+    let mut secs: Vec<(usize, usize, f64)> = Vec::new();
+    for w in cuts.windows(2) {
+        let (a, b) = (w[0], w[1]);
+        if b - a < 3 {
+            continue;
+        }
+        let k = median(a, b);
+        if k.abs() * max <= 1000.0 {
+            continue;
+        }
+        if let Some(last) = secs.last_mut()
+            && last.1 + 2 >= a
+            && last.2 * k > 0.0
+            && (last.2 / k).max(k / last.2) < 1.1
+        {
+            last.2 = median(last.0, b);
+            last.1 = b;
+            continue;
+        }
+        secs.push((a, b, k));
+    }
+    secs.iter()
+        .map(|&(a, b, k)| {
+            [
+                a as f64 * step,
+                (b - 1) as f64 * step,
+                crate::js_round(100.0 / k.abs()) * 10.0,
+            ]
+        })
+        .collect()
 }
 
 /// one step along a track: from node `a` to node `b` on way `way` (index into the extract's ways)
@@ -1485,6 +1563,42 @@ mod tests {
         let [from, to, radius] = curves[0];
         assert!(radius > 470.0 && radius < 530.0);
         assert!(from > 0.8 && to - from > 0.8);
+    }
+
+    #[test]
+    fn hairpin_in_s_bend() {
+        // straight, R 200 left (0.8 rad), R 50 right (3 rad), R 200 left, straight: the hairpin
+        // must keep its own radius instead of vanishing in the median of the whole bend
+        let k = (47f64).to_radians().cos();
+        let (mut p, mut h) = ([0.0f64, 0.0f64], 0.0f64); // x/y km, heading
+        let mut xy = vec![p];
+        let mut go = |len: f64, r: f64, xy: &mut Vec<[f64; 2]>| {
+            let mut d = 0.0;
+            while d < len {
+                if r != 0.0 {
+                    h += 0.002 / r;
+                }
+                p = [p[0] + 0.002 * h.cos(), p[1] + 0.002 * h.sin()];
+                xy.push(p);
+                d += 0.002;
+            }
+        };
+        go(0.5, 0.0, &mut xy);
+        go(0.2 * 0.8, 0.2, &mut xy);
+        go(0.05 * 3.0, -0.05, &mut xy);
+        go(0.2 * 0.8, 0.2, &mut xy);
+        go(0.5, 0.0, &mut xy);
+        let pts: Vec<Coord> = xy
+            .iter()
+            .map(|q| [47.0 + q[1] / 111.32, 11.0 + q[0] / 111.32 / k])
+            .collect();
+        let mut s = vec![0.0];
+        for i in 1..pts.len() {
+            s.push(s[i - 1] + dist_km(pts[i - 1], pts[i]));
+        }
+        let radii: Vec<f64> = curve_sections(&pts, &s).iter().map(|c| c[2]).collect();
+        assert!(radii.iter().any(|&r| (45.0..=55.0).contains(&r)), "{radii:?}");
+        assert!(radii.iter().any(|&r| (180.0..=220.0).contains(&r)), "{radii:?}");
     }
 
     #[test]
