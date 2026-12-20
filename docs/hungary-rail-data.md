@@ -1,6 +1,6 @@
 # Hungary: rail timetable data
 
-Status 2026-12-20: **not usable for zugx without MÁV's written permission.** The data exists, is free and covers MÁV, GYSEV and HÉV. But MÁV's terms of use forbid republishing it publicly without permission, and zugx publishes derived per-train and per-line data.
+Status 2026-12-20: **usable for zugx's own passenger information and analysis, but whether zugx may publish what it derives is a matter of interpretation.** The data exists, is free and covers MÁV, GYSEV and HÉV. MÁV's terms of use allow one's own passenger information, analysis and development, and forbid republishing "the data" publicly without permission. No written confirmation has been requested.
 
 ## The official source: MÁV's GTFS portal
 
@@ -38,8 +38,11 @@ In English: no reselling the data, changed or unchanged; **no public republicati
 
 What this means for zugx:
 
-- zugx's own passenger information (departure boards, train pages) arguably falls under "saját utastájékoztatási … célú felhasználás".
-- But the Bildfahrplan, Netzgrafik and train index are built from the GTFS and served as static files. That is a public republication of derived data, and it needs MÁV's permission.
+- **Covered, fairly clearly:** zugx's passenger information (departure boards, train pages). "Saját utastájékoztatási … célú felhasználás" implies showing times to the public.
+- **Arguably covered as analysis:** the Bildfahrplan, Netzgrafik and train index. They are evaluations of the timetable ("elemzési … célú felhasználás"). Against that, a Bildfahrplan shows every time of every train, so in content it is the timetable in another form. The ban targets "az adatokat nyilvánosan újra közölni" (republishing the data), not the purpose.
+- **The weakest point:** zugx serves the derived data as static files that anyone can download. That can be read as "harmadik fél részére továbbadni" (passing to third parties), whatever the purpose. Rendered pages are safer than downloadable data files.
+- **Never:** publishing or passing on the GTFS zip itself, reselling, commercial use of MÁV's server.
+- MÁV may suspend or exclude a user "értesítés nélkül" (without notice), and the interpretation is ultimately theirs.
 - The terms name no licence (no CC, no ODbL) and no attribution rule.
 - They have no clause allowing a service built on the data to be shown publicly. The sentence "publikusan elérhetőek" (publicly available) contradicts the ban on republication; MÁV has to resolve that, not us.
 - Contacts: `gtfs@mavcsoport.hu` (system, keys, data changes) and `eszrevetel@mavcsoport.hu` (comments, account deletion).
@@ -72,7 +75,7 @@ Delegated Regulation (EU) 2017/1926 (MMTIS), as amended by (EU) 2024/490:
 - **Art. 8(4):** "The terms and conditions for the use of the traffic and travel data provided via the national access point … may be determined through a licence agreement. Those conditions shall not unnecessarily restrict possibilities for reuse or be used to restrict competition. Licence agreements, whenever used, shall in any event impose as few restrictions on reuse as possible."
 - **Art. 8(3):** when data is reused, its source and update interval are indicated if the data holder requires it.
 
-A general ban on public republication is hard to square with "as few restrictions on reuse as possible". That is an argument for the request, not permission. Until MÁV answers in writing, zugx does not use Hungarian GTFS.
+A general ban on public republication is hard to square with "as few restrictions on reuse as possible". That supports a reading of the terms that allows zugx's use, but it does not replace one.
 
 Not checked: the Hungarian transposition of the Open Data Directive (EU) 2019/1024 (2012. évi LXIII. törvény as amended). njt.hu could not be reached.
 
@@ -83,4 +86,4 @@ Not checked: the Hungarian transposition of the Open Data Directive (EU) 2019/10
 
 ## Next step
 
-Register on the portal, and at the same time ask MÁV in writing (`gtfs@mavcsoport.hu`) for permission to publish derived data, with attribution. If the answer is yes, record its wording here and in `docs/europe-rail-data.md` before building anything.
+Not decided. A written confirmation from MÁV (`gtfs@mavcsoport.hu`) that zugx's use counts as own passenger information and analysis would remove the doubt, but is not planned. Without it, using Hungarian GTFS rests on zugx's own reading above. Prefer pages rendered from the data over publicly downloadable data files, and keep the GTFS itself private.
