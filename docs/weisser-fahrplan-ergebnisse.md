@@ -547,8 +547,25 @@ Was die Zahlen **nicht** sind, und wo die Daten Löcher haben:
     und fahren erst ab November wieder. Die Nordäste enden darum in Praterstern; Wiener Neustadt –
     Praterstern 47 km in 142′, Bruck/Leitha – Heiligenstadt 40 km in 144′.
   - **Linz Urfahr – Mühlkreisbahn** hat kein Gleis zum ÖBB-Netz; zum Hbf fahren die Straßenbahnen 3
-    und 4 (11′, mehrmals je Stunde). Dieser Übergang fehlt im Modell, daher die langsamsten Knoten
-    Österreichs.
+    und 4 (11′, mehrmals je Stunde). `weiss` kennt dafür jetzt einen Übergang Linz Hbf ↔ Urfahr mit
+    15′ (Fahrt plus Warten, zählt als Umstieg; `LINKS` in `model.rs`, zum Vergleich abschaltbar mit
+    `WEISS_NO_LINKS=1`). In Oberösterreich sind damit 276 Ortspaare mehr verbunden, im ganzen Netz
+    1 443. Die Läufe oben sind noch ohne diesen Übergang gerechnet.
+  - **WestBahn fehlt im nationalen Modell ganz** (keine einzige WB-Linie in `netz.toml`), obwohl sie
+    auf der Westbahn im 30′-Takt fährt. Die Ergebnisse für die Westbahn sind darum ohne den zweiten
+    Anbieter gerechnet.
+  - **Ganzes Netz: 58 regionale Fern- und REX-Linien fehlen.** `weiss … full` übernimmt aus den
+    Länder-Modellen nur S/R/Privatbahn und verlässt sich für Fernverkehr und REX auf das nationale
+    Modell. Dort fehlen aber u. a. REX Wien – Bratislava, Wien – Krems, Wien – Laa, Wien – Retz –
+    Znojmo, die Eisenstädter REX, die Badner Bahn und die WestBahn-Teilstücke. 37 Knoten sind
+    dadurch im ganzen Netz gar nicht erreichbar (`weiss bench full --unreached`), u. a. Eisenstadt,
+    Retz, Ötztal, St. Anton, Friesach, Bratislava. Sie fallen aus dem Mittelwert, weil nur
+    verbundene Paare zählen. Abhilfe: regionale FV/REX-Linien übernehmen, deren Zugnummern nicht im
+    nationalen Modell stehen, und an Ländergrenzen geschnittene Stücke über die Zugnummern
+    zusammennähen.
+  - **Dünne Linien durch Zerlegung:** Auch Regionallinien zerfallen nach Endbahnhof in Stücke mit 2–3
+    Fahrten (Salzkammergutbahn Attnang – Bad Aussee: 3 Fahrten, Hartberg – Fehring: 2) und fallen
+    dann als Einzelzüge heraus.
 
 ## 15. Wie weiter
 
