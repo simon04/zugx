@@ -1,0 +1,54 @@
+id = "209"
+ref = "209"
+name = "209: Budapest-Nyugati – Rákosrendező"
+operator = "MÁV"
+gauge = "1435"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.148
+kmTo = 3.076
+length = 2.899
+speeds = [[0.148, 0.7, 20, 20], [0.7, 3.076, 50, 50]]
+curves = [[0.378, 0.548, 870], [2.637, 2.837, 550]]
+points = [
+  { km = 0.148, kind = "station", label = "Nyugati pályaudvar", pos = [47.51128, 19.05647] },
+  { km = 0.155, kind = "station", label = "Budapest-Nyugati", pos = [47.51072, 19.05748], uic = "5510033" },
+  { km = 0.7, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 0.816, kind = "signal", label = "T5", signal = "catenary_mast,shunting", dir = -1, measured = true },
+  { km = 1.074, kind = "signal", label = "X", signal = "catenary_mast,main", dir = -1, measured = true },
+  { km = 1.503, kind = "signal", label = "C", signal = "catenary_mast,main", dir = 1, measured = true },
+  { km = 1.95, kind = "signal", label = "H", signal = "catenary_mast,main", dir = -1, measured = true },
+  { km = 2.36, kind = "signal", label = "A", signal = "catenary_mast,main", dir = 1, measured = true },
+  { km = 3.076, kind = "station", label = "Rákosrendező", uic = "5510082", pos = [47.5269, 19.09086] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}q~`H_hisB{IcRsFuP", v = 20 },
+  { line = "md_aHyljsBqw@aiCsCyGiJaN", v = 50 },
+]
+posts = [[1, 47.51583, 19.06738], [2, 47.52053, 19.07872], [3, 47.52554, 19.08925]]
+
+[[connections]]
+km = 0.148
+station = "Nyugati pályaudvar"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 0.036 },
+  { id = "70", ref = "70", name = "70: Budapest–Szob", km = 0.036 },
+]
+
+[[connections]]
+km = 0.155
+station = "Budapest-Nyugati"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 0.012 },
+]
+
+[[connections]]
+km = 3.076
+station = "Rákosrendező"
+lines = [
+  { id = "70", ref = "70", name = "70: Budapest–Szob", km = 3.111 },
+]

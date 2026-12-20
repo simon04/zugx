@@ -1,0 +1,61 @@
+id = "131a-szeged-vasutallomas-szeged-rokus"
+ref = "131A"
+name = "131A: Szeged vasútállomás–Szeged-Rókus"
+operator = "Szegedi␣Közlekedési␣Társaság;MÁV"
+gauge = "1435"
+wikidata = "Q56388740"
+from = "Szeged vasútállomás"
+to = "Szeged-Rókus"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -4.449
+kmTo = 1.233
+length = 5.667
+speeds = [[-4.449, 0.007, "", ""], [0.007, 0.143, 30, 30], [0.143, 0.358, 50, 50], [0.358, 0.879, 70, 70], [0.879, 1.233, 80, 80]]
+curves = [[-4.412, -4.372, 30], [-4.342, -4.292, 30], [-4.282, -4.222, 170], [-3.592, -3.452, 570], [-3.212, -3.072, 430], [-2.972, -2.902, 1680], [-2.842, -2.792, 1700], [-2.782, -2.762, 640], [-2.752, -2.632, 110], [-2.622, -2.592, 410], [-1.252, -1.092, 570], [-0.892, -0.852, 220], [-0.842, -0.772, 30], [-0.762, -0.742, 240], [-0.732, -0.702, 150], [-0.692, -0.632, 40], [-0.622, -0.562, 230], [-0.322, -0.262, 330], [-0.252, -0.192, 40], [-0.182, -0.132, 190], [-0.122, -0.012, 440], [-0.002, 0.118, 520], [0.658, 0.848, 610], [0.941, 1.129, 710]]
+points = [
+  { km = -4.449, kind = "station", label = "Szeged", uic = "5517228", pos = [46.23959, 20.14332] },
+  { km = -4.257, kind = "halt", label = "Galamb utca", uic = "5500701", pos = [46.24167, 20.14242] },
+  { km = -4.012, kind = "halt", label = "Bécsi körút", uic = "5500702", pos = [46.24361, 20.14391] },
+  { km = -3.473, kind = "halt", label = "Aradi vértanúk tere", uic = "5500703", pos = [46.24794, 20.14703] },
+  { km = -3.178, kind = "halt", label = "Somogyi utca", uic = "5500704", pos = [46.25054, 20.14774] },
+  { km = -2.892, kind = "halt", label = "Széchenyi tér", uic = "5500705", pos = [46.25281, 20.14944] },
+  { km = -2.36, kind = "halt", label = "Anna-kút (Kossuth Lajos sugárút)", pos = [46.2563, 20.14737] },
+  { km = -1.799, kind = "halt", label = "Rókusi templom", uic = "5500707", pos = [46.25938, 20.1416] },
+  { km = -1.576, kind = "halt", label = "Tavasz utca", uic = "5500708", pos = [46.26061, 20.1393] },
+  { km = -1.208, kind = "halt", label = "Damjanich utca", uic = "5500709", pos = [46.26263, 20.13551] },
+  { km = -0.717, kind = "halt", label = "Vásárhelyi Pál utca", uic = "5500710", pos = [46.26359, 20.13032] },
+  { km = -0.309, kind = "halt", label = "Pulz utca", uic = "5500711", pos = [46.26455, 20.12576] },
+  { km = -0.056, kind = "halt", label = "Rókus vasútállomás", uic = "5500712", pos = [46.26626, 20.12597] },
+  { km = -0.016, kind = "station", label = "Szeged-Rókus", uic = "5518531", pos = [46.26697, 20.12561] },
+  { km = 1.188, kind = "signal", label = "VT", signal = "catenary_mast,main", dir = 1, measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ggmyGyq{yBbHnGpFrC", v = 80 },
+  { line = "qvlyGud{yBbHrEpNzN", v = 70 },
+  { line = "{}kyGenzyB|H|H", v = 50 },
+  { line = "}skyGgdzyBbEpE", v = 30 },
+  { line = "ymkyGu}yyB`HzHpAS~Hq[OcBiDkBUcA~GsXpr@y_Br@G~TrP`QxC`CbA" },
+  { line = "ktgyGw{}yBLH", tunnel = true },
+  { line = "}sgyGm{}yBjc@vZt@QbA}CtAZ" },
+]
+posts = [[1, 46.27417, 20.13332], [0, 46.26664, 20.12645], [-1, 46.26353, 20.13315], [-2, 46.25828, 20.14367], [-3, 46.25197, 20.14874], [-4, 46.24371, 20.14398]]
+
+[[connections]]
+km = -4.449
+station = "Szeged"
+lines = [
+  { id = "135", ref = "135", name = "135: Szeged – Salonta", km = 185.058 },
+  { id = "140", ref = "140", name = "140: Cegléd–Szeged", km = 117.844 },
+]
+
+[[connections]]
+km = -0.016
+station = "Szeged-Rókus"
+lines = [
+  { id = "135", ref = "135", name = "135: Szeged – Salonta", km = 178.384 },
+]

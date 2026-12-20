@@ -1,0 +1,35 @@
+id = "351"
+ref = "351"
+name = "351: Ajka–Halimba"
+operator = "GYSEV"
+gauge = "1435"
+from = "Ajka"
+to = "Halimba"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.829
+length = 3.829
+speeds = [[0, 3.829, 35, 35]]
+curves = [[0.59, 0.71, 1940], [0.72, 0.84, 2020], [1.04, 1.65, 500], [1.99, 2.05, 1210], [2.06, 2.63, 410], [2.64, 2.71, 1380], [2.81, 3.1, 320], [3.11, 3.17, 2620], [3.18, 3.36, 1580], [3.54, 3.67, 1310]]
+points = [
+  { km = 3.825, kind = "station", label = "Ajka", uic = "5503996", pos = [47.10594, 17.57286] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.241, kmTo = 1.278, length = 37 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "sjj~GebbjBex@_WiGyDiE_HyBgIaDyk@_AgGyAkEsFqG_DqAqQLkDcA_BkAuIyMkL_OyIqI", v = 35 },
+]
+posts = [[0, 47.08026, 17.54675], [1, 47.0889, 17.55038], [2, 47.09306, 17.56081], [3, 47.10004, 17.56635]]
+
+[[connections]]
+km = 3.825
+station = "Ajka"
+lines = [
+  { id = "20", ref = "20", name = "20: Székesfehérvár–Szombathely", km = 80.086 },
+]

@@ -1,0 +1,32 @@
+id = "262e"
+ref = "262e"
+operator = "MÁV"
+gauge = "1435"
+from = "Hatvan-Rendező"
+to = "Hatvan"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.303
+length = 1.303
+speeds = [[0, 1.303, 40, 40]]
+curves = [[0.55, 0.91, 360]]
+points = [
+  { km = 0, kind = "station", label = "Hatvan", uic = "5511205", pos = [47.66313, 19.67123] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ke|aHw}`wBp^uDbEXfDbBpBxBzN`\\", v = 40 },
+]
+posts = [[0, 47.6631, 19.67084], [1, 47.65483, 19.66902]]
+
+[[connections]]
+km = 0
+station = "Hatvan"
+lines = [
+  { id = "80", ref = "80", name = "80: Budapest – Sátoraljaújhely oh.", km = 66.768 },
+  { id = "81", ref = "81", name = "81: Hatvan–Somoskőújfalu", km = 68.503 },
+]

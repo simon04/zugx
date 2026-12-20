@@ -1,0 +1,40 @@
+id = "17"
+ref = "17"
+operator = "BKV"
+gauge = "1435"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.567
+length = 1.567
+speeds = [[0, 0.939, "", 50], [0.939, 1.004, "", 30], [1.004, 1.515, "", 50], [1.515, 1.567, "", ""]]
+curves = [[0.42, 0.6, 240], [0.81, 0.9, 1750], [0.91, 1.04, 100], [1.05, 1.08, 710], [1.09, 1.21, 2190], [1.5, 1.53, 70]]
+points = [
+  { km = 0.037, kind = "halt", label = "Széll Kálmán tér M", pos = [47.50651, 19.02487] },
+  { km = 0.21, kind = "station", label = "Széll Kálmán tér", pos = [47.50773, 19.0263] },
+  { km = 0.267, kind = "signal", signal = "catenary_mast", dir = -1 },
+  { km = 0.272, kind = "halt", label = "Széna tér", pos = [47.50816, 19.02682] },
+  { km = 0.335, kind = "signal", signal = "catenary_mast", dir = -1 },
+  { km = 0.739, kind = "halt", label = "Mechwart liget", pos = [47.51081, 19.0315] },
+  { km = 1.33, kind = "halt", label = "Margit híd, budai hídfő H", pos = [47.51479, 19.03592] },
+  { km = 1.488, kind = "halt", label = "Margit híd, budai hídfő", uic = "5509019", pos = [47.51553, 19.03941] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}p}`HwvbsBOO", tunnel = true, v = 50 },
+  { line = "mq}`HgwbsBwTuXoJu^", v = 50 },
+  { line = "ur~`HspdsBqAsB", v = 30 },
+  { line = "gu~`HgtdsBcZ}L", v = 50 },
+  { line = "kp_aHebesB{AH" },
+]
+posts = [[0, 47.50623, 19.0246], [1, 47.51201, 19.03442]]
+
+[[connections]]
+km = 1.488
+station = "Margit híd, budai hídfő"
+lines = [
+  { id = "250", ref = "250", km = 0.906 },
+]

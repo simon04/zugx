@@ -1,0 +1,50 @@
+id = "egykori-jobbparti-koervasut"
+name = "Egykori Jobbparti körvasút"
+operator = "BKV"
+gauge = "1435"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.535
+length = 1.535
+speeds = [[0, 1.523, "", 50], [1.523, 1.535, "", 30]]
+curves = [[0.03, 0.07, 60], [0.08, 0.32, 800], [0.33, 0.42, 290], [0.43, 0.45, 1500], [0.46, 0.63, 240], [0.64, 0.69, 1230], [1, 1.19, 300]]
+points = [
+  { km = 0, kind = "station", label = "Budapest-Déli", uic = "5501016", pos = [47.49948, 19.02488] },
+  { km = 0, kind = "station", label = "Déli pályaudvar", pos = [47.50089, 19.0246] },
+  { km = 0.053, kind = "signal", signal = "catenary_mast", dir = -1 },
+  { km = 0.167, kind = "signal", signal = "catenary_mast", dir = -1 },
+  { km = 0.422, kind = "signal", signal = "catenary_mast", dir = -1 },
+  { km = 0.477, kind = "signal", signal = "catenary_mast", dir = -1 },
+  { km = 0.621, kind = "halt", label = "Széll Kálmán tér M", pos = [47.50651, 19.02487] },
+  { km = 0.794, kind = "station", label = "Széll Kálmán tér", pos = [47.50773, 19.0263] },
+  { km = 0.851, kind = "signal", signal = "catenary_mast", dir = -1 },
+  { km = 0.856, kind = "halt", label = "Széna tér", pos = [47.50816, 19.02682] },
+  { km = 0.919, kind = "signal", signal = "catenary_mast", dir = -1 },
+  { km = 1.323, kind = "halt", label = "Mechwart liget", pos = [47.51081, 19.0315] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_q|`HevbsBmAjAeJLiLe@gCu@", v = 50 },
+  { line = "ep}`HgvbsBg@_@", tunnel = true, v = 50 },
+  { line = "mq}`HgwbsBwTuXoJu^", v = 50 },
+  { line = "ur~`HspdsBI[", v = 30 },
+]
+posts = [[0, 47.50112, 19.02451], [1, 47.50918, 19.028]]
+
+[[connections]]
+km = 0
+station = "Budapest-Déli"
+lines = [
+  { id = "30", ref = "30", name = "30: Budapest-Déli–Murakeresztúr oh.", km = 0.099 },
+]
+
+[[connections]]
+km = 0
+station = "Déli pályaudvar"
+lines = [
+  { id = "30", ref = "30", name = "30: Budapest-Déli–Murakeresztúr oh.", km = -0.027 },
+]

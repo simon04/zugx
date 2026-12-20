@@ -1,0 +1,36 @@
+id = "217"
+ref = "217"
+name = "217: Kőbánya kiágazás–Rákos"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q134005776"
+from = "Kőbánya kiágazás"
+to = "Rákos"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.452
+length = 1.452
+speeds = [[0, 1.452, 80, 80]]
+curves = [[0.1, 0.42, 360], [0.52, 0.77, 570]]
+points = [
+  { km = 0.56, kind = "signal", label = "D", signal = "catenary_mast", dir = 1 },
+  { km = 1.257, kind = "signal", label = "K5", signal = "catenary_mast", dir = -1 },
+  { km = 1.396, kind = "station", label = "Rákos", pos = [47.48882, 19.17354], uic = "5510074" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "uyz`Hgh|sBaAoLR_Ix@mE~GeU|Jk|@", v = 80 },
+]
+posts = [[0, 47.49227, 19.1554], [1, 47.48997, 19.16777]]
+
+[[connections]]
+km = 1.396
+station = "Rákos"
+lines = [
+  { id = "120a", ref = "120a", name = "120a: Rákos–Újszász–Szolnok", km = 0.032 },
+  { id = "80", ref = "80", name = "80: Budapest – Sátoraljaújhely oh.", km = 7.698 },
+]

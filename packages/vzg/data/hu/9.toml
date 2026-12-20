@@ -1,0 +1,40 @@
+id = "9"
+ref = "9"
+name = "9: Fertőszentmiklós–Fertőújlak oh."
+operator = "GYSEV"
+gauge = "1435"
+wikidata = "Q873029"
+from = "Fertőszentmiklós"
+to = "Fertőújlak oh."
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 53.462
+kmTo = 64.245
+length = 10.746
+speeds = [[53.462, 53.925, 40, 40], [53.925, 54.307, 60, 60], [54.307, 64.245, 100, 100]]
+curves = [[53.898, 54.345, 290], [55.912, 56.154, 820], [61.209, 61.37, 780], [63.868, 64.059, 1200]]
+points = [
+  { km = 53.462, kind = "station", label = "Fertőszentmiklós", pos = [47.59968, 16.85993], uic = "5502667" },
+  { km = 55.918, kind = "halt", label = "Fertőszéplak-Fertőd", uic = "5502857", pos = [47.61773, 16.85071] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 54.1, kmTo = 54.11, length = 10 },
+  { kind = "bridge", kmFrom = 64.189, kmTo = 64.213, length = 26 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kbabHqs`fB~NfN`eCtzAfxGtbBdF`@h|Aa@", v = 100 },
+  { line = "qnpaH}dzeBxDaA|BsBdBcDjAqG", v = 60 },
+  { line = "g_paHixzeBdDyd@", v = 40 },
+]
+posts = [[64, 47.68637, 16.88206], [63, 47.67828, 16.87643], [62, 47.67017, 16.87088], [61, 47.6619, 16.86602], [60, 47.65322, 16.86294], [59, 47.64453, 16.85986], [58, 47.63585, 16.85677], [57, 47.62716, 16.8537], [56, 47.61846, 16.85074], [55, 47.60941, 16.8508], [54, 47.60091, 16.85302]]
+
+[[connections]]
+km = 53.462
+station = "Fertőszentmiklós"
+lines = [
+  { id = "8", ref = "8", name = "8: Győr–Sopron oh.", km = 60.392 },
+]

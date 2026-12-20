@@ -1,0 +1,33 @@
+id = "269"
+ref = "269"
+name = "269: Kecskemét alsó–Városföld elágazás"
+operator = "MÁV"
+gauge = "1435"
+from = "Kecskemét alsó"
+to = "Városföld elágazás"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.826
+kmTo = 1.292
+length = 2.115
+speeds = [[-0.826, 1.292, 40, 40]]
+curves = [[0.691, 1.122, 300]]
+points = [
+  { km = -0.826, kind = "station", label = "Kecskemét alsó", uic = "5516535", pos = [46.89543, 19.69148] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cnf}Go}iwBuHjHuBlDoAnFS~GpVd~B", v = 40 },
+]
+posts = [[1, 46.89859, 19.7146], [0, 46.89734, 19.70201]]
+
+[[connections]]
+km = -0.826
+station = "Kecskemét alsó"
+lines = [
+  { id = "142", ref = "142", name = "142: Budapest–Kecskemét", km = 88.53 },
+  { id = "152", ref = "152", name = "152: Fülöpszállás–Kecskemét", km = 3.465 },
+]

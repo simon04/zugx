@@ -1,0 +1,34 @@
+id = "27"
+ref = "27"
+name = "27: Lepsény–Hajmáskér"
+operator = "MÁV"
+gauge = "1435"
+from = "Lepsény"
+to = "Hajmáskér"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 7.723
+length = 7.723
+speeds = [[0, 7.723, 50, 50]]
+curves = [[1.76, 2.01, 300], [5.77, 6.06, 1170], [6.54, 6.93, 330], [6.94, 7.04, 1980]]
+points = [
+  { km = 4.759, kind = "halt", label = "Sóly", uic = "5545823", pos = [47.12997, 18.03795] },
+  { km = 6.747, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 7.723, kind = "station", label = "Hajmáskér", uic = "5503939", pos = [47.141, 18.00909] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}ln~GmjjmBag@hgCsBnFu{DbgDwE|F_Utb@cCxJGxInOlaA", v = 50 },
+]
+posts = [[0, 47.10111, 18.08055], [1, 47.10467, 18.06842], [2, 47.10875, 18.05684], [3, 47.11644, 18.05], [4, 47.12415, 18.04318], [5, 47.13185, 18.03637], [6, 47.13943, 18.02928], [7, 47.14324, 18.01836]]
+
+[[connections]]
+km = 7.723
+station = "Hajmáskér"
+lines = [
+  { id = "20", ref = "20", name = "20: Székesfehérvár–Szombathely", km = 36.311 },
+]

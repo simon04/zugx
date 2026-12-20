@@ -1,0 +1,33 @@
+id = "95"
+ref = "95"
+name = "95: Kazincbarcika–Rudabánya"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q549385"
+from = "Kazincbarcika"
+to = "Rudabánya"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.961
+length = 0.961
+speeds = [[0, 0.961, 40, 40]]
+curves = []
+points = [
+  { km = 0, kind = "station", label = "Kazincbarcika", uic = "5512781", pos = [48.26428, 20.62855] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qrqeHaa||BxXgfA", v = 40 },
+]
+posts = [[0, 48.26425, 20.62881]]
+
+[[connections]]
+km = 0
+station = "Kazincbarcika"
+lines = [
+  { id = "92", ref = "92", name = "92: Miskolc–Bánréve–Ózd", km = 24.643 },
+]

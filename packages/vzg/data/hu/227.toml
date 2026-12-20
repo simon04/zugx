@@ -1,0 +1,39 @@
+id = "227"
+ref = "227"
+name = "227: Soroksári út–Csepel elosztó"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q122922381"
+from = "Soroksári út"
+to = "Csepel elosztó"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.964
+length = 2.964
+speeds = [[0, 1.086, 25, 25], [1.086, 1.287, 5, 5], [1.287, 2.964, 25, 25]]
+curves = [[0.04, 0.13, 190], [0.14, 0.18, 760], [0.69, 0.84, 500], [0.85, 0.88, 1580], [0.89, 1.07, 330], [1.26, 1.7, 250], [1.71, 1.77, 1020]]
+points = [
+  { km = 1.603, kind = "station", label = "Pesterzsébet felső", uic = "5519729", pos = [47.43812, 19.09368] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.086, kmTo = 1.287, length = 201 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ygp`HsglsBlByG~Dsq@pBkPEiI", v = 25 },
+  { line = "_{o`Hw~nsBk@oO", v = 5 },
+  { line = "k|o`HgoosBs@eFoBcEiDcCgDGqdAj\\", v = 25 },
+]
+posts = [[0, 47.43821, 19.07338], [1, 47.43609, 19.08618], [2, 47.44169, 19.09168]]
+
+[[connections]]
+km = 1.603
+station = "Pesterzsébet felső"
+lines = [
+  { id = "150", ref = "150", name = "150: Budapest–Kelebia", km = 4.281 },
+  { id = "252", ref = "252", km = 3.79 },
+]

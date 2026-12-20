@@ -1,0 +1,38 @@
+id = "32"
+ref = "32"
+name = "32: Érd alsó elágazás–Érd"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q115453673"
+from = "Érd alsó elágazás"
+to = "Érd"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.482
+length = 1.482
+speeds = [[0, 1.482, 80, 80]]
+curves = [[0.742, 0.802, 810], [0.812, 1.302, 350], [1.312, 1.382, 1670]]
+points = [
+  { km = 0.145, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 0.225, kind = "signal", label = "E", signal = "catenary_mast", dir = -1 },
+  { km = 1.482, kind = "station", label = "Érd", uic = "5505827", pos = [47.3697, 18.90085] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.284, kmTo = 1.303, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wgc`HynjrBaJl@oD]}D_CyC}EeBgIcFil@eC}R", v = 80 },
+]
+posts = [[1, 47.37571, 18.9016], [0, 47.37833, 18.9142]]
+
+[[connections]]
+km = 1.482
+station = "Érd"
+lines = [
+  { id = "40", ref = "40", name = "40: Budapest–Pécs", km = 18.648 },
+]

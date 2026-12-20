@@ -1,0 +1,32 @@
+id = "277"
+ref = "277"
+name = "277: Nyíregyháza-Északi kitérő – Sóstóhegy elágazás"
+operator = "MÁV"
+gauge = "1435"
+from = "Nyíregyháza-Északi kitérő"
+to = "Sóstóhegy elágazás"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.839
+length = 0.839
+speeds = [[0, 0.839, 40, 40]]
+curves = [[0.1, 0.7, 300]]
+points = [
+  { km = 0.839, kind = "station", label = "Nyíregyháza-Északi kitérő", uic = "5542135", pos = [47.9662, 21.68587] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kkwcHmflcClEtDrBjD`AdDb@xGWdGyAfG_IvJ", v = 40 },
+]
+posts = [[0, 47.96614, 21.69463]]
+
+[[connections]]
+km = 0.839
+station = "Nyíregyháza-Északi kitérő"
+lines = [
+  { id = "100c", ref = "100c", name = "100c: Mezőzombor–Nyíregyháza", km = 42.578 },
+]

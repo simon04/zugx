@@ -1,0 +1,45 @@
+id = "43"
+ref = "43"
+name = "43: Mezőfalva–Rétszilas"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q3239688"
+from = "Mezőfalva"
+to = "Rétszilas"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 68.781
+kmTo = 88.132
+length = 19.326
+speeds = [[68.781, 88.132, 100, 100]]
+curves = [[73.351, 73.771, 770], [73.891, 74.031, 630], [86.351, 86.491, 2110], [86.501, 87.231, 570], [87.241, 87.354, 2080]]
+points = [
+  { km = 71.784, kind = "stop", label = "Nagykarácsony felső", pos = [46.86597, 18.783], uic = "5506619" },
+  { km = 74.296, kind = "stop", label = "Nagykarácsony", pos = [46.84858, 18.76546], uic = "5506627" },
+  { km = 82.706, kind = "stop", label = "Alap", pos = [46.832, 18.65753], uic = "5506635" },
+  { km = 84.315, kind = "stop", label = "Rétszilas alsó", pos = [46.8289, 18.63689], uic = "5506676" },
+  { km = 88.132, kind = "station", label = "Rétszilas", uic = "5505942", pos = [46.81379, 18.6013] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 69.336, kmTo = 69.347, length = 11 },
+  { kind = "bridge", kmFrom = 71.749, kmTo = 71.772, length = 23 },
+  { kind = "bridge", kmFrom = 74.806, kmTo = 74.824, length = 19 },
+  { kind = "bridge", kmFrom = 80.689, kmTo = 80.707, length = 18 },
+  { kind = "bridge", kmFrom = 81.544, kmTo = 81.555, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{he}G_vvqBrdAxt@pJhF~nCvnAvL~GjEjFvDbHbClIxAnFz@fIb}BrvXxC`e@pKnjCjAdHrBvGbDfFnDjDlEhBxEr@lm@tC", v = 100 },
+]
+posts = [[69, 46.8888, 18.79786], [70, 46.88085, 18.7917], [71, 46.87256, 18.78664], [72, 46.86416, 18.78196], [73, 46.85574, 18.77732], [74, 46.84917, 18.76921], [75, 46.84718, 18.75638], [76, 46.84523, 18.74355], [77, 46.84327, 18.73072], [78, 46.84123, 18.71791], [79, 46.83934, 18.70506], [80, 46.83739, 18.69222], [81, 46.8354, 18.6794], [82, 46.83343, 18.66658], [83, 46.83147, 18.65375], [84, 46.82947, 18.64093], [85, 46.82782, 18.62802], [86, 46.82668, 18.61498], [87, 46.82359, 18.60324], [88, 46.81503, 18.60157]]
+
+[[connections]]
+km = 88.132
+station = "Rétszilas"
+lines = [
+  { id = "40", ref = "40", name = "40: Budapest–Pécs", km = 88.117 },
+  { id = "46", ref = "46", name = "46: Rétszilas–Bátaszék", km = 88.128 },
+]

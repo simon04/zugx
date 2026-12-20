@@ -1,0 +1,35 @@
+id = "250a"
+ref = "250a"
+operator = "MÁV-HÉV"
+gauge = "1435"
+from = "Margit híd, budai hídfő felszíni állomás"
+to = "Komjádi elágazás"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.274
+length = 0.274
+speeds = [[0, 0.175, 20, 20], [0.175, 0.197, 40, 40], [0.197, 0.274, 30, 30]]
+curves = []
+points = [
+  { km = 0, kind = "halt", label = "Margit híd, budai hídfő", uic = "5509019", pos = [47.51553, 19.03941] },
+  { km = 0.001, kind = "signal", label = "Ba/Z4", signal = "catenary_mast", dir = -1 },
+  { km = 0.175, kind = "signal", label = "Ba/V4", signal = "catenary_mast", dir = 1 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ux_aHmqesBuHzA", v = 20 },
+  { line = "kb`aHqnesBe@D", v = 40 },
+  { line = "qc`aHknesBgCb@", v = 30 },
+]
+posts = [[0, 47.51771, 19.03911]]
+
+[[connections]]
+km = 0
+station = "Margit híd, budai hídfő"
+lines = [
+  { id = "250", ref = "250", km = 0.906 },
+]

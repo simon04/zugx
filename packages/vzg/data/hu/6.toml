@@ -1,0 +1,48 @@
+id = "6"
+ref = "6"
+name = "6: Bicske–Székesfehérvár"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q794632"
+from = "Bicske"
+to = "Székesfehérvár"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.73
+length = 5.73
+speeds = [[0, 0.245, 15, 15], [0.245, 5.73, 25, 25]]
+curves = [[0.1, 0.21, 1250], [0.57, 0.61, 870], [0.62, 1.11, 260], [1.12, 1.15, 2030], [1.16, 1.19, 740], [1.2, 1.55, 250], [1.56, 1.85, 1710], [2.15, 2.33, 300], [2.51, 2.69, 340], [2.92, 3.15, 260], [4.12, 4.48, 310], [5.02, 5.63, 360]]
+points = [
+  { km = 0.155, kind = "station", label = "Puskás Akadémia", pos = [47.46641, 18.59458] },
+  { km = 3.411, kind = "station", label = "Felcsút", pos = [47.44097, 18.58789] },
+  { km = 5.581, kind = "station", label = "Alcsútdoboz Arborétum", pos = [47.42392, 18.5835] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.344, kmTo = 2.36, length = 16 },
+  { kind = "bridge", kmFrom = 3.716, kmTo = 3.733, length = 17 },
+  { kind = "bridge", kmFrom = 3.968, kmTo = 3.981, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{_v`HoqnpBdKmH", v = 15 },
+  { line = "usu`H}znpBpQsN|B_ApDA|B|@|BhCtAjElBhRhBxDdDxB~MTvXsBzSlGnWNtt@`p@rDxAdDAnC_Aj`@oVtEAlDjA|EdFnBnGj@|I", v = 25 },
+]
+posts = [[0, 47.46766, 18.59368], [1, 47.45975, 18.5966], [2, 47.45304, 18.59158], [3, 47.44419, 18.59052], [4, 47.43649, 18.58372], [5, 47.42833, 18.58568]]
+
+[[connections]]
+km = 0.155
+station = "Puskás Akadémia"
+lines = [
+  { id = "306", ref = "306", name = "Vál-völgyi kisvasút", km = 0.155 },
+]
+
+[[connections]]
+km = 5.581
+station = "Alcsútdoboz Arborétum"
+lines = [
+  { id = "306", ref = "306", name = "Vál-völgyi kisvasút", km = 5.581 },
+]

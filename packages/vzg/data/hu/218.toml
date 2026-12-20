@@ -1,0 +1,36 @@
+id = "218"
+ref = "218"
+name = "218: Rákosrendező–Rákosrendező elágazás"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q133898219"
+from = "Rákosrendező"
+to = "Rákosrendező elágazás"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.515
+length = 2.515
+speeds = [[0, 2.515, 60, 60]]
+curves = []
+points = [
+  { km = 0.784, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 0.785, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 2.321, kind = "station", label = "Rákosrendező", uic = "5510082", pos = [47.5269, 19.09086] },
+  { km = 4.681, kind = "signal", label = "J", signal = "catenary_mast", dir = 1, measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ofeaHujrsBtMlEfVdMhwAfgA", v = 60 },
+]
+posts = [[0, 47.54552, 19.10459], [1, 47.53722, 19.09956], [2, 47.52936, 19.09309]]
+
+[[connections]]
+km = 2.321
+station = "Rákosrendező"
+lines = [
+  { id = "70", ref = "70", name = "70: Budapest–Szob", km = 3.111 },
+]

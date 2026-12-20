@@ -1,0 +1,33 @@
+id = "400i"
+ref = "400i"
+operator = "MÁV"
+gauge = "1520"
+from = "Záhony elágazás (széles)"
+to = "Záhony (széles)"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.437
+length = 4.437
+speeds = [[0, 4.437, 40, 40]]
+curves = [[0.83, 1.32, 990], [1.33, 1.63, 2840], [2.92, 3.15, 1340], [3.44, 3.6, 470], [3.69, 3.86, 520]]
+points = [
+  { km = 1.258, kind = "halt", label = "Tiszabezdéd", uic = "5514167", pos = [48.37086, 22.14447] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ejdfH_`cfC_p@_SsIqF{C{CkLsRkv@kcBiPeUsMsKqZ_b@", v = 40 },
+]
+posts = [[0, 48.36019, 22.13904], [1, 48.36883, 22.14276], [2, 48.37522, 22.15209], [3, 48.38094, 22.16254], [4, 48.38803, 22.17077]]
+
+[[connections]]
+km = 1.258
+station = "Tiszabezdéd"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 338.39 },
+  { id = "284", ref = "284", km = 105.106 },
+  { id = "400", ref = "400", km = 13.778 },
+]

@@ -1,0 +1,43 @@
+id = "115"
+ref = "115"
+name = "115: Mátészalka–Nagykároly"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q609580"
+from = "Mátészalka"
+to = "Nagykároly"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 10.236
+kmTo = 33.056
+length = 22.777
+speeds = [[10.236, 33.056, 50, 50]]
+curves = [[13.749, 13.999, 320], [14.409, 14.619, 330], [15.299, 15.489, 570], [16.099, 16.369, 410], [17.449, 17.84, 500], [17.85, 18.37, 2400], [19.85, 20.04, 1960], [21.211, 21.401, 420], [21.441, 21.641, 390], [21.651, 21.821, 330], [22.261, 22.471, 330], [26.325, 26.545, 520], [29.346, 29.877, 500], [30.318, 30.829, 500], [32.279, 32.459, 540]]
+points = [
+  { km = 11.076, kind = "station", label = "Ágerdőmajor", uic = "5516105", pos = [47.77638, 22.42914] },
+  { km = 15.927, kind = "station", label = "Tiborszállás", pos = [47.81527, 22.40282], uic = "5515990" },
+  { km = 21.954, kind = "station", label = "Nagyecsed", pos = [47.86489, 22.3855], uic = "5515982" },
+  { km = 27.572, kind = "stop", label = "Nyírcsaholy", pos = [47.90806, 22.34829], uic = "5515974" },
+  { km = 33.056, kind = "station", label = "Mátészalka", uic = "5515495", pos = [47.95085, 22.31359] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 17.9, kmTo = 17.954, length = 54 },
+  { kind = "bridge", kmFrom = 23.151, kmTo = 23.162, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ebqbHe||gCaiDtbDsDx@g_@@gl@p\\ej@vJ_Gs@w|@sa@cFy@mF^wPxHcIhFymAxbAebA|k@_OrBqJtEm\\lEiC`AwvDfbEaDpBk|C~gAuF|FeDfImJdr@qBtGeEpGkEtC_qAbd@iQjNwOpO", v = 50 },
+]
+posts = [[11, 47.77587, 22.42983], [12, 47.7834, 22.42255], [13, 47.79094, 22.41527], [14, 47.79871, 22.40892], [15, 47.80733, 22.40632], [16, 47.81592, 22.40268], [17, 47.82448, 22.40573], [18, 47.83302, 22.40715], [19, 47.84092, 22.40079], [20, 47.84849, 22.39433], [21, 47.8567, 22.38886], [22, 47.86529, 22.38535], [23, 47.8732, 22.37968], [24, 47.88051, 22.37189], [25, 47.88781, 22.36409], [26, 47.89512, 22.35629], [27, 47.90316, 22.35063], [28, 47.91175, 22.34667], [29, 47.92034, 22.34271], [30, 47.92683, 22.33493], [31, 47.93223, 22.32554], [32, 47.94084, 22.32166], [33, 47.9488, 22.31566]]
+
+[[connections]]
+km = 33.056
+station = "Mátészalka"
+lines = [
+  { id = "110", ref = "110", name = "110: Apafa–Mátészalka", km = 57.158 },
+  { id = "111", ref = "111", name = "111: Mátészalka–Záhony", km = 33.46 },
+  { id = "113-2", ref = "113 (2)", name = "113 (2): Mátészalka–Zajta", km = 49.852 },
+]

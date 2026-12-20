@@ -1,0 +1,57 @@
+id = "77"
+ref = "77"
+name = "77: Aszód–Vácrátót"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q523192"
+from = "Aszód"
+to = "Vácrátót"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 9.197
+kmTo = 24.456
+length = 15.223
+speeds = [[9.197, 24.456, 80, 80]]
+curves = [[9.827, 9.977, 820], [10.214, 10.803, 410], [10.814, 10.867, 1590], [10.877, 10.959, 1630], [10.969, 11.61, 500], [11.7, 11.911, 790], [12.111, 12.332, 1100], [13.044, 13.355, 630], [13.445, 13.836, 510], [13.846, 13.947, 1190], [13.957, 14.067, 1820], [14.077, 14.277, 390], [14.357, 14.738, 1040], [14.879, 15.209, 990], [15.28, 15.641, 810], [16.522, 16.873, 2070], [17.039, 17.133, 1390], [17.143, 17.545, 600], [17.555, 17.645, 1820], [17.976, 18.417, 1000], [18.938, 19.029, 1520], [19.039, 19.36, 610], [19.37, 19.46, 1930], [19.932, 20.654, 500], [20.744, 21.034, 710], [21.265, 21.576, 500], [21.686, 21.977, 550], [22.087, 22.338, 530], [23.01, 23.411, 510], [23.561, 23.993, 500]]
+points = [
+  { km = 9.627, kind = "station", label = "Galgamácsa", pos = [47.69387, 19.39259], uic = "5510827" },
+  { km = 9.629, kind = "stop", label = "Galgamácsa", pos = [47.6939, 19.39273] },
+  { km = 14.088, kind = "stop", label = "Váckisújfalu", pos = [47.70518, 19.34042], uic = "5541202" },
+  { km = 14.139, kind = "stop", label = "Váckisújfalu", pos = [47.70517, 19.34003] },
+  { km = 20.414, kind = "halt", label = "Kisnémedi", uic = "5541210", pos = [47.7243, 19.26504] },
+  { km = 23.068, kind = "signal", label = "BEj", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 23.774, kind = "signal", label = "B", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 24.211, kind = "signal", label = "K2", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 24.456, kind = "station", label = "Vácrátót", pos = [47.73288, 19.21777], uic = "5510835" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 11.269, kmTo = 11.296, length = 27 },
+  { kind = "bridge", kmFrom = 13.633, kmTo = 13.652, length = 19 },
+  { kind = "bridge", kmFrom = 14.049, kmTo = 14.064, length = 15 },
+  { kind = "bridge", kmFrom = 19.518, kmTo = 19.553, length = 34 },
+  { kind = "bridge", kmFrom = 20.437, kmTo = 20.473, length = 36 },
+  { kind = "bridge", kmFrom = 21.367, kmTo = 21.39, length = 22 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "crabHshkuBi_@va@}K|QyB`GkA~JTjKxAfH~GzQhA~JCnKsAvJeKjXiFfSeBpJcLt~@_@dKr@xSEhGiA~JkM`\\wChXsKbd@iE|^sBdJwb@rdA{Vhb@iDpMk@`Gq@ph@s@nOyBrNiMfl@aB|NPpOdEbp@@jGa@bG{BzJkC~EyD~DaNdJ{MzWyAdFy@zF_BvY{G~VuAhJ_Evz@GjI`AbK|HhXrA~JArKcD~g@", v = 80 },
+]
+posts = [[10, 47.69652, 19.38968], [11, 47.69719, 19.3784], [12, 47.69953, 19.36649], [13, 47.70251, 19.35396], [14, 47.70442, 19.3415], [15, 47.70815, 19.32951], [16, 47.71217, 19.3178], [17, 47.718, 19.3077], [18, 47.7206, 19.29555], [19, 47.72376, 19.28317], [20, 47.72317, 19.27011], [21, 47.72864, 19.26079], [22, 47.73229, 19.24897], [23, 47.73437, 19.23615], [24, 47.73217, 19.22366]]
+
+[[connections]]
+km = 14.088
+station = "Váckisújfalu"
+lines = [
+  { id = "75", ref = "75", name = "75: Vác–Balassagyarmat", km = 6.271 },
+]
+
+[[connections]]
+km = 24.456
+station = "Vácrátót"
+lines = [
+  { id = "71", ref = "71", name = "71: Budapest–Vácrátót–Vác", km = 24.457 },
+  { id = "75", ref = "75", name = "75: Vác–Balassagyarmat", km = -4.02 },
+]

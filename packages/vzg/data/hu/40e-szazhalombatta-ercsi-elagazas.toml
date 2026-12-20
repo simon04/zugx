@@ -1,0 +1,44 @@
+id = "40e-szazhalombatta-ercsi-elagazas"
+ref = "40E"
+name = "40E: Százhalombatta–Ercsi elágazás"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q113452526"
+from = "Százhalombatta"
+to = "Ercsi elágazás"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 24.251
+kmTo = 35.98
+length = 11.706
+speeds = [[24.251, 35.98, 120, 120]]
+curves = [[24.765, 25.174, 960], [26.162, 26.89, 1210], [27.674, 28.314, 730], [31.374, 31.724, 1030], [32.554, 32.864, 800], [33.504, 33.894, 610], [34.774, 35.454, 1210]]
+points = [
+  { km = 24.251, kind = "station", label = "Százhalombatta", pos = [47.32258, 18.89931], uic = "5505835" },
+  { km = 24.472, kind = "signal", label = "V2", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 25.133, kind = "signal", label = "C", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 27.939, kind = "station", label = "Dunai Finomító", pos = [47.29429, 18.87908], uic = "5505843" },
+  { km = 33.236, kind = "station", label = "Ercsi", pos = [47.24703, 18.87538], uic = "5505850" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{ty_HsejrBt_@yC`KZpa@`Nb^zNxHlF|H|IjCvEj`@`~@bI~HjI|CfLhA`zAvFbnAfO|K_@nt@yO~FPhMnBrVjHlDlBzEvEvZ~n@tKrQzFpGfGxEjGrCf`@`L", v = 120 },
+]
+posts = [[25, 47.31542, 18.89962], [26, 47.30702, 18.89578], [27, 47.30004, 18.88876], [28, 47.29417, 18.87903], [29, 47.2853, 18.8774], [30, 47.27633, 18.87663], [31, 47.26742, 18.87482], [32, 47.25853, 18.87488], [33, 47.2497, 18.87637], [34, 47.24183, 18.87087], [35, 47.23565, 18.86129]]
+
+[[connections]]
+km = 24.251
+station = "Százhalombatta"
+lines = [
+  { id = "40", ref = "40", name = "40: Budapest–Pécs", km = 24.177 },
+]
+
+[[connections]]
+km = 27.939
+station = "Dunai Finomító"
+lines = [
+  { id = "40", ref = "40", name = "40: Budapest–Pécs", km = 27.941 },
+]

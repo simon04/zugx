@@ -1,0 +1,33 @@
+id = "300b"
+ref = "300b"
+operator = "GYSEV"
+gauge = "1435"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.24
+length = 2.24
+speeds = [[0, 2.24, 40, 40]]
+curves = [[0.38, 0.53, 890], [0.63, 0.86, 370], [0.93, 1.12, 290], [1.13, 1.25, 1140], [1.73, 1.99, 850], [2, 2.13, 260]]
+points = [
+  { km = 0, kind = "station", label = "Sopron", pos = [47.67765, 16.58689], uic = "5502725" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.816, kmTo = 0.833, length = 17 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "g`_bH{rfdBjQuYzGmPjN_MrD}HjWib@dKcJ~HqA", v = 40 },
+]
+posts = [[0, 47.67764, 16.58686], [1, 47.67112, 16.59583], [2, 47.66454, 16.60485]]
+
+[[connections]]
+km = 0
+station = "Sopron"
+lines = [
+  { id = "524", ref = "524", name = "524: Sopron–Loipersbach-Schattendorf", km = 33.08 },
+  { id = "8", ref = "8", name = "8: Győr–Sopron oh.", km = 84.292 },
+]

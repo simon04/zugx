@@ -1,0 +1,46 @@
+id = "524"
+ref = "524"
+name = "524: Sopron–Loipersbach-Schattendorf"
+operator = "MÁV"
+gauge = "1435"
+from = "Sopron"
+to = "Loipersbach-Schattendorf"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 25.437
+kmTo = 33.08
+length = 7.642
+speeds = [[25.437, 30.69, 120, 120], [30.69, 31.369, 60, 60], [31.369, 32.518, 80, 80], [32.518, 33.08, 40, 40]]
+curves = [[25.539, 26.129, 1150], [28.32, 28.86, 1260], [30.73, 31.41, 960], [32.18, 32.34, 1170], [32.53, 32.67, 380], [32.68, 32.83, 290]]
+points = [
+  { km = 25.518, kind = "signal", label = "VHT481", signal = "shunting", dir = 1, measured = true },
+  { km = 25.81, kind = "signal", label = "Zg11/u", signal = "distant,main", dir = -1, measured = true },
+  { km = 25.96, kind = "signal", label = "1Zg11", signal = "main_repeated", dir = -1, measured = true },
+  { km = 26.61, kind = "signal", label = "zg11", signal = "distant", dir = -1, measured = true },
+  { km = 27.653, kind = "stop", label = "Ágfalva", pos = [47.69082, 16.52066] },
+  { km = 33.08, kind = "station", label = "Sopron", pos = [47.67765, 16.58689], uic = "5502725" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 25.437, kmTo = 25.451, length = 14 },
+  { kind = "bridge", kmFrom = 29.454, kmTo = 29.473, length = 19 },
+  { kind = "bridge", kmFrom = 32.066, kmTo = 32.078, length = 12 },
+  { kind = "bridge", kmFrom = 32.146, kmTo = 32.165, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "a`_bHqrfdByKtQ}FhO", v = 40 },
+  { line = "yt_bHqoedBkIhPk\\dy@", v = 80 },
+  { line = "q|`bHadcdBuFrUcAhOAtM", v = 60 },
+  { line = "mfabHmnadB~Cd|Cq@nVgAdKoj@zuDkGfTmKlQ", v = 120 },
+]
+posts = [[33, 47.67812, 16.58606], [32, 47.68389, 16.57587], [31, 47.68865, 16.56466], [30, 47.68857, 16.55134], [29, 47.68816, 16.538], [28, 47.6898, 16.52503], [27, 47.69279, 16.51243], [26, 47.69581, 16.49987]]
+
+[[connections]]
+km = 33.08
+station = "Sopron"
+lines = [
+  { id = "8", ref = "8", name = "8: Győr–Sopron oh.", km = 84.292 },
+]

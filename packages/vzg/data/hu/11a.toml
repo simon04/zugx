@@ -1,0 +1,40 @@
+id = "11a"
+ref = "11a"
+name = "11a: Dudarbánya–Zirc"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q26833668"
+from = "Dudarbánya"
+to = "Zirc"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 8.989
+length = 8.974
+speeds = [[0, 8.989, 60, 60]]
+curves = [[0.214, 0.344, 760], [0.354, 0.735, 2220], [0.746, 0.967, 330], [1.407, 1.546, 780], [2.065, 2.285, 800], [2.485, 2.847, 300], [3.148, 3.439, 310], [3.449, 3.56, 2740], [3.57, 3.812, 310], [3.983, 4.034, 1130], [4.044, 4.437, 300], [4.447, 4.497, 930], [5.259, 5.609, 400], [5.908, 6.258, 310], [6.688, 6.917, 440], [7.077, 7.759, 430], [7.839, 7.889, 2060], [7.899, 8.379, 300], [8.389, 8.429, 2770], [8.439, 8.869, 450]]
+points = [
+  { km = 0.004, kind = "station", label = "Zirc", pos = [47.2667, 17.87815], uic = "5502998" },
+  { km = 0.496, kind = "signal", label = "D", signal = "main", dir = 1, measured = true },
+  { km = 0.949, kind = "signal", label = "TH", signal = "shunting", dir = 1, measured = true },
+  { km = 0.959, kind = "signal", label = "B", signal = "combined", dir = -1, measured = true },
+  { km = 1.359, kind = "signal", label = "BEj", signal = "distant", dir = -1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.704, kmTo = 1.716, length = 12 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yst_H_solBqGzJgDxJg@vEElRoBpIcBfCwClByMbA}EbCgDpGuBhIm@|FHbFdCzWjQxe@vAvG@jJoFj`@I|Kt@hGnS`bAnDvFpEfBpCA`PgCxBLzCrAjHlFpCvElAvFvE~]pDpH|CnBpS`Gp`@~Vf\\zM|FZ`L_EtLyGtKwK", v = 60 },
+]
+posts = [[8, 47.30082, 17.93289], [7, 47.30592, 17.92496], [6, 47.30202, 17.91331], [5, 47.30199, 17.90073], [4, 47.29665, 17.89184], [3, 47.28991, 17.88629], [2, 47.28316, 17.87926], [1, 47.27487, 17.87414]]
+
+[[connections]]
+km = 0.004
+station = "Zirc"
+lines = [
+  { id = "11", ref = "11", name = "11: Győr–Veszprém", km = 51.825 },
+]

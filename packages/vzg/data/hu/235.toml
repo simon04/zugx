@@ -1,0 +1,35 @@
+id = "235"
+ref = "235"
+name = "235: Soroksár–Soroksár-Terminál"
+operator = "MÁV"
+gauge = "1435"
+from = "Soroksár"
+to = "Soroksár-Terminál"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.273
+kmTo = 3.187
+length = 3.459
+speeds = [[-0.273, 3.187, 80, 80]]
+curves = [[0.347, 0.927, 600], [2.877, 3.017, 1470]]
+points = [
+  { km = -0.273, kind = "station", label = "Soroksár", uic = "5510322", pos = [47.40229, 19.1234] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.927, kmTo = 0.952, length = 25 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "igi`HmavsB~b@cXvHoAnGl@vHtDhbBjjA|KpF", v = 80 },
+]
+posts = [[0, 47.40008, 19.12516], [1, 47.39167, 19.12658], [2, 47.38367, 19.12051], [3, 47.37565, 19.11451]]
+
+[[connections]]
+km = -0.273
+station = "Soroksár"
+lines = [
+  { id = "150", ref = "150", name = "150: Budapest–Kelebia", km = 8.95 },
+]

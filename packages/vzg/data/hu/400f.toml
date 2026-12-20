@@ -1,0 +1,32 @@
+id = "400f"
+ref = "400f"
+operator = "MÁV"
+gauge = "1520"
+from = "Komoró-Fatároló ipv. kiágazás (széles)"
+to = "Tuzsér (széles)"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.206
+length = 2.206
+speeds = [[0, 2.206, 40, 40]]
+curves = [[1.56, 1.69, 1560], [1.87, 2.01, 1520]]
+points = [
+  { km = 2.203, kind = "station", label = "Tuzsér", uic = "5514159", pos = [48.34241, 22.13183] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mc}eHwc`fC}vAyb@}NcHgNmE", v = 40 },
+]
+posts = [[0, 48.32327, 22.12428], [1, 48.33196, 22.12778], [2, 48.34054, 22.13176]]
+
+[[connections]]
+km = 2.203
+station = "Tuzsér"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 335.093 },
+  { id = "284", ref = "284", km = 101.808 },
+]

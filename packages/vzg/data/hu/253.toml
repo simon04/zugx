@@ -1,0 +1,57 @@
+id = "253"
+ref = "253"
+operator = "MÁV-HÉV"
+gauge = "1435"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 21.3
+kmTo = 32.6
+length = 11.282
+speeds = [[21.3, 21.421, 60, 60], [21.421, 21.701, 40, 40], [21.701, 24.613, 60, 60], [24.613, 25.435, 40, 40], [25.435, 26.794, 60, 60], [26.794, 32.537, "", ""], [32.537, 32.6, 20, 20]]
+curves = [[21.401, 21.701, 500], [21.711, 21.74, 2780], [21.75, 22.145, 400], [22.337, 22.595, 660], [23.895, 24.396, 690], [24.596, 24.906, 410], [24.916, 25.456, 300], [25.466, 25.526, 2690], [25.536, 25.876, 1000], [25.946, 26.296, 990], [27.157, 27.457, 700], [28.007, 28.597, 600], [30.638, 30.838, 450], [31.018, 31.198, 760], [31.368, 31.528, 360], [31.538, 31.699, 2900], [31.709, 31.749, 800], [31.759, 31.968, 100], [31.978, 32.068, 2430], [32.078, 32.238, 330], [32.248, 32.388, 320], [32.398, 32.498, 2420]]
+points = [
+  { km = 21.671, kind = "stop", label = "Szilasliget", pos = [47.56848, 19.27502], uic = "5519849" },
+  { km = 24.944, kind = "station", label = "Mogyoród", pos = [47.59653, 19.27167], uic = "5519851" },
+  { km = 26.542, kind = "stop", label = "Szentjakab", pos = [47.59728, 19.29046], uic = "5519865" },
+  { km = 30.537, kind = "stop", label = "Gödöllő, Erzsébet park", pos = [47.59506, 19.34081] },
+  { km = 31.245, kind = "stop", label = "Gödöllő, Szabadság tér", pos = [47.59765, 19.34793] },
+  { km = 31.653, kind = "signal", label = "B/1", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 32.046, kind = "stop", label = "Gödöllő, Palotakert", pos = [47.59856, 19.35665], uic = "5519869" },
+  { km = 32.29, kind = "signal", label = "B/2", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 32.534, kind = "signal", label = "K1/1", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 32.6, kind = "station", label = "Gödöllő", uic = "5511130", pos = [47.59272, 19.35862] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 22.359, kmTo = 22.37, length = 10 },
+  { kind = "bridge", kmFrom = 26.794, kmTo = 26.819, length = 25 },
+  { kind = "bridge", kmFrom = 28.41, kmTo = 28.486, length = 76 },
+  { kind = "bridge", kmFrom = 30.093, kmTo = 30.106, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "w_iaHkistBwEG", v = 60 },
+  { line = "ofiaHsistBaGmBeEsD", v = 40 },
+  { line = "wtiaHurstBeGoFsFcAeY|FurAiE_LrCaQzO", v = 60 },
+  { line = "oqnaHeestBcGdDgGj@oDm@kDuCkBkDkAoG?sG", v = 40 },
+  { line = "oroaHg{stBbB}VIgW\\_NbHon@", v = 60 },
+  { line = "seoaH}iwtBrEk_@pAmGvZmu@dBeMDoMgMsiAkQaiBqIoY}K_UoDe\\XwBz@sA`IsCtCa@lGNbJ{B" },
+  { line = "}unaHuwcuBjBo@", v = 20 },
+]
+posts = [[22, 47.57071, 19.27636], [23, 47.57947, 19.27541], [24, 47.58845, 19.2761], [25, 47.59669, 19.27176], [26, 47.59819, 19.28365], [27, 47.59604, 19.29654], [28, 47.59132, 19.30769], [29, 47.59136, 19.32034], [30, 47.5937, 19.33321], [31, 47.59654, 19.34575], [32, 47.5988, 19.35647]]
+
+[[connections]]
+km = 32.046
+station = "Gödöllő, Palotakert"
+lines = [
+  { id = "80", ref = "80", name = "80: Budapest – Sátoraljaújhely oh.", km = 36.239 },
+]
+
+[[connections]]
+km = 32.6
+station = "Gödöllő"
+lines = [
+  { id = "80", ref = "80", name = "80: Budapest – Sátoraljaújhely oh.", km = 35.766 },
+]

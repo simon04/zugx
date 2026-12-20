@@ -1,0 +1,37 @@
+id = "400d"
+ref = "400d"
+operator = "MÁV"
+gauge = "1435;1520"
+from = "Eperjeske-Rendező (széles)"
+to = "Eperjeske oh. (széles)"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 3.48
+kmTo = 9.585
+length = 6.106
+speeds = [[3.48, 9.585, 40, 40]]
+curves = [[7.579, 7.889, 1240]]
+points = [
+  { km = 4.433, kind = "halt", label = "Eperjeske alsó", uic = "5515867", pos = [48.36068, 22.19013] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 7.198, kmTo = 7.214, length = 17 },
+  { kind = "bridge", kmFrom = 9.461, kmTo = 9.585, length = 124 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}vcfHqtjfCux@syIoCoNyi@{}B", v = 40 },
+]
+posts = [[4, 48.35824, 22.185], [5, 48.36048, 22.19811], [6, 48.36263, 22.21125], [7, 48.3648, 22.22438], [8, 48.36746, 22.23728], [9, 48.37152, 22.24936]]
+
+[[connections]]
+km = 4.433
+station = "Eperjeske alsó"
+lines = [
+  { id = "111", ref = "111", name = "111: Mátészalka–Záhony", km = 82.354 },
+  { id = "284", ref = "284", km = 123.164 },
+  { id = "400c", ref = "400c", km = 0 },
+]

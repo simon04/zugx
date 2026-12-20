@@ -1,0 +1,36 @@
+id = "210"
+ref = "210"
+name = "210: Rákosrendező–Vasúttörténeti Park"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q116783947"
+from = "Rákosrendező"
+to = "Vasúttörténeti Park"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.606
+length = 1.606
+speeds = [[0, 1.606, 20, 20]]
+curves = [[0.64, 0.82, 390], [0.95, 1.11, 360], [1.2, 1.32, 1290], [1.33, 1.5, 320]]
+points = [
+  { km = 1.329, kind = "station", label = "Rákosrendező", uic = "5510082", pos = [47.5269, 19.09086] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.34, kmTo = 0.395, length = 55 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "uycaHuopsBbd@rTpPzA`RvGrIbI", v = 20 },
+]
+posts = [[0, 47.53835, 19.09515], [1, 47.52982, 19.09128]]
+
+[[connections]]
+km = 1.329
+station = "Rákosrendező"
+lines = [
+  { id = "70", ref = "70", name = "70: Budapest–Szob", km = 3.111 },
+]

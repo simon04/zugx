@@ -1,0 +1,40 @@
+id = "127"
+ref = "127"
+name = "127: Körösnagyharsány–Vésztő–Dévaványa"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q1125616"
+from = "Körösnagyharsány"
+to = "Dévaványa"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 20.85
+kmTo = 33.544
+length = 12.695
+speeds = [[20.85, 20.986, 60, 60], [20.986, 33.544, 40, 40]]
+curves = [[20.955, 21.105, 800], [21.115, 21.484, 380], [22.334, 22.554, 420], [22.824, 23.104, 630], [25.514, 25.864, 550], [32.384, 32.884, 400]]
+points = [
+  { km = 20.85, kind = "station", label = "Szeghalom", pos = [47.01525, 21.1483], uic = "5518457" },
+  { km = 21.178, kind = "signal", label = "K2", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 21.27, kind = "signal", label = "A", signal = "catenary_mast", dir = -1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 22.574, kmTo = 22.653, length = 78 },
+  { kind = "bridge", kmFrom = 27.544, kmTo = 27.7, length = 155 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cvn}G{sv`ClAh}@_@pEkAhFkEpHynFfgEatAhy@}HjHuBfEilAziD{DfHuQtQeCxD}\\x_AoAfG[jHThFzAtJ", v = 40 },
+  { line = "ww}}G{ya`ChBbI", v = 60 },
+]
+posts = [[33, 46.93841, 21.24932], [32, 46.94335, 21.23985], [31, 46.95117, 21.23333], [30, 46.95898, 21.22682], [29, 46.9668, 21.22029], [28, 46.97461, 21.21376], [27, 46.98258, 21.20768], [26, 46.99074, 21.20215], [25, 46.99679, 21.19285], [24, 47.00178, 21.18188], [23, 47.00678, 21.17093], [22, 47.01306, 21.16176], [21, 47.01585, 21.15006]]
+
+[[connections]]
+km = 20.85
+station = "Szeghalom"
+lines = [
+  { id = "128", ref = "128", name = "128: Kötegyán–Püspökladány", km = 46.012 },
+]

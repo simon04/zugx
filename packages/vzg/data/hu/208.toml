@@ -1,0 +1,35 @@
+id = "208"
+ref = "208"
+operator = "MÁV"
+gauge = "1435"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 3.101
+kmTo = 4.644
+length = 1.524
+speeds = [[3.101, 4.644, 80, 80]]
+curves = [[3.886, 4.036, 460], [4.132, 4.315, 740]]
+points = [
+  { km = 4.158, kind = "signal", label = "H", signal = "catenary_mast", dir = -1 },
+  { km = 4.58, kind = "station", label = "Kőbánya felső", pos = [47.49182, 19.13386], uic = "5510066" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.164, kmTo = 3.195, length = 31 },
+  { kind = "bridge", kmFrom = 3.709, kmTo = 3.782, length = 86 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "svz`HwaxsBtDp_@dEjUrIbbA", v = 80 },
+]
+posts = [[4, 47.49009, 19.12596]]
+
+[[connections]]
+km = 4.58
+station = "Kőbánya felső"
+lines = [
+  { id = "200", ref = "200", name = "200: Kőbánya felső–Rákosrendező", km = -0.002 },
+  { id = "80", ref = "80", name = "80: Budapest – Sátoraljaújhely oh.", km = 4.617 },
+]

@@ -1,0 +1,46 @@
+id = "61"
+ref = "61"
+name = "61: Szentlőrinc–Sellye"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q1286923"
+from = "Szentlőrinc"
+to = "Sellye"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.57
+kmTo = 23.723
+length = 23.154
+speeds = [[0.57, 0.863, 40, 40], [0.863, 23.723, 60, 60]]
+curves = [[0.669, 0.979, 310], [0.989, 1.409, 630], [2.509, 2.769, 2570], [5.779, 6.049, 400], [9.999, 10.339, 1090], [11.359, 11.629, 1170], [12.469, 12.649, 1110], [13.929, 14.209, 490], [17.849, 18.209, 620], [19.409, 19.669, 930], [22.539, 22.699, 990]]
+points = [
+  { km = 6.11, kind = "stop", label = "Királyegyháza-Rigópuszta", pos = [45.98945, 17.97233], uic = "5507559" },
+  { km = 7.498, kind = "stop", label = "Gyöngyfa-Magyarmecske", pos = [45.98312, 17.95683], uic = "5545534" },
+  { km = 11.813, kind = "stop", label = "Sumony", pos = [45.96064, 17.91177], uic = "5507567" },
+  { km = 16.535, kind = "stop", label = "Okorág-Kárászpuszta", pos = [45.93444, 17.86562], uic = "5507575" },
+  { km = 20.171, kind = "stop", label = "Kákics", pos = [45.90472, 17.8523], uic = "5507583" },
+  { km = 23.723, kind = "station", label = "Sellye", uic = "5508078", pos = [45.87317, 17.85914] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 9.147, kmTo = 9.161, length = 14 },
+  { kind = "bridge", kmFrom = 13.125, kmTo = 13.146, length = 20 },
+  { kind = "bridge", kmFrom = 13.935, kmTo = 13.945, length = 10 },
+  { kind = "bridge", kmFrom = 17.776, kmTo = 17.807, length = 31 },
+  { kind = "bridge", kmFrom = 21.547, kmTo = 21.557, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "aw}wGogzlBbAaIlEcH", v = 40 },
+  { line = "on}wGuzzlBhDwAxHM~D`@`DlAb}@hu@daDzkBnD~DbxBd`HvEfJ|n@~bAz\\xaAhBpGb\\dbBlB~GlD|F~bDx{DjJdEheAjJdINxt@yHlpBoLp|@qW", v = 60 },
+]
+posts = [[1, 46.0301, 18.00171], [2, 46.02202, 17.99676], [3, 46.01418, 17.99047], [4, 46.00602, 17.98501], [5, 45.99787, 17.97955], [6, 45.98999, 17.97352], [7, 45.98536, 17.96243], [8, 45.98079, 17.95129], [9, 45.97612, 17.94022], [10, 45.97151, 17.92911], [11, 45.96536, 17.91973], [12, 45.95972, 17.90974], [13, 45.95549, 17.89837], [14, 45.95197, 17.88647], [15, 45.94519, 17.87805], [16, 45.93817, 17.86996], [17, 45.93116, 17.86186], [18, 45.92406, 17.85395], [19, 45.91519, 17.85209], [20, 45.90625, 17.85207], [21, 45.89731, 17.85345], [22, 45.88835, 17.85449], [23, 45.87951, 17.85654]]
+
+[[connections]]
+km = 23.723
+station = "Sellye"
+lines = [
+  { id = "62", ref = "62", name = "62: Középrigóc–Villány", km = 10.821 },
+]

@@ -1,0 +1,48 @@
+id = "201"
+ref = "201"
+name = "201: Angyalföld elágazás–Angyalföld"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q133898173"
+from = "Angyalföld elágazás"
+to = "Angyalföld"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 8.691
+kmTo = 10.67
+length = 1.976
+speeds = [[8.691, 10.67, 40, 40]]
+curves = [[9.101, 9.241, 1250], [9.251, 9.507, 880], [9.526, 9.583, 1650], [9.602, 9.743, 310], [9.784, 9.964, 270]]
+points = [
+  { km = 8.891, kind = "signal", label = "R", signal = "catenary_mast", dir = -1 },
+  { km = 9.713, kind = "halt", label = "Vasútmúzeum", uic = "5541145", pos = [47.54377, 19.09908] },
+  { km = 9.78, kind = "halt", label = "Boros-Pincehely", pos = [47.54291, 19.09774] },
+  { km = 9.825, kind = "signal", label = "C", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 10.67, kind = "station", label = "Angyalföld", pos = [47.55022, 19.08951], uic = "5510124" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 9.32, kmTo = 9.373, length = 54, name = "Marcheggi híd" },
+  { kind = "bridge", kmFrom = 9.426, kmTo = 9.456, length = 28 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wxcaHwissBuPv[gG`O{GxKcFlTg^vi@", v = 40 },
+]
+posts = [[9, 47.54007, 19.1065], [10, 47.54547, 19.09611]]
+
+[[connections]]
+km = 9.713
+station = "Vasútmúzeum"
+lines = [
+  { id = "2", ref = "2", name = "2: Rákosrendező–Esztergom", km = -1.023 },
+]
+
+[[connections]]
+km = 10.67
+station = "Angyalföld"
+lines = [
+  { id = "2", ref = "2", name = "2: Rákosrendező–Esztergom", km = -0.012 },
+]

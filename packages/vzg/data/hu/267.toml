@@ -1,0 +1,34 @@
+id = "267"
+ref = "267"
+operator = "MÁV"
+gauge = "1435"
+from = "Dombóvár alsó"
+to = "Dombóvár elágazás"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.027
+length = 1.027
+speeds = [[0, 1.027, 40, 40]]
+curves = [[0.15, 0.37, 610], [0.69, 0.83, 810]]
+points = [
+  { km = 1.027, kind = "station", label = "Dombóvár alsó", uic = "5506197", pos = [46.36366, 18.13406] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.43, kmTo = 0.466, length = 36 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "c`}yGknvmBoI`FyDvDmPvVqH`P", v = 40 },
+]
+posts = [[0, 46.35666, 18.14262], [1, 46.36344, 18.13432]]
+
+[[connections]]
+km = 1.027
+station = "Dombóvár alsó"
+lines = [
+  { id = "41", ref = "41", name = "41: Dombóvár–Gyékényes", km = 1.642 },
+]

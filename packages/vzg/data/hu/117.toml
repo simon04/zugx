@@ -1,0 +1,46 @@
+id = "117"
+ref = "117"
+name = "117: Ohat-Pusztakócs–Görögszállás"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q1223404"
+from = "Ohat-Pusztakócs"
+to = "Görögszállás"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 18.372
+length = 18.372
+speeds = [[0, 18.372, 60, 60]]
+curves = [[0.5, 1.17, 400], [6.96, 7.2, 2340], [7.21, 7.48, 530], [8.85, 9.36, 310], [10.96, 11.12, 830], [11.52, 11.71, 760], [12.76, 12.94, 460], [13.33, 13.69, 780], [15.12, 15.3, 820], [16.03, 16.36, 790], [18.21, 18.27, 1440]]
+points = [
+  { km = 0, kind = "station", label = "Görögszállás", uic = "5511494", pos = [48.03983, 21.55521] },
+  { km = 3.985, kind = "stop", label = "Bashalom", pos = [48.02614, 21.51452], uic = "5514910" },
+  { km = 6.418, kind = "stop", label = "Tiszaeszlár", pos = [48.01039, 21.49185], uic = "5514894" },
+  { km = 9.652, kind = "stop", label = "Kisfástanya", pos = [47.98911, 21.46986], uic = "5514886" },
+  { km = 13.946, kind = "stop", label = "Hajnalos", pos = [47.99887, 21.41453], uic = "5514878" },
+  { km = 17.679, kind = "station", label = "Tiszalök", pos = [48.01302, 21.36954], uic = "5514860" },
+  { km = 30.249, kind = "signal", label = "C", signal = "catenary_mast", dir = 1, measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qwedHa~pbCwRb[sDdIcBlLBfGfArIdBvEtzB~hE~`AfzA`i@b{@tIrKtFzChpAz\\|EjFlAnDj@fEFpFoDbo@uLfvAi@xEiMfg@m@`E}NtzAWrFKli@_ArMae@bxB{IreAsBrOi_AdvC", v = 60 },
+]
+posts = [[0, 48.03977, 21.55505], [1, 48.04411, 21.5443], [2, 48.03823, 21.53417], [3, 48.03216, 21.52425], [4, 48.02609, 21.51434], [5, 48.01973, 21.50484], [6, 48.0131, 21.49576], [7, 48.0066, 21.48647], [8, 47.99841, 21.48159], [9, 47.98977, 21.47801], [10, 47.98973, 21.46527], [11, 47.9918, 21.45219], [12, 47.99519, 21.43984], [13, 47.99713, 21.42676], [14, 47.99906, 21.41388], [15, 48.00295, 21.40176], [16, 48.00527, 21.38882], [17, 48.00958, 21.37714], [18, 48.01445, 21.36583]]
+
+[[connections]]
+km = 0
+station = "Görögszállás"
+lines = [
+  { id = "100c", ref = "100c", name = "100c: Mezőzombor–Nyíregyháza", km = 29.842 },
+]
+
+[[connections]]
+km = 17.679
+station = "Tiszalök"
+lines = [
+  { id = "109", ref = "109", name = "109: Debrecen–Tiszalök", km = 8.034 },
+]

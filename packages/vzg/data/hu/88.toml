@@ -1,0 +1,38 @@
+id = "88"
+ref = "88"
+name = "88: Mezőcsát–Hejőkeresztúr"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q1176494"
+from = "Mezőcsát"
+to = "Hejőkeresztúr"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 16.437
+length = 16.437
+speeds = [[0, 15.949, 20, 20], [15.949, 16.437, 40, 40]]
+curves = [[0.29, 0.47, 380], [0.52, 0.68, 380], [3.58, 3.82, 1040], [4.63, 4.87, 700], [6.55, 6.74, 640], [7.37, 7.47, 2060], [7.48, 7.67, 430], [7.68, 7.81, 1840], [9.06, 9.25, 1340], [10.22, 10.41, 760], [10.89, 11.14, 1200], [14.26, 14.5, 1070], [15.17, 15.54, 400]]
+points = [
+  { km = 0, kind = "station", label = "Mezőcsát", uic = "5512625", pos = [47.82461, 20.91572] },
+  { km = 16.408, kind = "station", label = "Hejőkeresztúr", pos = [47.96041, 20.86959], uic = "5512559" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 15.554, kmTo = 15.565, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yv{bH{bt~BoSDeMmEifAyHqbBsFmt@}SeFu@wfBfBwh@mKaEm@_FB_aAd\\kQjHiv@vh@sZl`@iFfF_xB|yAwl@l`@gi@rPsDjBuB~B}BrEwKba@", v = 20 },
+  { line = "eyucHqdl~BiLxb@", v = 40 },
+]
+posts = [[0, 47.82461, 20.91582], [1, 47.83348, 20.91731], [2, 47.84244, 20.91847], [3, 47.85142, 20.91913], [4, 47.86032, 20.92062], [5, 47.86909, 20.92319], [6, 47.87808, 20.92287], [7, 47.88701, 20.92364], [8, 47.89578, 20.92355], [9, 47.90439, 20.91964], [10, 47.9125, 20.9139], [11, 47.91982, 20.9062], [12, 47.92781, 20.90006], [13, 47.93584, 20.89403], [14, 47.94388, 20.888], [15, 47.95231, 20.8835], [16, 47.95834, 20.87454]]
+
+[[connections]]
+km = 16.408
+station = "Hejőkeresztúr"
+lines = [
+  { id = "89", ref = "89", name = "89: Nyékládháza–Tiszapalkonya", km = 15.207 },
+]

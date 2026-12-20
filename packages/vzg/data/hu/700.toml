@@ -1,0 +1,120 @@
+id = "700"
+ref = "700"
+name = "Wien Meidling – Parndorf – Győr / Eisenstadt"
+operator = "MÁV"
+gauge = "1435"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 59.214
+kmTo = 117.378
+length = 58.172
+speeds = [[59.214, 70.709, 140, 140], [70.709, 117.378, 160, 160]]
+curves = [[61.768, 62.761, 2820], [82.916, 83.066, 1480]]
+points = [
+  { km = 60.161, kind = "signal", signal = "snowplow", dir = 1 },
+  { km = 60.197, kind = "signal", label = "A/r", signal = "distant,main", dir = 1, measured = true },
+  { km = 60.397, kind = "signal", label = "VHT22", signal = "shunting", dir = -1, measured = true },
+  { km = 60.458, kind = "signal", label = "V2", signal = "shunting", dir = 1, measured = true },
+  { km = 60.63, kind = "signal", label = "H2", signal = "main", dir = -1, measured = true },
+  { km = 61.138, kind = "stop", label = "Zurndorf", pos = [47.96799, 17.02439] },
+  { km = 61.37, kind = "signal", label = "R2", signal = "main", dir = 1, measured = true },
+  { km = 61.549, kind = "signal", label = "V53", signal = "shunting", dir = -1, measured = true },
+  { km = 61.688, kind = "signal", label = "VHT32", signal = "shunting", dir = 1, measured = true },
+  { km = 61.826, kind = "signal", label = "Y/h", signal = "distant,main", dir = -1, measured = true },
+  { km = 62.153, kind = "signal", label = "1Y", signal = "main_repeated", dir = -1, measured = true },
+  { km = 62.942, kind = "signal", label = "y", signal = "distant", dir = -1, measured = true },
+  { km = 63.098, kind = "signal", signal = "snowplow", dir = 1 },
+  { km = 63.115, kind = "signal", signal = "crossing_distant", dir = 1 },
+  { km = 63.128, kind = "signal", signal = "snowplow", dir = 1 },
+  { km = 64.293, kind = "signal", label = "a", signal = "distant", dir = 1, measured = true },
+  { km = 64.737, kind = "signal", signal = "snowplow", dir = 1 },
+  { km = 64.781, kind = "signal", signal = "snowplow", dir = 1 },
+  { km = 65.399, kind = "signal", label = "A/r", signal = "distant,main", dir = 1, measured = true },
+  { km = 65.969, kind = "signal", signal = "snowplow", dir = 1 },
+  { km = 65.981, kind = "signal", label = "VHT102", signal = "shunting", dir = -1, measured = true },
+  { km = 66.18, kind = "signal", label = "V1", signal = "shunting", dir = 1, measured = true },
+  { km = 66.366, kind = "signal", signal = "speed_limit_distant", dir = 1 },
+  { km = 66.405, kind = "signal", label = "H2", signal = "main", dir = -1, measured = true },
+  { km = 66.413, kind = "signal", signal = "crossing_distant", dir = -1 },
+  { km = 66.581, kind = "stop", label = "Nickelsdorf", pos = [47.94281, 17.08622] },
+  { km = 66.624, kind = "signal", label = "R2", signal = "main", dir = 1, measured = true },
+  { km = 67.137, kind = "signal", label = "V57", signal = "shunting", dir = -1, measured = true },
+  { km = 67.3, kind = "signal", label = "VHT302", signal = "shunting", dir = 1, measured = true },
+  { km = 67.302, kind = "signal", signal = "snowplow", dir = 1 },
+  { km = 67.405, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 67.411, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 67.506, kind = "signal", label = "Y/h", signal = "distant,main", dir = -1, measured = true },
+  { km = 68.606, kind = "signal", label = "y", signal = "distant", dir = -1, measured = true },
+  { km = 72.077, kind = "station", label = "Hegyeshalom", pos = [47.91321, 17.14673], uic = "5501362" },
+  { km = 72.197, kind = "signal", label = "K3", signal = "main", dir = 1 },
+  { km = 73.246, kind = "signal", label = "B", signal = "main", dir = -1 },
+  { km = 74.652, kind = "signal", label = "1854b/1855a", signal = "main" },
+  { km = 76.045, kind = "signal", label = "1840b/1841a", signal = "main" },
+  { km = 76.493, kind = "stop", label = "Levél", pos = [47.88975, 17.19212], uic = "5501354" },
+  { km = 77.768, kind = "signal", label = "1822b/1825a", signal = "main" },
+  { km = 79.542, kind = "signal", label = "1804b/1807a", signal = "main" },
+  { km = 81.22, kind = "signal", label = "1788b/1789a", signal = "main" },
+  { km = 82.659, kind = "signal", label = "D", signal = "main", dir = 1 },
+  { km = 83.404, kind = "signal", label = "V4", signal = "main", dir = -1 },
+  { km = 83.737, kind = "station", label = "Mosonmagyaróvár", pos = [47.84943, 17.26759], uic = "5501347" },
+  { km = 84.38, kind = "signal", label = "K4", signal = "main", dir = 1 },
+  { km = 84.851, kind = "signal", label = "B", signal = "main", dir = -1 },
+  { km = 86.206, kind = "signal", label = "1738b/1739a", signal = "main" },
+  { km = 87.525, kind = "signal", label = "1724b/1727a", signal = "main" },
+  { km = 88.857, kind = "signal", label = "1712b/1713a", signal = "main" },
+  { km = 90.16, kind = "signal", label = "D", signal = "main", dir = 1 },
+  { km = 90.731, kind = "signal", label = "V3", signal = "main", dir = -1 },
+  { km = 91.223, kind = "station", label = "Kimle-Károlyháza", pos = [47.80444, 17.34217], uic = "5501339" },
+  { km = 91.506, kind = "signal", label = "K3", signal = "main", dir = 1 },
+  { km = 92.105, kind = "signal", label = "B", signal = "main", dir = -1 },
+  { km = 93.534, kind = "signal", label = "1664b/1667a", signal = "main" },
+  { km = 95.381, kind = "signal", label = "1646b/1847a", signal = "main" },
+  { km = 97.222, kind = "signal", label = "1628b/1629a", signal = "main" },
+  { km = 98.705, kind = "signal", label = "C", signal = "main_repeated", dir = 1 },
+  { km = 99.184, kind = "signal", label = "V3", signal = "main", dir = -1 },
+  { km = 99.422, kind = "station", label = "Lébény-Mosonszentmiklós", pos = [47.75589, 17.42544], uic = "5501321" },
+  { km = 100.041, kind = "signal", label = "K3", signal = "main", dir = 1 },
+  { km = 100.52, kind = "signal", label = "A", signal = "main_repeated", dir = -1 },
+  { km = 101.837, kind = "signal", label = "1582b/1583a", signal = "main" },
+  { km = 103.418, kind = "signal", label = "1566b/1567a", signal = "main" },
+  { km = 104.752, kind = "signal", label = "D", signal = "main", dir = 1 },
+  { km = 105.253, kind = "signal", label = "V3", signal = "main", dir = -1 },
+  { km = 105.681, kind = "station", label = "Öttevény", pos = [47.71957, 17.4894], uic = "5501313" },
+  { km = 106.092, kind = "signal", label = "K3", signal = "main", dir = 1 },
+  { km = 106.617, kind = "signal", label = "B", signal = "main", dir = -1 },
+  { km = 107.941, kind = "signal", label = "1520b/1523a", signal = "main" },
+  { km = 109.61, kind = "signal", label = "1504b/1505a", signal = "main" },
+  { km = 110.61, kind = "stop", label = "Abda", pos = [47.69064, 17.54062], uic = "5501305" },
+  { km = 111.304, kind = "signal", label = "1486b/1489a", signal = "main" },
+  { km = 113.001, kind = "signal", label = "1470b/1471a", signal = "main" },
+  { km = 114.7, kind = "signal", label = "1452b/1455a", signal = "main" },
+  { km = 116.026, kind = "signal", label = "ZIsm", signal = "main_repeated", dir = 1 },
+  { km = 116.312, kind = "signal", label = "Z", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 112.063, kmTo = 112.11, length = 47 },
+  { kind = "bridge", kmFrom = 117.181, kmTo = 117.378, length = 197 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "etxcHefwfBrf@yqE`E}WfGuWdZgz@b_FivM|Oaa@", v = 140 },
+  { line = "_rncHg_qgBhzGcbPtjC{iGdzAuaCbQ{ZhbP{o\\hvLoiW|FmPpH_XrJsg@xCoVpBmWbBuj@?{Vm@eYuAqWoBmToHqf@aPsq@", v = 160 },
+]
+posts = [[60, 47.97076, 17.00972], [61, 47.96833, 17.02262], [62, 47.96583, 17.03548], [63, 47.96141, 17.04708], [64, 47.95622, 17.05801], [65, 47.95099, 17.06901], [66, 47.94582, 17.07988], [67, 47.94061, 17.09085], [68, 47.9353, 17.10201], [69, 47.9301, 17.11294], [70, 47.92489, 17.12389], [71, 47.91952, 17.13465], [72, 47.91403, 17.14527], [73, 47.90852, 17.15588], [74, 47.90302, 17.16649], [75, 47.89752, 17.17711], [76, 47.89203, 17.18773], [77, 47.88654, 17.19835], [78, 47.88105, 17.20897], [79, 47.87555, 17.21958], [80, 47.87002, 17.23016], [81, 47.8645, 17.24074], [82, 47.85898, 17.25132], [83, 47.85341, 17.26184], [84, 47.84694, 17.27115], [85, 47.84045, 17.28042], [86, 47.83425, 17.29011], [87, 47.8284, 17.30028], [88, 47.82252, 17.31043], [89, 47.81665, 17.32057], [90, 47.81077, 17.3307], [91, 47.8049, 17.34085], [92, 47.79903, 17.35098], [93, 47.79315, 17.36112], [94, 47.78727, 17.37125], [95, 47.7814, 17.38138], [96, 47.77552, 17.39151], [97, 47.76964, 17.40164], [98, 47.76376, 17.41176], [99, 47.75791, 17.42192], [100, 47.75203, 17.43204], [101, 47.74622, 17.44224], [102, 47.74045, 17.45251], [103, 47.73467, 17.46275], [104, 47.72888, 17.47299], [105, 47.72306, 17.48318], [106, 47.71728, 17.49341], [107, 47.71152, 17.50368], [108, 47.70574, 17.51392], [109, 47.69995, 17.52415], [110, 47.69416, 17.53437], [111, 47.68837, 17.5446], [112, 47.68257, 17.5548], [113, 47.67701, 17.56528], [114, 47.67318, 17.57732], [115, 47.6716, 17.59043], [116, 47.67238, 17.6037], [117, 47.67549, 17.61619]]
+
+[[connections]]
+km = 72.077
+station = "Hegyeshalom"
+lines = [
+  { id = "1", ref = "1", name = "1: Budapest-Keleti–Hegyeshalom oh.", km = 188.017 },
+]
+
+[[connections]]
+km = 110.61
+station = "Abda"
+lines = [
+  { id = "1", ref = "1", name = "1: Budapest-Keleti–Hegyeshalom oh.", km = 149.418 },
+]

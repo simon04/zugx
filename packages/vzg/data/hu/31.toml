@@ -1,0 +1,36 @@
+id = "31"
+ref = "31"
+operator = "MÁV"
+gauge = "1435"
+from = "Érd elágazás"
+to = "Tárnok"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 20.597
+kmTo = 24.112
+length = 3.512
+speeds = [[20.597, 24.112, 120, 120]]
+curves = [[21.567, 21.947, 990]]
+points = [
+  { km = 20.856, kind = "signal", label = "E", signal = "catenary_mast", dir = -1 },
+  { km = 24, kind = "station", label = "Tárnok", pos = [47.3653, 18.87352], uic = "5503160" },
+  { km = 24.112, kind = "stop", label = "Tárnok", pos = [47.36543, 18.87345] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 23.16, kmTo = 23.178, length = 18 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "a{d`H_emrBzKpmAjCjPzgA~}C", v = 120 },
+]
+posts = [[21, 47.37906, 18.90901], [22, 47.37611, 18.89658], [23, 47.37101, 18.88564], [24, 47.36599, 18.87467]]
+
+[[connections]]
+km = 24
+station = "Tárnok"
+lines = [
+  { id = "30", ref = "30", name = "30: Budapest-Déli–Murakeresztúr oh.", km = 24.115 },
+]

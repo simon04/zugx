@@ -1,0 +1,39 @@
+id = "207"
+ref = "207"
+name = "207: Budapest-Józsefváros–Ferencváros"
+operator = "MÁV"
+gauge = "1435"
+from = "Budapest-Józsefváros"
+to = "Ferencváros"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 4.634
+kmTo = 6.939
+length = 2.291
+speeds = [[4.634, 6.939, 60, 60]]
+curves = [[4.734, 5.287, 1150], [5.509, 5.661, 1000], [5.671, 5.803, 1250], [6.418, 6.598, 1010]]
+points = [
+  { km = 4.926, kind = "signal", label = "K2m", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 5.625, kind = "signal", label = "Am", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 6.141, kind = "signal", label = "K2", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 6.895, kind = "station", label = "Ferencváros", pos = [47.46857, 19.0886], uic = "5510025" },
+  { km = 7.9, kind = "signal", label = "V2", signal = "catenary_mast", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 5.472, kmTo = 5.511, length = 39 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{zw`HgotsBhF`GpC~EfI~UtF`XnP~cArDld@", v = 60 },
+]
+posts = [[5, 47.47471, 19.11227], [6, 47.47107, 19.10031]]
+
+[[connections]]
+km = 6.895
+station = "Ferencváros"
+lines = [
+  { id = "150", ref = "150", name = "150: Budapest–Kelebia", km = 0 },
+]

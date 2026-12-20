@@ -1,0 +1,39 @@
+id = "203"
+ref = "203"
+name = "203: Rákos–Rákos elágazás"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q134005775"
+from = "Rákos"
+to = "Rákos elágazás"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.476
+length = 1.476
+speeds = [[0, 0.884, 60, 60], [0.884, 0.893, 80, 80], [0.893, 1.293, 60, 60], [1.293, 1.476, 60, 40]]
+curves = [[0.19, 0.78, 530]]
+points = [
+  { km = 0.252, kind = "signal", label = "E", signal = "catenary_mast", dir = -1 },
+  { km = 0.587, kind = "signal", label = "K", signal = "catenary_mast", dir = 1 },
+  { km = 1.293, kind = "signal", label = "K6", signal = "catenary_mast", dir = -1 },
+  { km = 1.476, kind = "station", label = "Rákos", uic = "5510074", pos = [47.48882, 19.17354] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "iq{`Hk`}sBzMsC|GaFxC{E`BoEzBcP", v = 60 },
+  { line = "wmz`Hqj~sBBU", v = 80 },
+  { line = "smz`Hgk~sB~Gsm@", v = 60 },
+]
+posts = [[0, 47.49605, 19.15926], [1, 47.49007, 19.16749]]
+
+[[connections]]
+km = 1.476
+station = "Rákos"
+lines = [
+  { id = "120a", ref = "120a", name = "120a: Rákos–Újszász–Szolnok", km = 0.032 },
+  { id = "80", ref = "80", name = "80: Budapest – Sátoraljaújhely oh.", km = 7.698 },
+]

@@ -1,0 +1,47 @@
+id = "89"
+ref = "89"
+name = "89: Nyékládháza–Tiszapalkonya"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q277489"
+from = "Nyékládháza"
+to = "Tiszapalkonya-Erőmű"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 19.123
+length = 19.123
+speeds = [[0, 3.003, 50, 50], [3.003, 15.761, 80, 80], [15.761, 18.879, 100, 100], [18.879, 19.123, 40, 40]]
+curves = [[1.32, 1.58, 340], [8.38, 8.82, 1020], [13.87, 14.28, 780], [15.83, 16.14, 710], [18.8, 19.02, 310]]
+points = [
+  { km = 0.001, kind = "station", label = "Tiszapalkonya-Erőmű", uic = "5512575", pos = [47.90984, 21.04868] },
+  { km = 2.334, kind = "station", label = "Tiszaújváros", pos = [47.92605, 21.03007], uic = "5512567" },
+  { km = 2.445, kind = "stop", label = "Tiszaújváros", pos = [47.9263, 21.02892] },
+  { km = 5.866, kind = "stop", label = "Sajószöged", pos = [47.94248, 20.98912], uic = "5542994" },
+  { km = 5.926, kind = "stop", label = "Sajószöged", pos = [47.9425, 20.98893] },
+  { km = 9.378, kind = "stop", label = "Nagycsécs", pos = [47.95375, 20.94582], uic = "5542721" },
+  { km = 9.44, kind = "stop", label = "Nagycsécs", pos = [47.9537, 20.94562] },
+  { km = 15.207, kind = "station", label = "Hejőkeresztúr", pos = [47.96041, 20.86959], uic = "5512559" },
+  { km = 15.286, kind = "stop", label = "Hejőkeresztúr", pos = [47.96041, 20.8691] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 14.375, kmTo = 14.385, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "oklcHman_CqgA~r@sBtD}i@~hB", v = 50 },
+  { line = "sbpcHw}h_C_tA|pEg]zuAub@viByAzUgIprLeClRwh@foB", v = 80 },
+  { line = "qtvcHa|i~BsBjHsClG{NfQcLlLkiBf`B", v = 100 },
+  { line = "ed{cHiie~BqC|@}GD", v = 40 },
+]
+posts = [[0, 47.90984, 21.04871], [1, 47.91798, 21.04298], [2, 47.92423, 21.03403], [3, 47.92889, 21.02255], [4, 47.93354, 21.01107], [5, 47.93819, 20.99958], [6, 47.94282, 20.98807], [7, 47.94695, 20.97615], [8, 47.95102, 20.96417], [9, 47.95357, 20.95152], [10, 47.95388, 20.9381], [11, 47.95418, 20.92468], [12, 47.95448, 20.91126], [13, 47.9548, 20.89784], [14, 47.95516, 20.88443], [15, 47.95916, 20.87246], [16, 47.96369, 20.86088], [17, 47.97106, 20.85324], [18, 47.97875, 20.84626], [19, 47.98653, 20.8397]]
+
+[[connections]]
+km = 15.207
+station = "Hejőkeresztúr"
+lines = [
+  { id = "88", ref = "88", name = "88: Mezőcsát–Hejőkeresztúr", km = 16.408 },
+]

@@ -1,0 +1,44 @@
+id = "206"
+ref = "206"
+name = "206: Ferencváros–Kőbánya-Kispest"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q134005971"
+from = "Ferencváros"
+to = "Kőbánya-Kispest"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.001
+kmTo = 3.203
+length = 3.241
+speeds = [[-0.001, 0.275, 40, 40], [0.275, 2.89, 80, 80], [2.89, 3.203, 80, 40]]
+curves = [[0.072, 0.628, 310], [0.639, 0.697, 1180], [1.494, 1.737, 1670], [2.407, 2.602, 1010], [2.878, 2.99, 880]]
+points = [
+  { km = 0.275, kind = "signal", label = "K", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 2.523, kind = "signal", label = "A", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 3.061, kind = "station", label = "Kőbánya-Kispest", pos = [47.46365, 19.14967], uic = "5510173" },
+  { km = 10.365, kind = "signal", label = "K6", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 10.574, kind = "signal", label = "V6ism", signal = "catenary_mast", dir = -1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.104, kmTo = 0.121, length = 16 },
+  { kind = "bridge", kmFrom = 0.546, kmTo = 0.589, length = 37 },
+  { kind = "bridge", kmFrom = 1.253, kmTo = 1.287, length = 29 },
+  { kind = "bridge", kmFrom = 1.67, kmTo = 1.707, length = 32 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cgu`Hoh{sBuFf\\gOjj@u[jv@eb@~q@sAfHCjH", v = 80 },
+  { line = "uax`H{busBzA`IfFvI", v = 40 },
+]
+posts = [[3, 47.46451, 19.14714], [2, 47.47004, 19.13386], [1, 47.47524, 19.12533], [0, 47.47658, 19.11537]]
+
+[[connections]]
+km = 3.061
+station = "Kőbánya-Kispest"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 10.634 },
+]

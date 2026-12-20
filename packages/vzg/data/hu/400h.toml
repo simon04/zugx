@@ -1,0 +1,32 @@
+id = "400h"
+ref = "400h"
+operator = "MÁV"
+gauge = "1520"
+from = "Tuzsér (sz.)"
+to = "Záhony elágazás (széles)"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.046
+length = 2.046
+speeds = [[0, 2.046, 40, 40]]
+curves = [[0.21, 0.5, 2300], [0.51, 0.79, 1430]]
+points = [
+  { km = 2.046, kind = "station", label = "Tuzsér", uic = "5514159", pos = [48.34241, 22.13183] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ejdfH_`cfCxM`EzXhE|eAn[", v = 40 },
+]
+posts = [[0, 48.36019, 22.13904], [1, 48.35142, 22.13613], [2, 48.34273, 22.13266]]
+
+[[connections]]
+km = 2.046
+station = "Tuzsér"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 335.093 },
+  { id = "284", ref = "284", km = 101.808 },
+]

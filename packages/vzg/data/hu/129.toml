@@ -1,0 +1,33 @@
+id = "129"
+ref = "129"
+name = "129: Murony–Békés"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q262998"
+from = "Murony"
+to = "Békés"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.462
+length = 0.462
+speeds = [[0, 0.462, 40, 40]]
+curves = [[0.21, 0.36, 330]]
+points = [
+  { km = 0, kind = "station", label = "Murony", uic = "5517897", pos = [46.75699, 21.03814] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wlk|Gc}k_CgOzDeD[uBeA", v = 40 },
+]
+posts = [[0, 46.75804, 21.03778]]
+
+[[connections]]
+km = 0
+station = "Murony"
+lines = [
+  { id = "120", ref = "120", name = "120: Szajol–Lőkösháza oh.", km = 75.042 },
+]

@@ -1,0 +1,31 @@
+id = "392"
+ref = "392"
+name = "392 Bácsalmás-Csikéria-Суботица"
+operator = "MÁV"
+gauge = "1435"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.746
+length = 0.746
+speeds = [[0, 0.689, 40, 40], [0.689, 0.746, 10, 10]]
+curves = []
+points = [
+  { km = 0, kind = "station", label = "Bácsalmás", uic = "5516642", pos = [46.11784, 19.34682] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cjnxGqtauBP{v@", v = 40 },
+  { line = "qinxGmlcuB@sC", v = 10 },
+]
+posts = [[0, 46.11762, 19.34681]]
+
+[[connections]]
+km = 0
+station = "Bácsalmás"
+lines = [
+  { id = "154", ref = "154", name = "154: Bátaszék–Kiskunhalas", km = 43.76 },
+]

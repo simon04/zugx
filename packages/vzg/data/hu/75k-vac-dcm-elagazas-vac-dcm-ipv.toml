@@ -1,0 +1,28 @@
+id = "75k-vac-dcm-elagazas-vac-dcm-ipv"
+ref = "75K"
+name = "75K: Vác-DCM elágazás–Vác-DCM ipv."
+operator = "MÁV"
+gauge = "1435"
+from = "Vác-DCM elágazás"
+to = "Vác-DCM ipv."
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 2.798
+kmTo = 3.117
+length = 0.328
+speeds = [[2.798, 3.117, 20, 20]]
+curves = [[2.924, 3.019, 440]]
+points = [
+  { km = 3.052, kind = "signal", label = "KC", signal = "catenary_mast", dir = -1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.009, kmTo = 3.032, length = 24 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "apwbHolrsB`EyElH{F", v = 20 },
+]
+posts = [[3, 47.8022, 19.10585]]

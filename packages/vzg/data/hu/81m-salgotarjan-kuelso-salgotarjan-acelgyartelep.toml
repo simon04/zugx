@@ -1,0 +1,45 @@
+id = "81m-salgotarjan-kuelso-salgotarjan-acelgyartelep"
+ref = "81M"
+name = "81M: Salgótarján külső–Salgótarján-Acélgyártelep"
+operator = "MÁV"
+gauge = "1435"
+from = "Salgótarján külső"
+to = "Salgótarján-Acélgyártelep"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.742
+kmTo = 2.362
+length = 3.151
+speeds = [[-0.742, 2.362, 40, 40]]
+curves = [[0.941, 1.117, 1310], [1.499, 1.597, 920], [1.606, 1.782, 250], [1.792, 1.851, 1600], [1.861, 1.929, 2330], [1.939, 2.096, 250], [2.105, 2.125, 2800], [2.135, 2.262, 260]]
+points = [
+  { km = -0.742, kind = "station", label = "Salgótarján külső", uic = "5511874", pos = [48.08952, 19.79103] },
+  { km = 1.267, kind = "halt", label = "Salgótarján", uic = "5511916", pos = [48.10474, 19.8062] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.762, kmTo = 0.781, length = 20 },
+  { kind = "bridge", kmFrom = 1.006, kmTo = 1.036, length = 31 },
+  { kind = "bridge", kmFrom = 1.337, kmTo = 1.363, length = 27 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_nodHenxwBorAkoAu\\{_@qBiGmCqSqFkLmAmJ", v = 40 },
+]
+posts = [[0, 48.09504, 19.79666], [1, 48.10276, 19.80405], [2, 48.10877, 19.81377]]
+
+[[connections]]
+km = -0.742
+station = "Salgótarján külső"
+lines = [
+  { id = "81", ref = "81", name = "81: Hatvan–Somoskőújfalu", km = 124.711 },
+]
+
+[[connections]]
+km = 1.267
+station = "Salgótarján"
+lines = [
+  { id = "81", ref = "81", name = "81: Hatvan–Somoskőújfalu", km = 126.636 },
+]

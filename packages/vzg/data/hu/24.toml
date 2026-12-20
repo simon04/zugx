@@ -1,0 +1,38 @@
+id = "24"
+ref = "24"
+name = "24: Zalabér-Batyk–Zalaszentgrót"
+operator = "GYSEV"
+gauge = "1435"
+wikidata = "Q1466583"
+from = "Zalabér-Batyk"
+to = "Zalaszentgrót"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.932
+length = 5.932
+speeds = [[0, 5.932, 60, 60]]
+curves = [[1.47, 2.18, 610], [2.59, 2.99, 1230], [3.53, 3.7, 530], [4.03, 4.17, 650], [4.88, 5.17, 730], [5.39, 5.71, 1940]]
+points = [
+  { km = 0, kind = "station", label = "Zalabér-Batyk", uic = "5504846", pos = [46.98312, 17.04079] },
+  { km = 1.066, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 5.932, kind = "station", label = "Zalaszentgrót", uic = "5504721", pos = [46.95115, 17.08201] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.581, kmTo = 0.603, length = 22 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kjw}Gmj_gBaEygAcFiw@VuKlAwI~BqHdCoE|SoWjGgGlFkDfb@_Qh[}Bpo@eW~D]bVb@nUsA", v = 60 },
+]
+posts = [[0, 46.98294, 17.04119], [1, 46.98409, 17.05426], [2, 46.98398, 17.06697], [3, 46.97674, 17.07459], [4, 46.96806, 17.07768], [5, 46.95951, 17.08163]]
+
+[[connections]]
+km = 0
+station = "Zalabér-Batyk"
+lines = [
+  { id = "25", ref = "25", name = "25: Boba–Bajánsenye", km = 31.134 },
+]

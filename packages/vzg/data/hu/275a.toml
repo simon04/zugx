@@ -1,0 +1,32 @@
+id = "275a"
+ref = "275a"
+name = "275a: Miskolc-Rendező – Miskolc-Tiszai"
+operator = "MÁV"
+gauge = "1435"
+from = "Miskolc-Rendező"
+to = "Miskolc-Tiszai"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.169
+length = 1.169
+speeds = [[0, 1.169, 40, 40]]
+curves = [[0.45, 0.78, 300], [0.82, 0.88, 2260]]
+points = [
+  { km = 0, kind = "station", label = "Miskolc-Tiszai", uic = "5511387", pos = [48.09871, 20.81094] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_hqdHis_~BvDdg@nAlFxDlFvU|M", v = 40 },
+]
+posts = [[0, 48.09872, 20.81093], [1, 48.09423, 20.80058]]
+
+[[connections]]
+km = 0
+station = "Miskolc-Tiszai"
+lines = [
+  { id = "80", ref = "80", name = "80: Budapest – Sátoraljaújhely oh.", km = 181.504 },
+]

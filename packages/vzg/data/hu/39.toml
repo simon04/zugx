@@ -1,0 +1,40 @@
+id = "39"
+ref = "39"
+name = "39: Balatonfenyvesi Gazdasági Vasút"
+operator = "MÁV"
+gauge = "760"
+wikidata = "Q3240165"
+from = "Balatonfenyves"
+to = "Csisztafürdő"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 12.02
+length = 12.02
+speeds = [[0, 12.02, 25, 25]]
+curves = [[0.03, 0.1, 90], [0.11, 0.15, 420], [0.46, 0.49, 1140], [0.5, 0.62, 100], [0.65, 0.8, 240], [0.81, 0.84, 1300], [0.85, 1.01, 2180], [1.82, 1.92, 2230], [1.93, 2.04, 1340], [2.05, 2.17, 1820], [2.18, 2.3, 2840], [3.69, 3.85, 280], [4.16, 4.3, 1150], [4.31, 4.46, 1320], [5.71, 5.76, 450], [5.77, 5.96, 110], [5.97, 6.01, 600], [8.72, 8.9, 160], [9.41, 9.45, 560], [9.46, 9.61, 100], [9.62, 9.66, 560], [10.04, 10.09, 560], [10.1, 10.28, 110], [10.29, 10.33, 490], [10.8, 10.91, 1440], [10.92, 11.05, 2490], [11.37, 11.41, 660], [11.42, 11.66, 150], [11.67, 11.72, 520]]
+points = [
+  { km = 0.024, kind = "station", label = "Balatonfenyves GV", pos = [46.71251, 17.4793], uic = "5549452" },
+  { km = 3.964, kind = "stop", label = "Imremajor", pos = [46.68039, 17.49978], uic = "5549445" },
+  { km = 6.992, kind = "station", label = "Táska forgalmi kitérő", uic = "5549403", pos = [46.66407, 17.51692] },
+  { km = 12.013, kind = "station", label = "Csisztafürdő", uic = "5549338", pos = [46.68221, 17.56142] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.006, kmTo = 1.018, length = 12 },
+  { kind = "bridge", kmFrom = 5.84, kmTo = 5.85, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ypb|G{}tiB|@v@tASfV}OdHdAnAk@xVgOl}Bi|AtYiB`K_BdhA}FfBe@|AkCLuBaKk_Fg@}IqScj@mAaB{CBiYpLsBKcAaAg@aBeNu|A_AgCcBwAcBO}SjI", v = 25 },
+]
+posts = [[0, 46.71261, 17.4795], [1, 46.70441, 17.48326], [2, 46.69633, 17.489], [3, 46.68833, 17.49497], [4, 46.68008, 17.49975], [5, 46.67113, 17.50102], [6, 46.66332, 17.50397], [7, 46.66405, 17.51703], [8, 46.66474, 17.53009], [9, 46.66629, 17.54272], [10, 46.67313, 17.54654], [11, 46.67674, 17.55627], [12, 46.68211, 17.56154]]
+
+[[connections]]
+km = 0.024
+station = "Balatonfenyves GV"
+lines = [
+  { id = "30", ref = "30", name = "30: Budapest-Déli–Murakeresztúr oh.", km = 164.077 },
+]

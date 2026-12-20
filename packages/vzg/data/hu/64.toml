@@ -1,0 +1,36 @@
+id = "64"
+ref = "64"
+name = "64: Pécs–Bátaszék"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q220954"
+from = "Pécs"
+to = "Bátaszék"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.943
+length = 0.943
+speeds = [[0, 0.683, "", ""], [0.683, 0.943, 40, 40]]
+curves = [[0.72, 0.84, 470]]
+points = [
+  { km = 0, kind = "station", label = "Bátaszék", uic = "5507146", pos = [46.20264, 18.71556] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "a}~xG_jfqBwHrt@" },
+  { line = "yf_yGktdqBo@jJNlH", v = 40 },
+]
+posts = [[0, 46.20257, 18.71536]]
+
+[[connections]]
+km = 0
+station = "Bátaszék"
+lines = [
+  { id = "154", ref = "154", name = "154: Bátaszék–Kiskunhalas", km = 95.646 },
+  { id = "46", ref = "46", name = "46: Rétszilas–Bátaszék", km = 162.483 },
+  { id = "50", ref = "50", name = "50: Dombóvár–Bátaszék", km = 59.668 },
+]

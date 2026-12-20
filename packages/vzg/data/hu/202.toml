@@ -1,0 +1,36 @@
+id = "202"
+ref = "202"
+name = "202: Angyalföld elágazás–Rákospalota-Újpest"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q133898197"
+from = "Angyalföld elágazás"
+to = "Rákospalota-Újpest"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.024
+length = 3.024
+speeds = [[0, 0.982, 40, 40], [0.982, 3.024, 60, 60]]
+curves = [[0.26, 1.02, 670]]
+points = [
+  { km = 0.232, kind = "signal", label = "S", signal = "catenary_mast", dir = -1 },
+  { km = 0.809, kind = "signal", label = "T", signal = "catenary_mast", dir = 1 },
+  { km = 1.533, kind = "halt", label = "Istvántelek", uic = "5510132", pos = [47.55034, 19.10632] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "owcaHokssBuLxS}FvFsJfDaFJuEk@", v = 40 },
+  { line = "ofeaHujrsB_nBaj@", v = 60 },
+]
+posts = [[0, 47.538, 19.10984], [1, 47.54568, 19.10465], [2, 47.55439, 19.10797], [3, 47.56308, 19.1114]]
+
+[[connections]]
+km = 1.533
+station = "Istvántelek"
+lines = [
+  { id = "70", ref = "70", name = "70: Budapest–Szob", km = 6.139 },
+]

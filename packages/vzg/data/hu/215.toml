@@ -1,0 +1,43 @@
+id = "215"
+ref = "215"
+name = "215: Kőbánya-Kispest–Pestszentlőrinc"
+operator = "MÁV"
+gauge = "1435"
+from = "Kőbánya-Kispest"
+to = "Pestszentlőrinc"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.596
+kmTo = 3.39
+length = 3.909
+speeds = [[-0.596, -0.254, 40, 80], [-0.254, -0.16, 80, 80], [-0.16, 3.39, 40, 40]]
+curves = [[2.412, 2.822, 2260], [2.832, 3.212, 880]]
+points = [
+  { km = -0.596, kind = "station", label = "Pestszentlőrinc", uic = "5510181", pos = [47.45484, 19.18276] },
+  { km = 2.2, kind = "station", label = "Kőbánya-Kispest", pos = [47.46365, 19.14967], uic = "5510173" },
+  { km = 3.271, kind = "signal", label = "KV", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 3.365, kind = "signal", label = "KV", signal = "catenary_mast", dir = 1, measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gpv`HutxsBjH}FtGiJtIsZ|a@ifC`UufA", v = 40 },
+  { line = "ozs`Hqr`tBdIa`@", v = 80 },
+]
+posts = [[3, 47.46795, 19.1392], [2, 47.46396, 19.15099], [1, 47.4608, 19.16344], [0, 47.45715, 19.1756]]
+
+[[connections]]
+km = -0.596
+station = "Pestszentlőrinc"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 13.246 },
+]
+
+[[connections]]
+km = 2.2
+station = "Kőbánya-Kispest"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 10.634 },
+]

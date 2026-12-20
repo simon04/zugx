@@ -1,0 +1,42 @@
+id = "220"
+ref = "220"
+name = "220: Rákosrendező–Istvántelki Főműhely"
+operator = "MÁV"
+gauge = "1435"
+from = "Rákosrendező"
+to = "Istvántelki Főműhely"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.842
+length = 2.842
+speeds = [[0, 1.294, 10, 10], [1.294, 2.842, 40, 40]]
+curves = [[0.45, 0.68, 270], [0.69, 0.72, 2920], [0.73, 1, 250]]
+points = [
+  { km = 0.591, kind = "halt", label = "Vasútmúzeum", uic = "5541145", pos = [47.54377, 19.09908] },
+  { km = 2.721, kind = "station", label = "Rákosrendező", pos = [47.5269, 19.09086], uic = "5510082" },
+  { km = 4.77, kind = "signal", label = "F", signal = "catenary_mast", dir = 1, measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "k}eaHk`rsBl[|ItD_@hHmDhDMdSrL", v = 10 },
+  { line = "mxcaHunqsBnjA|~@", v = 40 },
+]
+posts = [[0, 47.54918, 19.10294], [1, 47.54053, 19.10185], [2, 47.53262, 19.09551]]
+
+[[connections]]
+km = 0.591
+station = "Vasútmúzeum"
+lines = [
+  { id = "2", ref = "2", name = "2: Rákosrendező–Esztergom", km = -1.023 },
+]
+
+[[connections]]
+km = 2.721
+station = "Rákosrendező"
+lines = [
+  { id = "70", ref = "70", name = "70: Budapest–Szob", km = 3.111 },
+]

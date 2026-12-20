@@ -1,0 +1,40 @@
+id = "400j"
+ref = "400j"
+operator = "MÁV"
+gauge = "1435;1520"
+from = "Záhony (széles)"
+to = "Záhony oh. (széles)"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.207
+length = 3.207
+speeds = [[0, 0.413, 100, 100], [0.413, 3.207, 40, 40]]
+curves = [[0.34, 0.46, 1720], [0.47, 0.98, 540], [1.31, 1.54, 330], [1.89, 2.09, 400], [2.22, 2.39, 320], [2.4, 2.5, 2590], [2.51, 2.63, 230], [2.74, 2.86, 650], [2.87, 2.9, 2980], [2.91, 3.1, 410]]
+points = [
+  { km = 1.808, kind = "station", label = "Záhony", uic = "5514175", pos = [48.4017, 22.18376] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 0.134, length = 134 },
+  { kind = "bridge", kmFrom = 0.348, kmTo = 0.363, length = 15 },
+  { kind = "bridge", kmFrom = 0.377, kmTo = 0.407, length = 29 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}aofHo~kfCnRcR", v = 100 },
+  { line = "mnnfHsqlfClHmHzHuBzHd@fW|EfCxBpRfXdI|V~HpLpKhGbLlCjG`H", v = 40 },
+]
+posts = [[0, 48.41519, 22.18488], [1, 48.40718, 22.18977], [2, 48.39948, 22.18369], [3, 48.39256, 22.17617]]
+
+[[connections]]
+km = 1.808
+station = "Záhony"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 342.899 },
+  { id = "111", ref = "111", name = "111: Mátészalka–Záhony", km = 90.378 },
+  { id = "284", ref = "284", km = 109.614 },
+  { id = "400", ref = "400", km = 18.356 },
+]

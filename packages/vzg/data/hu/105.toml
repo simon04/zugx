@@ -1,0 +1,82 @@
+id = "105"
+ref = "105"
+name = "105: Debrecen–Nyírábrány"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q599252"
+from = "Debrecen"
+to = "Nyírábrány"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.114
+kmTo = 30.742
+length = 30.6
+speeds = [[0.114, 20.788, 80, 80], [20.788, 30.742, 60, 60]]
+curves = [[0.924, 1.19, 1150], [1.448, 2.005, 700], [21.979, 22.571, 2770]]
+points = [
+  { km = 0.114, kind = "station", label = "Debrecen", pos = [47.51989, 21.62876], uic = "5513912" },
+  { km = 0.246, kind = "stop", label = "Debrecen", pos = [47.51997, 21.62998] },
+  { km = 1.074, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 2.611, kind = "stop", label = "Debrecen-Szabadságtelep", pos = [47.52771, 21.65865], uic = "5515123" },
+  { km = 6.852, kind = "stop", label = "Kondoroskert", pos = [47.52564, 21.71343], uic = "5515131" },
+  { km = 8.948, kind = "signal", label = "Aej", signal = "distant", dir = 1 },
+  { km = 9.9, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 10, kind = "signal", label = "K", signal = "main", dir = -1, measured = true },
+  { km = 10.136, kind = "signal", signal = "speed_limit_distant", dir = 1 },
+  { km = 10.54, kind = "station", label = "Nagycsere", pos = [47.52377, 21.76334], uic = "5515149" },
+  { km = 11.098, kind = "signal", label = "V3", signal = "main", dir = 1 },
+  { km = 11.397, kind = "signal", label = "B", signal = "main", dir = -1 },
+  { km = 12.409, kind = "signal", label = "Bej", signal = "distant", dir = -1 },
+  { km = 13.737, kind = "signal", signal = "station_distant", dir = 1 },
+  { km = 14.727, kind = "stop", label = "Haláp", pos = [47.52162, 21.81878], uic = "5515156" },
+  { km = 14.8, kind = "signal", signal = "stop" },
+  { km = 18.511, kind = "signal", label = "Aej", signal = "distant", dir = 1 },
+  { km = 19.565, kind = "signal", label = "A", signal = "main", dir = 1 },
+  { km = 19.603, kind = "signal", signal = "shunting", dir = -1 },
+  { km = 19.659, kind = "signal", label = "K", signal = "main", dir = -1 },
+  { km = 20.378, kind = "station", label = "Vámospércs", pos = [47.51782, 21.89386], uic = "5515164" },
+  { km = 20.383, kind = "station", label = "Vámospércs", uic = "5515164", pos = [47.51782, 21.89386] },
+  { km = 20.814, kind = "signal", signal = "main", dir = 1 },
+  { km = 20.86, kind = "signal", signal = "shunting", dir = 1 },
+  { km = 20.913, kind = "signal", label = "B", signal = "main", dir = -1 },
+  { km = 21.171, kind = "signal", label = "Aej", signal = "distant", dir = 1 },
+  { km = 21.879, kind = "signal", label = "A", signal = "main", dir = 1 },
+  { km = 21.912, kind = "signal", label = "Bej", signal = "distant", dir = -1 },
+  { km = 22.173, kind = "signal", label = "B", signal = "main", dir = -1 },
+  { km = 22.601, kind = "signal", signal = "speed_limit_distant", dir = 1 },
+  { km = 23.2, kind = "signal", label = "Bej", signal = "distant", dir = -1, measured = true },
+  { km = 24.601, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+  { km = 24.633, kind = "signal", signal = "stop", dir = 1 },
+  { km = 25.76, kind = "signal", signal = "stop", dir = -1 },
+  { km = 25.9, kind = "stop", label = "Szentannapuszta", pos = [47.51991, 21.96594], measured = true, uic = "5515172" },
+  { km = 25.929, kind = "signal", signal = "stop", dir = 1 },
+  { km = 27.609, kind = "signal", label = "Aej", signal = "distant", dir = 1 },
+  { km = 28.646, kind = "signal", label = "A", signal = "main", dir = 1 },
+  { km = 28.911, kind = "signal", signal = "main", dir = -1 },
+  { km = 29.686, kind = "station", label = "Nyírábrány", pos = [47.52389, 22.01674], uic = "5515180" },
+  { km = 30.047, kind = "signal", label = "V", signal = "main", dir = 1 },
+  { km = 30.106, kind = "signal", signal = "shunting", dir = 1 },
+  { km = 30.15, kind = "signal", signal = "main", dir = -1 },
+  { km = 30.713, kind = "signal", signal = "distant", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 9.399, kmTo = 9.414, length = 15 },
+  { kind = "bridge", kmFrom = 26.358, kmTo = 26.376, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}b`aH}h_cCaYu~@kU{e@aC{Lo@wOd]oeXjT_wOdMowE", v = 80 },
+  { line = "ew_aHcetdCdFikBCc`@{t@igT", v = 60 },
+]
+posts = [[1, 47.52348, 21.63857], [2, 47.52798, 21.65032], [3, 47.5275, 21.66316], [4, 47.52698, 21.67663], [5, 47.52649, 21.6901], [6, 47.52602, 21.70262], [7, 47.5255, 21.71632], [8, 47.52498, 21.73011], [9, 47.52452, 21.74284], [10, 47.52401, 21.75612], [11, 47.52352, 21.76941], [12, 47.52301, 21.78267], [13, 47.52249, 21.79594], [14, 47.52197, 21.80901], [15, 47.52144, 21.82248], [16, 47.5209, 21.83576], [17, 47.52037, 21.84901], [18, 47.51983, 21.86228], [19, 47.51907, 21.8755], [20, 47.51816, 21.88878], [21, 47.51729, 21.90199], [22, 47.51639, 21.91522], [23, 47.51687, 21.92845], [24, 47.51792, 21.94165], [25, 47.51897, 21.95484], [26, 47.52001, 21.96807], [27, 47.52109, 21.98125], [28, 47.52214, 21.99445], [29, 47.52319, 22.00766], [30, 47.52424, 22.02088]]
+
+[[connections]]
+km = 0.114
+station = "Debrecen"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 222.223 },
+  { id = "108", ref = "108", name = "108: Debrecen–Füzesabony", km = 0.011 },
+]

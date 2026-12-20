@@ -1,0 +1,41 @@
+id = "250b"
+ref = "250b"
+operator = "MÁV;MÁV-HÉV"
+gauge = "1435"
+from = "Aquincum elágazás"
+to = "Óbuda"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.448
+length = 1.445
+speeds = [[0, 0.3, 10, 10], [0.3, 1.448, 40, 40]]
+curves = [[0.031, 0.294, 170], [0.303, 0.343, 700], [0.783, 0.973, 570]]
+points = [
+  { km = 0.231, kind = "halt", label = "Aquincum", uic = "5509100", pos = [47.56622, 19.04787] },
+  { km = 1.369, kind = "station", label = "Óbuda", uic = "5501404", pos = [47.56901, 19.0328] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "w{haH_jgsBeCS{Bz@aBjCk@rD", v = 10 },
+  { line = "ghiaHw~fsBaEzn@uK~i@", v = 40 },
+]
+posts = [[0, 47.56428, 19.04816], [1, 47.56765, 19.03728]]
+
+[[connections]]
+km = 0.231
+station = "Aquincum"
+lines = [
+  { id = "2", ref = "2", name = "2: Rákosrendező–Esztergom", km = 3.919 },
+  { id = "250", ref = "250", km = 7.005 },
+]
+
+[[connections]]
+km = 1.369
+station = "Óbuda"
+lines = [
+  { id = "2", ref = "2", name = "2: Rákosrendező–Esztergom", km = 5.048 },
+]

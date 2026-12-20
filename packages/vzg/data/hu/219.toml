@@ -1,0 +1,35 @@
+id = "219"
+ref = "219"
+name = "219: Rákosrendező–Városliget elágazás"
+operator = "MÁV"
+gauge = "1435"
+from = "Rákosrendező"
+to = "Városliget elágazás"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.105
+kmTo = 0.932
+length = 0.945
+speeds = [[-0.105, 0.932, 40, 40]]
+curves = [[-0.04, 0.456, 340], [0.466, 0.518, 1130]]
+points = [
+  { km = 0.263, kind = "signal", label = "D", signal = "catenary_mast,main", dir = -1, measured = true },
+  { km = 0.44, kind = "signal", label = "V1Ism", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 0.69, kind = "station", label = "Mexikói út", pos = [47.51959, 19.09083] },
+  { km = 0.88, kind = "signal", label = "V1", signal = "catenary_mast", dir = 1, measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "sx_aHy~osBcQnYiDbDeCx@mEPcDmAcCiC", v = 40 },
+]
+posts = [[0, 47.52384, 19.08732]]
+
+[[connections]]
+km = 0.69
+station = "Mexikói út"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 2.979 },
+]

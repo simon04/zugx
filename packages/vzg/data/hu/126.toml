@@ -1,0 +1,35 @@
+id = "126"
+ref = "126"
+name = "126: Kisszénás–Kondoros"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q1112258"
+from = "Kisszénás"
+to = "Kondoros"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.009
+kmTo = 0.64
+length = 0.641
+speeds = [[-0.009, 0.64, 40, 40]]
+curves = [[0.351, 0.531, 300]]
+points = [
+  { km = -0.009, kind = "station", label = "Kisszénás", pos = [46.75117, 20.72166], uic = "5518275" },
+  { km = 0.64, kind = "signal", label = "E", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 18.54, kind = "signal", label = "C", signal = "catenary_mast", dir = 1, measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qaj|Godn}BbUwN~ByDlAqF", v = 40 },
+]
+posts = [[0, 46.75105, 20.72158]]
+
+[[connections]]
+km = -0.009
+station = "Kisszénás"
+lines = [
+  { id = "125", ref = "125", name = "125: Mezőtúr–Battonya", km = 18.183 },
+]

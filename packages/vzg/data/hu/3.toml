@@ -1,0 +1,38 @@
+id = "3"
+ref = "3"
+name = "3: Komárom–Komárom oh."
+operator = "MÁV"
+gauge = "1435"
+from = "Komárom"
+to = "Komárom oh."
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.965
+length = 2.965
+speeds = [[0, 2.965, 80, 80]]
+curves = [[0.18, 0.31, 2040], [0.32, 0.63, 510], [0.98, 1.76, 500], [2.03, 2.17, 1240], [2.23, 2.56, 400]]
+points = [
+  { km = 1.9, kind = "signal", label = "D", signal = "main", dir = 1 },
+  { km = 2.839, kind = "signal", label = "V2", signal = "main", dir = -1 },
+  { km = 2.965, kind = "station", label = "Komárom", uic = "5501222", pos = [47.74958, 18.11389] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 0.226, length = 226 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_mnbHarkmBrS|@fIwBpV_T`CwD`DeKz@}Nu@oLeJg\\gFeM{AiIO}E\\{d@", v = 80 },
+]
+posts = [[0, 47.75648, 18.08689], [1, 47.74811, 18.0902], [2, 47.74769, 18.10188]]
+
+[[connections]]
+km = 2.965
+station = "Komárom"
+lines = [
+  { id = "1", ref = "1", name = "1: Budapest-Keleti–Hegyeshalom oh.", km = 103.852 },
+  { id = "5", ref = "5", name = "5: Székesfehérvár–Komárom", km = 80.841 },
+]

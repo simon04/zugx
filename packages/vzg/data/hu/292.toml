@@ -1,0 +1,30 @@
+id = "292"
+ref = "292"
+name = "292: Kerta elágazás–Jánosháza elágazás"
+operator = "GYSEV"
+gauge = "1435"
+from = "Kerta elágazás"
+to = "Jánosháza elágazás"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.002
+kmTo = 1.937
+length = 1.933
+speeds = [[0.002, 1.937, 100, 100]]
+curves = [[0.405, 1.567, 600]]
+points = [
+  { km = 0.235, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 1.763, kind = "signal", signal = "electricity", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.361, kmTo = 0.374, length = 13 },
+  { kind = "bridge", kmFrom = 0.718, kmTo = 0.749, length = 30 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ubz~Gud|gBqUuEaFaCcHiIsEmNkAeOd@yMdBoJpKc]", v = 100 },
+]
+posts = [[1, 47.16804, 17.19417]]

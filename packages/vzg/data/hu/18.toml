@@ -1,0 +1,43 @@
+id = "18"
+ref = "18"
+name = "18: Szombathely–Kőszeg"
+operator = "GYSEV"
+gauge = "1435"
+wikidata = "Q1299904"
+from = "Szombathely"
+to = "Kőszeg"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.311
+kmTo = 17.497
+length = 17.302
+speeds = [[0.311, 17.497, 80, 80]]
+curves = [[0.753, 0.873, 830], [1.057, 1.299, 560], [1.712, 1.954, 520], [3.558, 3.901, 850], [5.183, 5.424, 600], [10.543, 10.676, 1230], [11.389, 11.599, 510], [13.706, 14.026, 1030], [15.857, 16.037, 1020], [16.517, 16.667, 1880], [17.067, 17.187, 1440], [17.197, 17.317, 1720]]
+points = [
+  { km = 0.384, kind = "station", label = "Kőszeg", pos = [47.38174, 16.55689], uic = "5505538" },
+  { km = 2.601, kind = "stop", label = "Kőszegfalva", pos = [47.36184, 16.56743], uic = "5546003" },
+  { km = 5.188, kind = "stop", label = "Lukácsháza", pos = [47.3408, 16.58035], uic = "5505520" },
+  { km = 6.892, kind = "stop", label = "Lukácsháza alsó", pos = [47.32673, 16.58527], uic = "5545997" },
+  { km = 8.098, kind = "stop", label = "Gyöngyösfalu", pos = [47.31637, 16.58861], uic = "5505512" },
+  { km = 9.996, kind = "stop", label = "Gencsapáti felső", pos = [47.29952, 16.59379], uic = "5545989" },
+  { km = 11.526, kind = "stop", label = "Gencsapáti alsó", pos = [47.28589, 16.60003], uic = "5505504" },
+  { km = 15.583, kind = "stop", label = "Kámon", pos = [47.25435, 16.62587], uic = "5547951" },
+  { km = 17.497, kind = "station", label = "Szombathely", pos = [47.23735, 16.63276], uic = "5502246" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_ci_HwoodBqo@pRke@lKshBtw@eF`E}cBxjBcDtB}k@tVm{GlxAoFtCc`Ady@{ExC}FjBy_Bt[eErBk]r\\cE~AsP~CwW|M", v = 80 },
+]
+posts = [[17, 47.24207, 16.63076], [16, 47.25081, 16.62768], [15, 47.25929, 16.62327], [14, 47.26774, 16.61876], [13, 47.2752, 16.61145], [12, 47.28247, 16.60365], [11, 47.29038, 16.5975], [10, 47.29949, 16.59384], [9, 47.30836, 16.59106], [8, 47.31721, 16.58831], [7, 47.32581, 16.58562], [6, 47.33418, 16.583], [5, 47.34228, 16.5791], [4, 47.3499, 16.57227], [3, 47.35836, 16.56851], [2, 47.36776, 16.56574], [1, 47.37664, 16.55932]]
+
+[[connections]]
+km = 17.497
+station = "Szombathely"
+lines = [
+  { id = "15", ref = "15", name = "15: Sopron–Szombathely", km = 94.989 },
+  { id = "17-1", ref = "17 (1)", name = "17 (1): Szombathely–Zalaszentiván", km = 94.985 },
+  { id = "21", ref = "21", name = "21: Szombathely–Szentgotthárd", km = 115.599 },
+]

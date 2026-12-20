@@ -1,0 +1,42 @@
+id = "70ax-dunakeszi-dunakeszi-fomuhely"
+ref = "1AX"
+name = "70AX: Dunakeszi–Dunakeszi-Főműhely"
+operator = "MÁV"
+gauge = "1435"
+from = "Dunakeszi"
+to = "Dunakeszi-Főműhely"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.043
+length = 2.043
+speeds = [[0, 0.168, 40, 40], [0.168, 2.043, 20, 20]]
+curves = [[0.19, 0.47, 2180], [0.48, 1.09, 750], [1.19, 1.77, 780]]
+points = [
+  { km = 0, kind = "station", label = "Dunakeszi", uic = "5510371", pos = [47.62591, 19.13597] },
+  { km = 0.387, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 2.026, kind = "halt", label = "Dunakeszi-Gyártelep", uic = "5510397", pos = [47.64343, 19.13489] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "a}taHenxsBaHwB", v = 40 },
+  { line = "cfuaH}qxsB{RoFyJSuItBoPxLuIdDeJXqRyB", v = 20 },
+]
+posts = [[0, 47.62593, 19.13587], [1, 47.63465, 19.13683], [2, 47.6432, 19.13461]]
+
+[[connections]]
+km = 0
+station = "Dunakeszi"
+lines = [
+  { id = "70", ref = "70", name = "70: Budapest–Szob", km = 14.769 },
+]
+
+[[connections]]
+km = 2.026
+station = "Dunakeszi-Gyártelep"
+lines = [
+  { id = "70", ref = "70", name = "70: Budapest–Szob", km = 16.828 },
+]

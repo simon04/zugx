@@ -1,0 +1,32 @@
+id = "264l"
+ref = "264l"
+operator = "MÁV"
+gauge = "1435"
+from = "Szolnok-Keleti indító"
+to = "Szolnok"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.846
+length = 0.846
+speeds = [[0, 0.846, 40, 40]]
+curves = [[0.32, 0.45, 1340], [0.56, 0.73, 290]]
+points = [
+  { km = 0, kind = "station", label = "Szolnok", uic = "5513748", pos = [47.17924, 20.17533] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{{}~Gw}bzBaO_S}GwLgAaDoB{K", v = 40 },
+]
+posts = [[0, 47.1803, 20.1726]]
+
+[[connections]]
+km = 0
+station = "Szolnok"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 100.776 },
+  { id = "120a", ref = "120a", name = "120a: Rákos–Újszász–Szolnok", km = 73.629 },
+]

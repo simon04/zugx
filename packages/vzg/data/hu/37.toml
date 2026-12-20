@@ -1,0 +1,51 @@
+id = "37"
+ref = "37"
+name = "37: Somogyszob–Balatonmáriafürdő"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q516942"
+from = "Somogyszob"
+to = "Balatonmáriafürdő elágazás"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 6.449
+kmTo = 42.179
+length = 35.771
+speeds = [[6.449, 6.602, 40, 40], [6.602, 41.837, 60, 60], [41.837, 42.179, 40, 40]]
+curves = [[8.199, 8.699, 580], [9.609, 9.859, 660], [10.589, 10.829, 420], [11.299, 11.439, 950], [13.779, 13.939, 1260], [14.539, 14.779, 460], [14.789, 14.839, 2710], [14.849, 14.959, 2290], [15.689, 15.829, 650], [17.899, 18.029, 2630], [23.129, 23.269, 1280], [28.649, 28.779, 2060], [31.869, 32.279, 910], [32.519, 32.959, 1690], [33.339, 33.469, 1310], [37.609, 38.009, 1790], [40.779, 41.149, 1080], [42.019, 42.079, 1030]]
+points = [
+  { km = 7.428, kind = "station", label = "Balatonkeresztúr", uic = "5508615", pos = [46.70386, 17.36853] },
+  { km = 7.941, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 11.534, kind = "halt", label = "Balatonújlak", uic = "5545492", pos = [46.67494, 17.39756] },
+  { km = 15.044, kind = "halt", label = "Kéthely", uic = "5508607", pos = [46.64542, 17.41152] },
+  { km = 21.736, kind = "signal", label = "B", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 21.937, kind = "signal", label = "Vf", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 22.315, kind = "station", label = "Marcali", uic = "5508599", pos = [46.58046, 17.42148] },
+  { km = 22.575, kind = "signal", label = "A", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 30.498, kind = "halt", label = "Mesztegnyő", uic = "5508573", pos = [46.50752, 17.43294] },
+  { km = 30.503, kind = "station", label = "Mesztegnyő EV", pos = [46.5075, 17.43357] },
+  { km = 41.283, kind = "signal", label = "Bf", signal = "catenary_mast", dir = 1 },
+  { km = 41.698, kind = "halt", label = "Böhönye", uic = "5508565", pos = [46.40972, 17.40667] },
+  { km = 41.922, kind = "signal", label = "Af", signal = "catenary_mast", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 13.195, kmTo = 13.206, length = 11 },
+  { kind = "bridge", kmFrom = 19.766, kmTo = 19.779, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{pfzGssfiBiEy@wKY", v = 40 },
+  { line = "}cgzGgvfiBmh@oAsHuAezCe|AuLkDibFit@_Iu@oe@i@gYkJqGwA}GOqcAlHgnBjE}rHfp@atDv|@ylBnT}lAtEwl@~@ku@yPcC]kDRoi@`Q{|BjnAob@zJaBlAwb@`p@_ErCsu@zZwDrCyBlCwDnIc^dvAwKh`@", v = 60 },
+  { line = "cpa|Gul}hBmCvI", v = 40 },
+]
+posts = [[42, 46.40701, 17.40651], [41, 46.41598, 17.4072], [40, 46.42433, 17.41201], [39, 46.43263, 17.41704], [38, 46.44094, 17.42203], [35, 46.46749, 17.42881], [36, 46.45861, 17.42672], [37, 46.44973, 17.42463], [34, 46.47636, 17.4309], [33, 46.4853, 17.43203], [32, 46.49407, 17.43453], [31, 46.50302, 17.43332], [30, 46.512, 17.43269], [29, 46.52099, 17.43214], [27, 46.53888, 17.42963], [28, 46.52994, 17.43102], [26, 46.54782, 17.42823], [24, 46.5657, 17.42533], [25, 46.55676, 17.42681], [23, 46.5746, 17.42352], [22, 46.58327, 17.42052], [21, 46.59245, 17.41738], [20, 46.60121, 17.41444], [19, 46.61012, 17.41265], [18, 46.61903, 17.41088], [17, 46.628, 17.41004], [16, 46.63699, 17.40952], [15, 46.64581, 17.41162], [14, 46.65454, 17.41019], [12, 46.6711, 17.4], [13, 46.66285, 17.40522], [11, 46.67956, 17.39572], [10, 46.6868, 17.38853], [9, 46.69481, 17.38299], [8, 46.70145, 17.37515], [7, 46.70564, 17.36355]]
+
+[[connections]]
+km = 7.428
+station = "Balatonkeresztúr"
+lines = [
+  { id = "30", ref = "30", name = "30: Budapest-Déli–Murakeresztúr oh.", km = 172.679 },
+]

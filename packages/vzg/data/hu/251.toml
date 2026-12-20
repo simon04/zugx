@@ -1,0 +1,55 @@
+id = "251"
+ref = "251"
+operator = "MÁV-HÉV"
+gauge = "1435"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.1
+kmTo = 6.6
+length = 6.497
+speeds = [[0.1, 0.165, 20, 20], [0.165, 0.228, 40, 40], [0.228, 2.047, 60, 60], [2.047, 4.903, "", ""], [4.903, 6.549, 30, 30], [6.549, 6.6, "", ""]]
+curves = [[0.195, 0.268, 950], [0.279, 1.216, 2550], [1.226, 1.286, 2670], [1.296, 1.565, 430], [1.615, 1.987, 400], [2.378, 2.547, 400], [4.228, 4.55, 310], [4.6, 4.929, 290], [4.939, 5.008, 1760], [5.019, 5.252, 1600], [6.442, 6.5, 950], [6.51, 6.562, 140]]
+points = [
+  { km = 0.1, kind = "station", label = "Boráros tér", uic = "5509220", pos = [47.47872, 19.06686] },
+  { km = 0.228, kind = "signal", signal = "catenary_mast", dir = 1 },
+  { km = 0.917, kind = "signal", signal = "catenary_mast", dir = 1 },
+  { km = 1.177, kind = "stop", label = "Müpa - Nemzeti Színház", pos = [47.46955, 19.07014], uic = "5509221" },
+  { km = 1.203, kind = "signal", label = "Bt/V1/2", signal = "catenary_mast", dir = 1 },
+  { km = 1.203, kind = "signal", signal = "catenary_mast", dir = -1 },
+  { km = 1.212, kind = "signal", label = "BT/B/1 HIF", signal = "catenary_mast", dir = 1 },
+  { km = 3.99, kind = "stop", label = "Szabadkikötő", pos = [47.44444, 19.07164], uic = "5509223" },
+  { km = 5.607, kind = "stop", label = "Szent Imre tér", pos = [47.4313, 19.06769], uic = "5509224" },
+  { km = 6.055, kind = "stop", label = "Karácsony Sándor utca", pos = [47.42681, 19.0673], uic = "5509225" },
+  { km = 6.6, kind = "station", label = "Csepel", uic = "5509226", pos = [47.4217, 19.06629] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.634, kmTo = 1.686, length = 52 },
+  { kind = "bridge", kmFrom = 1.951, kmTo = 1.986, length = 35 },
+  { kind = "bridge", kmFrom = 2.047, kmTo = 2.149, length = 101, name = "Kvassay híd" },
+  { kind = "bridge", kmFrom = 2.638, kmTo = 2.656, length = 19 },
+  { kind = "bridge", kmFrom = 3.899, kmTo = 3.932, length = 33 },
+  { kind = "bridge", kmFrom = 4.007, kmTo = 4.025, length = 18 },
+  { kind = "bridge", kmFrom = 4.378, kmTo = 4.402, length = 24 },
+  { kind = "bridge", kmFrom = 4.492, kmTo = 4.523, length = 31 },
+  { kind = "bridge", kmFrom = 4.657, kmTo = 4.718, length = 61 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qdx`Ha_ksBbBgA", v = 20 },
+  { line = "max`HiaksB`BcA", v = 40 },
+  { line = "k~w`HmcksBpXoJ|OoBbR]bDk@rLcJjC_A~DQ|FjA", v = 60 },
+  { line = "u{t`Ha`lsB`XbFxcBkCpCx@|BlBnIlOhBbAzDd@" },
+  { line = "sap`HidksBxOc@hjArE", v = 30 },
+  { line = "oem`Hy~jsBlAz@" },
+]
+posts = [[1, 47.47086, 19.06999], [2, 47.46225, 19.07231], [3, 47.45334, 19.07124], [4, 47.44436, 19.07163], [5, 47.43635, 19.06781], [6, 47.42741, 19.06734]]
+
+[[connections]]
+km = 1.177
+station = "Müpa - Nemzeti Színház"
+lines = [
+  { id = "1", ref = "1", name = "1: Budapest-Keleti–Hegyeshalom oh.", km = 8.337 },
+]

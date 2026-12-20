@@ -1,0 +1,40 @@
+id = "136"
+ref = "136"
+name = "136: Szeged–Röszke"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q1295447"
+from = "Szeged-Rendező"
+to = "Röszke oh."
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.862
+kmTo = 12.818
+length = 13.668
+speeds = [[-0.862, 1.875, 80, 80], [1.875, 12.818, 100, 100]]
+curves = [[-0.754, -0.264, 710], [0.834, 1.837, 500], [1.847, 1.947, 1350], [4.549, 4.919, 2460], [6.5, 6.9, 2700]]
+points = [
+  { km = 0.402, kind = "signal", label = "A", signal = "catenary_mast,main", dir = -1, measured = true },
+  { km = 0.915, kind = "signal", label = "YAIsm", signal = "catenary_mast,main_repeated", dir = 1, measured = true },
+  { km = 1.032, kind = "signal", label = "YA", signal = "catenary_mast,main", dir = 1, measured = true },
+  { km = 1.405, kind = "signal", label = "YK", signal = "catenary_mast,main", dir = -1, measured = true },
+  { km = 1.52, kind = "signal", label = "YKIsm", signal = "catenary_mast,main_repeated", dir = -1, measured = true },
+  { km = 2.034, kind = "signal", label = "YV", signal = "catenary_mast,main", dir = 1, measured = true },
+  { km = 2.405, kind = "signal", label = "YC", signal = "catenary_mast,main", dir = -1, measured = true },
+  { km = 3.405, kind = "signal", label = "YCEj", signal = "catenary_mast,distant", dir = -1, measured = true },
+  { km = 4.64, kind = "stop", label = "Szentmihálytelek", pos = [46.22286, 20.0806] },
+  { km = 4.695, kind = "stop", label = "Szentmihálytelek", pos = [46.22267, 20.08045], uic = "5517665" },
+  { km = 9.747, kind = "station", label = "Röszke", pos = [46.19257, 20.03054], uic = "5517673" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 5.864, kmTo = 5.892, length = 28 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ixyxGq`ayB{gE{}J{ImQijAyfBibCyeC", v = 100 },
+  { line = "uzfyGo`uyBqFoJeC{MDoOz@}FbBkFzFgIr~@cq@nF{IbFeQ", v = 80 },
+]
+posts = [[12, 46.18067, 20.00747], [11, 46.18608, 20.01779], [10, 46.1915, 20.02812], [9, 46.19691, 20.03844], [8, 46.20234, 20.04878], [7, 46.20777, 20.05913], [6, 46.21393, 20.06855], [5, 46.22042, 20.07754], [4, 46.22754, 20.08543], [3, 46.23489, 20.09291], [2, 46.24224, 20.1004], [1, 46.24383, 20.1113], [0, 46.23602, 20.11772]]

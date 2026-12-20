@@ -1,0 +1,49 @@
+id = "400"
+ref = "400"
+operator = "MÁV"
+gauge = "1520"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 19.751
+length = 19.751
+speeds = [[0, 19.751, 40, 40]]
+curves = [[0.71, 1.01, 1350], [1.37, 2.55, 1630], [3.02, 3.73, 1850], [4.02, 4.3, 390], [4.37, 4.55, 750], [4.74, 5.26, 1760], [6.89, 7.28, 800], [7.65, 8.26, 400], [8.48, 8.54, 720], [9.83, 9.98, 290], [10.03, 10.36, 930], [10.79, 10.98, 520], [11.65, 12.33, 410], [13.35, 13.84, 990], [13.85, 14.15, 2860], [15.44, 15.67, 1340], [15.96, 16.12, 470], [16.21, 16.38, 520], [17.01, 17.27, 410], [17.31, 17.43, 610], [17.53, 17.66, 230], [17.67, 17.77, 2440], [17.78, 17.94, 320], [18.07, 18.27, 400], [18.62, 18.86, 330], [19.18, 19.65, 540]]
+points = [
+  { km = 4.677, kind = "station", label = "Mándok", uic = "5515875", pos = [48.32717, 22.19633] },
+  { km = 13.778, kind = "halt", label = "Tiszabezdéd", uic = "5514167", pos = [48.37086, 22.14447] },
+  { km = 18.356, kind = "station", label = "Záhony", uic = "5514175", pos = [48.4017, 22.18376] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "i~ueHs~mfC{m@fDuh@hNaJb@qIUcNcCiEcBwb@}XeJ}DmQgDuYi@yE~AkLfKiO~H{IzC}vApTmS~EkIvF{TvYoEbDmGp@uEgA{D{C_EuH|AfHzQpqBO`RRzLtFrr@q@re@aBbVoAvIiCxFyC`DaDzAwC^}DWqy@kVmIoEyFeFkLsRkv@kcBiPeUsMsKc`@{h@wEeCeHmAqKiG_IqLeI}V_TyYcEyBcWaEuEO{HtBmHlH", v = 40 },
+]
+posts = [[0, 48.28661, 22.19514], [1, 48.29555, 22.19383], [2, 48.30437, 22.19181], [3, 48.31271, 22.19659], [4, 48.32146, 22.19911], [5, 48.32975, 22.19435], [6, 48.33863, 22.19221], [7, 48.34745, 22.18962], [8, 48.35509, 22.18314], [9, 48.35627, 22.17771], [10, 48.35437, 22.16454], [11, 48.35313, 22.15123], [12, 48.35566, 22.13883], [13, 48.36436, 22.14071], [14, 48.37222, 22.1467], [15, 48.37796, 22.15711], [16, 48.38417, 22.16684], [17, 48.39132, 22.17497], [18, 48.3987, 22.1818], [19, 48.40572, 22.18939]]
+
+[[connections]]
+km = 4.677
+station = "Mándok"
+lines = [
+  { id = "111", ref = "111", name = "111: Mátészalka–Záhony", km = 78.545 },
+  { id = "400c", ref = "400c", km = 3.978 },
+]
+
+[[connections]]
+km = 13.778
+station = "Tiszabezdéd"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 338.39 },
+  { id = "284", ref = "284", km = 105.106 },
+]
+
+[[connections]]
+km = 18.356
+station = "Záhony"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 342.899 },
+  { id = "111", ref = "111", name = "111: Mátészalka–Záhony", km = 90.378 },
+  { id = "284", ref = "284", km = 109.614 },
+]

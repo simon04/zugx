@@ -1,0 +1,53 @@
+id = "260"
+ref = "260"
+operator = "BKV"
+gauge = "1435"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.003
+kmTo = 3.715
+length = 3.71
+speeds = [[0.003, 0.761, 30, 20], [0.761, 0.932, 20, 30], [0.932, 1.405, 30, 20], [1.405, 1.6, 20, 30], [1.6, 2.199, 30, 20], [2.199, 2.256, 30, 25], [2.256, 2.786, 30, 20], [2.786, 2.959, 30, 25], [2.959, 3.715, 30, 20]]
+curves = [[0.093, 0.263, 190], [0.273, 0.323, 920], [0.473, 0.783, 340], [1.063, 1.233, 160], [1.263, 1.543, 180], [1.553, 1.573, 1640], [1.583, 1.733, 230], [1.743, 1.763, 990], [1.773, 2.023, 170], [2.053, 2.183, 100], [2.213, 2.383, 840], [2.393, 2.522, 170], [2.532, 2.562, 1380], [2.571, 2.601, 760], [2.611, 3.045, 270], [3.055, 3.145, 880], [3.155, 3.235, 180], [3.245, 3.265, 1660], [3.275, 3.405, 240], [3.415, 3.445, 580], [3.455, 3.475, 1080], [3.485, 3.665, 190]]
+points = [
+  { km = 0.003, kind = "stop", label = "Városmajor", pos = [47.5094, 19.01287] },
+  { km = 0.036, kind = "station", label = "Városmajor", pos = [47.50926, 19.01285] },
+  { km = 0.374, kind = "stop", label = "Szent János Kórház", pos = [47.50837, 19.0086] },
+  { km = 0.396, kind = "stop", label = "Szent János Kórház", pos = [47.50831, 19.00848] },
+  { km = 0.892, kind = "station", label = "Orgonás", pos = [47.50669, 19.00282] },
+  { km = 1.233, kind = "stop", label = "Esze Tamás iskola", pos = [47.5072, 18.99821] },
+  { km = 1.255, kind = "stop", label = "Esze Tamás iskola", pos = [47.50727, 18.99811] },
+  { km = 1.515, kind = "signal", label = "C", signal = "catenary_mast", dir = -1 },
+  { km = 1.533, kind = "stop", label = "Erdei iskola", pos = [47.50738, 18.99466] },
+  { km = 1.565, kind = "station", label = "Erdei iskola", pos = [47.50726, 18.99454] },
+  { km = 1.569, kind = "signal", label = "D", signal = "catenary_mast", dir = 1 },
+  { km = 2.164, kind = "station", label = "Adonis utca", pos = [47.50325, 18.98991] },
+  { km = 2.522, kind = "stop", label = "Városkút", pos = [47.50035, 18.98914] },
+  { km = 2.551, kind = "stop", label = "Városkút", pos = [47.50023, 18.98924] },
+  { km = 2.814, kind = "station", label = "Svábhegy", pos = [47.49767, 18.98955] },
+  { km = 3.325, kind = "stop", label = "Művész út", pos = [47.49623, 18.9841] },
+  { km = 3.344, kind = "stop", label = "Művész út", pos = [47.49621, 18.98398] },
+  { km = 3.683, kind = "stop", label = "Széchenyi-hegy, Gyermekvasút", pos = [47.49511, 18.9799] },
+  { km = 3.714, kind = "station", label = "Széchenyi-hegy, Gyermekvasút", pos = [47.49512, 18.97984] },
+  { km = 3.715, kind = "station", label = "Széchenyihegy", uic = "5546912", pos = [47.49412, 18.9767] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.285, kmTo = 0.305, length = 20 },
+  { kind = "bridge", kmFrom = 2.394, kmTo = 2.412, length = 18 },
+  { kind = "bridge", kmFrom = 3.415, kmTo = 3.434, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}k{`Hy|yrB`@_EOeEiEmK_@qELyHkAqL_B{D}FaD}AQ}Bj@uFrD_CRcGmBiFaEuHMaDyD{A}JeEyIk@mFZcFlCaGh@cDKgd@_B{HaLcSk@{Ed@yH", v = 30 },
+]
+posts = [[3, 47.49661, 18.98833], [2, 47.50478, 18.99031], [1, 47.5067, 19.0011]]
+
+[[connections]]
+km = 3.715
+station = "Széchenyihegy"
+lines = [
+  { id = "7", ref = "7", name = "Gyermekvasút", km = 0.004 },
+]

@@ -1,0 +1,41 @@
+id = "12"
+ref = "12"
+name = "12: Tatabánya–Oroszlány"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q1317159"
+from = "Tatabánya"
+to = "Oroszlány"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 7.927
+length = 7.927
+speeds = [[0, 7.927, 80, 80]]
+curves = [[0.15, 0.34, 1130], [0.53, 1.53, 380], [1.63, 2.29, 1520], [3.05, 3.33, 490], [4.99, 5.2, 700], [5.85, 5.98, 1920], [6.35, 6.64, 1100], [7.04, 7.17, 1240], [7.42, 7.8, 360]]
+points = [
+  { km = 0.046, kind = "station", label = "Tatabánya", pos = [47.58544, 18.3929], uic = "5501131" },
+  { km = 0.393, kind = "signal", label = "V5a", signal = "main", dir = 1 },
+  { km = 3.262, kind = "stop", label = "Bánhida", pos = [47.57405, 18.37223], uic = "5541129" },
+  { km = 7.924, kind = "station", label = "Környe", pos = [47.54288, 18.33336], uic = "5501743" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.073, kmTo = 1.12, length = 47 },
+  { kind = "bridge", kmFrom = 1.754, kmTo = 1.779, length = 26 },
+  { kind = "bridge", kmFrom = 7.126, kmTo = 7.167, length = 41 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{dmaHeegoBaKpJiPnKyCtFeAnHDtG~AjLzBvFvC`D~CpAhT\\vOvCxs@p_@pEhGpW~k@x`@vbA`E~H~_@nf@pZzYh^|O|RnEpDjBbErGfDtN", v = 80 },
+]
+posts = [[0, 47.58622, 18.39203], [1, 47.59189, 18.38341], [2, 47.5843, 18.37892], [3, 47.57593, 18.37409], [4, 47.56975, 18.36465], [5, 47.56441, 18.35393], [6, 47.55753, 18.34539], [7, 47.54956, 18.33943]]
+
+[[connections]]
+km = 0.046
+station = "Tatabánya"
+lines = [
+  { id = "1", ref = "1", name = "1: Budapest-Keleti–Hegyeshalom oh.", km = 70.66 },
+]

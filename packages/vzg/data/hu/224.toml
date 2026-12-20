@@ -1,0 +1,35 @@
+id = "224"
+ref = "224"
+name = "224: Ferencváros Nyugati rendező–Ferencváros"
+operator = "MÁV"
+gauge = "1435"
+from = "Ferencváros Nyugati rendező"
+to = "Ferencváros"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.102
+kmTo = 0.74
+length = 0.894
+speeds = [[-0.102, -0.001, 60, 60], [-0.001, 0.74, 40, 40]]
+curves = [[0.002, 0.44, 450]]
+points = [
+  { km = 0.052, kind = "signal", label = "VB1", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 0.16, kind = "signal", label = "VB1ism", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 0.214, kind = "station", label = "Ferencváros", uic = "5510025", pos = [47.46857, 19.0886] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ihu`Hq{osBmOfMiCtDkC`J{@~N", v = 40 },
+  { line = "icv`HqlnsBLhG", v = 60 },
+]
+posts = [[0, 47.46821, 19.08443]]
+
+[[connections]]
+km = 0.214
+station = "Ferencváros"
+lines = [
+  { id = "150", ref = "150", name = "150: Budapest–Kelebia", km = 0 },
+]

@@ -1,0 +1,53 @@
+id = "44"
+ref = "44"
+name = "44: Székesfehérvár–Pusztaszabolcs"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q934633"
+from = "Székesfehérvár"
+to = "Pusztaszabolcs"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 9.109
+kmTo = 29.133
+length = 20.028
+speeds = [[9.109, 28.465, 100, 100], [28.465, 28.985, 120, 120], [28.985, 29.133, 160, 160]]
+curves = [[9.259, 9.419, 1960], [11.129, 11.389, 1030], [11.819, 12.029, 1090], [12.569, 12.819, 500], [12.919, 13.229, 490], [13.339, 13.739, 620], [17.279, 17.569, 1200], [25.179, 25.399, 500], [25.409, 25.579, 2630], [27.209, 27.609, 510], [27.829, 28.326, 400], [28.336, 28.495, 1760]]
+points = [
+  { km = 9.109, kind = "station", label = "Börgönd", uic = "5504101", pos = [47.13999, 18.51502] },
+  { km = 14.814, kind = "stop", label = "Seregélyes", pos = [47.12097, 18.58156], uic = "5504267" },
+  { km = 17.144, kind = "stop", label = "Seregélyes-Szőlőhegy", pos = [47.11936, 18.61275], uic = "5540550" },
+  { km = 21.779, kind = "station", label = "Zichyújfalu", pos = [47.12449, 18.6722], uic = "5504259" },
+  { km = 27.959, kind = "signal", label = "C", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 29.133, kind = "station", label = "Pusztaszabolcs", pos = [47.13938, 18.76182], uic = "5505876" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 12.537, kmTo = 12.553, length = 16 },
+  { kind = "bridge", kmFrom = 13.982, kmTo = 14.01, length = 27 },
+  { kind = "bridge", kmFrom = 23.857, kmTo = 23.867, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "s_v~Gif_pBnG_PreAsvBpPoo@vJ_r@j@{Jo@wSl@_JjFcUhAiKu@o{AjJivEMkOq\\ixGy@uW{CwhIm@sGmBiJgj@y`Cs@{GEgHlD{_@CaJw@wFyAqEiIuK", v = 100 },
+  { line = "u~t~GgonqBqWmV", v = 120 },
+  { line = "gwu~GufoqB_FsE", v = 160 },
+]
+posts = [[10, 47.13481, 18.52414], [11, 47.12888, 18.53408], [12, 47.12431, 18.54537], [13, 47.1226, 18.55812], [14, 47.1209, 18.57082], [15, 47.12089, 18.58402], [16, 47.1202, 18.59719], [17, 47.1195, 18.61037], [18, 47.12, 18.6235], [19, 47.12136, 18.63656], [20, 47.12273, 18.64962], [21, 47.12413, 18.66268], [22, 47.12452, 18.67587], [23, 47.12474, 18.68909], [24, 47.12492, 18.7023], [25, 47.12508, 18.71552], [26, 47.12786, 18.72786], [27, 47.13183, 18.73972], [28, 47.13225, 18.75243], [29, 47.13871, 18.76102]]
+
+[[connections]]
+km = 9.109
+station = "Börgönd"
+lines = [
+  { id = "45", ref = "45", name = "45: Sárbogárd–Börgönd", km = 29.647 },
+]
+
+[[connections]]
+km = 29.133
+station = "Pusztaszabolcs"
+lines = [
+  { id = "40", ref = "40", name = "40: Budapest–Pécs", km = 48.164 },
+  { id = "42", ref = "42", name = "42: Pusztaszabolcs–Paks", km = 0 },
+]

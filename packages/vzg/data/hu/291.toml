@@ -1,0 +1,34 @@
+id = "291"
+ref = "291"
+operator = "MÁV"
+gauge = "1435"
+from = "Zalaszentiván elágazás"
+to = "Andráshida elágazás"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.322
+length = 3.322
+speeds = [[0, 3.322, 100, 100]]
+curves = [[0.21, 1.08, 590], [1.17, 2.51, 600], [2.58, 2.81, 1090]]
+points = [
+  { km = 2.878, kind = "halt", label = "Zalaegerszeg-Ola", uic = "5505090", pos = [46.85159, 16.83559] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.672, kmTo = 1.804, length = 132 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ux_}Gab|eBjE~[rBzFrE~GfEvCpE|ApF^lL]lItBhGjFjEbI|AnF~A|O]zNuAfIoFbRyKxl@", v = 100 },
+]
+posts = [[0, 46.86235, 16.86065], [1, 46.85671, 16.85193], [2, 46.8495, 16.84636], [3, 46.85205, 16.83413]]
+
+[[connections]]
+km = 2.878
+station = "Zalaegerszeg-Ola"
+lines = [
+  { id = "25", ref = "25", name = "25: Boba–Bajánsenye", km = 55.057 },
+]

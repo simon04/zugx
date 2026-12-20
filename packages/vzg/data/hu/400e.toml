@@ -1,0 +1,32 @@
+id = "400e"
+ref = "400e"
+operator = "MÁV"
+gauge = "1520"
+from = "Komoró (széles)"
+to = "Komoró-Fatároló ipv. kiágazás (széles)"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.084
+length = 2.084
+speeds = [[0, 2.084, 40, 40]]
+curves = [[0.84, 1.01, 1350], [1.02, 1.18, 1910]]
+points = [
+  { km = 0, kind = "station", label = "Komoró", uic = "5514142", pos = [48.30497, 22.11818] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "upyeH}`_fC_uA{Vw[}I", v = 40 },
+]
+posts = [[0, 48.30491, 22.11871], [1, 48.31375, 22.12118], [2, 48.32254, 22.124]]
+
+[[connections]]
+km = 0
+station = "Komoró"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 330.806 },
+  { id = "284", ref = "284", km = 97.522 },
+]

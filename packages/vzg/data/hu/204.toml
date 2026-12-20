@@ -1,0 +1,30 @@
+id = "204"
+ref = "204"
+operator = "MÁV"
+gauge = "1435"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.676
+length = 0.676
+speeds = [[0, 0.676, 40, 40]]
+curves = [[0.1, 0.28, 770], [0.5, 0.57, 1440]]
+points = [
+  { km = 0.134, kind = "halt", label = "Kén utca", uic = "5519726", pos = [47.45491, 19.08654] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_hs`H_znsBcDt@aEhCyT|S", v = 40 },
+]
+posts = [[0, 47.4536, 19.08656]]
+
+[[connections]]
+km = 0.134
+station = "Kén utca"
+lines = [
+  { id = "150", ref = "150", name = "150: Budapest–Kelebia", km = 2.333 },
+  { id = "252", ref = "252", km = 1.838 },
+]

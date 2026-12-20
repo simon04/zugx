@@ -1,0 +1,57 @@
+id = "200"
+ref = "200"
+name = "200: Kőbánya felső–Rákosrendező"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q127693130"
+from = "Kőbánya felső"
+to = "Rákosrendező"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.002
+kmTo = 9.582
+length = 9.571
+speeds = [[-0.002, 1.668, 80, 80], [1.668, 2.269, 40, 40], [2.269, 9.258, 80, 80], [9.258, 9.582, 40, 40]]
+curves = [[0.098, 0.298, 930], [0.308, 0.458, 410], [0.588, 1.023, 1390], [1.034, 1.239, 750], [1.373, 1.814, 480], [1.824, 2.184, 290], [2.194, 2.317, 520], [3.672, 4.506, 2750], [4.517, 4.669, 1540], [5.783, 6.159, 600], [7.055, 7.199, 870], [7.711, 7.951, 490], [8.691, 9.481, 500]]
+points = [
+  { km = -0.002, kind = "station", label = "Kőbánya felső", uic = "5510066", pos = [47.49182, 19.13386] },
+  { km = 0.223, kind = "signal", label = "R", signal = "catenary_mast", dir = 1 },
+  { km = 0.806, kind = "signal", label = "Y", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 0.827, kind = "signal", label = "K", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 1.535, kind = "signal", label = "A", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 2.539, kind = "signal", label = "C", signal = "catenary_mast", dir = -1 },
+  { km = 4.402, kind = "signal", label = "A", signal = "catenary_mast,main", dir = 1, measured = true },
+  { km = 4.501, kind = "signal", signal = "catenary_mast,shunting", dir = -1 },
+  { km = 4.839, kind = "signal", label = "K3", signal = "catenary_mast,main,shunting", dir = -1, measured = true },
+  { km = 5.56, kind = "signal", label = "V3", signal = "catenary_mast,main,shunting", dir = 1, measured = true },
+  { km = 5.841, kind = "signal", signal = "catenary_mast,shunting", dir = 1 },
+  { km = 5.889, kind = "signal", label = "C", signal = "catenary_mast,main", dir = -1, measured = true },
+  { km = 7.198, kind = "stop", label = "Újpalota", pos = [47.53162, 19.12611], uic = "5510233" },
+  { km = 8.497, kind = "signal", label = "N", signal = "catenary_mast", dir = 1 },
+  { km = 8.879, kind = "signal", label = "Q", signal = "catenary_mast", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.584, kmTo = 0.599, length = 15 },
+  { kind = "bridge", kmFrom = 2.298, kmTo = 2.339, length = 40 },
+  { kind = "bridge", kmFrom = 2.929, kmTo = 2.951, length = 21 },
+  { kind = "bridge", kmFrom = 3.355, kmTo = 3.395, length = 39 },
+  { kind = "bridge", kmFrom = 8.255, kmTo = 8.289, length = 34 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cvz`H}axsBeAkMg@wQyBaVWsLLkVnDqZg@uL", v = 80 },
+  { line = "myz`Hkh|sBoB{KaDcGiFaCaGT", v = 40 },
+  { line = "kq{`Hw`}sBanAvVeLfEcVzO}bAhx@sE~EqEhKmVjhAqKhy@c_@ny@aBhF{@tGSnGNxF|@lH", v = 80 },
+  { line = "c}caHi}qsBjCdIrFpH", v = 40 },
+]
+posts = [[0, 47.4917, 19.13394], [1, 47.49301, 19.14699], [2, 47.49377, 19.15893], [3, 47.50233, 19.15745], [4, 47.51085, 19.1545], [5, 47.51932, 19.1477], [6, 47.52695, 19.14074], [7, 47.53092, 19.12891], [8, 47.53421, 19.11658], [9, 47.53927, 19.1058]]
+
+[[connections]]
+km = -0.002
+station = "Kőbánya felső"
+lines = [
+  { id = "80", ref = "80", name = "80: Budapest – Sátoraljaújhely oh.", km = 4.617 },
+]

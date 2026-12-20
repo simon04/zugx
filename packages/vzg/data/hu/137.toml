@@ -1,0 +1,25 @@
+id = "137"
+ref = "137"
+operator = "MÁV"
+gauge = "1435"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.11
+kmTo = 1.337
+length = 1.229
+speeds = [[0.11, 0.503, 60, 60], [0.503, 1.337, 80, 80]]
+curves = [[0.21, 0.5, 300], [0.51, 0.55, 950], [0.88, 1.188, 1530]]
+points = [
+  { km = 0.363, kind = "signal", label = "XC", signal = "catenary_mast,main", dir = -1, measured = true },
+  { km = 0.503, kind = "signal", label = "XCIsm", signal = "catenary_mast,main_repeated", dir = -1, measured = true },
+  { km = 1.111, kind = "signal", label = "YB", signal = "catenary_mast,main", dir = 1, measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qghyGyavyBxDaB~CKdD~@pCjC", v = 60 },
+  { line = "_sgyG{~uyB`SzYfO|N", v = 80 },
+]
+posts = [[1, 46.24375, 20.10184]]

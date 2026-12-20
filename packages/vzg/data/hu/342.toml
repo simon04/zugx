@@ -1,0 +1,44 @@
+id = "342"
+ref = "342"
+operator = "MÁV"
+gauge = "1435"
+from = "Dunaújváros"
+to = "Dunaújváros kikötő"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.02
+kmTo = 8.085
+length = 8.06
+speeds = [[-0.02, 8.085, 40, 40]]
+curves = [[1.05, 1.18, 840], [1.19, 1.39, 2660], [3.17, 3.231, 1170], [3.242, 3.609, 410], [3.925, 4.669, 390], [5.311, 5.627, 390], [5.668, 5.943, 360], [6.351, 6.585, 1010], [6.901, 7.065, 250], [7.105, 7.309, 250], [7.36, 7.717, 280]]
+points = [
+  { km = -0.02, kind = "station", label = "Dunaújváros", uic = "5506502", pos = [46.96061, 18.9141] },
+  { km = 2.62, kind = "halt", label = "Dunaújváros külső", uic = "5506494", pos = [46.9831, 18.90316] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.456, kmTo = 1.491, length = 35 },
+  { kind = "bridge", kmFrom = 3.69, kmTo = 3.705, length = 15 },
+  { kind = "bridge", kmFrom = 6.855, kmTo = 6.867, length = 12 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "a_s}G}dmrBa}@fVsK`GghB|x@_ETqGaB_QsOaDgEkBaGs@}FBkJhAcHhB}ElJ_PrRgY~AkGv@oNdA{G|R{c@fLse@fH}LpDsSbBsC|BiBbT_G", v = 40 },
+]
+posts = [[0, 46.96083, 18.91417], [1, 46.96955, 18.91092], [2, 46.97795, 18.90627], [3, 46.98687, 18.90132], [4, 46.99512, 18.90349], [5, 46.99309, 18.9142], [6, 46.98843, 18.92464], [7, 46.98378, 18.93554], [8, 46.97764, 18.94304]]
+
+[[connections]]
+km = -0.02
+station = "Dunaújváros"
+lines = [
+  { id = "42", ref = "42", name = "42: Pusztaszabolcs–Paks", km = 27.125 },
+]
+
+[[connections]]
+km = 2.62
+station = "Dunaújváros külső"
+lines = [
+  { id = "42", ref = "42", name = "42: Pusztaszabolcs–Paks", km = 24.344 },
+]

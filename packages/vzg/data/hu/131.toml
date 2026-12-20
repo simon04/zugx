@@ -1,0 +1,68 @@
+id = "131"
+ref = "131"
+name = "131: Szeged–Hódmezővásárhely tram-train"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q56388740"
+from = "Hódmezővásárhelyi Népkert"
+to = "Hódmezővásárhely vasútállomás"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.5
+length = 3.5
+speeds = [[0, 0.122, 50, 50], [0.122, 0.196, 20, 20], [0.196, 0.923, 50, 50], [0.923, 0.976, 15, 15], [0.976, 1.055, 50, 50], [1.055, 1.111, 40, 40], [1.111, 1.137, 15, 15], [1.137, 1.206, 30, 30], [1.206, 1.342, 50, 50], [1.342, 1.363, 25, 25], [1.363, 1.834, 50, 50], [1.834, 1.928, 15, 15], [1.928, 1.993, 35, 35], [1.993, 2.129, 50, 50], [2.129, 2.201, 15, 15], [2.201, 2.269, 50, 50], [2.269, 2.333, 15, 15], [2.333, 3.177, 50, 50], [3.177, 3.331, 30, 30], [3.331, 3.426, 20, 20], [3.426, 3.5, 50, 50]]
+curves = [[0.1, 0.22, 60], [0.23, 0.26, 610], [0.51, 0.67, 480], [0.8, 0.86, 810], [0.87, 1.01, 170], [1.02, 1.1, 860], [1.11, 1.14, 60], [1.17, 1.19, 200], [1.2, 1.29, 900], [1.3, 1.43, 230], [1.8, 1.83, 330], [1.84, 1.95, 80], [2, 2.09, 750], [2.1, 2.2, 40], [2.21, 2.23, 220], [2.24, 2.36, 120], [2.37, 2.4, 410], [3.11, 3.14, 590], [3.15, 3.28, 190], [3.33, 3.43, 480]]
+points = [
+  { km = 0, kind = "halt", label = "Hódmezővásárhely vasútállomás", uic = "5518810", pos = [46.41341, 20.33929] },
+  { km = 0, kind = "station", label = "Hódmezővásárhely", uic = "5518572", pos = [46.41348, 20.34012] },
+  { km = 0.981, kind = "halt", label = "Kálvin János tér", uic = "5518808", pos = [46.41691, 20.32894] },
+  { km = 1.811, kind = "halt", label = "Kossuth tér", uic = "5518806", pos = [46.41475, 20.31926] },
+  { km = 2.208, kind = "halt", label = "Hősök tere", uic = "5518804", pos = [46.41223, 20.31772] },
+  { km = 2.599, kind = "halt", label = "Strandfürdő", uic = "5518802", pos = [46.40956, 20.31584] },
+  { km = 3.331, kind = "halt", label = "Hódmezővásárhelyi Népkert vasútállomás", uic = "5518800", pos = [46.4037, 20.31297] },
+  { km = 3.382, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 3.465, kind = "station", label = "Hódmezővásárhelyi Népkert", uic = "5518564", pos = [46.40294, 20.31163] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ybhzGqoc{BfBtG", v = 50 },
+  { line = "q_hzG{fc{BLjB]bA", v = 20 },
+  { line = "a`hzGkac{BqNfVuHzU", v = 50 },
+  { line = "iyhzGgsa{BN`C", v = 15 },
+  { line = "yxhzGeoa{BrAbD", v = 50 },
+  { line = "evhzGaja{Bv@vB", v = 40 },
+  { line = "mthzGifa{B\\r@", v = 15 },
+  { line = "oshzGuda{BzAvB", v = 30 },
+  { line = "sphzG}`a{BzCpG", v = 50 },
+  { line = "wkhzGkx`{BLp@", v = 25 },
+  { line = "ikhzGyv`{BBje@", v = 50 },
+  { line = "ekhzGmp_{BFxCt@T", v = 15 },
+  { line = "gihzG}j_{BpBg@", v = 35 },
+  { line = "uehzGel_{BpFQ", v = 50 },
+  { line = "c~gzGwl_{BdAb@NhA", v = 15 },
+  { line = "m{gzGii_{BKlD", v = 50 },
+  { line = "y{gzG{c_{BNdAz@b@", v = 15 },
+  { line = "mygzGq`_{Bvm@lJ", v = 50 },
+  { line = "ujfzGcu~zB~@`ApA~F", v = 30 },
+  { line = "cffzGak~zBpAxE", v = 20 },
+  { line = "qcfzGgd~zBpAtC", v = 50 },
+]
+posts = [[0, 46.41341, 20.33929], [1, 46.41681, 20.32874], [2, 46.41381, 20.31827], [3, 46.406, 20.315]]
+
+[[connections]]
+km = 0
+station = "Hódmezővásárhely"
+lines = [
+  { id = "135", ref = "135", name = "135: Szeged – Salonta", km = 154.071 },
+]
+
+[[connections]]
+km = 3.465
+station = "Hódmezővásárhelyi Népkert"
+lines = [
+  { id = "135", ref = "135", name = "135: Szeged – Salonta", km = 156.554 },
+]

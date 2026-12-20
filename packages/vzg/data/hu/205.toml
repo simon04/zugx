@@ -1,0 +1,53 @@
+id = "205"
+ref = "205"
+name = "205: Ferencváros–Kőbánya felső"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q134005929"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 2.207
+kmTo = 6.99
+length = 4.792
+speeds = [[2.207, 6.99, 60, 60]]
+curves = [[2.539, 2.709, 720], [2.799, 2.949, 450], [3.059, 3.119, 1290], [3.129, 3.509, 300], [3.519, 3.559, 1230], [4.149, 4.465, 750], [4.658, 5.29, 1110], [5.783, 5.884, 1410], [6.51, 6.89, 1520]]
+points = [
+  { km = 1.118, kind = "signal", label = "E", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 2.207, kind = "station", label = "Kőbánya felső", uic = "5510066", pos = [47.49182, 19.13386] },
+  { km = 2.685, kind = "signal", label = "J", signal = "catenary_mast", dir = 1 },
+  { km = 4.33, kind = "signal", label = "K8h", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 4.33, kind = "signal", label = "Em", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 4.926, kind = "signal", label = "K8m", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 5.625, kind = "signal", label = "Eh", signal = "catenary_mast", dir = 1, measured = true },
+  { km = 6.326, kind = "signal", label = "K9", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 6.941, kind = "station", label = "Ferencváros", uic = "5510025", pos = [47.46857, 19.0886] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.055, kmTo = 3.14, length = 86 },
+  { kind = "bridge", kmFrom = 3.86, kmTo = 3.893, length = 33 },
+  { kind = "bridge", kmFrom = 4.54, kmTo = 4.552, length = 13 },
+  { kind = "bridge", kmFrom = 5.462, kmTo = 5.501, length = 39 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{cv`HybosBc@qOqBcSgQmcAeHw\\yEuOuI}OsSoQkDwAyHmAwRkBgL[yBw@mCiCiBwDi@uCwBoTaEkTkDe^", v = 60 },
+]
+posts = [[6, 47.47079, 19.10048], [5, 47.47461, 19.11239], [4, 47.4824, 19.1188], [3, 47.48961, 19.12385]]
+
+[[connections]]
+km = 2.207
+station = "Kőbánya felső"
+lines = [
+  { id = "200", ref = "200", name = "200: Kőbánya felső–Rákosrendező", km = -0.002 },
+  { id = "80", ref = "80", name = "80: Budapest – Sátoraljaújhely oh.", km = 4.617 },
+]
+
+[[connections]]
+km = 6.941
+station = "Ferencváros"
+lines = [
+  { id = "150", ref = "150", name = "150: Budapest–Kelebia", km = 0 },
+]

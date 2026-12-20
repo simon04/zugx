@@ -1,0 +1,30 @@
+id = "5b"
+ref = "5b"
+operator = "MÁV"
+gauge = "1435"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.6
+length = 0.599
+speeds = [[0, 0.554, 40, 40], [0.554, 0.6, 10, 10]]
+curves = []
+points = [
+  { km = 0.004, kind = "station", label = "Mór", uic = "5503731", pos = [47.3695, 18.18881] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "izb`Hkn_nBxVq\\", v = 40 },
+  { line = "obb`H}k`nB~@mA", v = 10 },
+]
+posts = [[0, 47.36949, 18.1887]]
+
+[[connections]]
+km = 0.004
+station = "Mór"
+lines = [
+  { id = "5", ref = "5", name = "5: Székesfehérvár–Komárom", km = 27.462 },
+]

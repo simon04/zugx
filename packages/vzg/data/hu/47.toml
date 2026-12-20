@@ -1,0 +1,48 @@
+id = "47"
+ref = "47"
+name = "47: Godisa–Komló"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q908225"
+from = "Godisa"
+to = "Komló"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 176.452
+kmTo = 195.781
+length = 18.947
+speeds = [[176.452, 195.319, 60, 60], [195.319, 195.781, 20, 20]]
+curves = [[177.274, 177.724, 300], [178.564, 178.904, 310], [180.304, 181.274, 950], [182.904, 183.274, 390], [183.484, 183.784, 520], [184.064, 184.334, 600], [185.104, 185.304, 520], [185.604, 185.894, 520], [186.124, 186.194, 1480], [186.204, 186.594, 310], [186.924, 187.094, 1120], [187.344, 187.614, 310], [188.264, 188.414, 1060], [189.014, 189.264, 320], [189.344, 189.394, 1460], [189.404, 189.714, 310], [189.914, 191.044, 670], [191.364, 191.604, 330], [191.794, 191.994, 360], [192.184, 192.444, 1130], [192.454, 192.654, 980], [193.604, 193.914, 1240], [194.254, 194.564, 300], [195.184, 195.384, 370]]
+points = [
+  { km = 176.465, kind = "station", label = "Godisa", uic = "5507211", pos = [46.22318, 18.10463] },
+  { km = 180.406, kind = "halt", label = "Bodolyabér", uic = "5545450", pos = [46.20006, 18.12894] },
+  { km = 182.72, kind = "stop", label = "Magyarhertelend", pos = [46.19308, 18.15663], uic = "5507492" },
+  { km = 182.798, kind = "stop", label = "Magyarhertelend", pos = [46.19304, 18.15704] },
+  { km = 185.918, kind = "stop", label = "Magyarszék", pos = [46.21025, 18.18625], uic = "5507500" },
+  { km = 185.982, kind = "stop", label = "Magyarszék", pos = [46.21024, 18.18674] },
+  { km = 188.717, kind = "stop", label = "Mecsekpölöske", pos = [46.22425, 18.21355], uic = "5507518" },
+  { km = 188.806, kind = "stop", label = "Mecsekpölöske", pos = [46.22416, 18.21343] },
+  { km = 191.693, kind = "stop", label = "Mecsekjánosi", pos = [46.21639, 18.24202], uic = "5507526" },
+  { km = 191.747, kind = "stop", label = "Mecsekjánosi", pos = [46.21649, 18.24194] },
+  { km = 195.477, kind = "station", label = "Komló", uic = "5507542", pos = [46.18916, 18.26471] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 177.405, kmTo = 177.424, length = 19 },
+  { kind = "bridge", kmFrom = 178.566, kmTo = 178.588, length = 22 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "s~byGsaomB|[ZxD}AjCeDpBoHfLmgAdAgEjB}CxBiB|nAqn@`IiHzGiLnDkKtBkNjPslC[iGkAqFsLuVoFyEmPmHkFiDki@wt@cNea@s@sGuAm`@}@sEgBoDcEcDmZmJ}OyJuDuGkPmy@mHqv@CaKhDyRReGaAmIsHcXsAcNT{KzCmOfG_NvDqEnT_PhEgAjPj@~Da@zPuHdOiLrt@ka@rIaC~WcCvCwAlDqFxTem@hAaF", v = 60 },
+  { line = "ek|xG{|mnBzDqc@", v = 20 },
+]
+posts = [[177, 46.22086, 18.10462], [178, 46.21577, 18.11126], [179, 46.21175, 18.12198], [180, 46.20343, 18.12691], [181, 46.19627, 18.13421], [182, 46.19432, 18.14685], [183, 46.19278, 18.15964], [184, 46.19882, 18.16823], [185, 46.20593, 18.17603], [186, 46.21026, 18.18698], [187, 46.21618, 18.19453], [188, 46.22197, 18.20348], [189, 46.22457, 18.21588], [190, 46.22546, 18.22798], [191, 46.22271, 18.23915], [192, 46.21425, 18.24226], [193, 46.20613, 18.24776], [194, 46.1977, 18.2521], [195, 46.19096, 18.25918]]
+
+[[connections]]
+km = 176.465
+station = "Godisa"
+lines = [
+  { id = "40", ref = "40", name = "40: Budapest–Pécs", km = 176.502 },
+]

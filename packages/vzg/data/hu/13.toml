@@ -1,0 +1,46 @@
+id = "13"
+ref = "13"
+name = "13: Környe–Pápa"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q1317164"
+from = "Környe"
+to = "Pápa"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 57.798
+kmTo = 78.831
+length = 20.993
+speeds = [[57.798, 78.831, 50, 50]]
+curves = [[58.028, 58.546, 250], [58.556, 58.606, 1040], [60.621, 60.971, 600], [62.094, 62.315, 590], [62.896, 63.197, 340], [63.497, 63.618, 560], [63.628, 63.708, 1970], [63.718, 63.968, 420], [64.68, 64.84, 2210], [68.078, 68.218, 1000], [70.413, 70.834, 300], [71.526, 71.576, 1080], [71.586, 71.957, 250], [71.967, 72.017, 650], [73.691, 73.781, 1130], [73.791, 74.212, 290], [74.222, 74.262, 1550], [74.272, 74.312, 1160], [74.322, 74.834, 320], [74.844, 74.934, 660], [76.427, 76.668, 490], [76.939, 77.411, 300], [77.602, 77.662, 1050], [77.672, 78.122, 300], [78.558, 78.729, 310]]
+points = [
+  { km = 57.798, kind = "station", label = "Veszprémvarsány", uic = "5502964", pos = [47.4433, 17.81853] },
+  { km = 58.05, kind = "signal", label = "Va", signal = "main", dir = 1, measured = true },
+  { km = 58.414, kind = "signal", label = "D", signal = "combined", dir = -1, measured = true },
+  { km = 58.512, kind = "signal", label = "DIsm", signal = "combined_repeated", dir = -1, measured = true },
+  { km = 77.29, kind = "signal", label = "AEj", signal = "distant", dir = 1, measured = true },
+  { km = 77.99, kind = "signal", label = "A", signal = "main", dir = 1, measured = true },
+  { km = 78.381, kind = "signal", label = "K2", signal = "main", dir = -1 },
+  { km = 78.698, kind = "signal", label = "V2", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 63.168, kmTo = 63.178, length = 10 },
+  { kind = "bridge", kmFrom = 64.494, kmTo = 64.505, length = 10 },
+  { kind = "bridge", kmFrom = 66.616, kmTo = 66.627, length = 11 },
+  { kind = "bridge", kmFrom = 72.084, kmTo = 72.097, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qgq`H{dwkBxMaG~CMhCz@fBdBdCvHTxFkGlkDPhLbAfIr\\~zAd]bt@n@dIaB~d@l@dNhBvIpp@puAtaBlzD|_B|}BrF`DrGW~i@cb@jFB`FpEtn@tcChApG?|IkA`GaCdEcGxF_CvFo@vJrA`Mtz@poBtC`DrQzMnG^bC}@jCiCjKcUbBuBrEsBdDBzDfBjWjU~BrD`CfH", v = 50 },
+]
+posts = [[58, 47.44159, 17.81949], [59, 47.43842, 17.81036], [60, 47.43906, 17.79713], [61, 47.43877, 17.78406], [62, 47.43492, 17.77208], [63, 47.42946, 17.76166], [64, 47.42847, 17.74894], [65, 47.42263, 17.73888], [66, 47.41705, 17.72849], [67, 47.41155, 17.71802], [68, 47.40607, 17.70753], [69, 47.39951, 17.69852], [70, 47.3928, 17.68972], [71, 47.38528, 17.68652], [72, 47.37758, 17.68868], [73, 47.3734, 17.67697], [74, 47.36999, 17.66498], [75, 47.37172, 17.65425], [76, 47.36619, 17.64382], [77, 47.35959, 17.6352], [78, 47.35218, 17.64057]]
+
+[[connections]]
+km = 57.798
+station = "Veszprémvarsány"
+lines = [
+  { id = "11", ref = "11", name = "11: Győr–Veszprém", km = 28.737 },
+]

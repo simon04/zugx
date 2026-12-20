@@ -1,0 +1,42 @@
+id = "400c"
+ref = "400c"
+operator = "MÁV"
+gauge = "1520"
+from = "Eperjeske-Rendező (széles)"
+to = "Tornyospálca-Átrakó rh. (széles)"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 8.655
+length = 8.655
+speeds = [[0, 8.655, 40, 40]]
+curves = [[0.1, 0.37, 640], [0.38, 1, 400], [1.38, 1.76, 800], [3.4, 3.91, 1760], [4.11, 4.28, 750], [4.35, 4.64, 390], [4.93, 5.63, 1850], [6.1, 7.29, 1630], [7.65, 7.94, 1350]]
+points = [
+  { km = 0, kind = "halt", label = "Eperjeske alsó", uic = "5515867", pos = [48.36068, 22.19013] },
+  { km = 3.978, kind = "station", label = "Mándok", uic = "5515875", pos = [48.32717, 22.19633] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ibdfHkylfCbCtNrFxLlG|EfHf@jCi@nEcDzTwYjIwFlS_F|vAqTpOeG|JsF`KiJbGeBpYt@fP`DdJ|Dvb@|XhEbBbNbCpIT`Jc@th@iNzm@gD", v = 40 },
+]
+posts = [[0, 48.35893, 22.18918], [1, 48.35222, 22.18452], [2, 48.34443, 22.19071], [3, 48.33557, 22.19299], [4, 48.32683, 22.19589], [5, 48.31836, 22.19891], [6, 48.30994, 22.1945], [7, 48.30127, 22.19177], [8, 48.29249, 22.19453]]
+
+[[connections]]
+km = 0
+station = "Eperjeske alsó"
+lines = [
+  { id = "111", ref = "111", name = "111: Mátészalka–Záhony", km = 82.354 },
+  { id = "284", ref = "284", km = 123.164 },
+  { id = "400d", ref = "400d", km = 4.433 },
+]
+
+[[connections]]
+km = 3.978
+station = "Mándok"
+lines = [
+  { id = "111", ref = "111", name = "111: Mátészalka–Záhony", km = 78.545 },
+  { id = "400", ref = "400", km = 4.677 },
+]

@@ -1,0 +1,38 @@
+id = "48"
+ref = "48"
+name = "48: Keszőhidegkút-Gyönk–Tamási"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q288275"
+from = "Keszőhidegkút-Gyönk"
+to = "Tamási"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 106.922
+kmTo = 119.189
+length = 12.261
+speeds = [[106.922, 119.189, 60, 60]]
+curves = [[107.452, 107.822, 290], [108.442, 108.792, 300], [109.102, 109.312, 230], [109.512, 109.732, 780], [110.052, 110.132, 1330], [110.142, 110.352, 310], [110.362, 110.412, 810], [110.652, 110.792, 490], [110.802, 110.892, 1530], [111.082, 111.222, 810], [113.242, 113.422, 470], [113.912, 114.402, 600], [114.592, 114.792, 1030], [114.802, 114.982, 630], [115.072, 115.272, 340], [115.652, 115.782, 2250], [115.962, 116.282, 300], [116.882, 117.402, 300], [117.492, 117.832, 660], [117.842, 118.142, 290], [118.152, 118.202, 1410], [118.312, 118.702, 300]]
+points = [
+  { km = 119.189, kind = "station", label = "Keszőhidegkút-Gyönk", uic = "5506106", pos = [46.59727, 18.42643] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 109.062, kmTo = 109.085, length = 23 },
+  { kind = "bridge", kmFrom = 118.17, kmTo = 118.227, length = 56 },
+  { kind = "bridge", kmFrom = 118.321, kmTo = 118.332, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{er{GepsnByRqd@mAkHZyJrOau@XyF{@yIsKmZeAuEa@cc@wFqh@r@gJ`KaZhD{`@x`@wtB|Lmj@dF}s@tA}IdBoFlC}E`N_PjHeLzI_InBqClOg_@|I_RnAiEd@oEA{DiEow@JuE~@mFjB_EpCaCbPsD~JaI~AgD`AgF?yYhBqJpDyErXeR", v = 60 },
+]
+posts = [[107, 46.62937, 18.2922], [108, 46.63152, 18.30353], [109, 46.63121, 18.31538], [110, 46.63324, 18.32786], [111, 46.63089, 18.3399], [112, 46.62766, 18.35209], [113, 46.6241, 18.36411], [114, 46.62172, 18.37665], [115, 46.61547, 18.38575], [116, 46.60959, 18.39552], [117, 46.60999, 18.40828], [118, 46.60306, 18.41525], [119, 46.59888, 18.42512]]
+
+[[connections]]
+km = 119.189
+station = "Keszőhidegkút-Gyönk"
+lines = [
+  { id = "40", ref = "40", name = "40: Budapest–Pécs", km = 119.183 },
+]

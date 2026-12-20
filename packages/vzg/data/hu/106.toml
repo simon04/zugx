@@ -1,0 +1,37 @@
+id = "106"
+ref = "106"
+name = "106: Debrecen–Nagykereki"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q802151"
+from = "Debrecen"
+to = "Nagykereki"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.991
+kmTo = 2.12
+length = 3.101
+speeds = [[-0.991, 2.12, 60, 60]]
+curves = [[0.539, 0.989, 400]]
+points = [
+  { km = -0.991, kind = "station", label = "Debrecen", pos = [47.51989, 21.62876], uic = "5513912" },
+  { km = 0.332, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 0.508, kind = "signal", signal = "electricity", dir = 1 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}b`aH}h_cC`l@rnB`BtDlC`DxDlB|C`@r_AgA", v = 60 },
+]
+posts = [[0, 47.51478, 21.61714], [1, 47.50886, 21.60817], [2, 47.49993, 21.60849]]
+
+[[connections]]
+km = -0.991
+station = "Debrecen"
+lines = [
+  { id = "100", ref = "100", name = "100: Budapest-Cegléd-Szolnok–Debrecen–Nyíregyháza–Záhony", km = 222.223 },
+  { id = "105", ref = "105", name = "105: Debrecen–Nyírábrány", km = 0.114 },
+  { id = "108", ref = "108", name = "108: Debrecen–Füzesabony", km = 0.011 },
+]

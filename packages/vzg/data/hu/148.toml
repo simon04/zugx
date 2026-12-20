@@ -1,0 +1,37 @@
+id = "148"
+ref = "148"
+name = "148: Kecskemét KK => Kiskőrös KK"
+operator = "MÁV"
+gauge = "760"
+from = "Kecskemét"
+to = "Kiskőrös"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.1
+kmTo = 7.3
+length = 7.348
+speeds = [[0.1, 0.187, 20, 20], [0.187, 7.249, 40, 40], [7.249, 7.3, 20, 20]]
+curves = [[0.201, 0.291, 1820], [0.931, 1.091, 1150], [1.351, 1.671, 670], [2.141, 2.821, 1900], [3.031, 3.281, 900], [4.322, 4.462, 1930], [4.692, 4.743, 560], [4.753, 5.053, 210], [5.063, 5.083, 1620], [5.093, 5.413, 200], [5.423, 5.473, 1200], [5.703, 5.964, 580], [6.27, 6.491, 1230], [6.951, 7.132, 420]]
+points = [
+  { km = 0.1, kind = "station", label = "Kecskemét KK", uic = "5517517", pos = [46.89272, 19.68575] },
+  { km = 3.277, kind = "halt", label = "Törökfái felső", uic = "5545096", pos = [46.86472, 19.67466] },
+  { km = 4.774, kind = "halt", label = "Fehértó felső", uic = "5545104", pos = [46.85471, 19.66154] },
+  { km = 7.3, kind = "station", label = "Törökfái", uic = "5517525", pos = [46.83331, 19.64837] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "uqe}GqycwBvCp@", v = 20 },
+  { line = "}le}G_xcwB|j@jQ|XxNnDh@t`@`AdMtAjLbDrNhHzHtFhCfDxl@vx@nOvVzCfAvBKpCgBxD{E~Bc@zCd@`B|A`MnSrE~E~^xSvPxFrNfHnIhL", v = 40 },
+  { line = "uhz|Gmy|vB~@|A", v = 20 },
+]
+posts = [[1, 46.88416, 19.68234], [2, 46.87553, 19.67938], [3, 46.86683, 19.67653], [4, 46.8598, 19.66845], [5, 46.85278, 19.66136], [6, 46.84552, 19.6573], [7, 46.83587, 19.6518]]
+
+[[connections]]
+km = 7.3
+station = "Törökfái"
+lines = [
+  { id = "149", ref = "149", name = "149: Törökfái–Kiskunmajsa KK", km = 7.389 },
+]

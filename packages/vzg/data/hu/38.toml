@@ -1,0 +1,35 @@
+id = "38"
+ref = "38"
+name = "38: Nagyatád–Somogyszob"
+operator = "MÁV"
+gauge = "1435"
+wikidata = "Q683483"
+from = "Nagyatád"
+to = "Somogyszob"
+source = "OpenStreetMap (hungary-261219.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.013
+kmTo = 10.081
+length = 10.094
+speeds = [[0.013, 10.081, 80, 80]]
+curves = [[0.423, 0.902, 300], [4.829, 4.998, 480], [7.111, 7.38, 430], [8.765, 8.855, 1300], [8.865, 9.044, 430], [9.284, 9.606, 290], [9.616, 9.667, 1300]]
+points = [
+  { km = 0.013, kind = "station", label = "Somogyszob", uic = "5506379", pos = [46.28912, 17.30679] },
+  { km = 0.741, kind = "signal", label = "C", signal = "catenary_mast", dir = -1, measured = true },
+  { km = 8.189, kind = "station", label = "Nagyatád", uic = "5508631", pos = [46.22845, 17.35419] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cyoyGwfshBkEah@ViEz@}DxD}FnuE_vBrjBuiBzEiArqAeIvGaBhNmNpBgDx@_Db@}Hw@ef@", v = 80 },
+]
+posts = [[1, 46.28727, 17.31745], [2, 46.27884, 17.32213], [3, 46.27041, 17.32679], [4, 46.26198, 17.33143], [5, 46.25363, 17.33632], [6, 46.24622, 17.34377], [7, 46.2388, 17.3512], [8, 46.23014, 17.35382], [9, 46.22123, 17.35539], [10, 46.21815, 17.36615]]
+
+[[connections]]
+km = 0.013
+station = "Somogyszob"
+lines = [
+  { id = "41", ref = "41", name = "41: Dombóvár–Gyékényes", km = 71.434 },
+]
