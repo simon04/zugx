@@ -71,10 +71,11 @@ Gegenprobe, dann Linienplanung.
   neun Länder-Modelle (`regions/at-*/netz.toml`), 279 Knoten, 239 Linien, 383 Linienrichtungen.
   Knoten werden über ihre Id vereinigt; eine Linie, die in zwei Ländern steht, zählt einmal.
 
-Linien ohne strengen Takt in den Daten (die zweistündlichen Fernzüge mit Lücken: Arlberg-RJX, IR
-Innsbruck–Graz, IC Wien–Spittal …) zählen als 120′-Takt, wenn sie den ganzen Tag fahren (≥ 4 Fahrten
-über ≥ 8 Stunden), sonst übernehmen sie den Takt der Gegenrichtung; Verstärker und Einzelzüge
-bleiben draußen. Ohne diese Regel wäre Vorarlberg im Modell vom Osten abgeschnitten (§ 14).
+Einige zweistündliche Fernverkehrsachsen fahren in Wirklichkeit sauber im 2-Stunden-Takt (Arlberg,
+Innsbruck–Graz, Wien–Spittal), stehen im Netzgrafik-Modell aber als mehrere Teil-Linien ohne Takt
+(Build-Artefakt, § 14). Linien ohne Takt in den Daten zählen darum als 120′-Takt, wenn sie den ganzen
+Tag fahren (≥ 4 Fahrten über ≥ 8 Stunden), sonst übernehmen sie den Takt der Gegenrichtung;
+Verstärker und Einzelzüge bleiben draußen. Ohne diese Regel wäre Vorarlberg im Modell vom Osten abgeschnitten (§ 14).
 
 **Was frei ist.** Nur die **Minute jeder Linienrichtung** (bei 120′-Linien die Minute in zwei
 Stunden). Fahrzeiten, Halte, Haltezeiten und Linienwege bleiben wie heute; Linien an der Grenze
@@ -530,9 +531,14 @@ Was die Zahlen **nicht** sind, und wo die Daten Löcher haben:
   - **Tauernachse – Baustelle, kein Datenfehler:** Zwischen Schwarzach-St. Veit und Spittal fährt
     am Referenztag kein Zug. Die Tauern-EC/IC/RJ stehen im GTFS, sind aber vom 8. Februar bis 9. Juli 2027 an allen Tagen gestrichen (Sperre). Darum ist Kärnten im Modell nach Westen viel
     zu langsam (Spittal – Schwarzach: 63 km Luftlinie, im Modell 394′).
-  - **Zweistündliche Fernzüge ohne strengen Takt** (Arlberg, Innsbruck–Graz, Wien–Spittal) waren
-    im Modell nicht drin; `weiss` nimmt sie jetzt als 120′-Takt (§ 2). Besser wäre, das im Build
-    zu lösen.
+  - **Zweistündliche Achsen zerlegt – Build-Artefakt, kein Taktproblem:** Laut ÖBB-GTFS (Fahrplan 2027) fahren Arlberg (St. Anton a. A. :03 nach Osten, :57 nach Westen), Innsbruck–Graz (IR,
+    Selzthal :29/:35) und Wien–Spittal sauber alle zwei Stunden. Der Netz-Build bildet Linien aber
+    nach Gattung, Endbahnhof und Zugnummer: EC 163/164 belegen einzelne Trassen im RJX- bzw.
+    IR-Takt und werden eine eigene Linie; am Referenztag tragen viele Züge wegen der Bauarbeiten
+    Ersatznummern (RJX 13161 statt 161, IR 11514 statt 514, im Süden RJ/IC/D 11xxx); Wien–Kärnten
+    mischt RJ, IC und ICE in derselben Trasse. Jedes Teilstück hat dann Lücken und keinen Takt, und
+    ohne die 120′-Regel in `weiss` (§ 2) fehlten sie ganz. Richtig ist, im Build Linien über die
+    Trasse (gleiche Minuten, gleicher Laufweg) statt über Gattung und Nummer zu bilden.
   - **An Ländergrenzen geschnittene Linien:** Eine Handvoll Regionallinien sind in zwei Stücke
     geteilt (Hochfilzen, Wien Praterstern, Kledering, Badner Bahn in Wien); im ganzen Netz sind sie
     zwei Linien mit Umstieg statt einer.
@@ -540,8 +546,9 @@ Was die Zahlen **nicht** sind, und wo die Daten Löcher haben:
     Rennweg kein Zug; laut GTFS-Kalender sind diese Fahrten 2027 fast das ganze Jahr gestrichen
     und fahren erst ab November wieder. Die Nordäste enden darum in Praterstern; Wiener Neustadt –
     Praterstern 47 km in 142′, Bruck/Leitha – Heiligenstadt 40 km in 144′.
-  - **Linz Urfahr – Mühlkreisbahn** ist ein eigenes Netz ohne Schienenverbindung zum Hbf; im Modell
-    gibt es keinen Fußweg/Straßenbahn-Übergang, daher die langsamsten Knoten Österreichs.
+  - **Linz Urfahr – Mühlkreisbahn** hat kein Gleis zum ÖBB-Netz; zum Hbf fahren die Straßenbahnen 3
+    und 4 (11′, mehrmals je Stunde). Dieser Übergang fehlt im Modell, daher die langsamsten Knoten
+    Österreichs.
 
 ## 15. Wie weiter
 
