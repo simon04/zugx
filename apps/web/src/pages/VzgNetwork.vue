@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Infrastructure network map (`/vzg/netz`): all VzG lines of the selected country as a vector map, coloured by an attribute —
-// permitted speed, electrification, train protection (ETCS, PZB), track count, gauge or operator (`?attr=`). Drawn
+// permitted speed, electrification, train protection (ETCS, LZB, PZB …), track count, gauge or operator (`?attr=`). Drawn
 // from `packages/vzg/data/network.toml` (OSM, ODbL); fixed colours (ColorBrewer), print and SVG.
 import type { NetPiece, VzgBoundaries, VzgIndex, VzgNetwork } from "@zugx/vzg";
 import { decodePolyline } from "@zugx/vzg/geo";
@@ -135,6 +135,38 @@ const setAttr = (a: Attr) =>
 const GREY = "#b8bcc2";
 /** train protection, in OpenRailwayMap's colours: ETCS blue (darker = higher level), PZB amber */
 const PROTECTION = { etcs2: "#0052cc", etcs1: "#3d8bff", pzb: "#ffb900", none: "#4b4f55" };
+/** the other systems (NetPiece.tp, in the build's order: continuous first): name and
+ * OpenRailwayMap's colour (features/train_protection.yaml) */
+const SYSTEMS: Record<string, [string, string]> = {
+  lzb: ["LZB", "#ff0000"],
+  zsl90: ["ZSL 90", "#ffc0cb"],
+  tvm: ["TVM", "#009966"],
+  zbs: ["ZBS", "#00cc66"],
+  atc: ["ATC", "#6600cc"],
+  scmt: ["SCMT", "#dd11ff"],
+  ssc: ["SSC", "#00cc88"],
+  zub: ["ZUB", "#069900"],
+  atb: ["ATB", "#ff8c00"],
+  asfa: ["ASFA", "#ff9092"],
+  kvb: ["KVB", "#66cc33"],
+  tbl: ["TBL", "#cc00bb"],
+  ebicab: ["EBICAB", "#ffc0cb"],
+  jkv: ["JKV", "#ffc0cb"],
+  evm: ["EVM", "#00cc44"],
+  ls: ["LS", "#cc0088"],
+  shp: ["SHP", "#cc7a00"],
+  als: ["ALS", "#9100cc"],
+  zsi127: ["ZSI 127", "#884400"],
+  tpws: ["TPWS", "#ffc0cb"],
+  aws: ["AWS", "#ccaa00"],
+};
+const systemName = (s: string) => SYSTEMS[s]?.[0] ?? s.toUpperCase();
+/** the other systems on the lines shown, in the build's order */
+const systemsUsed = computed(() => {
+  const used = new Set(decoded.value.flatMap((l) => l.pieces.flatMap((x) => x.p.tp ?? [])));
+  const order = Object.keys(SYSTEMS);
+  return [...used].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+});
 /** speeds shown in the legend: a subset of OpenRailwayMap's legend steps */
 const SPEED_LEGEND = [20, 40, 60, 80, 100, 120, 140, 160, 200, 240, 300];
 const GAUGES: Record<string, string> = {
@@ -188,16 +220,19 @@ function style(p: NetPiece, operator?: string): Style {
           ? { color: "#2166ac", width: 2.2, key: "yes" }
           : { color: "#e08214", width: 2.2, key: "no" };
     case "protection":
-      // the highest system present (ETCS over PZB), as OpenRailwayMap's train protection layer
+      // the highest system present (ETCS, then the others such as LZB, then PZB), as
+      // OpenRailwayMap's train protection layer
       return p.etcs !== undefined && p.etcs >= 2
         ? { color: PROTECTION.etcs2, width: 2.8, key: "etcs2" }
         : p.etcs === 1
           ? { color: PROTECTION.etcs1, width: 2.6, key: "etcs1" }
-          : p.pzb
-            ? { color: PROTECTION.pzb, width: 2.2, key: "pzb" }
-            : p.pzb === false
-              ? { color: PROTECTION.none, width: 1.8, key: "none" }
-              : { color: GREY, width: 1.4, key: "?" };
+          : p.tp?.length
+            ? { color: SYSTEMS[p.tp[0]!]?.[1] ?? GREY, width: 2.4, key: p.tp[0]! }
+            : p.pzb
+              ? { color: PROTECTION.pzb, width: 2.2, key: "pzb" }
+              : p.pzb === false
+                ? { color: PROTECTION.none, width: 1.8, key: "none" }
+                : { color: GREY, width: 1.4, key: "?" };
     case "tracks":
       return p.tr === 2
         ? { color: "#1f2328", width: 3.2, key: "2" }
@@ -261,6 +296,9 @@ const legend = computed<[string, number, string][]>(() => {
       return [
         [PROTECTION.etcs2, 2.8, "ETCS Level 2"],
         [PROTECTION.etcs1, 2.6, "ETCS Level 1"],
+        ...systemsUsed.value.map(
+          (s) => [SYSTEMS[s]?.[1] ?? GREY, 2.4, systemName(s)] as [string, number, string],
+        ),
         [PROTECTION.pzb, 2.2, "PZB"],
         [PROTECTION.none, 1.8, t("vzg.netNone")],
         [GREY, 1.4, t("vzg.mapSpeedUnknown")],
@@ -419,7 +457,7 @@ function tip(l: { label: string; operator?: string }, p: NetPiece): TipContent {
       p.v !== undefined && t("vzg.tipSpeedHere", { v: p.v }),
       p.e !== undefined && (p.e ? t("vzg.netElectrified") : t("vzg.netNotElectrified")),
       !!p.etcs && `ETCS Level ${p.etcs}`,
-      p.pzb && "PZB",
+      [...(p.tp ?? []).map(systemName), ...(p.pzb ? ["PZB"] : [])].join(", ") || false,
       p.tr === 2 ? t("vzg.double") : t("vzg.single"),
       p.g && p.g !== "1435" && `${p.g} mm`,
     ],

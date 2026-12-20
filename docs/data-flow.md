@@ -266,7 +266,7 @@ flowchart LR
     lineToml["&lt;line&gt;.toml e.g. 101-01.toml<br/>tracks, speeds, km points, signals,<br/>curves, structures, geometry, connections"]
     indexToml["index.toml<br/>all lines, osmDate"]
     geomToml["geometry.toml<br/>all lines, coarse"]
-    netToml["network.toml<br/>pieces with speed, electrification,<br/>ETCS, PZB, gauge, track count; km posts"]
+    netToml["network.toml<br/>pieces with speed, electrification,<br/>train protection, gauge, track count; km posts"]
     boundToml["boundaries.toml<br/>Austria + federal states"]
     eleToml["elevation/&lt;line&gt;.toml<br/>terrain every 0.1 km,<br/>track profile [km, m] per track"]
   end

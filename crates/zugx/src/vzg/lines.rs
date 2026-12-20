@@ -1163,6 +1163,7 @@ fn network_pieces(ex: &Extract, path: &[Edge], other: Option<&FxHashSet<i64>>) -
             e: truthy(t, "electrified").map(|x| x != "no"),
             etcs: (etcs.is_finite() && etcs > 0.0).then_some(etcs),
             pzb: truthy(t, "railway:pzb").map(|x| x != "no"),
+            tp: protection(t),
             g: truthy(t, "gauge").map(str::to_string),
             tr: if pd == Some("forward")
                 || pd == Some("backward")

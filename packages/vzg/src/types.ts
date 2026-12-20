@@ -249,6 +249,8 @@ export interface NetPiece {
   etcs?: number;
   /** PZB (Indusi) */
   pzb?: boolean;
+  /** other train protection systems (OSM railway:lzb, railway:evm …; continuous ones first) */
+  tp?: string[];
   /** gauge mm */
   g?: string;
   /** track count: 2 = double track */

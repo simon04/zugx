@@ -136,6 +136,12 @@ fn way(o: &Options, id: i64, refs: Vec<i64>, t: &[(&str, &str)]) -> Option<Pass1
     let mut tags: Tags = WAY_TAGS
         .iter()
         .filter_map(|k| get(t, k).map(|v| ((*k).to_string(), v.to_string())))
+        .chain(
+            zugx::vzg::PROTECTION
+                .iter()
+                .flat_map(|(_, keys)| keys.iter())
+                .filter_map(|k| get(t, k).map(|v| ((*k).to_string(), v.to_string()))),
+        )
         .collect();
     // osmRailwayOnly: a way's ref is the other numbering (not the relations' line numbers)
     if o.railway_only {

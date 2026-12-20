@@ -64,6 +64,59 @@ pub struct Extract {
     pub coords: FxHashMap<i64, Coord>,
 }
 
+/// train protection systems besides ETCS and PZB and their OSM keys, after OpenRailwayMap's
+/// features/train_protection.yaml (the systems used in Europe); a way has one where a key is set
+/// and not "no". Order: continuous systems first, then the intermittent ones
+pub const PROTECTION: [(&str, &[&str]); 21] = [
+    ("lzb", &["railway:lzb"]),
+    ("zsl90", &["railway:zsl90"]),
+    ("tvm", &["railway:tvm"]),
+    ("zbs", &["railway:zbs"]),
+    ("atc", &["railway:atc"]),
+    ("scmt", &["railway:scmt"]),
+    ("ssc", &["railway:ssc"]),
+    (
+        "zub",
+        &[
+            "railway:zub",
+            "railway:zub121",
+            "railway:zub122",
+            "railway:zub123",
+            "railway:zub222c",
+        ],
+    ),
+    (
+        "atb",
+        &[
+            "railway:atb",
+            "railway:atb-eg",
+            "railway:atb-ng",
+            "railway:atb-vv",
+        ],
+    ),
+    ("asfa", &["railway:asfa", "railway:asfa_fac", "railway:asfa_200"]),
+    ("kvb", &["railway:kvb", "railway:kvbp"]),
+    ("tbl", &["railway:tbl"]),
+    ("ebicab", &["railway:ebicab"]),
+    ("jkv", &["railway:jkv"]),
+    ("evm", &["railway:evm"]),
+    ("ls", &["railway:ls"]),
+    ("shp", &["railway:shp"]),
+    ("als", &["railway:als", "railway:alsn"]),
+    ("zsi127", &["railway:zsi127"]),
+    ("tpws", &["railway:tpws"]),
+    ("aws", &["railway:aws"]),
+];
+
+/// the train protection systems of PROTECTION a way's tags name
+pub fn protection(t: &Tags) -> Vec<&'static str> {
+    PROTECTION
+        .iter()
+        .filter(|(_, keys)| keys.iter().any(|k| truthy(t, k).is_some_and(|v| v != "no")))
+        .map(|(name, _)| *name)
+        .collect()
+}
+
 /// a tag's value if set and not empty (JavaScript truthiness)
 pub fn truthy<'a>(t: &'a Tags, k: &str) -> Option<&'a str> {
     t.get(k).map(String::as_str).filter(|v| !v.is_empty())
@@ -155,6 +208,8 @@ pub struct NetAttrs {
     pub e: Option<bool>,
     pub etcs: Option<f64>,
     pub pzb: Option<bool>,
+    /// other train protection systems (PROTECTION)
+    pub tp: Vec<&'static str>,
     pub g: Option<String>,
     pub tr: f64,
 }
@@ -173,6 +228,10 @@ impl NetPiece {
             .opt("e", a.e.map(Value::Bool))
             .opt("etcs", a.etcs)
             .opt("pzb", a.pzb.map(Value::Bool))
+            .opt(
+                "tp",
+                (!a.tp.is_empty()).then(|| Value::Arr(a.tp.iter().map(|&x| x.into()).collect())),
+            )
             .opt("g", a.g.as_deref())
             .put("tr", a.tr)
             .done()
