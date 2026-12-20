@@ -9,8 +9,8 @@ Modellzahlen: gut für Vergleiche und Richtungen, nicht für Fahrplanentwürfe.
 
 **Stand:** Referenztag Dienstag 2027-11-16 (Netzgrafik-Modelle mit
 `scripts/weisser-fahrplan/netz-tag.sh`), nicht der Standardtag der Netzgrafik: Am 9. März 2027 sind
-Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). **§§ 11–12 und 15 sind neu gerechnet; die
-Zahlen in §§ 1–10 und 13 stammen noch vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
+Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). **§§ 11–13 und 15 sind neu gerechnet; die
+Zahlen in §§ 1–10 stammen noch vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
 `NETZ_DIR=.cache/netz-2027-11-16 scripts/weisser-fahrplan/run.sh` (ebenso `run-more.sh`,
 `run-full.sh`).
 
@@ -545,24 +545,30 @@ hinweg spart davon etwas.
 ## 13. Regionen
 
 Jedes Land für sich (Länder-Modell mit allen Gattungen, Linien an der Landesgrenze geschnitten),
-Reisezeitsuche mit 4 Runden und 2 Zufallsstarts:
+Reisezeitsuche mit 4 Runden und 2 Zufallsstarts; gezeigt ist je Land die beste Suche mit den
+wenigsten Konfliktminuten ([regionen.md](weisser-fahrplan/regionen.md)):
 
-| Land             | mittlere Reisezeit heute | Reisezeitoptimum |       Änderung | Fahrzeuge heute → Optimum | Knotenanteil heute → Optimum |
-| ---------------- | -----------------------: | ---------------: | -------------: | ------------------------: | ---------------------------: |
-| Burgenland       |                    86.2′ |            80.1′ | -6.1′ (-7.1 %) |                   29 → 27 |                  65 % → 66 % |
-| Kärnten          |                    90.7′ |            84.4′ | -6.3′ (-6.9 %) |                   37 → 36 |                  61 % → 63 % |
-| Niederösterreich |                    98.7′ |            95.7′ | -3.0′ (-3.0 %) |                 255 → 248 |                  51 % → 52 % |
-| Oberösterreich   |                   115.9′ |           111.2′ | -4.7′ (-4.1 %) |                   99 → 95 |                  54 % → 55 % |
-| Salzburg         |                    80.5′ |            76.7′ | -3.8′ (-4.7 %) |                   46 → 46 |                  54 % → 56 % |
-| Steiermark       |                   115.3′ |           111.5′ | -3.8′ (-3.3 %) |                   96 → 91 |                  60 % → 56 % |
-| Tirol            |                    95.2′ |            93.9′ | -1.3′ (-1.4 %) |                   67 → 66 |                  63 % → 63 % |
-| Vorarlberg       |                    46.8′ |            46.1′ | -0.7′ (-1.5 %) |                   27 → 27 |                  70 % → 69 % |
-| Wien             |                    56.7′ |            52.2′ | -4.5′ (-7.9 %) |                 105 → 101 |                  48 % → 46 % |
+| Land             | mittlere Reisezeit heute | Reisezeitoptimum |        Änderung | Fahrzeuge heute → Optimum | Knotenanteil heute → Optimum | Konfliktminuten |
+| ---------------- | -----------------------: | ---------------: | --------------: | ------------------------: | ---------------------------: | --------------: |
+| Burgenland       |                    84.0′ |            77.7′ |  -6.3′ (-7.5 %) |                   26 → 25 |                  66 % → 59 % |               0 |
+| Kärnten          |                    89.2′ |            84.0′ |  -5.2′ (-5.8 %) |                   43 → 43 |                  60 % → 58 % |               0 |
+| Niederösterreich |                    97.6′ |            93.9′ |  -3.7′ (-3.8 %) |                 259 → 252 |                  53 % → 51 % |               0 |
+| Oberösterreich   |                   125.7′ |           114.0′ | -11.7′ (-9.3 %) |                   96 → 94 |                  56 % → 59 % |               0 |
+| Salzburg         |                    82.4′ |            78.7′ |  -3.7′ (-4.5 %) |                   51 → 51 |                  54 % → 54 % |               0 |
+| Steiermark       |                   116.8′ |           110.5′ |  -6.3′ (-5.4 %) |                   90 → 85 |                  57 % → 54 % |               0 |
+| Tirol            |                    91.2′ |            90.3′ |  -0.9′ (-1.0 %) |                   71 → 70 |                  60 % → 57 % |               0 |
+| Vorarlberg       |                    50.9′ |            50.0′ |  -0.9′ (-1.8 %) |                   25 → 25 |                  71 % → 68 % |               0 |
+| Wien             |                    54.0′ |            50.1′ |  -3.9′ (-7.2 %) |                  100 → 95 |                  49 % → 46 % |               1 |
 
-Am meisten gewinnen Wien (−7,9 %), Burgenland (−7,1 %) und Kärnten (−6,9 %); in Tirol und Vorarlberg
-ist der heutige Fahrplan schon nahe am Modelloptimum (−1,4 % bzw. −1,5 %). Niederösterreich (98
-Knoten) liegt mit −3,0 % in der Mitte. Fahrzeuge sinken überall leicht (Niederösterreich −7, Wien −4,
-Steiermark −5, Oberösterreich −4). Knoten entstehen auch hier nicht von selbst.
+- **Oberösterreich gewinnt am meisten (−11,7′, −9,3 %).** Beispiel: Attersee–Selzthal 300′ →
+  224′; dafür wird der REX Linz–Weißenbach-St. Gallen um eine Stunde versetzt (−58′/+57′) und die
+  S Linz–Summerau um −52′.
+- **Burgenland (−7,5 %) und Wien (−7,2 %) folgen.** In Wien findet keine Suche eine
+  konfliktfreie Lösung; die beste hat 1 Konfliktminute.
+- **Tirol und Vorarlberg sind schon nahe am Modelloptimum** (je −0,9′).
+- **Fahrzeuge sinken leicht** (Niederösterreich 259 → 252, Wien 100 → 95, Steiermark 90 → 85).
+- **Knoten entstehen nicht von selbst:** Der Knotenanteil fällt in 7 von 9 Ländern, nur
+  Oberösterreich steigt (56 % → 59 %).
 
 ## 14. Grenzen des Modells und Datengrundlage
 
