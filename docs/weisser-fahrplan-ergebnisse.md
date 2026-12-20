@@ -9,8 +9,8 @@ Modellzahlen: gut für Vergleiche und Richtungen, nicht für Fahrplanentwürfe.
 
 **Stand:** Referenztag Dienstag 2027-11-16 (Netzgrafik-Modelle mit
 `scripts/weisser-fahrplan/netz-tag.sh`), nicht der Standardtag der Netzgrafik: Am 9. März 2027 sind
-Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). **Die Zahlen in §§ 1–13 stammen noch
-vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
+Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). **§§ 11–12 und 15 sind neu gerechnet; die
+Zahlen in §§ 1–10 und 13 stammen noch vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
 `NETZ_DIR=.cache/netz-2027-11-16 scripts/weisser-fahrplan/run.sh` (ebenso `run-more.sh`,
 `run-full.sh`).
 
@@ -41,7 +41,7 @@ für ein echtes weißes Blatt?
 1. **Mit denselben Linien und Fahrzeiten ginge es national ≈ 6′ (2,3 %) schneller und mit 5
    Fahrzeugen weniger** (mittlere Reisezeit zwischen allen Knoten 252,7′ → 246,8′, 135 → 130
    Fahrzeuge im Grundtakt). In den Ländern 1–8 % (§ 13). Im ganzen Netz mit
-   S-Bahnen und Regionalzügen sind es −9′ (−3,4 %) und 29 Fahrzeuge weniger (§ 11).
+   S-Bahnen und Regionalzügen (16. November) sind es −4,1′ (−1,9 %) und 23 Fahrzeuge weniger (§ 11).
 2. **Das Gerüst ist gut, die Ränder nicht.** Westbahn-RJX, Südbahn-RJ und CJX bleiben fast auf
    ihrer Minute; was sich bewegt, sind die zweistündlichen Linien (oft um genau eine Stunde) und
    die REX-Zubringer. Die Gewinne landen in Kärnten und der Steiermark (§ 5).
@@ -268,7 +268,7 @@ Drei Beobachtungen:
    2-Stunden-Takte und der Zubringer auf das Gerüst.
 3. **Knoten entstehen dabei nicht.** Der Knotenanteil fällt im Mittel von 59 % auf 56 %. Die
    Reisezeit belohnt gute Anschlüsse für viele Relationen, nicht Symmetrie um eine Knotenminute.
-   (Mit Regionalverkehr ändert sich das, § 11.)
+   Auch im ganzen Netz nicht (50 % → 47 %, § 11), dort sind Knoten aber fast gratis zu haben.
 
 ![Gewinner und Verlierer: Reisezeitoptimum gegen heute](weisser-fahrplan/at/reisezeit-reisezeitoptimum.svg)
 
@@ -470,47 +470,53 @@ Tabellen: [at/umsteigen-10/](weisser-fahrplan/at/umsteigen-10/travel.md).
 
 ## 11. Das ganze Netz
 
-> **Stand:** Die Zahlen hier sind noch mit dem alten Zusammenführen gerechnet, dem 37 Knoten und
-> viele regionale REX fehlten (§ 14). Neu rechnen mit `run-full.sh` bzw. `remote.sh`.
-
 Das nationale Modell kennt keine S-Bahnen und Regionalzüge – genau die Linien, für die
-Knoten im Fernverkehr da sind. Im ganzen Netz (279 Knoten, 383 Linienrichtungen) dieselben
-Rechnungen; die Reisezeitsuche ist hier ≈ 100-mal teurer und lief nur ab heute, mit grober
-Minutenwahl (jede 5. Minute und ±5′ um die aktuelle), also eher zu vorsichtig.
+Knoten im Fernverkehr da sind. Im ganzen Netz (292 Knoten, 452 Linienrichtungen, davon 390
+verschiebbar; 84 391 verbundene Ortspaare) dieselben Rechnungen. Eine Auswertung dauert hier
+137 ms statt ≈ 1 ms; die Reisezeitsuche lief deshalb nur ab heute, mit grober Minutenwahl (jede 5. Minute und ±5′ um die aktuelle), auf dem zweiten Rechner 27 Minuten. Die Zahlen sind also
+eher zu vorsichtig.
 
-| ganzes Netz, symmetrisch | mittlere Reisezeit | Fahrzeuge | Ø Umsteigewartezeit | Anschlüsse ≤ 9′ |
-| ------------------------ | -----------------: | --------: | ------------------: | --------------: |
-| heute                    |             264,5′ |       570 |               28,1′ |            18 % |
-| Umsteigeoptimum          |             258,8′ |       569 |               24,4′ |            27 % |
-| Reisezeitsuche ab heute  |         **255,5′** |   **541** |                   – |               – |
+| ganzes Netz, symmetrisch | mittlere Reisezeit | Fahrzeuge | Ø Umsteigewartezeit | Anschlüsse ≤ 9′ | Konfliktminuten |
+| ------------------------ | -----------------: | --------: | ------------------: | --------------: | --------------: |
+| heute                    |             220,6′ |       645 |               33,5′ |            16 % |               0 |
+| Umsteigeoptimum          |             221,5′ |       641 |               30,6′ |            21 % |              59 |
+| Reisezeitsuche ab heute  |         **216,5′** |   **622** |                   – |               – |               0 |
 
-- **Im ganzen Netz ist der Hebel größer: −9′ (−3,4 %) und 29 Fahrzeuge weniger (−5 %).** Mehr
-  Linien, mehr Anschlüsse, mehr Spielraum. Auch das Umsteigemodell hilft hier (−5,7′) – mit den
-  Regionallinien zeigt die gewichtete Wartezeit eher in dieselbe Richtung wie die Reisezeit.
-- **Verschoben wird fast nur der Regionalverkehr:** 262 von 383 Richtungen bewegen sich, davon um
-  5′ oder mehr 78 R-, 55 S- und 14 REX-Richtungen, aber nur 5 Fernverkehrsrichtungen (IC, IR;
-  kein RJX/RJ). Der Fernverkehr ist das Gerüst, der Regionalverkehr wird darauf neu abgestimmt.
-- **Mit Regionalverkehr entstehen Knoten.** Im Umsteigeoptimum steigt der Knotenanteil in Linz von
-  60 % auf 73 %, in Salzburg von 47 % auf 69 %, in Graz von 55 % auf 67 %, in St. Pölten von 70 %
-  auf 84 % (national: kein Anstieg, § 4). Die Reisezeitsuche hält ihn dagegen konstant (51 % →
-  50 %): Sie verteilt Anschlüsse auf viele Minuten.
+- **Reisezeit −4,1′ (−1,9 %) und 23 Fahrzeuge weniger (−3,6 %)**, ohne einen Fernzug um mehr
+  als 3′ zu verschieben. National waren es −3,5′ und −5 Fahrzeuge (§ 5).
+- **Das Umsteigemodell scheitert im ganzen Netz.** Die beste von 16 Läufen senkt die
+  Umsteigewartezeit von 33,5′ auf 30,6′, hat aber 59 Konfliktminuten auf gemeinsamen Gleisen und
+  verlängert die Reisezeit (+0,9′). Bei 12 793 Termen reichen 4 Mio. Schritte nicht; heute ist
+  hier ein besserer Startpunkt als jede Zufallslösung.
+- **Verschoben wird fast nur der Regionalverkehr:** 242 von 390 Richtungen bewegen sich. Um 5′
+  oder mehr: 53 R-, 38 S-, 26 REX-, 5 SLB-, 2 CJX-Richtungen, dazu WB Semmering–Wien und WHB
+  Krems–Emmersdorf; im Fernverkehr nur IR Ljubljana–Villach (±27′). Kein RJX, RJ, EC, ICE oder IC.
+  Beispiel: R Kleinreifling–Weißenbach-St. Gallen −51′.
+- **Gewinner sind Nebenbahnen, deren Zubringer heute knapp am Anschluss vorbeifahren:**
+  Zeltweg–Kitzbühel 422′ → 319′, Scheibbs–Kleinreifling 272′ → 173′, Traiskirchen
+  Aspangbahn–Weißenbach-St. Gallen 336′ → 238′. **Verlierer gibt es auch:** Die
+  Zweistundenlinie über Kitzbühel ist um eine Stunde versetzt; von Westen dauert es nun länger
+  (München–Kitzbühel 310′ → 370′, Garmisch–Kitzbühel +60′), ebenso Waidhofen/Ybbs–Wels Messe
+  112′ → 162′.
+- **Die Reisezeitsuche baut keine Knoten.** Der mittlere Knotenanteil (Anteil der Anschlüsse
+  um :00/:30) sinkt von 50 % auf 47 %; Anschlüsse werden auf viele Minuten verteilt.
 
 ![Knotenuhren ganzes Netz: heute und Umsteigeoptimum](weisser-fahrplan/voll/knotenuhren.svg)
 
 ![Gewinner und Verlierer im ganzen Netz](weisser-fahrplan/voll/reisezeit-reisezeitoptimum.svg)
 
-Die größten Gewinne haben Orte an Nebenbahnen, deren Zubringer heute knapp an den Fernzügen
-vorbeifahren (Gesäuse mit Weißenbach-St. Gallen,
-Kitzbühel, Gailtal mit Hermagor, Donauuferbahn); Verlierer gibt es fast
-keine. Alle Tabellen: [voll/travel.md](weisser-fahrplan/voll/travel.md),
-[voll/reisezeit.md](weisser-fahrplan/voll/reisezeit.md).
+Alle Tabellen: [voll/travel.md](weisser-fahrplan/voll/travel.md),
+[voll/reisezeit.md](weisser-fahrplan/voll/reisezeit.md),
+[voll/pesp.md](weisser-fahrplan/voll/pesp.md).
 
-**Knotenpreise im ganzen Netz** ([voll/knoten.md](weisser-fahrplan/voll/knoten.md)): Wien Hbf
-31 % → 46 % für +0,06′, Linz 30 % → 58 % für +0,05′, Salzburg 35 % → 84 % für +0,24′, Graz 48 % →
-74 % für +0,50′, Innsbruck 14 % → 43 % für +1,02′, Klagenfurt 64 % → 75 % für +0,16′. Mit
-Regionalverkehr ist ein Vollknoten in Linz also fast gratis – national kostete er +1,03′ (§ 7); auch
-Innsbruck wird billiger (national +1,77′), bleibt aber der teuerste Knoten. Das stützt die
-Vermutung, dass das nationale Modell Knoten unterschätzt.
+**Knotenpreise im ganzen Netz** ([voll/knoten.md](weisser-fahrplan/voll/knoten.md); Basis
+Reisezeitoptimum ohne Knotenvorgabe): Wien Hbf 31 % → 34 % für +0,01′, Linz 41 % → 51 % für
++0,22′, Salzburg 39 % → 64 % für −0,08′, Graz 46 % → 52 % für +0,12′, Innsbruck 25 % → 48 % für
+−0,08′, Klagenfurt 56 % → 69 % für +0,18′. Kein Knoten kostet mehr als ¼ Minute; in Salzburg
+und Innsbruck findet die Suche mit Knotenvorgabe sogar eine leicht bessere Lösung (die Suche ist
+nicht exakt). National kostete der Vollknoten Bischofshofen +3,26′ (§ 7). Mit Regionalverkehr
+sind Knoten also fast gratis – das stützt die Vermutung, dass das nationale Modell Knoten
+unterschätzt.
 
 ## 12. Mindestangebot
 
@@ -520,21 +526,21 @@ Netz ([voll/angebot.md](weisser-fahrplan/voll/angebot.md), jede Linie einzeln):
 
 | Anhebung                                | Linien | Fahrzeuge im Grundtakt | Zug-km je Tag |
 | --------------------------------------- | -----: | ---------------------: | ------------: |
-| alle 120′-Linien auf 60′                |     43 |         97 → 172 (+75) |       +75 600 |
-| – davon Fernverkehr                     |     16 |                    +44 |       +55 400 |
-| – davon REX/CJX                         |      7 |                     +8 |        +8 600 |
-| – davon S/R/Privatbahn                  |     20 |                    +23 |       +11 600 |
-| alle S-Bahnen mit 60′ oder mehr auf 30′ |     35 |        101 → 196 (+95) |       +56 200 |
-| alle REX/CJX auf 30′                    |     13 |          26 → 63 (+37) |       +35 500 |
+| alle 120′-Linien auf 60′                |     47 |        111 → 197 (+86) |       +42 100 |
+| – davon Fernverkehr                     |     19 |                    +52 |       +25 400 |
+| – davon REX/CJX                         |      7 |                    +10 |        +5 100 |
+| – davon S/R/Privatbahn                  |     21 |                    +24 |       +11 600 |
+| alle S-Bahnen mit 60′ oder mehr auf 30′ |     39 |       113 → 218 (+105) |       +55 900 |
+| alle REX/CJX auf 30′                    |     31 |         73 → 154 (+81) |       +39 700 |
 
 Zum Maßstab: Heute fahren an einem Werktag ≈ 463 000 Zug-km (§ 2.1 der Planung), und das ganze
-Netz braucht im Grundtaktmodell 570 Fahrzeuge. **Ein Stundentakt auf allen heutigen
-Regionallinien mit 2-Stunden-Takt kostet nur ≈ 31 Fahrzeuge und 20 000 Zug-km (+4 %)** – der große
-Posten beim „Stundentakt überall“ sind die zweistündlichen Fernzüge (Arlberg, Innsbruck–Graz,
-Passau–Hegyeshalom). Halbstundentakt auf allen S-Bahnen ist mit +95 Fahrzeugen der teuerste
-Schritt. Die km-Zahlen fehlen für einige Linien (Kanten ohne km im Modell) und sind daher eher
-zu niedrig; Fahrzeuge zählen je Linie, ein gemeinsamer Umlauf über Linien hinweg spart davon
-etwas.
+Netz braucht im Grundtaktmodell 645 Fahrzeuge. **Ein Stundentakt auf allen heutigen
+Regionallinien mit 2-Stunden-Takt kostet 34 Fahrzeuge und ≈ 16 700 Zug-km (+3,6 %)** – der
+große Posten beim „Stundentakt überall“ sind die zweistündlichen Fernzüge (z. B. RJX Buchs–Wien
+7 → 14, IR Graz–Innsbruck 7 → 13 Fahrzeuge). Halbstundentakt auf allen S-Bahnen ist mit +105
+Fahrzeugen der teuerste Schritt. Für 17 der 47 Linien fehlen km (Kanten ohne km im Modell); die
+km-Zahlen sind daher zu niedrig. Fahrzeuge zählen je Linie, ein gemeinsamer Umlauf über Linien
+hinweg spart davon etwas.
 
 ## 13. Regionen
 
