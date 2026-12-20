@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Die Läufe auf dem ganzen Netz (run-full.sh, ≈ 2–3 h auf 10 Kernen) auf einem anderen Rechner.
-# Dort braucht es nur ssh, rsync und Rust (rustup); Node nicht, die NGE-Links entstehen lokal.
+# Dort braucht es nur ssh und rsync; Rust nur, wenn die Plattform anders ist (sonst wird das lokale
+# Binary kopiert). Node nicht, die NGE-Links entstehen lokal.
 #
 #   scripts/weisser-fahrplan/remote.sh push  HOST [DIR]   Quellen und Daten kopieren, bauen
 #   scripts/weisser-fahrplan/remote.sh run   HOST [DIR]   run-full.sh im Hintergrund starten
@@ -25,10 +26,21 @@ push)
     packages/vzg/data/boundaries.toml packages/vzg/data/geometry.toml \
     scripts/weisser-fahrplan \
     "$host:$dir/"
-  ssh "$host" "cd $dir && mkdir -p $out && \$HOME/.cargo/bin/cargo build --release -q -p zugx-weiss && echo gebaut"
+  if ssh "$host" "test -x \$HOME/.cargo/bin/cargo"; then
+    ssh "$host" "cd $dir && mkdir -p $out && \$HOME/.cargo/bin/cargo build --release -q -p zugx-weiss && echo gebaut"
+  elif [ "$(ssh "$host" 'uname -sm')" = "$(uname -sm)" ]; then
+    # kein Rust dort, gleiche Plattform: das lokale Binary mitnehmen
+    cargo build --release -q -p zugx-weiss
+    ssh "$host" "mkdir -p $dir/target/release $dir/$out"
+    rsync -az target/release/weiss "$host:$dir/target/release/weiss"
+    echo "Binary kopiert"
+  else
+    echo "dort fehlt Rust: curl https://sh.rustup.rs -sSf | sh" >&2
+    exit 1
+  fi
   ;;
 run)
-  ssh "$host" "cd $dir && PATH=\$HOME/.cargo/bin:\$PATH NGE=0 nohup scripts/weisser-fahrplan/run-full.sh > run-full.log 2>&1 < /dev/null & echo gestartet"
+  ssh "$host" "cd $dir && PATH=\$HOME/.cargo/bin:\$PATH W=target/release/weiss NGE=0 nohup scripts/weisser-fahrplan/run-full.sh > run-full.log 2>&1 < /dev/null & echo gestartet"
   ;;
 log)
   ssh "$host" "cd $dir && tail -3 run-full.log; ls -lt $out | head; pgrep -fl 'release/weiss' || echo 'weiss läuft nicht (fertig?)'"

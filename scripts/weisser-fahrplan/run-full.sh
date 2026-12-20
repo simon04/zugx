@@ -4,8 +4,11 @@
 # Zugnummern ergänzt).
 # Aufruf aus dem Repository: scripts/weisser-fahrplan/run-full.sh   (≈ 2–3 h auf 10 Kernen)
 set -euo pipefail
-cargo build --release -q -p zugx-weiss
-W=${W:-target/release/weiss}
+# W=… : fertiges Binary (remote.sh kopiert eins, wenn dort kein Rust ist)
+if [ -z "${W:-}" ]; then
+  cargo build --release -q -p zugx-weiss
+  W=target/release/weiss
+fi
 OUT=docs/weisser-fahrplan/voll
 mkdir -p "$OUT"
 
