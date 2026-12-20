@@ -12,7 +12,7 @@ D=${NETZ_DIR:-packages/netz/data}
 NETZ=$D/netz.toml
 mkdir -p "$OUT/at"
 
-$W taktmap --out "$OUT"
+$W taktmap --netz "$D" --out "$OUT"
 $W check "$NETZ" --out "$OUT/at" > /dev/null
 $W speed "$NETZ" --out "$OUT/at" > /dev/null
 $W pesp "$NETZ" --sym --iter 3000000 --restarts 16 --clocks 15 \

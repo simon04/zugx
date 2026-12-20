@@ -83,6 +83,34 @@ pub struct Basemap {
     pub rails: Vec<Vec<(f64, f64)>>,
 }
 
+/// foreign VzG directories with lines that carry domestic trains (the Korridor Salzburg –
+/// Rosenheim – Kufstein on DB lines 5703 and 5702), and those lines
+pub const CROSS_BORDER: &[&str] = &["de"];
+pub const CROSS_BORDER_LINES: &[&str] = &["de/5702", "de/5703"];
+
+/// a VzG line's track as (lat, lon), from the km posts of its first track
+fn line_posts(path: &str) -> Vec<(f64, f64)> {
+    let Ok(text) = std::fs::read_to_string(path) else {
+        return Vec::new();
+    };
+    let v: toml::Value = toml::from_str(&text).unwrap();
+    let posts = v
+        .get("tracks")
+        .and_then(|t| t.as_array())
+        .and_then(|t| t.first())
+        .and_then(|t| t.get("geo"))
+        .and_then(|g| g.get("posts"))
+        .and_then(|p| p.as_array());
+    posts
+        .into_iter()
+        .flatten()
+        .filter_map(|p| {
+            let p = p.as_array()?;
+            Some((p[1].as_float()?, p[2].as_float()?))
+        })
+        .collect()
+}
+
 pub fn load(root: &str) -> Basemap {
     let read = |f: &str| -> toml::Value {
         let t = std::fs::read_to_string(format!("{root}/packages/vzg/data/{f}")).unwrap();
@@ -103,7 +131,7 @@ pub fn load(root: &str) -> Basemap {
         }
     }
     let g = read("geometry.toml");
-    let rails = g["lines"]
+    let mut rails: Vec<Vec<(f64, f64)>> = g["lines"]
         .as_array()
         .unwrap()
         .iter()
@@ -113,6 +141,15 @@ pub fn load(root: &str) -> Basemap {
             simplify(&pts, 0.6)
         })
         .collect();
+    for id in CROSS_BORDER_LINES {
+        let pts: Vec<_> = line_posts(&format!("{root}/packages/vzg/data/{id}.toml"))
+            .into_iter()
+            .map(|(la, lo)| project(la, lo))
+            .collect();
+        if pts.len() > 1 {
+            rails.push(simplify(&pts, 0.6));
+        }
+    }
     Basemap { outline, rails }
 }
 
@@ -157,6 +194,26 @@ fn path(f: &Frame, pts: &[(f64, f64)]) -> String {
         s.push_str(&format!("{}{:.0} {:.0}", if i == 0 { "M" } else { "L" }, px, py));
     }
     s
+}
+
+/// the cross-border rails alone as SVG paths in the map frame, styled like draw(): for maps drawn
+/// before they were part of the base map (`weiss rails`)
+pub fn cross_border_paths(root: &str) -> String {
+    let f = Frame::austria(20.0, 90.0, 2.0);
+    let mut out = String::new();
+    for id in CROSS_BORDER_LINES {
+        let pts: Vec<_> = line_posts(&format!("{root}/packages/vzg/data/{id}.toml"))
+            .into_iter()
+            .map(|(la, lo)| project(la, lo))
+            .collect();
+        if pts.len() > 1 {
+            out.push_str(&format!(
+                r##"<path d="{}" fill="none" stroke="#cfcfcf" stroke-width="1"/>"##,
+                path(&f, &simplify(&pts, 0.6))
+            ));
+        }
+    }
+    out
 }
 
 pub fn draw(svg: &mut Svg, f: &Frame, m: &Basemap) {

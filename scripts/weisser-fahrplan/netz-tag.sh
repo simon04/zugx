@@ -19,6 +19,9 @@ dir=.cache/netz-$day
 rm -rf "$dir"
 mkdir -p "$dir"
 cp "$data/netz.toml" "$dir/"
+# Zugdichte je Streckenkilometer (Karte takt-km.svg), mit dem Korridor über Rosenheim
+./node_modules/.bin/vpx packages/netz/src/build.ts --day="$day" --density-only > /dev/null
+cp "$data/density.toml" "$dir/"
 for r in "$data"/regions/at-*/; do
   mkdir -p "$dir/regions/$(basename "$r")"
   cp "$r/netz.toml" "$dir/regions/$(basename "$r")/"

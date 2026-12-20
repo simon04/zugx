@@ -21,14 +21,17 @@ pub struct Segment {
     pub n: i64,
 }
 
-pub fn load(root: &str) -> Vec<Segment> {
-    let d: toml::Value =
-        toml::from_str(&std::fs::read_to_string(format!("{root}/packages/netz/data/density.toml")).unwrap())
-            .unwrap();
+/// density: a density.toml of the netz build (packages/netz/data or a day's .cache/netz-DAY)
+pub fn load(root: &str, density: &str) -> Vec<Segment> {
+    let d: toml::Value = toml::from_str(&std::fs::read_to_string(density).unwrap()).unwrap();
     let mut out = Vec::new();
     for l in d["lines"].as_array().unwrap() {
         let id = l["id"].as_str().unwrap();
-        let Ok(text) = std::fs::read_to_string(format!("{root}/packages/vzg/data/{id}.toml")) else {
+        // Austrian lines, or a foreign one carrying domestic trains (basemap::CROSS_BORDER)
+        let Some(text) = std::iter::once(format!("{root}/packages/vzg/data/{id}.toml"))
+            .chain(basemap::CROSS_BORDER.iter().map(|d| format!("{root}/packages/vzg/data/{d}/{id}.toml")))
+            .find_map(|p| std::fs::read_to_string(p).ok())
+        else {
             continue;
         };
         let line: toml::Value = toml::from_str(&text).unwrap();

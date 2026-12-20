@@ -119,19 +119,43 @@ fn main() {
                 }
             }
         }
+        Some("rails") => {
+            // add the cross-border rails to maps drawn without them: after the last base-map rail
+            let root = arg(&args, "--root").unwrap_or_else(|| ".".into());
+            let extra = basemap::cross_border_paths(&root);
+            let rail = r##"stroke="#cfcfcf" stroke-width="1"/>"##;
+            for f in args.iter().skip(2).filter(|a| a.ends_with(".svg")) {
+                let s = std::fs::read_to_string(f).unwrap();
+                if s.contains(&extra) {
+                    continue;
+                }
+                let Some(i) = s.rfind(rail) else { continue };
+                let i = i + rail.len();
+                std::fs::write(f, format!("{}{extra}{}", &s[..i], &s[i..])).unwrap();
+                eprintln!("{f}");
+            }
+        }
         Some("taktmap") => {
             let root = arg(&args, "--root").unwrap_or_else(|| ".".into());
             let out = PathBuf::from(arg(&args, "--out").unwrap_or_else(|| "/tmp/weiss".into()));
             std::fs::create_dir_all(&out).unwrap();
-            let segs = taktmap::load(&root);
+            // --netz DIR: the day's models (netz-tag.sh) with their density.toml
+            let dir = arg(&args, "--netz").unwrap_or_else(|| format!("{root}/packages/netz/data"));
+            let density = format!("{dir}/density.toml");
+            let day = std::fs::read_to_string(&density)
+                .ok()
+                .and_then(|t| t.parse::<toml::Table>().ok())
+                .and_then(|t| t.get("day").and_then(|d| d.as_str()).map(String::from))
+                .unwrap_or_default();
+            let segs = taktmap::load(&root, &density);
             let base = basemap::load(&root);
             std::fs::write(
                 out.join("takt-km.svg"),
                 taktmap::map(
                     &base,
                     &segs,
-                    "Grundtakt je Streckenkilometer heute (Dienstag 2027-03-09)",
-                    "Alle Personenzüge, Takt aus der Netzgrafik-Dichte (packages/netz/data/density.toml), gezeichnet an den km-Steinen der VzG-Strecken.",
+                    &format!("Grundtakt je Streckenkilometer heute ({day})"),
+                    "Alle Personenzüge der österreichischen Fahrplandaten (auch der Korridor über Rosenheim), Takt aus der Zugdichte, gezeichnet an den km-Steinen der VzG-Strecken.",
                 ),
             )
             .unwrap();
