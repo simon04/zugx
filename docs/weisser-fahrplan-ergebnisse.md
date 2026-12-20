@@ -530,10 +530,16 @@ Was die Zahlen **nicht** sind, und wo die Daten Löcher haben:
   - **Tauernachse – Baustelle, kein Datenfehler:** Zwischen Schwarzach-St. Veit und Spittal fährt
     am Referenztag kein Zug. Die Tauern-EC/IC/RJ stehen im GTFS, sind aber vom 8. Februar bis 9. Juli 2027 an allen Tagen gestrichen (Sperre). Darum ist Kärnten im Modell nach Westen viel
     zu langsam (Spittal – Schwarzach: 63 km Luftlinie, im Modell 394′).
-  - **Wiener S-Bahn-Stammstrecke:** Die S-Linien aus dem Norden enden im Modell in Praterstern; die
-    Stammstrecke Praterstern – Wien Mitte – Meidling fehlt als Verbindung (Wien Mitte ist kein
-    Knoten), die Linien aus dem Süden fahren nur über Wien Hbf. Darum Wiener
-    Neustadt – Praterstern 47 km in 142′ und Bruck/Leitha – Heiligenstadt 40 km in 144′.
+  - **Zweistündliche Fernzüge ohne strengen Takt** (Arlberg, Innsbruck–Graz, Wien–Spittal) waren
+    im Modell nicht drin; `weiss` nimmt sie jetzt als 120′-Takt (§ 2). Besser wäre, das im Build
+    zu lösen.
+  - **An Ländergrenzen geschnittene Linien:** Eine Handvoll Regionallinien sind in zwei Stücke
+    geteilt (Hochfilzen, Wien Praterstern, Kledering, Badner Bahn in Wien); im ganzen Netz sind sie
+    zwei Linien mit Umstieg statt einer.
+  - **Wiener S-Bahn-Stammstrecke – ebenfalls gesperrt:** Am Referenztag hält in Wien Mitte und
+    Rennweg kein Zug; laut GTFS-Kalender sind diese Fahrten 2027 fast das ganze Jahr gestrichen
+    und fahren erst ab November wieder. Die Nordäste enden darum in Praterstern; Wiener Neustadt –
+    Praterstern 47 km in 142′, Bruck/Leitha – Heiligenstadt 40 km in 144′.
   - **Linz Urfahr – Mühlkreisbahn** ist ein eigenes Netz ohne Schienenverbindung zum Hbf; im Modell
     gibt es keinen Fußweg/Straßenbahn-Übergang, daher die langsamsten Knoten Österreichs.
 
