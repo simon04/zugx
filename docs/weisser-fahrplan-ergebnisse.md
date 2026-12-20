@@ -9,8 +9,7 @@ Modellzahlen: gut für Vergleiche und Richtungen, nicht für Fahrplanentwürfe.
 
 **Stand:** Referenztag Dienstag 2027-11-16 (Netzgrafik-Modelle mit
 `scripts/weisser-fahrplan/netz-tag.sh`), nicht der Standardtag der Netzgrafik: Am 9. März 2027 sind
-Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). **§§ 1–8.1, 8.3–13 und 15 sind neu gerechnet; die
-Zahlen in § 8.2 stammen noch vom 9. März und werden gerade neu gerechnet.** Neu rechnen:
+Korridor, Tauernbahn und Wiener Stammstrecke gesperrt (§ 14). Alle Zahlen gelten für den 16. November. Neu rechnen:
 `NETZ_DIR=.cache/netz-2027-11-16 scripts/weisser-fahrplan/run.sh` (ebenso `run-more.sh`,
 `run-full.sh`).
 
@@ -421,10 +420,12 @@ symmetrisch, einmal ohne Symmetrie:
 
 ### 8.2 Was kosten die festen Grenzzeiten?
 
-Gibt man auch die Linien an der Grenze frei (`--free-border`), erreicht die Reisezeitsuche 246,1′
-mit 125 Fahrzeugen statt 246,8′ mit 130. Die festen Minuten an Brenner, Passau, Buchs, Břeclav &
-Co. kosten im Modell also nur ≈ 0,7′, aber 5 Fahrzeuge
-([at/grenze-frei/travel.md](weisser-fahrplan/at/grenze-frei/travel.md)).
+Gibt man auch die Linien an der Grenze frei (`--free-border`), erreicht die Reisezeitsuche ab
+heute 197,3′ mit 115 Fahrzeugen statt 198,3′ mit 117. Die festen Minuten an Brenner, Passau,
+Buchs, Břeclav & Co. kosten im Modell also ≈ 1′ und 2 Fahrzeuge
+([at/grenze-frei/travel.md](weisser-fahrplan/at/grenze-frei/travel.md)). Das Umsteigemodell nutzt
+die Freiheit dagegen schlecht: Seine Kosten sinken auf 140 665, die Reisezeit steigt aber auf
+209,6′ (+7,8′ gegen heute), mit 5 Konfliktminuten.
 
 ### 8.3 Systemzeiten: lohnt es, Züge langsamer zu machen?
 
