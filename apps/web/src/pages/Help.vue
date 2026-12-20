@@ -12,9 +12,8 @@ const { locale } = useI18n();
       <p>
         zugx zeigt Fahrplan- und Echtzeitdaten der Züge in Österreich, Deutschland, der Schweiz,
         Italien, Kroatien, Finnland, Norwegen, Schweden, Dänemark, Estland, Lettland, Litauen,
-        Rumänien, Slowenien und Spanien (für Ungarn nur die Strecken aus OpenStreetMap) – schnell,
-        kompakt und am Handy wie am Desktop. Diese Seite erklärt alle Ansichten, die Bedienung und
-        woher die Daten stammen.
+        Rumänien, Slowenien, Spanien und Ungarn – schnell, kompakt und am Handy wie am Desktop.
+        Diese Seite erklärt alle Ansichten, die Bedienung und woher die Daten stammen.
       </p>
       <nav aria-label="Inhalt" class="toc">
         <a href="#suche">Suche &amp; Verbindungen</a> · <a href="#abfahrten">Abfahrtstafel</a> ·
@@ -39,9 +38,9 @@ const { locale } = useI18n();
         Verbindungen umfassen alle Länder. Für Deutschland gibt es Echtzeit nur teilweise (vor allem
         Fernverkehr und Bayern), ebenso für die Schweiz (aus der ÖBB-Auskunft, nicht für alle
         Schweizer Züge); für Italien, Kroatien, Finnland, Norwegen, Schweden, Dänemark, Estland,
-        Lettland, Litauen, Rumänien, Slowenien und Spanien gibt es keine Echtzeit, dort ist der
-        Live-Schalter aus. Schnellzugriff (<kbd>⌘K</kbd>) und Roh-JSON (<kbd>d</kbd>) stehen in der
-        Fußzeile.
+        Lettland, Litauen, Rumänien, Slowenien, Spanien und Ungarn gibt es keine Echtzeit, dort ist
+        der Live-Schalter aus. Schnellzugriff (<kbd>⌘K</kbd>) und Roh-JSON (<kbd>d</kbd>) stehen in
+        der Fußzeile.
       </p>
 
       <h2 id="suche">Suche &amp; Verbindungen</h2>
@@ -446,7 +445,10 @@ const { locale } = useI18n();
           >), Vivi, CC0 1.0. Litauen – Lietuvos transporto saugos administracija (<a
             href="https://data.gov.lt/datasets/1929/"
             >data.gov.lt</a
-          >), LTG Link, CC BY 4.0. In den baltischen Ländern Bildfahrpläne nur für einige
+          >), LTG Link, CC BY 4.0. Ungarn – MÁV (<a href="https://nap.mavcsoport.hu"
+            >nap.mavcsoport.hu</a
+          >), MÁV, GYSEV, HÉV, nach den Nutzungsbedingungen von MÁV; Bildfahrpläne nach den
+          Fahrplantabellen von MÁV. In den baltischen Ländern Bildfahrpläne nur für einige
           Hauptstrecken, von zugx festgelegt. Slowenien – nationaler Fahrplan IJPP (<a
             href="https://www.nap.si/"
             >NAP Slovenija</a
@@ -489,8 +491,8 @@ const { locale } = useI18n();
       <p>
         zugx prikazuje vozni red in podatke v realnem času za vlake v Avstriji, Nemčiji, Švici,
         Italiji, Hrvaški, Finski, Norveški, Švedski, Danski, Estoniji, Latviji, Litvi, Romuniji,
-        Sloveniji in Španiji – hitro, pregledno, na telefonu in računalniku. Ta stran pojasnjuje vse
-        poglede, kako jih uporabljati in od kod so podatki.
+        Sloveniji, Španiji in na Madžarskem – hitro, pregledno, na telefonu in računalniku. Ta stran
+        pojasnjuje vse poglede, kako jih uporabljati in od kod so podatki.
       </p>
       <nav aria-label="Vsebina" class="toc">
         <a href="#suche">Iskanje in povezave</a> · <a href="#abfahrten">Tabla odhodov</a> ·
@@ -515,8 +517,8 @@ const { locale } = useI18n();
         povezave zajemajo vse države. Za Nemčijo so podatki v realnem času le delni (predvsem
         daljinski vlaki in Bavarska), prav tako za Švico (iz načrtovalnika ÖBB, ne za vse švicarske
         vlake); za Italijo, Hrvaško, Finsko, Norveško, Švedsko, Dansko, Estonijo, Latvijo, Litvo,
-        Romunijo, Slovenijo in Španijo ni podatkov v realnem času, zato je stikalo V živo tam
-        izklopljeno. Hitri skok (<kbd>⌘K</kbd>) in surovi JSON (<kbd>d</kbd>) sta v nogi strani.
+        Romunijo, Slovenijo, Španijo in Madžarsko ni podatkov v realnem času, zato je stikalo V živo
+        tam izklopljeno. Hitri skok (<kbd>⌘K</kbd>) in surovi JSON (<kbd>d</kbd>) sta v nogi strani.
       </p>
 
       <h2 id="suche">Iskanje in povezave</h2>
@@ -899,12 +901,13 @@ const { locale } = useI18n();
           >), Vivi, CC0 1.0. Litva – Lietuvos transporto saugos administracija (<a
             href="https://data.gov.lt/datasets/1929/"
             >data.gov.lt</a
-          >), LTG Link, CC BY 4.0. V baltskih državah grafikoni le za nekaj glavnih prog, ki jih je
-          določil zugx. Slovenija – nacionalni vozni red IJPP (<a href="https://www.nap.si/"
-            >NAP Slovenija</a
-          >), CC BY-SA 4.0. Španija – Renfe Operadora (<a href="https://data.renfe.com/"
-            >data.renfe.com</a
-          >), CC BY 4.0.
+          >), LTG Link, CC BY 4.0. Madžarska – MÁV (<a href="https://nap.mavcsoport.hu"
+            >nap.mavcsoport.hu</a
+          >), MÁV, GYSEV, HÉV, po pogojih uporabe MÁV; grafikoni po voznorednih tabelah MÁV. V
+          baltskih državah grafikoni le za nekaj glavnih prog, ki jih je določil zugx. Slovenija –
+          nacionalni vozni red IJPP (<a href="https://www.nap.si/">NAP Slovenija</a>), CC BY-SA 4.0.
+          Španija – Renfe Operadora (<a href="https://data.renfe.com/">data.renfe.com</a>), CC BY
+          4.0.
         </li>
         <li>
           <strong>Proge, omejitve hitrosti, signali, kilometri, enotirnost/dvotirnost, meje</strong>
@@ -937,8 +940,8 @@ const { locale } = useI18n();
       <p>
         zugx muestra horarios y datos en tiempo real de los trenes en Austria, Alemania, Suiza,
         Italia, Croacia, Finlandia, Noruega, Suecia, Dinamarca, Estonia, Letonia, Lituania, Rumanía,
-        Eslovenia y España – rápido, compacto, en el móvil y en el ordenador. Esta página explica
-        todas las vistas, cómo usarlas y de dónde proceden los datos.
+        Eslovenia, España y Hungría – rápido, compacto, en el móvil y en el ordenador. Esta página
+        explica todas las vistas, cómo usarlas y de dónde proceden los datos.
       </p>
       <nav aria-label="Índice" class="toc">
         <a href="#suche">Búsqueda y conexiones</a> · <a href="#abfahrten">Panel de salidas</a> ·
@@ -964,9 +967,9 @@ const { locale } = useI18n();
         búsqueda y las conexiones abarcan todos los países. Para Alemania, el tiempo real es solo
         parcial (sobre todo larga distancia y Baviera), igual que para Suiza (del planificador de
         ÖBB, no para todos los trenes suizos); para Italia, Croacia, Finlandia, Noruega, Suecia,
-        Dinamarca, Estonia, Letonia, Lituania, Rumanía, Eslovenia y España no hay datos en tiempo
-        real, por lo que allí En directo está desactivado. El salto rápido (<kbd>⌘K</kbd>) y el JSON
-        en bruto (<kbd>d</kbd>) están en el pie de página.
+        Dinamarca, Estonia, Letonia, Lituania, Rumanía, Eslovenia, España y Hungría no hay datos en
+        tiempo real, por lo que allí En directo está desactivado. El salto rápido (<kbd>⌘K</kbd>) y
+        el JSON en bruto (<kbd>d</kbd>) están en el pie de página.
       </p>
 
       <h2 id="suche">Búsqueda y conexiones</h2>
@@ -1375,11 +1378,12 @@ const { locale } = useI18n();
           >), Vivi, CC0 1.0. Lituania – Lietuvos transporto saugos administracija (<a
             href="https://data.gov.lt/datasets/1929/"
             >data.gov.lt</a
-          >), LTG Link, CC BY 4.0. En los países bálticos, mallas solo para algunas líneas
-          principales, definidas por zugx. Eslovenia – horario nacional IJPP (<a
-            href="https://www.nap.si/"
-            >NAP Slovenija</a
-          >), CC BY-SA 4.0. España – Renfe Operadora (<a href="https://data.renfe.com/"
+          >), LTG Link, CC BY 4.0. Hungría – MÁV (<a href="https://nap.mavcsoport.hu"
+            >nap.mavcsoport.hu</a
+          >), MÁV, GYSEV, HÉV, según las condiciones de uso de MÁV; mallas según las tablas horarias
+          de MÁV. En los países bálticos, mallas solo para algunas líneas principales, definidas por
+          zugx. Eslovenia – horario nacional IJPP (<a href="https://www.nap.si/">NAP Slovenija</a>),
+          CC BY-SA 4.0. España – Renfe Operadora (<a href="https://data.renfe.com/"
             >data.renfe.com</a
           >), CC BY 4.0.
         </li>
@@ -1416,8 +1420,8 @@ const { locale } = useI18n();
       <p>
         zugx shows timetable and realtime data of trains in Austria, Germany, Switzerland, Italy,
         Croatia, Finland, Norway, Sweden, Denmark, Estonia, Latvia, Lithuania, Romania, Slovenia and
-        Spain (for Hungary only the lines from OpenStreetMap) – fast, compact, on phone and desktop.
-        This page explains all views, how to use them, and where the data comes from.
+        Spain and Hungary – fast, compact, on phone and desktop. This page explains all views, how
+        to use them, and where the data comes from.
       </p>
       <nav aria-label="Contents" class="toc">
         <a href="#suche">Search &amp; journeys</a> · <a href="#abfahrten">Station board</a> ·
@@ -1442,8 +1446,8 @@ const { locale } = useI18n();
         cover all countries. Germany has realtime only in part (mainly long-distance trains and
         Bavaria), and so has Switzerland (from the ÖBB journey planner, not for all Swiss trains);
         Italy, Croatia, Finland, Norway, Sweden, Denmark, Estonia, Latvia, Lithuania, Romania,
-        Slovenia and Spain have no realtime data, so Live is off there. Quick jump (<kbd>⌘K</kbd>)
-        and raw JSON (<kbd>d</kbd>) are in the footer.
+        Slovenia, Spain and Hungary have no realtime data, so Live is off there. Quick jump
+        (<kbd>⌘K</kbd>) and raw JSON (<kbd>d</kbd>) are in the footer.
       </p>
 
       <h2 id="suche">Search &amp; journeys</h2>
@@ -1823,12 +1827,13 @@ const { locale } = useI18n();
           >), Vivi, CC0 1.0. Lithuania – Lietuvos transporto saugos administracija (<a
             href="https://data.gov.lt/datasets/1929/"
             >data.gov.lt</a
-          >), LTG Link, CC BY 4.0. In the Baltic states graphic timetables only for some main lines,
-          defined by zugx. Slovenia – national timetable IJPP (<a href="https://www.nap.si/"
-            >NAP Slovenija</a
-          >), CC BY-SA 4.0. Spain – Renfe Operadora (<a href="https://data.renfe.com/"
-            >data.renfe.com</a
-          >), CC BY 4.0.
+          >), LTG Link, CC BY 4.0. Hungary – MÁV (<a href="https://nap.mavcsoport.hu"
+            >nap.mavcsoport.hu</a
+          >), MÁV, GYSEV, HÉV, under MÁV's terms of use; graphic timetables by MÁV's timetable
+          tables. In the Baltic states graphic timetables only for some main lines, defined by zugx.
+          Slovenia – national timetable IJPP (<a href="https://www.nap.si/">NAP Slovenija</a>), CC
+          BY-SA 4.0. Spain – Renfe Operadora (<a href="https://data.renfe.com/">data.renfe.com</a>),
+          CC BY 4.0.
         </li>
         <li>
           <strong>Lines, speed limits, signals, km, single/double track, borders</strong> (VzG
