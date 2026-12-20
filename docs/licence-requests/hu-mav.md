@@ -30,7 +30,7 @@ The mail says nothing about the terms of use or about publishing derived data.
 
 ## In zugx
 
-- The key is kept outside the repository (`.cache/mav-api-key`, ignored by git).
+- The key is kept outside the repository, in `.env.local` as `MAV_API_KEY` (ignored by git, like `TRAFIKLAB_GTFS_KEY`).
 - First download 2026-12-20: `gtfsMavMenetrend.zip`, 17 MB, `.last-modified` "Sun, 20 Dec 2026
   13:23:53 GMT", feed_info valid 2026-12-12 – 2027-06-19 (version 20261219_1952). Agencies: MÁV
   Személyszállítási, MÁV-HÉV, GYSEV, MÁV Pályaműködtetési, Gyermekvasút.
