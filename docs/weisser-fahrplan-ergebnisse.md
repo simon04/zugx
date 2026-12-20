@@ -424,6 +424,9 @@ Tabellen: [at/umsteigen-10/](weisser-fahrplan/at/umsteigen-10/travel.md).
 
 ## 11. Das ganze Netz
 
+> **Stand:** Die Zahlen hier sind noch mit dem alten Zusammenführen gerechnet, dem 37 Knoten und
+> viele regionale REX fehlten (§ 14). Neu rechnen mit `run-full.sh` bzw. `remote.sh`.
+
 Das nationale Modell kennt keine S-Bahnen und Regionalzüge – genau die Linien, für die
 Knoten im Fernverkehr da sind. Im ganzen Netz (279 Knoten, 383 Linienrichtungen) dieselben
 Rechnungen; die Reisezeitsuche ist hier ≈ 100-mal teurer und lief nur ab heute, mit grober
@@ -556,15 +559,22 @@ Was die Zahlen **nicht** sind, und wo die Daten Löcher haben:
   - **WestBahn fehlt im nationalen Modell ganz** (keine einzige WB-Linie in `netz.toml`), obwohl sie
     auf der Westbahn im 30′-Takt fährt. Die Ergebnisse für die Westbahn sind darum ohne den zweiten
     Anbieter gerechnet.
-  - **Ganzes Netz: 58 regionale Fern- und REX-Linien fehlen.** `weiss … full` übernimmt aus den
-    Länder-Modellen nur S/R/Privatbahn und verlässt sich für Fernverkehr und REX auf das nationale
-    Modell. Dort fehlen aber u. a. REX Wien – Bratislava, Wien – Krems, Wien – Laa, Wien – Retz –
-    Znojmo, die Eisenstädter REX, die Badner Bahn und die WestBahn-Teilstücke. 37 Knoten sind
-    dadurch im ganzen Netz gar nicht erreichbar (`weiss bench full --unreached`), u. a. Eisenstadt,
-    Retz, Ötztal, St. Anton, Friesach, Bratislava. Sie fallen aus dem Mittelwert, weil nur
-    verbundene Paare zählen. Abhilfe: regionale FV/REX-Linien übernehmen, deren Zugnummern nicht im
-    nationalen Modell stehen, und an Ländergrenzen geschnittene Stücke über die Zugnummern
-    zusammennähen.
+  - **Ganzes Netz: regionale Fern- und REX-Linien fehlten – behoben, Läufe noch alt.** `weiss … full`
+    übernahm aus den Länder-Modellen nur S/R/Privatbahn und verließ sich für Fernverkehr und REX auf
+    das nationale Modell. Das hält aber nur an seinen eigenen Knoten und kennt viele REX nicht
+    (Wien – Bratislava, Wien – Krems, Wien – Laa, Wien – Retz, Eisenstadt, Badner Bahn, WestBahn).
+    37 Knoten waren gar nicht erreichbar (`weiss bench full --unreached`), u. a. Eisenstadt, Retz,
+    Ötztal, St. Anton, Friesach, Bratislava; sie fielen aus dem Mittelwert, weil nur verbundene
+    Paare zählen. Jetzt über die Zugnummern: nationale Linien bekommen die Zwischenhalte derselben
+    Züge aus den Ländern (an Landesgrenzen geschnittene Stücke vorher zusammengefügt) und werden an
+    den Enden in Knoten verlängert, die sonst keine Linie bedient; regionale Stücke kommen dazu,
+    wenn die meisten ihrer Züge noch fehlen oder sie als einzige irgendwo halten. Verbunden sind
+    damit 77 002 von 77 562 Ortspaaren (vorher 59 050); nur Schrambach (5 Fahrten, kein Takt) bleibt
+    abgeschnitten. Heute 251,7′ statt 264,5′ – nicht vergleichbar, weil viele Paare neu zählen.
+    Unschärfen: Stücke mit teils gleichen Zügen (RJX Flughafen Wien – Linz, CJX Payerbach) können
+    einzelne Fahrten doppelt zählen; die WestBahn Linz – Salzburg fehlt weiter. **Die Zahlen für
+    das ganze Netz in §§ 11–12 sind noch mit dem alten Netz gerechnet** und werden mit
+    `run-full.sh` (auch auf einem anderen Rechner: `remote.sh`) neu erzeugt.
   - **Dünne Linien durch Zerlegung:** Auch Regionallinien zerfallen nach Endbahnhof in Stücke mit 2–3
     Fahrten (Salzkammergutbahn Attnang – Bad Aussee: 3 Fahrten, Hartberg – Fehring: 2) und fallen
     dann als Einzelzüge heraus.

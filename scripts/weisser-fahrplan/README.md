@@ -47,7 +47,10 @@ mit Takt in den Daten; sonst zählen zweistündliche Linien mit Lücken als 120�
 
 `run.sh` (national und Länder, ≈ 30 min), `run-more.sh` (Zusatzexperimente, ≈ 40 min) und
 `run-full.sh` (ganzes Netz, 2–3 h) rechnen alles neu und schreiben nach `docs/weisser-fahrplan/`;
-`nge.ts` macht aus den Modell-JSON-Dateien Links in den Netzgrafik-Editor.
+`nge.ts` macht aus den Modell-JSON-Dateien Links in den Netzgrafik-Editor. `remote.sh` lässt
+`run-full.sh` auf einem anderen Rechner laufen (nur ssh, rsync und Rust nötig, ≈ 7 MB werden
+kopiert): `push HOST` kopiert und baut, `run HOST` startet im Hintergrund, `log HOST` zeigt den
+Stand, `fetch HOST` holt die Ergebnisse und baut die NGE-Links lokal.
 
 ```sh
 cargo build --release -p zugx-weiss
