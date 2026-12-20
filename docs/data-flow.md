@@ -178,7 +178,7 @@ curl -L -o .cache/hungary-YYMMDD.osm.pbf https://download.geofabrik.de/europe/hu
 COUNTRY=hu vp run vzg:extract && COUNTRY=hu vp run vzg:build && COUNTRY=hu vp run vzg:boundaries && COUNTRY=hu vp run vzg:platforms
 ```
 
-Known OSM gaps (2026-12-19) that split lines: a few metres at Balassagyarmat (78), Villány (65), Tapolca (26), Öregcsertő (153), 338 m at Szeghalom (127); line 64 Pécs–Bátaszék misses 9 km. Fix them in OSM, then rebuild.
+Known OSM gaps (2026-12-19) are listed in the hand-made `packages/vzg/data/hu/problems.toml`: the VzG page shows its note above the chart, the line index marks the line with ⚠. Any country can have one; `vzg:build` keeps it. Fix the gaps in OSM, rebuild, then remove the entries.
 
 Austria 2027: MVO's rail GTFS (dataset 66, unzipped by hand into `.cache/at-mvo-2027`) plus the rail part of its Verbund feeds for the private railways (Stubaitalbahn, Zillertalbahn, GKB, StH, SLB, NÖVOG, WLB, Steiermarkbahn). `gtfs:rail --lines=…` also keeps the named tram-type lines (STB, BB), `--prefix=…:` keeps the feeds' ids (shared service ids like "TA+hC") apart; the commands are in `countries.toml`. A fix-up gives the Verbund platforms without a parent their station (`Pat:<state>:<nr>`) and numbers the unnumbered STB/WLB trips by their first departure.
 
