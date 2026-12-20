@@ -107,7 +107,7 @@ pub fn routing_data(lines: &[Line], national: impl Fn(&Line) -> bool) -> Vec<Val
         let mut stations: Vec<Value> = Vec::new();
         for p in l.tracks.first().map_or(&[][..], |t| t.points.as_slice()) {
             let Some(pos) = p.pos else { continue };
-            if p.kind != "station" && p.kind != "halt" {
+            if !matches!(p.kind.as_str(), "station" | "halt" | "stop") {
                 continue;
             }
             let key = p.uic.clone().or_else(|| p.label.clone()).unwrap_or_else(|| {
@@ -148,6 +148,17 @@ pub fn routing_data(lines: &[Line], national: impl Fn(&Line) -> bool) -> Vec<Val
                 junctions.push(j.clone());
             }
         }
+        // permitted speeds of the first track, the higher direction: [km from, km to, km/h]
+        let mut speeds: Vec<(f64, f64, f64)> = Vec::new();
+        for &(a, b, up, down) in l.tracks.first().map_or(&[][..], |t| t.speeds.as_slice()) {
+            let Some(v) = up.into_iter().chain(down).reduce(f64::max) else {
+                continue;
+            };
+            match speeds.last_mut() {
+                Some(last) if last.2 == v && (a - last.1).abs() < 0.05 => last.1 = b,
+                _ => speeds.push((a, b, v)),
+            }
+        }
         let mut o = Obj::default();
         o.put("id", l.id.as_str())
             .opt("ref", l.ref_.as_deref())
@@ -163,6 +174,23 @@ pub fn routing_data(lines: &[Line], national: impl Fn(&Line) -> bool) -> Vec<Val
                         .map(|(a, id, b)| Value::Arr(vec![Value::Num(a), Value::Str(id), Value::Num(b)]))
                         .collect(),
                 ),
+            )
+            .opt(
+                "speeds",
+                (!speeds.is_empty()).then(|| {
+                    Value::Arr(
+                        speeds
+                            .into_iter()
+                            .map(|(a, b, v)| {
+                                Value::Arr(vec![
+                                    Value::Num(round_to(a, 3)),
+                                    Value::Num(round_to(b, 3)),
+                                    Value::Num(v),
+                                ])
+                            })
+                            .collect(),
+                    )
+                }),
             );
         out.push(o.done());
     }

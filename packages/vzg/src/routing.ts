@@ -14,10 +14,12 @@ export interface RoutingLine {
   gauge?: string;
   /** not of the national numbering (private railways, trams, U-Bahn): only if no other way */
   minor?: boolean;
-  /** stations and halts of the first track: [km, lat, lon, UIC (if known)] */
+  /** stations, halts and stops of the first track: [km, lat, lon, UIC (if known)] */
   stations: [number, number, number, string?][];
   /** other lines meeting this one: [km here, other line, km there] */
   junctions: [number, string, number][];
+  /** permitted speeds of the first track (the higher direction): [km from, km to, km/h] */
+  speeds?: [number, number, number][];
 }
 
 export interface Routing {
@@ -89,7 +91,7 @@ export function routingData(lines: VzgLine[], national: (l: VzgLine) => boolean)
     const seen = new Set<string>();
     const stations: RoutingLine["stations"] = [];
     for (const p of l.tracks[0]?.points ?? []) {
-      if ((p.kind !== "station" && p.kind !== "halt") || !p.pos) continue;
+      if (!["station", "halt", "stop"].includes(p.kind) || !p.pos) continue;
       const key = p.uic ?? p.label ?? `${p.km}`;
       if (seen.has(key)) continue;
       seen.add(key);
@@ -117,6 +119,16 @@ export function routingData(lines: VzgLine[], national: (l: VzgLine) => boolean)
     // line ends next to another line: unless the lines already meet there
     for (const j of extra.get(l.id) ?? [])
       if (!junctions.some((x) => x[1] === j[1] && Math.abs(x[0] - j[0]) < 2)) junctions.push(j);
+    // permitted speeds of the first track, the higher direction
+    const speeds: [number, number, number][] = [];
+    for (const [a, b, up, down] of l.tracks[0]?.speeds ?? []) {
+      const vs = [up, down].filter((v): v is number => typeof v === "number");
+      if (!vs.length) continue;
+      const v = Math.max(...vs);
+      const last = speeds.at(-1);
+      if (last && last[2] === v && Math.abs(a - last[1]) < 0.05) last[1] = b;
+      else speeds.push([a, b, v]);
+    }
     return [
       {
         id: l.id,
@@ -126,6 +138,13 @@ export function routingData(lines: VzgLine[], national: (l: VzgLine) => boolean)
         ...(national(l) ? {} : { minor: true }),
         stations,
         junctions,
+        ...(speeds.length
+          ? {
+              speeds: speeds.map(
+                ([a, b, v]) => [round(a, 3), round(b, 3), v] as [number, number, number],
+              ),
+            }
+          : {}),
       },
     ];
   });
