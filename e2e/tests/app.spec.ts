@@ -982,13 +982,16 @@ test("VzG line map: drawn from the line's geometry, exportable as SVG", async ({
     });
   });
   expect(file).not.toContain("href=");
-  // colour by permitted speed (ColorBrewer RdYlBu scale + legend)
+  // colour by permitted speed (OpenRailwayMap's Turbo scale + legend, 300 km/h = #e6500e)
   await page.getByRole("button", { name: /By speed|Nach Geschwindigkeit|Per velocità/ }).click();
   await expect(page).toHaveURL(/farbe=v/);
-  await expect(svg.locator("text", { hasText: "> 200" })).toBeVisible();
-  await expect(
-    svg.locator("path[stroke='#d73027'], path[stroke='#4575b4']").first(),
-  ).toBeAttached();
+  await expect(svg.locator("text", { hasText: /^300$/ })).toBeVisible();
+  await expect(svg.locator("rect[fill='#e6500e']")).toBeAttached();
+  // the line itself in several speed colours
+  const strokes = await svg
+    .locator("path[stroke]")
+    .evaluateAll((ps) => new Set(ps.map((p) => p.getAttribute("stroke"))).size);
+  expect(strokes).toBeGreaterThan(3);
   // links: connecting line → its map, station → departure board
   await svg.locator("a", { hasText: "222 01" }).first().click();
   await expect(page).toHaveURL(/\/vzg\/222-01\/map$/);
