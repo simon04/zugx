@@ -591,6 +591,9 @@ export const OEBB_CORRIDORS: CorridorDef[] = [
       "Pat:42:2128", // Spittal-Millstätter See
       "Pat:42:3654", // Villach
       "Pat:42:3642", // Klagenfurt
+      // the Koralmbahn's local stops before it (Grafenstein): else the REX Klagenfurt – Wolfsberg
+      // runs leave the sheet there and lose their start at Klagenfurt
+      "Pat:42:3831", // Kühnsdorf-Klopeiner See
       "Pat:46:3040", // Graz
     ],
   },
