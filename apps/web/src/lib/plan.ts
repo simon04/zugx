@@ -35,6 +35,8 @@ export interface PlanTrain {
 }
 
 export interface PlanProject {
+  /** the user's name for the plan ("": unnamed) */
+  name: string;
   /** one VzG line and track, or a route over several lines (start, via points, end) */
   mode: "line" | "route";
   line: string;
@@ -74,6 +76,7 @@ export const COLORS = ["#c8102e", "#2563eb", "#059669", "#d97706", "#7c3aed", "#
 
 export function newProject(line = "", track = "1"): PlanProject {
   return {
+    name: "",
     mode: "line",
     line,
     track,
@@ -89,6 +92,38 @@ export function newProject(line = "", track = "1"): PlanProject {
     blockSpacing: 1500,
     singleTrack: null,
   };
+}
+
+/** a downloaded plan (JSON) read back, missing fields from the defaults; undefined: not a plan */
+export function parseProject(json: string): PlanProject | undefined {
+  let data: Partial<PlanProject> | null;
+  try {
+    data = JSON.parse(json);
+  } catch {
+    return undefined;
+  }
+  if (!data || typeof data.line !== "string" || !Array.isArray(data.trains)) return undefined;
+  const base = newProject();
+  const lists = ["route", "overrides", "caps"] as const;
+  if (lists.some((k) => data[k] !== undefined && !Array.isArray(data[k]))) return undefined;
+  return {
+    ...base,
+    ...data,
+    name: typeof data.name === "string" ? data.name : "",
+    curve: { ...base.curve, ...data.curve },
+  };
+}
+
+/** file name of the download: the plan's name, else its line or route */
+export function projectFilename(p: Pick<PlanProject, "name" | "mode" | "line" | "route">) {
+  const what =
+    p.name.trim() ||
+    (p.mode === "route" ? p.route.flatMap((s) => (s ? [s.name] : [])).join("-") : p.line);
+  const slug = what
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+  return `${["zugx-planung", slug].filter(Boolean).join("-")}.json`;
 }
 
 /** the highest permitted speed on the track (OSM) */

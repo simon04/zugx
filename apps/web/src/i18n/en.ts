@@ -282,8 +282,10 @@ export default {
     subtitle: "a first try: route or line, speed profile, test trains",
     link: "Plan",
     linkTip: "Try out test trains on this line with your own speed profile",
-    export: "Export",
-    import: "Import",
+    planName: "Name of this plan",
+    export: "Download JSON",
+    import: "Upload JSON",
+    importError: "This file is not a zugx plan (JSON).",
     reset: "Start over",
     resetConfirm:
       "Delete the stored planning (route, line, trains, stops, overrides and settings) from this browser and start over?",

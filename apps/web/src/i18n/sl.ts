@@ -283,8 +283,10 @@ export default {
     subtitle: "prvi poskus: pot ali proga, profil hitrosti, testni vlaki",
     link: "Načrtuj",
     linkTip: "Preizkusi testne vlake na tej progi z lastnim profilom hitrosti",
-    export: "Izvozi",
-    import: "Uvozi",
+    planName: "Ime načrta",
+    export: "Prenesi JSON",
+    import: "Naloži JSON",
+    importError: "Ta datoteka ni načrt zugx (JSON).",
     reset: "Začni znova",
     resetConfirm:
       "Izbrišem shranjeno načrtovanje (pot, proga, vlaki, postanki, spremembe in nastavitve) iz tega brskalnika in začnem znova?",

@@ -1074,3 +1074,48 @@ test("station index: A–Z with abbreviations, filter by abbreviation, opens the
   await page.locator(".row a.name").first().click();
   await expect(page).toHaveURL(/\/station\/\d+\/plan/);
 });
+
+test("a plan is named, downloaded and uploaded again", async ({ page }) => {
+  await page.goto("/planung");
+  const header = page.locator("section > div").first();
+  const name = header.locator("input[type=text]");
+  const stored = () =>
+    page.evaluate(() => JSON.parse(localStorage.getItem("zugx:planung") ?? "{}"));
+  await name.fill("Takt 2030");
+  await expect(page).toHaveTitle(/Takt 2030/);
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    header.locator("button").first().click(),
+  ]);
+  expect(file.suggestedFilename()).toBe("zugx-planung-Takt-2030.json");
+  const plan = JSON.parse(readFileSync(await file.path(), "utf8"));
+  expect(plan.name).toBe("Takt 2030");
+
+  // a route plan keeps its own speed sections
+  const route = {
+    ...plan,
+    name: "Westbahn",
+    mode: "route",
+    route: [
+      { id: "8100173", name: "Innsbruck Hbf" },
+      { id: "8103000", name: "Wien Hbf" },
+    ],
+    overrides: [[1, 2, 60]],
+  };
+  const upload = (content: string) =>
+    header.locator("input[type=file]").setInputFiles({
+      name: "plan.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(content),
+    });
+  await upload(JSON.stringify(route));
+  await expect(name).toHaveValue("Westbahn");
+  await expect(page.locator("strong", { hasText: /^\d+\.\d km$/ })).toBeVisible();
+  expect((await stored()).overrides).toEqual([[1, 2, 60]]);
+
+  // another file: a message, the plan stays
+  const dialog = page.waitForEvent("dialog").then((d) => d.accept());
+  await upload("{}");
+  await dialog;
+  await expect(name).toHaveValue("Westbahn");
+});

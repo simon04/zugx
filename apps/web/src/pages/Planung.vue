@@ -36,10 +36,12 @@ import {
   markPlanConflicts,
   massOf,
   newProject,
+  parseProject,
   planBounds,
   planBoxes,
   planSpeeds,
   presetVehicle,
+  projectFilename,
   runTrain,
   scenarios,
   stationsOf,
@@ -53,12 +55,12 @@ import {
 } from "../lib/plan.ts";
 
 const { t } = useI18n();
-usePageTitle(() => [t("plan.title")]);
 
 const project = useLocalStorage<PlanProject>("zugx:planung", newProject(), {
   mergeDefaults: true,
 });
 const p = computed(() => project.value);
+usePageTitle(() => [t("plan.title"), p.value.name.trim()]);
 function update(patch: Partial<PlanProject>) {
   project.value = { ...project.value, ...patch };
 }
@@ -112,9 +114,13 @@ let routing: Promise<Routing | undefined> | undefined;
 const routeKey = computed(() =>
   p.value.mode === "route" ? p.value.route.map((s) => s?.id ?? "").join() : "",
 );
+/** the route of a plan just uploaded: it comes with its own overrides and train ends */
+let uploadedRoute: string | undefined;
 watch(
   routeKey,
   async (key, old) => {
+    const uploaded = key === uploadedRoute;
+    uploadedRoute = undefined;
     if (!key) return;
     const stops = p.value.route.filter((s): s is SavedStation => !!s);
     if (stops.length < 2) {
@@ -154,8 +160,8 @@ watch(
       stops.map((s) => s.name),
       elevations,
     );
-    // a new route (not the page load): the trains run between its ends, old overrides go
-    if (old !== undefined) {
+    // a new route (not the page load or an uploaded plan): the trains run between its ends, old overrides go
+    if (old !== undefined && !uploaded) {
       pendingEnds.value = true;
       update({ overrides: [] });
     }
@@ -536,22 +542,26 @@ const stationLabels = computed(() => {
 function exportJson() {
   download(
     `${JSON.stringify(project.value, null, 2)}\n`,
-    `zugx-planung-${p.value.line}.json`,
+    projectFilename(p.value),
     "application/json",
   );
 }
 const fileInput = ref<HTMLInputElement>();
 async function importJson(ev: Event) {
-  const f = (ev.target as HTMLInputElement).files?.[0];
+  const input = ev.target as HTMLInputElement;
+  const f = input.files?.[0];
   if (!f) return;
-  try {
-    const data = JSON.parse(await f.text()) as PlanProject;
-    if (typeof data.line === "string" && Array.isArray(data.trains))
-      project.value = { ...newProject(), ...data };
-  } catch {
-    /* not a project file */
+  const data = parseProject(await f.text());
+  input.value = ""; // the same file can be picked again
+  if (!data) {
+    alert(t("plan.importError"));
+    return;
   }
-  (ev.target as HTMLInputElement).value = "";
+  const before = routeKey.value;
+  project.value = data;
+  pendingEnds.value = false;
+  if (routeKey.value !== before) uploadedRoute = routeKey.value;
+  defaultLine();
 }
 /** start from scratch: the stored project is removed, everything back to the defaults */
 function reset() {
@@ -568,7 +578,16 @@ const SOURCES: SpeedSource[] = ["osm", "curve", "min"];
     <div class="mb-2 flex flex-wrap items-baseline gap-2">
       <h1 class="m-0 text-xl">{{ $t("plan.title") }}</h1>
       <span class="muted text-sm">{{ $t("plan.subtitle") }}</span>
-      <span class="ml-auto flex gap-1 text-xs">
+      <span class="ml-auto flex flex-wrap gap-1 text-xs">
+        <input
+          type="text"
+          class="input w-52 py-0"
+          maxlength="80"
+          :placeholder="$t('plan.planName')"
+          :aria-label="$t('plan.planName')"
+          :value="p.name"
+          @input="update({ name: ($event.target as HTMLInputElement).value })"
+        />
         <button class="btn" @click="exportJson">{{ $t("plan.export") }}</button>
         <button class="btn" @click="fileInput?.click()">{{ $t("plan.import") }}</button>
         <input

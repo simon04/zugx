@@ -285,8 +285,10 @@ export default {
     subtitle: "un primo tentativo: percorso o linea, profilo di velocità, treni di prova",
     link: "Pianifica",
     linkTip: "Prova treni su questa linea con un proprio profilo di velocità",
-    export: "Esporta",
-    import: "Importa",
+    planName: "Nome del piano",
+    export: "Scarica JSON",
+    import: "Carica JSON",
+    importError: "Questo file non è un piano di zugx (JSON).",
     reset: "Ricomincia",
     resetConfirm:
       "Cancellare la pianificazione salvata (percorso, linea, treni, fermate, modifiche e impostazioni) da questo browser e ricominciare?",

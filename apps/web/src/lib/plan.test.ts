@@ -8,6 +8,9 @@ import {
   presetVehicle,
   headways,
   markPlanConflicts,
+  newProject,
+  parseProject,
+  projectFilename,
   planBounds,
   planBoxes,
   planSpeeds,
@@ -26,6 +29,33 @@ const track = {
   curves: [[2, 3, 300]] as [number, number, number][], // 85 km/h
 };
 const curve = { ...CURVE_DEFAULTS, smooth: 0, top: null };
+
+describe("plan download and upload", () => {
+  it("reads a downloaded plan back, older files get the defaults", () => {
+    const plan = { ...newProject("141-01"), name: "Takt 2030" };
+    expect(parseProject(JSON.stringify(plan))).toEqual(plan);
+    expect(parseProject('{"line":"141-01","trains":[],"curve":{"cant":100}}')).toEqual({
+      ...newProject("141-01"),
+      curve: { ...newProject().curve, cant: 100 },
+    });
+  });
+  it("refuses other files", () => {
+    for (const s of ["", "no json", "null", "[]", '{"line":"1"}'])
+      expect(parseProject(s)).toBeUndefined();
+    expect(parseProject('{"line":"1","trains":[],"route":"x"}')).toBeUndefined();
+  });
+  it("names the file after the plan, else its line or route", () => {
+    const plan = newProject("141-01");
+    expect(projectFilename({ ...plan, name: " Außerfern / Takt 30′ " })).toBe(
+      "zugx-planung-Außerfern-Takt-30.json",
+    );
+    expect(projectFilename(plan)).toBe("zugx-planung-141-01.json");
+    const route = [{ id: "1", name: "Wien Hbf" }, null, { id: "2", name: "Linz" }];
+    expect(projectFilename({ ...plan, mode: "route", route })).toBe(
+      "zugx-planung-Wien-Hbf-Linz.json",
+    );
+  });
+});
 
 describe("planning profile", () => {
   it("OSM, curve limit or the lower of both, overrides on top", () => {

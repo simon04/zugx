@@ -286,8 +286,10 @@ export default {
     subtitle: "ein erster Versuch: Route oder Strecke, Geschwindigkeitsprofil, Testzüge",
     link: "Planen",
     linkTip: "Testzüge auf dieser Strecke mit eigenem Geschwindigkeitsprofil fahren lassen",
-    export: "Exportieren",
-    import: "Importieren",
+    planName: "Name der Planung",
+    export: "JSON herunterladen",
+    import: "JSON hochladen",
+    importError: "Diese Datei ist keine zugx-Planung (JSON).",
     reset: "Neu beginnen",
     resetConfirm:
       "Die gespeicherte Planung (Route, Strecke, Züge, Halte, Änderungen und Einstellungen) aus diesem Browser löschen und neu beginnen?",
