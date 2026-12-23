@@ -95,7 +95,10 @@ async function load() {
   loading.value = true;
   const p = pathFor("netz", dayType.value, Object.keys(files), region.value);
   const loader = p ? files[p] : undefined;
-  netz.value = loader ? (await loader()).default : undefined;
+  const data = loader ? (await loader()).default : undefined;
+  // another selection since: its data may have come first
+  if (p !== pathFor("netz", dayType.value, Object.keys(files), region.value)) return;
+  netz.value = data;
   selLine.value = undefined;
   loading.value = false;
 }
