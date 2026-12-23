@@ -82,9 +82,10 @@ export interface CorridorDef {
   /**
    * highest speed on the sheet's line, km/h: a train that skips stations and would have to
    * average over 92 % of it ran on another line (a TGV on the LGV beside the old line). For feeds
-   * without shapes, where shapeOnLine can't tell. Uses the stations' km.
+   * without shapes, where shapeOnLine can't tell. Uses the stations' km. A list gives the speed of
+   * each stretch between two neighbouring stations (sheets that run onto another line).
    */
-  maxSpeed?: number;
+  maxSpeed?: number | number[];
 }
 
 /** Corridors spanning several Fahrplanbilder (or none), defined by zugx. */
@@ -1457,12 +1458,18 @@ export function shapeOnLine(
 }
 
 /** {@link OnLine} from the running time: see CorridorDef.maxSpeed */
-export function speedOnLine(stations: CorridorStation[], maxSpeed: number): OnLine {
+export function speedOnLine(stations: CorridorStation[], maxSpeed: number | number[]): OnLine {
   return (trip, i, j, skipped) => {
     const min = trip.stops[j]!.arr - trip.stops[i]!.dep;
-    const ks = [skipped[0]! - 1, skipped.at(-1)! + 1];
-    const km = Math.abs(stations[ks[1]!]!.km - stations[ks[0]!]!.km);
-    return !Number.isFinite(min) || (min > 0 && km / (min / 60) <= maxSpeed * 0.92);
+    if (!Number.isFinite(min)) return true;
+    // the shortest running time from the stop before the skipped stations to the one after
+    let fastest = 0;
+    for (let k = skipped[0]! - 1; k <= skipped.at(-1)!; k++) {
+      const v = typeof maxSpeed === "number" ? maxSpeed : maxSpeed[k]!;
+      fastest += (Math.abs(stations[k + 1]!.km - stations[k]!.km) / (v * 0.92)) * 60;
+    }
+    // times are whole minutes: up to one more than the timetable says
+    return min > 0 && min + 1 > fastest;
   };
 }
 

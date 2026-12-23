@@ -252,6 +252,9 @@ describe("sheets with given km (feeds without shapes)", () => {
     // 40 km in 25 min = 96 km/h
     expect(corridorRuns(express("1", 0), idx, speedOnLine(st, 120))).toHaveLength(1);
     expect(corridorRuns(express("1", 0), idx, speedOnLine(st, 100))).toEqual([]);
+    // a faster stretch on another line at the sheet's end
+    const mixed = st.slice(1).map((_, k) => (k === 0 ? 100 : 300));
+    expect(corridorRuns(express("1", 0), idx, speedOnLine(st, mixed))).toHaveLength(1);
   });
 });
 
