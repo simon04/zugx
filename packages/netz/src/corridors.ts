@@ -73,6 +73,18 @@ export interface CorridorDef {
    * the one-way stops would put every train past half of the stations; the trains run past them
    */
   bothWays?: string[];
+  /**
+   * the anchors' km, where the infrastructure manager publishes them (France: SNCF Réseau's line
+   * kilometres): the sheet has exactly the anchors as its stations, at these km, and `major` alone
+   * says which are major. For feeds without shapes, whose own distances are guesses.
+   */
+  km?: number[];
+  /**
+   * highest speed on the sheet's line, km/h: a train that skips stations and would have to
+   * average over 92 % of it ran on another line (a TGV on the LGV beside the old line). For feeds
+   * without shapes, where shapeOnLine can't tell. Uses the stations' km.
+   */
+  maxSpeed?: number;
 }
 
 /** Corridors spanning several Fahrplanbilder (or none), defined by zugx. */
@@ -1131,7 +1143,18 @@ export function corridorStations(
   fallback?: Feed,
   /** gets the stations left out by `bothWays` */
   oneWay?: Set<string>,
-) {
+): CorridorStation[] {
+  if (def.km) {
+    const major = new Set(def.major);
+    return def.anchors
+      .map((id, i) => ({
+        id,
+        name: names?.get(id) ?? feed.stations.get(id)?.name ?? id,
+        km: Math.round(def.km![i]! * 10) / 10,
+        major: major.has(id),
+      }))
+      .sort((a, b) => a.km - b.km);
+  }
   const anchorIdx = new Map(def.anchors.map((a, i) => [a, i]));
   // station → relative positions (0..1) within anchor segment k, and the directions it's served
   // in (1 forward, 2 backward)
@@ -1430,6 +1453,16 @@ export function shapeOnLine(
       cache.set(key, ok);
     }
     return ok;
+  };
+}
+
+/** {@link OnLine} from the running time: see CorridorDef.maxSpeed */
+export function speedOnLine(stations: CorridorStation[], maxSpeed: number): OnLine {
+  return (trip, i, j, skipped) => {
+    const min = trip.stops[j]!.arr - trip.stops[i]!.dep;
+    const ks = [skipped[0]! - 1, skipped.at(-1)! + 1];
+    const km = Math.abs(stations[ks[1]!]!.km - stations[ks[0]!]!.km);
+    return !Number.isFinite(min) || (min > 0 && km / (min / 60) <= maxSpeed * 0.92);
   };
 }
 
@@ -1791,9 +1824,13 @@ export function buildCorridor(
   const oneWay = new Set<string>();
   const stations = corridorStations(feed, def, names, year?.feed, oneWay);
   const idx = new Map(stations.map((s, i) => [s.id, i]));
-  const onLine = shapes
+  const byShape = shapes
     ? shapeOnLine(year?.feed ?? feed, stations, shapes, tolerance?.line)
     : undefined;
+  const bySpeed = def.maxSpeed ? speedOnLine(stations, def.maxSpeed) : undefined;
+  const onLine: OnLine | undefined = bySpeed
+    ? (...a) => bySpeed(...a) && (byShape?.(...a) ?? true)
+    : byShape;
   const withPassing = shapes
     ? passingPoints(year?.feed ?? feed, stations, shapes, tolerance?.passing, speed)
     : undefined;

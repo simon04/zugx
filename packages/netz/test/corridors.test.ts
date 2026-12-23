@@ -9,6 +9,7 @@ import {
   encodeDays,
   passingPoints,
   shapeOnLine,
+  speedOnLine,
 } from "../src/corridors.ts";
 import { shapeDistanceKm, type Shape } from "../src/gtfs.ts";
 import { feed, lineStations, trip } from "./helpers.ts";
@@ -232,6 +233,25 @@ describe("trains on a parallel line (GTFS shapes)", () => {
     expect(corridorRuns(express("parallel"), idx, onLine)).toEqual([]);
     // without shape: drawn as before
     expect(corridorRuns({ ...express("x"), shape: undefined }, idx, onLine)).toHaveLength(1);
+  });
+});
+
+describe("sheets with given km (feeds without shapes)", () => {
+  const f = feed(stations, [local("1", 360)]);
+  const fixed = { ...def, anchors: ["A", "a1", "C"], km: [0, 10.04, 40], major: ["C"] };
+  const st = corridorStations(f, fixed);
+  it("has exactly the anchors, at their km", () => {
+    expect(st.map((s) => [s.id, s.km, s.major])).toEqual([
+      ["A", 0, false],
+      ["a1", 10, false],
+      ["C", 40, true],
+    ]);
+  });
+  it("leaves out trains too fast for the line", () => {
+    const idx = new Map(st.map((s, i) => [s.id, i]));
+    // 40 km in 25 min = 96 km/h
+    expect(corridorRuns(express("1", 0), idx, speedOnLine(st, 120))).toHaveLength(1);
+    expect(corridorRuns(express("1", 0), idx, speedOnLine(st, 100))).toEqual([]);
   });
 });
 
