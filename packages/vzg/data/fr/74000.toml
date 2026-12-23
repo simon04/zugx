@@ -1,0 +1,101 @@
+id = "74000"
+ref = "74000"
+name = "Ligne d’Épernay à Reims"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 142.16
+kmTo = 171.511
+length = 29.306
+speeds = [[142.16, 143.357, 90, 90], [143.357, 171.511, 120, 120]]
+curves = [[142.259, 142.857, 780], [147.399, 148.378, 790], [148.845, 149.124, 900], [151.004, 151.916, 790], [152.087, 152.547, 810], [153.429, 153.7, 860], [154.141, 154.792, 790], [155.803, 156.682, 790], [160.898, 161.345, 990], [163.417, 163.617, 2470], [166.243, 166.828, 980], [169.425, 171.016, 1200]]
+points = [
+  { km = 144.684, kind = "stop", label = "Aÿ-Champagne", uic = "8717156", pos = [49.04877, 4.00176], measured = true },
+  { km = 148.424, kind = "stop", label = "Avenay", uic = "8717157", pos = [49.06477, 4.04351], measured = true },
+  { km = 148.431, kind = "halt", label = "Avenay-Val-d'Or", uic = "8717157", pos = [49.06483, 4.04355] },
+  { km = 156.239, kind = "stop", label = "Germaine", uic = "8717158", pos = [49.12812, 4.02278], measured = true },
+  { km = 160.734, kind = "stop", label = "Rilly-la-Montagne", uic = "8717159", pos = [49.16645, 4.04084], measured = true },
+  { km = 168.54, kind = "stop", label = "Reims Maison Blanche", uic = "8717127", pos = [49.23372, 4.02243], measured = true },
+  { km = 169.7, kind = "stop", label = "Franchet d'Esperey", uic = "8741744", pos = [49.24257, 4.01382], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 142.876, kmTo = 142.962, length = 87 },
+  { kind = "bridge", kmFrom = 143.698, kmTo = 143.755, length = 57 },
+  { kind = "bridge", kmFrom = 144.58, kmTo = 144.601, length = 20 },
+  { kind = "bridge", kmFrom = 145.177, kmTo = 145.196, length = 18 },
+  { kind = "bridge", kmFrom = 145.215, kmTo = 145.236, length = 21 },
+  { kind = "tunnel", kmFrom = 156.985, kmTo = 160.426, length = 3441, name = "Tunnel de Rilly" },
+  { kind = "bridge", kmFrom = 164.442, kmTo = 164.482, length = 40 },
+  { kind = "bridge", kmFrom = 165.444, kmTo = 165.504, length = 60 },
+  { kind = "bridge", kmFrom = 167.334, kmTo = 167.35, length = 16 },
+  { kind = "bridge", kmFrom = 167.647, kmTo = 167.721, length = 75 },
+  { kind = "tunnel", kmFrom = 169.592, kmTo = 169.657, length = 65 },
+  { kind = "bridge", kmFrom = 169.657, kmTo = 170.43, length = 755 },
+  { kind = "bridge", kmFrom = 170.835, kmTo = 170.855, length = 20 },
+  { kind = "bridge", kmFrom = 170.929, kmTo = 170.983, length = 53 },
+  { kind = "bridge", kmFrom = 171.064, kmTo = 171.131, length = 65 },
+  { kind = "bridge", kmFrom = 171.41, kmTo = 171.424, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "avijHuffWlCaRHiSsAgOoIah@", v = 90 },
+  { line = "m~ijHkgiWssAkgIqC{JcE_IqH_IkGuCgHgAw]_@yFk@ukBwn@qHkAoI\\aGlBwG`FyT`^wEjEyEdCet@nWoGn@g_@TeFfA}FzCgIhJcl@|dAaDrDcFjDgH~BaJRmH{AiNqF", v = 120 },
+  { line = "cr{jHw}pW}uD__B", tunnel = true, v = 120 },
+  { line = "aiakHw}sWi\\sMwM{As~BrSyxC`DkJbAwGfCoGzE}wBb|BaJbI", v = 120 },
+  { line = "eopkHaaoWiBjA", tunnel = true, v = 120 },
+  { line = "orpkHu~nWyIhDcKrA{JS_JuByGaD_I{GeYk`@", v = 120 },
+]
+posts = [[143, 49.04321, 3.98009], [144, 49.0465, 3.99288], [145, 49.04978, 4.0056], [146, 49.05302, 4.01823], [147, 49.05633, 4.03113], [148, 49.06134, 4.04246], [149, 49.06995, 4.04378], [150, 49.07862, 4.04753], [151, 49.08724, 4.05134], [152, 49.09528, 4.04746], [153, 49.10315, 4.04146], [154, 49.11192, 4.03919], [155, 49.11973, 4.03376], [156, 49.12613, 4.02416], [157, 49.13471, 4.02418], [158, 49.14322, 4.02861], [159, 49.15174, 4.03304], [160, 49.16023, 4.03755], [161, 49.16876, 4.04191], [162, 49.17775, 4.0412], [163, 49.18663, 4.03973], [164, 49.1956, 4.03882], [165, 49.2046, 4.03854], [166, 49.21361, 4.03825], [167, 49.22209, 4.03444], [168, 49.2296, 4.02666], [169, 49.23712, 4.01888], [170, 49.24507, 4.01286], [171, 49.25324, 4.01655]]
+
+[[tracks]]
+track = "2"
+kmFrom = 142.16
+kmTo = 171.511
+length = 29.4
+speeds = [[142.16, 142.226, 150, 150], [142.226, 143.389, 90, 90], [143.389, 171.434, 120, 120], [171.434, 171.46, "", ""], [171.46, 171.511, 120, 120]]
+curves = [[142.274, 142.859, 760], [147.406, 148.316, 790], [148.328, 148.442, 1960], [148.851, 149.121, 900], [151.011, 151.912, 790], [152.093, 152.544, 810], [153.426, 153.706, 860], [154.137, 154.788, 790], [155.809, 156.688, 790], [160.894, 161.351, 990], [163.413, 163.613, 2350], [166.249, 166.844, 980], [169.41, 171.03, 1200]]
+points = [
+  { km = 144.684, kind = "stop", label = "Aÿ-Champagne", uic = "8717156", pos = [49.04877, 4.00176], measured = true },
+  { km = 148.424, kind = "stop", label = "Avenay", uic = "8717157", pos = [49.06477, 4.04351], measured = true },
+  { km = 148.431, kind = "halt", label = "Avenay-Val-d'Or", uic = "8717157", pos = [49.06483, 4.04355] },
+  { km = 156.239, kind = "stop", label = "Germaine", uic = "8717158", pos = [49.12812, 4.02278], measured = true },
+  { km = 160.734, kind = "stop", label = "Rilly-la-Montagne", uic = "8717159", pos = [49.16645, 4.04084], measured = true },
+  { km = 168.54, kind = "stop", label = "Reims Maison Blanche", uic = "8717127", pos = [49.23372, 4.02243], measured = true },
+  { km = 169.7, kind = "stop", label = "Franchet d'Esperey", uic = "8741744", pos = [49.24257, 4.01382], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 142.881, kmTo = 142.967, length = 86 },
+  { kind = "bridge", kmFrom = 143.693, kmTo = 143.75, length = 57 },
+  { kind = "bridge", kmFrom = 144.579, kmTo = 144.6, length = 20 },
+  { kind = "bridge", kmFrom = 145.183, kmTo = 145.202, length = 19 },
+  { kind = "bridge", kmFrom = 145.22, kmTo = 145.242, length = 22 },
+  { kind = "tunnel", kmFrom = 156.985, kmTo = 160.426, length = 3441, name = "Tunnel de Rilly" },
+  { kind = "bridge", kmFrom = 164.442, kmTo = 164.482, length = 40 },
+  { kind = "bridge", kmFrom = 165.447, kmTo = 165.507, length = 60 },
+  { kind = "bridge", kmFrom = 167.336, kmTo = 167.351, length = 16 },
+  { kind = "bridge", kmFrom = 167.648, kmTo = 167.721, length = 74 },
+  { kind = "tunnel", kmFrom = 169.595, kmTo = 169.658, length = 64 },
+  { kind = "bridge", kmFrom = 169.658, kmTo = 170.428, length = 753 },
+  { kind = "bridge", kmFrom = 170.83, kmTo = 170.849, length = 19 },
+  { kind = "bridge", kmFrom = 170.926, kmTo = 170.981, length = 54 },
+  { kind = "bridge", kmFrom = 171.058, kmTo = 171.125, length = 65 },
+  { kind = "bridge", kmFrom = 171.379, kmTo = 171.386, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "avijHuffWv@uC", v = 150 },
+  { line = "itijHkkfWhB_QImR{@gJ{Jom@", v = 90 },
+  { line = "a_jjHqjiW_sAedIqC{JcE_IqH_IkGuCgHgAw]_@yFk@ukBwn@qHkAoI\\aGlBwG`FyT`^wEjEyEdCet@nWoGn@g_@TeFfA}FzCgIhJcl@|dAaDrDcFjDgH~BaJRmH{AiNqF", v = 120 },
+  { line = "cr{jHw}pW}uD__B", tunnel = true, v = 120 },
+  { line = "aiakHw}sWi\\sMwM{As~BrS{xCvCsIz@oHpCqGxEczBl~B}GzF", v = 120 },
+  { line = "kopkHiaoWgBfA", tunnel = true, v = 120 },
+  { line = "srpkHa_oWwIjDaKrAyJS_KeCmHwDkGuFcYi`@", v = 120 },
+  { line = "emskHsjpWx@xA" },
+  { line = "kkskHygpW}@qA", v = 120 },
+]
+posts = [[143, 49.04316, 3.98005], [144, 49.04648, 3.99295], [145, 49.04974, 4.00562], [146, 49.05299, 4.01825], [147, 49.05633, 4.03113], [148, 49.06134, 4.04246], [149, 49.06995, 4.04378], [150, 49.07862, 4.04753], [151, 49.08724, 4.05134], [152, 49.09528, 4.04746], [153, 49.10315, 4.04146], [154, 49.11192, 4.03919], [155, 49.11973, 4.03376], [156, 49.12613, 4.02416], [157, 49.13471, 4.02418], [158, 49.14322, 4.02861], [159, 49.15174, 4.03304], [160, 49.16023, 4.03755], [161, 49.16876, 4.04191], [162, 49.17775, 4.0412], [163, 49.18663, 4.03973], [164, 49.1956, 4.03882], [165, 49.2046, 4.03859], [166, 49.21361, 4.0383], [167, 49.2221, 4.0345], [168, 49.22962, 4.02671], [169, 49.23713, 4.01892], [170, 49.24508, 4.01291], [171, 49.25326, 4.01664]]

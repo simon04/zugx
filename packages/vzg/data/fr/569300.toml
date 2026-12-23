@@ -1,0 +1,24 @@
+id = "569300"
+ref = "569300"
+name = "Raccordement d'Orléans vers Tours"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 121.597
+kmTo = 122.353
+length = 0.797
+speeds = [[121.597, 122.353, 30, 30]]
+curves = [[121.694, 121.801, 250], [121.811, 122.269, 620]]
+points = [
+  { km = 122.312, kind = "signal", signal = "minor", dir = 1, measured = true },
+  { km = 122.353, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = 1, measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "m`mcHmbsJ}CVyBbAqHtKqD`MgAhP", v = 30 },
+]
+posts = [[122, 47.91626, 1.90245]]

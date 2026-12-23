@@ -1,0 +1,121 @@
+id = "782000"
+ref = "782000"
+name = "Ligne de Lyon-Saint-Paul à Montbrison"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 25.603
+length = 25.603
+speeds = [[0, 1.787, 60, 60], [1.787, 22.74, 100, 100], [22.74, 25.603, 60, 60]]
+curves = [[0.04, 0.48, 370], [0.52, 0.87, 410], [0.88, 0.96, 1460], [1.51, 1.83, 770], [1.9, 2.08, 330], [2.09, 2.62, 1940], [2.63, 2.87, 950], [2.88, 3.25, 470], [3.26, 3.39, 1350], [3.61, 3.8, 530], [4.39, 4.66, 480], [4.73, 5.2, 460], [5.25, 5.42, 470], [5.65, 6.35, 550], [6.42, 6.6, 650], [6.67, 6.96, 510], [7.08, 7.5, 500], [7.56, 7.84, 510], [7.94, 8.11, 530], [8.12, 8.52, 2140], [8.53, 8.79, 380], [8.87, 9.1, 550], [9.11, 9.31, 610], [9.32, 9.53, 510], [9.64, 9.8, 680], [10.14, 10.51, 500], [10.6, 11.1, 1100], [11.23, 11.39, 620], [11.44, 11.66, 480], [11.82, 12.02, 570], [12.16, 12.36, 510], [12.56, 12.81, 490], [12.87, 13.39, 520], [13.44, 13.8, 550], [13.87, 14.07, 550], [14.14, 14.49, 460], [14.6, 14.8, 980], [14.99, 15.37, 480], [16.11, 16.21, 1640], [16.22, 16.39, 320], [16.82, 17.13, 470], [17.32, 17.54, 430], [17.77, 17.99, 560], [18.04, 18.31, 480], [18.32, 18.39, 2400], [18.4, 19.15, 560], [19.16, 19.3, 2670], [19.31, 19.63, 500], [19.91, 20.11, 500], [20.18, 20.34, 1270], [20.44, 20.69, 520], [20.78, 21.08, 500], [21.35, 21.58, 410], [21.59, 21.65, 2110], [21.66, 22.2, 460], [22.33, 22.63, 690], [22.64, 22.66, 2680], [22.67, 22.96, 350], [23.01, 23.19, 290], [23.64, 23.86, 1090], [23.87, 23.97, 1930], [23.98, 24.3, 360], [24.31, 24.37, 1700], [24.38, 24.41, 2640], [24.42, 24.66, 500], [24.67, 24.76, 2440], [24.77, 24.94, 1740], [25.03, 25.24, 490], [25.25, 25.5, 670]]
+points = [
+  { km = 0.021, kind = "station", label = "Lyon-Saint-Paul", pos = [45.76612, 4.82667], uic = "8772115" },
+  { km = 1.731, kind = "station", label = "Gorge de Loup", pos = [45.76638, 4.80541] },
+  { km = 1.787, kind = "stop", label = "Lyon-Gorge-de-Loup", uic = "8772117", pos = [45.76604, 4.80472] },
+  { km = 3.939, kind = "station", label = "Écully la Demi-Lune", pos = [45.7658, 4.77926], uic = "8772150" },
+  { km = 5.664, kind = "station", label = "Tassin", pos = [45.7617, 4.75862], uic = "8772151" },
+  { km = 6.843, kind = "stop", label = "Le Méridien", pos = [45.76851, 4.74849] },
+  { km = 8.63, kind = "stop", label = "Charbonnières-les-Bains", uic = "8772153", pos = [45.7815, 4.7362] },
+  { km = 9.462, kind = "stop", label = "Casino-Lacroix-Laval", uic = "8720855", pos = [45.7879, 4.73075] },
+  { km = 11.233, kind = "stop", label = "La Tour-de-Salvagny", uic = "8772154", pos = [45.79982, 4.71643] },
+  { km = 14.589, kind = "stop", label = "Lentilly-Charpenay", uic = "8756691", pos = [45.81634, 4.68207] },
+  { km = 16.015, kind = "stop", label = "Lentilly", uic = "8772155", pos = [45.82216, 4.66667] },
+  { km = 18.744, kind = "stop", label = "Fleurieux-sur-l'Arbresle", uic = "8772156", pos = [45.84521, 4.65996] },
+  { km = 22.74, kind = "stop", label = "L'Arbresle", uic = "8772143", pos = [45.83258, 4.61776] },
+  { km = 25.458, kind = "station", label = "Sain-Bel", uic = "8772160", pos = [45.81154, 4.60171] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.244, kmTo = 1.662, length = 1417, name = "Tunnel de Loyasse" },
+  { kind = "bridge", kmFrom = 2.105, kmTo = 2.136, length = 30 },
+  { kind = "tunnel", kmFrom = 2.686, kmTo = 2.992, length = 305, name = "Tunnel des Deux-Amants" },
+  { kind = "bridge", kmFrom = 3.245, kmTo = 3.309, length = 63 },
+  { kind = "bridge", kmFrom = 3.8, kmTo = 3.812, length = 12 },
+  { kind = "bridge", kmFrom = 15.822, kmTo = 15.857, length = 35 },
+  { kind = "bridge", kmFrom = 16.685, kmTo = 16.844, length = 159, name = "Viaduc du Buvet" },
+  { kind = "bridge", kmFrom = 17.411, kmTo = 17.479, length = 68 },
+  { kind = "bridge", kmFrom = 21.628, kmTo = 21.685, length = 56 },
+  { kind = "tunnel", kmFrom = 21.921, kmTo = 22.08, length = 159, name = "Tunnel du Cornu" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "guivG}um\\oBdGQ|H", v = 60 },
+  { line = "iyivGycm\\z@pJtFpOz@fLgFzbA", tunnel = true, v = 60 },
+  { line = "cuivGqvi\\J`I", v = 60 },
+  { line = "wtivGoli\\p@dN{@pLiEdUsEvO", v = 100 },
+  { line = "_bjvGyhg\\gC|Lk@bH", tunnel = true, v = 100 },
+  { line = "sgjvGwqf\\DjFx@|HpMbc@zLhw@~A`FtHrNtB|JRbJ_AxPV~_@_BxMaCjHyElGeL|GuJrImE~AiN`B{GvDiCfD_I~N{NrKgEdFcRdZuOnJ_I`JiKlI{H~LiNr]_DnFgElDqLjEkHbFaFlFiJdNwIdJyJ~U_MnQuDtJaFdQaBzV{BrJiDpGyIjH_ExFqGpTeInRsAjJKxUuAv\\_ClMcf@px@gDrC{KnFaN~EcGCqQeEmDK}SbAiP`FqRSsCv@wEdDqCpDkCrF{BzKyA`PGfHf@|GfHt`@nFdMvG`S`NlQfCzHbGpY`@lFH`RpBfL", v = 100 },
+  { line = "ixwvG{cf[|DnH", tunnel = true, v = 100 },
+  { line = "krwvGkze[|OrKxDrE~EbJ", v = 100 },
+  { line = "stvvG_|d[hEdDlIjBpDbCpVlWbLnQrCnCdDlAfMCdEt@tYpQbJ~KvJbH", v = 60 },
+]
+posts = [[0, 45.76612, 4.82671], [1, 45.76516, 4.81475], [2, 45.7658, 4.802], [3, 45.76907, 4.7901], [4, 45.76563, 4.77835], [5, 45.76156, 4.76706], [6, 45.7623, 4.75438], [7, 45.7699, 4.74816], [8, 45.77738, 4.74172], [9, 45.78447, 4.73406], [10, 45.79101, 4.72547], [11, 45.79829, 4.71848], [12, 45.80458, 4.7094], [13, 45.80878, 4.69847], [14, 45.81446, 4.68887], [15, 45.8167, 4.67681], [16, 45.82206, 4.66681], [17, 45.82992, 4.66133], [18, 45.83877, 4.66159], [19, 45.84676, 4.65755], [20, 45.84626, 4.64523], [21, 45.84062, 4.63536], [22, 45.83787, 4.62331], [23, 45.83043, 4.61654], [24, 45.82325, 4.60901], [25, 45.81491, 4.60512]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0
+kmTo = 25.606
+length = 25.606
+speeds = [[0, 1.787, 60, 60], [1.787, 22.742, 100, 100], [22.742, 25.606, 60, 60]]
+curves = [[0.04, 0.48, 370], [0.52, 0.87, 410], [0.88, 0.96, 1460], [1.51, 1.83, 770], [1.9, 2.08, 330], [2.09, 2.62, 1940], [2.63, 2.87, 950], [2.88, 3.25, 470], [3.26, 3.39, 1350], [3.61, 3.81, 670], [4.39, 4.66, 480], [4.73, 5.21, 460], [5.25, 5.43, 470], [5.65, 6.35, 570], [6.42, 6.61, 650], [6.68, 6.96, 500], [7.08, 7.51, 500], [7.57, 7.84, 510], [7.94, 8.12, 530], [8.13, 8.52, 1840], [8.53, 8.79, 380], [8.87, 9.1, 550], [9.11, 9.3, 610], [9.35, 9.52, 490], [9.53, 9.81, 1140], [10.15, 10.51, 500], [10.6, 11.1, 1100], [11.23, 11.39, 620], [11.44, 11.66, 480], [11.83, 12.02, 570], [12.17, 12.36, 510], [12.56, 12.81, 490], [12.87, 13.39, 520], [13.44, 13.81, 550], [13.87, 14.07, 550], [14.15, 14.49, 450], [14.6, 14.8, 980], [14.99, 15.38, 480], [16.11, 16.21, 1750], [16.22, 16.39, 320], [16.82, 17.13, 470], [17.32, 17.55, 430], [17.77, 18, 560], [18.05, 18.31, 480], [18.32, 18.39, 2690], [18.4, 19.15, 550], [19.16, 19.3, 2830], [19.31, 19.63, 500], [19.91, 20.11, 500], [20.18, 20.34, 1320], [20.44, 20.69, 520], [20.78, 21.08, 500], [21.35, 21.58, 410], [21.59, 21.65, 2320], [21.66, 22.21, 460], [22.34, 22.63, 690], [22.67, 22.96, 350], [22.97, 23, 2900], [23.01, 23.19, 290], [23.64, 23.87, 1190], [23.88, 23.98, 1560], [23.99, 24.3, 360], [24.31, 24.37, 1590], [24.42, 24.67, 500], [24.68, 24.77, 2960], [24.78, 24.94, 1660], [25.03, 25.25, 490], [25.26, 25.5, 670]]
+points = [
+  { km = 0.021, kind = "station", label = "Lyon-Saint-Paul", pos = [45.76612, 4.82667], uic = "8772115" },
+  { km = 1.731, kind = "station", label = "Gorge de Loup", pos = [45.76638, 4.80541] },
+  { km = 1.787, kind = "stop", label = "Lyon-Gorge-de-Loup", uic = "8772117", pos = [45.76604, 4.80472] },
+  { km = 3.941, kind = "station", label = "Écully la Demi-Lune", pos = [45.7658, 4.77926], uic = "8772150" },
+  { km = 5.665, kind = "station", label = "Tassin", pos = [45.7617, 4.75862], uic = "8772151" },
+  { km = 6.846, kind = "stop", label = "Le Méridien", pos = [45.76851, 4.74849] },
+  { km = 8.632, kind = "stop", label = "Charbonnières-les-Bains", uic = "8772153", pos = [45.7815, 4.7362] },
+  { km = 9.464, kind = "stop", label = "Casino-Lacroix-Laval", uic = "8720855", pos = [45.7879, 4.73075] },
+  { km = 11.235, kind = "stop", label = "La Tour-de-Salvagny", uic = "8772154", pos = [45.79982, 4.71643] },
+  { km = 14.592, kind = "stop", label = "Lentilly-Charpenay", uic = "8756691", pos = [45.81634, 4.68207] },
+  { km = 16.017, kind = "stop", label = "Lentilly", uic = "8772155", pos = [45.82216, 4.66667] },
+  { km = 18.747, kind = "stop", label = "Fleurieux-sur-l'Arbresle", uic = "8772156", pos = [45.84521, 4.65996] },
+  { km = 22.742, kind = "stop", label = "L'Arbresle", uic = "8772143", pos = [45.83258, 4.61776] },
+  { km = 25.46, kind = "station", label = "Sain-Bel", uic = "8772160", pos = [45.81154, 4.60171] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.244, kmTo = 1.662, length = 1417, name = "Tunnel de Loyasse" },
+  { kind = "bridge", kmFrom = 2.105, kmTo = 2.136, length = 30 },
+  { kind = "tunnel", kmFrom = 2.686, kmTo = 2.992, length = 305, name = "Tunnel des Deux-Amants" },
+  { kind = "bridge", kmFrom = 3.245, kmTo = 3.309, length = 63 },
+  { kind = "bridge", kmFrom = 3.801, kmTo = 3.812, length = 11 },
+  { kind = "bridge", kmFrom = 4.479, kmTo = 4.49, length = 11 },
+  { kind = "bridge", kmFrom = 15.825, kmTo = 15.859, length = 35 },
+  { kind = "bridge", kmFrom = 16.688, kmTo = 16.847, length = 159, name = "Viaduc du Buvet" },
+  { kind = "bridge", kmFrom = 17.413, kmTo = 17.482, length = 68 },
+  { kind = "bridge", kmFrom = 21.631, kmTo = 21.687, length = 56 },
+  { kind = "tunnel", kmFrom = 21.924, kmTo = 22.083, length = 159, name = "Tunnel du Cornu" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "guivG}um\\oBdGQ|H", v = 60 },
+  { line = "iyivGycm\\z@pJtFpOz@fLgFzbA", tunnel = true, v = 60 },
+  { line = "cuivGqvi\\J`I", v = 60 },
+  { line = "wtivGoli\\p@dN{@pLiEdUsEvO", v = 100 },
+  { line = "_bjvGyhg\\gC|Lk@bH", tunnel = true, v = 100 },
+  { line = "sgjvGwqf\\DjFx@|HfNzd@hLdu@tBjG|GfMvB`KTtJ_ApPV``@eBvMaCjHyElGeL|GuJrImE~AiN`B{GvDiCfD_I~N{NrKgEdFcRdZuOnJ_I`JiKlI{H~LiNr]_DnFgElDqLjEkHbFaFlFiJdNwIdJyJ~U_MnQuDtJaFdQaBzV{BrJiDpGyIjH_ExFqGpTeInRsAjJKxUuAv\\_ClMcf@px@gDrC{KnFaN~EcGCqQeEmDK}SbAiP`FqRSsCv@wEdDqCpDkCrF{BzKyA`PGfHf@|GfHt`@nFdMvG`S`NlQfCzHbGpY`@lFH`RpBfL", v = 100 },
+  { line = "ixwvG{cf[|DnH", tunnel = true, v = 100 },
+  { line = "krwvGkze[|OrKxDrE~EbJ", v = 100 },
+  { line = "stvvG_|d[hEdDlIjBpDbCpVlWbLnQrCnCdDlAfMCdEt@tYpQbJ~KvJbH", v = 60 },
+]
+posts = [[0, 45.76612, 4.82671], [1, 45.76516, 4.81475], [2, 45.7658, 4.802], [3, 45.76907, 4.7901], [4, 45.76555, 4.7784], [5, 45.76153, 4.76708], [6, 45.76229, 4.75441], [7, 45.76988, 4.74817], [8, 45.77736, 4.74174], [9, 45.78445, 4.73408], [10, 45.791, 4.72549], [11, 45.79827, 4.7185], [12, 45.80456, 4.70942], [13, 45.80877, 4.6985], [14, 45.81444, 4.6889], [15, 45.8167, 4.67684], [16, 45.82204, 4.66683], [17, 45.8299, 4.66133], [18, 45.83874, 4.66161], [19, 45.84675, 4.65758], [20, 45.84627, 4.64527], [21, 45.84063, 4.63539], [22, 45.83789, 4.62334], [23, 45.83045, 4.61655], [24, 45.82327, 4.60904], [25, 45.81493, 4.60514]]
+
+[[connections]]
+km = 5.664
+station = "Tassin"
+lines = [
+  { id = "775000", ref = "775000", name = "Ligne de Paray-le-Monial à Givors-Canal", km = 113.941 },
+]
+
+[[connections]]
+km = 22.74
+station = "L'Arbresle"
+lines = [
+  { id = "783000", ref = "783000", name = "Ligne du Coteau à Saint-Germain-au-Mont-d'Or", km = 479.093 },
+]

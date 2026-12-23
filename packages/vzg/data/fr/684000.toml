@@ -1,0 +1,145 @@
+id = "684000"
+ref = "684000"
+name = "Ligne d'Étampes à Beaune-la-Rolande"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 56.364
+kmTo = 159.751
+length = 104.53
+speeds = [[56.364, 56.981, 60, 60], [56.981, 57.398, 140, 140], [57.398, 57.64, 160, 160], [57.64, 58.278, "", ""], [58.278, 67.679, 160, 160], [67.679, 79.905, "", ""], [79.905, 81.918, 160, 160], [81.918, 92.282, "", ""], [92.282, 116.275, 200, 200], [116.275, 117.705, 150, 150], [117.705, 117.84, 30, 30], [117.84, 156.489, 40, 40], [156.489, 158.675, 30, 30], [158.675, 159.47, "", ""], [159.47, 159.751, 30, 30]]
+curves = [[56.412, 56.603, 1440], [56.608, 56.627, 2250], [56.632, 56.771, 310], [56.876, 56.924, 270], [57.506, 58.622, 1390], [58.713, 59.834, 1410], [60.648, 61.069, 1480], [61.179, 62.193, 1490], [63.453, 64.026, 2470], [65.276, 65.779, 2240], [71.332, 71.893, 2490], [102.385, 102.992, 1950], [108.57, 108.847, 2820], [114.118, 114.343, 1150], [116.804, 117.034, 990], [117.425, 117.596, 920], [117.856, 117.955, 760], [117.993, 118.322, 580], [119.207, 120.767, 1980], [125.169, 125.869, 990], [127.811, 128.251, 1990], [129.221, 129.642, 990], [130.853, 131.413, 1000], [140.574, 141.656, 800], [148.165, 148.868, 2010], [150.177, 150.718, 1990], [159.333, 159.449, 2570]]
+points = [
+  { km = 56.378, kind = "signal", label = "c48", signal = "main,speed_limit", dir = -1 },
+  { km = 56.78, kind = "signal", label = "57.1", signal = "speed_limit_distant", dir = -1 },
+  { km = 56.828, kind = "station", label = "Saint-Martin d'Étampes", uic = "8754535", pos = [48.42747, 2.14527] },
+  { km = 57.398, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 58.1, kind = "signal", signal = "main", dir = 1 },
+  { km = 59.143, kind = "signal", signal = "distant", dir = 1 },
+  { km = 59.247, kind = "signal", signal = "distant", dir = 1 },
+  { km = 59.342, kind = "signal", signal = "distant", dir = 1 },
+  { km = 59.428, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 60.758, kind = "signal", signal = "main,traversable", dir = 1, measured = true },
+  { km = 61.802, kind = "signal", signal = "distant", dir = 1 },
+  { km = 61.906, kind = "signal", signal = "distant", dir = 1 },
+  { km = 62.009, kind = "signal", signal = "distant", dir = -1 },
+  { km = 62.097, kind = "signal", signal = "main,traversable", dir = 1, measured = true },
+  { km = 63.44, kind = "signal", signal = "main,traversable", dir = 1, measured = true },
+  { km = 63.657, kind = "signal", signal = "speed_limit_distant", dir = 1, measured = true },
+  { km = 64.84, kind = "signal", signal = "main,speed_limit", dir = 1, measured = true },
+  { km = 64.938, kind = "signal", signal = "speed_limit", dir = 1, measured = true },
+  { km = 66.219, kind = "station", label = "Guillerval", uic = "8754512", pos = [48.37454, 2.05996] },
+  { km = 66.376, kind = "signal", signal = "main,traversable", dir = 1, measured = true },
+  { km = 66.985, kind = "signal", signal = "distant", dir = -1, measured = true },
+  { km = 67.906, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 68.7, kind = "signal", signal = "facility_distant", dir = 1, measured = true },
+  { km = 69.793, kind = "station", label = "Monnerville", uic = "8754511", pos = [48.3484, 2.03224], measured = true },
+  { km = 69.912, kind = "signal", signal = "main,traversable", dir = 1, measured = true },
+  { km = 71.838, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 73.86, kind = "signal", signal = "speed_limit_distant", dir = 1, measured = true },
+  { km = 74.06, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 74.416, kind = "station", label = "Angerville", uic = "8754309", pos = [48.31155, 2.00372], measured = true },
+  { km = 74.749, kind = "signal", signal = "main,speed_limit", dir = 1, measured = true },
+  { km = 75.238, kind = "signal", signal = "speed_limit", dir = 1, measured = true },
+  { km = 76.963, kind = "signal", signal = "main,traversable", dir = 1, measured = true },
+  { km = 76.998, kind = "signal", signal = "stop", dir = -1, measured = true },
+  { km = 79.006, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 80.936, kind = "halt", label = "Boisseaux", uic = "8754308", pos = [48.25654, 1.97301] },
+  { km = 81.11, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 82.624, kind = "signal", signal = "main,traversable", dir = 1, measured = true },
+  { km = 84.146, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 85.734, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 86.4, kind = "signal", signal = "speed_limit_distant", dir = 1, measured = true },
+  { km = 87.035, kind = "signal", signal = "facility_distant", dir = 1, measured = true },
+  { km = 87.343, kind = "signal", signal = "main,speed_limit", dir = 1, measured = true },
+  { km = 88.333, kind = "station", label = "Toury", uic = "8754307", pos = [48.19307, 1.93976], measured = true },
+  { km = 88.656, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 88.749, kind = "signal", signal = "speed_limit", dir = 1, measured = true },
+  { km = 88.93, kind = "signal", signal = "stop", dir = -1, measured = true },
+  { km = 90.691, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 92.812, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 93.238, kind = "signal", signal = "facility_distant", dir = 1, measured = true },
+  { km = 94.447, kind = "stop", label = "Château-Gaillard", uic = "8754306", pos = [48.14172, 1.91289], measured = true },
+  { km = 101.558, kind = "halt", label = "Artenay", uic = "8754305", pos = [48.08088, 1.88337] },
+  { km = 107.5, kind = "stop", label = "Chevilly - Voie 1", uic = "8754304", pos = [48.02667, 1.87936], measured = true },
+  { km = 107.5, kind = "halt", label = "Chevilly", uic = "8754304", pos = [48.02667, 1.87931] },
+  { km = 111.673, kind = "signal", signal = "minor", dir = 1, measured = true },
+  { km = 111.86, kind = "signal", signal = "speed_limit_distant", dir = 1, measured = true },
+  { km = 112.116, kind = "halt", label = "Cercottes", uic = "8754303", pos = [47.98618, 1.88475] },
+  { km = 112.231, kind = "signal", signal = "main,traversable", dir = 1, measured = true },
+  { km = 113.473, kind = "signal", signal = "speed_limit_distant", dir = 1, measured = true },
+  { km = 113.826, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 114, kind = "signal", signal = "speed_limit", dir = 1, measured = true },
+  { km = 115.83, kind = "signal", signal = "main,traversable", dir = 1, measured = true },
+  { km = 116.206, kind = "signal", signal = "speed_limit_distant", dir = 1, measured = true },
+  { km = 117.331, kind = "signal", signal = "main,route,shunting_route", dir = 1, measured = true },
+  { km = 117.464, kind = "signal", signal = "main,shunting_route", dir = -1, measured = true },
+  { km = 117.48, kind = "signal", signal = "speed_limit", dir = -1, measured = true },
+  { km = 117.57, kind = "signal", signal = "speed_limit", dir = 1, measured = true },
+  { km = 159.342, kind = "station", label = "Pithiviers - Musée", pos = [48.17475, 2.24352] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 56.702, kmTo = 56.737, length = 73 },
+  { kind = "bridge", kmFrom = 57.586, kmTo = 57.64, length = 54 },
+  { kind = "bridge", kmFrom = 58.234, kmTo = 58.278, length = 43 },
+  { kind = "bridge", kmFrom = 68.275, kmTo = 68.287, length = 13 },
+  { kind = "bridge", kmFrom = 69.888, kmTo = 69.901, length = 13 },
+  { kind = "bridge", kmFrom = 73.177, kmTo = 73.203, length = 26 },
+  { kind = "bridge", kmFrom = 73.244, kmTo = 73.257, length = 13 },
+  { kind = "bridge", kmFrom = 80.854, kmTo = 80.864, length = 10 },
+  { kind = "bridge", kmFrom = 87.715, kmTo = 87.725, length = 12 },
+  { kind = "bridge", kmFrom = 92.282, kmTo = 92.293, length = 11 },
+  { kind = "bridge", kmFrom = 107.957, kmTo = 107.977, length = 19 },
+  { kind = "bridge", kmFrom = 114.373, kmTo = 114.412, length = 40 },
+  { kind = "bridge", kmFrom = 150.895, kmTo = 150.908, length = 13 },
+  { kind = "bridge", kmFrom = 157.537, kmTo = 157.604, length = 67 },
+  { kind = "bridge", kmFrom = 159.518, kmTo = 159.536, length = 21 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kyrfHeucL`FfNjCpKlCzPdBfE", v = 60 },
+  { line = "ifrfHgabLbB~B", tunnel = true, v = 60 },
+  { line = "ecrfHg}aL~CzAhDNeCU{BkAsAyAwBoF", v = 60 },
+  { line = "igrfHggbLtJj]", v = 140 },
+  { line = "s{qfH{haLdFdP", v = 160 },
+  { line = "mtqfHuw`LfK~RlM|M" },
+  { line = "wypfHwt_LfH`ElSrGlGdDrI~GrHlJxJzS~YbaArErShDdYlBnKzDpNnHpPlJxMnz@`~@tKhNxHxMvo@`rAxKhQv|AlcB", v = 160 },
+  { line = "aaefHecoKphDrrD|PrN|uGhiDltCpmA" },
+  { line = "eyqeHagaKdv@~Zjr@zZ", v = 160 },
+  { line = "snneHeo_KtsHz`Dbf@lRta@nRbhDnwA" },
+  { line = "_g}dH{mvJx`C|aAfxC|oAl`GhtBvL|CzH|@hfHyA`m@w@rzCgZxTyCluB_SxpByp@", v = 200 },
+  { line = "yctcHghqJd_@wL`_@kR`KmB", v = 150 },
+  { line = "owqcHylrJeCD", v = 30 },
+  { line = "u{qcHslrJeHzAkKdFqDh@cHcAqHcFyD}Ewh@s_AkI}TiF{TaE{\\eAaZdBuwJSsLu@eJkBuKkDgLejA{kCqEmOaZwpAmC}HwDqHew@qgAqF{FuEyCmJaDqaCae@_RsAgxEsH_vCdO_LgBgKcHyHgMeE_PmsBgiOsEmUyFwQct@uaBgNgUujGe_H", v = 40 },
+  { line = "we|dHmypLocBwkB", v = 30 },
+  { line = "gj_eHeftLg^i`@" },
+  { line = "oi`eHoguLyMsN", v = 30 },
+]
+posts = [[57, 48.43133, 2.14638], [58, 48.42618, 2.13548], [59, 48.41802, 2.13023], [60, 48.41174, 2.12084], [61, 48.40734, 2.10899], [62, 48.40307, 2.09739], [63, 48.39573, 2.08941], [64, 48.38871, 2.08099], [65, 48.38276, 2.07081], [66, 48.37618, 2.0618], [67, 48.36883, 2.05394], [68, 48.36149, 2.04618], [69, 48.35416, 2.0384], [70, 48.34679, 2.0306], [71, 48.33944, 2.02281], [72, 48.33171, 2.01603], [73, 48.32341, 2.01098], [74, 48.31501, 2.00587], [75, 48.30657, 2.00079], [76, 48.29828, 1.9957], [77, 48.28995, 1.99062], [78, 48.28148, 1.9861], [79, 48.273, 1.98165], [80, 48.2645, 1.97718], [81, 48.25599, 1.97287], [82, 48.24756, 1.9683], [83, 48.23907, 1.96385], [84, 48.23058, 1.95941], [85, 48.22209, 1.95495], [86, 48.21361, 1.95051], [87, 48.20511, 1.94606], [88, 48.19617, 1.94137], [89, 48.18765, 1.93685], [90, 48.17931, 1.93246], [91, 48.17091, 1.92808], [92, 48.1624, 1.92364], [93, 48.15378, 1.91913], [94, 48.1454, 1.91476], [95, 48.13705, 1.91043], [96, 48.12856, 1.90597], [97, 48.12006, 1.90153], [98, 48.11153, 1.89724], [99, 48.10292, 1.89331], [100, 48.0943, 1.8894], [101, 48.08569, 1.88548], [102, 48.07708, 1.88156], [103, 48.06828, 1.87878], [104, 48.05924, 1.87887], [105, 48.0502, 1.87898], [106, 48.04117, 1.87909], [107, 48.03159, 1.87921], [108, 48.02228, 1.87931], [109, 48.01352, 1.87986], [110, 48.0048, 1.88139], [111, 47.99608, 1.88293], [112, 47.98724, 1.88462], [113, 47.97829, 1.88607], [114, 47.96957, 1.88757], [115, 47.96075, 1.89112], [116, 47.95196, 1.89486], [117, 47.94335, 1.89873], [118, 47.94092, 1.90039], [119, 47.9507, 1.90923], [120, 47.95588, 1.92011], [121, 47.9571, 1.93329], [122, 47.95698, 1.94668], [123, 47.95686, 1.96006], [124, 47.95675, 1.97345], [125, 47.95663, 1.98685], [126, 47.95938, 1.99918], [127, 47.96499, 2.00964], [128, 47.97055, 2.02018], [129, 47.97464, 2.03214], [130, 47.98025, 2.04237], [131, 47.98709, 2.05107], [132, 47.99569, 2.05465], [133, 48.00457, 2.05726], [134, 48.01343, 2.05957], [135, 48.02224, 2.06], [136, 48.03096, 2.06038], [137, 48.04026, 2.06081], [138, 48.04941, 2.06119], [139, 48.05839, 2.06026], [140, 48.06742, 2.05923], [141, 48.0763, 2.05962], [142, 48.08106, 2.07044], [143, 48.0839, 2.08319], [144, 48.08675, 2.09594], [145, 48.08959, 2.10871], [146, 48.09237, 2.12118], [147, 48.09523, 2.134], [148, 48.09804, 2.14661], [149, 48.10238, 2.15854], [150, 48.10808, 2.16908], [151, 48.11465, 2.17814], [152, 48.12193, 2.18597], [153, 48.12924, 2.19379], [154, 48.1365, 2.2016], [155, 48.14378, 2.20944], [156, 48.15106, 2.21729], [157, 48.15847, 2.22527], [158, 48.1658, 2.23318], [159, 48.17279, 2.2408]]
+
+[[connections]]
+km = 66.219
+station = "Guillerval"
+lines = [
+  { id = "556000", ref = "556000", name = "Ligne de Chartres à Orléans", km = 66.223 },
+  { id = "570000", ref = "570000", name = "Ligne de Paris-Austerlitz à Bordeaux-Saint-Jean", km = 66.228 },
+]
+
+[[connections]]
+km = 112.116
+station = "Cercottes"
+lines = [
+  { id = "556000", ref = "556000", name = "Ligne de Chartres à Orléans", km = 112.081 },
+  { id = "570000", ref = "570000", name = "Ligne de Paris-Austerlitz à Bordeaux-Saint-Jean", km = 112.116 },
+]
+
+[[connections]]
+km = 159.342
+station = "Pithiviers - Musée"
+lines = [
+  { id = "683000", ref = "683000", name = "Ligne des Aubrais - Orléans à Malesherbes", km = 159.342 },
+]

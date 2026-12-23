@@ -1,0 +1,42 @@
+id = "138000"
+ref = "138000"
+name = "Ligne de Graffenstaden à Hausbergen"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 4.835
+kmTo = 8.94
+length = 6.792
+speeds = [[4.835, 5.134, "", ""], [5.134, 7.725, 70, 70], [7.725, 7.769, "", ""], [7.769, 8.73, 70, 70], [8.73, 8.94, "", ""]]
+curves = [[5.945, 6.196, 1360], [6.386, 6.557, 650], [6.828, 7.569, 600], [8.003, 8.631, 500], [8.641, 8.845, 2400]]
+points = [
+  { km = 2.53, kind = "signal", label = "C1", signal = "main", dir = -1, measured = true },
+  { km = 5.274, kind = "signal", label = "C9", signal = "main", dir = -1, measured = true },
+  { km = 6.541, kind = "signal", label = "C1", signal = "main", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 4.975, kmTo = 4.977, length = 21 },
+  { kind = "bridge", kmFrom = 5.012, kmTo = 5.018, length = 57 },
+  { kind = "bridge", kmFrom = 5.041, kmTo = 5.046, length = 48 },
+  { kind = "bridge", kmFrom = 5.076, kmTo = 5.077, length = 14 },
+  { kind = "bridge", kmFrom = 5.125, kmTo = 5.126, length = 10 },
+  { kind = "bridge", kmFrom = 5.133, kmTo = 5.134, length = 10 },
+  { kind = "bridge", kmFrom = 6.249, kmTo = 6.291, length = 42 },
+  { kind = "bridge", kmFrom = 6.691, kmTo = 6.745, length = 53 },
+  { kind = "bridge", kmFrom = 6.973, kmTo = 6.99, length = 18 },
+  { kind = "bridge", kmFrom = 7.393, kmTo = 7.406, length = 12 },
+  { kind = "bridge", kmFrom = 8.097, kmTo = 8.136, length = 39 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "avigH_n~m@{hAa]yoA}a@" },
+  { line = "wpngH_o`n@m}@sXePyBcW\\qHyAkFmDwEyGkCmHeDiO", v = 70 },
+  { line = "wyrgHivbn@a@kB" },
+  { line = "yzrgHuybn@wF_WuFyJkDiCkDiAyKH", v = 70 },
+  { line = "yatgHycdn@mKdB" },
+]
+posts = [[5, 48.5652, 7.70341], [6, 48.58493, 7.71175], [7, 48.59381, 7.71291], [8, 48.59924, 7.72291]]

@@ -21,8 +21,8 @@ const EMAIL = "simon.legner@gmail.com";
       <p>
         zugx ist eine private, nicht-kommerzielle Website mit Fahrplan- und Echtzeitinformationen zu
         Zügen in Österreich, Deutschland, der Schweiz, Italien, Kroatien, Finnland, Norwegen,
-        Schweden, Dänemark, Estland, Lettland, Litauen, Rumänien, Slowenien, Spanien und Ungarn. Es
-        gibt keine Werbung und keine Bezahlfunktionen.
+        Schweden, Dänemark, Estland, Lettland, Litauen, Rumänien, Slowenien, Spanien, Ungarn und
+        Frankreich. Es gibt keine Werbung und keine Bezahlfunktionen.
       </p>
       <h2>Keine Verbindung zur ÖBB</h2>
       <p>
@@ -97,8 +97,8 @@ const EMAIL = "simon.legner@gmail.com";
       <p>
         zugx je zasebna, nekomercialna spletna stran z informacijami o voznem redu in podatki v
         realnem času za vlake v Avstriji, Nemčiji, Švici, Italiji, Hrvaški, Finski, Norveški,
-        Švedski, Danski, Estoniji, Latviji, Litvi, Romuniji, Sloveniji, Španiji in na Madžarskem. Ni
-        oglasov in ničesar ni mogoče kupiti.
+        Švedski, Danski, Estoniji, Latviji, Litvi, Romuniji, Sloveniji, Španiji, Franciji in na
+        Madžarskem. Ni oglasov in ničesar ni mogoče kupiti.
       </p>
       <h2>Ni povezave z ÖBB ali SŽ</h2>
       <p>
@@ -169,7 +169,7 @@ const EMAIL = "simon.legner@gmail.com";
       <p>
         zugx es un sitio web privado y sin ánimo de lucro con información de horarios y en tiempo
         real sobre trenes en Austria, Alemania, Suiza, Italia, Croacia, Finlandia, Noruega, Suecia,
-        Dinamarca, Estonia, Letonia, Lituania, Rumanía, Eslovenia, España y Hungría. No hay
+        Dinamarca, Estonia, Letonia, Lituania, Rumanía, Eslovenia, España, Hungría y Francia. No hay
         publicidad ni nada que comprar.
       </p>
       <h2>Sin vinculación con ÖBB</h2>
@@ -244,8 +244,8 @@ const EMAIL = "simon.legner@gmail.com";
       <p>
         zugx is a private, non-commercial website with timetable and realtime information on trains
         in Austria, Germany, Switzerland, Italy, Croatia, Finland, Norway, Sweden, Denmark, Estonia,
-        Latvia, Lithuania, Romania, Slovenia, Spain and Hungary. There is no advertising and nothing
-        to buy.
+        Latvia, Lithuania, Romania, Slovenia, Spain, Hungary and France. There is no advertising and
+        nothing to buy.
       </p>
       <h2>Not affiliated with ÖBB</h2>
       <p>

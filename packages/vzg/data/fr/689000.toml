@@ -1,0 +1,30 @@
+id = "689000"
+ref = "689000"
+name = "Ligne de Saint-Germain-du-Puy à Cosne"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.815
+length = 0.815
+speeds = [[0, 0.815, "", ""]]
+curves = [[0.33, 0.48, 650]]
+points = [
+  { km = 0.187, kind = "station", label = "Saint-Germain-du-Puy", uic = "8757640", pos = [47.09638, 2.4847] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "apm~G}xcNh@{a@g@i_@" },
+]
+posts = [[0, 47.09649, 2.48223]]
+
+[[connections]]
+km = 0.187
+station = "Saint-Germain-du-Puy"
+lines = [
+  { id = "690000", ref = "690000", name = "Ligne de Vierzon à Saincaize", km = 239.699 },
+]

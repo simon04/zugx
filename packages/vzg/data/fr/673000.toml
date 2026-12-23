@@ -1,0 +1,30 @@
+id = "673000"
+ref = "673000"
+name = "Ligne de Pamiers à Limoux"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.662
+length = 0.662
+speeds = [[0, 0.662, "", ""]]
+curves = []
+points = [
+  { km = 64.22, kind = "station", label = "Pamiers", uic = "8761134", pos = [43.11621, 1.61949], measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "czcfGkm{H}b@fL" },
+]
+posts = [[0, 43.11474, 1.62022]]
+
+[[connections]]
+km = 64.22
+station = "Pamiers"
+lines = [
+  { id = "672000", ref = "672000", name = "Ligne de Portet-Saint-Simon à Puigcerda", km = 64.22 },
+]

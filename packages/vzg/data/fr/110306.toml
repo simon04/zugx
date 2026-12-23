@@ -1,0 +1,26 @@
+id = "110306"
+ref = "110306"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 1.934
+kmTo = 2.814
+length = 0.879
+speeds = [[1.934, 2.814, 30, 30]]
+curves = [[2.084, 2.542, 260], [2.552, 2.705, 860]]
+points = [
+  { km = 2.097, kind = "signal", label = "C1655", signal = "main", dir = -1, measured = true },
+  { km = 2.705, kind = "signal", label = "C14", signal = "main", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.083, kmTo = 2.092, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{_ngHw_bn@dCvSOdFeA|EcBrCqChBsFbA{FF", v = 30 },
+]
+posts = [[2, 48.57335, 7.71501]]

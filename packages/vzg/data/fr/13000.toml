@@ -1,0 +1,41 @@
+id = "13000"
+ref = "13000"
+name = "Ligne de Vallentigny à Vitry-le-François"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.045
+kmTo = 32.819
+length = 32.83
+speeds = [[0.045, 32.819, 30, 30]]
+curves = [[0.499, 0.618, 1210], [0.628, 0.758, 2230], [1.176, 2.293, 1520], [9.631, 9.862, 2100], [13.87, 14.301, 1980], [22.806, 23.278, 1490], [25.317, 26.046, 2010], [29.596, 32.002, 1270]]
+points = [
+  { km = 32.819, kind = "station", label = "Vitry-le-François", uic = "8717427", pos = [48.71791, 4.58761] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.085, kmTo = 3.096, length = 11 },
+  { kind = "bridge", kmFrom = 3.451, kmTo = 3.462, length = 10 },
+  { kind = "bridge", kmFrom = 4.04, kmTo = 4.073, length = 33 },
+  { kind = "bridge", kmFrom = 29.734, kmTo = 29.747, length = 13 },
+  { kind = "bridge", kmFrom = 30.934, kmTo = 30.949, length = 15 },
+  { kind = "bridge", kmFrom = 31.131, kmTo = 31.153, length = 22 },
+  { kind = "bridge", kmFrom = 31.455, kmTo = 31.477, length = 22 },
+  { kind = "bridge", kmFrom = 32.173, kmTo = 32.184, length = 11 },
+  { kind = "bridge", kmFrom = 32.391, kmTo = 32.455, length = 63 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ehtfHmy~Zcy@qv@_HaFaIuDmHoB}Q_AsTlCgpKddBeqF|VmLo@wzMycBwQMgxBl]{RjGePlKooDpxCwLnGoOtAiNcAqOqGsKsJmGoJgDiHcFcQkCoQ{G_kA", v = 30 },
+]
+posts = [[1, 48.44941, 4.59389], [2, 48.45776, 4.59846], [3, 48.46666, 4.5966], [4, 48.47553, 4.59437], [5, 48.4844, 4.59215], [6, 48.49328, 4.58991], [7, 48.50215, 4.58769], [8, 48.51101, 4.58543], [9, 48.5199, 4.58316], [10, 48.52879, 4.58124], [11, 48.53777, 4.58035], [12, 48.54674, 4.57945], [13, 48.55572, 4.57856], [14, 48.5647, 4.57771], [15, 48.57359, 4.5793], [16, 48.58254, 4.58121], [17, 48.59144, 4.58311], [18, 48.60058, 4.58504], [19, 48.60926, 4.58688], [20, 48.61819, 4.58876], [21, 48.62709, 4.59064], [22, 48.636, 4.59252], [23, 48.64492, 4.59425], [24, 48.65379, 4.59232], [25, 48.66267, 4.59007], [26, 48.67126, 4.58632], [27, 48.67908, 4.5795], [28, 48.68688, 4.57272], [29, 48.69466, 4.56594], [30, 48.70268, 4.55986], [31, 48.71129, 4.56251], [32, 48.71608, 4.57347]]
+
+[[connections]]
+km = 32.819
+station = "Vitry-le-François"
+lines = [
+  { id = "70000", ref = "70000", name = "Ligne de Noisy-le-sec à Strasbourg-Ville", km = 204.898 },
+]

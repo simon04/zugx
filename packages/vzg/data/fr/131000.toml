@@ -1,0 +1,37 @@
+id = "131000"
+ref = "131000"
+name = "Ligne touristique du TTDA de CERNAY St André à SENTHEIM"
+operator = "Train Thur Doller Alsace"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 11.753
+length = 11.753
+speeds = [[0, 5.013, 30, 30], [5.013, 5.024, "", ""], [5.024, 7.258, 30, 30], [7.258, 7.261, "", ""], [7.261, 11.753, 30, 30]]
+curves = [[0.27, 0.44, 570], [1.32, 1.82, 1990], [5.4, 6.51, 600], [7.48, 7.77, 610], [7.97, 8.28, 1280], [8.77, 9.13, 1890], [10.95, 11.39, 1980]]
+points = [
+  { km = 0.075, kind = "station", label = "Sentheim", pos = [47.75254, 7.05752], uic = "8718246" },
+  { km = 2.675, kind = "stop", label = "Guewenheim", pos = [47.7487, 7.09157], uic = "8718245" },
+  { km = 5.954, kind = "station", label = "Burnhaupt", uic = "8718244", pos = [47.74203, 7.1335] },
+  { km = 9.107, kind = "stop", label = "Aspach", pos = [47.76937, 7.1423], uic = "8767414" },
+  { km = 11.735, kind = "stop", label = "Cernay St André", uic = "8718114", pos = [47.79106, 7.15509] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 5.013, kmTo = 5.024, length = 11 },
+  { kind = "bridge", kmFrom = 6.11, kmTo = 6.154, length = 44 },
+  { kind = "bridge", kmFrom = 6.23, kmTo = 6.265, length = 35 },
+  { kind = "bridge", kmFrom = 8.812, kmTo = 8.822, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "aumbHgfaj@fCi^x@atAjAiUjv@}iG", v = 30 },
+  { line = "gukbH{{mj@D[" },
+  { line = "aukbHw|mj@nFwc@LoLaBeO}DuLiGoHiJoDyl@U", v = 30 },
+  { line = "qwmbHq|pj@E?" },
+  { line = "wwmbHq|pj@aLCcHu@aSyKqGcCgb@}GsJmCejB}u@oMqI{Q{O", v = 30 },
+]
+posts = [[0, 47.75265, 7.05652], [1, 47.75181, 7.06979], [2, 47.75048, 7.08294], [3, 47.74781, 7.09571], [4, 47.74514, 7.10848], [5, 47.74247, 7.12125], [6, 47.74233, 7.13393], [7, 47.75073, 7.13688], [8, 47.75946, 7.13896], [9, 47.76822, 7.14181], [10, 47.77674, 7.14611], [11, 47.78524, 7.15047]]

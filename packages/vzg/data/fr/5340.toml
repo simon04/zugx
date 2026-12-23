@@ -1,0 +1,35 @@
+id = "5340"
+ref = "5340"
+name = "Raccordement de Vandières"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -1.18
+kmTo = 3.631
+length = 3.621
+speeds = [[-1.18, 3.631, 160, 160]]
+curves = [[0.818, 1.68, 1200], [2.097, 3.123, 1150]]
+points = [
+  { km = 3.631, kind = "halt", label = "Vandières", uic = "8719247", pos = [48.95212, 6.0394] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.066, kmTo = 2.113, length = 32 },
+  { kind = "bridge", kmFrom = 2.513, kmTo = 2.631, length = 80 },
+  { kind = "bridge", kmFrom = 2.849, kmTo = 2.865, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wq{iHmdsc@dEqk@nDc^|MefAvAmIbDsLdEyJbLwRpK_M|F{DdFsB|WwE", v = 160 },
+]
+posts = [[-1, 48.97036, 6.00393], [0, 48.96807, 6.01717], [1, 48.96619, 6.02593], [2, 48.96256, 6.03319], [3, 48.95741, 6.03775]]
+
+[[connections]]
+km = 3.631
+station = "Vandières"
+lines = [
+  { id = "90000", ref = "90000", name = "Ligne de Frouard à Novéant", km = 368.117 },
+]

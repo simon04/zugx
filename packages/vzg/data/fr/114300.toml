@@ -1,0 +1,62 @@
+id = "114300"
+ref = "114300"
+name = "Raccordement de Sarrebourg à Sarraltroff voie 1"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.159
+kmTo = 3.415
+length = 3.253
+speeds = [[0.159, 0.277, "", ""], [0.277, 3.415, 60, 60]]
+curves = [[0.262, 0.332, 1430], [0.342, 0.474, 540], [0.814, 1.034, 520], [1.845, 2.675, 2720], [2.685, 3.195, 900]]
+points = [
+  { km = 0.404, kind = "signal", label = "C906", signal = "main", measured = true },
+  { km = 0.488, kind = "station", label = "Sarrebourg", uic = "8721501", pos = [48.73809, 7.05283], measured = true },
+  { km = 0.623, kind = "signal", label = "C917", signal = "main", measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.243, kmTo = 0.306, length = 63 },
+  { kind = "bridge", kmFrom = 3.063, kmTo = 3.073, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qrrhHcvcj@zOgDjKPxOdFlRlLbMfL~i@hn@dVhl@", v = 60 },
+  { line = "w`nhHi|_j@|BbG" },
+]
+posts = [[3, 48.75722, 7.0702], [2, 48.7489, 7.06538], [1, 48.74159, 7.05746]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0.159
+kmTo = 3.419
+length = 3.257
+speeds = [[0.159, 0.278, "", ""], [0.278, 3.349, 60, 60], [3.349, 3.419, 110, 110]]
+curves = [[0.368, 0.469, 540], [0.817, 1.031, 510], [1.849, 2.689, 2730], [2.699, 3.189, 930]]
+points = [
+  { km = 0.352, kind = "signal", label = "C904", signal = "main", measured = true },
+  { km = 0.488, kind = "station", label = "Sarrebourg", uic = "8721501", pos = [48.73809, 7.05283], measured = true },
+  { km = 0.623, kind = "signal", label = "C915", signal = "main", measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.243, kmTo = 0.306, length = 63 },
+  { kind = "bridge", kmFrom = 3.065, kmTo = 3.076, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qrrhHcvcj@vBu@", v = 110 },
+  { line = "ynrhHywcj@bNcC|Kn@dRnH~OpKbMvLrg@tk@`Vrl@", v = 60 },
+  { line = "w`nhHi|_j@|BbG" },
+]
+posts = [[3, 48.75719, 7.07024], [2, 48.74888, 7.06542], [1, 48.74155, 7.05747]]
+
+[[connections]]
+km = 0.488
+station = "Sarrebourg"
+lines = [
+  { id = "70000", ref = "70000", name = "Ligne de Noisy-le-sec à Strasbourg-Ville", km = 431.825 },
+]

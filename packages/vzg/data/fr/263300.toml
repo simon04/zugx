@@ -1,0 +1,66 @@
+id = "263300"
+ref = "263300"
+name = "Raccordement de Beuvrages"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 246.548
+kmTo = 250.806
+length = 4.259
+speeds = [[246.548, 250.806, 40, 40]]
+curves = [[246.65, 246.792, 440], [246.802, 246.974, 870], [246.984, 247.173, 240], [247.183, 247.233, 1150], [247.342, 247.611, 340], [247.621, 247.8, 800], [247.929, 248.208, 1200], [248.818, 249.608, 360], [249.618, 249.868, 510], [249.878, 250.378, 2260], [250.388, 250.518, 210], [250.558, 250.698, 430]]
+points = [
+  { km = 246.548, kind = "station", label = "Beuvrages", uic = "8734316", pos = [50.38942, 3.50661] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 247.292, kmTo = 247.303, length = 11 },
+  { kind = "bridge", kmFrom = 247.638, kmTo = 247.668, length = 29 },
+  { kind = "bridge", kmFrom = 247.837, kmTo = 247.86, length = 22 },
+  { kind = "bridge", kmFrom = 248.342, kmTo = 248.36, length = 18 },
+  { kind = "bridge", kmFrom = 248.611, kmTo = 248.661, length = 50 },
+  { kind = "bridge", kmFrom = 248.816, kmTo = 248.833, length = 16 },
+  { kind = "bridge", kmFrom = 249.688, kmTo = 249.744, length = 56 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "arprHkllTz@wKdCyNbAsL[gG}DeUIkLxAuLzHwa@nIu|@fAcEpBoDpE_EnEcAtEv@nD`DhGrO~DlVjHjXfAbCrGxHnChI", v = 40 },
+]
+posts = [[247, 50.38774, 3.5153], [248, 50.38731, 3.52862], [249, 50.38457, 3.54198], [250, 50.37813, 3.5374]]
+
+[[tracks]]
+track = "2"
+kmFrom = 246.548
+kmTo = 250.806
+length = 4.258
+speeds = [[246.548, 250.806, 40, 40]]
+curves = [[246.65, 246.792, 440], [246.802, 246.984, 870], [246.994, 247.173, 230], [247.183, 247.233, 1080], [247.342, 247.611, 330], [247.621, 247.8, 800], [247.939, 248.118, 740], [248.818, 249.608, 360], [249.618, 249.868, 510], [249.878, 250.378, 2260], [250.388, 250.518, 210], [250.558, 250.698, 430]]
+points = [
+  { km = 246.548, kind = "station", label = "Beuvrages", uic = "8734316", pos = [50.38942, 3.50661] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 247.295, kmTo = 247.306, length = 11 },
+  { kind = "bridge", kmFrom = 247.639, kmTo = 247.668, length = 29 },
+  { kind = "bridge", kmFrom = 247.837, kmTo = 247.86, length = 23 },
+  { kind = "bridge", kmFrom = 248.342, kmTo = 248.36, length = 18 },
+  { kind = "bridge", kmFrom = 248.611, kmTo = 248.661, length = 50 },
+  { kind = "bridge", kmFrom = 248.816, kmTo = 248.833, length = 16 },
+  { kind = "bridge", kmFrom = 249.688, kmTo = 249.744, length = 56 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "arprHkllTz@wKdCyNhAsM[kF{DyTMyKtAmLxGk]|D_^rDcc@fAcEpBoDpE_EnEcAtEv@nD`DhGrO~DlVjHjXfAbCrGxHnChI", v = 40 },
+]
+posts = [[247, 50.38773, 3.51529], [248, 50.38728, 3.52861], [249, 50.38457, 3.54198], [250, 50.37813, 3.5374]]
+
+[[connections]]
+km = 246.548
+station = "Beuvrages"
+lines = [
+  { id = "262000", ref = "262000", name = "Ligne de Douai à Blanc-Misseron", km = 246.304 },
+  { id = "267000", ref = "267000", name = "Ligne de Fives à Hirson", km = 43.657 },
+]

@@ -1,0 +1,101 @@
+id = "984000"
+ref = "984000"
+name = "Ligne de Quai-d'Orsay à Paris-Austerlitz"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.707
+length = 3.707
+speeds = [[0, 0.334, 60, 60], [0.334, 1.655, 50, 50], [1.655, 3.707, 60, 60]]
+curves = [[0.5, 0.61, 1410], [0.62, 0.75, 550], [0.78, 1.03, 440], [1.04, 1.22, 1410], [1.33, 1.66, 580], [1.71, 1.82, 590], [1.83, 2.21, 2470], [2.58, 2.78, 380], [3.31, 3.51, 220], [3.54, 3.65, 220]]
+points = [
+  { km = 0, kind = "station", label = "Musée d'Orsay", pos = [48.86059, 2.32591], uic = "8754730" },
+  { km = 1.546, kind = "station", label = "Saint-Michel", pos = [48.85329, 2.34351] },
+  { km = 1.666, kind = "station", label = "Saint-Michel Notre-Dame", uic = "8754731", pos = [48.85335, 2.34578] },
+  { km = 2.034, kind = "station", label = "Maubert - Mutualité", pos = [48.85006, 2.34843] },
+  { km = 3.304, kind = "station", label = "Quai de la Rapée", pos = [48.84648, 2.3659] },
+  { km = 3.628, kind = "station", label = "Gare d'Austerlitz", uic = "8754700", pos = [48.8424, 2.36499] },
+  { km = 3.707, kind = "station", label = "Paris Austerlitz", uic = "8754700", pos = [48.84124, 2.36646] },
+  { km = 3.707, kind = "station", label = "Paris Austerlitz RER", uic = "8754702", pos = [48.84063, 2.367] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 2.725, length = 2725 },
+  { kind = "tunnel", kmFrom = 3.052, kmTo = 3.21, length = 158 },
+  { kind = "tunnel", kmFrom = 3.337, kmTo = 3.707, length = 370 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}afiHsieMjGqX", tunnel = true, v = 60 },
+  { line = "qyeiHecfM|F_Zf@mLrA{HrEcK~H}L`EyJ`A{E", tunnel = true, v = 50 },
+  { line = "_udiHgbiMnA_HzIcYjKif@tAwD", tunnel = true, v = 60 },
+  { line = "qxciHmrkMz@wA", v = 60 },
+  { line = "uvciHeukMP]", tunnel = true, v = 60 },
+  { line = "cvciHcvkMXc@", v = 60 },
+  { line = "iuciHgwkMT_@", tunnel = true, v = 60 },
+  { line = "stciHgxkMx@uA", v = 60 },
+  { line = "yrciH}zkMLU", tunnel = true, v = 60 },
+  { line = "krciHs{kM~EiI", v = 60 },
+  { line = "kkciH}elMhEmH", tunnel = true, v = 60 },
+  { line = "aeciHkolMbDqF", v = 60 },
+  { line = "}_ciH}vlMvBcCtHoAlDwC", tunnel = true, v = 60 },
+]
+posts = [[0, 48.86063, 2.32618], [1, 48.85722, 2.33872], [2, 48.8519, 2.34955], [3, 48.84712, 2.36094]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0
+kmTo = 3.844
+length = 3.844
+speeds = [[0, 0.334, 60, 60], [0.334, 0.412, 50, 50], [0.412, 0.481, "", ""], [0.481, 1.635, 50, 50], [1.635, 1.907, "", ""], [1.907, 3.385, 60, 60], [3.385, 3.446, "", ""], [3.446, 3.844, 60, 60]]
+curves = [[0.63, 0.75, 1410], [0.76, 0.89, 530], [0.92, 1.16, 440], [1.17, 1.35, 1370], [1.46, 1.66, 1090], [1.67, 1.77, 500], [1.78, 1.81, 2010], [1.82, 1.96, 680], [1.97, 2.35, 2480], [2.72, 2.91, 380], [3.44, 3.64, 230], [3.67, 3.79, 220]]
+points = [
+  { km = 0, kind = "station", label = "Musée d'Orsay", pos = [48.86059, 2.32591], uic = "8754730" },
+  { km = 1.685, kind = "station", label = "Saint-Michel", pos = [48.85329, 2.34351] },
+  { km = 1.804, kind = "station", label = "Saint-Michel Notre-Dame", uic = "8754731", pos = [48.85335, 2.34578] },
+  { km = 2.172, kind = "station", label = "Maubert - Mutualité", pos = [48.85006, 2.34843] },
+  { km = 3.446, kind = "station", label = "Quai de la Rapée", pos = [48.84648, 2.3659] },
+  { km = 3.765, kind = "station", label = "Gare d'Austerlitz", uic = "8754700", pos = [48.8424, 2.36499] },
+  { km = 3.844, kind = "station", label = "Paris Austerlitz", uic = "8754700", pos = [48.84124, 2.36646] },
+  { km = 3.844, kind = "station", label = "Paris Austerlitz RER", uic = "8754702", pos = [48.84063, 2.367] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 2.862, length = 2862 },
+  { kind = "tunnel", kmFrom = 3.189, kmTo = 3.346, length = 157 },
+  { kind = "tunnel", kmFrom = 3.385, kmTo = 3.446, length = 61 },
+  { kind = "tunnel", kmFrom = 3.474, kmTo = 3.844, length = 370 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}afiHsieMjGqX", tunnel = true, v = 60 },
+  { line = "qyeiHecfMz@}D", tunnel = true, v = 50 },
+  { line = "uweiHcifMs@hD", tunnel = true },
+  { line = "iyeiHycfMvFiYf@mLrA{HrEcK~H}LvBaF", tunnel = true, v = 50 },
+  { line = "iydiHqvhMvAqDfC}M", tunnel = true },
+  { line = "irdiHakiM|IcYhKif@tAuD", tunnel = true, v = 60 },
+  { line = "kxciHerkMx@wA", v = 60 },
+  { line = "qvciH}tkMR]", tunnel = true, v = 60 },
+  { line = "}uciH{ukMXa@", v = 60 },
+  { line = "cuciH}vkMTa@", tunnel = true, v = 60 },
+  { line = "mtciH_xkMx@uA", v = 60 },
+  { line = "srciHuzkMJS", tunnel = true, v = 60 },
+  { line = "grciHi{kM`FkI", v = 60 },
+  { line = "ekciHuelMfEoH", tunnel = true, v = 60 },
+  { line = "}dciHeolMp@gA", v = 60 },
+  { line = "kcciHmqlMhA{B", tunnel = true },
+  { line = "aaciHiulMb@s@", v = 60 },
+  { line = "}_ciH}vlMvBcCtHoAlDwC", tunnel = true, v = 60 },
+]
+posts = [[0, 48.86063, 2.32618], [1, 48.85775, 2.33702], [2, 48.85251, 2.34791], [3, 48.84797, 2.35959]]
+
+[[connections]]
+km = 3.304
+station = "Quai de la Rapée"
+lines = [
+  { id = "981000", ref = "981000", name = "Ligne de Paris-Nord à Paris-Gare-de-Lyon", km = 0.581 },
+]

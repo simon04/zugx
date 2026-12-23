@@ -923,3 +923,68 @@ lineRef = '^\d{1,3}[a-z]?( \(\d\))?$'
 osmRailwayRoutes = true
 # km positions only here and there: a line's ends come from its ways where they span too little
 osmFewPositions = true
+
+[fr]
+name = { de = "Frankreich", en = "France", it = "Francia", sl = "Francija", es = "Francia" }
+uic = "87"
+timezone = "Europe/Paris"
+# SNCF Voyageurs' "Horaires SNCF" (TGV INOUI, OUIGO, Intercités, TER, Lyria, ICE; no Transilien/RER,
+# no Eurostar), new almost every day, ~5 months ahead. ODbL plus SNCF's licence FAQ: derived data
+# under ODbL too and updated with every new version, so rebuild it every day or two (docs/data-flow.md,
+# question to SNCF: docs/licence-requests/fr-sncf.md). Download by hand into .cache/fr-sncf.
+feeds = [".cache/fr-sncf/gtfs.zip"]
+licence = { name = "ODbL 1.0", url = "https://opendatacommons.org/licenses/odbl/1-0/", source = "SNCF Voyageurs (data.sncf.com)", page = "https://data.sncf.com/explore/dataset/horaires-sncf/" }
+day = "2027-03-09"
+trainRuns = true
+# SNCF's own names, with diacritics (ÖBB HAFAS writes them without)
+gtfsStationNames = true
+# station ids are the 5-digit national codes (first fixups); HAFAS numbers French stations 87 + code
+localStationPrefix = "87"
+fixups = [
+  # coaches (Car TER, Car à réservation) are partly on rail routes: out by the trip's mode
+  "delete from stop_times where trip_id glob '*:CTE:*' or trip_id glob '*:CRE:*'",
+  "delete from trips where trip_id glob '*:CTE:*' or trip_id glob '*:CRE:*'",
+  # stop ids without spaces ("StopPoint:OCETrain TER-87581009"): the journey search's file splits there
+  "update stops set stop_id = replace(stop_id, ' ', '_') where stop_id like '% %'",
+  "update stop_times set stop_id = replace(stop_id, ' ', '_') where stop_id like '% %'",
+  # stations "StopArea:OCE87571000" (87 + code + check digit) → "57100"; abroad the 7-digit UIC number
+  """
+  update stops set parent_station = case when parent_station like 'StopArea:OCE87%'
+    then substr(parent_station, 15, 5) else substr(parent_station, 13, 7) end
+  where parent_station like 'StopArea:OCE%'
+  """,
+  """
+  update stops set stop_id = case when stop_id like 'StopArea:OCE87%'
+    then substr(stop_id, 15, 5) else substr(stop_id, 13, 7) end
+  where stop_id like 'StopArea:OCE%'
+  """,
+  "update stops set stop_name = replace(stop_name, ' Hall 1 - 2', '') where stop_name like 'Paris %'",
+  # the tram-trains (Mulhouse – Thann, Nantes – Clisson/Châteaubriant …) are trams in the feed
+  "update routes set route_type = 2 where route_type = 0",
+  # the train number is the headsign, the product the part of the trip id after the number
+  # ("OCESN12100F1187_F:OUI:FR:Line:…"): OUI TGV INOUI, OGO OUIGO, TRN OUIGO train classique, LYR
+  # Lyria (TGV), ICN Intercités de nuit, TT tram-train, NAV the shuttle Tours – St-Pierre-des-Corps
+  """
+  update trips set trip_short_name = (
+    case substr(trip_id, instr(trip_id, ':') + 1, instr(substr(trip_id, instr(trip_id, ':') + 1), ':') - 1)
+      when 'OUI' then 'TGV' when 'LYR' then 'TGV' when 'OGO' then 'OUIGO' when 'TRN' then 'OUIGO'
+      when 'ICE' then 'ICE' when 'IC' then 'IC' when 'ICN' then 'ICN' when 'TT' then 'TT'
+      else 'TER' end
+    ) || ' ' || ltrim(trip_headsign, '0')
+  where trip_headsign glob '[0-9]*'
+  """,
+  """
+  update trips set trip_headsign = (
+    select s.stop_name from stop_times st join stops s using (stop_id)
+     where st.trip_id = trips.trip_id order by st.stop_sequence desc limit 1)
+  """,
+]
+osm = "france"
+# RFN line numbers of SNCF Réseau ("830000" Paris-Lyon – Marseille), in OSM without leading zeros
+# ("5000" LGV Est = 005000). The 4-digit ones are listed, as DB's lines at the border have 4 too
+lineRef = '^(\d{5,6}|[12356]000|13\d{2}|53\d{2})$'
+# a few ways carry the timetable number too ("890000,191", "854000;240") or the zeros ("001000")
+osmRefDrop = '^0+(?=\d)|[,;] ?\d{3}$'
+# gaps and slips in the km positions would cut long lines to their longest clean stretch
+osmFewPositions = 0.9
+osmPlainTracks = true

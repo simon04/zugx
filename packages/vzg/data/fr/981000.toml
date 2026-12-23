@@ -1,0 +1,96 @@
+id = "981000"
+ref = "981000"
+name = "Ligne de Paris-Nord à Paris-Gare-de-Lyon"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.236
+length = 5.236
+speeds = [[0, 0.295, 60, 60], [0.295, 0.34, "", ""], [0.34, 0.413, 60, 60], [0.413, 2.193, 80, 80], [2.193, 2.411, 60, 60], [2.411, 2.511, 60, 80], [2.511, 3.131, 60, 60], [3.131, 3.357, 70, 70], [3.357, 3.567, 80, 80], [3.567, 4.411, 90, 90], [4.411, 4.578, 70, 70], [4.578, 5.169, 60, 60], [5.169, 5.236, 40, 40]]
+curves = [[0.1, 0.19, 850], [1.07, 1.37, 2160], [1.38, 1.54, 930], [2.14, 2.65, 590], [3.11, 3.39, 1340], [3.4, 3.81, 800], [4.38, 4.61, 390], [4.75, 4.95, 500]]
+points = [
+  { km = 0.043, kind = "station", label = "Gare de Lyon", uic = "8768600", pos = [48.84517, 2.37256] },
+  { km = 0.581, kind = "station", label = "Quai de la Rapée", pos = [48.84648, 2.3659] },
+  { km = 1.198, kind = "station", label = "Sully - Morland", pos = [48.8514, 2.36182] },
+  { km = 1.542, kind = "station", label = "Saint-Paul", pos = [48.85538, 2.36041] },
+  { km = 1.695, kind = "station", label = "Pont Marie", pos = [48.85379, 2.35659] },
+  { km = 2.232, kind = "station", label = "Hôtel de Ville", pos = [48.85754, 2.35154] },
+  { km = 2.551, kind = "station", label = "Châtelet", pos = [48.85878, 2.34741] },
+  { km = 2.872, kind = "station", label = "Châtelet - Les Halles", pos = [48.86164, 2.34704], uic = "8775860" },
+  { km = 2.964, kind = "station", label = "Les Halles", pos = [48.86245, 2.34606] },
+  { km = 2.992, kind = "stop", label = "Châtelet - Les Halles", pos = [48.86278, 2.34641] },
+  { km = 3.061, kind = "station", label = "Étienne Marcel", pos = [48.86387, 2.34903] },
+  { km = 3.553, kind = "station", label = "Sentier", pos = [48.86772, 2.34576] },
+  { km = 3.942, kind = "station", label = "Bonne Nouvelle", pos = [48.87053, 2.34875] },
+  { km = 4.534, kind = "station", label = "Poissonnière", pos = [48.87712, 2.34874] },
+  { km = 5.146, kind = "station", label = "Paris Gare du Nord", uic = "8727100", pos = [48.88099, 2.35698] },
+  { km = 5.156, kind = "station", label = "Gare du Nord", pos = [48.87957, 2.35721] },
+  { km = 5.236, kind = "station", label = "Magenta", uic = "8728187", pos = [48.8808, 2.35871] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 5.236, length = 5236 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{xbiH_qnM{ChGeFxG", tunnel = true, v = 60 },
+  { line = "}dciH{_nM{@nA", tunnel = true },
+  { line = "yfciHk}mMcBbC", tunnel = true, v = 60 },
+  { line = "}iciHgymMg]ff@}KnSmIhZwGt[", tunnel = true, v = 80 },
+  { line = "iheiHoejM_CzFkClD", tunnel = true, v = 60 },
+  { line = "upeiHexiMyCjC", tunnel = true, v = 80 },
+  { line = "oueiHysiMm`@vM", tunnel = true, v = 60 },
+  { line = "}vfiHaeiMqKdB", tunnel = true, v = 70 },
+  { line = "ocgiH{aiMuJ@", tunnel = true, v = 80 },
+  { line = "eogiHyaiMkJmCk_@{U", tunnel = true, v = 90 },
+  { line = "}zhiHc}iMkFqG", tunnel = true, v = 70 },
+  { line = "ibiiHuejMiJwQyLuL", tunnel = true, v = 60 },
+  { line = "m{iiHcfkMkBkA", tunnel = true, v = 40 },
+]
+posts = [[0, 48.84382, 2.37344], [1, 48.85056, 2.36442], [2, 48.85578, 2.35351], [3, 48.86285, 2.34638], [4, 48.87152, 2.34741], [5, 48.87879, 2.3551]]
+
+[[connections]]
+km = 0.043
+station = "Gare de Lyon"
+lines = [
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", km = -0.048 },
+  { id = "956000", ref = "956000", name = "Ligne de Paris-Bastille à Marles-en-Brie", km = 21.425 },
+]
+
+[[connections]]
+km = 4.534
+station = "Poissonnière"
+lines = [
+  { id = "979000", ref = "979000", name = "Ligne de Magenta à Bezons (EOLE)", km = 0.566 },
+]
+
+[[connections]]
+km = 5.146
+station = "Paris Gare du Nord"
+lines = [
+  { id = "1000", ref = "1000", name = "Voie 7", km = 0.36 },
+  { id = "1379", ref = "1379", name = "Raccordement de la ligne EOLE à la ligne Paris-Mulhouse", km = 0.233 },
+  { id = "25000", ref = "25000", name = "Voie 3", km = -0.645 },
+  { id = "272000", ref = "272000", name = "Ligne de Paris-Nord à Lille", km = -0.054 },
+]
+
+[[connections]]
+km = 5.156
+station = "Gare du Nord"
+lines = [
+  { id = "979000", ref = "979000", name = "Ligne de Magenta à Bezons (EOLE)", km = 0 },
+]
+
+[[connections]]
+km = 5.236
+station = "Magenta"
+lines = [
+  { id = "1000", ref = "1000", name = "Voie 7", km = 0.331 },
+  { id = "1379", ref = "1379", name = "Raccordement de la ligne EOLE à la ligne Paris-Mulhouse", km = 0.396 },
+  { id = "25000", ref = "25000", name = "Voie 3", km = -0.664 },
+  { id = "272000", ref = "272000", name = "Ligne de Paris-Nord à Lille", km = 0.051 },
+]

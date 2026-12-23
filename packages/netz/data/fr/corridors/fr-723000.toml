@@ -1,0 +1,55 @@
+id = "fr-723000"
+name = "Marvejols – La Bastide-St-Laurent-les-B."
+day = "2027-03-09"
+begin = "2026-12-22"
+end = "2027-05-31"
+source = "SNCF Voyageurs (data.sncf.com) 2027 (ODbL 1.0)"
+stations = [
+  { id = "78328", name = "Marvejols", km = 610.1, major = true, hafasId = "8703932" },
+  { id = "78329", name = "Chirac", km = 613, major = false, hafasId = "8703100" },
+  { id = "78330", name = "Le Monastier", km = 615.2, major = true, hafasId = "8703718" },
+  { id = "78351", name = "Les Salelles", km = 619.6, major = false, hafasId = "8703784" },
+  { id = "78353", name = "Chanac", km = 625.7, major = false, hafasId = "8703034" },
+  { id = "78354", name = "Le Bruel", km = 627, major = false, hafasId = "8703690" },
+  { id = "78356", name = "Barjac", km = 632.3, major = false, hafasId = "8702773" },
+  { id = "11186", name = "Balsièges Bourg", km = 637.4, major = false, hafasId = "8702765" },
+  { id = "78360", name = "Mende", km = 644.7, major = false, hafasId = "8703965" },
+  { id = "78364", name = "Bagnols - Chadenet", km = 658.9, major = false, hafasId = "8702759" },
+  { id = "78365", name = "Allenc", km = 662.6, major = false, hafasId = "8702645" },
+  { id = "78367", name = "Belvezet", km = 674.3, major = false, hafasId = "8702810" },
+  { id = "77514", name = "Chasseradès", km = 683.8, major = false, hafasId = "8703055" },
+  { id = "77517", name = "La Bastide-St-Laurent-les-B.", km = 692.5, major = true, hafasId = "8700123" },
+]
+blocks = { up = [], down = [], known = [[610.1, 613], [613, 615.2], [615.2, 619.6], [619.6, 625.7], [625.7, 627], [627, 632.3], [632.3, 637.4], [637.4, 644.7], [644.7, 658.9], [658.9, 662.6], [662.6, 674.3], [674.3, 683.8], [683.8, 692.5]], places = [684.161, 684.367, 684.624, 684.644, 684.796] }
+minRun = { TER = [[3.5, 3.5], [2.6, 2.6], [4.4, 4.4], [6.1, 6.1], [1.3, 1.3], [5.3, 5.3], [5.1, 5.1], [7.3, 7.3], [21.3, 21.3], [4.4, 4.4], [15.5, 15.5], [11.3, 11.3], [4.1, 4.1]], IC = [[3.5, 3.5], [2.6, 2.6], [4.4, 4.4], [6.1, 6.1], [1.3, 1.3], [5.3, 5.3], [5.1, 5.1], [7.3, 7.3], [21.3, 21.3], [4.4, 4.4], [15.5, 15.5], [11.3, 11.3], [3.5, 3.5]] }
+tracks = [[610.1, 692.5, 1]]
+format = 2
+texts = ["Mende", "Nîmes Centre", "Marvejols", "La Bastide-St-Laurent-les-B.", "Béziers", "Saint-Chély-d'Apcher", "Clermont-Ferrand", "Millau", "Montpellier Saint-Roch"]
+calendars = ["AgQIECBAgQIEAAAAAAAABAgQEECA", "ocPHjx48ePHgAAAAAAAAA8aPDjwA", "ocPHjx48ePHgAAAAAAAAA8YPDjwA", "FCgQIECBAgQIAAAAAAAAABEgYIEA", "q9fv379+/fv379+/Pv379+7fn36A", "n7+/fv379+/YAAAAAAAAB71+/fuA", "IEBAgQIECBAgAAAAAAAAAEKBAgQA", "//////////////////////////+A", "v/+/fv37///YAAAAAAAAD73+/fuA", "AABAgQIEAAAgAAAAAAAAAEIBAgQA", "AABAgQIEAAAgQIECBAAAIEIBAgQA", "////////////////v/////////+A", "AAAAAAAAAAAAAAAAQAAAAAAAAAAA", "FChQoUKFAgQoAAAAAAAACFMhYoUA", "o8ePHjx4+fPAAAAAAAAAB4yeHHiA", "HDAgQIEDBggQAAAAAAAAACFAwQIA", "o8fPnz58+fPgAAAAAAAAB86fHnyA", "AAgQIECAAAQIAAAAAAAACBAgIIEA", "AAgQIECAAAQIECBAQAAECBAgIIEA"]
+trains = [
+  ["TER", "877701", 1, 0, 1, 0, "8,,286 1,22,0 1,5,0 1,17,0 1,12,0 1,11,"],
+  ["TER", "877703", 1, 0, 1, 1, "8,,346 1,23,0 1,5,0 1,17,0 1,13,0 1,11,"],
+  ["TER", "878981", 1, 2, 0, 2, "0,,420 1,4,0 1,4,1 1,6,0 1,8,0 1,3,0 1,6,0 1,7,0 1,10,"],
+  ["TER", "878907", 1, 0, 3, 3, "8,,520 1,23,0 1,5,0 1,17,0 1,13,0 1,11,"],
+  ["TER", "878950", -1, 4, 5, 4, "2,,590 -2,7,"],
+  ["TER", "877713", 1, 0, 1, 5, "8,,705 1,23,0 1,5,0 1,16,0 1,13,0 1,11,"],
+  ["TER", "877723", 1, 0, 1, 6, "8,,705 1,23,0 1,5,0 1,16,0 1,13,0 1,11,"],
+  ["TER", "878957", 1, 5, 4, 4, "0,,726 2,7,"],
+  ["IC", "15940", -1, 4, 6, 7, "2,,766 -2,7,"],
+  ["TER", "877706", -1, 1, 0, 8, "13,,860 -1,11,0 -1,13,0 -1,17,0 -1,5,0 -1,23,"],
+  ["TER", "877716", -1, 1, 0, 9, "13,,860 -1,11,0 -1,13,0 -1,17,0 -1,5,0 -1,23,"],
+  ["TER", "878956", -1, 7, 5, 10, "2,,891 -2,7,"],
+  ["TER", "878984", -1, 0, 2, 9, "8,,971 -1,9,0 -1,7,0 -1,6,0 -1,3,0 -1,8,0 -1,6,1 -1,3,0 -1,5,"],
+  ["IC", "15941", 1, 6, 4, 11, "0,,974 2,7,"],
+  ["IC", "15941", 1, 6, 4, 12, "0,,977 2,7,"],
+  ["TER", "877715", 1, 0, 1, 13, "8,,1014 1,23,0 1,5,1 1,16,1 1,12,1 1,11,"],
+  ["TER", "878959", 1, 5, 4, 10, "0,,1023 1,4,1 1,3,"],
+  ["TER", "878987", 1, 2, 3, 9, "0,,1040 1,4,0 1,4,0 1,6,0 1,8,0 1,2,1 1,6,0 1,6,1 1,9,25 1,22,1 1,5,1 1,17,1 1,12,1 1,11,"],
+  ["TER", "878986", -1, 0, 2, 14, "8,,1050 -1,9,0 -1,7,0 -1,6,0 -1,3,0 -1,8,0 -1,6,1 -1,3,0 -1,5,"],
+  ["TER", "877712", -1, 1, 0, 15, "13,,1225 -1,11,0 -1,12,0 -1,17,0 -1,6,0 -1,23,"],
+  ["TER", "877712", -1, 1, 0, 16, "13,,1225 -1,11,0 -1,12,0 -1,17,0 -1,5,1 -1,22,"],
+  ["TER", "877714", -1, 1, 2, 17, "13,,1225 -1,11,1 -3,33,1 -1,23,5 -8,42,"],
+  ["TER", "878969", -1, 8, 5, 18, "2,,1344 -2,7,"],
+  ["TER", "878991", 1, 2, 0, 17, "0,,1356 8,43,"],
+]
+turns = [[12, 17, 9, 1], [21, 23, 17, 1]]

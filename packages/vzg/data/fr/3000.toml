@@ -1,0 +1,35 @@
+id = "3000"
+ref = "3000"
+name = "Ligne de Longueville à Esternay"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 88.36
+kmTo = 95.06
+length = 6.692
+speeds = [[88.36, 94.342, 70, 70], [94.342, 94.426, 30, 30], [94.426, 95.06, "", ""]]
+curves = [[88.39, 88.42, 220], [88.459, 88.698, 430], [88.836, 89.015, 650], [89.879, 90.448, 510], [90.498, 91.252, 500], [91.362, 92.242, 660], [92.312, 92.631, 590], [93.219, 93.519, 620], [94.261, 94.882, 820]]
+points = [
+  { km = 88.36, kind = "station", label = "Longueville", uic = "8711613", pos = [48.51362, 3.25029] },
+  { km = 90.081, kind = "station", label = "Sainte-Colombe Septveilles", uic = "8711617", pos = [48.52939, 3.25571] },
+  { km = 93.299, kind = "station", label = "Champbenoist - Poigny", uic = "8711587", pos = [48.54544, 3.28707] },
+  { km = 94.996, kind = "station", label = "Provins", uic = "8711616", pos = [48.55557, 3.30272], measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{pbgHmpyRkDlCwE`A_P_C}r@sa@mEaEwCuFgBiHu@qGw@}QgDsMgDiFiEeDeEmAaLe@sEcAyFsDaEkF{DiHcBsGoAkYsAoJqTgu@gFwIuf@oh@", v = 70 },
+  { line = "__jgHisbSoByC", v = 30 },
+  { line = "objgHcxbSeDeIuBiIyCyY" },
+]
+posts = [[89, 48.5204, 3.24897], [90, 48.52862, 3.2547], [91, 48.53282, 3.26604], [92, 48.54077, 3.27111], [93, 48.54405, 3.28357], [94, 48.55045, 3.29275], [95, 48.55559, 3.30297]]
+
+[[connections]]
+km = 88.36
+station = "Longueville"
+lines = [
+  { id = "1000", ref = "1000", name = "Voie 7", km = 88.176 },
+]

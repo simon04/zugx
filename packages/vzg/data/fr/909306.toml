@@ -1,0 +1,31 @@
+id = "909306"
+ref = "909306"
+name = "Raccordement de Montmélian"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.814
+length = 0.814
+speeds = [[0, 0.814, 30, 30]]
+curves = [[0.06, 0.33, 200], [0.34, 0.38, 910], [0.39, 0.71, 710]]
+points = [
+  { km = 0.191, kind = "station", label = "Montmélian", uic = "8774118", pos = [45.50308, 6.04382] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "oyutGer{c@}Ee@{CuDcD{YwEeN", v = 30 },
+]
+posts = [[0, 45.50056, 6.04467]]
+
+[[connections]]
+km = 0.191
+station = "Montmélian"
+lines = [
+  { id = "900000", ref = "900000", name = "Ligne de la Maurienne", km = 150.939 },
+  { id = "909000", ref = "909000", name = "Ligne de Grenoble à Montmélian", km = 49.796 },
+]

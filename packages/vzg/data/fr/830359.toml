@@ -1,0 +1,36 @@
+id = "830359"
+ref = "830359"
+name = "Virgule d'Avignon"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 743.788
+kmTo = 745.252
+length = 1.456
+speeds = [[743.788, 745.252, 60, 60]]
+curves = [[743.96, 744.341, 970], [744.351, 744.74, 210], [744.75, 744.79, 820]]
+points = [
+  { km = 745.249, kind = "station", label = "Avignon TGV", uic = "8798190", pos = [43.92178, 4.78607] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 744.419, kmTo = 744.48, length = 61 },
+  { kind = "bridge", kmFrom = 745.135, kmTo = 745.155, length = 20 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qkbkG_yg\\~S_CzLvA", v = 60 },
+  { line = "uhakGgzg\\zAnA", tunnel = true, v = 60 },
+  { line = "yeakGwwg\\nB`FNbGgJ~f@", v = 60 },
+]
+posts = [[744, 43.92463, 4.79693], [745, 43.92078, 4.79032]]
+
+[[connections]]
+km = 745.249
+station = "Avignon TGV"
+lines = [
+  { id = "752000", ref = "752000", name = "Ligne de Combs-la-Ville à Saint-Louis (LGV)", km = 625.162 },
+]

@@ -1,0 +1,72 @@
+id = "269000"
+ref = "269000"
+name = "Ligne de Fives à Baisieux"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 2.22
+kmTo = 13.782
+length = 11.687
+speeds = [[2.22, 7.518, 120, 120], [7.518, 7.55, "", ""], [7.55, 13.782, 120, 120]]
+curves = [[2.365, 2.793, 500], [2.8, 2.839, 2020], [2.846, 3.065, 1210], [3.76, 4.041, 2360], [4.625, 5.1, 1490]]
+points = [
+  { km = 2.348, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = 1 },
+  { km = 2.456, kind = "signal", signal = "station_distant", dir = 1 },
+  { km = 2.579, kind = "signal", signal = "main", dir = 1 },
+  { km = 2.701, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 2.853, kind = "stop", label = "Lezennes", uic = "8728710", pos = [50.62051, 3.09896], measured = true },
+  { km = 3.539, kind = "signal", signal = "main", dir = 1 },
+  { km = 4.096, kind = "station", label = "Hellemmes", uic = "8728606", pos = [50.62275, 3.11534], measured = true },
+  { km = 4.196, kind = "station", label = "Square Flandres", pos = [50.62516, 3.11609] },
+  { km = 4.517, kind = "signal", signal = "station_distant", dir = 1 },
+  { km = 5.004, kind = "signal", signal = "main", dir = 1 },
+  { km = 5.1, kind = "station", label = "Pont de Bois", uic = "8728683", pos = [50.62427, 3.12801], measured = true },
+  { km = 5.773, kind = "signal", signal = "station_distant", dir = 1 },
+  { km = 6.3, kind = "stop", label = "Annappes", uic = "8728685", pos = [50.62283, 3.14706], measured = true },
+  { km = 6.482, kind = "signal", signal = "main", dir = 1 },
+  { km = 7.258, kind = "station", label = "Ascq", uic = "8728686", pos = [50.62198, 3.15974], measured = true },
+  { km = 12.559, kind = "station", label = "Baisieux", uic = "8728687", pos = [50.61859, 3.23467], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.51, kmTo = 2.531, length = 27 },
+  { kind = "bridge", kmFrom = 4.408, kmTo = 4.444, length = 36 },
+  { kind = "bridge", kmFrom = 6.589, kmTo = 6.604, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cc~sHoszQaCzBxFgHtCsInAeKJyJsCun@sB}XwDm]_Gcy@w@q[xM{_F", v = 120 },
+  { line = "w`~sHc{hRJyA" },
+  { line = "k`~sH}}hRnVsdP", v = 120 },
+]
+posts = [[3, 50.62075, 3.10099], [4, 50.62259, 3.11412], [5, 50.62408, 3.12819], [6, 50.62317, 3.14225], [7, 50.62222, 3.15636], [8, 50.62136, 3.17034], [9, 50.62075, 3.18444], [10, 50.62014, 3.19855], [11, 50.61953, 3.21267], [12, 50.61892, 3.22678], [13, 50.61833, 3.24094]]
+
+[[tracks]]
+track = "2"
+kmFrom = 2.22
+kmTo = 13.782
+length = 11.521
+speeds = [[2.22, 13.782, 120, 120]]
+curves = [[2.315, 2.774, 530], [2.783, 2.84, 2390], [2.85, 2.935, 1210], [4.611, 5.106, 1490]]
+points = [
+  { km = 2.853, kind = "stop", label = "Lezennes", uic = "8728710", pos = [50.62051, 3.09896], measured = true },
+  { km = 4.096, kind = "station", label = "Hellemmes", uic = "8728606", pos = [50.62275, 3.11534], measured = true },
+  { km = 5.1, kind = "station", label = "Pont de Bois", uic = "8728683", pos = [50.62427, 3.12801], measured = true },
+  { km = 6.3, kind = "stop", label = "Annappes", uic = "8728685", pos = [50.62283, 3.14706], measured = true },
+  { km = 7.258, kind = "station", label = "Ascq", uic = "8728686", pos = [50.62198, 3.15974], measured = true },
+  { km = 12.559, kind = "station", label = "Baisieux", uic = "8728687", pos = [50.61859, 3.23467], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.431, kmTo = 2.455, length = 26 },
+  { kind = "bridge", kmFrom = 4.404, kmTo = 4.441, length = 38 },
+  { kind = "bridge", kmFrom = 6.595, kmTo = 6.61, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cc~sHoszQjDuFlByGhAsJJ_KsCsn@sB}XwDm]kGk|@i@q\\dO_tFfU_oO", v = 120 },
+]
+posts = [[3, 50.62092, 3.10401], [4, 50.62269, 3.11501], [5, 50.62405, 3.12819], [6, 50.62314, 3.14223], [7, 50.6222, 3.15616], [8, 50.62136, 3.17034], [9, 50.62075, 3.18444], [10, 50.62014, 3.19855], [11, 50.61953, 3.21267], [12, 50.61892, 3.22678], [13, 50.61833, 3.24094]]

@@ -1,0 +1,40 @@
+id = "176000"
+ref = "176000"
+name = "Ligne de Bouzonville à Guerstling"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.228
+kmTo = 7.716
+length = 7.475
+speeds = [[0.228, 7.716, 50, 50]]
+curves = [[0.418, 0.468, 930], [0.478, 1.109, 340], [1.119, 1.22, 820], [1.28, 1.46, 400], [1.72, 1.901, 1250], [2.492, 2.762, 500], [3.813, 4.013, 750], [4.424, 4.724, 490], [4.814, 5.144, 410], [5.294, 5.495, 450], [5.855, 6.095, 580], [6.205, 6.535, 340], [7.486, 7.614, 690]]
+points = [
+  { km = 36.982, kind = "halt", label = "Bouzonville", uic = "8719317", pos = [49.28986, 6.52927], measured = true },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.574, kmTo = 0.791, length = 216, name = "Tunnel de Bouzonville n°1" },
+  { kind = "tunnel", kmFrom = 1.024, kmTo = 1.233, length = 209, name = "Tunnel de Bouzonville n°2" },
+  { kind = "bridge", kmFrom = 1.544, kmTo = 1.556, length = 12 },
+  { kind = "bridge", kmFrom = 2.145, kmTo = 2.162, length = 17 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "evykHsxzf@dG{Y", v = 50 },
+  { line = "_nykHos{f@FmHk@{G", tunnel = true, v = 50 },
+  { line = "coykHye|f@oB{FmDkE", v = 50 },
+  { line = "axykHat|f@kJoB", tunnel = true, v = 50 },
+  { line = "mczkHqw|f@iGm@wVsLse@wNkFsD}p@u~@oDuGkQub@yAyIaBoViAuEsBiEoHeKkEaD_XkK{Re@eFeCoi@q_AwFmM", v = 50 },
+]
+posts = [[1, 49.28894, 6.54144], [2, 49.29752, 6.54517], [3, 49.30556, 6.55068], [4, 49.31236, 6.55967], [5, 49.31646, 6.57159], [6, 49.32425, 6.57773], [7, 49.33168, 6.58393]]
+
+[[connections]]
+km = 36.982
+station = "Bouzonville"
+lines = [
+  { id = "174000", ref = "174000", name = "Voie 2 de la ligne de Metz-Ville à la frontière allemande vers Ueberherrn", km = 36.982 },
+]

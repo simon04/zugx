@@ -1,0 +1,46 @@
+id = "272301"
+ref = "272301"
+name = "Raccordement de Saint-Laurent-Blangy"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.028
+kmTo = 1.161
+length = 1.132
+speeds = [[0.028, 1.161, 50, 50]]
+curves = [[0.128, 0.218, 590], [0.228, 0.508, 2680], [0.518, 0.568, 1240], [0.578, 0.988, 200], [0.998, 1.049, 1130]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0.983, kmTo = 1.002, length = 20 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{c~qHi~gPq@~PDt_@w@`G}B|DoDlAgCa@iHqD", v = 50 },
+]
+posts = [[1, 50.29737, 2.82076]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0.028
+kmTo = 1.274
+length = 1.413
+speeds = [[0.028, 0.079, 50, 50], [0.079, 0.155, 160, 160], [0.155, 1.161, 50, 50], [1.161, 1.218, 140, 140], [1.218, 1.274, 50, 50]]
+curves = [[0.246, 0.333, 730], [0.342, 0.594, 2660], [0.603, 0.647, 1470], [0.655, 1.004, 200], [1.013, 1.065, 910]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 1.006, kmTo = 1.023, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{c~qHi~gPQ~C", v = 50 },
+  { line = "md~qHiygPRqF", v = 160 },
+  { line = "yc~qH{`hP{@nSFt_@aAxGaClD}Cz@cCa@kHoD", v = 50 },
+  { line = "_~~qHcbfPzAbA", v = 140 },
+  { line = "c{~qH_`fP{Ay@", v = 50 },
+]
+posts = [[1, 50.29716, 2.82071]]

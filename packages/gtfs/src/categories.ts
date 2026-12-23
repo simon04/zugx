@@ -10,6 +10,7 @@ export const CATEGORY_ORDER = [
   "EM",
   "ECE",
   "TGV",
+  "OUIGO",
   "EUR",
   "FR",
   "ITA",
@@ -90,6 +91,8 @@ export const LONG_DISTANCE_CATEGORIES: readonly string[] = [
   "GY",
   "SV",
   "WB",
+  // France: OUIGO (SNCF's low-cost TGV and classic trains)
+  "OUIGO",
   // Germany: Eurostar (ex Thalys), FlixTrain
   "EUR",
   "FLX",

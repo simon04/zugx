@@ -1,0 +1,39 @@
+id = "120000"
+ref = "120000"
+name = "Ligne de Colmar à Neuf-Brisach"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.37
+kmTo = 18.726
+length = 18.343
+speeds = [[0.37, 2.531, 30, 30], [2.531, 18.726, "", ""]]
+curves = [[0.457, 0.588, 450], [0.598, 0.658, 1370], [0.92, 2.358, 600], [13.884, 14.245, 990], [16.083, 16.543, 760], [16.633, 17.185, 780], [17.305, 17.624, 470], [17.634, 17.878, 2190]]
+points = [
+  { km = 0.37, kind = "station", label = "Colmar", uic = "8718201", pos = [48.07265, 7.34652] },
+  { km = 18.339, kind = "halt", label = "Neuf-Brisach", pos = [48.01869, 7.54616], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 4.655, kmTo = 4.684, length = 30 },
+  { kind = "bridge", kmFrom = 7.91, kmTo = 7.978, length = 67 },
+  { kind = "bridge", kmFrom = 16.238, kmTo = 16.262, length = 24 },
+  { kind = "bridge", kmFrom = 16.975, kmTo = 17.016, length = 41 },
+  { kind = "bridge", kmFrom = 17.69, kmTo = 17.701, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "weldHuxyk@~EdHlKr]xCdGjH~GxI~B~FQ~EyAjDaCfD_E|BsElBoGvCcW", v = 30 },
+  { line = "qsidHkpyk@f~Co|[fB{KvB}H~z@ycC|BuJhA{Kb@iXfAaLjDaN|HuQpBqLd@gUSolA" },
+]
+posts = [[1, 48.06951, 7.33953], [2, 48.06158, 7.33854], [3, 48.05856, 7.35098], [4, 48.05633, 7.36397], [5, 48.05408, 7.37701], [6, 48.05183, 7.38995], [7, 48.04959, 7.403], [8, 48.04741, 7.41597], [9, 48.04512, 7.42899], [10, 48.04289, 7.44196], [11, 48.04065, 7.45496], [12, 48.03842, 7.46789], [13, 48.0362, 7.48098], [14, 48.03391, 7.49392], [15, 48.0291, 7.50528], [16, 48.02407, 7.51643], [17, 48.02153, 7.52905], [18, 48.01866, 7.54112]]
+
+[[connections]]
+km = 0.37
+station = "Colmar"
+lines = [
+  { id = "115000", ref = "115000", name = "Ligne de Strasbourg-Ville à Saint-Louis", km = 65.817 },
+]

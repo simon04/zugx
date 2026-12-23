@@ -1,0 +1,31 @@
+id = "415335"
+ref = "415335"
+name = "Raccordement de Folligny-Ouest"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 73.966
+kmTo = 74.852
+length = 0.881
+speeds = [[73.966, 74.852, "", ""]]
+curves = [[74.068, 74.755, 580]]
+points = [
+  { km = 74.131, kind = "signal", label = "c.284", signal = "main", dir = -1, measured = true },
+  { km = 74.135, kind = "signal", signal = "departure", dir = -1 },
+  { km = 74.231, kind = "signal", signal = "distant", dir = -1 },
+  { km = 74.332, kind = "signal", signal = "distant", dir = -1 },
+  { km = 74.413, kind = "signal", signal = "distant", dir = 1 },
+  { km = 74.496, kind = "signal", signal = "distant", dir = 1 },
+  { km = 74.606, kind = "signal", signal = "departure", dir = 1 },
+  { km = 74.613, kind = "signal", label = "c.279", signal = "main", dir = 1, measured = true },
+  { km = 74.703, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = -1, measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "alaiHrwtGnK|DzGlIzD|LrBvS" },
+]
+posts = [[74, 48.83636, -1.42227]]

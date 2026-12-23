@@ -1,0 +1,37 @@
+id = "192000"
+ref = "192000"
+name = "Ceinture de Metz"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 152.338
+kmTo = 161.28
+length = 8.99
+speeds = [[152.338, 154.596, 70, 70], [154.596, 161.28, 100, 100]]
+curves = [[152.571, 152.751, 280], [152.761, 153.271, 860], [153.281, 153.492, 920], [153.775, 153.947, 630], [154.106, 154.333, 950], [154.679, 155.026, 380], [155.036, 155.678, 780], [156.311, 156.519, 510], [157.192, 157.32, 2610], [157.33, 157.904, 860], [158.655, 159.2, 560], [159.63, 159.92, 570], [160.71, 160.86, 1340]]
+points = [
+  { km = 153.404, kind = "signal", label = "Cv539", signal = "main", dir = -1 },
+  { km = 153.998, kind = "signal", label = "Cv519", signal = "main", dir = -1 },
+  { km = 161.276, kind = "signal", signal = "main,speed_limit_reminder", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 154.79, kmTo = 154.866, length = 77 },
+  { kind = "bridge", kmFrom = 154.953, kmTo = 155.047, length = 95 },
+  { kind = "bridge", kmFrom = 155.169, kmTo = 155.199, length = 30 },
+  { kind = "bridge", kmFrom = 155.7, kmTo = 155.718, length = 18 },
+  { kind = "bridge", kmFrom = 155.801, kmTo = 155.839, length = 38 },
+  { kind = "bridge", kmFrom = 155.952, kmTo = 156.004, length = 53 },
+  { kind = "bridge", kmFrom = 156.077, kmTo = 156.291, length = 216 },
+  { kind = "bridge", kmFrom = 157.169, kmTo = 157.209, length = 40 },
+  { kind = "bridge", kmFrom = 160.342, kmTo = 160.358, length = 16 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "an}jHgpqd@tr@_Oh\\yI|Kr@nXfGnGjFlElItVvdA`DtIrElIlIrH~q@p]vh@nEtE_@~GmC`IaHzF_LjAqJGyO", v = 100 },
+  { line = "kysjHu}nd@}@e^sDs^aBie@_BwQI_J^uL~AsNvBkF|HoM", v = 70 },
+]
+posts = [[161, 49.14169, 6.15773], [160, 49.13292, 6.16071], [159, 49.12418, 6.15904], [158, 49.11947, 6.14733], [157, 49.11253, 6.13915], [156, 49.10388, 6.13524], [155, 49.09549, 6.13847], [154, 49.09564, 6.15193], [153, 49.09699, 6.16537]]

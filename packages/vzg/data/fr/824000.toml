@@ -1,0 +1,46 @@
+id = "824000"
+ref = "824000"
+name = "Ligne de Villeneuve-lès-Avignon à Avignon"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -2.052
+kmTo = 1.334
+length = 3.014
+speeds = [[-2.052, 1.318, 60, 60], [1.318, 1.327, 140, 140], [1.327, 1.334, 60, 60]]
+curves = [[-1.952, -1.582, 470], [-1.402, -0.682, 390], [-0.672, -0.542, 580], [0.008, 0.142, 1420], [0.158, 1.125, 450]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = -0.56, kmTo = 0.003, length = 563 },
+  { kind = "bridge", kmFrom = 0.571, kmTo = 0.589, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wiekGu`h\\nAtKlCvGtCrDjM`KnCdFv@|EX`I[nFcArEiBrDsDlEs\\hZuGpDeGXiG_B_FqE}CeH", v = 60 },
+  { line = "kwfkGgxd\\`AdD", v = 140 },
+  { line = "iufkGasd\\w@{B", v = 60 },
+]
+posts = [[-2, 43.94148, 4.79708], [-1, 43.93628, 4.78773], [0, 43.94248, 4.77942], [1, 43.94773, 4.77914]]
+
+[[tracks]]
+track = "2"
+kmFrom = 1.334
+kmTo = 4.213
+length = 2.874
+speeds = [[1.334, 4.213, 60, 60]]
+curves = [[1.438, 2.037, 460], [2.047, 2.137, 1250], [2.696, 2.826, 500], [2.836, 3.568, 390], [3.738, 4.113, 500]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 1.775, kmTo = 1.787, length = 12 },
+  { kind = "bridge", kmFrom = 2.147, kmTo = 2.71, length = 564 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wiekGu`h\\|@rIbDpIdDbEzLpJnChFx@~EXbIYpFcApEaBjD_E|E{\\nZmF~CoGh@_GkAmF_EiDmH", v = 60 },
+]
+posts = [[4, 43.94094, 4.79523], [3, 43.93651, 4.78586], [2, 43.94363, 4.77843]]

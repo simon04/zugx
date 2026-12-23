@@ -1,0 +1,37 @@
+id = "737000"
+ref = "737000"
+name = "Ligne de Castres à Bédarieux"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 367
+kmTo = 385.288
+length = 18.274
+speeds = [[367, 367.195, 100, 100], [367.195, 367.247, "", ""], [367.247, 373.579, 100, 100], [373.579, 374.167, "", ""], [374.167, 385.288, 100, 100]]
+curves = [[367.103, 367.173, 630], [368.76, 369.179, 550], [371.069, 371.288, 2360], [373.299, 373.71, 320], [374.001, 374.101, 1290], [374.201, 374.761, 350], [376.473, 376.693, 1020], [376.994, 377.274, 590], [378.336, 378.637, 550], [379.288, 379.718, 2140], [380.607, 380.777, 890], [382.009, 382.461, 790], [382.611, 382.812, 660], [383.263, 383.463, 950], [383.934, 384.375, 600], [384.445, 384.676, 600]]
+points = [
+  { km = 373.992, kind = "halt", label = "Labruguière", uic = "8761552", pos = [43.54256, 2.25946] },
+  { km = 385.203, kind = "station", label = "Mazamet", uic = "8761554", pos = [43.49792, 2.37483], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 367.126, kmTo = 367.195, length = 69 },
+  { kind = "tunnel", kmFrom = 367.247, kmTo = 367.346, length = 99 },
+  { kind = "bridge", kmFrom = 368.645, kmTo = 368.709, length = 64 },
+  { kind = "bridge", kmFrom = 374.453, kmTo = 374.472, length = 19 },
+  { kind = "bridge", kmFrom = 381.965, kmTo = 381.98, length = 14 },
+  { kind = "bridge", kmFrom = 383.577, kmTo = 383.593, length = 16 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}qaiGecqLbCt@nEF", v = 100 },
+  { line = "igaiGgaqL|A?" },
+  { line = "kdaiGgaqLpDC", tunnel = true, v = 100 },
+  { line = "y~`iGkaqLjpAg@tFu@xE}BrzAwhBtsAevBxDaDjE_A", v = 100 },
+  { line = "mbxhGgpxLjDd@bYzJ" },
+  { line = "}bwhGecxL|E~@zEe@hEqClDiHdJgj@fRi}AvKqd@fEqHpn@uv@xEeK|UsbA~QauA~_@{bBfAiP_@k]zCeh@bAkJlI_f@dAgElC}FtQaRbXcg@", v = 100 },
+]
+posts = [[367, 43.59471, 2.22275], [368, 43.58576, 2.22255], [369, 43.5768, 2.22322], [370, 43.5698, 2.23098], [371, 43.56291, 2.23897], [372, 43.55652, 2.24768], [373, 43.55023, 2.25655], [374, 43.54256, 2.25915], [375, 43.53611, 2.26412], [376, 43.53351, 2.27601], [377, 43.53051, 2.28766], [378, 43.52407, 2.29615], [379, 43.51883, 2.30589], [380, 43.5155, 2.31737], [381, 43.51258, 2.32907], [382, 43.50882, 2.34031], [383, 43.50786, 2.35246], [384, 43.50532, 2.36428], [385, 43.49903, 2.37297]]

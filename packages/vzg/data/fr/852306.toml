@@ -1,0 +1,41 @@
+id = "852306"
+ref = "852306"
+name = "Raccordement de Belfort"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.05
+kmTo = 0.643
+length = 1.083
+speeds = [[0.05, 0.643, "", ""]]
+curves = [[0.149, 0.258, 420], [0.322, 0.602, 410]]
+points = []
+
+[tracks.geo]
+segments = [
+  { line = "qksaHe~xh@kGsIuN{HqDgFaB{Gm@wGCoHx@oG" },
+]
+posts = []
+
+[[tracks]]
+track = "2"
+kmFrom = 0.05
+kmTo = 0.745
+length = 1.378
+speeds = [[0.05, 0.17, "", ""], [0.17, 0.211, 135, 135], [0.211, 0.745, "", ""]]
+curves = [[0.256, 0.334, 450], [0.386, 0.641, 420]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0.673, kmTo = 0.729, length = 80 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qksaHe~xh@}C{E" },
+  { line = "opsaHaeyh@bC~C", v = 135 },
+  { line = "klsaHa`yh@eGsHsNwHyCsEaB{Gm@uGBkJdBkIy@xB" },
+]
+posts = []

@@ -1,0 +1,31 @@
+id = "33000"
+ref = "33000"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 295.95
+kmTo = 296.696
+length = 0.747
+speeds = [[295.95, 296.696, "", ""]]
+curves = []
+points = [
+  { km = 0.45, kind = "signal", label = "C202", signal = "main", dir = -1, measured = true },
+  { km = 296.696, kind = "station", label = "Langres", uic = "8714209", pos = [47.87696, 5.34442], measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{yfcHujq_@tYio@" },
+]
+posts = [[296, 47.88113, 5.33743]]
+
+[[connections]]
+km = 296.696
+station = "Langres"
+lines = [
+  { id = "1000", ref = "1000", name = "Voie 7", km = 296.696 },
+  { id = "838000", ref = "838000", name = "Ligne de Saint-Julien (Troyes) à Gray", km = 296.696 },
+]

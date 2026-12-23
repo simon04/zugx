@@ -1,0 +1,33 @@
+id = "465000"
+ref = "465000"
+name = "Ligne de Beslé à Blain"
+operator = "SNCF Réseau"
+gauge = "1435"
+wikidata = "Q3239376"
+from = "Beslé"
+to = "Blain"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 425.865
+kmTo = 428.551
+length = 2.684
+speeds = [[425.865, 428.551, 160, 160]]
+curves = [[427.103, 427.837, 2010]]
+points = [
+  { km = 425.865, kind = "stop", label = "Beslé", uic = "8747121", pos = [47.69917, -1.87015], measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yfcbHlglJ|o@jlAnIbMfNfNrh@v^", v = 160 },
+]
+posts = [[426, 47.69836, -1.87147], [427, 47.69216, -1.88123], [428, 47.68496, -1.88893]]
+
+[[connections]]
+km = 425.865
+station = "Beslé"
+lines = [
+  { id = "468000", ref = "468000", name = "Ligne de Rennes à Redon", km = 425.865 },
+]

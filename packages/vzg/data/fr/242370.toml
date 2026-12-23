@@ -1,0 +1,31 @@
+id = "242370"
+ref = "242370"
+name = "Raccordement d'Aulnoye"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.068
+length = 1.068
+speeds = [[0, 1.005, 60, 60], [1.005, 1.068, 120, 120]]
+curves = [[0.2, 0.75, 320]]
+points = [
+  { km = 1.068, kind = "halt", label = "Leval", uic = "8729579", pos = [50.18442, 3.83674] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_piqHgyiV}FgT_@aGTcHdAmFhB_EfO{N", v = 60 },
+  { line = "obiqH_}kV`BsA", v = 120 },
+]
+posts = [[0, 50.18896, 3.82372], [1, 50.18684, 3.83453]]
+
+[[connections]]
+km = 1.068
+station = "Leval"
+lines = [
+  { id = "267000", ref = "267000", name = "Ligne de Fives à Hirson", km = 83.676 },
+]

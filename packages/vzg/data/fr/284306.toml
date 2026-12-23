@@ -1,0 +1,38 @@
+id = "284306"
+ref = "284306"
+name = "Raccordement de Sallaumines"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.203
+length = 1.197
+speeds = [[0, 1.203, 60, 60]]
+curves = [[0.211, 0.261, 1080], [0.271, 0.744, 300], [0.754, 0.804, 980], [0.985, 1.096, 610]]
+points = [
+  { km = 0, kind = "halt", label = "Sallaumines", uic = "8734521", pos = [50.42231, 2.85562] },
+  { km = 1.044, kind = "station", label = "Pont de Sallaumines", uic = "8734512", pos = [50.41586, 2.8632] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "s}vrHyulPhRr@bDwAnCqDrA{Dp@cFx@g\\z@_L", v = 60 },
+]
+posts = [[0, 50.42154, 2.85549], [1, 50.416, 2.86261]]
+
+[[connections]]
+km = 0
+station = "Sallaumines"
+lines = [
+  { id = "286000", ref = "286000", name = "Ligne de Lens à Don–Sainghin", km = 211.423 },
+]
+
+[[connections]]
+km = 1.044
+station = "Pont de Sallaumines"
+lines = [
+  { id = "284000", ref = "284000", name = "Ligne de Lens à Ostricourt", km = 211.619 },
+]

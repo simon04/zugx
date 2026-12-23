@@ -1,0 +1,58 @@
+id = "141000"
+ref = "141000"
+name = "Ligne de Graffenstaden à Strasbourg-Neudorf"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -2.676
+kmTo = 6.172
+length = 8.96
+speeds = [[-2.676, 0.05, 70, 70], [0.05, 0.103, 30, 30], [0.103, 2.325, 70, 70], [2.325, 3.653, 120, 120], [3.653, 6.172, 30, 30]]
+curves = [[-2.217, -2.027, 1120], [-2.017, -1.757, 510], [-1.617, -1.397, 520], [-1.187, -0.287, 1000], [-0.017, 0.11, 1480], [0.664, 0.845, 810], [1.99, 2.248, 320], [2.258, 2.559, 1190], [2.96, 3.11, 880], [3.47, 3.7, 1310], [3.711, 4.792, 810], [5.322, 5.522, 490], [5.702, 6.072, 500]]
+points = [
+  { km = 1.99, kind = "signal", label = "C5", signal = "main", dir = -1, measured = true },
+  { km = 3.271, kind = "station", label = "Krimmeri Meinau", uic = "8733852", pos = [48.56358, 7.75263], measured = true },
+  { km = 3.414, kind = "signal", label = "C31", signal = "main", dir = 1 },
+  { km = 3.783, kind = "signal", label = "Cv34", signal = "main", dir = 1 },
+  { km = 3.889, kind = "signal", label = "C39", signal = "main", dir = -1 },
+  { km = 3.913, kind = "signal", label = "C40", signal = "main", dir = -1 },
+  { km = 6.085, kind = "signal", label = "C11", signal = "main", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = -1.742, kmTo = -1.646, length = 95 },
+  { kind = "bridge", kmFrom = -0.318, kmTo = -0.302, length = 17 },
+  { kind = "bridge", kmFrom = 0.113, kmTo = 0.186, length = 77 },
+  { kind = "bridge", kmFrom = 0.69, kmTo = 0.702, length = 12 },
+  { kind = "bridge", kmFrom = 1.137, kmTo = 1.17, length = 35 },
+  { kind = "bridge", kmFrom = 1.444, kmTo = 1.455, length = 11 },
+  { kind = "bridge", kmFrom = 1.462, kmTo = 1.5, length = 39 },
+  { kind = "bridge", kmFrom = 1.696, kmTo = 1.763, length = 70 },
+  { kind = "bridge", kmFrom = 1.918, kmTo = 1.958, length = 42 },
+  { kind = "bridge", kmFrom = 2.059, kmTo = 2.095, length = 38 },
+  { kind = "bridge", kmFrom = 3.24, kmTo = 3.324, length = 81, name = "Pont Suchard" },
+  { kind = "bridge", kmFrom = 3.869, kmTo = 3.885, length = 15 },
+  { kind = "bridge", kmFrom = 4.384, kmTo = 4.422, length = 38 },
+  { kind = "bridge", kmFrom = 4.621, kmTo = 4.632, length = 11 },
+  { kind = "bridge", kmFrom = 5.076, kmTo = 5.09, length = 14 },
+  { kind = "bridge", kmFrom = 5.53, kmTo = 5.546, length = 16 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "grkgH{`pn@cDjI{AjKMpIz@`ThAxIzOfq@fAvJ`@tLy@rPyAtJeDlKoF`K", v = 30 },
+  { line = "sskgHe~in@mT`g@eU|^kEfK", v = 120 },
+  { line = "semgH}ign@qCvKO~JpKtmBrL`v@", v = 70 },
+  { line = "oplgHmkan@d@jC", v = 30 },
+  { line = "iolgHagan@xHpZxCxItF`KfHtHdKnFvTpFlS~Nzh@bM", v = 70 },
+]
+posts = [[6, 48.56206, 7.78593], [5, 48.56037, 7.77311], [4, 48.55947, 7.76026], [3, 48.56512, 7.74978], [2, 48.57015, 7.73887], [1, 48.56856, 7.72483], [0, 48.5656, 7.71141], [-1, 48.5597, 7.70164], [-2, 48.55129, 7.69717]]
+
+[[connections]]
+km = 3.271
+station = "Krimmeri Meinau"
+lines = [
+  { id = "142000", ref = "142000", name = "Ligne de Strasbourg-Ville à Strasbourg-Port-du-Rhin", km = 3.271 },
+]

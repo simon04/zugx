@@ -1038,6 +1038,7 @@ export default {
     hrNotice:
       "Kroatien: zugx ist kein offizielles Angebot von HŽ Putnički prijevoz d.o.o. Fragen und Beschwerden zu Inhalt oder Funktion von zugx an den Betreiber (Impressum); offizielle Reiseinformationen und Beschwerden zur Beförderung bei HŽ Putnički prijevoz.",
     hrData: "Stand {date}, aktualisiert mit jedem Fahrplanwechsel",
+    frLines: "Frankreich: Streckennummern, Bahnhöfe und Kilometer der Bildfahrpläne",
     itLines:
       "Italien: Fahrplantabellen – Nummern, Titel und Reihenfolge der Bahnhöfe (Bildfahrplan-Blätter)",
     roCorridors:

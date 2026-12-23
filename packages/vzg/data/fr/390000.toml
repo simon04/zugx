@@ -1,0 +1,46 @@
+id = "390000"
+ref = "390000"
+name = "Ligne de Lisieux - Trouville-Deauville"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 189.528
+kmTo = 219.243
+length = 29.698
+speeds = [[189.528, 190.335, "", ""], [190.335, 191.477, 120, 120], [191.477, 218.675, 140, 140], [218.675, 219.243, "", ""]]
+curves = [[189.638, 189.779, 830], [189.935, 190.427, 490], [190.486, 190.661, 280], [191.399, 191.699, 1110], [192.702, 193.031, 1970], [193.681, 194.031, 1950], [195.37, 195.79, 1460], [197.059, 197.698, 2020], [198.348, 198.918, 1460], [199.258, 199.887, 1490], [201.586, 201.806, 2030], [204.624, 206.293, 2000], [207.557, 208.08, 690], [212.525, 213.26, 1490], [218.706, 218.863, 1930], [218.873, 219.003, 2010]]
+points = [
+  { km = 189.907, kind = "station", label = "Lisieux", uic = "8744426", pos = [49.1382, 0.23123] },
+  { km = 191.477, kind = "stop", label = "Le Grand Jardin", uic = "8744432", pos = [49.15068, 0.22701], measured = true },
+  { km = 207.541, kind = "stop", label = "Pont-l'Évêque", uic = "8744434", pos = [49.2871, 0.19217], measured = true },
+  { km = 219.231, kind = "station", label = "Trouville - Deauville", uic = "8744437", pos = [49.35938, 0.08472] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 190.325, kmTo = 190.335, length = 10 },
+  { kind = "tunnel", kmFrom = 190.426, kmTo = 191.397, length = 999 },
+  { kind = "bridge", kmFrom = 207.852, kmTo = 207.863, length = 12 },
+  { kind = "bridge", kmFrom = 207.971, kmTo = 208, length = 30 },
+  { kind = "bridge", kmFrom = 216.511, kmTo = 216.554, length = 43 },
+  { kind = "bridge", kmFrom = 218.183, kmTo = 218.196, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yqglHsoOv\\yQ" },
+  { line = "atflHmbPr}@yi@~M}K~NcP|OwTjbCazDbHeOvFcSzg@kkD`G_XhKuZnQ{\\vGeJtMyNpV{QlVsLzF}FxDeH|h@suAbH{O~FwJxHwJ|QcOjM{F~NcDdhDsSjmBg[fQf@r]vIjMfA|Ja@vj@}GxP@tsA~UhNn@jtAeJrz@yTv~@yHdJaB", v = 140 },
+  { line = "}v~jHajk@jCcA", v = 120 },
+  { line = "qr~jHelk@~TqKfSqHtC[vEh@", tunnel = true, v = 120 },
+  { line = "{||jH{al@fDN", v = 120 },
+  { line = "sw|jHkal@fFu@zEwCrMsQxEgK" },
+]
+posts = [[219, 49.35781, 0.08592], [218, 49.34953, 0.09128], [217, 49.34154, 0.09761], [216, 49.3347, 0.10651], [215, 49.32813, 0.11587], [214, 49.32156, 0.12522], [213, 49.31514, 0.13473], [212, 49.31152, 0.14725], [211, 49.30847, 0.16029], [210, 49.3047, 0.1727], [209, 49.29831, 0.18234], [208, 49.29006, 0.18848], [207, 49.28423, 0.19815], [206, 49.27867, 0.20897], [205, 49.27094, 0.21574], [204, 49.26201, 0.21731], [203, 49.25304, 0.21838], [202, 49.24406, 0.21946], [201, 49.23516, 0.22142], [200, 49.2263, 0.22378], [199, 49.21742, 0.22292], [198, 49.20852, 0.22289], [197, 49.19958, 0.22312], [196, 49.19073, 0.22061], [195, 49.18179, 0.22021], [194, 49.17283, 0.2214], [193, 49.16407, 0.22455], [192, 49.15514, 0.22617], [191, 49.14656, 0.22935], [190, 49.13793, 0.23223]]
+
+[[connections]]
+km = 189.907
+station = "Lisieux"
+lines = [
+  { id = "366000", ref = "366000", name = "Ligne de Mantes-la-Jolie à Cherbourg", km = 190.166 },
+]

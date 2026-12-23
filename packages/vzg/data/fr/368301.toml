@@ -1,0 +1,50 @@
+id = "368301"
+ref = "368301"
+name = "Raccordement de Darnétal à Rouen-Rive-Droite"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 115.42
+kmTo = 115.829
+length = 0.403
+speeds = [[115.42, 115.797, 30, 30], [115.797, 115.829, "", ""]]
+curves = [[115.471, 115.562, 160], [115.593, 115.755, 170]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 115.45, kmTo = 115.462, length = 12 },
+  { kind = "bridge", kmFrom = 115.797, kmTo = 115.829, length = 31 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "iqvlHqxzEgBdEaBbLmDfD", v = 30 },
+  { line = "a}vlH_`zEu@Z" },
+]
+posts = []
+
+[[tracks]]
+track = "2"
+kmFrom = 115.42
+kmTo = 115.914
+length = 0.552
+speeds = [[115.42, 115.8, 30, 30], [115.8, 115.829, "", ""], [115.829, 115.871, 110, 110], [115.871, 115.883, 30, 30], [115.883, 115.914, "", ""]]
+curves = [[115.569, 115.604, 170], [115.63, 115.727, 160]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 115.5, kmTo = 115.511, length = 12 },
+  { kind = "bridge", kmFrom = 115.8, kmTo = 115.861, length = 66 },
+  { kind = "bridge", kmFrom = 115.883, kmTo = 115.914, length = 31 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "iqvlHqxzEgBjDgBvLeD`D", v = 30 },
+  { line = "_}vlHk`zEy@\\" },
+  { line = "y~vlHm_zEhA]", v = 110 },
+  { line = "o|vlHk`zEQJ", v = 30 },
+  { line = "a}vlH_`zEu@Z" },
+]
+posts = []

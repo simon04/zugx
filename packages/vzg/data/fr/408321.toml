@@ -1,0 +1,44 @@
+id = "408321"
+ref = "408321"
+name = "Raccordement de la Milesse-Voyageurs"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.596
+length = 3.586
+speeds = [[0, 0.353, 230, 230], [0.353, 1.794, 220, 220], [1.794, 3.596, 160, 160]]
+curves = [[0.923, 2.186, 2310], [2.196, 3.129, 960]]
+points = [
+  { km = 0.308, kind = "signal", signal = "train_protection", dir = 1 },
+  { km = 0.416, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 1.08, kind = "signal", signal = "train_protection", dir = -1 },
+  { km = 1.328, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 1.916, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 1.928, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 2.02, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 2.03, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 2.409, kind = "signal", signal = "train_protection", dir = 1 },
+  { km = 2.619, kind = "signal", signal = "radio", dir = 1 },
+  { km = 2.652, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 2.678, kind = "signal", signal = "main", dir = 1 },
+  { km = 2.708, kind = "signal", signal = "electricity,main,train_protection", dir = -1 },
+  { km = 2.783, kind = "signal", signal = "radio", dir = -1 },
+  { km = 3.277, kind = "signal", signal = "electricity", dir = -1 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.134, kmTo = 0.335, length = 200 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mfldHufU_AyI", v = 230 },
+  { line = "mhldHoqUeBcO", tunnel = true, v = 230 },
+  { line = "skldHsaVIo@", v = 230 },
+  { line = "}kldHccVmOqeAcB}Ue@qU", v = 220 },
+  { line = "u`mdHewYNkTdAySpBoMrDyLlF{JtGiHjKaH~MqG", v = 160 },
+]
+posts = [[0, 48.07287, 0.11387], [1, 48.07571, 0.12658], [2, 48.07703, 0.13976], [3, 48.07307, 0.15121]]

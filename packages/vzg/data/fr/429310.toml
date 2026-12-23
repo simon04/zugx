@@ -1,0 +1,92 @@
+id = "429310"
+ref = "429310"
+name = "Raccordement de Connerré-Sud"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 179.323
+kmTo = 182.931
+length = 3.599
+speeds = [[179.323, 180.341, 220, 220], [180.341, 181.095, 160, 220], [181.095, 181.119, 220, 160], [181.119, 182.931, 160, 220]]
+curves = [[180.083, 181.977, 1690], [182.158, 182.539, 1830]]
+points = [
+  { km = 180.243, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 180.341, kind = "signal", signal = "train_protection", dir = 1 },
+  { km = 180.542, kind = "signal", signal = "minor,radio", dir = 1 },
+  { km = 180.592, kind = "signal", label = "C33", signal = "electricity,main", dir = 1 },
+  { km = 180.905, kind = "signal", label = "C3362", signal = "main,train_protection", dir = -1 },
+  { km = 180.956, kind = "signal", signal = "radio", dir = -1 },
+  { km = 181.031, kind = "signal", signal = "distant,support", dir = -1 },
+  { km = 181.075, kind = "signal", signal = "support,train_protection_distant", dir = -1 },
+  { km = 181.125, kind = "signal", signal = "distant,support", dir = -1 },
+  { km = 181.182, kind = "signal", signal = "train_protection_distant", dir = -1 },
+  { km = 181.223, kind = "signal", signal = "distant", dir = -1 },
+  { km = 181.278, kind = "signal", signal = "electricity,train_protection_distant", dir = -1 },
+  { km = 181.602, kind = "signal", signal = "speed_limit_distant", dir = 1 },
+  { km = 181.744, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 181.755, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 181.861, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 181.938, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 182.339, kind = "signal", signal = "electricity,support", dir = 1 },
+  { km = 182.506, kind = "signal", label = "C41-SAG", signal = "minor", dir = 1 },
+  { km = 182.508, kind = "signal", label = "C41-TIVR", signal = "speed_limit", dir = 1 },
+  { km = 182.51, kind = "signal", label = "C41", signal = "main,wrong_road", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 179.784, kmTo = 179.795, length = 11 },
+  { kind = "bridge", kmFrom = 180.309, kmTo = 180.33, length = 21 },
+  { kind = "bridge", kmFrom = 180.407, kmTo = 180.48, length = 73 },
+  { kind = "bridge", kmFrom = 181.095, kmTo = 181.119, length = 24 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ikgdH_ksAcLsh@oOmc@aEsOmDsUyAyVJw\\jBaW~B_ObIq^lHcc@", v = 220 },
+]
+posts = [[182, 48.05206, 0.44288], [181, 48.05511, 0.45536], [180, 48.05305, 0.46819]]
+
+[[tracks]]
+track = "2"
+kmFrom = 179.323
+kmTo = 182.931
+length = 3.599
+speeds = [[179.323, 180.341, 220, 220], [180.341, 181.095, 160, 220], [181.095, 181.119, 220, 160], [181.119, 182.931, 160, 220]]
+curves = [[180.083, 181.977, 1690], [182.158, 182.539, 1830]]
+points = [
+  { km = 180.243, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 180.341, kind = "signal", signal = "train_protection", dir = 1 },
+  { km = 180.542, kind = "signal", signal = "minor,radio", dir = 1 },
+  { km = 180.592, kind = "signal", label = "C33", signal = "electricity,main", dir = 1 },
+  { km = 180.905, kind = "signal", label = "C3362", signal = "main,train_protection", dir = -1 },
+  { km = 180.956, kind = "signal", signal = "radio", dir = -1 },
+  { km = 181.031, kind = "signal", signal = "distant,support", dir = -1 },
+  { km = 181.075, kind = "signal", signal = "support,train_protection_distant", dir = -1 },
+  { km = 181.125, kind = "signal", signal = "distant,support", dir = -1 },
+  { km = 181.182, kind = "signal", signal = "train_protection_distant", dir = -1 },
+  { km = 181.223, kind = "signal", signal = "distant", dir = -1 },
+  { km = 181.278, kind = "signal", signal = "electricity,train_protection_distant", dir = -1 },
+  { km = 181.602, kind = "signal", signal = "speed_limit_distant", dir = 1 },
+  { km = 181.744, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 181.755, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 181.861, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 181.938, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 182.339, kind = "signal", signal = "electricity,support", dir = 1 },
+  { km = 182.506, kind = "signal", label = "C41-SAG", signal = "minor", dir = 1 },
+  { km = 182.508, kind = "signal", label = "C41-TIVR", signal = "speed_limit", dir = 1 },
+  { km = 182.51, kind = "signal", label = "C41", signal = "main,wrong_road", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 179.784, kmTo = 179.795, length = 11 },
+  { kind = "bridge", kmFrom = 180.309, kmTo = 180.33, length = 21 },
+  { kind = "bridge", kmFrom = 180.407, kmTo = 180.48, length = 73 },
+  { kind = "bridge", kmFrom = 181.095, kmTo = 181.119, length = 24 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ikgdH_ksAcLsh@oOmc@aEsOmDsUyAyVJw\\jBaW~B_ObIq^lHcc@", v = 220 },
+]
+posts = [[182, 48.05206, 0.44288], [181, 48.05511, 0.45536], [180, 48.05305, 0.46819]]

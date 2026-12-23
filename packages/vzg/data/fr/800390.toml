@@ -1,0 +1,36 @@
+id = "800390"
+ref = "800390"
+name = "Raccordement de Saint-Gervasy"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.37
+length = 10.319
+speeds = [[0, 1.229, 140, 140], [1.229, 10.37, 120, 120]]
+curves = [[0.31, 0.519, 3620], [0.526, 1.251, 1010], [2.92, 3.296, 1100], [4.853, 5.808, 640], [6.216, 6.538, 1040], [6.86, 7.655, 630], [8.17, 9.018, 660]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 1.214, kmTo = 1.221, length = 11 },
+  { kind = "bridge", kmFrom = 1.679, kmTo = 1.697, length = 16 },
+  { kind = "bridge", kmFrom = 1.885, kmTo = 1.899, length = 13 },
+  { kind = "bridge", kmFrom = 3.758, kmTo = 3.772, length = 13 },
+  { kind = "bridge", kmFrom = 5.183, kmTo = 5.222, length = 37 },
+  { kind = "bridge", kmFrom = 5.349, kmTo = 5.437, length = 81 },
+  { kind = "tunnel", kmFrom = 7.496, kmTo = 7.551, length = 51 },
+  { kind = "tunnel", kmFrom = 7.559, kmTo = 7.623, length = 60 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wnxjG{nkZfQlh@|CfGbGxHfI`G|GfCtIfAtHM", v = 140 },
+  { line = "{gvjGgeiZ`g@kF||@mD`Hf@xtAbWxCL~IoArDeBdEyDzFoKrL_k@fCcd@lAqJ|DuKhHmI", v = 120 },
+  { line = "}{mjGadmZpA{@", tunnel = true, v = 120 },
+  { line = "kymjG}emZJE", v = 120 },
+  { line = "_ymjGcfmZbBu@", tunnel = true, v = 120 },
+  { line = "{umjGygmZxa@sK~IZ|HxCvDdDlCxDr\\to@hQ~Z", v = 120 },
+]
+posts = [[0, 43.8758, 4.48766], [1, 43.86759, 4.47613], [2, 43.85709, 4.47715], [3, 43.84873, 4.47793], [4, 43.84049, 4.47598], [5, 43.83226, 4.4738], [6, 43.82626, 4.48068], [7, 43.8242, 4.49186], [8, 43.81757, 4.49795], [9, 43.80992, 4.49587], [10, 43.80449, 4.48702]]

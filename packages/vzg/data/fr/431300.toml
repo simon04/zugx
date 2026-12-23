@@ -1,0 +1,59 @@
+id = "431300"
+ref = "431300"
+name = "Raccordement de Massy (LGV)"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.864
+length = 1.855
+speeds = [[0, 1.649, 100, 100], [1.649, 1.864, 80, 80]]
+curves = [[0.131, 0.311, 580], [0.321, 0.442, 2720], [0.452, 0.582, 780], [0.593, 0.864, 880], [0.874, 1.034, 910], [1.185, 1.527, 520], [1.537, 1.718, 730]]
+points = [
+  { km = 0, kind = "station", label = "Les Baconnets", uic = "8775877", pos = [48.7396, 2.2874] },
+  { km = 0.28, kind = "signal", signal = "radio", dir = 1 },
+  { km = 0.292, kind = "signal", label = "C23054", signal = "main", dir = -1 },
+  { km = 0.347, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 0.627, kind = "signal", signal = "radio", dir = -1 },
+  { km = 0.812, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 0.817, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 0.92, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 0.928, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 1.087, kind = "station", label = "Massy-Verrières", uic = "8738328", pos = [48.73478, 2.27349] },
+  { km = 1.626, kind = "signal", signal = "main", dir = 1 },
+  { km = 1.649, kind = "signal", signal = "catenary_mast,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 1.743, kind = "signal", signal = "electricity", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.13, kmTo = 1.146, length = 16 },
+  { kind = "bridge", kmFrom = 1.204, kmTo = 1.525, length = 319 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qhnhH{s}L|EtOdHdd@zLff@tE~KpItI", v = 100 },
+  { line = "iylhHa_zLdHvJ", v = 80 },
+]
+posts = [[0, 48.73881, 2.28686], [1, 48.73493, 2.27469]]
+
+[[connections]]
+km = 0
+station = "Les Baconnets"
+lines = [
+  { id = "409000", ref = "409000", name = "Ligne de Chartres à Dreux", km = 1.006 },
+  { id = "552000", ref = "552000", name = "Ligne de Sceaux", km = 17.961 },
+  { id = "985000", ref = "985000", name = "Ligne de Choisy-le-Roi à Massy Verrières", km = 23.363 },
+]
+
+[[connections]]
+km = 1.087
+station = "Massy-Verrières"
+lines = [
+  { id = "409000", ref = "409000", name = "Ligne de Chartres à Dreux", km = 0.967 },
+  { id = "431000", ref = "431000", name = "Ligne de Paris-Montparnasse à Monts (LGV)", km = 13.359 },
+  { id = "552000", ref = "552000", name = "Ligne de Sceaux", km = 19.05 },
+  { id = "985000", ref = "985000", name = "Ligne de Choisy-le-Roi à Massy Verrières", km = 24.535 },
+]

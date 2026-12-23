@@ -1,0 +1,65 @@
+id = "178000"
+ref = "178000"
+name = "Ligne de Thionville à Apach"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 1.217
+kmTo = 22.168
+length = 20.916
+speeds = [[1.217, 18.46, 90, 90], [18.46, 22.168, "", ""]]
+curves = [[1.528, 1.678, 910], [2.579, 2.749, 1090], [9.242, 9.534, 800], [10.816, 11.137, 1000], [12.018, 12.909, 640], [13.24, 13.872, 740], [13.882, 14.272, 420], [15.114, 15.876, 1010], [16.922, 17.533, 390], [17.544, 17.635, 1720], [18.205, 18.267, 1200], [18.276, 18.919, 400], [19.251, 19.392, 1070], [19.944, 20.176, 460], [20.186, 20.817, 1010], [21.157, 21.328, 1990], [21.69, 21.911, 570]]
+points = [
+  { km = 5.611, kind = "stop", label = "Basse-Ham", uic = "8719160", pos = [49.38056, 6.23488], measured = true },
+  { km = 8.932, kind = "stop", label = "Kœnigsmacker", uic = "8719161", pos = [49.39657, 6.27353], measured = true },
+  { km = 12.474, kind = "stop", label = "Malling", uic = "8719162", pos = [49.42151, 6.30222], measured = true },
+  { km = 18.056, kind = "stop", label = "Sierck-les-Bains", uic = "8719164", pos = [49.44402, 6.35009], measured = true },
+  { km = 21.015, kind = "station", label = "Apach", uic = "8719164", pos = [49.45891, 6.37238], measured = true },
+  { km = 22.166, kind = "signal", signal = "catenary_mast,workrules", dir = 1 },
+  { km = 22.167, kind = "signal", signal = "catenary_mast,workrules", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.263, kmTo = 1.305, length = 41 },
+  { kind = "bridge", kmFrom = 9.211, kmTo = 9.227, length = 15 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ywglHipvd@qIm\\oXcuAohEwcNuEsHg|@ujA_F{Dsq@g_@sEeEiDuFqDqL_BkQBgIdC_f@U{L}CuRwF}NyDqDsEwAut@u@mIsAeGgCuFiEkGwH{m@keAyAkGg@qHLyGx@{FtBeGdZ_o@bCmL", v = 90 },
+  { line = "_swlHedxe@RcH[wGgAuF}AaEgRqYuZej@uIkGuKoCkJAgRxDyKlEqZ~HsUg@" },
+]
+posts = [[2, 49.36387, 6.19229], [3, 49.36796, 6.20454], [4, 49.37278, 6.21615], [5, 49.3776, 6.22777], [6, 49.38244, 6.23945], [7, 49.38723, 6.25102], [8, 49.39205, 6.26265], [9, 49.39694, 6.27445], [10, 49.40302, 6.28415], [11, 49.41007, 6.2927], [12, 49.41834, 6.29807], [13, 49.42192, 6.3093], [14, 49.42391, 6.3219], [15, 49.43275, 6.32306], [16, 49.44074, 6.32826], [17, 49.44712, 6.33786], [18, 49.44441, 6.34934], [19, 49.44373, 6.36115], [20, 49.45014, 6.37075], [21, 49.45881, 6.37216], [22, 49.46752, 6.36951]]
+
+[[tracks]]
+track = "2"
+kmFrom = 1.217
+kmTo = 22.168
+length = 21.028
+speeds = [[1.217, 1.335, 90, 90], [1.335, 1.369, 80, 80], [1.369, 18.458, 90, 90], [18.458, 22.168, "", ""]]
+curves = [[1.51, 1.673, 1020], [2.561, 2.763, 1060], [9.246, 9.538, 760], [10.81, 11.131, 980], [12.022, 12.914, 640], [13.244, 13.866, 740], [13.876, 14.267, 410], [15.099, 15.871, 1020], [16.913, 17.565, 400], [18.238, 18.923, 400], [19.235, 19.396, 1290], [19.94, 20.732, 850], [21.701, 21.921, 510]]
+points = [
+  { km = 5.611, kind = "stop", label = "Basse-Ham", uic = "8719160", pos = [49.38056, 6.23488], measured = true },
+  { km = 8.932, kind = "stop", label = "Kœnigsmacker", uic = "8719161", pos = [49.39657, 6.27353], measured = true },
+  { km = 12.474, kind = "stop", label = "Malling", uic = "8719162", pos = [49.42151, 6.30222], measured = true },
+  { km = 18.056, kind = "stop", label = "Sierck-les-Bains", uic = "8719164", pos = [49.44402, 6.35009], measured = true },
+  { km = 21.015, kind = "station", label = "Apach", uic = "8719164", pos = [49.45891, 6.37238], measured = true },
+  { km = 22.166, kind = "signal", signal = "catenary_mast,workrules", dir = 1 },
+  { km = 22.167, kind = "signal", signal = "catenary_mast,workrules", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.263, kmTo = 1.305, length = 41 },
+  { kind = "bridge", kmFrom = 1.351, kmTo = 1.388, length = 62 },
+  { kind = "bridge", kmFrom = 9.212, kmTo = 9.228, length = 15 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ywglHipvd@cBsG", v = 90 },
+  { line = "}zglH}xvd@l@pC", v = 80 },
+  { line = "oyglHktvd@_H_XqXkuAwgEmbNkFyIg|@wjAuG{E{p@{^uDoDiDuF{DuMwAoPBgIdC_f@UyL}CsR{BgHmCkFiDyCmEsAst@u@oIsAeGiCyFiEkG{H{m@ieAqAeFm@eHHuI|@oG|AuE`[kp@zBoK", v = 90 },
+  { line = "gswlH{cxe@TwGWiG{@kFyAgE}Sg\\mYih@yCwC_EwBqGqBmKa@m}@jUgEPoOeA" },
+]
+posts = [[2, 49.36392, 6.19233], [3, 49.36799, 6.20451], [4, 49.37281, 6.21613], [5, 49.37763, 6.22775], [6, 49.38247, 6.23943], [7, 49.38726, 6.25099], [8, 49.39208, 6.26263], [9, 49.39696, 6.27443], [10, 49.40305, 6.28413], [11, 49.4101, 6.29267], [12, 49.41837, 6.29803], [13, 49.42196, 6.30927], [14, 49.42394, 6.32186], [15, 49.43278, 6.32301], [16, 49.44076, 6.32823], [17, 49.44718, 6.33788], [18, 49.44445, 6.34941], [19, 49.44376, 6.36111], [20, 49.45014, 6.37069], [21, 49.45876, 6.37184], [22, 49.46752, 6.36951]]

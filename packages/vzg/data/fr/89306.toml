@@ -1,0 +1,46 @@
+id = "89306"
+ref = "89306"
+name = "Raccordement de Lérouville n°2"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 290.961
+kmTo = 290.979
+length = 0.971
+speeds = [[290.961, 290.979, 60, 60]]
+curves = [[290.963, 290.965, 550], [290.965, 290.966, 1730], [290.966, 290.974, 240], [290.974, 290.975, 1170]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 290.97, kmTo = 290.97, length = 32 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qpwhHwv}`@cNlOqCbAiCGoBy@yBiC_IeV", v = 60 },
+]
+posts = []
+
+[[tracks]]
+track = "2"
+kmFrom = 290.846
+kmTo = 290.979
+length = 0.976
+speeds = [[290.846, 290.911, 140, 140], [290.911, 290.915, 60, 60], [290.915, 290.979, 140, 140]]
+curves = [[290.911, 290.912, 1000], [290.912, 290.912, 1420], [290.912, 290.914, 250], [290.914, 290.914, 1330]]
+points = [
+  { km = 290.915, kind = "signal", label = "C261", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 290.913, kmTo = 290.913, length = 33 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qpwhHwv}`@_BdB", v = 140 },
+  { line = "qswhHqs}`@aKpLsCbAaCEyB}@{BkCgGcR", v = 60 },
+  { line = "gxxhHo}}`@s@gC", v = 140 },
+]
+posts = []

@@ -1,0 +1,33 @@
+id = "667000"
+ref = "667000"
+name = "Ligne de Lannemezan à Arreau - Cadéac"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.156
+length = 5.156
+speeds = [[0, 5.156, "", ""]]
+curves = [[0.58, 0.81, 2010], [0.82, 1.42, 400], [2.3, 2.72, 1020]]
+points = [
+  { km = 0.456, kind = "station", label = "Lannemezan", uic = "8767112", pos = [43.11425, 0.38727] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.565, kmTo = 2.594, length = 29 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_vcfGovkABtcAjBtJ`EpGdGtCtt@dIjKpCn~Bf_B" },
+]
+posts = [[0, 43.11408, 0.39288], [1, 43.11377, 0.38064], [2, 43.10565, 0.37682], [3, 43.09722, 0.37302], [4, 43.08938, 0.36699], [5, 43.08153, 0.36097]]
+
+[[connections]]
+km = 0.456
+station = "Lannemezan"
+lines = [
+  { id = "650000", ref = "650000", name = "Ligne de Toulouse à Bayonne", km = 120.454 },
+]

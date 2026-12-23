@@ -1,0 +1,31 @@
+id = "991300"
+ref = "991300"
+name = "Raccordement de Gagny"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 14.195
+kmTo = 15.835
+length = 1.632
+speeds = [[14.195, 14.499, 40, 40], [14.499, 15.835, 70, 70]]
+curves = [[14.295, 14.475, 300], [14.485, 14.525, 1460], [14.535, 14.575, 1400], [14.585, 14.975, 320], [14.985, 15.235, 550], [15.245, 15.595, 2470]]
+points = [
+  { km = 14.499, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = 1 },
+  { km = 14.742, kind = "signal", label = "0,5", signal = "main,traversable", dir = 1 },
+  { km = 15.323, kind = "signal", signal = "radio", dir = 1 },
+  { km = 15.597, kind = "signal", label = "C2945", signal = "main", dir = 1 },
+  { km = 15.737, kind = "signal", signal = "speed_limit", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 14.688, kmTo = 14.699, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "muhiHmhmNcDmIqFmD", v = 40 },
+  { line = "cbiiHixmNmFqBmCmC{ByFw@qGEkOvBgV|By`@", v = 70 },
+]
+posts = [[15, 48.87886, 2.53787]]

@@ -1,0 +1,47 @@
+id = "750316"
+ref = "750316"
+name = "Raccordement de Badan (poste 1) à Chasse-sur-Rhône (poste 3)"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.92
+length = 0.92
+speeds = [[0, 0.034, 80, 80], [0.034, 0.069, 90, 90], [0.069, 0.92, 80, 80]]
+curves = [[0.17, 0.54, 310], [0.55, 0.6, 1050]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0.649, kmTo = 0.659, length = 10 },
+  { kind = "bridge", kmFrom = 0.781, kmTo = 0.821, length = 40 },
+  { kind = "bridge", kmFrom = 0.901, kmTo = 0.92, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "upiuGood\\p@r@", v = 80 },
+  { line = "coiuG{md\\m@{@", v = 90 },
+  { line = "qpiuGwod\\jC`CnBn@zG_@lDqCpJoP", v = 80 },
+]
+posts = [[0, 45.60155, 4.7796]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0
+kmTo = 0.737
+length = 0.737
+speeds = [[0, 0.737, 80, 80]]
+curves = [[0.09, 0.47, 320], [0.48, 0.53, 900]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0.585, kmTo = 0.594, length = 10 },
+  { kind = "bridge", kmFrom = 0.718, kmTo = 0.737, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "upiuGood\\~ElD~CN~Ck@bEmDvI{O", v = 80 },
+]
+posts = [[0, 45.60155, 4.7796]]

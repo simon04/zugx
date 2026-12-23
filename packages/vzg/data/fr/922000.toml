@@ -1,0 +1,30 @@
+id = "922000"
+ref = "922000"
+name = "Ligne Cavaillon - Apt (- Saint-Maime-Dauphin)"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.379
+length = 0.379
+speeds = [[0, 0.379, "", ""]]
+curves = []
+points = [
+  { km = 0, kind = "station", label = "Cavaillon", uic = "8776550", pos = [43.83463, 5.04397] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kcpjG{hx]rSeF" },
+]
+posts = [[0, 43.83302, 5.04478]]
+
+[[connections]]
+km = 0
+station = "Cavaillon"
+lines = [
+  { id = "925000", ref = "925000", name = "Ligne Avignon - Miramas Via Cavaillon", km = 32.888 },
+]

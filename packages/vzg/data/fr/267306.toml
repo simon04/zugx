@@ -1,0 +1,54 @@
+id = "267306"
+ref = "267306"
+name = "Raccordement militaire d'Aulnoye"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.07
+length = 1.07
+speeds = [[0, 0.104, 130, 130], [0.104, 1.07, 120, 120]]
+curves = [[0.22, 0.68, 500], [0.79, 0.96, 1270]]
+points = [
+  { km = 1.07, kind = "halt", label = "Leval", uic = "8729579", pos = [50.18442, 3.83674] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.179, kmTo = 0.197, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "s_jqHuejVt@uG", v = 130 },
+  { line = "}}iqHknjVzB}QtDeKbDcElUqQ", v = 120 },
+]
+posts = [[0, 50.19146, 3.82571], [1, 50.1858, 3.83553]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0
+kmTo = 1.186
+length = 1.186
+speeds = [[0, 1.186, 120, 120]]
+curves = [[0.21, 0.67, 490], [0.77, 0.95, 1460]]
+points = [
+  { km = 1.186, kind = "halt", label = "Leval", uic = "8729579", pos = [50.18442, 3.83674] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.173, kmTo = 0.192, length = 20 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "s_jqHuejVlDkYzCoJbEyFdM{IdG}F", v = 120 },
+]
+posts = [[0, 50.19146, 3.82571], [1, 50.18576, 3.8355]]
+
+[[connections]]
+km = 1.07
+station = "Leval"
+lines = [
+  { id = "267000", ref = "267000", name = "Ligne de Fives à Hirson", km = 83.676 },
+]

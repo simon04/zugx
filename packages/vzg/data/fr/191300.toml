@@ -1,0 +1,33 @@
+id = "191300"
+ref = "191300"
+name = "Raccordement de Metz-Ville à Metz-Marchandises"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.02
+kmTo = 3.789
+length = 3.761
+speeds = [[0.02, 3.789, 70, 70]]
+curves = [[0.09, 0.19, 570], [0.371, 1.442, 370], [3.255, 3.535, 320]]
+points = [
+  { km = 2.394, kind = "signal", signal = "shunting", dir = 1 },
+  { km = 3.574, kind = "signal", label = "Cv4026", signal = "main", dir = 1 },
+  { km = 3.605, kind = "signal", signal = "electricity", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.937, kmTo = 0.955, length = 19 },
+  { kind = "bridge", kmFrom = 2.718, kmTo = 2.757, length = 39 },
+  { kind = "bridge", kmFrom = 3.041, kmTo = 3.081, length = 40 },
+  { kind = "bridge", kmFrom = 3.343, kmTo = 3.372, length = 29 },
+  { kind = "bridge", kmFrom = 3.667, kmTo = 3.687, length = 20 },
+  { kind = "bridge", kmFrom = 3.767, kmTo = 3.789, length = 22 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "susjHwstd@~B{CdQaM`CsErAsFd@mKw@eJkCwHqEuEoCaAqDIiiBtNaFmAiNcN", v = 70 },
+]
+posts = [[1, 49.08979, 6.18244], [2, 49.09812, 6.18428], [3, 49.10705, 6.18291]]

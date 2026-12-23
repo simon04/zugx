@@ -1,0 +1,228 @@
+# France: Netzgrafik nodes and the Bildfahrplan sheets of the high-speed lines (LGV), by SNCF
+# Réseau's line numbers (RFN); the conventional lines' sheets are generated from SNCF Réseau's
+# station list (fr-rfn.toml, scripts/fr-rfn.ts). Anchors: 5-digit national station codes (see
+# countries.toml), in corridor order; see CorridorDef in src/corridors.ts.
+
+netzCats = ["TGV", "OUIGO", "ICE", "IC", "ICN"]
+nodes = [
+  { id = "11300", code = "PES", name = "Paris Est" },
+  { id = "27100", code = "PNO", name = "Paris Gare du Nord" },
+  { id = "68600", code = "PLY", name = "Paris Gare de Lyon" },
+  { id = "39100", code = "PMP", name = "Paris Montparnasse" },
+  { id = "54700", code = "PAZ", name = "Paris Austerlitz" },
+  { id = "38400", code = "PSL", name = "Paris Saint-Lazare" },
+  { id = "27149", code = "CDG", name = "Aéroport Charles de Gaulle 2 TGV" },
+  { id = "11184", code = "MLV", name = "Marne-la-Vallée Chessy" },
+  { id = "39370", code = "MSY", name = "Massy TGV" },
+  { id = "28600", code = "LIL", name = "Lille Flandres" },
+  { id = "22326", code = "LEU", name = "Lille Europe" },
+  { id = "28107", code = "FRE", name = "Calais - Fréthun" },
+  { id = "31387", code = "AMI", name = "Amiens" },
+  { id = "34201", code = "ARR", name = "Arras" },
+  { id = "34500", code = "DOU", name = "Douai" },
+  { id = "17100", code = "REI", name = "Reims" },
+  { id = "17192", code = "CAT", name = "Champagne-Ardenne TGV" },
+  { id = "19203", code = "MTZ", name = "Metz" },
+  { id = "14100", code = "NCY", name = "Nancy" },
+  { id = "21202", code = "STG", name = "Strasbourg" },
+  { id = "18206", code = "MUL", name = "Mulhouse" },
+  { id = "18400", code = "BEL", name = "Belfort-Ville" },
+  { id = "30082", code = "BMT", name = "Belfort - Montbéliard TGV" },
+  { id = "30086", code = "BFC", name = "Besançon Franche-Comté TGV" },
+  { id = "71304", code = "DIJ", name = "Dijon" },
+  { id = "72568", code = "MÂC", name = "Mâcon" },
+  { id = "72319", code = "LPD", name = "Lyon Part Dieu" },
+  { id = "72202", code = "LPE", name = "Lyon Perrache" },
+  { id = "72600", code = "STE", name = "Saint-Étienne Châteaucreux" },
+  { id = "73400", code = "CFD", name = "Clermont-Ferrand" },
+  { id = "69600", code = "NEV", name = "Nevers" },
+  { id = "74700", code = "GRE", name = "Grenoble" },
+  { id = "74100", code = "CHY", name = "Chambéry - Challes-les-Eaux" },
+  { id = "74600", code = "ANY", name = "Annecy" },
+  { id = "74500", code = "BLG", name = "Bellegarde" },
+  { id = "74300", code = "BGB", name = "Bourg-en-Bresse" },
+  { id = "76100", code = "VAL", name = "Valence Ville" },
+  { id = "76302", code = "VTG", name = "Valence TGV Rhône-Alpes Sud" },
+  { id = "76500", code = "AVI", name = "Avignon Centre" },
+  { id = "31896", code = "AVT", name = "Avignon TGV" },
+  { id = "31901", code = "AXT", name = "Aix-en-Provence TGV" },
+  { id = "75100", code = "MSC", name = "Marseille Saint-Charles" },
+  { id = "75500", code = "TLN", name = "Toulon" },
+  { id = "75762", code = "CAN", name = "Cannes" },
+  { id = "75605", code = "NCE", name = "Nice-Ville" },
+  { id = "77500", code = "NÎM", name = "Nîmes Centre" },
+  { id = "77300", code = "MPL", name = "Montpellier Saint-Roch" },
+  { id = "78100", code = "BÉZ", name = "Béziers" },
+  { id = "78110", code = "NAR", name = "Narbonne" },
+  { id = "78400", code = "PER", name = "Perpignan" },
+  { id = "61100", code = "TLS", name = "Toulouse Matabiau" },
+  { id = "61124", code = "MTB", name = "Montauban Ville Bourbon" },
+  { id = "58600", code = "AGE", name = "Agen" },
+  { id = "58100", code = "BDX", name = "Bordeaux Saint-Jean" },
+  { id = "67300", code = "BAY", name = "Bayonne" },
+  { id = "67700", code = "HEN", name = "Hendaye" },
+  { id = "67100", code = "TAR", name = "Tarbes" },
+  { id = "67200", code = "PAU", name = "Pau" },
+  { id = "58300", code = "ANG", name = "Angoulême" },
+  { id = "57500", code = "POI", name = "Poitiers" },
+  { id = "57124", code = "SPC", name = "Saint-Pierre-des-Corps" },
+  { id = "57100", code = "TRS", name = "Tours" },
+  { id = "54301", code = "AUB", name = "Les Aubrais" },
+  { id = "54300", code = "ORL", name = "Orléans" },
+  { id = "57600", code = "VZN", name = "Vierzon" },
+  { id = "59200", code = "LIM", name = "Limoges Bénédictins" },
+  { id = "59400", code = "BRI", name = "Brive-la-Gaillarde" },
+  { id = "48500", code = "LRO", name = "La Rochelle" },
+  { id = "39600", code = "LMS", name = "Le Mans" },
+  { id = "48400", code = "ANS", name = "Angers Saint-Laud" },
+  { id = "48100", code = "NTE", name = "Nantes" },
+  { id = "47840", code = "LAV", name = "Laval" },
+  { id = "47100", code = "REN", name = "Rennes" },
+  { id = "47300", code = "SBC", name = "Saint-Brieuc" },
+  { id = "47400", code = "BRE", name = "Brest" },
+  { id = "47660", code = "VAN", name = "Vannes" },
+  { id = "47600", code = "LOR", name = "Lorient" },
+  { id = "47409", code = "QUI", name = "Quimper" },
+  { id = "47810", code = "SML", name = "Saint-Malo" },
+  { id = "41101", code = "ROU", name = "Rouen Rive Droite" },
+  { id = "41301", code = "LHV", name = "Le Havre" },
+  { id = "44400", code = "CAE", name = "Caen" },
+  { id = "44487", code = "CHB", name = "Cherbourg" },
+  { id = "11800", code = "TRO", name = "Troyes" },
+]
+
+[[corridors]]
+id = "fr-752000"
+name = "Paris – Lyon – Marseille (LGV Sud-Est, Rhône-Alpes, Méditerranée)"
+anchors = [
+  "68600", # Paris Gare de Lyon
+  "69410", # Le Creusot-TGV
+  "72570", # Mâcon - Loché TGV
+  "72319", # Lyon Part Dieu
+  "76290", # Lyon Saint-Exupéry TGV
+  "76302", # Valence TGV Rhône-Alpes Sud
+  "31896", # Avignon TGV
+  "31901", # Aix-en-Provence TGV
+  "75100", # Marseille Saint-Charles
+]
+nonstop = ["68600", "69410", "72570", "72319", "76290", "76302", "31896", "31901"]
+
+[[corridors]]
+id = "fr-005000"
+name = "Paris – Strasbourg (LGV Est européenne)"
+anchors = [
+  "11300", # Paris Est
+  "17192", # Champagne-Ardenne TGV
+  "14732", # Meuse TGV
+  "14210", # Lorraine TGV
+  "21202", # Strasbourg
+]
+nonstop = ["11300", "17192", "14732", "14210"]
+
+[[corridors]]
+id = "fr-014000"
+name = "Dijon – Mulhouse (LGV Rhin-Rhône)"
+anchors = [
+  "71304", # Dijon
+  "30086", # Besançon Franche-Comté TGV
+  "30082", # Belfort - Montbéliard TGV
+  "18206", # Mulhouse
+]
+nonstop = ["71304", "30086", "30082"]
+
+[[corridors]]
+id = "fr-226000"
+name = "Paris – Lille – Calais (LGV Nord)"
+anchors = [
+  "27100", # Paris Gare du Nord
+  "31388", # TGV Haute Picardie
+  "28600", # Lille Flandres
+  "22326", # Lille Europe
+  "28107", # Calais - Fréthun
+]
+nonstop = ["27100", "31388", "28600", "22326"]
+
+[[corridors]]
+id = "fr-226310"
+name = "Lille – Paris CDG – Lyon (LGV Interconnexion Est)"
+anchors = [
+  "22326", # Lille Europe
+  "31388", # TGV Haute Picardie
+  "27149", # Aéroport Charles de Gaulle 2 TGV
+  "11184", # Marne-la-Vallée Chessy
+  "72319", # Lyon Part Dieu
+]
+nonstop = ["22326", "31388", "27149", "11184"]
+
+[[corridors]]
+id = "fr-431000"
+name = "Paris – Tours – Bordeaux (LGV Atlantique, Sud Europe Atlantique)"
+anchors = [
+  "39100", # Paris Montparnasse
+  "39370", # Massy TGV
+  "57121", # Vendôme - Villiers-sur-Loir
+  "57124", # Saint-Pierre-des-Corps
+  "57500", # Poitiers
+  "58300", # Angoulême
+  "58100", # Bordeaux Saint-Jean
+]
+nonstop = ["39100", "39370", "57121", "57124", "57500", "58300"]
+
+[[corridors]]
+id = "fr-431000-2"
+name = "Paris – Le Mans – Rennes (LGV Atlantique, Bretagne – Pays de la Loire)"
+anchors = [
+  "39100", # Paris Montparnasse
+  "39370", # Massy TGV
+  "39600", # Le Mans
+  "47840", # Laval
+  "47100", # Rennes
+]
+nonstop = ["39100", "39370", "39600", "47840"]
+
+[[corridors]]
+id = "fr-431000-3"
+name = "Paris – Le Mans – Nantes (LGV Atlantique)"
+anchors = [
+  "39100", # Paris Montparnasse
+  "39370", # Massy TGV
+  "39600", # Le Mans
+  "48400", # Angers Saint-Laud
+  "48100", # Nantes
+]
+nonstop = ["39100", "39370", "39600", "48400"]
+
+[[corridors]]
+id = "fr-834000"
+name = "Valence – Montpellier (LGV Méditerranée, contournement de Nîmes)"
+anchors = [
+  "76302", # Valence TGV Rhône-Alpes Sud
+  "70397", # Nîmes Pont du Gard
+  "68888", # Montpellier Sud de France
+  "77300", # Montpellier Saint-Roch
+]
+nonstop = ["76302", "70397", "68888"]
+
+[[corridors]]
+id = "fr-657000"
+name = "Bordeaux – Arcachon"
+anchors = [
+  "58100", # Bordeaux Saint-Jean
+  "58266", # Arcachon
+]
+
+[[corridors]]
+id = "fr-944000"
+name = "Cannes – Grasse"
+anchors = [
+  "75762", # Cannes
+  "75772", # Grasse
+]
+
+[[corridors]]
+id = "fr-178000"
+name = "Thionville – Apach"
+anchors = [
+  "19100", # Thionville
+  "19164", # Apach
+]

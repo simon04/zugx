@@ -1,0 +1,27 @@
+id = "335304"
+ref = "335304"
+name = "Raccordement d'Achères Voie 2A"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 22.295
+kmTo = 22.471
+length = 1.12
+speeds = [[22.295, 22.304, 30, 30], [22.304, 22.471, 60, 60]]
+curves = [[22.298, 22.298, 2140], [22.298, 22.361, 510]]
+points = [
+  { km = 22.295, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = -1 },
+  { km = 22.297, kind = "signal", label = "C553", signal = "main", dir = -1 },
+  { km = 22.303, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 22.314, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ihyiHqpuKjSiHbHo@~Dn@hDbBxGlI", v = 30 },
+  { line = "uvwiHiluKpDlJ", v = 60 },
+]
+posts = []

@@ -1,0 +1,58 @@
+id = "523000"
+ref = "523000"
+name = "Ligne de La Possonnière à Niort"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 42.488
+length = 42.455
+speeds = [[0, 5.087, 110, 110], [5.087, 5.901, "", ""], [5.901, 6.103, 110, 110], [6.103, 9.432, 120, 120], [9.432, 18.314, 140, 140], [18.314, 22.225, 120, 120], [22.225, 42.05, 140, 140], [42.05, 42.488, "", ""]]
+curves = [[1.675, 2.427, 510], [3.008, 3.079, 1790], [3.089, 3.5, 490], [5.715, 6.637, 600], [6.875, 7.193, 750], [7.774, 8.354, 700], [8.484, 8.935, 520], [9.215, 9.485, 680], [9.676, 9.826, 1310], [10.487, 10.787, 860], [11.257, 11.478, 940], [12.127, 12.537, 1070], [13.956, 14.265, 2100], [18.349, 18.793, 560], [20.655, 20.945, 490], [20.955, 21.035, 1900], [21.415, 22.231, 600], [24.539, 25.138, 780], [30.649, 30.918, 2660], [32.275, 32.87, 1910], [34.012, 34.182, 1330], [36.373, 36.824, 1120], [37.594, 38.254, 990], [39.425, 41.415, 1120]]
+points = [
+  { km = 0, kind = "stop", label = "La Possonnière", uic = "8748433", pos = [47.37132, -0.69166], measured = true },
+  { km = 5.631, kind = "stop", label = "Chalonnes", pos = [47.34302, -0.7438], measured = true, uic = "8748420" },
+  { km = 20.398, kind = "stop", label = "Chemillé", uic = "8748424", pos = [47.21774, -0.73215], measured = true },
+  { km = 31.931, kind = "halt", label = "Trémentines", pos = [47.13474, -0.80883] },
+  { km = 42.488, kind = "station", label = "Cholet", uic = "8748430", pos = [47.06577, -0.86981], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.438, kmTo = 3.042, length = 602 },
+  { kind = "bridge", kmFrom = 4.346, kmTo = 4.536, length = 189 },
+  { kind = "bridge", kmFrom = 4.602, kmTo = 4.616, length = 14 },
+  { kind = "bridge", kmFrom = 5.907, kmTo = 5.972, length = 66 },
+  { kind = "bridge", kmFrom = 19.711, kmTo = 19.722, length = 11 },
+  { kind = "bridge", kmFrom = 19.764, kmTo = 19.817, length = 53 },
+  { kind = "bridge", kmFrom = 20.893, kmTo = 20.947, length = 54 },
+  { kind = "bridge", kmFrom = 20.982, kmTo = 21.008, length = 25 },
+  { kind = "bridge", kmFrom = 22.225, kmTo = 22.254, length = 29 },
+  { kind = "bridge", kmFrom = 23.545, kmTo = 23.568, length = 24 },
+  { kind = "bridge", kmFrom = 30.235, kmTo = 30.256, length = 20 },
+  { kind = "bridge", kmFrom = 33.635, kmTo = 33.682, length = 46 },
+  { kind = "bridge", kmFrom = 33.948, kmTo = 33.959, length = 11 },
+  { kind = "bridge", kmFrom = 35.307, kmTo = 35.354, length = 47 },
+  { kind = "bridge", kmFrom = 35.98, kmTo = 36.019, length = 39 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qec`HxafCjLbiCjA~JlCdI~DvFrHtDjk@xAfDl@bFbDbE`Gly@bcB", v = 110 },
+  { line = "mh~_HbeoCdWtg@vE|G" },
+  { line = "oi}_HvvpClItE", v = 110 },
+  { line = "a_}_Hl}pCvHh@|H}AvE}CnNwOdE_Djk@_QxEiDlDkElEoJtFiPdGoItEcCbRgFxIk@", v = 120 },
+  { line = "k{w_HjomCnRz@pk@mCdGgBzb@_S|o@qKzJ`@lxA~TdkAnAd|Cif@", v = 140 },
+  { line = "soh_Hf{kCbJm@`JhCfg@va@v|@li@`Dp@lDCp_@gDzHxAfFdDzDbFvBtEnBzH", v = 120 },
+  { line = "cjb_HdgoCbL|k@je@vmBlHdX`GhKdEfE`FnC~oBvw@jOnIh|CjqBviAteAnIhKfH|Lzk@luAz_B`cCbFhFxGrEhm@d\\dFrEzDtFtDjHfBnFhb@f~AzE~JfG|HnLzHtJxBtMt@`NwBpIwEbGiGpZ}i@", v = 140 },
+  { line = "aah~GhuiDhOwY" },
+]
+posts = [[0, 47.37129, -0.69165], [1, 47.37004, -0.70476], [2, 47.36796, -0.71745], [3, 47.35941, -0.71983], [4, 47.35254, -0.72738], [5, 47.34666, -0.73738], [6, 47.34041, -0.74682], [7, 47.33226, -0.74305], [8, 47.32371, -0.73907], [9, 47.31715, -0.73065], [10, 47.30825, -0.72982], [11, 47.2995, -0.72742], [12, 47.29083, -0.72408], [13, 47.28193, -0.72479], [14, 47.27306, -0.72701], [15, 47.26409, -0.72758], [16, 47.25518, -0.72655], [17, 47.2463, -0.72428], [18, 47.23741, -0.72201], [19, 47.22895, -0.72363], [20, 47.221, -0.72993], [21, 47.21264, -0.7343], [22, 47.20414, -0.73607], [23, 47.20019, -0.74799], [24, 47.19608, -0.75985], [25, 47.19098, -0.77053], [26, 47.18258, -0.77491], [27, 47.17411, -0.77916], [28, 47.16592, -0.78438], [29, 47.15788, -0.79023], [30, 47.14981, -0.79607], [31, 47.14184, -0.8022], [32, 47.13427, -0.80943], [33, 47.12766, -0.81812], [34, 47.12225, -0.82866], [35, 47.11577, -0.8378], [36, 47.10919, -0.84679], [37, 47.10183, -0.85411], [38, 47.09396, -0.86026], [39, 47.08944, -0.87163], [40, 47.08408, -0.88194], [41, 47.07543, -0.88301], [42, 47.06879, -0.87445]]
+
+[[connections]]
+km = 0
+station = "La Possonnière"
+lines = [
+  { id = "515000", ref = "515000", name = "Ligne de Tours à Saint-Nazaire", km = 358.445 },
+]

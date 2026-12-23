@@ -1,0 +1,34 @@
+id = "245300"
+ref = "245300"
+name = "Raccordement de Rivecourt-Nord"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 76.189
+kmTo = 78.53
+length = 2.346
+speeds = [[76.189, 78.53, 90, 90]]
+curves = [[76.295, 76.345, 1560], [76.684, 77.003, 960], [77.013, 77.881, 400], [77.891, 77.94, 1450], [77.95, 78.01, 2990], [78.02, 78.43, 490]]
+points = [
+  { km = 77.104, kind = "station", label = "Longueil-Sainte-Marie", uic = "8727630", pos = [49.34256, 2.71764] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 77.137, kmTo = 77.163, length = 26 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "e}dlHsnuObClLj@jL_@jJoCtS?dKvBtL|ExHfDnBnDh@~CUlE{AxHiFfX{X", v = 90 },
+]
+posts = [[78, 49.34574, 2.7296], [77, 49.34168, 2.72092]]
+
+[[connections]]
+km = 77.104
+station = "Longueil-Sainte-Marie"
+lines = [
+  { id = "232000", ref = "232000", name = "Ligne d'Ormoy-Villers à Boves", km = 76.22 },
+  { id = "242000", ref = "242000", name = "Ligne de Creil à Jeumont", km = 71.271 },
+]

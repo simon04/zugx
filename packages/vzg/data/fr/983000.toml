@@ -1,0 +1,36 @@
+id = "983000"
+ref = "983000"
+name = "Ligne des Invalides à Versailles-Rive-Gauche"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.888
+length = 0.888
+speeds = [[0, 0.8, 60, 60], [0.8, 0.888, "", ""]]
+curves = [[0.4, 0.61, 570], [0.62, 0.75, 540]]
+points = [
+  { km = 0, kind = "station", label = "Musée d'Orsay", pos = [48.86059, 2.32591], uic = "8754730" },
+  { km = 0.331, kind = "station", label = "Assemblée Nationale", pos = [48.86058, 2.32117] },
+  { km = 0.888, kind = "station", label = "Invalides", uic = "8739303", pos = [48.86017, 2.3145] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 0.888, length = 888 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}afiHsieMeJxf@sAzLEpI", tunnel = true, v = 60 },
+  { line = "}ofiHkicMEnF", tunnel = true },
+]
+posts = [[0, 48.86063, 2.32618]]
+
+[[connections]]
+km = 0.888
+station = "Invalides"
+lines = [
+  { id = "977000", ref = "977000", name = "Ligne des Invalides à Versailles Rive Gauche", km = -0.41 },
+]

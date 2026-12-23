@@ -1,0 +1,28 @@
+id = "862310"
+ref = "862310"
+name = "Raccordement TGV de Perrigny"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.842
+length = 2.439
+speeds = [[0, 1.842, 90, 90]]
+curves = [[0.407, 0.442, 1600], [0.449, 1.036, 340], [1.07, 1.332, 350]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0.45, kmTo = 0.591, length = 205 },
+  { kind = "bridge", kmFrom = 0.681, kmTo = 0.701, length = 29 },
+  { kind = "bridge", kmFrom = 0.799, kmTo = 0.815, length = 23 },
+  { kind = "bridge", kmFrom = 1.228, kmTo = 1.241, length = 18 },
+  { kind = "bridge", kmFrom = 1.321, kmTo = 1.35, length = 41 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gbs_Hqtt]cg@sGiFmEaBmD_AgE[eKjAoIrB{ErHcJ`CoIZ{Eh@am@", v = 90 },
+]
+posts = [[0, 47.28884, 5.02617], [1, 47.29631, 5.03532]]

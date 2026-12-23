@@ -1,0 +1,27 @@
+id = "226320"
+ref = "226320"
+name = "Raccordement d'Annet"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.935
+length = 4.935
+speeds = [[0, 4.935, 230, 230]]
+curves = [[0.45, 1.46, 2180], [1.47, 4.1, 2580]]
+points = []
+structures = [
+  { kind = "tunnel", kmFrom = 2.547, kmTo = 2.644, length = 97 },
+  { kind = "bridge", kmFrom = 2.804, kmTo = 3.678, length = 874 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_b{iHojtOp\\td@lKnJ`MrHzNhF`VnEbPl@hPgA", v = 230 },
+  { line = "q`wiHubrOjDm@", tunnel = true, v = 230 },
+  { line = "e{viHcdrOf[qJ~SiN|KsLpWs_@hUkX", v = 230 },
+]
+posts = [[0, 48.96816, 2.7308], [1, 48.961, 2.72259], [2, 48.95236, 2.71908], [3, 48.94348, 2.72071], [4, 48.93568, 2.72725]]

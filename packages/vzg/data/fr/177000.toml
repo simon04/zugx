@@ -1,0 +1,78 @@
+id = "177000"
+ref = "177000"
+name = "Ligne de Thionville à Anzeling"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.166
+kmTo = 29.62
+length = 29.408
+speeds = [[0.166, 1.217, 60, 60], [1.217, 29.62, 80, 80]]
+curves = [[1.014, 1.274, 710], [1.282, 1.465, 870], [1.475, 1.696, 1300], [2.219, 2.37, 760], [2.531, 3.326, 550], [4.283, 4.821, 600], [7.578, 8.401, 500], [8.953, 9.425, 500], [10.879, 11.271, 510], [12.076, 12.318, 830], [12.809, 13.681, 500], [13.971, 14.763, 400], [15.174, 15.354, 970], [15.824, 16.125, 1050], [16.915, 17.873, 970], [18.025, 18.438, 600], [18.742, 19.369, 500], [20.326, 20.515, 350], [20.525, 20.635, 1350], [20.645, 21.162, 460], [21.838, 22.336, 510], [22.435, 23.012, 490], [23.509, 23.748, 470], [24.226, 24.773, 600], [24.942, 25.513, 730], [25.523, 25.655, 2690], [25.665, 25.976, 620], [26.639, 27.241, 1010], [27.793, 28.205, 630], [28.575, 28.905, 820], [29.075, 29.264, 590]]
+points = [
+  { km = 0.166, kind = "station", label = "Thionville", uic = "8719100", pos = [49.354, 6.16997] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.253, kmTo = 1.285, length = 39 },
+  { kind = "bridge", kmFrom = 6.728, kmTo = 6.745, length = 17 },
+  { kind = "bridge", kmFrom = 9.39, kmTo = 9.4, length = 10 },
+  { kind = "bridge", kmFrom = 17.171, kmTo = 17.216, length = 44 },
+  { kind = "tunnel", kmFrom = 20.929, kmTo = 21.05, length = 122, name = "Tunnel de Hombourg-Budange sud" },
+  { kind = "bridge", kmFrom = 21.488, kmTo = 21.598, length = 111 },
+  { kind = "tunnel", kmFrom = 23.116, kmTo = 23.675, length = 562, name = "Tunnel d'Ebersviller sud" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "arflH}ktd@s_@kw@cD_K", v = 60 },
+  { line = "ywglHipvd@uIu^gNit@qCaYGyGb@wHzCyMlFiJzv@am@|DkFdDuIlBwLjd@yfF|BgM~BkFhDeExD{B`Ey@fGXxc@dL`FG|E_BbiAsmAjD{FlBeGbOqqAxRyt@dAqHR}HoAwOeEgLqDmEuTwOsEcJiAqGUeIl@oIdBqGjUgc@b[o`@hHmF~n@s\\~J}LhEuIpDeM|A_LlBqYvBeKzBqFvL}StFuGxHmCnH^bu@d_@`FdB|Mq@vCkBdDaF", v = 80 },
+  { line = "{gwkHyowe@bCiG", tunnel = true, v = 80 },
+  { line = "wcwkHcxwe@fN}_Av@cJBmGe@uHiGmWiAsL@wFh@sHpEaQ", v = 80 },
+  { line = "ovvkHy_}e@fKs_@lAaI", tunnel = true, v = 80 },
+  { line = "ygvkHoj~e@`Caq@O}Mq@mG}A}GoLgWkDgNsAqS\\iY`BoLvRkw@dCiQh@uUoBo{@RmHbAqI|N}j@pDiH|LcQnNo\\", v = 80 },
+]
+posts = [[1, 49.35966, 6.1802], [2, 49.3638, 6.19233], [3, 49.36491, 6.20531], [4, 49.35738, 6.21261], [5, 49.35186, 6.22252], [6, 49.3497, 6.23594], [7, 49.34755, 6.24926], [8, 49.34415, 6.26154], [9, 49.33546, 6.2603], [10, 49.32764, 6.26613], [11, 49.32035, 6.27413], [12, 49.31737, 6.28709], [13, 49.31344, 6.29935], [14, 49.31867, 6.30893], [15, 49.31807, 6.32019], [16, 49.31115, 6.3289], [17, 49.30267, 6.33422], [18, 49.29805, 6.34511], [19, 49.29248, 6.35511], [20, 49.28405, 6.35166], [21, 49.27589, 6.35225], [22, 49.2729, 6.36527], [23, 49.27408, 6.37829], [24, 49.27079, 6.39095], [25, 49.27339, 6.40336], [26, 49.27386, 6.41636], [27, 49.27016, 6.42878], [28, 49.27053, 6.44245], [29, 49.26577, 6.45388]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0.166
+kmTo = 29.62
+length = 29.415
+speeds = [[0.166, 0.206, 30, 30], [0.206, 0.28, 60, 60], [0.28, 16.51, 80, 80], [16.51, 16.55, "", ""], [16.55, 29.62, 80, 80]]
+curves = [[1.015, 1.329, 960], [1.339, 1.476, 2180], [1.486, 1.696, 1150], [2.216, 2.356, 750], [2.536, 3.329, 560], [4.288, 4.819, 590], [7.572, 8.403, 500], [8.954, 9.416, 500], [10.883, 11.275, 510], [12.071, 12.31, 810], [12.802, 13.674, 500], [13.965, 14.757, 400], [15.178, 15.358, 1020], [15.819, 16.119, 1030], [16.918, 17.876, 970], [18.027, 18.431, 600], [18.744, 19.361, 500], [20.319, 20.518, 350], [20.528, 20.627, 1420], [20.637, 21.165, 460], [21.841, 22.338, 510], [22.428, 23.015, 500], [23.512, 23.751, 470], [24.218, 24.775, 600], [24.934, 25.516, 730], [25.526, 25.657, 2860], [25.667, 25.969, 620], [26.631, 27.244, 1010], [27.796, 28.207, 630], [28.578, 28.907, 820], [29.077, 29.267, 590]]
+points = [
+  { km = 0.166, kind = "station", label = "Thionville", uic = "8719100", pos = [49.354, 6.16997] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.264, kmTo = 1.306, length = 40 },
+  { kind = "bridge", kmFrom = 6.728, kmTo = 6.746, length = 17 },
+  { kind = "bridge", kmFrom = 9.387, kmTo = 9.398, length = 10 },
+  { kind = "bridge", kmFrom = 17.171, kmTo = 17.216, length = 44 },
+  { kind = "tunnel", kmFrom = 20.929, kmTo = 21.05, length = 122, name = "Tunnel de Hombourg-Budange sud" },
+  { kind = "bridge", kmFrom = 21.488, kmTo = 21.598, length = 111 },
+  { kind = "tunnel", kmFrom = 23.116, kmTo = 23.675, length = 562, name = "Tunnel d'Ebersviller sud" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "arflH}ktd@u@gA", v = 30 },
+  { line = "wsflHentd@oAiC", v = 60 },
+  { line = "gvflHortd@o]gt@kLie@iNct@mCyUYuNzAiNzCmJvD}Fzv@_m@xDiFdDwIlBqLjd@{fFnAmItCcIhHyHdDoAzD]xEd@hb@xKdF?rDaArEeDhcAmhAtFqJrBqJnMkkAxRyt@bAoHR{HmAsOcEcLqDmE_TaOyDeG_BcGk@iGAsGj@eG~BgI`Re^nYm_@|IiIvVuM", v = 80 },
+  { line = "mg}kHssse@fAa@" },
+  { line = "ee}kHutse@rWiNdN{QdDgIhCqKbAcIbBwW`C_MzBqFxMmUtF_G|HwBxGh@rt@~^`FdB|Mq@vCkBdDaF", v = 80 },
+  { line = "{gwkHyowe@bCiG", tunnel = true, v = 80 },
+  { line = "wcwkHcxwe@fN}_Av@cJBmGe@uHiGmWiAsL@wFh@sHpEaQ", v = 80 },
+  { line = "ovvkHy_}e@fKs_@lAaI", tunnel = true, v = 80 },
+  { line = "ygvkHoj~e@`Caq@O}Mq@mG}A}GoLgWkDgNsAqS\\iY`BoLvRkw@dCiQh@uUoBo{@RmHbAqI|N}j@pDiH|LcQnNo\\", v = 80 },
+]
+posts = [[1, 49.35968, 6.18015], [2, 49.36384, 6.19232], [3, 49.36493, 6.20535], [4, 49.35741, 6.21264], [5, 49.3519, 6.2225], [6, 49.34973, 6.23594], [7, 49.34758, 6.24927], [8, 49.34417, 6.26158], [9, 49.33545, 6.26035], [10, 49.32765, 6.26618], [11, 49.32038, 6.27416], [12, 49.3174, 6.2871], [13, 49.31346, 6.2994], [14, 49.31874, 6.30894], [15, 49.3181, 6.32022], [16, 49.31118, 6.32894], [17, 49.30267, 6.33422], [18, 49.29805, 6.34511], [19, 49.29248, 6.35511], [20, 49.28405, 6.35166], [21, 49.27589, 6.35225], [22, 49.2729, 6.36527], [23, 49.27408, 6.37829], [24, 49.27079, 6.39095], [25, 49.27339, 6.40336], [26, 49.27386, 6.41636], [27, 49.27016, 6.42878], [28, 49.27053, 6.44245], [29, 49.26577, 6.45388]]
+
+[[connections]]
+km = 0.166
+station = "Thionville"
+lines = [
+  { id = "180000", ref = "180000", name = "Ligne de Metz-Ville à Zoufftgen", km = 188.004 },
+]

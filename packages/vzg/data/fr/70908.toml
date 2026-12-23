@@ -1,0 +1,31 @@
+id = "70908"
+ref = "70908"
+name = "Boucle de Vaires"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.238
+kmTo = 4.14
+length = 3.967
+speeds = [[0.238, 4.14, 30, 30]]
+curves = [[0.345, 0.465, 700], [0.475, 0.885, 1410], [0.895, 1.067, 260], [1.098, 1.282, 220], [1.292, 1.344, 890], [1.917, 2.111, 210], [2.204, 2.357, 290], [2.365, 2.451, 1970], [2.461, 2.624, 310], [2.777, 2.838, 770], [2.848, 3.694, 210], [3.704, 3.765, 750], [3.896, 4.077, 510]]
+points = [
+  { km = 0.306, kind = "signal", signal = "speed_limit,speed_limit_distant,support", dir = 1 },
+  { km = 0.334, kind = "signal", label = "Cv3327", signal = "main", dir = -1 },
+  { km = 0.829, kind = "signal", label = "C704", signal = "main", dir = 1 },
+  { km = 1.95, kind = "signal", label = "C80", signal = "main", dir = 1 },
+  { km = 2.566, kind = "signal", label = "C67", signal = "main,shunting_route", dir = -1 },
+  { km = 3.127, kind = "signal", label = "C15", signal = "main,shunting_route", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.224, kmTo = 3.301, length = 75 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wzhiHg`|NMiCSbQ{BrWZhItB~ElDdBzDo@bCaDbBiIRkEOeEwCgVFgRf@}EbDmNToEeCiz@aAqFaEuGuAiGsBgT{Aga@", v = 30 },
+]
+posts = [[4, 48.87497, 2.60443], [3, 48.87195, 2.59944], [2, 48.8715, 2.61265], [1, 48.87352, 2.62517]]

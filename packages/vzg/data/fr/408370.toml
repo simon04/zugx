@@ -1,0 +1,46 @@
+id = "408370"
+ref = "408370"
+name = "Raccordement de Laval-Ouest"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 7
+length = 8.351
+speeds = [[0, 2.002, 230, 230], [2.002, 5.939, 220, 220], [5.939, 7, 160, 160]]
+curves = [[1.174, 2.99, 2330], [4.748, 5.267, 1930], [6.016, 6.338, 1840]]
+points = [
+  { km = 0.981, kind = "signal", signal = "train_protection", dir = 1 },
+  { km = 1.024, kind = "signal", signal = "train_protection", dir = -1 },
+  { km = 2.564, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 3.393, kind = "signal", signal = "train_protection", dir = 1 },
+  { km = 3.427, kind = "signal", signal = "train_protection", dir = -1 },
+  { km = 3.454, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 4.115, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 4.124, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 4.216, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 4.226, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 4.89, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 5.747, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 5.939, kind = "signal", signal = "train_protection", dir = 1 },
+  { km = 6.088, kind = "signal", signal = "main", dir = 1 },
+  { km = 6.101, kind = "signal", signal = "main,train_protection", dir = -1 },
+  { km = 6.129, kind = "signal", signal = "radio", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.586, kmTo = 2.619, length = 33 },
+  { kind = "bridge", kmFrom = 6.114, kmTo = 6.224, length = 261 },
+  { kind = "bridge", kmFrom = 6.533, kmTo = 6.539, length = 15 },
+  { kind = "bridge", kmFrom = 6.88, kmTo = 6.887, length = 16 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gbidHbcrD}]}[ek@_]sJ{ImIiK", v = 230 },
+  { line = "mcldH~poDeOaXqK_[wk@ypCiCaOcBkOmFwaA", v = 220 },
+  { line = "y{ndH|ffDcAoZ\\wZfFcl@dHei@wI~u@", v = 160 },
+]
+posts = [[0, 48.05684, -0.91714], [1, 48.06462, -0.91056], [2, 48.07238, -0.90401], [3, 48.07771, -0.89336], [4, 48.08143, -0.88115], [5, 48.08504, -0.86871], [6, 48.08662, -0.8555], [7, 48.08581, -0.8423]]

@@ -1,0 +1,61 @@
+id = "331300"
+ref = "331300"
+name = "Raccordement d'Epluches"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.386
+length = 1.382
+speeds = [[0, 1.386, 120, 120]]
+curves = [[0.107, 0.332, 570], [0.812, 1.283, 1030]]
+points = [
+  { km = 0, kind = "station", label = "Saint-Ouen-l'Aumône", uic = "8727610", ele = 30, pos = [49.04536, 2.10634] },
+  { km = 1.386, kind = "station", label = "Épluches", uic = "8727614", pos = [49.05471, 2.12238] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ydjjHoqzKs@{I}AsH_Tai@oIgM{KoI", v = 120 },
+]
+posts = [[0, 49.04541, 2.10728], [1, 49.0503, 2.11851]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0
+kmTo = 1.5
+length = 1.609
+speeds = [[0, 0.026, 120, 120], [0.026, 0.09, 60, 60], [0.09, 1.386, 120, 120], [1.386, 1.443, 100, 100], [1.443, 1.5, 120, 120]]
+curves = [[0.107, 0.339, 570], [0.809, 1.271, 1030]]
+points = [
+  { km = 0.051, kind = "station", label = "Saint-Ouen-l'Aumône", uic = "8727610", ele = 30, pos = [49.04536, 2.10634] },
+  { km = 1.5, kind = "station", label = "Épluches", uic = "8727614", pos = [49.05471, 2.12238] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ydjjHoqzKO{C", v = 120 },
+  { line = "iejjHkvzKH|C]kF", v = 60 },
+  { line = "}ejjHyxzKoCcNySch@wIaMyJkH", v = 120 },
+  { line = "yukjHoh}K~At@", v = 100 },
+  { line = "yrkjHyf}K}A_A", v = 120 },
+]
+posts = [[0, 49.04541, 2.10728], [1, 49.05031, 2.11847]]
+
+[[connections]]
+km = 0
+station = "Saint-Ouen-l'Aumône"
+lines = [
+  { id = "330000", ref = "330000", name = "Ligne de Saint-Denis à Dieppe", km = 28.486 },
+  { id = "338000", ref = "338000", name = "Ligne d'Achères à Pontoise", km = 32.644 },
+]
+
+[[connections]]
+km = 1.386
+station = "Épluches"
+lines = [
+  { id = "329000", ref = "329000", name = "Ligne de Pierrelaye à Creil", km = 28.896 },
+]

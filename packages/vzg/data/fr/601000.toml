@@ -1,0 +1,38 @@
+id = "601000"
+ref = "601000"
+name = "Ligne de Saint-Benoît au Blanc"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 341.14
+kmTo = 348.142
+length = 6.993
+speeds = [[341.14, 345.959, 90, 90], [345.959, 347.415, 140, 140], [347.415, 348.142, 90, 90]]
+curves = [[341.24, 341.581, 310], [341.591, 341.631, 2880], [341.641, 341.841, 390], [341.901, 342.321, 500], [342.552, 342.842, 550], [342.852, 342.932, 2370], [342.942, 343.463, 490], [343.914, 344.274, 410], [344.324, 344.905, 400], [344.915, 344.975, 2400], [345.076, 345.526, 390], [345.706, 346.037, 980], [347.358, 347.499, 1030], [347.509, 347.639, 2070]]
+points = [
+  { km = 347.879, kind = "stop", label = "Mignaloux-Nouaillé", uic = "8757570", pos = [46.52619, 0.41176] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 341.308, kmTo = 341.514, length = 206 },
+  { kind = "bridge", kmFrom = 344.099, kmTo = 344.109, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{ra{Gqo`AtC_AxBoB", v = 90 },
+  { line = "kja{Gau`AfCwDfAuF", tunnel = true, v = 90 },
+  { line = "{ca{GobaApAsPvFeVXmMaEia@uA{EiHyOaA{Em@mILoItImj@hAiE~DuG|KqIvD_Jv@_GJaFeCkYZyLlBuHzKaSrDoJ", v = 90 },
+  { line = "ms_{Ga`kAnc@miB", v = 140 },
+  { line = "}n~zGojnAvBeL~Lcg@", v = 90 },
+]
+posts = [[342, 46.54008, 0.34436], [343, 46.54255, 0.35631], [344, 46.54126, 0.36864], [345, 46.53718, 0.37867], [346, 46.53365, 0.38977], [347, 46.52965, 0.40146], [348, 46.52574, 0.41318]]
+
+[[connections]]
+km = 347.879
+station = "Mignaloux-Nouaillé"
+lines = [
+  { id = "604000", ref = "604000", name = "Ligne de Mignaloux - Nouaillé à Bersac", km = 347.881 },
+]

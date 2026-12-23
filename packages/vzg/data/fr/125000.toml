@@ -1,0 +1,57 @@
+id = "125000"
+ref = "125000"
+name = "Ligne de Lutterbach à Rixheim"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.432
+kmTo = 10.568
+length = 10.143
+speeds = [[0.432, 1.138, "", ""], [1.138, 4.398, 90, 90], [4.398, 4.404, "", ""], [4.404, 8.39, 90, 90], [8.39, 10.568, "", ""]]
+curves = [[1.156, 1.727, 660], [2.419, 2.672, 570], [2.851, 3.185, 510], [3.195, 3.316, 1810], [3.326, 3.503, 560], [3.513, 3.713, 710], [3.874, 4.156, 520], [4.427, 4.844, 470], [4.923, 5.479, 420], [6.095, 6.244, 950], [7.683, 7.885, 310], [7.895, 7.935, 2670], [7.945, 8.045, 860], [8.055, 8.376, 380], [8.386, 8.436, 1390], [8.798, 9.169, 950], [10.374, 10.465, 1930]]
+points = [
+  { km = 4.821, kind = "signal", label = "C66", signal = "main", dir = -1, measured = true },
+  { km = 5.697, kind = "signal", signal = "form", dir = -1 },
+  { km = 6.588, kind = "signal", signal = "form", dir = -1 },
+  { km = 7.946, kind = "signal", label = "Cv83", signal = "main", dir = 1, measured = true },
+  { km = 8.238, kind = "signal", label = "C82", signal = "main", dir = -1, measured = true },
+  { km = 9.738, kind = "signal", label = "C9,7", signal = "main", dir = -1, measured = true },
+  { km = 10.568, kind = "signal", label = "Cv357", signal = "main", dir = 1, measured = true },
+  { km = 10.568, kind = "halt", label = "Rixheim", uic = "8718207", pos = [47.7488, 7.40631] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.091, kmTo = 1.138, length = 47 },
+  { kind = "bridge", kmFrom = 4.404, kmTo = 4.453, length = 50 },
+  { kind = "bridge", kmFrom = 4.549, kmTo = 4.564, length = 15 },
+  { kind = "bridge", kmFrom = 5.439, kmTo = 5.455, length = 17 },
+  { kind = "bridge", kmFrom = 5.618, kmTo = 5.653, length = 35 },
+  { kind = "bridge", kmFrom = 5.862, kmTo = 5.875, length = 13 },
+  { kind = "bridge", kmFrom = 6.15, kmTo = 6.17, length = 20 },
+  { kind = "bridge", kmFrom = 6.262, kmTo = 6.287, length = 26 },
+  { kind = "bridge", kmFrom = 6.765, kmTo = 6.789, length = 24 },
+  { kind = "bridge", kmFrom = 7.235, kmTo = 7.251, length = 16 },
+  { kind = "bridge", kmFrom = 7.628, kmTo = 7.656, length = 27 },
+  { kind = "bridge", kmFrom = 7.873, kmTo = 7.902, length = 29 },
+  { kind = "bridge", kmFrom = 7.959, kmTo = 7.992, length = 32 },
+  { kind = "bridge", kmFrom = 8.39, kmTo = 8.412, length = 22 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qjnbH}fmk@|Pgs@" },
+  { line = "sxmbHe{nk@jAcF\\cFAqNm@uIkVg`Aw@sGsAcXsAuIyJqVcImNiHaTiAqIoA}W", v = 90 },
+  { line = "gyobH}pvk@?M" },
+  { line = "gyobHkqvk@s@_KaBkHeCgFsHcKsBwFmAyJJ_KrLs|@|b@usB~AgEvLkQ~A}G\\uH", v = 90 },
+  { line = "eknbHgw_l@f@sd@tAaQl]udBpC_K" },
+]
+posts = [[1, 47.75378, 7.28864], [2, 47.75451, 7.30124], [3, 47.75758, 7.31361], [4, 47.76289, 7.32425], [5, 47.76646, 7.33609], [6, 47.76579, 7.34875], [7, 47.76217, 7.3611], [8, 47.75777, 7.37226], [9, 47.75573, 7.38477], [10, 47.75216, 7.39698]]
+
+[[connections]]
+km = 10.568
+station = "Rixheim"
+lines = [
+  { id = "115000", ref = "115000", name = "Ligne de Strasbourg-Ville à Saint-Louis", km = 113.676 },
+]

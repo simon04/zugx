@@ -1,0 +1,57 @@
+id = "963000"
+ref = "963000"
+name = "Ligne de La Plaine à Ermont"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.139
+length = 3.139
+speeds = [[0, 0.551, 60, 60], [0.551, 1.017, 30, 30], [1.017, 2.764, 40, 40], [2.764, 3.139, 30, 30]]
+curves = [[0.1, 0.46, 660], [0.47, 0.58, 1490], [0.67, 0.73, 790], [0.74, 0.97, 180], [0.98, 1.1, 570], [1.17, 1.44, 570], [1.62, 2.01, 550], [2.1, 2.38, 650], [2.55, 2.88, 650], [2.89, 3.03, 230]]
+points = [
+  { km = 0.245, kind = "signal", label = "C192", signal = "main,wrong_road", dir = -1 },
+  { km = 0.551, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 0.741, kind = "station", label = "Saint-Ouen", uic = "8727124", pos = [48.90475, 2.32221] },
+  { km = 0.941, kind = "signal", label = "C200", signal = "main", dir = -1 },
+  { km = 0.943, kind = "signal", label = "C200-G", signal = "shunting_route", dir = -1 },
+  { km = 1.017, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = -1 },
+  { km = 1.259, kind = "station", label = "Garibaldi", pos = [48.90579, 2.33173] },
+  { km = 1.568, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 1.614, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 1.736, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+  { km = 2.107, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 2.348, kind = "signal", label = "C210", signal = "main", dir = -1 },
+  { km = 2.748, kind = "signal", label = "Cv2814", signal = "main", dir = 1 },
+  { km = 2.764, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = -1 },
+  { km = 3.097, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.767, kmTo = 0.798, length = 31 },
+  { kind = "bridge", kmFrom = 0.962, kmTo = 0.984, length = 22 },
+  { kind = "bridge", kmFrom = 1.274, kmTo = 1.291, length = 17 },
+  { kind = "bridge", kmFrom = 1.35, kmTo = 1.38, length = 30 },
+  { kind = "bridge", kmFrom = 1.458, kmTo = 1.483, length = 25 },
+  { kind = "bridge", kmFrom = 1.691, kmTo = 1.725, length = 34 },
+  { kind = "bridge", kmFrom = 1.923, kmTo = 1.944, length = 22 },
+  { kind = "bridge", kmFrom = 2.293, kmTo = 2.346, length = 54 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qcpiHq|cMbFwA`HuExH_M", v = 60 },
+  { line = "qioiH_tdM|F}ItAgEVaFy@kG", v = 30 },
+  { line = "_`oiHsteM{E}Vs@i^k@qHyAaHgG{OiBiHyCkWQwM", v = 40 },
+  { line = "s}oiHy_jMlAmNrB_FtBiC", v = 30 },
+]
+posts = [[0, 48.91209, 2.31897], [1, 48.90635, 2.32773], [2, 48.90882, 2.34064], [3, 48.9105, 2.35324]]
+
+[[connections]]
+km = 0.741
+station = "Saint-Ouen"
+lines = [
+  { id = "962000", ref = "962000", name = "Ligne d'Ermont - Eaubonne à Champ-de-Mars", km = 8.402 },
+]

@@ -1,0 +1,27 @@
+id = "796000"
+ref = "796000"
+name = "Ligne de St-Just-sur-Loire à St-Just-St-Rambert"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.04
+length = 2.04
+speeds = [[0, 2.04, "", ""]]
+curves = [[0.36, 0.42, 1050], [0.43, 1.07, 300], [1.25, 1.38, 1400], [1.63, 1.87, 610]]
+points = []
+structures = [
+  { kind = "tunnel", kmFrom = 0.819, kmTo = 0.963, length = 144 },
+  { kind = "bridge", kmFrom = 1.3, kmTo = 1.32, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ocwtGcz_YuSb@{Fc@gFwEaCyI" },
+  { line = "kkxtGuk`YHkJ", tunnel = true },
+  { line = "akxtGaw`Yn@yDzFoQbH{Zx@aI`@gP" },
+]
+posts = [[0, 45.50728, 4.26418], [1, 45.51352, 4.26927], [2, 45.51019, 4.28102]]

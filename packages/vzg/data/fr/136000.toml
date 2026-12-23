@@ -1,0 +1,29 @@
+id = "136000"
+ref = "136000"
+name = "Ligne de Saint-Louis à Huningue"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.17
+kmTo = 2.84
+length = 2.637
+speeds = [[0.17, 2.84, "", ""]]
+curves = [[0.282, 1.204, 500], [2.668, 2.727, 1280]]
+points = [
+  { km = 0.26, kind = "signal", label = "C456", signal = "main", dir = -1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.485, kmTo = 0.501, length = 17 },
+  { kind = "bridge", kmFrom = 0.581, kmTo = 0.608, length = 28 },
+  { kind = "bridge", kmFrom = 0.939, kmTo = 0.952, length = 13 },
+  { kind = "bridge", kmFrom = 2.06, kmTo = 2.086, length = 26 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "svlaH}~cm@vCwGrAeF~@_HRcG{@cNcE_MaF}FojAmz@mEaC" },
+]
+posts = [[1, 47.58352, 7.57202], [2, 47.59128, 7.57856]]

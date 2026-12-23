@@ -1,0 +1,32 @@
+id = "570321"
+ref = "570321"
+name = "Raccordement d'Ambarès-et-Lagrave"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.958
+length = 0.958
+speeds = [[0, 0.958, 60, 60]]
+curves = [[0.1, 0.49, 300], [0.5, 0.53, 1750], [0.54, 0.85, 1070]]
+points = [
+  { km = 0.241, kind = "halt", label = "La Grave-d'Ambarès", uic = "8749127", pos = [44.93566, -0.47691] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "aigqGrf{AfAtLbB~DtBzBfChApNfBxKnE", v = 60 },
+]
+posts = [[0, 44.93473, -0.47226]]
+
+[[connections]]
+km = 0.241
+station = "La Grave-d'Ambarès"
+lines = [
+  { id = "500000", ref = "500000", name = "Ligne de Chartres à Bordeaux-Saint-Jean", km = 598.189 },
+  { id = "566000", ref = "566000", name = "Ligne SEA-Atlantique (LGV)", km = 299.641 },
+  { id = "570000", ref = "570000", name = "Ligne de Paris-Austerlitz à Bordeaux-Saint-Jean", km = 568.75 },
+]

@@ -1,0 +1,46 @@
+id = "979380"
+ref = "979380"
+name = "Raccordement de Puteaux"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.159
+length = 1.159
+speeds = [[0, 1.159, 60, 60]]
+curves = [[0.21, 0.63, 470], [0.64, 0.78, 1380], [0.79, 1.05, 420]]
+points = [
+  { km = 0.278, kind = "station", label = "La Défense - Grande Arche", uic = "8738221;8773143", pos = [48.89225, 2.23692] },
+  { km = 0.455, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = 1 },
+  { km = 0.655, kind = "signal", signal = "radio,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 0.805, kind = "signal", label = "C7559", signal = "main", dir = -1 },
+  { km = 0.883, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = 1 },
+  { km = 1.159, kind = "station", label = "Nanterre La Folie", uic = "8738601", pos = [48.89769, 2.22633] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0, kmTo = 0.596, length = 596 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ixkiHstsLsLgCqCG{Cf@_HrE", tunnel = true, v = 60 },
+  { line = "kxliHgqsLwGpJcC|FkAfGa@hJ", v = 60 },
+]
+posts = [[0, 48.88981, 2.23578], [1, 48.89731, 2.23114]]
+
+[[connections]]
+km = 0.278
+station = "La Défense - Grande Arche"
+lines = [
+  { id = "973000", ref = "973000", name = "Ligne de Paris-Saint-Lazare à Versailles-Rive-Droite", km = 8.46 },
+  { id = "979000", ref = "979000", name = "Ligne de Magenta à Bezons (EOLE)", km = 9.39 },
+]
+
+[[connections]]
+km = 1.159
+station = "Nanterre La Folie"
+lines = [
+  { id = "979000", ref = "979000", name = "Ligne de Magenta à Bezons (EOLE)", km = 10.492 },
+]

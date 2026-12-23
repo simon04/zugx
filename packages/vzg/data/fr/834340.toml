@@ -1,0 +1,27 @@
+id = "834340"
+ref = "834340"
+name = "Ligne des Angles à Lattes (LGV)"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.476
+length = 2.476
+speeds = [[0, 2.476, 160, 160]]
+curves = [[0.44, 0.92, 1330], [1.27, 1.87, 1980]]
+points = []
+structures = [
+  { kind = "tunnel", kmFrom = 0.782, kmTo = 0.874, length = 91 },
+  { kind = "bridge", kmFrom = 1.303, kmTo = 1.379, length = 76 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "w_}hGc|sVpPjd@nFjK", v = 160 },
+  { line = "uf|hGkjrVvBxC", tunnel = true, v = 160 },
+  { line = "}b|hGqerVjRhUlKpJbJvFpa@rR", v = 160 },
+]
+posts = [[0, 43.57132, 3.87538], [1, 43.56584, 3.86564], [2, 43.55827, 3.85911]]

@@ -1,0 +1,35 @@
+id = "315000"
+ref = "315000"
+name = "Ligne de Montsoult - Maffliers à Luzarches"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.662
+length = 10.662
+speeds = [[0, 10.662, 100, 100]]
+curves = [[0.31, 0.74, 390], [1.43, 1.94, 640], [2.3, 2.84, 770], [2.92, 3.2, 550], [3.66, 4.06, 450], [4.52, 5.08, 500], [5.44, 5.93, 620], [6.8, 7.08, 800], [7.58, 7.88, 930], [8.28, 8.86, 1000]]
+points = [
+  { km = 0.08, kind = "station", label = "Luzarches", pos = [49.11723, 2.4204], uic = "8727657", ele = 69 },
+  { km = 1.69, kind = "stop", label = "Seugy", uic = "8727203", pos = [49.11899, 2.39891], ele = 87 },
+  { km = 4.173, kind = "station", label = "Viarmes", uic = "8727656", pos = [49.11685, 2.3685], ele = 123 },
+  { km = 6.338, kind = "station", label = "Belloy - Saint-Martin", pos = [49.09812, 2.36111], uic = "8727655", ele = 142 },
+  { km = 8.706, kind = "stop", label = "Villaines", pos = [49.07988, 2.35151], uic = "8727202", ele = 122 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.846, kmTo = 1.858, length = 12 },
+  { kind = "bridge", kmFrom = 3.54, kmTo = 3.556, length = 16 },
+  { kind = "bridge", kmFrom = 4.43, kmTo = 4.448, length = 18 },
+  { kind = "bridge", kmFrom = 10.316, kmTo = 10.406, length = 90 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "shxjH{}wMxIx[v@hGFxFs@xIeNft@", v = 100 },
+  { line = "slxjH{ptMOr@", tunnel = true, v = 100 },
+  { line = "cmxjHgotMeB|MGnObHpn@VvRk@bL_DtP{@nJT~n@fAfNdDlJhVp_@fHrFxDv@`ECf\\{JxE]fE^rGjCrq@la@hFtA`f@fGr^|SdHlH|FlKn}@hdC", v = 100 },
+]
+posts = [[0, 49.1177, 2.42158], [1, 49.11695, 2.40901], [2, 49.11849, 2.39598], [3, 49.11849, 2.38279], [4, 49.11751, 2.36952], [5, 49.11012, 2.36272], [6, 49.10145, 2.36336], [7, 49.09318, 2.35801], [8, 49.08443, 2.35528], [9, 49.07752, 2.34697], [10, 49.07231, 2.33578]]

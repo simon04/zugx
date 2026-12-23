@@ -1,0 +1,71 @@
+id = "fr-095000"
+name = "Baroncourt – Pagny-sur-Moselle"
+day = "2027-03-09"
+begin = "2026-12-22"
+end = "2027-05-31"
+source = "SNCF Voyageurs (data.sncf.com) 2027 (ODbL 1.0)"
+stations = [
+  { id = "19265", name = "Baroncourt", km = 22.3, major = true, hafasId = "8700684" },
+  { id = "19266", name = "Conflans - Jarny", km = 41.3, major = false, hafasId = "8700277" },
+  { id = "19243", name = "Onville", km = 66, major = false, hafasId = "8700267" },
+  { id = "19246", name = "Pagny-sur-Moselle", km = 73.3, major = true, hafasId = "8700276" },
+]
+blocks = { up = [], down = [69.266], known = [[22.3, 41.3], [41.3, 66], [66, 73.3]] }
+minRun = { TER = [[9.6, 9.6], [9.3, 9.3], [2.7, 2.7]] }
+tracks = [[22.3, 73.3, 2]]
+format = 2
+texts = ["Longwy", "Nancy", "Metz", "Verdun", "Longuyon", "Conflans - Jarny"]
+calendars = ["AAAAAAAAAAAAAAAAAAAAAAAAAHyA", "AAfPnz58+fAAD58+PPnwAA6fHgAA", "48fPnz58+fPnz58+PPnz586fHnyA", "AAAAAAAAAAAAAAAAAAAAAAAAAXyA", "AAAAAAAAAAAAAACBAgQAAAAAAAAA", "69fv379+/fv3798+PPn7987fngAA", "AAAAAAAAAAAAAAAAAAAAAAAAAAIA", "CBfv379+/fgQIEAABPn4EA7fn36A", "AAAAAAAAAAAAD58+OAAAAAAAAAAA", "HDgwYMGDBgwYMGAAQAAMGCFg4YEA", "AAAAAAAAAAAAAACBAwYAAAAAAAAA", "AAAAAAAAAAAAAABAAAAAABAAAAAA", "AAAAAAAAAAPnz5+/f//wAAAAAAAA", "//////////wYMGAAAAAP+CBg4AIA", "AAAAAAAAAAAAAAAAAAAAAAAAAYEA", "AAAAAAAAAAAAAAAABPnwAAAAAAAA", "AAfPnz58+fAAAAAAAAAAAAAAAAAA", "AAAAAAAAAAPnz58+PPnwAAAAAAAA", "48fPnz58+fAAAAAAAAAD4AAAAAAA", "BAgQIECBAgQIECBAAQIECBEgQIEA", "ECAAAAAAAAAAAAAAQAAAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAACAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAIAAA", "AAAAAAAAAAAAIEAAAAAIAAAAgAAA", "AAAAAAAAAAAAAABBgwYAAAAAAAAA", "HDgwYMGDBgwYECAAQAAEGBFgQAAA", "AAAAAAAAAAAAAACAAAAAACAAAAAA", "48fPnz58+fPnz58+PPnz586fHgAA", "//////////////9+/fv//9///gAA", "AAAAAAAAAAAAAAABAgQAAAAAAAAA", "AAAAAAAAAAAAAAAAAAAAAAAAAf2A", "AAgQIECBAgAAECBAwQIECDEgYIEA", "AAAAAAAAAAAAAAAAQAAAAAAAIAAA", "FCgQIECBAgQIECBAgQIECBEgQIEA", "FCgQIECBAgQIECBAwQIECDEgYIEA", "AABAgQIECBAAAIECBAgQIECBAgQA"]
+trains = [
+  ["TER", "833200", 1, 0, 1, 0, "0,,376 1,11,1 1,16,"],
+  ["TER", "833200", 1, 0, 1, 1, "0,,378 1,12,1 1,16,"],
+  ["TER", "833484", -1, 2, 3, 2, "2,,382 -1,19,"],
+  ["TER", "833202", 1, 0, 1, 3, "0,,436 1,12,1 1,16,"],
+  ["TER", "833202", 1, 4, 1, 4, "0,,438 1,12,1 1,16,"],
+  ["TER", "833202", 1, 0, 1, 5, "0,,438 1,12,1 1,16,"],
+  ["TER", "833202", 1, 0, 5, 6, "0,,438 1,12,"],
+  ["TER", "833481", 1, 3, 2, 2, "1,,440 1,19,"],
+  ["TER", "833203", -1, 1, 4, 4, "2,,553 -1,16,1 -1,12,"],
+  ["TER", "833203", -1, 1, 0, 7, "2,,553 -1,16,1 -1,12,"],
+  ["TER", "833203", -1, 1, 5, 8, "2,,553 -1,16,"],
+  ["TER", "833210", 1, 0, 1, 9, "0,,676 1,11,1 1,19,"],
+  ["TER", "833210", 1, 4, 1, 10, "0,,678 1,12,1 1,16,"],
+  ["TER", "833210", 1, 4, 5, 6, "0,,678 1,12,"],
+  ["TER", "833210", 1, 5, 1, 11, "1,,691 1,16,"],
+  ["TER", "833205", -1, 1, 4, 12, "2,,793 -1,16,1 -1,12,"],
+  ["TER", "833205", -1, 1, 0, 13, "2,,793 -1,16,1 -1,12,"],
+  ["TER", "833205", -1, 1, 5, 11, "2,,793 -1,16,"],
+  ["TER", "833205", -1, 1, 0, 14, "2,,794 -1,16,1 -1,12,"],
+  ["TER", "833206", 1, 4, 1, 15, "0,,798 1,12,1 1,16,"],
+  ["TER", "833206", 1, 0, 1, 16, "0,,798 1,12,1 1,16,"],
+  ["TER", "833206", 1, 5, 1, 8, "1,,811 1,16,"],
+  ["TER", "833208", 1, 4, 1, 17, "0,,918 1,12,1 1,17,"],
+  ["TER", "833208", 1, 0, 1, 18, "0,,918 1,12,1 1,17,"],
+  ["TER", "833213", -1, 1, 0, 19, "2,,1033 -1,16,1 -1,12,"],
+  ["TER", "833213", -1, 1, 0, 20, "2,,1033 -1,18,2 -1,13,"],
+  ["TER", "833213", -1, 1, 5, 21, "2,,1033 -1,16,"],
+  ["TER", "833213", -1, 1, 0, 22, "2,,1033 -1,18,1 -1,12,"],
+  ["TER", "833212", 1, 0, 1, 22, "0,,1037 1,13,1 1,16,"],
+  ["TER", "833212", 1, 0, 1, 23, "0,,1037 1,11,1 1,18,"],
+  ["TER", "833212", 1, 4, 1, 24, "0,,1037 1,12,1 1,17,"],
+  ["TER", "833212", 1, 0, 1, 14, "0,,1037 1,12,1 1,16,"],
+  ["TER", "833212", 1, 4, 5, 6, "0,,1037 1,12,"],
+  ["TER", "833212", 1, 0, 1, 25, "0,,1037 1,12,1 1,17,"],
+  ["TER", "833212", 1, 5, 1, 26, "1,,1050 1,17,"],
+  ["TER", "833207", -1, 1, 0, 27, "2,,1093 -1,16,1 -1,12,"],
+  ["TER", "833207", -1, 1, 0, 0, "2,,1094 -1,16,1 -1,12,"],
+  ["TER", "833486", -1, 2, 3, 2, "2,,1116 -1,17,"],
+  ["TER", "833483", 1, 3, 2, 2, "1,,1130 1,18,"],
+  ["TER", "833209", -1, 1, 5, 26, "2,,1153 -1,16,"],
+  ["TER", "833209", -1, 1, 0, 28, "2,,1153 -1,16,1 -1,12,"],
+  ["TER", "833209", -1, 1, 4, 29, "2,,1153 -1,16,1 -1,12,"],
+  ["TER", "833209", -1, 1, 0, 30, "2,,1155 -1,16,1 -1,11,"],
+  ["TER", "833243", 1, 3, 1, 31, "1,,1167 1,18,"],
+  ["TER", "833209", -1, 5, 0, 6, "1,,1170 -1,12,"],
+  ["TER", "833214", 1, 0, 1, 32, "0,,1197 1,12,1 1,18,"],
+  ["TER", "833214", 1, 0, 1, 33, "0,,1198 1,12,1 1,17,"],
+  ["TER", "833214", 1, 5, 1, 21, "1,,1211 1,16,"],
+  ["TER", "833489", 1, 3, 2, 34, "1,,1218 1,17,"],
+  ["TER", "833240", -1, 1, 3, 35, "2,,1233 -1,16,"],
+]
+turns = [[39, 47, 21, 1]]

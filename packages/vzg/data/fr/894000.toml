@@ -1,0 +1,34 @@
+id = "894000"
+ref = "894000"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.153
+length = 2.153
+speeds = [[0, 0.764, 40, 40], [0.764, 2.153, 90, 90]]
+curves = [[0.12, 0.3, 980], [0.31, 0.56, 1460], [0.81, 1.08, 410], [1.85, 2.05, 580]]
+points = [
+  { km = 0.143, kind = "station", label = "Annemasse", uic = "8774549", pos = [46.19959, 6.23711] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.974, kmTo = 2.153, length = 1180, name = "Tranchée Couverte" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cp~xGqfae@|FjLzJbOfHbO", v = 40 },
+  { line = "as}xG}x_e@vBxEpAjF", v = 90 },
+  { line = "wl}xGwj_e@|F|hAA|IiAjH", tunnel = true, v = 90 },
+]
+posts = [[0, 46.2005, 6.23737], [1, 46.19477, 6.22747], [2, 46.19356, 6.21462]]
+
+[[connections]]
+km = 0.143
+station = "Annemasse"
+lines = [
+  { id = "892000", ref = "892000", name = "Ligne de Longeray-Léaz au Bouveret", km = 172.71 },
+]

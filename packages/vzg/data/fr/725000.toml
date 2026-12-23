@@ -1,0 +1,31 @@
+id = "725000"
+ref = "725000"
+name = "Ligne de Sévérac-le-Château à Rodez"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.619
+length = 0.619
+speeds = [[0, 0.174, "", ""], [0.174, 0.619, 75, 75]]
+curves = [[0.14, 0.24, 1180]]
+points = [
+  { km = 624.277, kind = "station", label = "Rodez", uic = "8761342", pos = [44.36275, 2.5806], measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wrwmG{_wNn@mL" },
+  { line = "gqwmGimwNnA{a@", v = 75 },
+]
+posts = [[0, 44.36284, 2.58062]]
+
+[[connections]]
+km = 624.277
+station = "Rodez"
+lines = [
+  { id = "701000", ref = "701000", name = "Ligne de Capdenac à Rodez", km = 624.277 },
+]

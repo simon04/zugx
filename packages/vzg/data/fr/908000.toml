@@ -1,0 +1,206 @@
+id = "908000"
+ref = "908000"
+name = "Ligne de Valence à Moirans"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 1.179
+kmTo = 80.053
+length = 78.741
+speeds = [[1.179, 16.268, 140, 140], [16.268, 37.338, 120, 120], [37.338, 48.047, 140, 140], [48.047, 48.231, 130, 130], [48.231, 51.349, 140, 140], [51.349, 54.682, 120, 120], [54.682, 60.51, 140, 140], [60.51, 62.99, 130, 130], [62.99, 66.529, 120, 120], [66.529, 78.16, 140, 140], [78.16, 80.053, 120, 120]]
+curves = [[1.279, 1.688, 480], [2.05, 2.9, 1110], [3.74, 4.4, 860], [5.01, 5.38, 940], [7.84, 8.42, 2030], [14.299, 14.958, 970], [15.528, 16.097, 570], [17.064, 17.322, 2580], [17.804, 19.169, 900], [20.103, 21.653, 2530], [26.414, 26.736, 1530], [29.426, 30.369, 1600], [30.499, 30.71, 1130], [30.98, 31.582, 590], [32.163, 32.454, 770], [32.685, 32.865, 1060], [33.156, 33.427, 560], [33.908, 34.168, 1740], [34.579, 34.95, 730], [35.701, 37.101, 800], [37.322, 37.752, 820], [37.953, 38.604, 740], [38.614, 39.355, 2650], [39.766, 40.076, 1360], [40.287, 40.477, 1650], [42.07, 42.711, 1000], [46.445, 47.245, 1900], [47.631, 47.984, 1250], [48.305, 48.915, 1910], [50.866, 51.332, 960], [51.481, 52.106, 810], [52.186, 52.712, 600], [52.99, 53.277, 560], [53.367, 53.545, 1570], [53.555, 53.605, 2720], [53.615, 53.903, 570], [53.972, 54.21, 680], [54.657, 55.004, 890], [55.302, 55.649, 1370], [55.917, 56.195, 1130], [57.297, 57.902, 990], [60.591, 61.07, 680], [61.416, 62.303, 1000], [62.825, 63.61, 690], [63.62, 63.769, 420], [63.779, 63.948, 1690], [65.569, 66.096, 620], [66.265, 66.543, 770], [66.729, 66.966, 2780], [67.162, 67.368, 1420], [68.466, 68.976, 2010], [69.225, 69.495, 1940], [69.655, 69.875, 940], [69.945, 70.334, 710], [70.484, 70.943, 740], [71.753, 71.893, 2860], [71.903, 72.317, 940], [73.878, 74.211, 1920], [75.612, 76.186, 1970], [78.828, 79.315, 570]]
+points = [
+  { km = 10.423, kind = "station", label = "Valence TGV Sud Rhône-Alpes", uic = "8776302", pos = [44.99193, 4.97843] },
+  { km = 10.494, kind = "stop", label = "Valence-Rhône-Alpes-Sud TGV", pos = [44.99269, 4.9785] },
+  { km = 19.528, kind = "stop", label = "Romans - Bourg-de-Péage", pos = [45.04898, 5.04965], measured = true },
+  { km = 36.407, kind = "station", label = "Saint-Hilaire - Saint-Nazaire", pos = [45.07145, 5.24382], measured = true, uic = "8776168" },
+  { km = 45.398, kind = "signal", label = "45,4", signal = "distant", dir = 1 },
+  { km = 46.95, kind = "signal", label = "C411", signal = "main", dir = 1, measured = true },
+  { km = 47.202, kind = "signal", label = "Cv413", signal = "shunting", dir = 1, measured = true },
+  { km = 47.715, kind = "signal", label = "C416", signal = "main", dir = -1, measured = true },
+  { km = 48.005, kind = "station", label = "Saint-Marcellin", pos = [45.15047, 5.32316], measured = true, uic = "8776171" },
+  { km = 48.047, kind = "signal", label = "C425", signal = "main", dir = 1, measured = true },
+  { km = 48.25, kind = "signal", label = "Cv420", signal = "shunting", dir = -1 },
+  { km = 50.295, kind = "signal", label = "50,2V1", signal = "distant", dir = -1, measured = true },
+  { km = 57.984, kind = "stop", label = "Vinay", pos = [45.20809, 5.41041], measured = true, uic = "8776172" },
+  { km = 66.529, kind = "stop", label = "Poliénas", pos = [45.25615, 5.47388], measured = true, uic = "8776174" },
+  { km = 71.79, kind = "station", label = "Tullins-Fures", pos = [45.30087, 5.49232], measured = true, uic = "8776175", ele = 201 },
+  { km = 78.16, kind = "station", label = "Moirans-Galifette", uic = "8774769", pos = [45.32393, 5.56376], measured = true },
+  { km = 79.66, kind = "station", label = "Moirans", pos = [45.32208, 5.58173], measured = true, uic = "8774732" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.51, kmTo = 1.546, length = 36 },
+  { kind = "bridge", kmFrom = 2.019, kmTo = 2.033, length = 14 },
+  { kind = "bridge", kmFrom = 4.642, kmTo = 4.655, length = 13 },
+  { kind = "bridge", kmFrom = 5.018, kmTo = 5.032, length = 13 },
+  { kind = "bridge", kmFrom = 7.343, kmTo = 7.354, length = 11 },
+  { kind = "bridge", kmFrom = 10.45, kmTo = 10.526, length = 77 },
+  { kind = "bridge", kmFrom = 15.958, kmTo = 16.268, length = 311 },
+  { kind = "bridge", kmFrom = 18.319, kmTo = 18.358, length = 39 },
+  { kind = "bridge", kmFrom = 19.353, kmTo = 19.375, length = 22 },
+  { kind = "bridge", kmFrom = 21.815, kmTo = 21.828, length = 13 },
+  { kind = "bridge", kmFrom = 26.696, kmTo = 26.712, length = 16 },
+  { kind = "bridge", kmFrom = 29.426, kmTo = 29.454, length = 28 },
+  { kind = "bridge", kmFrom = 31.266, kmTo = 31.372, length = 106 },
+  { kind = "bridge", kmFrom = 31.426, kmTo = 31.44, length = 14 },
+  { kind = "bridge", kmFrom = 32.412, kmTo = 32.43, length = 18 },
+  { kind = "bridge", kmFrom = 33.115, kmTo = 33.275, length = 159 },
+  { kind = "bridge", kmFrom = 33.409, kmTo = 33.458, length = 49 },
+  { kind = "bridge", kmFrom = 36.144, kmTo = 36.155, length = 10 },
+  { kind = "bridge", kmFrom = 41.63, kmTo = 41.65, length = 20 },
+  { kind = "bridge", kmFrom = 43.232, kmTo = 43.367, length = 135 },
+  { kind = "bridge", kmFrom = 48.136, kmTo = 48.296, length = 160 },
+  { kind = "tunnel", kmFrom = 53.072, kmTo = 53.242, length = 171 },
+  { kind = "bridge", kmFrom = 55.601, kmTo = 55.636, length = 36 },
+  { kind = "bridge", kmFrom = 57.415, kmTo = 57.485, length = 70 },
+  { kind = "tunnel", kmFrom = 63.112, kmTo = 63.898, length = 790 },
+  { kind = "bridge", kmFrom = 65.666, kmTo = 65.685, length = 19 },
+  { kind = "bridge", kmFrom = 66.001, kmTo = 66.039, length = 37 },
+  { kind = "tunnel", kmFrom = 66.072, kmTo = 66.319, length = 248, name = "Tunnel de Rochefort" },
+  { kind = "bridge", kmFrom = 68.636, kmTo = 68.646, length = 10 },
+  { kind = "bridge", kmFrom = 69.05, kmTo = 69.067, length = 17 },
+  { kind = "bridge", kmFrom = 71.7, kmTo = 71.72, length = 20 },
+  { kind = "bridge", kmFrom = 72.131, kmTo = 72.143, length = 12 },
+  { kind = "bridge", kmFrom = 73.418, kmTo = 73.429, length = 12 },
+  { kind = "bridge", kmFrom = 77.783, kmTo = 77.803, length = 19 },
+  { kind = "tunnel", kmFrom = 79.224, kmTo = 79.314, length = 89 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "u~gqGid{\\iE|AuDXwCWgFoBwXaVmHiLeEgLmCkMyKgnAcDcNqDgIuCeEc`@u_@kIqLqlA}{CmJuSiOySulGszGqEiIiEmN}Jwz@iB{H_DoGkE{EoMoF", v = 140 },
+  { line = "eyyqGezt]}o@uVid@eJoFqBiFkDgF_GgEuHuBgGmCkNy@oRrEmwANi\\eAi[_BiQoCkQmDaPi|BoxIgIim@ub@soDwBmM{IkXaFsJmNaRmBuDwKsVkC_Lg@}IHiHxI{}@Umf@t@g]~@kJ|Qsp@`Jki@vCeKtg@gw@vD{JrBwLf@_I@}Gs@cKuAmJiFqN}OgR", v = 120 },
+  { line = "e|brGm_a_@eEqFcDyGmHaYeDqIiFmHkIqF_YgGcM{@q`@e@{WwEy[eCex@yKoRiD}LeHiK{MouCqlEuIsPqE_MeP_s@{HqR", v = 140 },
+  { line = "}pqrGszn_@mEoJ", v = 130 },
+  { line = "kwqrGcfo_@qIySuEqQuh@g`DoDkKsFoJ", v = 140 },
+  { line = "m_trGsfv_@mH{J{EoM_CaP}@_WqBiKwFaLgOuR", v = 120 },
+  { line = "gqurGcwy_@qG}D", tunnel = true, v = 120 },
+  { line = "yyurGa}y_@_[iLyR@o^gH", v = 120 },
+  { line = "cixrGqsz_@yK_FyQaQyFeH}S__@s{@iy@iJ_OuF{Rur@a}D", v = 140 },
+  { line = "yh~rGare`@wBwKyEyKiDiEkWqUeFkIkDcJoBoIuAsKyCwn@eAoK", v = 130 },
+  { line = "yj`sGkqj`@}A{G", v = 120 },
+  { line = "wm`sGgzj`@cDaHcIqJeJkEaJ@", tunnel = true, v = 120 },
+  { line = "gsasGeuk`@}pAzJcOtBsJ{@}DgBeDsC", v = 120 },
+  { line = "alesGkok`@eJ{J", tunnel = true, v = 120 },
+  { line = "gwesGg{k`@yIuE", v = 120 },
+  { line = "abfsG}al`@kM_EwVuKcr@eNc[aFe_@cPiUmG_QoIoJaA{Pn@wIcBop@ib@sGcFaF_GaEsHyw@mmBgGaUa`@o`B}CeSgAoMaPc|C", v = 140 },
+  { line = "uissGot}`@kEe|@PwIdB}K", v = 120 },
+  { line = "ilssGki`a@rA_E", tunnel = true, v = 120 },
+  { line = "uissGko`a@rX{m@", v = 120 },
+]
+posts = [[2, 44.94492, 4.89817], [3, 44.9498, 4.90835], [4, 44.95206, 4.9206], [5, 44.95894, 4.92862], [6, 44.96454, 4.93846], [7, 44.96967, 4.9489], [8, 44.97492, 4.95921], [9, 44.9819, 4.96719], [10, 44.98911, 4.97474], [11, 44.99635, 4.98234], [12, 45.00357, 4.98992], [13, 45.01078, 4.99747], [14, 45.01802, 5.00508], [15, 45.02347, 5.01476], [16, 45.0272, 5.0259], [17, 45.0357, 5.03012], [18, 45.04441, 5.03318], [19, 45.04937, 5.04298], [20, 45.0485, 5.05559], [21, 45.04876, 5.06824], [22, 45.05218, 5.07995], [23, 45.0563, 5.09123], [24, 45.0604, 5.10249], [25, 45.06451, 5.11379], [26, 45.06863, 5.12509], [27, 45.07199, 5.13679], [28, 45.07448, 5.14897], [29, 45.07694, 5.16118], [30, 45.08029, 5.17286], [31, 45.08634, 5.18218], [32, 45.08633, 5.1943], [33, 45.0857, 5.20689], [34, 45.08238, 5.21849], [35, 45.07837, 5.22966], [36, 45.07219, 5.23882], [37, 45.07363, 5.25055], [38, 45.07936, 5.26001], [39, 45.08699, 5.26567], [40, 45.09594, 5.26645], [41, 45.10481, 5.26826], [42, 45.11368, 5.27026], [43, 45.12123, 5.27655], [44, 45.12769, 5.2854], [45, 45.13416, 5.29424], [46, 45.14063, 5.30307], [47, 45.14663, 5.31249], [48, 45.15041, 5.323], [49, 45.15541, 5.33444], [50, 45.15846, 5.34638], [51, 45.16162, 5.35838], [52, 45.16682, 5.36863], [53, 45.17104, 5.37928], [54, 45.17954, 5.38291], [55, 45.18824, 5.38604], [56, 45.19495, 5.39458], [57, 45.2024, 5.40187], [58, 45.20832, 5.41117], [59, 45.21149, 5.42285], [60, 45.21467, 5.43454], [61, 45.2187, 5.44546], [62, 45.22512, 5.45371], [63, 45.22688, 5.4661], [64, 45.23425, 5.47158], [65, 45.24324, 5.47027], [66, 45.25212, 5.47025], [67, 45.26007, 5.47558], [68, 45.2686, 5.47864], [69, 45.27736, 5.48148], [70, 45.28583, 5.4857], [71, 45.29456, 5.4877], [72, 45.30249, 5.49368], [73, 45.3081, 5.50349], [74, 45.31336, 5.51374], [75, 45.31737, 5.52507], [76, 45.32093, 5.53669], [77, 45.32237, 5.54921], [78, 45.32373, 5.56175], [79, 45.32494, 5.57466], [80, 45.32015, 5.58525]]
+
+[[tracks]]
+track = "2"
+kmFrom = 1.179
+kmTo = 80.053
+length = 79.094
+speeds = [[1.179, 1.259, 150, 150], [1.259, 16.271, 140, 140], [16.271, 37.341, 120, 120], [37.341, 47.216, 140, 140], [47.216, 48.135, 60, 60], [48.135, 51.351, 140, 140], [51.351, 54.686, 120, 120], [54.686, 60.511, 140, 140], [60.511, 62.991, 130, 130], [62.991, 66.529, 120, 120], [66.529, 78.16, 140, 140], [78.16, 80.031, 120, 120], [80.031, 80.034, 160, 160], [80.034, 80.043, "", ""], [80.043, 80.053, 160, 160]]
+curves = [[1.281, 1.701, 480], [2.074, 2.922, 1110], [3.75, 4.408, 860], [5.027, 5.386, 940], [7.84, 8.429, 2030], [14.298, 14.967, 980], [15.537, 16.097, 570], [17.064, 17.33, 2600], [17.803, 19.173, 900], [20.186, 21.645, 2470], [26.416, 26.729, 1530], [29.429, 30.361, 1600], [30.501, 30.712, 1110], [30.973, 31.584, 590], [32.166, 32.456, 770], [32.677, 32.857, 1060], [33.158, 33.429, 560], [33.91, 34.171, 1740], [34.582, 34.953, 730], [35.692, 37.099, 800], [37.31, 37.75, 830], [37.95, 38.601, 750], [38.611, 39.362, 2650], [39.773, 40.083, 1360], [40.293, 40.484, 1650], [42.076, 42.706, 990], [46.45, 47.261, 1880], [47.623, 48.01, 1210], [48.338, 48.91, 1900], [50.871, 51.328, 960], [51.487, 52.112, 800], [52.191, 52.707, 610], [52.995, 53.273, 560], [53.372, 53.551, 1600], [53.61, 53.908, 590], [53.977, 54.206, 670], [54.662, 55.009, 890], [55.307, 55.625, 1340], [55.922, 56.2, 1150], [57.302, 57.897, 980], [60.596, 61.065, 690], [61.412, 62.299, 1000], [62.83, 63.615, 690], [63.625, 63.774, 430], [63.784, 63.952, 1690], [65.581, 66.097, 610], [66.266, 66.524, 740], [67.161, 67.346, 1360], [68.469, 68.988, 2060], [69.228, 69.497, 1940], [69.657, 69.877, 940], [69.947, 70.336, 710], [70.486, 70.945, 730], [71.734, 71.905, 2660], [71.915, 72.318, 920], [73.871, 74.204, 1920], [75.615, 76.19, 1960], [78.835, 79.272, 560], [79.282, 79.557, 2370]]
+points = [
+  { km = 10.421, kind = "station", label = "Valence TGV Sud Rhône-Alpes", uic = "8776302", pos = [44.99193, 4.97843] },
+  { km = 10.493, kind = "stop", label = "Valence-Rhône-Alpes-Sud TGV", pos = [44.99272, 4.97846] },
+  { km = 19.528, kind = "stop", label = "Romans - Bourg-de-Péage", pos = [45.04901, 5.04965], measured = true },
+  { km = 36.407, kind = "station", label = "Saint-Hilaire - Saint-Nazaire", pos = [45.07145, 5.24382], measured = true, uic = "8776168" },
+  { km = 45.398, kind = "signal", label = "45,4", signal = "distant", dir = 1 },
+  { km = 46.95, kind = "signal", label = "C411", signal = "main", dir = 1, measured = true },
+  { km = 47.202, kind = "signal", label = "Cv413", signal = "shunting", dir = 1, measured = true },
+  { km = 47.399, kind = "signal", label = "C414", signal = "main,speed_limit,speed_limit_distant", dir = -1, measured = true },
+  { km = 47.927, kind = "signal", label = "C423", signal = "main", dir = 1, measured = true },
+  { km = 48.005, kind = "station", label = "Saint-Marcellin", pos = [45.15047, 5.32316], measured = true, uic = "8776171" },
+  { km = 50.295, kind = "signal", label = "50,2V2", signal = "distant", dir = -1, measured = true },
+  { km = 57.984, kind = "stop", label = "Vinay", pos = [45.20809, 5.41041], measured = true, uic = "8776172" },
+  { km = 66.529, kind = "stop", label = "Poliénas", pos = [45.25615, 5.47388], measured = true, uic = "8776174" },
+  { km = 71.79, kind = "station", label = "Tullins-Fures", pos = [45.30087, 5.49232], measured = true, uic = "8776175", ele = 201 },
+  { km = 78.16, kind = "station", label = "Moirans-Galifette", uic = "8774769", pos = [45.32393, 5.56376], measured = true },
+  { km = 79.66, kind = "station", label = "Moirans", pos = [45.32208, 5.58173], measured = true, uic = "8774732" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.52, kmTo = 1.558, length = 36 },
+  { kind = "bridge", kmFrom = 2.037, kmTo = 2.051, length = 14 },
+  { kind = "bridge", kmFrom = 4.653, kmTo = 4.666, length = 13 },
+  { kind = "bridge", kmFrom = 5.029, kmTo = 5.042, length = 13 },
+  { kind = "bridge", kmFrom = 7.348, kmTo = 7.359, length = 11 },
+  { kind = "bridge", kmFrom = 10.452, kmTo = 10.522, length = 70 },
+  { kind = "bridge", kmFrom = 15.961, kmTo = 16.271, length = 310 },
+  { kind = "bridge", kmFrom = 18.322, kmTo = 18.361, length = 39 },
+  { kind = "bridge", kmFrom = 19.354, kmTo = 19.375, length = 21 },
+  { kind = "bridge", kmFrom = 21.815, kmTo = 21.828, length = 13 },
+  { kind = "bridge", kmFrom = 26.696, kmTo = 26.712, length = 16 },
+  { kind = "bridge", kmFrom = 29.426, kmTo = 29.454, length = 28 },
+  { kind = "bridge", kmFrom = 31.266, kmTo = 31.372, length = 106 },
+  { kind = "bridge", kmFrom = 31.426, kmTo = 31.44, length = 14 },
+  { kind = "bridge", kmFrom = 32.412, kmTo = 32.43, length = 18 },
+  { kind = "bridge", kmFrom = 33.115, kmTo = 33.275, length = 159 },
+  { kind = "bridge", kmFrom = 33.409, kmTo = 33.458, length = 49 },
+  { kind = "bridge", kmFrom = 36.143, kmTo = 36.154, length = 11 },
+  { kind = "bridge", kmFrom = 41.634, kmTo = 41.654, length = 20 },
+  { kind = "bridge", kmFrom = 43.232, kmTo = 43.367, length = 135 },
+  { kind = "bridge", kmFrom = 48.135, kmTo = 48.296, length = 161 },
+  { kind = "tunnel", kmFrom = 53.075, kmTo = 53.246, length = 172 },
+  { kind = "bridge", kmFrom = 55.602, kmTo = 55.636, length = 34 },
+  { kind = "bridge", kmFrom = 57.414, kmTo = 57.486, length = 72 },
+  { kind = "tunnel", kmFrom = 63.114, kmTo = 63.903, length = 795 },
+  { kind = "bridge", kmFrom = 65.666, kmTo = 65.684, length = 18 },
+  { kind = "bridge", kmFrom = 66.001, kmTo = 66.038, length = 37 },
+  { kind = "tunnel", kmFrom = 66.071, kmTo = 66.318, length = 249, name = "Tunnel de Rochefort" },
+  { kind = "bridge", kmFrom = 68.638, kmTo = 68.648, length = 10 },
+  { kind = "bridge", kmFrom = 69.051, kmTo = 69.067, length = 17 },
+  { kind = "bridge", kmFrom = 71.701, kmTo = 71.722, length = 21 },
+  { kind = "bridge", kmFrom = 72.13, kmTo = 72.142, length = 12 },
+  { kind = "bridge", kmFrom = 73.417, kmTo = 73.428, length = 12 },
+  { kind = "bridge", kmFrom = 77.783, kmTo = 77.802, length = 19 },
+  { kind = "tunnel", kmFrom = 79.226, kmTo = 79.317, length = 90 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "u~gqGid{\\aChA", v = 150 },
+  { line = "wbhqG_b{\\kIp@sHeCyX_VmHkLgEiLmCmMyKgnAcDaNqDcIsCgEc`@u_@mIqLolA_|CmJsSiOySulGqzGsEiIkEqN}Jwz@gByH_DmGiEyEmMoF", v = 140 },
+  { line = "gyyqG{yt]}o@uVid@eJqFqBiFmDiFaGgEuHuBiGmCkN{@sRxEazAPuYeAi[_BiQoCkQmDaPi|BoxIgIim@ub@soDwBmM{IkXaFsJmNaRmBuDwKsVkC_Lg@}IHiHxI{}@Umf@t@g]~@kJ|Qsp@`Jki@vCeKzg@_w@xD_KrByLf@_Rq@eKuAoJiFwN_PeR", v = 120 },
+  { line = "_|brGu_a_@cEqFcDyGmHaYgDqIiFoHoIsF_YiGeMy@q`@g@{WuEw[eCgx@yKmRiDyLcHuFqGs_@wj@uyByfDqGwLkEmKmFyR", v = 140 },
+  { line = "_{prGmam_@{Jwd@_LgX", v = 60 },
+  { line = "{sqrGm`o_@eIwQcHmU}i@gdDoDmKsFoJ", v = 140 },
+  { line = "g_trGyfv_@mH{J{EoM_C}O}@_WqBkKwFcLiOyR", v = 120 },
+  { line = "cqurGmwy_@sG}D", tunnel = true, v = 120 },
+  { line = "wyurGk}y_@_[iLyR@o^gH", v = 120 },
+  { line = "aixrG{sz_@wK_FyQaQyFcH{S__@u{@iy@gJ}NsFyRur@c}D", v = 140 },
+  { line = "qh~rGgre`@yBuKyE}KkDkEiWoUeFiI}CaIoBwH}A_L_D_p@cAsK", v = 130 },
+  { line = "qj`sGoqj`@}A_H", v = 120 },
+  { line = "om`sGozj`@eDaHeIsJgJmEeJ@", tunnel = true, v = 120 },
+  { line = "isasGquk`@{pA|JiPtBkI}@{DgBeDoC", v = 120 },
+  { line = "}kesGsok`@cJ}J", tunnel = true, v = 120 },
+  { line = "awesGq{k`@}IuE", v = 120 },
+  { line = "_bfsGgbl`@iMaEyVqKcr@gNc[_Fe_@cPiUoG_QoIsJaAyPn@uIcBmp@gb@sGcFaF}F_EsHyw@mmBeG_Uc`@o`B{CcSiAoMaPc|C", v = 140 },
+  { line = "oissGqt}`@kEc|@^{LxAwH", v = 120 },
+  { line = "alssGii`a@vA_E", tunnel = true, v = 120 },
+  { line = "iissGio`a@pWel@", v = 120 },
+  { line = "wprsGo|aa@~@qB", v = 160 },
+  { line = "wnrsGa`ba@tCwG" },
+  { line = "ajrsGyhba@_EpI", v = 160 },
+]
+posts = [[2, 44.9448, 4.89802], [3, 44.9498, 4.90812], [4, 44.95202, 4.92042], [5, 44.95887, 4.92851], [6, 44.96451, 4.93834], [7, 44.96966, 4.9488], [8, 44.97492, 4.95914], [9, 44.98191, 4.96714], [10, 44.98914, 4.97471], [11, 44.99639, 4.98231], [12, 45.0036, 4.98986], [13, 45.01082, 4.99745], [14, 45.01803, 5.00502], [15, 45.0235, 5.01468], [16, 45.0272, 5.02585], [17, 45.0357, 5.03007], [18, 45.0444, 5.03313], [19, 45.04941, 5.04295], [20, 45.04854, 5.05559], [21, 45.04876, 5.06824], [22, 45.05218, 5.07995], [23, 45.0563, 5.09123], [24, 45.0604, 5.10249], [25, 45.06451, 5.11379], [26, 45.06863, 5.12509], [27, 45.07199, 5.13679], [28, 45.07448, 5.14897], [29, 45.07694, 5.16118], [30, 45.08029, 5.17286], [31, 45.08634, 5.18218], [32, 45.08633, 5.1943], [33, 45.0857, 5.20689], [34, 45.08238, 5.21849], [35, 45.07837, 5.22966], [36, 45.07215, 5.23881], [37, 45.07358, 5.25057], [38, 45.07932, 5.26003], [39, 45.08694, 5.26573], [40, 45.09589, 5.2665], [41, 45.10477, 5.26832], [42, 45.11364, 5.27031], [43, 45.1212, 5.27659], [44, 45.12769, 5.2854], [45, 45.13416, 5.29424], [46, 45.14063, 5.30307], [47, 45.14663, 5.31249], [48, 45.1504, 5.32306], [49, 45.15538, 5.33446], [50, 45.15843, 5.3464], [51, 45.16159, 5.35839], [52, 45.16678, 5.36864], [53, 45.17101, 5.37931], [54, 45.1795, 5.38297], [55, 45.1882, 5.38606], [56, 45.19491, 5.3946], [57, 45.20237, 5.4019], [58, 45.20829, 5.41119], [59, 45.21145, 5.42287], [60, 45.21463, 5.43455], [61, 45.21866, 5.44548], [62, 45.22509, 5.45372], [63, 45.22684, 5.46612], [64, 45.2342, 5.47164], [65, 45.24321, 5.47033], [66, 45.2521, 5.4703], [67, 45.26007, 5.47564], [68, 45.26858, 5.47868], [69, 45.27733, 5.48152], [70, 45.28581, 5.48575], [71, 45.29454, 5.48775], [72, 45.30248, 5.49373], [73, 45.30808, 5.50353], [74, 45.31334, 5.51377], [75, 45.31734, 5.5251], [76, 45.3209, 5.53671], [77, 45.32234, 5.54923], [78, 45.3237, 5.56176], [79, 45.32492, 5.57463], [80, 45.32014, 5.5852]]
+
+[[connections]]
+km = 10.423
+station = "Valence TGV Sud Rhône-Alpes"
+lines = [
+  { id = "752000", ref = "752000", name = "Ligne de Combs-la-Ville à Saint-Louis (LGV)", km = 495.411 },
+]
+
+[[connections]]
+km = 10.494
+station = "Valence-Rhône-Alpes-Sud TGV"
+lines = [
+  { id = "752000", ref = "752000", name = "Ligne de Combs-la-Ville à Saint-Louis (LGV)", km = 495.41 },
+]
+
+[[connections]]
+km = 79.66
+station = "Moirans"
+lines = [
+  { id = "905000", ref = "905000", name = "Ligne de Lyon-Perrache à Marseille-Saint-Charles (via Grenoble)", km = 79.919 },
+]

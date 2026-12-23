@@ -1,0 +1,29 @@
+id = "14300"
+ref = "14300"
+name = "Raccordement Ouest Besançon TGV"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 52.298
+kmTo = 55.187
+length = 2.88
+speeds = [[52.298, 52.882, 130, 130], [52.882, 52.906, "", ""], [52.906, 53.732, 130, 130], [53.732, 53.75, "", ""], [53.75, 55.187, 130, 130]]
+curves = [[53.267, 54.857, 650], [54.867, 55.087, 3210]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 52.896, kmTo = 52.906, length = 10 },
+  { kind = "bridge", kmFrom = 53.732, kmTo = 53.75, length = 18 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ovu_Hkznc@yJeHmHsDkH_A_Hd@cH~CeFjFkEzIiCxL", v = 130 },
+  { line = "cyw_H}dnc@Il@" },
+  { line = "myw_Hocnc@e@bL\\vK|I`f@", v = 130 },
+  { line = "wnw_Hqblc@Nx@" },
+  { line = "gnw_Hw`lc@pK|j@", v = 130 },
+]
+posts = [[55, 47.3038, 5.9806], [54, 47.31194, 5.97891], [53, 47.31167, 5.96651]]

@@ -1,0 +1,30 @@
+id = "334302"
+ref = "334302"
+name = "Raccordement de Val-Notre-Dame"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.483
+length = 0.481
+speeds = [[0, 0.483, 70, 70]]
+curves = [[0.1, 0.261, 510], [0.271, 0.372, 390]]
+points = [
+  { km = 0.259, kind = "station", label = "Val d'Argenteuil", uic = "8738179", pos = [48.95046, 2.23183] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cpwiH}frLe@mOeCuV", v = 70 },
+]
+posts = [[0, 48.94994, 2.22847]]
+
+[[connections]]
+km = 0.259
+station = "Val d'Argenteuil"
+lines = [
+  { id = "334000", ref = "334000", name = "Ligne de Paris-Saint-Lazare à Mantes-Station par Conflans-Sainte-Honorine", km = 12.627 },
+]

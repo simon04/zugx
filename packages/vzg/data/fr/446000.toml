@@ -1,0 +1,50 @@
+id = "446000"
+ref = "446000"
+name = "Ligne de Plouaret à Lannion"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 531.311
+kmTo = 546.893
+length = 15.569
+speeds = [[531.311, 531.825, 80, 80], [531.825, 532.449, 60, 60], [532.449, 543.538, 80, 80], [543.538, 546.5, 60, 60], [546.5, 546.893, 30, 30]]
+curves = [[531.803, 531.873, 1010], [531.883, 532.431, 300], [533.392, 533.712, 2500], [536.906, 537.446, 1600], [537.616, 538.067, 1860], [538.918, 539.418, 2480], [540.96, 541.24, 540], [541.801, 542.061, 530], [542.161, 542.631, 490], [542.711, 543.208, 510], [543.525, 543.565, 1340], [543.575, 543.986, 300], [544.046, 544.276, 430], [544.356, 544.586, 360], [544.596, 544.966, 950], [544.976, 545.077, 460], [545.087, 545.157, 1440], [545.237, 545.577, 400], [545.587, 545.737, 1110], [545.747, 545.997, 290], [546.007, 546.055, 1470], [546.143, 546.486, 470]]
+points = [
+  { km = 531.311, kind = "signal", signal = "speed_limit", dir = -1, measured = true },
+  { km = 531.447, kind = "signal", signal = "speed_limit_distant", dir = 1, measured = true },
+  { km = 531.447, kind = "signal", signal = "main,shunting_route", dir = -1, measured = true },
+  { km = 531.627, kind = "signal", signal = "radio", dir = -1 },
+  { km = 531.825, kind = "signal", signal = "speed_limit", dir = 1, measured = true },
+  { km = 532.447, kind = "signal", signal = "speed_limit", dir = 1, measured = true },
+  { km = 532.451, kind = "signal", signal = "distant,speed_limit", dir = -1, measured = true },
+  { km = 533.051, kind = "signal", signal = "speed_limit_distant", dir = -1, measured = true },
+  { km = 542.778, kind = "signal", signal = "speed_limit_distant", dir = 1, measured = true },
+  { km = 543.538, kind = "signal", signal = "speed_limit", dir = 1, measured = true },
+  { km = 543.538, kind = "signal", signal = "speed_limit", dir = -1, measured = true },
+  { km = 546, kind = "signal", signal = "speed_limit", dir = -1, measured = true },
+  { km = 546.12, kind = "signal", signal = "distant,speed_limit_distant", dir = 1, measured = true },
+  { km = 546.5, kind = "signal", signal = "speed_limit_distant", dir = -1, measured = true },
+  { km = 546.58, kind = "signal", signal = "stop", dir = 1, measured = true },
+  { km = 546.585, kind = "signal", signal = "shunting", dir = -1, measured = true },
+  { km = 546.707, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 546.827, kind = "signal", signal = "minor", dir = 1, measured = true },
+  { km = 546.893, kind = "signal", signal = "main,speed_limit_distant", dir = -1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 535.912, kmTo = 535.932, length = 20 },
+  { kind = "bridge", kmFrom = 544.891, kmTo = 544.921, length = 30 },
+  { kind = "bridge", kmFrom = 546.413, kmTo = 546.429, length = 15 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{otgHjceTmC~i@", v = 80 },
+  { line = "ittgHjnfTyAtL}C`F_GvByCMaDgB", v = 60 },
+  { line = "}mugHdcgTeo@gd@gJcIynBstBqi@og@kHaFyHeDiUmGkHgAok@sAkZVyfBpZeFrDe]v]aCbEuH|RyDpEgFjC{OvBgHnF{CrF{JtZ", v = 80 },
+  { line = "kqfhHjpdTqDvHsBbBeCp@mDGqJoCsLVcG{AaJgJaGkKiFcWeBqEyEmFeKuDoCKcCl@}PzMoJd@", v = 60 },
+  { line = "e|jhHrecT{MoA_F}A", v = 30 },
+]
+posts = [[532, 48.60805, -3.48119], [533, 48.61601, -3.47892], [534, 48.62372, -3.47201], [535, 48.63109, -3.46425], [536, 48.63847, -3.4565], [537, 48.64607, -3.44923], [538, 48.65468, -3.44564], [539, 48.66366, -3.44525], [540, 48.67254, -3.44718], [541, 48.68139, -3.44953], [542, 48.68887, -3.45684], [543, 48.69636, -3.46312], [544, 48.70279, -3.47108], [545, 48.71073, -3.46631], [546, 48.71732, -3.46005]]

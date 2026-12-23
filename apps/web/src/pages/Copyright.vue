@@ -24,6 +24,7 @@ const GEOFABRIK: Record<string, string> = {
   lv: "latvia",
   lt: "lithuania",
   hu: "hungary",
+  fr: "france",
 };
 /** countries with timetable data (a VzG-only country has no licence to name) */
 const LICENSED = COUNTRIES.flatMap((c) => (c.licence ? [{ ...c, licence: c.licence }] : []));
@@ -59,6 +60,11 @@ const HR_NOTICE =
       <li>
         {{ t("copyright.itLines") }}:
         <a href="https://www.trenitalia.com">Trenitalia, In Treno – Orario Tutt'Italia</a>
+      </li>
+      <li>
+        {{ t("copyright.frLines") }}:
+        <a href="https://data.sncf.com/explore/dataset/liste-des-gares/">SNCF Réseau</a>,
+        <a :href="ODBL" rel="license">ODbL 1.0</a>
       </li>
       <li>
         {{ t("copyright.realtime") }}: <a href="https://fahrplan.oebb.at/">ÖBB HAFAS</a> ({{

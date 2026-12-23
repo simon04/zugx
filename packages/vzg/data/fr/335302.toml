@@ -1,0 +1,37 @@
+id = "335302"
+ref = "335302"
+name = "Raccordement 1J des Ambassadeurs"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 21.47
+kmTo = 21.928
+length = 0.465
+speeds = [[21.47, 21.888, 50, 50], [21.888, 21.928, 30, 30]]
+curves = [[21.568, 21.824, 430], [21.873, 21.893, 230]]
+points = [
+  { km = 21.47, kind = "station", label = "Achères Grand Cormier", uic = "8738605", pos = [48.95524, 2.09247] },
+  { km = 21.661, kind = "signal", signal = "speed_limit_distant", dir = 1 },
+  { km = 21.686, kind = "signal", label = "Cv64", signal = "main,speed_limit_distant", dir = -1 },
+  { km = 21.8, kind = "signal", label = "C81", signal = "main", dir = 1 },
+  { km = 21.888, kind = "signal", signal = "speed_limit", dir = 1 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qrxiHqgwK`D|QxAdDvCnD", v = 50 },
+  { line = "}exiH}ivK`Ah@", v = 30 },
+]
+posts = []
+
+[[connections]]
+km = 21.47
+station = "Achères Grand Cormier"
+lines = [
+  { id = "338000", ref = "338000", name = "Ligne d'Achères à Pontoise", km = 21.335 },
+  { id = "340000", ref = "340000", name = "Ligne de Paris-Saint-Lazare au Havre", km = 21.268 },
+  { id = "975900", ref = "975900", name = "Ligne de Nanterre-Université à Sartrouville", km = 21.335 },
+]

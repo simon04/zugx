@@ -1,0 +1,30 @@
+id = "334301"
+ref = "334301"
+name = "Raccordement de Soulezard"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.59
+length = 0.592
+speeds = [[0, 0.59, 70, 70]]
+curves = [[0.159, 0.418, 900]]
+points = [
+  { km = 0.432, kind = "station", label = "Val d'Argenteuil", uic = "8738179", pos = [48.95046, 2.23183] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "c_xiH{{sLdH~RbF|V", v = 70 },
+]
+posts = [[0, 48.95234, 2.23694]]
+
+[[connections]]
+km = 0.432
+station = "Val d'Argenteuil"
+lines = [
+  { id = "334000", ref = "334000", name = "Ligne de Paris-Saint-Lazare à Mantes-Station par Conflans-Sainte-Honorine", km = 12.627 },
+]

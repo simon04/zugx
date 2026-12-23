@@ -1,0 +1,65 @@
+id = "570345"
+ref = "570345"
+name = "Raccordement de Monts-Sud"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 245.655
+kmTo = 257.808
+length = 12.151
+speeds = [[245.655, 248.71, 220, 220], [248.71, 248.923, "", ""], [248.923, 252.139, 220, 220], [252.139, 253.137, 160, 160], [253.137, 254.597, 220, 220], [254.597, 257.808, 230, 230]]
+curves = [[252.988, 254.468, 1970], [255.308, 256.878, 1970]]
+points = [
+  { km = 249.159, kind = "stop", label = "Monts", uic = "8757503", pos = [47.28187, 0.65466], measured = true },
+  { km = 249.159, kind = "stop", label = "Monts", uic = "8757503", pos = [47.28198, 0.65473], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 256.124, kmTo = 256.195, length = 71 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{cc_Hij_Ce\\kEwb@iIeN_@oOnAuNxDyM`Hyi@jf@", v = 230 },
+  { line = "ymh_Hgc~B{QlOiRvIwRbDiRA", v = 220 },
+  { line = "a{j_H_c}Bkv@{K", v = 160 },
+  { line = "mrl_H{o}BeqD_n@", v = 220 },
+  { line = "sdr_H{~~BmJwA" },
+  { line = "apr_Hsa_C~gDrk@", v = 220 },
+]
+posts = [[257, 47.21434, 0.65893], [256, 47.22325, 0.65943], [255, 47.23132, 0.65381], [254, 47.2391, 0.64722], [253, 47.24795, 0.64598], [252, 47.25683, 0.64814], [250, 47.27453, 0.65282], [251, 47.26568, 0.65048], [249, 47.2834, 0.65516], [248, 47.27965, 0.65412], [247, 47.2708, 0.65178], [246, 47.26195, 0.64944]]
+
+[[tracks]]
+track = "2"
+kmFrom = 245.655
+kmTo = 257.808
+length = 12.151
+speeds = [[245.655, 248.71, 220, 220], [248.71, 248.923, "", ""], [248.923, 252.139, 220, 220], [252.139, 253.137, 160, 160], [253.137, 254.597, 220, 220], [254.597, 257.808, 230, 230]]
+curves = [[252.988, 254.468, 1970], [255.308, 256.878, 1970]]
+points = [
+  { km = 249.159, kind = "stop", label = "Monts", uic = "8757503", pos = [47.28187, 0.65466], measured = true },
+  { km = 249.159, kind = "stop", label = "Monts", uic = "8757503", pos = [47.28198, 0.65473], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 256.124, kmTo = 256.195, length = 71 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{cc_Hij_Ce\\kEwb@iIeN_@oOnAuNxDyM`Hyi@jf@", v = 230 },
+  { line = "ymh_Hgc~B{QlOiRvIwRbDiRA", v = 220 },
+  { line = "a{j_H_c}Bkv@{K", v = 160 },
+  { line = "mrl_H{o}BeqD_n@", v = 220 },
+  { line = "sdr_H{~~BmJwA" },
+  { line = "apr_Hsa_C~gDrk@", v = 220 },
+]
+posts = [[257, 47.21434, 0.65893], [256, 47.22325, 0.65943], [255, 47.23132, 0.65381], [254, 47.2391, 0.64722], [253, 47.24795, 0.64598], [252, 47.25683, 0.64814], [250, 47.27453, 0.65282], [251, 47.26568, 0.65048], [249, 47.2834, 0.65516], [248, 47.27965, 0.65412], [247, 47.2708, 0.65178], [246, 47.26195, 0.64944]]
+
+[[connections]]
+km = 249.159
+station = "Monts"
+lines = [
+  { id = "570000", ref = "570000", name = "Ligne de Paris-Austerlitz à Bordeaux-Saint-Jean", km = 249.159 },
+]

@@ -1,0 +1,30 @@
+id = "125306"
+ref = "125306"
+name = "Raccordement de la bifurcation de Wanne à Mulhouse-Ville"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.632
+length = 1.63
+speeds = [[0, 1.632, 60, 60]]
+curves = [[0.082, 0.63, 250], [0.639, 0.679, 2320], [0.688, 0.991, 400]]
+points = [
+  { km = 0.296, kind = "signal", label = "C84", signal = "main", dir = -1, measured = true },
+  { km = 1.088, kind = "signal", label = "C335", signal = "main", dir = 1, measured = true },
+  { km = 1.358, kind = "signal", label = "Cv332", signal = "main", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.263, kmTo = 0.277, length = 14 },
+  { kind = "bridge", kmFrom = 0.316, kmTo = 0.34, length = 24 },
+  { kind = "bridge", kmFrom = 0.683, kmTo = 0.694, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "membHw`|k@iL{YeHwT{@kJTqQaBiI_DuDyD_AcDb@eDzC", v = 60 },
+]
+posts = [[1, 47.75337, 7.3645]]

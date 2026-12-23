@@ -1,0 +1,33 @@
+id = "741000"
+ref = "741000"
+name = "Ligne de Tessonnières à Albi"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 339.765
+kmTo = 354.527
+length = 14.732
+speeds = [[339.765, 354.527, 130, 130]]
+curves = [[345.802, 346.192, 810], [347.118, 347.436, 980]]
+points = [
+  { km = 346.383, kind = "station", label = "Marssac-sur-Tarn", pos = [43.91516, 2.02689], uic = "8761541" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 345.613, kmTo = 345.811, length = 197 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ghckGoq{Jzn@}_InD{VlEoS~_@wpAvBqJdAmMxC{hAQoQuKayAeYcfH]{\\~@klC", v = 130 },
+]
+posts = [[340, 43.93066, 1.95144], [341, 43.92885, 1.96362], [342, 43.92705, 1.97579], [343, 43.92525, 1.98788], [344, 43.92341, 1.99998], [345, 43.9198, 2.01133], [346, 43.91556, 2.02223], [347, 43.91461, 2.03433], [348, 43.91572, 2.0467], [349, 43.91714, 2.05913], [350, 43.91826, 2.07182], [351, 43.91935, 2.08401], [352, 43.92045, 2.09639], [353, 43.92093, 2.10892], [354, 43.92078, 2.12147]]
+
+[[connections]]
+km = 346.383
+station = "Marssac-sur-Tarn"
+lines = [
+  { id = "736000", ref = "736000", name = "Ligne de Castelnaudary à Rodez", km = 213.845 },
+]

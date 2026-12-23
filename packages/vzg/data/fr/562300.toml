@@ -1,0 +1,35 @@
+id = "562300"
+ref = "562300"
+name = "Raccordement de Saint-Pierre-des-Corps vers Nantes"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 233.248
+kmTo = 235.431
+length = 2.176
+speeds = [[233.248, 233.646, "", ""], [233.646, 233.718, 60, 60], [233.718, 234.329, "", ""], [234.329, 235.431, 100, 100]]
+curves = [[233.348, 233.54, 590], [233.551, 233.755, 900], [233.765, 233.976, 550], [234.056, 234.376, 620], [235.086, 235.266, 1370]]
+points = [
+  { km = 233.521, kind = "signal", signal = "speed_limit_distant", dir = 1, measured = true },
+  { km = 233.531, kind = "signal", signal = "speed_limit", dir = 1, measured = true },
+  { km = 233.583, kind = "signal", signal = "main,route", dir = 1, measured = true },
+  { km = 233.583, kind = "signal", signal = "main,route,shunting_route", dir = -1, measured = true },
+  { km = 233.653, kind = "signal", signal = "caption", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 234.013, kmTo = 234.023, length = 10 },
+  { kind = "bridge", kmFrom = 234.319, kmTo = 234.329, length = 10 },
+  { kind = "bridge", kmFrom = 234.878, kmTo = 234.89, length = 12 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "swe`HovkChCnMtE|L" },
+  { line = "sle`HazjCz@vC", v = 60 },
+  { line = "wje`HiujC|B~IrBnV~BtK" },
+  { line = "e_e`HcfiCbWtx@rH|Q", v = 100 },
+]
+posts = [[234, 47.38145, 0.7118], [235, 47.37733, 0.70013]]

@@ -1,0 +1,27 @@
+id = "341306"
+ref = "341306"
+name = "Raccordement de Graville (ouest)"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 224.323
+kmTo = 226.806
+length = 2.49
+speeds = [[224.323, 226.806, 30, 30]]
+curves = [[224.423, 224.643, 250], [224.653, 224.753, 860], [224.763, 225.123, 240]]
+points = [
+  { km = 226.325, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 224.786, kmTo = 224.806, length = 19 },
+  { kind = "bridge", kmFrom = 224.919, kmTo = 224.958, length = 39 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "webmHshZiHuh@aDcZwDsg@mBoe@f@mFbBwEpBqB|FcCdCWbCb@nF|F", v = 30 },
+]
+posts = [[226, 49.49837, 0.15047], [225, 49.49982, 0.1641]]

@@ -1,0 +1,42 @@
+id = "883306"
+ref = "883306"
+name = "Raccordement d'Ambérieu"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.169
+length = 1.169
+speeds = [[0, 0.059, 60, 60], [0.059, 0.117, 90, 90], [0.117, 0.422, 60, 60], [0.422, 1.097, 110, 110], [1.097, 1.133, 60, 60], [1.133, 1.169, 110, 110]]
+curves = [[0.22, 0.39, 320], [0.71, 0.98, 650]]
+points = []
+
+[tracks.geo]
+segments = [
+  { line = "cymwG{mu_@m@fC", v = 60 },
+  { line = "qzmwGsiu_@f@kC", v = 90 },
+  { line = "iymwG_nu_@oChJaEpF", v = 60 },
+  { line = "{cnwGc{t_@aQxQuMhF", v = 110 },
+  { line = "sdowG_at_@~@M", v = 60 },
+  { line = "sbowGmat_@_AT", v = 110 },
+]
+posts = [[0, 45.95106, 5.3579], [1, 45.95718, 5.35104]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0
+kmTo = 0.984
+length = 0.984
+speeds = [[0, 0.306, 60, 60], [0.306, 0.984, 110, 110]]
+curves = [[0.1, 0.27, 320], [0.6, 0.88, 660]]
+points = []
+
+[tracks.geo]
+segments = [
+  { line = "cymwG{mu_@qCjJaEnF", v = 60 },
+  { line = "wcnwG_{t_@cQ~QwMfF", v = 110 },
+]
+posts = [[0, 45.95106, 5.3579]]

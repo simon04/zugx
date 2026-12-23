@@ -1,0 +1,31 @@
+id = "557000"
+ref = "557000"
+name = "ligne de Voves à Toury"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.557
+length = 4.557
+speeds = [[0, 4.557, 30, 30]]
+curves = [[3.69, 4.38, 400]]
+points = [
+  { km = 4.557, kind = "station", label = "Toury", uic = "8754307", pos = [48.19307, 1.93976] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "sseeHmhoJvwAw_HZuGOuFq@}EyA}E}EsG}K{E", v = 30 },
+]
+posts = [[0, 48.20298, 1.88567], [1, 48.19921, 1.89792], [2, 48.19544, 1.91017], [3, 48.19167, 1.92242], [4, 48.1888, 1.93492]]
+
+[[connections]]
+km = 4.557
+station = "Toury"
+lines = [
+  { id = "556000", ref = "556000", name = "Ligne de Chartres à Orléans", km = 88.333 },
+  { id = "570000", ref = "570000", name = "Ligne de Paris-Austerlitz à Bordeaux-Saint-Jean", km = 88.333 },
+  { id = "684000", ref = "684000", name = "Ligne d'Étampes à Beaune-la-Rolande", km = 88.333 },
+]

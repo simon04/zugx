@@ -1,0 +1,71 @@
+id = "365000"
+ref = "365000"
+name = "Ligne de Sotteville à Rouen Rive-Gauche"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.061
+kmTo = 8.818
+length = 8.89
+speeds = [[-0.061, 8.818, 30, 30]]
+curves = [[0.291, 0.491, 290], [0.501, 0.521, 2610], [0.531, 0.612, 1060], [0.734, 0.805, 820], [0.815, 0.835, 1220], [0.845, 0.967, 260], [1.777, 1.818, 850], [1.828, 1.96, 190], [1.97, 2.102, 930], [2.112, 2.274, 240], [2.436, 2.608, 280], [2.79, 2.923, 530], [2.933, 3.087, 500], [3.097, 3.25, 520], [3.352, 3.628, 450], [3.638, 3.76, 2150], [3.771, 4.057, 500], [4.322, 4.888, 500], [4.998, 5.308, 510], [5.648, 5.998, 510], [6.108, 6.388, 480], [6.578, 6.808, 500], [6.898, 7.088, 500], [7.098, 7.228, 2460], [7.238, 7.518, 450], [7.558, 7.748, 250], [8.078, 8.248, 260], [8.288, 8.428, 270], [8.438, 8.538, 2740], [8.548, 8.698, 270]]
+points = [
+  { km = 0.086, kind = "signal", label = "Cv32", signal = "main", dir = -1 },
+  { km = 0.111, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 0.3, kind = "signal", label = "S0,3", signal = "main,traversable", dir = 1, measured = true },
+  { km = 0.779, kind = "signal", signal = "whistle", dir = 1 },
+  { km = 1.982, kind = "signal", signal = "minor", dir = 1 },
+  { km = 2.8, kind = "signal", signal = "speed_limit", dir = 1, measured = true },
+  { km = 3.73, kind = "signal", signal = "speed_limit_distant", dir = 1 },
+  { km = 4.4, kind = "signal", label = "C313", signal = "main", dir = 1 },
+  { km = 4.918, kind = "signal", label = "C319", signal = "main", dir = 1 },
+  { km = 6.417, kind = "signal", signal = "stop", dir = 1 },
+  { km = 7.239, kind = "signal", signal = "distant,speed_limit_distant", dir = 1 },
+  { km = 8.113, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 8.125, kind = "signal", label = "C1", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.783, kmTo = 1.984, length = 1186 },
+  { kind = "bridge", kmFrom = 6.129, kmTo = 6.151, length = 21 },
+  { kind = "bridge", kmFrom = 6.947, kmTo = 6.976, length = 29 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "spnlHcufEiJsGaHoLsE_OmT_VuQcDaOoMiQqGmQgPiDsAgOwB_ImGsOeVmCyFyAeGkDeVyEwLyGyFsWgJ_EoE}GmMiBmIiBcTiI}m@cAqDoJaRmBuO", v = 30 },
+  { line = "q~vlHmzqEGyHzJii@bI}_@fDyD", tunnel = true, v = 30 },
+  { line = "qcvlHiutE~NqUtX}J", v = 30 },
+]
+posts = [[8, 49.40084, 1.02973], [7, 49.40885, 1.03539], [6, 49.41715, 1.0402], [5, 49.4237, 1.0489], [4, 49.43017, 1.05665], [3, 49.43476, 1.06744], [2, 49.43862, 1.07938], [1, 49.43553, 1.09196], [0, 49.42772, 1.09958]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0
+kmTo = 8.818
+length = 8.847
+speeds = [[0, 8.818, 30, 30]]
+curves = [[0.374, 0.563, 260], [0.822, 0.881, 1410], [0.891, 0.911, 1220], [0.921, 1.04, 310], [1.845, 1.885, 840], [1.895, 2.034, 230], [2.044, 2.153, 1730], [2.163, 2.313, 220], [2.322, 2.352, 1470], [2.362, 2.501, 1840], [2.511, 2.66, 260], [2.839, 2.969, 510], [2.978, 3.118, 490], [3.128, 3.297, 600], [3.386, 3.654, 450], [3.664, 3.784, 2420], [3.794, 4.072, 490], [4.34, 4.888, 500], [4.998, 5.308, 510], [5.648, 5.998, 510], [6.108, 6.388, 480], [6.578, 6.808, 500], [6.898, 7.088, 500], [7.098, 7.228, 2460], [7.238, 7.518, 450], [7.558, 7.748, 250], [8.078, 8.248, 260], [8.288, 8.428, 270], [8.438, 8.538, 2740], [8.548, 8.698, 270]]
+points = [
+  { km = 4.45, kind = "signal", label = "Cv311", signal = "main", dir = 1 },
+  { km = 4.918, kind = "signal", label = "C319", signal = "main", dir = 1 },
+  { km = 6.417, kind = "signal", signal = "stop", dir = 1 },
+  { km = 7.239, kind = "signal", signal = "distant,speed_limit_distant", dir = 1 },
+  { km = 8.113, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 8.125, kind = "signal", label = "C1", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.862, kmTo = 2.043, length = 1188 },
+  { kind = "bridge", kmFrom = 6.129, kmTo = 6.151, length = 21 },
+  { kind = "bridge", kmFrom = 6.947, kmTo = 6.976, length = 29 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "spnlHcufEiJsGaHoLsE_OmT_VuQcDaOoMiQqGmQgPiDsAgOwB_ImGsOeVmCyFyAeGkDeVmE{KkGyFoXyJoDwD{G}L_CwJiGkm@qDsUcAcDoJkQgBaP", v = 30 },
+  { line = "y~vlHkzqEE_IpL_o@hGiZbDiE", tunnel = true, v = 30 },
+  { line = "_dvlH_vtE`PwU`XaJ", v = 30 },
+]
+posts = [[8, 49.40084, 1.02973], [7, 49.40885, 1.03539], [6, 49.41715, 1.0402], [5, 49.4237, 1.0489], [4, 49.43034, 1.05669], [3, 49.43488, 1.06799], [2, 49.43876, 1.08017], [1, 49.4353, 1.09295]]

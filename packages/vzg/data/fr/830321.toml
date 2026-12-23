@@ -1,0 +1,34 @@
+id = "830321"
+ref = "830321"
+name = "Raccordement militaire de St-Florentin-Vergigny"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 170.003
+kmTo = 172.649
+length = 2.717
+speeds = [[170.003, 172.649, 30, 30]]
+curves = [[170.1, 170.169, 430], [170.217, 170.665, 500], [170.792, 171.396, 700], [171.552, 171.902, 910]]
+points = [
+  { km = 172.346, kind = "station", label = "Saint-Florentin - Vergigny", uic = "8768331", pos = [47.98061, 3.73115] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 170.663, kmTo = 170.698, length = 36 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qdycHyyqUYaGHkQeAkKwC_JuJkQqB}GmAoHo@mLXcZ_@kLkImy@kB}L", v = 30 },
+]
+posts = [[171, 47.97881, 3.71293], [172, 47.98006, 3.72643]]
+
+[[connections]]
+km = 172.346
+station = "Saint-Florentin - Vergigny"
+lines = [
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", km = 172.339 },
+  { id = "832000", ref = "832000", name = "Le vélorail de l'Aube", km = -3.914 },
+]

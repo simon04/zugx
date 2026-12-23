@@ -1,0 +1,162 @@
+id = "146000"
+ref = "146000"
+name = "Ligne de Vendenheim à Wissembourg"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 1.147
+kmTo = 60.028
+length = 57.572
+speeds = [[1.147, 1.237, 160, 160], [1.237, 1.276, 90, 90], [1.276, 8.39, 160, 160], [8.39, 8.435, "", ""], [8.435, 10.236, 160, 160], [10.236, 10.244, "", ""], [10.244, 11.593, 160, 160], [11.593, 11.6, "", ""], [11.6, 13.69, 160, 160], [13.69, 13.695, "", ""], [13.695, 16.607, 160, 160], [16.607, 20.681, 120, 120], [20.681, 20.72, "", ""], [20.72, 24.359, 120, 120], [24.359, 40.246, 100, 100], [40.246, 41.26, "", ""], [41.26, 58.584, 100, 100], [58.584, 58.697, 30, 30], [58.697, 60.028, 80, 80]]
+curves = [[1.466, 2.732, 980], [7.423, 8.356, 1190], [12.068, 12.819, 1000], [15.204, 16.457, 780], [16.467, 16.739, 1090], [17.388, 17.538, 790], [22.959, 23.439, 720], [23.449, 23.719, 1650], [24.656, 24.788, 930], [24.981, 25.207, 610], [35.131, 36.601, 1500], [37.39, 38.328, 2000], [39.739, 40.59, 1020], [40.94, 41.203, 2200], [41.213, 41.334, 1460], [44.474, 46.396, 1500], [47.557, 48.108, 960], [49.471, 49.942, 900], [54.982, 56.884, 1980], [57.63, 58.318, 720], [58.742, 59.528, 700]]
+points = [
+  { km = 2.23, kind = "signal", label = "C709", signal = "main", measured = true },
+  { km = 7.193, kind = "stop", label = "Hœrdt", uic = "8721368", pos = [48.7031, 7.77966], measured = true },
+  { km = 7.193, kind = "halt", label = "Hoerdt", uic = "8721368", pos = [48.70306, 7.77958], measured = true },
+  { km = 9.378, kind = "stop", label = "Weyersheim", uic = "8721367", pos = [48.71779, 7.7971], measured = true },
+  { km = 12.298, kind = "stop", label = "Kurtzenhouse", uic = "8721366", pos = [48.7419, 7.81328], measured = true },
+  { km = 16.79, kind = "station", label = "Bischwiller", uic = "8721361", pos = [48.76557, 7.85137], measured = true },
+  { km = 17.82, kind = "signal", label = "C151", signal = "main", measured = true },
+  { km = 19.318, kind = "signal", label = "C149", signal = "main", measured = true },
+  { km = 19.526, kind = "stop", label = "Marienthal", uic = "8721360", pos = [48.78186, 7.82319], measured = true },
+  { km = 23.288, kind = "signal", label = "Cv138", signal = "main", measured = true },
+  { km = 23.318, kind = "signal", label = "C145", signal = "main", measured = true },
+  { km = 23.698, kind = "signal", label = "Cv136", signal = "main", measured = true },
+  { km = 24.191, kind = "signal", label = "C137", signal = "main", measured = true },
+  { km = 24.359, kind = "station", label = "Haguenau", uic = "8721305", pos = [48.81336, 7.78222], measured = true },
+  { km = 24.549, kind = "signal", label = "C122", signal = "main", measured = true },
+  { km = 25.143, kind = "signal", label = "Cv113", signal = "main", measured = true },
+  { km = 25.387, kind = "signal", label = "C112", signal = "main", measured = true },
+  { km = 25.415, kind = "signal", label = "C111", signal = "main", measured = true },
+  { km = 32.709, kind = "stop", label = "Walbourg", uic = "8721340", pos = [48.88626, 7.80929], measured = true },
+  { km = 36.632, kind = "stop", label = "Hoelschloch - Surbourg", uic = "8721341", pos = [48.91633, 7.83149], measured = true },
+  { km = 41.072, kind = "stop", label = "Soultz-sous-Forêts", uic = "8721342", pos = [48.93456, 7.88246], measured = true },
+  { km = 41.248, kind = "signal", label = "C2", signal = "main", dir = 1, measured = true },
+  { km = 44.823, kind = "stop", label = "Hoffen", uic = "8721344", pos = [48.93128, 7.93331], measured = true },
+  { km = 48.95, kind = "stop", label = "Hunspach", uic = "8721345", pos = [48.96145, 7.95394], measured = true },
+  { km = 52.329, kind = "stop", label = "Riedseltz", uic = "8721346", pos = [48.99108, 7.963], measured = true },
+  { km = 56.2, kind = "signal", label = "C6", signal = "main", dir = 1, measured = true },
+  { km = 58.497, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 58.67, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 58.992, kind = "signal", label = "C4", signal = "main,speed_limit", dir = -1, measured = true },
+  { km = 59.479, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+  { km = 59.567, kind = "signal", label = "8", signal = "minor", dir = -1 },
+  { km = 60.01, kind = "signal", label = "S11", signal = "main", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 7.894, kmTo = 7.944, length = 50 },
+  { kind = "bridge", kmFrom = 8.199, kmTo = 8.239, length = 40 },
+  { kind = "bridge", kmFrom = 8.404, kmTo = 8.419, length = 14 },
+  { kind = "bridge", kmFrom = 20.681, kmTo = 20.72, length = 39 },
+  { kind = "bridge", kmFrom = 24.797, kmTo = 24.811, length = 14 },
+  { kind = "bridge", kmFrom = 24.84, kmTo = 24.871, length = 31 },
+  { kind = "bridge", kmFrom = 24.973, kmTo = 24.99, length = 17 },
+  { kind = "bridge", kmFrom = 31.321, kmTo = 31.331, length = 11 },
+  { kind = "bridge", kmFrom = 41.611, kmTo = 41.623, length = 12 },
+  { kind = "bridge", kmFrom = 51.237, kmTo = 51.247, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kabhHm_bn@hOeC", v = 160 },
+  { line = "aqahHscbn@dFs@", v = 90 },
+  { line = "{iahHgebn@ke@bI_IZeGc@}HkCaH}EaGgHoFuKoE_Q{cBkwJmEwN}FkLsHgJkJ}G", v = 160 },
+  { line = "wshhHixpn@iAo@" },
+  { line = "avhhHyypn@q{As|@", v = 160 },
+  { line = "srkhHmwrn@KG" },
+  { line = "_skhHuwrn@mdAgm@", v = 160 },
+  { line = "mxmhH}etn@MG" },
+  { line = "{xmhHeftn@q[iRmGsGwDeG}GqR}T{fA", v = 160 },
+  { line = "obphHwexn@CK" },
+  { line = "sbphHcfxn@gc@awBaC{HiD}GoEyFgEiD}FcCeFq@_FBsE`A{LzI", v = 160 },
+  { line = "sgshHwv|n@uOtTuRt[erBxnE", v = 120 },
+  { line = "e_xhHqttn@k@nA" },
+  { line = "q`xhHartn@spAbsCaEvGoFdFkHvCuo@xI", v = 120 },
+  { line = "yy|hHm~nn@aVpC_OV_G{@iyOabFiM}F}HkG{IuKwFgKiFgNmEiR_S_rA{DgPqEaNeJqRu{@exAiGmPgCcN", v = 100 },
+  { line = "uptiHoj`o@iAyKOaJfCs|@" },
+  { line = "gotiH_`co@xR{lGLwXu@mPwAwMaCuM_DcL_FeMcEqHqGwIoGaGydAmj@cNaDmLb@{mAxVeHXsGm@_hFoqBmSiEuO]ePdB}JvCy^nPaFpDsEdGcJdV", v = 100 },
+  { line = "smfjHwaro@fAuD", v = 30 },
+  { line = "kkfjHmgro@`BcGbBgL^sGCgJsAeOkJ_i@", v = 80 },
+]
+posts = [[2, 48.6837, 7.71636], [3, 48.68898, 7.72684], [4, 48.69235, 7.73944], [5, 48.69572, 7.75205], [6, 48.69909, 7.76464], [7, 48.70245, 7.77723], [8, 48.7069, 7.78884], [9, 48.71489, 7.7949], [10, 48.72312, 7.80037], [11, 48.73135, 7.80586], [12, 48.73959, 7.81134], [13, 48.74548, 7.82102], [14, 48.74923, 7.8334], [15, 48.75297, 7.84578], [16, 48.75913, 7.85472], [17, 48.76692, 7.84931], [18, 48.7731, 7.8394], [19, 48.77887, 7.82895], [20, 48.7846, 7.81853], [21, 48.79034, 7.80812], [22, 48.79612, 7.79763], [23, 48.80191, 7.78716], [24, 48.81024, 7.78295], [25, 48.81914, 7.78146], [26, 48.82776, 7.78471], [27, 48.83651, 7.78842], [28, 48.84518, 7.79209], [29, 48.85384, 7.79575], [30, 48.86251, 7.7994], [31, 48.87117, 7.80303], [32, 48.87989, 7.80669], [33, 48.88856, 7.81033], [34, 48.89713, 7.81399], [35, 48.90575, 7.8176], [36, 48.91343, 7.82411], [37, 48.91742, 7.83634], [38, 48.92119, 7.84872], [39, 48.92749, 7.85846], [40, 48.93374, 7.86824], [41, 48.9346, 7.88147], [42, 48.93369, 7.895], [43, 48.9327, 7.90856], [44, 48.93171, 7.92212], [45, 48.93157, 7.93568], [46, 48.93641, 7.9469], [47, 48.94453, 7.95267], [48, 48.95307, 7.95643], [49, 48.96196, 7.95379], [50, 48.97078, 7.95315], [51, 48.97933, 7.95737], [52, 48.98788, 7.96153], [53, 48.99481, 7.96493], [54, 49.00065, 7.96787], [55, 49.00649, 7.97077], [56, 49.01255, 7.97202], [57, 49.01854, 7.97007], [58, 49.02414, 7.96634], [59, 49.02515, 7.96552], [60, 49.02702, 7.97861]]
+
+[[tracks]]
+track = "2"
+kmFrom = 1.147
+kmTo = 60.028
+length = 56.719
+speeds = [[1.147, 7.193, 160, 160], [7.193, 7.894, "", ""], [7.894, 8.391, 160, 160], [8.391, 8.436, "", ""], [8.436, 10.235, 160, 160], [10.235, 10.243, "", ""], [10.243, 11.592, 160, 160], [11.592, 11.599, "", ""], [11.599, 13.689, 160, 160], [13.689, 13.694, "", ""], [13.694, 16.607, 160, 160], [16.607, 20.677, 120, 120], [20.677, 20.716, "", ""], [20.716, 24.359, 120, 120], [24.359, 40.246, 100, 100], [40.246, 41.26, "", ""], [41.26, 58.584, 100, 100], [58.584, 58.697, 30, 30], [58.697, 60.028, 80, 80]]
+curves = [[1.579, 2.724, 910], [7.412, 8.362, 1190], [12.054, 12.816, 1010], [15.201, 16.46, 790], [16.47, 16.792, 1130], [17.373, 17.543, 1220], [22.958, 23.431, 720], [23.441, 23.712, 1710], [24.658, 24.809, 950], [24.931, 25.21, 670], [35.124, 36.593, 1500], [37.392, 38.331, 2000], [39.742, 40.593, 1020], [40.933, 41.206, 2200], [41.216, 41.337, 1530], [44.477, 46.399, 1500], [47.55, 48.111, 960], [49.474, 49.945, 900], [54.987, 56.889, 1980], [57.635, 58.322, 720], [58.747, 59.531, 700]]
+points = [
+  { km = 1.397, kind = "signal", label = "Cv711", signal = "main", measured = true },
+  { km = 7.193, kind = "stop", label = "Hœrdt", uic = "8721368", pos = [48.70308, 7.77967], measured = true },
+  { km = 7.193, kind = "halt", label = "Hoerdt", uic = "8721368", pos = [48.70306, 7.77958], measured = true },
+  { km = 9.378, kind = "stop", label = "Weyersheim", uic = "8721367", pos = [48.71779, 7.7971], measured = true },
+  { km = 12.298, kind = "stop", label = "Kurtzenhouse", uic = "8721366", pos = [48.7419, 7.81328], measured = true },
+  { km = 15.944, kind = "signal", label = "C162", signal = "main", measured = true },
+  { km = 16.79, kind = "station", label = "Bischwiller", uic = "8721361", pos = [48.76557, 7.85137], measured = true },
+  { km = 17.712, kind = "signal", label = "C152", signal = "main", measured = true },
+  { km = 19.526, kind = "stop", label = "Marienthal", uic = "8721360", pos = [48.78186, 7.82319], measured = true },
+  { km = 19.529, kind = "signal", label = "TT", signal = "ref", measured = true },
+  { km = 21.54, kind = "signal", label = "C146", signal = "main", measured = true },
+  { km = 23.7, kind = "signal", label = "C142", signal = "main", measured = true },
+  { km = 24.191, kind = "signal", label = "C139", signal = "main", measured = true },
+  { km = 24.359, kind = "station", label = "Haguenau", uic = "8721305", pos = [48.81336, 7.78222], measured = true },
+  { km = 24.66, kind = "signal", label = "C124", signal = "main", measured = true },
+  { km = 25.143, kind = "signal", label = "Cv113", signal = "main", measured = true },
+  { km = 25.387, kind = "signal", label = "C112", signal = "main", measured = true },
+  { km = 25.415, kind = "signal", label = "C111", signal = "main", measured = true },
+  { km = 32.709, kind = "stop", label = "Walbourg", uic = "8721340", pos = [48.88626, 7.80929], measured = true },
+  { km = 36.632, kind = "stop", label = "Hoelschloch - Surbourg", uic = "8721341", pos = [48.91633, 7.83149], measured = true },
+  { km = 41.072, kind = "stop", label = "Soultz-sous-Forêts", uic = "8721342", pos = [48.93456, 7.88246], measured = true },
+  { km = 41.248, kind = "signal", label = "C2", signal = "main", dir = 1, measured = true },
+  { km = 44.823, kind = "stop", label = "Hoffen", uic = "8721344", pos = [48.93128, 7.93331], measured = true },
+  { km = 48.95, kind = "stop", label = "Hunspach", uic = "8721345", pos = [48.96145, 7.95394], measured = true },
+  { km = 52.329, kind = "stop", label = "Riedseltz", uic = "8721346", pos = [48.99108, 7.963], measured = true },
+  { km = 56.2, kind = "signal", label = "C6", signal = "main", dir = 1, measured = true },
+  { km = 58.497, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 58.67, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 58.992, kind = "signal", label = "C4", signal = "main,speed_limit", dir = -1, measured = true },
+  { km = 59.479, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+  { km = 59.567, kind = "signal", label = "8", signal = "minor", dir = -1 },
+  { km = 60.01, kind = "signal", label = "S11", signal = "main", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 7.894, kmTo = 7.944, length = 50 },
+  { kind = "bridge", kmFrom = 8.2, kmTo = 8.24, length = 40 },
+  { kind = "bridge", kmFrom = 8.406, kmTo = 8.42, length = 14 },
+  { kind = "bridge", kmFrom = 20.677, kmTo = 20.716, length = 39 },
+  { kind = "bridge", kmFrom = 24.794, kmTo = 24.808, length = 14 },
+  { kind = "bridge", kmFrom = 24.837, kmTo = 24.868, length = 31 },
+  { kind = "bridge", kmFrom = 24.973, kmTo = 24.99, length = 17 },
+  { kind = "bridge", kmFrom = 31.321, kmTo = 31.331, length = 11 },
+  { kind = "bridge", kmFrom = 41.611, kmTo = 41.623, length = 12 },
+  { kind = "bridge", kmFrom = 51.237, kmTo = 51.247, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kabhHm_bn@wZlByKyAaH_EeFiFkFkI{CwHyCoM_}Ae~I", v = 160 },
+  { line = "gighH}mnn@wGi]qIcT" },
+  { line = "q|ghHkapn@qIcLqKaI", v = 160 },
+  { line = "ushhHqxpn@iAo@" },
+  { line = "_vhhHazpn@o{As|@", v = 160 },
+  { line = "orkhHuwrn@MI" },
+  { line = "}rkhH_xrn@mdAem@", v = 160 },
+  { line = "kxmhHeftn@IG" },
+  { line = "uxmhHmftn@u[kRkGsGuEyH_GwPyT{fA", v = 160 },
+  { line = "gbphH{exn@CM" },
+  { line = "kbphHifxn@ic@_wBcC}HiD_HoEyFiEiDoF_CuFw@qFDcE|@}L|I", v = 160 },
+  { line = "wgshHaw|n@}OnTmR|[erBvnE", v = 120 },
+  { line = "i_xhH{ttn@k@pA" },
+  { line = "u`xhHirtn@koA|pCiFzI}FpF{GhCuo@vI", v = 120 },
+  { line = "{y|hH{~nn@gTlC}Kd@yEA_Eu@iyOabFiM}F}HkG{IuKwFgKiFgNmEiR_S_rA{DgPqEaNeJqRu{@exAiGmPgCcN", v = 100 },
+  { line = "uptiHoj`o@iAyKOaJfCs|@" },
+  { line = "gotiH_`co@xR{lGLwXu@mPwAwMaCuM_DcL_FeMcEqHqGwIoGaGydAmj@cNaDmLb@{mAxVeHXsGm@_hFoqBmSiEuO]ePdB}JvCy^nPaFpDsEdGcJdV", v = 100 },
+  { line = "smfjHwaro@fAuD", v = 30 },
+  { line = "kkfjHmgro@`BcGbBgL^sGCgJsAeOkJ_i@", v = 80 },
+]
+posts = [[2, 48.68372, 7.71643], [3, 48.68897, 7.72693], [4, 48.69233, 7.7395], [5, 48.6957, 7.75207], [6, 48.69907, 7.76468], [7, 48.70243, 7.77724], [8, 48.70687, 7.78887], [9, 48.71488, 7.79494], [10, 48.72311, 7.80042], [11, 48.73134, 7.80591], [12, 48.73957, 7.81139], [13, 48.74546, 7.82107], [14, 48.7492, 7.83343], [15, 48.75294, 7.84581], [16, 48.75912, 7.85477], [17, 48.76697, 7.8494], [18, 48.77311, 7.83946], [19, 48.77888, 7.829], [20, 48.78464, 7.81856], [21, 48.79039, 7.80812], [22, 48.79617, 7.79763], [23, 48.80194, 7.78718], [24, 48.81031, 7.78299], [25, 48.81914, 7.78146], [26, 48.82776, 7.78471], [27, 48.83651, 7.78842], [28, 48.84518, 7.79209], [29, 48.85384, 7.79575], [30, 48.86251, 7.7994], [31, 48.87117, 7.80303], [32, 48.87989, 7.80669], [33, 48.88856, 7.81033], [34, 48.89713, 7.81399], [35, 48.90575, 7.8176], [36, 48.91343, 7.82411], [37, 48.91742, 7.83634], [38, 48.92119, 7.84872], [39, 48.92749, 7.85846], [40, 48.93374, 7.86824], [41, 48.9346, 7.88147], [42, 48.93369, 7.895], [43, 48.9327, 7.90856], [44, 48.93171, 7.92212], [45, 48.93157, 7.93568], [46, 48.93641, 7.9469], [47, 48.94453, 7.95267], [48, 48.95307, 7.95643], [49, 48.96196, 7.95379], [50, 48.97078, 7.95315], [51, 48.97933, 7.95737], [52, 48.98788, 7.96153], [53, 48.99481, 7.96493], [54, 49.00065, 7.96787], [55, 49.00649, 7.97077], [56, 49.01255, 7.97202], [57, 49.01854, 7.97007], [58, 49.02414, 7.96634], [59, 49.02515, 7.96552], [60, 49.02702, 7.97861]]

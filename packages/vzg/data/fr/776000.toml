@@ -1,0 +1,30 @@
+id = "776000"
+ref = "776000"
+name = "Ligne de Belleville à Beaujeu"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.07
+length = 1.07
+speeds = [[0, 1.07, "", ""]]
+curves = [[0.3, 0.87, 400]]
+points = [
+  { km = 0, kind = "station", label = "Belleville-sur-Saône", uic = "8772135", pos = [46.11195, 4.72901] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cgmxGoqz[qSkCgDVgDvAsCpC}BnEkElU" },
+]
+posts = [[0, 46.11202, 4.72872], [1, 46.11917, 4.72435]]
+
+[[connections]]
+km = 0
+station = "Belleville-sur-Saône"
+lines = [
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", km = 462.662 },
+]

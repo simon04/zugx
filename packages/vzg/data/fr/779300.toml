@@ -1,0 +1,28 @@
+id = "779300"
+ref = "779300"
+name = "Raccordement de Mâcon-Nord"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.216
+length = 2.226
+speeds = [[0, 2.216, 100, 100]]
+curves = [[0.353, 0.618, 770], [1.07, 1.131, 1340], [1.141, 1.907, 400], [1.917, 1.978, 1150]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0.911, kmTo = 0.947, length = 37 },
+  { kind = "tunnel", kmFrom = 1.734, kmTo = 1.825, length = 90, name = "Galerie des Essarts" },
+  { kind = "bridge", kmFrom = 2.153, kmTo = 2.216, length = 62 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "munyGkji\\~SvWhTlm@bDpFnDfCtE~@bEYpD}A", v = 100 },
+  { line = "cnlyGcyf\\bCeC", tunnel = true, v = 100 },
+  { line = "_jlyGi}f\\dLaX", v = 100 },
+]
+posts = [[0, 46.28327, 4.80438], [1, 46.27723, 4.79461], [2, 46.2702, 4.79379]]

@@ -1,0 +1,31 @@
+id = "141306"
+ref = "141306"
+name = "Raccordement de Strasbourg-Neudorf à Strasbourg-Koenigshoffen"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.05
+kmTo = 1.777
+length = 1.722
+speeds = [[0.05, 1.777, 30, 30]]
+curves = [[0.151, 0.833, 350], [0.843, 0.893, 1300], [1.595, 1.675, 1000]]
+points = [
+  { km = 0.19, kind = "signal", label = "C1", signal = "main", dir = -1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.378, kmTo = 0.397, length = 19 },
+  { kind = "bridge", kmFrom = 0.61, kmTo = 0.633, length = 24 },
+  { kind = "bridge", kmFrom = 0.738, kmTo = 0.785, length = 47 },
+  { kind = "bridge", kmFrom = 1.072, kmTo = 1.085, length = 13 },
+  { kind = "bridge", kmFrom = 1.539, kmTo = 1.548, length = 10 },
+  { kind = "bridge", kmFrom = 1.629, kmTo = 1.639, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "iolgHagan@bApLcAfK_EnI}FdDmGMyq@gS", v = 30 },
+]
+posts = [[1, 48.57077, 7.70601]]

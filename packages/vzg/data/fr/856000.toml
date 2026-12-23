@@ -1,0 +1,42 @@
+id = "856000"
+ref = "856000"
+name = "Ligne de Besançon-Viotte à Vesoul"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 406.096
+kmTo = 416.264
+length = 10.149
+speeds = [[406.096, 406.173, 30, 30], [406.173, 412.346, 110, 110], [412.346, 413.344, 60, 60], [413.344, 416.264, 130, 130]]
+curves = [[406.2, 406.43, 190], [406.44, 406.51, 870], [406.65, 406.84, 470], [408, 408.26, 470], [409.35, 410.636, 1010], [410.736, 411.106, 480], [411.386, 411.575, 700], [411.635, 411.835, 630], [411.915, 412.375, 640], [412.547, 412.607, 1790], [412.617, 413.213, 500], [413.223, 413.414, 2750], [413.614, 413.854, 860], [413.994, 414.233, 790], [414.862, 415.062, 790], [415.252, 415.513, 670], [415.734, 416.105, 670]]
+points = [
+  { km = 410, kind = "stop", label = "École-Valentin", uic = "8771073", pos = [47.27471, 5.99477] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 406.232, kmTo = 406.252, length = 20 },
+  { kind = "tunnel", kmFrom = 406.953, kmTo = 407.646, length = 693, name = "Tunnel de St Claude n°2" },
+  { kind = "tunnel", kmFrom = 407.716, kmTo = 408.038, length = 322, name = "Tunnel de St Claude n°3" },
+  { kind = "tunnel", kmFrom = 411.129, kmTo = 411.259, length = 130, name = "Tunnel d'Ecole-Valentin" },
+  { kind = "bridge", kmFrom = 411.455, kmTo = 411.47, length = 15 },
+  { kind = "bridge", kmFrom = 412.783, kmTo = 412.803, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ajk_Hivwc@_BgC", v = 30 },
+  { line = "amk_Hqzwc@qA}AiBo@qFjA_LjLuFlL", v = 110 },
+  { line = "eol_Hyawc@Q^", tunnel = true, v = 110 },
+  { line = "wol_Hy`wc@IT", v = 110 },
+  { line = "apl_Hc`wc@mVzl@", tunnel = true, v = 110 },
+  { line = "ogm_Hgruc@kApC", v = 110 },
+  { line = "{im_Humuc@yIjT", tunnel = true, v = 110 },
+  { line = "utm_Hixtc@aFnH_z@~p@wFtHaFjKyDtP_BjQAtRnBd\\_@rIyAfI", v = 110 },
+  { line = "wnp_H}|nc@gBtH", tunnel = true, v = 110 },
+  { line = "_rp_Hgsnc@sDzOqGrPcGtVkDhH}DhE", v = 110 },
+  { line = "ssq_Hmilc@oOdM_IhBwDSiEwAmJcJ", v = 60 },
+  { line = "ses_Hmflc@cOoQiU}Ooa@ch@oQ{OeUq`@qEwD}JaF", v = 130 },
+]
+posts = [[407, 47.25546, 6.0208], [408, 47.26087, 6.01021], [409, 47.26837, 6.00307], [410, 47.27481, 5.99439], [411, 47.27504, 5.98141], [412, 47.27925, 5.96974], [413, 47.28672, 5.96382], [414, 47.29432, 5.97069], [415, 47.30148, 5.97868], [416, 47.30834, 5.98702]]

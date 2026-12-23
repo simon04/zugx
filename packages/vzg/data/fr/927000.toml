@@ -1,0 +1,44 @@
+id = "927000"
+ref = "927000"
+name = "Ligne Sorgues - Carpentras"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.003
+kmTo = 16.3
+length = 16.285
+speeds = [[0.003, 15.836, 120, 120], [15.836, 16.3, 30, 30]]
+curves = [[0.283, 1.281, 500], [1.866, 2.279, 1530], [2.592, 3.398, 1500], [4.409, 4.749, 1010], [9.573, 10.674, 1980], [11.225, 11.355, 2100], [11.365, 11.495, 430], [11.795, 12.135, 500], [12.265, 13.585, 1000], [15.455, 15.805, 510], [15.815, 15.915, 1950], [15.925, 16.095, 170]]
+points = [
+  { km = 4.334, kind = "stop", label = "Entraigues-sur-la-Sorgue", uic = "8776582", pos = [44.00529, 4.92211], measured = true },
+  { km = 11.21, kind = "stop", label = "Monteux", uic = "8776581", pos = [44.03737, 4.99419] },
+  { km = 16.268, kind = "station", label = "Carpentras", pos = [44.04824, 5.04458], uic = "8776573" },
+  { km = 731.415, kind = "station", label = "Sorgues - Châteauneuf-du-Pape", pos = [44.00538, 4.87577], measured = true, uic = "8776520" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.086, kmTo = 0.106, length = 20 },
+  { kind = "bridge", kmFrom = 0.26, kmTo = 0.304, length = 44 },
+  { kind = "bridge", kmFrom = 0.451, kmTo = 0.461, length = 10 },
+  { kind = "bridge", kmFrom = 0.502, kmTo = 0.518, length = 16 },
+  { kind = "bridge", kmFrom = 4.88, kmTo = 4.903, length = 23 },
+  { kind = "bridge", kmFrom = 7.194, kmTo = 7.206, length = 12 },
+  { kind = "bridge", kmFrom = 11.557, kmTo = 11.577, length = 21 },
+  { kind = "bridge", kmFrom = 12.089, kmTo = 12.103, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kxqkGmiw\\oQ{FaGwEyBsDeBmF_AaGSaGXuHzA_I|Ual@`EwM~Hyb@~A}Nl@}PYgS{Kw{AqCkMoP_g@ktCaeG}EaMoDgMiD}QsBuS{Cuu@IwJnBy\\~@uGfBqFtJePbC}FzD}OzAiTe@eS{A_LiBkHmu@s~BiE_JgHsF", v = 120 },
+  { line = "emykGohx]eHkCyNnD", v = 30 },
+]
+posts = [[1, 44.01111, 4.88361], [2, 44.0065, 4.8941], [3, 44.00364, 4.90576], [4, 44.00475, 4.91803], [5, 44.0077, 4.93002], [6, 44.01301, 4.94007], [7, 44.0186, 4.94984], [8, 44.02418, 4.95964], [9, 44.02976, 4.96943], [10, 44.03503, 4.97953], [11, 44.03712, 4.9916], [12, 44.03631, 5.00385], [13, 44.03213, 5.01455], [14, 44.03532, 5.02599], [15, 44.03989, 5.03677], [16, 44.04589, 5.04541]]
+
+[[connections]]
+km = 731.415
+station = "Sorgues - Châteauneuf-du-Pape"
+lines = [
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", km = 731.415 },
+]

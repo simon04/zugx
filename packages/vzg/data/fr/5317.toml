@@ -1,0 +1,30 @@
+id = "5317"
+ref = "5317"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.528
+kmTo = 1.536
+length = 1.521
+speeds = [[0.528, 1.175, 130, 130], [1.175, 1.536, 60, 60]]
+curves = []
+points = [
+  { km = 113.767, kind = "station", label = "Champagne-Ardenne TGV", uic = "8717192", pos = [49.21427, 3.99434], measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "q}ikHqpnWe_@nvA", v = 130 },
+  { line = "w}jkHaykWqHtY", v = 60 },
+]
+posts = [[1, 49.21179, 4.00151]]
+
+[[connections]]
+km = 113.767
+station = "Champagne-Ardenne TGV"
+lines = [
+  { id = "5000", ref = "5000", name = "Ligne de Paris à Strasbourg (LGV)", km = 113.767 },
+]

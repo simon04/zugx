@@ -1,0 +1,33 @@
+id = "564300"
+ref = "564300"
+name = "Raccordement de Tours à Monts (bifurcation de Bordeaux)"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.965
+length = 1.965
+speeds = [[0, 0.044, 160, 160], [0.044, 1.217, 90, 90], [1.217, 1.358, 30, 30], [1.358, 1.965, "", ""]]
+curves = [[0.12, 0.31, 1030], [0.32, 1.13, 960]]
+points = [
+  { km = 1.961, kind = "station", label = "Tours", uic = "8757100", pos = [47.38943, 0.69393] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 0.02, length = 20 },
+  { kind = "bridge", kmFrom = 0.044, kmTo = 0.068, length = 24 },
+  { kind = "bridge", kmFrom = 0.546, kmTo = 0.567, length = 21 },
+  { kind = "bridge", kmFrom = 0.614, kmTo = 0.625, length = 10 },
+  { kind = "bridge", kmFrom = 0.85, kmTo = 0.871, length = 21 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "auc`H_mhCmAB", v = 160 },
+  { line = "owc`H{lhC}VEaM~A}J|FuJzK", v = 90 },
+  { line = "cue`HgugCgEfF", v = 30 },
+  { line = "k{e`H_ngCsZp\\" },
+]
+posts = [[0, 47.37377, 0.70368], [1, 47.38248, 0.70164]]

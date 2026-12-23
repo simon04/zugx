@@ -1,0 +1,31 @@
+id = "810310"
+ref = "810310"
+name = "Raccordement de Jonquières"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.621
+length = 2.574
+speeds = [[0, 2.621, 100, 100]]
+curves = [[0.316, 0.947, 430], [0.957, 1.303, 2820]]
+points = [
+  { km = 0.706, kind = "station", label = "Nîmes Pont du Gard", uic = "8770397", pos = [43.81682, 4.50765] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "m`ljGeypZyKjQcCdGqAxKj@tLfAlEdHtQv\\zp@vQja@", v = 100 },
+]
+posts = [[0, 43.81207, 4.51491], [1, 43.8142, 4.50453], [2, 43.8087, 4.49497]]
+
+[[connections]]
+km = 0.706
+station = "Nîmes Pont du Gard"
+lines = [
+  { id = "810000", ref = "810000", name = "Ligne de Tarascon à Sète", km = 14.291 },
+  { id = "834000", ref = "834000", name = "Ligne des Angles à Lattes (LGV)", km = 27.166 },
+]

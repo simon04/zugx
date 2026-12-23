@@ -1,0 +1,42 @@
+id = "408360"
+ref = "408360"
+name = "Raccordement de Laval-Est"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.568
+length = 5.568
+speeds = [[0, 2.876, 160, 160], [2.876, 3.95, 220, 220], [3.95, 5.568, 230, 230]]
+curves = [[0.19, 0.43, 1240], [0.85, 1.03, 3130], [1.04, 1.96, 900], [2.34, 3.89, 2300], [4.31, 4.7, 2520]]
+points = [
+  { km = 1.145, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 1.558, kind = "signal", signal = "main,train_protection", dir = 1 },
+  { km = 1.588, kind = "signal", signal = "main", dir = -1 },
+  { km = 1.679, kind = "signal", signal = "radio", dir = -1 },
+  { km = 1.854, kind = "signal", signal = "train_protection", dir = -1 },
+  { km = 2.34, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 2.351, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 2.444, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 2.454, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 3.004, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 4.249, kind = "signal", signal = "train_protection", dir = 1 },
+  { km = 4.291, kind = "signal", signal = "train_protection", dir = -1 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 2.603, kmTo = 2.677, length = 74 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kzndH|mnCaPcI}Z{WsJ}KoF{KoDsN_BgQPsi@x@sW", v = 160 },
+  { line = "s`qdH~kiCXcE", tunnel = true, v = 160 },
+  { line = "y_qdHzeiCbA{K", v = 160 },
+  { line = "u}pdH~xhCRkB", tunnel = true, v = 160 },
+  { line = "a}pdHruhCbDwSnFyTfFkOfIoQ", v = 220 },
+  { line = "}~odHdhfClUcf@f^keA", v = 230 },
+]
+posts = [[0, 48.0863, -0.73455], [1, 48.09421, -0.72824], [2, 48.09796, -0.71672], [3, 48.09661, -0.70348], [4, 48.09185, -0.69217], [5, 48.08637, -0.68153]]

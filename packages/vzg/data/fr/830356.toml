@@ -1,0 +1,30 @@
+id = "830356"
+ref = "830356"
+name = "Raccordement sud de Tarascon"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.145
+kmTo = 1.649
+length = 1.455
+speeds = [[-0.145, 1.649, 70, 70]]
+curves = [[0.027, 0.284, 660], [0.57, 1.544, 590]]
+points = [
+  { km = 0, kind = "station", label = "Tarascon", uic = "8776535", pos = [43.80106, 4.65706], measured = true },
+]
+
+[tracks.geo]
+segments = [
+  { line = "}qgjGebm[ca@cLiJOyGtB}EtDeD`FuDzJ", v = 70 },
+]
+posts = [[0, 43.79054, 4.66013], [1, 43.79629, 4.66194]]
+
+[[connections]]
+km = 0
+station = "Tarascon"
+lines = [
+  { id = "810000", ref = "810000", name = "Ligne de Tarascon à Sète", km = 0 },
+]

@@ -1,0 +1,84 @@
+id = "262000"
+ref = "262000"
+name = "Ligne de Douai à Blanc-Misseron"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 216.853
+kmTo = 246.991
+length = 30.159
+speeds = [[216.853, 216.912, 110, 110], [216.912, 216.97, 90, 90], [216.97, 246.932, 110, 110], [246.932, 246.991, 130, 130]]
+curves = [[226.393, 227.059, 2470], [229.438, 229.614, 1410], [229.819, 230.696, 1940], [233.486, 234.386, 2920], [245.802, 246.771, 2630]]
+points = [
+  { km = 217.159, kind = "signal", label = "Cv21", signal = "main", dir = -1 },
+  { km = 217.501, kind = "station", label = "Sin-le-Noble", uic = "8734540", pos = [50.35652, 3.11271] },
+  { km = 222.89, kind = "station", label = "Montigny-en-Ostrevent", uic = "8734530", pos = [50.36138, 3.18875], measured = true },
+  { km = 229.278, kind = "station", label = "Somain", uic = "8734531", pos = [50.35547, 3.27769], measured = true },
+  { km = 238.294, kind = "station", label = "Wallers", uic = "8734330", pos = [50.38461, 3.39375], measured = true },
+  { km = 244.381, kind = "station", label = "Raismes", uic = "8734331", pos = [50.39006, 3.47875], measured = true },
+  { km = 246.304, kind = "station", label = "Beuvrages", uic = "8734316", pos = [50.38942, 3.50661], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 223.332, kmTo = 223.347, length = 14 },
+  { kind = "bridge", kmFrom = 229.725, kmTo = 229.736, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{hprHqomTq@pC", v = 130 },
+  { line = "mjprH_kmT}Glc@eCh^g@`RDdeJhAv\\dp@xqLba@huDnHpd@vId\\x{AtqEhHz[jC~Sn@xJt@|[^faA~@hwCQhSuBp`@u^h~DmBv`@i@j`@Nf\\vSvxO", v = 110 },
+  { line = "oqjrHem}QDcD", v = 90 },
+  { line = "iqjrHir}Q@bD", v = 110 },
+]
+posts = [[246, 50.38998, 3.50189], [245, 50.39007, 3.48747], [244, 50.39007, 3.47337], [243, 50.39007, 3.45936], [242, 50.39007, 3.44527], [241, 50.38884, 3.43116], [240, 50.38726, 3.41719], [239, 50.38572, 3.40349], [238, 50.38417, 3.38971], [237, 50.3826, 3.37576], [236, 50.38058, 3.36191], [235, 50.37794, 3.34804], [234, 50.37511, 3.33456], [233, 50.37048, 3.32294], [232, 50.36533, 3.31127], [231, 50.36021, 3.2997], [230, 50.35604, 3.2872], [229, 50.35544, 3.27321], [228, 50.35522, 3.25922], [227, 50.35505, 3.24522], [226, 50.35666, 3.23146], [225, 50.35896, 3.21769], [224, 50.36109, 3.20401], [223, 50.36145, 3.19019], [222, 50.3609, 3.17599], [221, 50.36034, 3.16179], [220, 50.35979, 3.14774], [219, 50.35925, 3.13368], [218, 50.3587, 3.1196], [217, 50.35815, 3.10542]]
+
+[[tracks]]
+track = "2"
+kmFrom = 216.97
+kmTo = 246.98
+length = 30.04
+speeds = [[216.97, 246.98, 110, 110]]
+curves = [[226.397, 227.059, 2470], [229.816, 230.692, 1950], [233.492, 234.393, 2910], [245.81, 246.77, 2590]]
+points = [
+  { km = 217.206, kind = "signal", label = "C36023", signal = "main,route", dir = -1 },
+  { km = 217.467, kind = "station", label = "Sin-le-Noble", uic = "8734540", pos = [50.35652, 3.11271] },
+  { km = 217.9, kind = "signal", signal = "speed_limit_distant", dir = -1, measured = true },
+  { km = 218.9, kind = "signal", label = "S218,9", signal = "main,route_distant,traversable", dir = -1, measured = true },
+  { km = 220.858, kind = "signal", label = "C220,8", signal = "main", dir = -1 },
+  { km = 222.4, kind = "signal", label = "S222,4", signal = "main,traversable", dir = -1, measured = true },
+  { km = 222.89, kind = "station", label = "Montigny-en-Ostrevent", uic = "8734530", pos = [50.36138, 3.18875], measured = true },
+  { km = 224.4, kind = "signal", label = "S224,4", signal = "main,traversable", dir = -1, measured = true },
+  { km = 226.403, kind = "signal", label = "C80006", signal = "main", dir = -1 },
+  { km = 227.749, kind = "signal", label = "C80022", signal = "main", dir = -1 },
+  { km = 229.278, kind = "station", label = "Somain", uic = "8734531", pos = [50.35547, 3.27769], measured = true },
+  { km = 238.294, kind = "station", label = "Wallers", uic = "8734330", pos = [50.38461, 3.39375], measured = true },
+  { km = 244.381, kind = "station", label = "Raismes", uic = "8734331", pos = [50.39006, 3.47875], measured = true },
+  { km = 246.304, kind = "station", label = "Beuvrages", uic = "8734316", pos = [50.38942, 3.50661], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 223.332, kmTo = 223.347, length = 14 },
+  { kind = "bridge", kmFrom = 229.724, kmTo = 229.735, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{hprHqomT{Hre@cCn\\s@rSBxgJhAt\\dp@xqL`a@huDnHnd@tIb\\z{AvqEtD`OjC|NzBdRj@xJ~@hm@rA~fEY|VoB`]s^f~DoBv`@i@h`@Nf\\xSvxO", v = 110 },
+]
+posts = [[246, 50.38995, 3.50188], [245, 50.39004, 3.4875], [244, 50.39004, 3.47333], [243, 50.39004, 3.45927], [242, 50.39004, 3.44523], [241, 50.38881, 3.43117], [240, 50.38724, 3.41723], [239, 50.38568, 3.40347], [238, 50.38414, 3.38972], [237, 50.38257, 3.37576], [236, 50.38054, 3.36189], [235, 50.37791, 3.34805], [234, 50.37507, 3.33456], [233, 50.37048, 3.32303], [232, 50.36529, 3.31127], [231, 50.36017, 3.29969], [230, 50.35601, 3.28722], [229, 50.3554, 3.27372], [228, 50.35519, 3.25945], [227, 50.35501, 3.24518], [226, 50.35662, 3.23151], [225, 50.35893, 3.21769], [224, 50.36106, 3.204], [223, 50.36142, 3.19019], [222, 50.36086, 3.17594], [221, 50.36031, 3.16185], [220, 50.35976, 3.14776], [219, 50.35923, 3.13416], [218, 50.35869, 3.12005], [217, 50.35812, 3.10544]]
+
+[[connections]]
+km = 229.278
+station = "Somain"
+lines = [
+  { id = "250000", ref = "250000", name = "Ligne de Busigny à Somain", km = 231.067 },
+]
+
+[[connections]]
+km = 246.304
+station = "Beuvrages"
+lines = [
+  { id = "267000", ref = "267000", name = "Ligne de Fives à Hirson", km = 43.657 },
+]

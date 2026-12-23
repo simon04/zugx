@@ -1,0 +1,49 @@
+id = "198300"
+ref = "198300"
+name = "Raccordement d'Uckange"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 2.029
+kmTo = 4.336
+length = 2.306
+speeds = [[2.029, 4.336, 60, 60]]
+curves = [[2.239, 2.593, 970], [2.603, 2.852, 370], [2.977, 3.025, 1080], [3.034, 3.398, 300], [3.754, 4.225, 300]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 2.854, kmTo = 2.864, length = 10 },
+  { kind = "bridge", kmFrom = 3.137, kmTo = 3.157, length = 22 },
+  { kind = "bridge", kmFrom = 3.405, kmTo = 3.576, length = 163, name = "viaduct d'Ebange" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "i``lHg_pd@sSdEkMa@iF{CeM_QmDuAcEL_V~PkDzEoAvEa@dGhApQ", v = 60 },
+]
+posts = [[3, 49.32944, 6.15112], [4, 49.33699, 6.14735]]
+
+[[tracks]]
+track = "2"
+kmFrom = 2.029
+kmTo = 4.336
+length = 2.396
+speeds = [[2.029, 2.07, 60, 60], [2.07, 2.081, 130, 130], [2.081, 4.271, 60, 60], [4.271, 4.336, 90, 90]]
+curves = [[2.141, 2.214, 1190], [2.225, 2.625, 950], [2.635, 2.919, 370], [3.077, 3.52, 310], [3.815, 4.238, 310]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 2.913, kmTo = 2.924, length = 10 },
+  { kind = "bridge", kmFrom = 3.223, kmTo = 3.245, length = 22 },
+  { kind = "bridge", kmFrom = 3.512, kmTo = 3.664, length = 166, name = "viaduct d'Ebange" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "i``lHg_pd@iAT", v = 60 },
+  { line = "sb`lHq~od@fA_@", v = 130 },
+  { line = "k``lHq_pd@sR`EsMUkFqCkN_R{CgAqDFiDxAqPnMmDjEwAhEi@`EGtFd@jH", v = 60 },
+  { line = "gcclHs~nd@f@vD", v = 90 },
+]
+posts = [[3, 49.32896, 6.15054], [4, 49.33686, 6.14789]]

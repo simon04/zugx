@@ -1,0 +1,48 @@
+id = "516000"
+ref = "516000"
+name = "Ligne de Saint-Nazaire au Croisic"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 493.588
+kmTo = 519.816
+length = 26.537
+speeds = [[493.588, 494.014, "", ""], [494.014, 505.956, 80, 80], [505.956, 506.6, "", ""], [506.6, 519.24, 80, 80], [519.24, 519.816, "", ""]]
+curves = [[493.689, 493.932, 390], [494.256, 494.401, 2070], [494.411, 494.595, 1150], [495.003, 495.508, 710], [495.722, 496.334, 990], [496.664, 496.868, 800], [497.276, 497.635, 480], [497.771, 497.83, 1720], [497.839, 498.247, 340], [498.49, 498.548, 1270], [498.558, 499.015, 350], [499.957, 500.229, 1010], [500.414, 500.744, 460], [501.278, 501.54, 370], [501.628, 501.958, 350], [502.065, 502.259, 530], [502.91, 503.231, 480], [503.328, 503.736, 350], [504.095, 504.426, 470], [504.834, 504.892, 1270], [504.902, 505.271, 300], [505.28, 505.339, 1150], [506.382, 507.043, 530], [507.113, 507.544, 550], [507.754, 507.904, 620], [508.415, 508.726, 1520], [508.837, 509.369, 690], [510.511, 511.021, 2110], [515.52, 515.932, 930], [518.78, 519.278, 490]]
+points = [
+  { km = 494.005, kind = "station", label = "Saint-Nazaire", uic = "8748170", pos = [47.28664, -2.21116], measured = true },
+  { km = 506.054, kind = "station", label = "Pornichet", pos = [47.27052, -2.34476], uic = "8748174" },
+  { km = 508.304, kind = "stop", label = "La Baule-Les-Pins", uic = "8748169", pos = [47.28365, -2.36481], measured = true },
+  { km = 510.308, kind = "stop", label = "La Baule-Escoublac", uic = "8748175", pos = [47.28864, -2.38918] },
+  { km = 513.713, kind = "stop", label = "Le Pouliguen", uic = "8748176", pos = [47.28262, -2.43329] },
+  { km = 517.246, kind = "stop", label = "Batz-sur-Mer", uic = "8748177", pos = [47.28094, -2.47899], measured = true },
+  { km = 519.769, kind = "station", label = "Le Croisic", uic = "8748178", pos = [47.28981, -2.50695] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 509.331, kmTo = 509.344, length = 14 },
+  { kind = "bridge", kmFrom = 511.726, kmTo = 511.752, length = 26 },
+  { kind = "bridge", kmFrom = 512.061, kmTo = 512.074, length = 13 },
+  { kind = "bridge", kmFrom = 512.419, kmTo = 512.458, length = 38 },
+  { kind = "bridge", kmFrom = 515.687, kmTo = 515.702, length = 15 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "awr_HnxmLvBzNg@lP" },
+  { line = "qtr_HxynLAL", tunnel = true },
+  { line = "str_HfznLoJdtAkAnIuDvLiR`YmGtOwChOmFni@qLtk@g@jLlCd^e@fLkC|HaShXgBpICnJrVnwA|Cle@hAtGbBpE~Zzf@dDvBzLtC~D`DfKvWj`@pm@~F~DnNjDpD`DvCjHxGtc@hCfJnClEzVvXdClErAvHIfIcLzw@", v = 80 },
+  { line = "cno_HduhM}Gnd@kCtJ" },
+  { line = "m{o_HjfjMqC|EaEvDiEhBkOvC_EtCiDvE_KtS{Tfp@sMtWuCfL_AhKaA|gBbAx\\zy@zpJt@`P_@|Pi\\pjFmArHwAjEyFfI", v = 80 },
+  { line = "}mr_Hd`hNm\\hS" },
+]
+posts = [[494, 47.28663, -2.21089], [495, 47.28842, -2.22414], [496, 47.29394, -2.23473], [497, 47.29701, -2.24754], [498, 47.2979, -2.26062], [499, 47.30226, -2.27149], [500, 47.29881, -2.28415], [501, 47.29504, -2.2961], [502, 47.28762, -2.30348], [503, 47.28117, -2.31319], [504, 47.27483, -2.32144], [505, 47.26857, -2.33102], [506, 47.2704, -2.34393], [507, 47.2754, -2.35392], [508, 47.28225, -2.36151], [509, 47.28754, -2.37213], [510, 47.28857, -2.3851], [511, 47.28819, -2.3983], [512, 47.28613, -2.41122], [513, 47.28408, -2.42414], [514, 47.28203, -2.43696], [515, 47.27998, -2.44983], [516, 47.27893, -2.4628], [517, 47.28054, -2.4758], [518, 47.28216, -2.4888], [519, 47.28408, -2.50166]]
+
+[[connections]]
+km = 494.005
+station = "Saint-Nazaire"
+lines = [
+  { id = "515000", ref = "515000", name = "Ligne de Tours à Saint-Nazaire", km = 494.005 },
+]

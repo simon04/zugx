@@ -1,0 +1,36 @@
+id = "973306"
+ref = "973306"
+name = "Raccordement de La Défense"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.513
+length = 0.513
+speeds = [[0, 0.513, 30, 30]]
+curves = [[0.1, 0.41, 300]]
+points = [
+  { km = 0.057, kind = "signal", signal = "radio,speed_limit,speed_limit_distant", dir = 1 },
+  { km = 0.105, kind = "signal", label = "C7554", signal = "main,shunting_route,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 0.282, kind = "station", label = "La Défense - Grande Arche", uic = "8738221;8773143", pos = [48.89225, 2.23692] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.427, kmTo = 0.445, length = 18 },
+  { kind = "bridge", kmFrom = 0.497, kmTo = 0.513, length = 16 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "m}liHyjsLvDkIlAwHOwIsA{F", v = 30 },
+]
+posts = [[0, 48.89575, 2.23421]]
+
+[[connections]]
+km = 0.282
+station = "La Défense - Grande Arche"
+lines = [
+  { id = "973000", ref = "973000", name = "Ligne de Paris-Saint-Lazare à Versailles-Rive-Droite", km = 8.46 },
+  { id = "979000", ref = "979000", name = "Ligne de Magenta à Bezons (EOLE)", km = 9.39 },
+]

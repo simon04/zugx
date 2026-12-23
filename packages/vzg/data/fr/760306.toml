@@ -1,0 +1,38 @@
+id = "760306"
+ref = "760306"
+name = "Raccordement des lignes de Chagny à Dole et de Paris-Lyon à Marseille-Saint-Charles"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.781
+length = 4.781
+speeds = [[0, 0.935, 60, 60], [0.935, 1.32, 90, 90], [1.32, 3.98, "", ""], [3.98, 4.781, 30, 30]]
+curves = [[0.1, 0.26, 260], [0.27, 0.3, 1320], [0.31, 0.35, 950], [0.36, 0.87, 250], [0.88, 0.94, 1090], [1, 1.4, 490], [2.49, 2.56, 1450], [2.57, 3.53, 550], [4.12, 4.46, 530], [4.47, 4.66, 1070]]
+points = [
+  { km = 4.367, kind = "station", label = "Chagny", pos = [46.90745, 4.74956], uic = "8771357" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.085, kmTo = 3.096, length = 11 },
+  { kind = "bridge", kmFrom = 3.354, kmTo = 3.387, length = 33, name = "Pont des Mûriers" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ilm}G_oa\\vFlBnBMxI}CnCDnBv@~BdC|AxEZtEU|G", v = 60 },
+  { line = "cgl}Gkt`\\]dPvAvL", v = 90 },
+  { line = "iel}Gmu_\\ze@nuAzClFvFhEfEnArER`Eg@vFoClD}DdQ{^" },
+  { line = "o_i}Gsy}[~EgKvEwGbV_M", v = 30 },
+]
+posts = [[0, 46.93205, 4.76416], [1, 46.92619, 4.75905], [2, 46.92247, 4.74745], [3, 46.91637, 4.73846], [4, 46.90941, 4.74559]]
+
+[[connections]]
+km = 4.367
+station = "Chagny"
+lines = [
+  { id = "760000", ref = "760000", name = "Ligne de Nevers à Chagny", km = 162.145 },
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", km = 366.198 },
+]

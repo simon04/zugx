@@ -13,7 +13,7 @@ const files = usableFiles(
 
 function productOf(cat: string): ProductId {
   if (NIGHT.has(cat)) return "night";
-  if (cat === "AVE" || cat === "AVLO") return "highspeed";
+  if (["AVE", "AVLO", "TGV", "OUIGO"].includes(cat)) return "highspeed";
   if (LONG_DISTANCE.has(cat)) return "intercity";
   if (SUBURBAN.has(cat)) return "suburban";
   if (REGIONAL.has(cat)) return "regional";

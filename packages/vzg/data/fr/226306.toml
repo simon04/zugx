@@ -1,0 +1,41 @@
+id = "226306"
+ref = "226306"
+name = "Raccordement d'Arras Sud"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 187.85
+kmTo = 206.923
+length = 19.355
+speeds = [[187.85, 191.724, 130, 130], [191.724, 191.737, "", ""], [191.737, 196.647, 130, 130], [196.647, 196.862, "", ""], [196.862, 198.532, 200, 200], [198.532, 206.923, 230, 230]]
+curves = [[189.993, 190.965, 1000], [191.261, 191.547, 2060], [191.978, 192.208, 2030], [192.508, 193.488, 1000], [196.668, 198.748, 1660], [203.738, 206.028, 2180]]
+points = [
+  { km = 191.73, kind = "station", label = "Arras", uic = "8734201", pos = [50.28664, 2.7817] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 196.852, kmTo = 196.862, length = 10 },
+  { kind = "bridge", kmFrom = 197.728, kmTo = 197.74, length = 12 },
+  { kind = "bridge", kmFrom = 200.741, kmTo = 200.758, length = 17 },
+  { kind = "bridge", kmFrom = 206.6, kmTo = 206.611, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{`vqHaa{OwwBzHgGMgGkAqKwFwJeLeUcj@uKeT", v = 130 },
+  { line = "ie|qHgo}OuCuGdDnG" },
+  { line = "yd|qHmo}OhKdTzOba@nEpIfK~KzF|CfFxApMb@`nDkM", v = 130 },
+  { line = "chtqHaf{O`Ku@" },
+  { line = "a|sqHwg{OfJeBfKcEtI_GfHgH|HiL`FeKrEqMtDyN", v = 200 },
+  { line = "isqqHez}OlDqRhaB_wK|DaTtGuUdJmTlK_QhKqL|NaLvKiFtH}Bfv@wM", v = 230 },
+]
+posts = [[188, 50.25445, 2.76502], [189, 50.26343, 2.76429], [190, 50.27239, 2.76356], [191, 50.28025, 2.76968], [192, 50.28285, 2.77494], [193, 50.27665, 2.76496], [194, 50.26779, 2.76398], [195, 50.25881, 2.76472], [196, 50.24983, 2.76545], [197, 50.24087, 2.76651], [198, 50.23314, 2.77323], [199, 50.22886, 2.78548], [200, 50.22569, 2.79864], [201, 50.22253, 2.81179], [202, 50.21936, 2.82495], [203, 50.21619, 2.8381], [204, 50.2129, 2.85117], [205, 50.20714, 2.86181], [206, 50.19897, 2.86735]]
+
+[[connections]]
+km = 191.73
+station = "Arras"
+lines = [
+  { id = "272000", ref = "272000", name = "Ligne de Paris-Nord à Lille", km = 192.127 },
+]

@@ -1,0 +1,30 @@
+id = "115306"
+ref = "115306"
+name = "Raccordement de Mulhouse-Dornach à Mulhouse-Nord"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.827
+kmTo = 1.745
+length = 0.428
+speeds = [[0.827, 1.745, 30, 30]]
+curves = [[0.896, 1.536, 180]]
+points = [
+  { km = 0.827, kind = "station", label = "Mulhouse Musées", uic = "8753433", pos = [47.75013, 7.29847] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qymbH}lpk@jCvElDz@lDyA~BaF", v = 30 },
+]
+posts = [[1, 47.75143, 7.29695]]
+
+[[connections]]
+km = 0.827
+station = "Mulhouse Musées"
+lines = [
+  { id = "115000", ref = "115000", name = "Ligne de Strasbourg-Ville à Saint-Louis", km = 104.312 },
+]

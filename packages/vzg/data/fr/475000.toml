@@ -1,0 +1,36 @@
+id = "475000"
+ref = "475000"
+name = "Ligne de Saint-Brieuc à Pontivy"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 9.453
+length = 9.453
+speeds = [[0, 9.453, 30, 30]]
+curves = [[0.15, 0.58, 1000], [0.98, 1.37, 570], [1.75, 2.12, 470], [2.66, 2.78, 2120], [2.79, 3.22, 500], [3.3, 4.37, 680], [4.74, 5.03, 890], [6.03, 6.42, 1050], [6.62, 7.22, 980], [7.43, 7.78, 570], [7.85, 8.5, 490], [8.59, 8.99, 500], [9, 9.04, 2970], [9.05, 9.2, 2210], [9.21, 9.35, 320]]
+points = [
+  { km = 0, kind = "station", label = "Saint-Gérand", pos = [48.11561, -2.8864] },
+  { km = 639.906, kind = "station", label = "Pontivy", pos = [48.06186, -2.9656], measured = true, uic = "8747655" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 2.697, kmTo = 2.718, length = 21 },
+  { kind = "bridge", kmFrom = 4.943, kmTo = 4.962, length = 19 },
+  { kind = "bridge", kmFrom = 6.41, kmTo = 6.439, length = 29 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qptdHj|rPpB~R^zOsCno@RhOpKzh@fD|I|EhFd_@bVtH`DxHBdO_HnEaAjEIfJpBjItFlCvD|BnFrLtk@xBlHfPl^|Vxb@tDxIrBnGfGz[nEpN|F`K`TdUhC`GxDjOhCxFfE|E`G`C|CVrM_AbHrA`RxPrIxC", v = 30 },
+]
+posts = [[0, 48.11545, -2.88726], [1, 48.11542, -2.90052], [2, 48.11204, -2.91258], [3, 48.10382, -2.91777], [4, 48.09523, -2.91745], [5, 48.09068, -2.92885], [6, 48.0846, -2.93875], [7, 48.07999, -2.95018], [8, 48.07379, -2.95958], [9, 48.06547, -2.96298]]
+
+[[connections]]
+km = 639.906
+station = "Pontivy"
+lines = [
+  { id = "474000", ref = "474000", name = "Ligne d'Auray à Pontivy", km = 639.906 },
+]

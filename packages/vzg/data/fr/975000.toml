@@ -1,0 +1,254 @@
+id = "975000"
+ref = "975000"
+name = "Ligne de Paris-Saint-Lazare à Saint-Germain-en-Laye"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.036
+kmTo = 24.109
+length = 24.253
+speeds = [[0.036, 0.428, 30, 30], [0.428, 1.505, 60, 60], [1.505, 7.178, 70, 70], [7.178, 10.911, 90, 90], [10.911, 13.472, 80, 80], [13.472, 13.836, 50, 50], [13.836, 15.567, 90, 90], [15.567, 16.292, 100, 100], [16.292, 17.459, 90, 90], [17.459, 18.053, 80, 80], [18.053, 18.652, 100, 100], [18.652, 21.354, 90, 90], [21.354, 22.026, 80, 80], [22.026, 23.777, 100, 100], [23.777, 24.109, 30, 30]]
+curves = [[0.136, 0.196, 580], [0.446, 0.576, 530], [1.316, 1.496, 700], [2.936, 3.076, 1090], [3.086, 3.206, 1370], [4.39, 5.442, 960], [5.452, 5.594, 1150], [5.603, 6.113, 320], [6.123, 6.16, 1200], [6.318, 7.079, 550], [7.088, 7.533, 1540], [8.639, 8.908, 1480], [8.918, 9.107, 1580], [10.274, 10.796, 640], [11.016, 11.066, 1240], [11.076, 11.236, 520], [11.246, 11.406, 590], [11.976, 12.226, 350], [12.416, 12.486, 760], [12.946, 13.186, 600], [13.386, 13.446, 710], [13.456, 13.716, 140], [13.726, 13.786, 790], [17.446, 17.956, 1510], [18.136, 19.406, 2150], [20.576, 21.386, 1010], [21.456, 21.656, 440], [21.766, 22.386, 1030], [22.776, 23.596, 1030], [23.606, 23.896, 320], [23.906, 24.006, 1190]]
+points = [
+  { km = 0.036, kind = "station", label = "Paris-Saint-Lazare", uic = "8738400", pos = [48.87653, 2.32524] },
+  { km = 0.036, kind = "station", label = "Saint-Lazare", pos = [48.87542, 2.32535] },
+  { km = 0.04, kind = "stop", label = "Paris Saint-Lazare", uic = "8738400", pos = [48.87658, 2.3245] },
+  { km = 0.323, kind = "station", label = "Europe", pos = [48.87877, 2.32228] },
+  { km = 0.712, kind = "station", label = "Rome", pos = [48.8823, 2.32133] },
+  { km = 1.553, kind = "station", label = "Pont Cardinet", uic = "8738111", pos = [48.88951, 2.31534] },
+  { km = 3.137, kind = "station", label = "Clichy - Levallois", uic = "8738112", pos = [48.89759, 2.29735] },
+  { km = 4.466, kind = "station", label = "Asnières-sur-Seine", uic = "8738113", pos = [48.9059, 2.28348] },
+  { km = 5.669, kind = "station", label = "Bécon-les-Bruyères", uic = "8738200", pos = [48.90556, 2.26878] },
+  { km = 6.839, kind = "station", label = "Les Vallées", uic = "8738630", pos = [48.91356, 2.258] },
+  { km = 8.108, kind = "station", label = "La Garenne-Colombes", uic = "8738600", pos = [48.90969, 2.23987] },
+  { km = 8.322, kind = "signal", label = "Cv113", signal = "main", dir = 1 },
+  { km = 8.737, kind = "signal", label = "C18", signal = "main", dir = -1 },
+  { km = 10.177, kind = "signal", label = "82", signal = "main", dir = -1, measured = true },
+  { km = 10.299, kind = "station", label = "Nanterre - Université", uic = "8738631", pos = [48.90105, 2.21336] },
+  { km = 11.012, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = 1 },
+  { km = 11.422, kind = "signal", label = "C786", signal = "electricity,main,wrong_road", dir = 1 },
+  { km = 11.553, kind = "signal", label = "Cv708", signal = "main,support", dir = -1 },
+  { km = 11.637, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 12.424, kind = "station", label = "Nanterre-Préfecture", pos = [48.89573, 2.22316], uic = "8775802" },
+  { km = 12.771, kind = "stop", label = "Nanterre-Préfecture", pos = [48.89572, 2.22334] },
+  { km = 13.822, kind = "signal", label = "C769", signal = "main,speed_limit", dir = -1 },
+  { km = 13.944, kind = "stop", label = "Nanterre - Université", uic = "8738631", pos = [48.90107, 2.21357] },
+  { km = 14.067, kind = "signal", label = "764", signal = "catenary_mast,main,switch", dir = 1 },
+  { km = 15.344, kind = "stop", label = "Nanterre Ville", pos = [48.89548, 2.1964] },
+  { km = 15.349, kind = "station", label = "Nanterre-Ville", uic = "8775804", pos = [48.89545, 2.19636] },
+  { km = 17.216, kind = "station", label = "Rueil-Malmaison", uic = "8775805", pos = [48.88729, 2.17152] },
+  { km = 18.53, kind = "station", label = "Chatou - Croissy", uic = "8775806", pos = [48.8852, 2.15621] },
+  { km = 20.132, kind = "station", label = "Le Vésinet Centre", pos = [48.89009, 2.1346], uic = "8775807" },
+  { km = 21.418, kind = "station", label = "Le Vésinet - Le Pecq", pos = [48.89823, 2.12194], uic = "8775808" },
+  { km = 23.871, kind = "signal", signal = "main,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 24.108, kind = "station", label = "Saint-Germain-en-Laye", pos = [48.90155, 2.09529], uic = "8775809" },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.294, kmTo = 0.356, length = 61 },
+  { kind = "bridge", kmFrom = 2.133, kmTo = 2.21, length = 78 },
+  { kind = "bridge", kmFrom = 2.406, kmTo = 2.537, length = 132 },
+  { kind = "bridge", kmFrom = 3.61, kmTo = 3.632, length = 23 },
+  { kind = "bridge", kmFrom = 4.008, kmTo = 4.322, length = 313 },
+  { kind = "bridge", kmFrom = 4.673, kmTo = 4.687, length = 14 },
+  { kind = "tunnel", kmFrom = 6.56, kmTo = 6.635, length = 80 },
+  { kind = "bridge", kmFrom = 10.478, kmTo = 10.56, length = 82 },
+  { kind = "bridge", kmFrom = 11.16, kmTo = 11.422, length = 262 },
+  { kind = "tunnel", kmFrom = 11.429, kmTo = 11.572, length = 143 },
+  { kind = "bridge", kmFrom = 11.572, kmTo = 11.634, length = 62 },
+  { kind = "tunnel", kmFrom = 11.634, kmTo = 13.555, length = 1921 },
+  { kind = "bridge", kmFrom = 15.228, kmTo = 15.256, length = 27 },
+  { kind = "bridge", kmFrom = 15.567, kmTo = 15.601, length = 34 },
+  { kind = "bridge", kmFrom = 16.097, kmTo = 16.13, length = 32 },
+  { kind = "bridge", kmFrom = 16.642, kmTo = 16.655, length = 13 },
+  { kind = "bridge", kmFrom = 17.243, kmTo = 17.269, length = 26 },
+  { kind = "bridge", kmFrom = 17.459, kmTo = 17.512, length = 54 },
+  { kind = "bridge", kmFrom = 17.951, kmTo = 18.053, length = 102 },
+  { kind = "bridge", kmFrom = 18.249, kmTo = 18.428, length = 179 },
+  { kind = "bridge", kmFrom = 22.293, kmTo = 22.318, length = 25 },
+  { kind = "bridge", kmFrom = 22.421, kmTo = 22.962, length = 541 },
+  { kind = "tunnel", kmFrom = 23.169, kmTo = 23.45, length = 281 },
+  { kind = "tunnel", kmFrom = 23.807, kmTo = 24.109, length = 302 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "meiiHi_eMcDdCiG~B", v = 30 },
+  { line = "{riiHcwdMgBp@", tunnel = true, v = 30 },
+  { line = "cviiHqudMyBfA", v = 30 },
+  { line = "}yiiHisdMiDjBaGrF", v = 60 },
+  { line = "igjiHihdMeAbA", tunnel = true, v = 60 },
+  { line = "oijiHefdMiUpUsF|GiCxE", v = 60 },
+  { line = "wkkiH{_cMkwAzvCuVli@kCpLwA|T`@`WtD~]MbHuAdHgBjDwBxBiSbFmDrB{B~C", v = 70 },
+  { line = "}cpiHwwxL{AhD", tunnel = true, v = 70 },
+  { line = "yfpiHmrxLsCtJw@rHKdKl@~L", v = 70 },
+  { line = "clpiH}bwLnAtMlEhV~Sj`A`ItZ~DpTvU~dAbFnZ|@nK@xJ}@|KsB`L", v = 90 },
+  { line = "ycniHovmLnCcSdE}S", v = 80 },
+  { line = "cymiHq_oLrAqJ", tunnel = true, v = 80 },
+  { line = "ovmiHckoLd@_D", v = 80 },
+  { line = "iumiHcpoL~Hsb@rB_E`MiOvBkE{CxEePdQiSpI", tunnel = true, v = 80 },
+  { line = "g`niH{lpLsBhC", tunnel = true, v = 50 },
+  { line = "{cniHqhpLc@nC?zCtB`L", v = 50 },
+  { line = "ianiHcroLbj@tcC", v = 90 },
+  { line = "evliHmmkLfQjv@", v = 100 },
+  { line = "}cliHaviLn[xxA", v = 90 },
+  { line = "mgkiHg|fLrClOxC~^", v = 80 },
+  { line = "_~jiHykeLhAnVIlZ", v = 100 },
+  { line = "_|jiH{xcLcAzVuCrWm`@nkBcE|LsEpIoGhHiGzD", v = 90 },
+  { line = "yamiHet}K}FtBoDfC}HhK_FzJ", v = 80 },
+  { line = "e`niHat|KgFxRiEp_@oAhPBdV", v = 100 },
+  { line = "cpniHewyKnC~U", tunnel = true, v = 100 },
+  { line = "skniHe`yK~CdMnDjG", v = 100 },
+  { line = "caniHsixKl@h@", v = 30 },
+  { line = "u_niHihxKpDfAbJf@", tunnel = true, v = 30 },
+]
+posts = [[1, 48.88424, 2.31863], [2, 48.89072, 2.30927], [3, 48.89672, 2.29909], [4, 48.90265, 2.2888], [5, 48.90687, 2.27746], [6, 48.90713, 2.26464], [7, 48.91369, 2.25603], [8, 48.91041, 2.24228], [9, 48.90626, 2.22954], [10, 48.90228, 2.2172], [11, 48.90158, 2.20649], [12, 48.89834, 2.21922], [13, 48.89738, 2.22149], [14, 48.90085, 2.21288], [15, 48.89686, 2.20062], [16, 48.89285, 2.18837], [17, 48.8889, 2.17609], [18, 48.88568, 2.1634], [19, 48.88576, 2.14985], [20, 48.88927, 2.13729], [21, 48.89374, 2.12554], [22, 48.90117, 2.11822], [23, 48.90393, 2.10538], [24, 48.89954, 2.09507]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0.036
+kmTo = 24.109
+length = 24.253
+speeds = [[0.036, 0.428, 30, 30], [0.428, 1.505, 60, 60], [1.505, 7.178, 70, 70], [7.178, 10.911, 90, 90], [10.911, 13.472, 80, 80], [13.472, 13.836, 50, 50], [13.836, 15.567, 90, 90], [15.567, 16.292, 100, 100], [16.292, 17.459, 90, 90], [17.459, 18.053, 80, 80], [18.053, 18.652, 100, 100], [18.652, 21.354, 90, 90], [21.354, 22.026, 80, 80], [22.026, 23.777, 100, 100], [23.777, 24.109, 30, 30]]
+curves = [[0.136, 0.196, 580], [0.446, 0.576, 530], [1.316, 1.496, 700], [2.936, 3.076, 1090], [3.086, 3.206, 1370], [4.39, 5.442, 960], [5.452, 5.594, 1150], [5.603, 6.113, 320], [6.123, 6.16, 1200], [6.318, 7.079, 550], [7.088, 7.533, 1540], [8.639, 8.908, 1480], [8.918, 9.107, 1580], [10.274, 10.796, 640], [11.016, 11.066, 1240], [11.076, 11.236, 520], [11.246, 11.406, 590], [11.976, 12.226, 350], [12.416, 12.486, 760], [12.946, 13.186, 600], [13.386, 13.446, 710], [13.456, 13.716, 140], [13.726, 13.786, 790], [17.446, 17.956, 1510], [18.136, 19.406, 2150], [20.576, 21.386, 1010], [21.456, 21.656, 440], [21.766, 22.386, 1030], [22.776, 23.596, 1030], [23.606, 23.896, 320], [23.906, 24.006, 1190]]
+points = [
+  { km = 0.036, kind = "station", label = "Paris-Saint-Lazare", uic = "8738400", pos = [48.87653, 2.32524] },
+  { km = 0.036, kind = "station", label = "Saint-Lazare", pos = [48.87542, 2.32535] },
+  { km = 0.04, kind = "stop", label = "Paris Saint-Lazare", uic = "8738400", pos = [48.87658, 2.3245] },
+  { km = 0.323, kind = "station", label = "Europe", pos = [48.87877, 2.32228] },
+  { km = 0.712, kind = "station", label = "Rome", pos = [48.8823, 2.32133] },
+  { km = 1.553, kind = "station", label = "Pont Cardinet", uic = "8738111", pos = [48.88951, 2.31534] },
+  { km = 3.137, kind = "station", label = "Clichy - Levallois", uic = "8738112", pos = [48.89759, 2.29735] },
+  { km = 4.466, kind = "station", label = "Asnières-sur-Seine", uic = "8738113", pos = [48.9059, 2.28348] },
+  { km = 5.669, kind = "station", label = "Bécon-les-Bruyères", uic = "8738200", pos = [48.90556, 2.26878] },
+  { km = 6.839, kind = "station", label = "Les Vallées", uic = "8738630", pos = [48.91356, 2.258] },
+  { km = 8.108, kind = "station", label = "La Garenne-Colombes", uic = "8738600", pos = [48.90969, 2.23987] },
+  { km = 8.322, kind = "signal", label = "Cv113", signal = "main", dir = 1 },
+  { km = 8.737, kind = "signal", label = "C18", signal = "main", dir = -1 },
+  { km = 10.177, kind = "signal", label = "82", signal = "main", dir = -1, measured = true },
+  { km = 10.299, kind = "station", label = "Nanterre - Université", uic = "8738631", pos = [48.90105, 2.21336] },
+  { km = 11.012, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = 1 },
+  { km = 11.422, kind = "signal", label = "C786", signal = "electricity,main,wrong_road", dir = 1 },
+  { km = 11.553, kind = "signal", label = "Cv708", signal = "main,support", dir = -1 },
+  { km = 11.637, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 12.424, kind = "station", label = "Nanterre-Préfecture", pos = [48.89573, 2.22316], uic = "8775802" },
+  { km = 12.771, kind = "stop", label = "Nanterre-Préfecture", pos = [48.89572, 2.22334] },
+  { km = 13.822, kind = "signal", label = "C769", signal = "main,speed_limit", dir = -1 },
+  { km = 13.944, kind = "stop", label = "Nanterre - Université", uic = "8738631", pos = [48.90107, 2.21357] },
+  { km = 14.067, kind = "signal", label = "764", signal = "catenary_mast,main,switch", dir = 1 },
+  { km = 15.344, kind = "stop", label = "Nanterre Ville", pos = [48.89548, 2.1964] },
+  { km = 15.349, kind = "station", label = "Nanterre-Ville", uic = "8775804", pos = [48.89545, 2.19636] },
+  { km = 17.216, kind = "station", label = "Rueil-Malmaison", uic = "8775805", pos = [48.88729, 2.17152] },
+  { km = 18.53, kind = "station", label = "Chatou - Croissy", uic = "8775806", pos = [48.8852, 2.15621] },
+  { km = 20.132, kind = "station", label = "Le Vésinet Centre", pos = [48.89009, 2.1346], uic = "8775807" },
+  { km = 21.418, kind = "station", label = "Le Vésinet - Le Pecq", pos = [48.89823, 2.12194], uic = "8775808" },
+  { km = 23.871, kind = "signal", signal = "main,speed_limit,speed_limit_distant", dir = -1 },
+  { km = 24.108, kind = "station", label = "Saint-Germain-en-Laye", pos = [48.90155, 2.09529], uic = "8775809" },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.294, kmTo = 0.356, length = 61 },
+  { kind = "bridge", kmFrom = 2.133, kmTo = 2.21, length = 78 },
+  { kind = "bridge", kmFrom = 2.406, kmTo = 2.537, length = 132 },
+  { kind = "bridge", kmFrom = 3.61, kmTo = 3.632, length = 23 },
+  { kind = "bridge", kmFrom = 4.008, kmTo = 4.322, length = 313 },
+  { kind = "bridge", kmFrom = 4.673, kmTo = 4.687, length = 14 },
+  { kind = "tunnel", kmFrom = 6.56, kmTo = 6.635, length = 80 },
+  { kind = "bridge", kmFrom = 10.478, kmTo = 10.56, length = 82 },
+  { kind = "bridge", kmFrom = 11.16, kmTo = 11.422, length = 262 },
+  { kind = "tunnel", kmFrom = 11.429, kmTo = 11.572, length = 143 },
+  { kind = "bridge", kmFrom = 11.572, kmTo = 11.634, length = 62 },
+  { kind = "tunnel", kmFrom = 11.634, kmTo = 13.555, length = 1921 },
+  { kind = "bridge", kmFrom = 15.228, kmTo = 15.256, length = 27 },
+  { kind = "bridge", kmFrom = 15.567, kmTo = 15.601, length = 34 },
+  { kind = "bridge", kmFrom = 16.097, kmTo = 16.13, length = 32 },
+  { kind = "bridge", kmFrom = 16.642, kmTo = 16.655, length = 13 },
+  { kind = "bridge", kmFrom = 17.243, kmTo = 17.269, length = 26 },
+  { kind = "bridge", kmFrom = 17.459, kmTo = 17.512, length = 54 },
+  { kind = "bridge", kmFrom = 17.951, kmTo = 18.053, length = 102 },
+  { kind = "bridge", kmFrom = 18.249, kmTo = 18.428, length = 179 },
+  { kind = "bridge", kmFrom = 22.293, kmTo = 22.318, length = 25 },
+  { kind = "bridge", kmFrom = 22.421, kmTo = 22.962, length = 541 },
+  { kind = "tunnel", kmFrom = 23.169, kmTo = 23.45, length = 281 },
+  { kind = "tunnel", kmFrom = 23.807, kmTo = 24.109, length = 302 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "meiiHi_eMcDdCiG~B", v = 30 },
+  { line = "{riiHcwdMgBp@", tunnel = true, v = 30 },
+  { line = "cviiHqudMyBfA", v = 30 },
+  { line = "}yiiHisdMiDjBaGrF", v = 60 },
+  { line = "igjiHihdMeAbA", tunnel = true, v = 60 },
+  { line = "oijiHefdMiUpUsF|GiCxE", v = 60 },
+  { line = "wkkiH{_cMkwAzvCuVli@kCpLwA|T`@`WtD~]MbHuAdHgBjDwBxBiSbFmDrB{B~C", v = 70 },
+  { line = "}cpiHwwxL{AhD", tunnel = true, v = 70 },
+  { line = "yfpiHmrxLsCtJw@rHKdKl@~L", v = 70 },
+  { line = "clpiH}bwLnAtMlEhV~Sj`A`ItZ~DpTvU~dAbFnZ|@nK@xJ}@|KsB`L", v = 90 },
+  { line = "ycniHovmLnCcSdE}S", v = 80 },
+  { line = "cymiHq_oLrAqJ", tunnel = true, v = 80 },
+  { line = "ovmiHckoLd@_D", v = 80 },
+  { line = "iumiHcpoL~Hsb@rB_E`MiOvBkE{CxEePdQiSpI", tunnel = true, v = 80 },
+  { line = "g`niH{lpLsBhC", tunnel = true, v = 50 },
+  { line = "{cniHqhpLc@nC?zCtB`L", v = 50 },
+  { line = "ianiHcroLbj@tcC", v = 90 },
+  { line = "evliHmmkLfQjv@", v = 100 },
+  { line = "}cliHaviLn[xxA", v = 90 },
+  { line = "mgkiHg|fLrClOxC~^", v = 80 },
+  { line = "_~jiHykeLhAnVIlZ", v = 100 },
+  { line = "_|jiH{xcLcAzVuCrWm`@nkBcE|LsEpIoGhHiGzD", v = 90 },
+  { line = "yamiHet}K}FtBoDfC}HhK_FzJ", v = 80 },
+  { line = "e`niHat|KgFxRiEp_@oAhPBdV", v = 100 },
+  { line = "cpniHewyKnC~U", tunnel = true, v = 100 },
+  { line = "skniHe`yK~CdMnDjG", v = 100 },
+  { line = "caniHsixKl@h@", v = 30 },
+  { line = "u_niHihxKpDfAbJf@", tunnel = true, v = 30 },
+]
+posts = [[1, 48.88424, 2.31863], [2, 48.89072, 2.30927], [3, 48.89672, 2.29909], [4, 48.90265, 2.2888], [5, 48.90687, 2.27746], [6, 48.90713, 2.26464], [7, 48.91369, 2.25603], [8, 48.91041, 2.24228], [9, 48.90626, 2.22954], [10, 48.90228, 2.2172], [11, 48.90158, 2.20649], [12, 48.89834, 2.21922], [13, 48.89738, 2.22149], [14, 48.90085, 2.21288], [15, 48.89686, 2.20062], [16, 48.89285, 2.18837], [17, 48.8889, 2.17609], [18, 48.88568, 2.1634], [19, 48.88576, 2.14985], [20, 48.88927, 2.13729], [21, 48.89374, 2.12554], [22, 48.90117, 2.11822], [23, 48.90393, 2.10538], [24, 48.89954, 2.09507]]
+
+[[connections]]
+km = 0.036
+station = "Paris-Saint-Lazare"
+lines = [
+  { id = "334000", ref = "334000", name = "Ligne de Paris-Saint-Lazare à Mantes-Station par Conflans-Sainte-Honorine", km = -0.049 },
+  { id = "334900", ref = "334900", name = "Ligne de Paris-Saint-Lazare à Ermont-Eaubonne", km = 0.034 },
+  { id = "340000", ref = "340000", name = "Ligne de Paris-Saint-Lazare au Havre", km = -0.036 },
+  { id = "979000", ref = "979000", name = "Ligne de Magenta à Bezons (EOLE)", km = 2.328 },
+]
+
+[[connections]]
+km = 0.323
+station = "Europe"
+lines = [
+  { id = "973000", ref = "973000", name = "Ligne de Paris-Saint-Lazare à Versailles-Rive-Droite", km = 0.335 },
+]
+
+[[connections]]
+km = 4.466
+station = "Asnières-sur-Seine"
+lines = [
+  { id = "334000", ref = "334000", name = "Ligne de Paris-Saint-Lazare à Mantes-Station par Conflans-Sainte-Honorine", km = 4.669 },
+  { id = "334900", ref = "334900", name = "Ligne de Paris-Saint-Lazare à Ermont-Eaubonne", km = 4.64 },
+]
+
+[[connections]]
+km = 5.669
+station = "Bécon-les-Bruyères"
+lines = [
+  { id = "973000", ref = "973000", name = "Ligne de Paris-Saint-Lazare à Versailles-Rive-Droite", km = 5.7 },
+]
+
+[[connections]]
+km = 8.108
+station = "La Garenne-Colombes"
+lines = [
+  { id = "340000", ref = "340000", name = "Ligne de Paris-Saint-Lazare au Havre", km = 8.127 },
+]
+
+[[connections]]
+km = 12.424
+station = "Nanterre-Préfecture"
+lines = [
+  { id = "979000", ref = "979000", name = "Ligne de Magenta à Bezons (EOLE)", km = 10.708 },
+]

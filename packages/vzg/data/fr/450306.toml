@@ -1,0 +1,56 @@
+id = "450306"
+ref = "450306"
+name = "Raccordement de La Plumasserie (Le Mans)"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 211.582
+kmTo = 212.625
+length = 1.128
+speeds = [[211.582, 211.625, 50, 50], [211.625, 211.669, 120, 120], [211.669, 212.385, 50, 50], [212.385, 212.625, 30, 30]]
+curves = [[211.78, 211.89, 320], [212.24, 212.47, 290]]
+points = [
+  { km = 211.685, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 211.798, kind = "signal", signal = "main", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 211.759, kmTo = 211.771, length = 12 },
+  { kind = "bridge", kmFrom = 212.037, kmTo = 212.063, length = 26 },
+  { kind = "bridge", kmFrom = 212.371, kmTo = 212.385, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "al}cHgu`@qHcM", v = 30 },
+  { line = "su}cHkca@uDwBuVqFuHf@", v = 50 },
+  { line = "u|~cHmma@hA]", v = 120 },
+  { line = "kz~cHkna@kAR", v = 50 },
+]
+posts = [[212, 48.00182, 0.17615]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0
+kmTo = 0.96
+length = 0.96
+speeds = [[0, 0.245, 30, 30], [0.245, 0.96, 50, 50]]
+curves = [[0.15, 0.39, 300], [0.74, 0.85, 300]]
+points = [
+  { km = 0.23, kind = "signal", signal = "main", dir = -1 },
+  { km = 0.839, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.245, kmTo = 0.259, length = 14 },
+  { kind = "bridge", kmFrom = 0.568, kmTo = 0.589, length = 22 },
+  { kind = "bridge", kmFrom = 0.857, kmTo = 0.869, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "al}cHgu`@uHsM", v = 30 },
+  { line = "wu}cH{ca@oDqBcWuFkHj@", v = 50 },
+]
+posts = [[0, 47.99697, 0.17252]]

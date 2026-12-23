@@ -1030,6 +1030,7 @@ export default {
     hrNotice:
       "Hrvaška: zugx ni uradna storitev družbe HŽ Putnički prijevoz d.o.o. Vprašanja in pritožbe glede vsebine ali delovanja zugx naslovite na upravljavca (impresum); uradne potovalne informacije in pritožbe glede prevoza pri HŽ Putnički prijevoz.",
     hrData: "stanje {date}, posodobljeno ob vsaki spremembi voznega reda",
+    frLines: "Francija: številke prog, postaje in kilometri grafikonov",
     itLines:
       "Italija: voznoredne tabele – številke, naslovi in vrstni red postaj (listi grafikona)",
     roCorridors:

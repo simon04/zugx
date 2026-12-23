@@ -1,0 +1,32 @@
+id = "229306"
+ref = "229306"
+name = "Ligne de desserte du Bourget"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.71
+length = 2.71
+speeds = [[0, 2.71, 30, 30]]
+curves = [[0.51, 0.65, 240], [0.68, 0.82, 220], [1.09, 1.41, 1320], [1.42, 1.57, 330], [1.58, 1.76, 1850], [1.99, 2.42, 260], [2.64, 2.68, 240]]
+points = [
+  { km = 2.295, kind = "station", label = "Le Bourget", uic = "8727139", pos = [48.9308, 2.42575] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "kzoiHkxyMc]zL_JIuUlIePtBqJdDcQrDaEYgDiDyBgH{@yK|@nM", v = 30 },
+]
+posts = [[0, 48.91062, 2.43094], [1, 48.91929, 2.42781], [2, 48.92805, 2.42486]]
+
+[[connections]]
+km = 2.295
+station = "Le Bourget"
+lines = [
+  { id = "229000", ref = "229000", name = "Ligne de La Plaine à Hirson et Anor (frontière)", km = 9.342 },
+  { id = "25000", ref = "25000", name = "Voie 3", km = 9.342 },
+  { id = "960000", ref = "960000", name = "Ligne de la Grande Ceinture de Paris", km = 10.619 },
+]

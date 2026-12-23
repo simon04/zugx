@@ -1,0 +1,72 @@
+id = "990316"
+ref = "990316"
+name = "Raccordement de Valenton"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 79.985
+kmTo = 84.869
+length = 4.866
+speeds = [[79.985, 81.301, 90, 90], [81.301, 82.326, 60, 60], [82.326, 82.371, 30, 30], [82.371, 84.869, 60, 60]]
+curves = [[81.934, 81.988, 1130], [81.999, 82.279, 250], [82.289, 82.649, 550], [82.719, 82.899, 960], [83.419, 83.699, 790], [83.709, 84.179, 1400]]
+points = [
+  { km = 81.666, kind = "signal", label = "Cv418", signal = "main", dir = -1 },
+  { km = 81.912, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 82.156, kind = "signal", label = "C483", signal = "main", dir = 1 },
+  { km = 82.157, kind = "signal", label = "C482", signal = "main,shunting_route", dir = -1 },
+  { km = 82.326, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 82.902, kind = "signal", label = "C486", signal = "main", dir = -1 },
+  { km = 84.09, kind = "signal", label = "13,3V2R", signal = "main,traversable", dir = -1 },
+  { km = 84.869, kind = "station", label = "Villeneuve-Saint-Georges", uic = "8768182", pos = [48.73015, 2.44622] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 82.161, kmTo = 82.233, length = 73 },
+  { kind = "bridge", kmFrom = 82.257, kmTo = 82.3, length = 43 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "m}lhHky|M}QLw]pDaZgA_c@~GcO|E_I?", v = 60 },
+  { line = "ihqhHue|MoAY", v = 30 },
+  { line = "yjqhHof|MkFwB}CwGoHq|@", v = 60 },
+  { line = "s`rhHqp~M{OgkB", v = 90 },
+]
+posts = [[84, 48.73969, 2.44551], [83, 48.74861, 2.44477], [82, 48.75665, 2.44607], [81, 48.75864, 2.45927], [80, 48.76069, 2.47242]]
+
+[[tracks]]
+track = "2"
+kmFrom = 79.985
+kmTo = 84.872
+length = 4.87
+speeds = [[79.985, 81.297, 90, 90], [81.297, 84.872, 60, 60]]
+curves = [[81.94, 81.992, 1040], [82.002, 82.292, 250], [82.302, 82.652, 580], [82.722, 82.902, 960], [83.422, 83.702, 790], [83.712, 84.182, 1400]]
+points = [
+  { km = 81.771, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 81.779, kind = "signal", label = "Cv448", signal = "main", dir = -1 },
+  { km = 82.008, kind = "signal", label = "C446", signal = "main,shunting_route", dir = -1 },
+  { km = 82.158, kind = "signal", signal = "main", dir = 1 },
+  { km = 82.906, kind = "signal", label = "C486", signal = "main", dir = -1 },
+  { km = 84.093, kind = "signal", label = "13,3V2R", signal = "main,traversable", dir = -1 },
+  { km = 84.872, kind = "station", label = "Villeneuve-Saint-Georges", uic = "8768182", pos = [48.73015, 2.44622] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 82.16, kmTo = 82.228, length = 69 },
+  { kind = "bridge", kmFrom = 82.26, kmTo = 82.3, length = 40 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "m}lhHky|M}QLw]pDaZgAib@xGqPfFgELiGy@}DoC_CkGiHu{@", v = 60 },
+  { line = "{`rhHop~MsOikB", v = 90 },
+]
+posts = [[84, 48.73972, 2.44551], [83, 48.74864, 2.44476], [82, 48.75668, 2.44605], [81, 48.75867, 2.45922], [80, 48.76069, 2.47241]]
+
+[[connections]]
+km = 84.869
+station = "Villeneuve-Saint-Georges"
+lines = [
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", km = 14.386 },
+]

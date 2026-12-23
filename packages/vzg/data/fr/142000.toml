@@ -1,0 +1,121 @@
+id = "142000"
+ref = "142000"
+name = "Ligne de Strasbourg-Ville à Strasbourg-Port-du-Rhin"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.715
+kmTo = 7.737
+length = 7.021
+speeds = [[0.715, 0.725, "", ""], [0.725, 5.812, 120, 120], [5.812, 6.279, 110, 110], [6.279, 7.737, 120, 120]]
+curves = [[0.814, 1.33, 500], [2.373, 2.562, 720], [2.953, 3.113, 880], [3.772, 4.771, 810], [5.091, 5.461, 810], [6.312, 6.595, 1340], [6.969, 7.521, 1130]]
+points = [
+  { km = 0.85, kind = "signal", label = "C1154;C1151", signal = "main", measured = true },
+  { km = 1.73, kind = "signal", label = "C17", signal = "main", dir = 1, measured = true },
+  { km = 3.271, kind = "station", label = "Krimmeri Meinau", uic = "8733852", pos = [48.56358, 7.75263], measured = true },
+  { km = 3.414, kind = "signal", label = "C31", signal = "main", dir = 1 },
+  { km = 6.1, kind = "signal", label = "C51", signal = "main,speed_limit_distant", dir = 1, measured = true },
+  { km = 6.5, kind = "signal", signal = "speed_limit", dir = 1, measured = true },
+  { km = 6.51, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 6.99, kind = "signal", label = "C50", signal = "main,speed_limit_distant", dir = -1, measured = true },
+  { km = 7.402, kind = "signal", label = "VWf100", signal = "distant,speed_limit_distant", dir = 1, measured = true },
+  { km = 7.702, kind = "signal", label = "F100", signal = "combined,speed_limit,speed_limit_distant", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.806, kmTo = 0.834, length = 28 },
+  { kind = "bridge", kmFrom = 0.952, kmTo = 0.977, length = 25 },
+  { kind = "bridge", kmFrom = 1.056, kmTo = 1.084, length = 28 },
+  { kind = "bridge", kmFrom = 1.169, kmTo = 1.209, length = 40 },
+  { kind = "bridge", kmFrom = 1.358, kmTo = 1.384, length = 26 },
+  { kind = "bridge", kmFrom = 1.552, kmTo = 1.66, length = 108 },
+  { kind = "bridge", kmFrom = 1.752, kmTo = 1.774, length = 22 },
+  { kind = "bridge", kmFrom = 2.029, kmTo = 2.133, length = 104 },
+  { kind = "bridge", kmFrom = 3.24, kmTo = 3.324, length = 81, name = "Pont Suchard" },
+  { kind = "bridge", kmFrom = 3.865, kmTo = 3.88, length = 15 },
+  { kind = "bridge", kmFrom = 4.373, kmTo = 4.412, length = 40 },
+  { kind = "bridge", kmFrom = 4.611, kmTo = 4.622, length = 11 },
+  { kind = "bridge", kmFrom = 5.064, kmTo = 5.078, length = 14 },
+  { kind = "bridge", kmFrom = 5.527, kmTo = 5.542, length = 15 },
+  { kind = "bridge", kmFrom = 5.974, kmTo = 6.011, length = 37 },
+  { kind = "bridge", kmFrom = 6.118, kmTo = 6.279, length = 160 },
+  { kind = "bridge", kmFrom = 6.486, kmTo = 6.499, length = 12 },
+  { kind = "bridge", kmFrom = 6.937, kmTo = 6.977, length = 41 },
+  { kind = "bridge", kmFrom = 7.156, kmTo = 7.174, length = 18 },
+  { kind = "bridge", kmFrom = 7.616, kmTo = 7.737, length = 122 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qlngHysrn@lCvZnEfT`Svd@dJnN", v = 120 },
+  { line = "kbmgHqmon@hT`V", v = 110 },
+  { line = "amlgHovnn@dP|RxDvGxCpIzHx[dB~Kh@nMWjMqA`MuD|Mq[js@eXbd@uf@bpAmDvE_FxCyFt@_Fq@", v = 120 },
+  { line = "qdogHgudn@QG" },
+]
+posts = [[7, 48.57326, 7.79196], [6, 48.56685, 7.78248], [5, 48.56046, 7.77322], [4, 48.55949, 7.76035], [3, 48.56512, 7.74978], [2, 48.57106, 7.7397], [1, 48.57697, 7.72971]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0.715
+kmTo = 7.737
+length = 7.286
+speeds = [[0.715, 0.725, "", ""], [0.725, 2.249, 120, 120], [2.249, 2.325, 70, 70], [2.325, 5.812, 120, 120], [5.812, 6.282, 110, 110], [6.282, 6.653, 120, 120], [6.653, 6.685, 90, 90], [6.685, 7.737, 120, 120]]
+curves = [[0.819, 1.325, 500], [2.295, 2.565, 1160], [2.957, 3.127, 680], [3.786, 4.77, 800], [5.09, 5.461, 800], [6.316, 6.601, 1300], [6.959, 7.521, 1130]]
+points = [
+  { km = 0.85, kind = "signal", label = "C1154;C1151", signal = "main", measured = true },
+  { km = 1.73, kind = "signal", label = "C17", signal = "main", dir = 1, measured = true },
+  { km = 2.5, kind = "signal", label = "C16", signal = "main", dir = -1, measured = true },
+  { km = 3.271, kind = "station", label = "Krimmeri Meinau", uic = "8733852", pos = [48.56358, 7.75263], measured = true },
+  { km = 3.73, kind = "signal", label = "C38", signal = "main", dir = -1 },
+  { km = 6.1, kind = "signal", label = "C53", signal = "main,speed_limit_distant", dir = 1, measured = true },
+  { km = 6.3, kind = "signal", signal = "speed_limit", dir = -1, measured = true },
+  { km = 6.377, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 6.5, kind = "signal", signal = "speed_limit", dir = 1, measured = true },
+  { km = 6.99, kind = "signal", label = "C50", signal = "main,speed_limit_distant", dir = -1, measured = true },
+  { km = 7.402, kind = "signal", label = "VWf100", signal = "distant,speed_limit_distant", dir = 1, measured = true },
+  { km = 7.702, kind = "signal", label = "F100", signal = "combined,speed_limit,speed_limit_distant", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.806, kmTo = 0.834, length = 28 },
+  { kind = "bridge", kmFrom = 0.952, kmTo = 0.977, length = 25 },
+  { kind = "bridge", kmFrom = 1.056, kmTo = 1.084, length = 28 },
+  { kind = "bridge", kmFrom = 1.169, kmTo = 1.209, length = 40 },
+  { kind = "bridge", kmFrom = 1.358, kmTo = 1.384, length = 26 },
+  { kind = "bridge", kmFrom = 1.552, kmTo = 1.66, length = 108 },
+  { kind = "bridge", kmFrom = 1.752, kmTo = 1.774, length = 22 },
+  { kind = "bridge", kmFrom = 2.029, kmTo = 2.133, length = 104 },
+  { kind = "bridge", kmFrom = 3.23, kmTo = 3.312, length = 79, name = "Pont Suchard" },
+  { kind = "bridge", kmFrom = 3.865, kmTo = 3.88, length = 15 },
+  { kind = "bridge", kmFrom = 4.37, kmTo = 4.412, length = 41 },
+  { kind = "bridge", kmFrom = 4.611, kmTo = 4.622, length = 11 },
+  { kind = "bridge", kmFrom = 5.064, kmTo = 5.078, length = 14 },
+  { kind = "bridge", kmFrom = 5.527, kmTo = 5.542, length = 15 },
+  { kind = "bridge", kmFrom = 5.974, kmTo = 6.012, length = 39 },
+  { kind = "bridge", kmFrom = 6.119, kmTo = 6.282, length = 161 },
+  { kind = "bridge", kmFrom = 6.487, kmTo = 6.499, length = 12 },
+  { kind = "bridge", kmFrom = 6.937, kmTo = 6.977, length = 41 },
+  { kind = "bridge", kmFrom = 7.156, kmTo = 7.174, length = 18 },
+  { kind = "bridge", kmFrom = 7.616, kmTo = 7.737, length = 122 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qlngHysrn@|BhXfCfO|DlM`KbU", v = 120 },
+  { line = "krmgHuepn@aDsG", v = 90 },
+  { line = "mwmgHinpn@vJxSdHbK", v = 120 },
+  { line = "obmgHkmon@hTbV", v = 110 },
+  { line = "emlgHgvnn@bRnUfGpNxKtf@x@dNOnN}AbO{DxMe\\ht@gTp]uEhK", v = 120 },
+  { line = "semgHujgn@iAnD", v = 70 },
+  { line = "}gmgHeegn@e^f_AiCbFaE|DeEfBiE\\qEq@", v = 120 },
+  { line = "qdogHgudn@QG" },
+]
+posts = [[7, 48.57326, 7.79196], [6, 48.56687, 7.78244], [5, 48.56049, 7.77319], [4, 48.55952, 7.76037], [3, 48.56514, 7.74981], [2, 48.57106, 7.7397], [1, 48.57697, 7.72971]]
+
+[[connections]]
+km = 3.271
+station = "Krimmeri Meinau"
+lines = [
+  { id = "141000", ref = "141000", name = "Ligne de Graffenstaden à Strasbourg-Neudorf", km = 3.271 },
+]

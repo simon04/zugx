@@ -1,0 +1,64 @@
+id = "944000"
+ref = "944000"
+name = "Ligne de Cannes-la-Bocca à Grasse"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 2.532
+kmTo = 19.146
+length = 16.698
+speeds = [[2.532, 8.29, 90, 90], [8.29, 11.49, 100, 100], [11.49, 12.011, "", ""], [12.011, 18.78, 100, 100], [18.78, 19.146, 30, 30]]
+curves = [[2.64, 3.3, 530], [3.44, 3.85, 400], [4.09, 4.14, 1230], [4.15, 4.64, 350], [4.65, 4.68, 2690], [4.69, 4.85, 410], [4.86, 5.03, 1440], [5.04, 5.24, 1030], [5.34, 5.88, 870], [6.22, 6.63, 430], [6.9, 7.21, 340], [7.27, 7.34, 1560], [7.35, 7.69, 350], [7.76, 7.98, 440], [8.03, 8.44, 420], [8.76, 9.13, 510], [9.647, 9.851, 560], [10.821, 11.846, 1260], [12.017, 12.197, 570], [12.877, 13.127, 600], [13.337, 13.597, 400], [13.887, 14.237, 390], [14.327, 14.387, 2410], [14.397, 14.687, 400], [14.697, 14.737, 1660], [14.746, 14.976, 1080], [15.056, 15.265, 450], [15.375, 15.624, 350], [15.823, 15.983, 640], [16.312, 16.741, 400], [16.751, 16.861, 1650], [16.871, 17.082, 390], [17.404, 17.633, 980], [17.963, 18.377, 350], [18.434, 18.754, 350], [18.83, 19.036, 350]]
+points = [
+  { km = 2.735, kind = "station", label = "Cannes-la-Bocca", uic = "8775761", pos = [43.54867, 6.98655] },
+  { km = 3.1, kind = "station", label = "Le Bosquet", pos = [43.55107, 6.98197], uic = "8775775" },
+  { km = 4.38, kind = "station", label = "La Frayère", uic = "8775774", pos = [43.5581, 6.97203] },
+  { km = 5.671, kind = "station", label = "Ranguin", uic = "8775773", pos = [43.56934, 6.96912] },
+  { km = 11.6, kind = "signal", label = "52003", signal = "train_protection", dir = -1, measured = true },
+  { km = 11.607, kind = "signal", label = "C1125", signal = "main,speed_limit_distant", dir = -1 },
+  { km = 11.838, kind = "station", label = "Mouans-Sartoux", uic = "8740132", pos = [43.62045, 6.97425] },
+  { km = 11.858, kind = "signal", label = "C1122", signal = "main,speed_limit_distant", dir = 1 },
+  { km = 11.9, kind = "signal", label = "52002", signal = "train_protection", dir = 1, measured = true },
+  { km = 18.89, kind = "signal", label = "C1105", signal = "main", dir = -1 },
+  { km = 18.9, kind = "signal", label = "51005", signal = "train_protection", dir = -1, measured = true },
+  { km = 19.143, kind = "station", label = "Grasse", uic = "8775772", pos = [43.65386, 6.92642] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.301, kmTo = 3.313, length = 12 },
+  { kind = "bridge", kmFrom = 4.442, kmTo = 4.454, length = 12 },
+  { kind = "bridge", kmFrom = 4.831, kmTo = 4.91, length = 79 },
+  { kind = "tunnel", kmFrom = 5.073, kmTo = 5.174, length = 101 },
+  { kind = "bridge", kmFrom = 5.401, kmTo = 5.43, length = 29 },
+  { kind = "tunnel", kmFrom = 6.222, kmTo = 6.272, length = 50 },
+  { kind = "bridge", kmFrom = 7.937, kmTo = 7.946, length = 10 },
+  { kind = "bridge", kmFrom = 9.825, kmTo = 9.852, length = 28 },
+  { kind = "bridge", kmFrom = 10.259, kmTo = 10.276, length = 18 },
+  { kind = "bridge", kmFrom = 14.481, kmTo = 14.495, length = 15 },
+  { kind = "bridge", kmFrom = 15.812, kmTo = 15.823, length = 11 },
+  { kind = "bridge", kmFrom = 17.293, kmTo = 17.339, length = 45 },
+  { kind = "bridge", kmFrom = 18.312, kmTo = 18.345, length = 35 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gamiGytgi@_FyK_BcK", v = 30 },
+  { line = "gkmiGwmhi@}@oG}AgEyBsC_KeImBgEaAyFTal@wBwh@rBmQ`DmI`E_E~DsAhTmEzQs@|Co@~OoL|NaDlKkDdHL`QrGhD@fDw@zU}MbOcXlC_Djf@o^nEuB", v = 100 },
+  { line = "czfiGa`qi@`LyEfJgB" },
+  { line = "yafiGcjqi@dNUfNdC||@je@~e@rHxEJjEu@~V}NfD_A", v = 100 },
+  { line = "_t`iG{ipi@bGBtLzEvL`@pEnAdDxCjHtOrBtBhD~AtUpBtFaAlEaD", v = 90 },
+  { line = "qm}hGufoi@dAoA", tunnel = true, v = 90 },
+  { line = "kk}hGeioi@~NwRnGyF~JaEhMuA", v = 90 },
+  { line = "qx{hGompi@nDy@", tunnel = true, v = 90 },
+  { line = "as{hGiopi@nM_DnKt@fDW`C}@|BqBhDeHpFqYtCqHjFsEjNuE`CsBrBiDrB{GzAcJNwE[{H", v = 90 },
+]
+posts = [[19, 43.6543, 6.92714], [18, 43.65932, 6.93752], [17, 43.65977, 6.95015], [16, 43.65371, 6.95743], [15, 43.6452, 6.96072], [14, 43.63652, 6.96054], [13, 43.62935, 6.96755], [12, 43.62153, 6.97365], [11, 43.61323, 6.9748], [10, 43.60475, 6.96963], [9, 43.59583, 6.96691], [8, 43.58739, 6.96945], [7, 43.57984, 6.96404], [6, 43.57169, 6.96666], [5, 43.56355, 6.97122], [4, 43.5563, 6.97595], [3, 43.54989, 6.9836]]
+
+[[connections]]
+km = 2.735
+station = "Cannes-la-Bocca"
+lines = [
+  { id = "930000", ref = "930000", name = "Ligne de Marseille-St-Charles à Vintimille (frontière)", km = 190.441 },
+]

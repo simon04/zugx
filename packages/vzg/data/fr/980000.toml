@@ -1,0 +1,35 @@
+id = "980000"
+ref = "980000"
+name = "Raccordement de Boulevard-Victor à Grenelle"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.33
+length = 0.33
+speeds = [[0, 0.33, "", ""]]
+curves = [[0.04, 0.23, 140]]
+points = [
+  { km = 0.159, kind = "station", label = "Pont du Garigliano", uic = "8739332", pos = [48.8393, 2.27066] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.112, kmTo = 0.174, length = 62 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "eqaiHiezLqCiE" },
+  { line = "wuaiHskzL[aD", tunnel = true },
+  { line = "svaiHupzLhAwK" },
+]
+posts = [[0, 48.83747, 2.26917]]
+
+[[connections]]
+km = 0.159
+station = "Pont du Garigliano"
+lines = [
+  { id = "977000", ref = "977000", name = "Ligne des Invalides à Versailles Rive Gauche", km = 4.034 },
+]

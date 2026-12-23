@@ -1040,6 +1040,7 @@ export default {
     hrNotice:
       "Croacia: zugx no es un servicio oficial de HŽ Putnički prijevoz d.o.o. Las preguntas y reclamaciones sobre el contenido o el funcionamiento de zugx van a su operador (aviso legal); la información oficial de viaje y las reclamaciones sobre el servicio de transporte, a HŽ Putnički prijevoz.",
     hrData: "a {date}, actualizados con cada cambio de horario",
+    frLines: "Francia: números de línea, estaciones y kilómetros de las mallas",
     itLines:
       "Italia: cuadros horarios – números, títulos y orden de las estaciones (hojas de la malla)",
     roCorridors:

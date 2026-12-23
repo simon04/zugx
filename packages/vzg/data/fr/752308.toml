@@ -1,0 +1,28 @@
+id = "752308"
+ref = "752308"
+name = "Raccordement de Coubert (LGV)"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.56
+length = 5.56
+speeds = [[0, 5.56, 220, 220]]
+curves = [[1.46, 4.32, 2210]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0.904, kmTo = 0.915, length = 11 },
+  { kind = "tunnel", kmFrom = 1.873, kmTo = 1.977, length = 105 },
+  { kind = "bridge", kmFrom = 3.899, kmTo = 3.954, length = 55 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "cuhhHw{xOrq@rlBzIrR", v = 220 },
+  { line = "swfhHoztOdChE", tunnel = true, v = 220 },
+  { line = "msfhHettO`QdTfQpMxSfIlTnChNIhPwBxh@{Qtc@wL", v = 220 },
+]
+posts = [[0, 48.7101, 2.75404], [1, 48.70488, 2.74295], [2, 48.69944, 2.73215], [3, 48.69168, 2.72548], [4, 48.68278, 2.72464], [5, 48.67413, 2.72832]]

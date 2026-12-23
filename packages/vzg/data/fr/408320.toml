@@ -1,0 +1,38 @@
+id = "408320"
+ref = "408320"
+name = "Raccordement de la Milesse-Voyageurs"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.567
+length = 3.539
+speeds = [[0, 1.47, 220, 220], [1.47, 3.567, 160, 160]]
+curves = [[1.129, 1.663, 2330], [1.673, 2.762, 960], [2.772, 3.004, 2110]]
+points = [
+  { km = 0.284, kind = "signal", signal = "train_protection", dir = 1 },
+  { km = 0.744, kind = "signal", signal = "train_protection", dir = -1 },
+  { km = 0.803, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 1.394, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 1.404, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 1.499, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 1.509, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 2.202, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 2.272, kind = "signal", signal = "train_protection", dir = 1 },
+  { km = 2.357, kind = "signal", signal = "radio", dir = 1 },
+  { km = 2.543, kind = "signal", signal = "main", dir = 1 },
+  { km = 2.576, kind = "signal", signal = "electricity,main,train_protection", dir = -1 },
+  { km = 2.631, kind = "signal", signal = "radio", dir = -1 },
+  { km = 2.719, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 2.778, kind = "signal", signal = "speed_limit_distant", dir = 1 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ckldHyaVgOc~AyAcW", v = 220 },
+  { line = "e~ldHayYWoUr@qOlCkPjFcOzF{IhIkHjf@aV", v = 160 },
+]
+posts = [[0, 48.07362, 0.11821], [1, 48.07584, 0.13115], [2, 48.07638, 0.1443], [3, 48.07016, 0.15317]]

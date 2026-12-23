@@ -1,0 +1,52 @@
+id = "132000"
+ref = "132000"
+name = "Ligne 3 & TT"
+operator = "Solea"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.272
+kmTo = 4.192
+length = 3.897
+speeds = [[0.272, 4.192, 70, 70]]
+curves = [[1.406, 1.626, 3030], [2.589, 2.709, 790], [3.088, 3.228, 840], [3.653, 3.785, 700], [3.795, 3.897, 1120], [3.907, 4.082, 1420]]
+points = [
+  { km = 0.387, kind = "halt", label = "Lutterbach Gare", uic = "8753434", pos = [47.75808, 7.27648], measured = true },
+  { km = 0.411, kind = "station", label = "Lutterbach", uic = "8718266", pos = [47.75821, 7.27699] },
+  { km = 2.256, kind = "halt", label = "Musées", uic = "8753433", pos = [47.75017, 7.29849], measured = true },
+  { km = 2.257, kind = "station", label = "Mulhouse Musées", uic = "8753433", pos = [47.75013, 7.29847] },
+  { km = 3.078, kind = "halt", label = "Dornach", uic = "8718205", pos = [47.74688, 7.30835] },
+  { km = 3.155, kind = "halt", label = "Dornach Gare", uic = "8718205", pos = [47.74634, 7.30907], measured = true },
+  { km = 3.833, kind = "station", label = "Mulhouse Zu Rhein", uic = "8747263", pos = [47.74356, 7.317] },
+  { km = 3.835, kind = "halt", label = "Zu Rhein", uic = "8747263", pos = [47.74352, 7.317], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.492, kmTo = 1.546, length = 54 },
+  { kind = "bridge", kmFrom = 2.675, kmTo = 2.687, length = 12 },
+  { kind = "bridge", kmFrom = 3.245, kmTo = 3.26, length = 14 },
+  { kind = "bridge", kmFrom = 3.493, kmTo = 3.519, length = 26 },
+  { kind = "bridge", kmFrom = 3.745, kmTo = 3.755, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "sznbHg}kk@vJuZ|Tu{@jw@y`DfN_b@", v = 70 },
+]
+posts = [[1, 47.75537, 7.28359], [2, 47.75123, 7.29545], [3, 47.74706, 7.30727], [4, 47.74279, 7.31884]]
+
+[[connections]]
+km = 0.411
+station = "Lutterbach"
+lines = [
+  { id = "115000", ref = "115000", name = "Ligne de Strasbourg-Ville à Saint-Louis", km = 102.468 },
+  { id = "130000", ref = "130000", name = "Ligne de Lutterbach à Kruth", km = 0 },
+]
+
+[[connections]]
+km = 3.833
+station = "Mulhouse Zu Rhein"
+lines = [
+  { id = "115000", ref = "115000", name = "Ligne de Strasbourg-Ville à Saint-Louis", km = 105.882 },
+]

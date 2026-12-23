@@ -1,0 +1,75 @@
+id = "906000"
+ref = "906000"
+name = "Ligne de Givors-Canal à Chasse sur Rhône"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 1.214
+kmTo = 3.861
+length = 2.769
+speeds = [[1.214, 1.646, 80, 80], [1.646, 3.861, 60, 60]]
+curves = [[1.32, 1.475, 660], [1.477, 1.51, 2030], [1.512, 1.638, 500], [2.665, 3.1, 480], [3.336, 3.572, 410]]
+points = [
+  { km = 1.461, kind = "station", label = "Givors Canal", uic = "8772243", pos = [45.59611, 4.77228], measured = true },
+  { km = 3.861, kind = "halt", label = "Chasse-sur-Rhône", uic = "8772256", pos = [45.58253, 4.79519] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.496, kmTo = 1.499, length = 24 },
+  { kind = "bridge", kmFrom = 1.578, kmTo = 1.58, length = 12 },
+  { kind = "bridge", kmFrom = 1.601, kmTo = 1.617, length = 94 },
+  { kind = "bridge", kmFrom = 1.646, kmTo = 1.682, length = 220, name = "Viaduc de la Méditerranée" },
+  { kind = "bridge", kmFrom = 1.682, kmTo = 1.73, length = 26 },
+  { kind = "bridge", kmFrom = 2.345, kmTo = 2.381, length = 20 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "aehuG_tb\\qEeHmCmHcEuS[aJr@_KjCkJ`EcG~FyD", v = 80 },
+  { line = "_chuGuke\\fj@qYpD{DxGqKfGcN", v = 60 },
+]
+posts = [[2, 45.59097, 4.7861], [3, 45.58653, 4.78919]]
+
+[[tracks]]
+track = "2"
+kmFrom = 1.214
+kmTo = 3.861
+length = 2.775
+speeds = [[1.214, 1.28, 90, 90], [1.28, 1.646, 80, 80], [1.646, 3.861, 60, 60]]
+curves = [[1.319, 1.473, 670], [1.475, 1.511, 1910], [1.513, 1.638, 500], [2.653, 3.107, 470], [3.125, 3.307, 2660], [3.325, 3.561, 390]]
+points = [
+  { km = 1.461, kind = "station", label = "Givors Canal", uic = "8772243", pos = [45.59611, 4.77228], measured = true },
+  { km = 3.861, kind = "halt", label = "Chasse-sur-Rhône", uic = "8772256", pos = [45.58253, 4.79519] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.495, kmTo = 1.499, length = 24 },
+  { kind = "bridge", kmFrom = 1.578, kmTo = 1.58, length = 11 },
+  { kind = "bridge", kmFrom = 1.601, kmTo = 1.617, length = 95 },
+  { kind = "bridge", kmFrom = 1.646, kmTo = 1.682, length = 220, name = "Viaduc de la Méditerranée" },
+  { kind = "bridge", kmFrom = 1.682, kmTo = 1.73, length = 26 },
+  { kind = "bridge", kmFrom = 2.343, kmTo = 2.376, length = 18 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "aehuG_tb\\wAaB", v = 90 },
+  { line = "yghuGawb\\kEmIqCoK_CgNMiJbA}JzBoH`EcG`GyD", v = 80 },
+  { line = "achuG}ke\\hj@sYhDwDzGsKlG{M", v = 60 },
+]
+posts = [[2, 45.59098, 4.78615], [3, 45.58655, 4.78923]]
+
+[[connections]]
+km = 1.461
+station = "Givors Canal"
+lines = [
+  { id = "800000", ref = "800000", name = "Ligne de Givors-Canal à Grezan", km = 538.791 },
+]
+
+[[connections]]
+km = 3.861
+station = "Chasse-sur-Rhône"
+lines = [
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", km = 532.002 },
+]

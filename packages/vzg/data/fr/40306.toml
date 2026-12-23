@@ -1,0 +1,31 @@
+id = "40306"
+ref = "40306"
+name = "Raccordement de Neuves-Maisons n°2"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 12.344
+kmTo = 12.804
+length = 0.459
+speeds = [[12.344, 12.804, 40, 40]]
+curves = [[12.452, 12.702, 570]]
+points = [
+  { km = 12.344, kind = "halt", label = "Neuves-Maisons", uic = "8714150", pos = [48.61476, 6.10791] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "agugHkggd@eJmEuIaL", v = 40 },
+]
+posts = []
+
+[[connections]]
+km = 12.344
+station = "Neuves-Maisons"
+lines = [
+  { id = "39000", ref = "39000", name = "Ligne de Toul à Rosières-aux-Salines", km = 23.187 },
+  { id = "40000", ref = "40000", name = "Ligne de Jarville-la-Malgrange à Mirecourt", km = 12.193 },
+]

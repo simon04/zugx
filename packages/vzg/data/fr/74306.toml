@@ -1,0 +1,49 @@
+id = "74306"
+ref = "74306"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.83
+length = 0.953
+speeds = [[0, 0.015, "", ""], [0.015, 0.05, 40, 40], [0.05, 0.074, 90, 90], [0.074, 0.082, "", ""], [0.082, 0.716, 40, 40], [0.716, 0.773, 150, 150], [0.773, 0.83, 40, 40]]
+curves = [[0.127, 0.387, 160], [0.397, 0.447, 940], [0.457, 0.597, 890]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 0.015, length = 14 },
+  { kind = "bridge", kmFrom = 0.066, kmTo = 0.082, length = 29 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ytijHsahWH`@" },
+  { line = "otijHq`hWVhA", v = 40 },
+  { line = "wsijHg~gW[sB", v = 90 },
+  { line = "stijH{ahWHb@" },
+  { line = "itijHw`hWdAzDxArB`Cr@~Bi@pBsCzIuX", v = 40 },
+  { line = "yxhjHguhWs@fC", v = 150 },
+  { line = "mzhjH_qhWx@cC", v = 40 },
+]
+posts = [[0, 49.04285, 3.97866]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0
+kmTo = 0.721
+length = 0.758
+speeds = [[0, 0.015, "", ""], [0.015, 0.721, 40, 40]]
+curves = [[0.07, 0.393, 170], [0.403, 0.453, 990], [0.463, 0.613, 800]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 0.015, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ytijHsahWH`@" },
+  { line = "otijHq`hWjAjEzAjB~Bn@hCo@hBgC~IaY", v = 40 },
+]
+posts = [[0, 49.04285, 3.97866]]

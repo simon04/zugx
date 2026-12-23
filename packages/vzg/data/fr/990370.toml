@@ -1,0 +1,41 @@
+id = "990370"
+ref = "990370"
+name = "Saut-de-Mouton des Saules"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.156
+length = 1.156
+speeds = [[0, 1.156, 90, 90]]
+curves = [[0.19, 1.05, 590]]
+points = [
+  { km = 0.038, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 0.051, kind = "station", label = "Les Saules", uic = "8754622", pos = [48.74548, 2.41757] },
+  { km = 0.196, kind = "signal", label = "C2130", signal = "main", dir = -1 },
+  { km = 0.248, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = 1 },
+  { km = 0.835, kind = "signal", label = "C2197", signal = "main", dir = 1 },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.462, kmTo = 0.639, length = 177 },
+  { kind = "bridge", kmFrom = 0.987, kmTo = 0.998, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_uohHqfwM`OzA|GzD", v = 90 },
+  { line = "_|nhHy}vM|F`H", tunnel = true, v = 90 },
+  { line = "atnhHwtvMpCxG|A|H`@dIYlJ", v = 90 },
+]
+posts = [[0, 48.74592, 2.41785], [1, 48.73929, 2.41065]]
+
+[[connections]]
+km = 0.051
+station = "Les Saules"
+lines = [
+  { id = "985000", ref = "985000", name = "Ligne de Choisy-le-Roi à Massy Verrières", km = 11.727 },
+  { id = "990000", ref = "990000", name = "Ligne de la Grande Ceinture de Paris", km = 84.648 },
+]

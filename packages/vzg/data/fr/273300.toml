@@ -1,0 +1,50 @@
+id = "273300"
+ref = "273300"
+name = "Raccordement de Ronchin"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 3.631
+length = 3.631
+speeds = [[0, 0.058, 70, 70], [0.058, 3.631, 60, 60]]
+curves = [[0.12, 0.33, 1710], [0.34, 0.4, 2000], [0.41, 0.69, 300], [0.7, 0.75, 2360], [0.76, 0.83, 2310], [0.84, 1.24, 390], [1.25, 1.29, 2340], [1.3, 1.42, 1320], [1.43, 1.82, 290], [1.83, 1.88, 1220]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0.495, kmTo = 0.517, length = 22 },
+  { kind = "tunnel", kmFrom = 0.931, kmTo = 1.067, length = 136 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "y~{sHkvxQCcD", v = 70 },
+  { line = "}~{sHo{xQ_@s`@ReGtAsGtIiR", v = 60 },
+  { line = "}q{sHga{QzAaJ", tunnel = true, v = 60 },
+  { line = "ao{sHil{QJiIqBc\\n@iH`CqGr|AklA", v = 60 },
+]
+posts = [[0, 50.61117, 3.08086], [1, 50.60884, 3.09372], [2, 50.60632, 3.10553], [3, 50.59831, 3.11199]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0
+kmTo = 3.792
+length = 3.791
+speeds = [[0, 3.709, 60, 60], [3.709, 3.792, 120, 120]]
+curves = [[0.1, 0.27, 1010], [0.41, 0.691, 300], [0.701, 0.751, 2210], [0.761, 0.831, 2230], [0.841, 1.241, 390], [1.251, 1.281, 1460], [1.291, 1.421, 1830], [1.431, 1.821, 290], [1.831, 1.881, 1420]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0.491, kmTo = 0.514, length = 23 },
+  { kind = "tunnel", kmFrom = 0.939, kmTo = 1.069, length = 130 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "y~{sHkvxQWqf@RsF~AgHnIcR", v = 60 },
+  { line = "mq{sH}a{QrAuI", tunnel = true, v = 60 },
+  { line = "yn{sHsl{QHkIoBu[p@sHpBqFnDwDn{AkjA", v = 60 },
+  { line = "{jxsH_v_ReC~A", v = 120 },
+]
+posts = [[0, 50.61117, 3.08086], [1, 50.6088, 3.09372], [2, 50.60626, 3.10551], [3, 50.59826, 3.11198]]

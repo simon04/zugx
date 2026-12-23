@@ -1,0 +1,33 @@
+id = "335303"
+ref = "335303"
+name = "Raccordement d'Achères Voie 1A"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 21.071
+kmTo = 22.35
+length = 1.654
+speeds = [[21.071, 21.336, 60, 60], [21.336, 22.35, 30, 30]]
+curves = [[21.345, 21.505, 410], [21.555, 21.825, 250], [21.835, 21.94, 1120], [21.944, 22.075, 300], [22.079, 22.1, 1950], [22.105, 22.126, 2290], [22.13, 22.21, 320]]
+points = [
+  { km = 21.203, kind = "signal", label = "22,5V1A", signal = "speed_limit_distant", dir = -1 },
+  { km = 21.315, kind = "signal", label = "C4023", signal = "main,speed_limit_distant", dir = -1 },
+  { km = 21.336, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 21.927, kind = "signal", label = "Cv182", signal = "main", dir = 1 },
+  { km = 22.058, kind = "signal", label = "C83", signal = "main", dir = -1 },
+  { km = 22.194, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 21.866, kmTo = 21.913, length = 47 },
+  { kind = "bridge", kmFrom = 22.291, kmTo = 22.306, length = 12 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gkyiHqouKvKiFnKkOtCqAfDI`JtC~ChDlAnDxAxMlAlF", v = 30 },
+  { line = "ipwiHkduKhFvR", v = 60 },
+]
+posts = [[22, 48.9546, 2.08558]]

@@ -1,0 +1,34 @@
+id = "586306"
+ref = "586306"
+name = "Raccordement des Échoppes-Pessac"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 5.382
+kmTo = 6.897
+length = 1.512
+speeds = [[5.382, 6.897, 80, 80]]
+curves = [[5.658, 6.752, 400]]
+points = [
+  { km = 6.897, kind = "station", label = "Pessac", pos = [44.80453, -0.63136], uic = "8758175" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 6.073, kmTo = 6.178, length = 50 },
+  { kind = "bridge", kmFrom = 6.825, kmTo = 6.829, length = 20 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yuopGtixBhHmE|EaAtFj@dFdDvDjHdS`t@", v = 80 },
+]
+posts = [[6, 44.81146, -0.61989]]
+
+[[connections]]
+km = 6.897
+station = "Pessac"
+lines = [
+  { id = "655000", ref = "655000", name = "Ligne de Bordeaux-Saint-Jean à Irun", km = 6.953 },
+]

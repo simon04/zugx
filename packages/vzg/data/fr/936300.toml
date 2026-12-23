@@ -1,0 +1,55 @@
+id = "936300"
+ref = "936300"
+name = "Raccordement des Chartreux"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.279
+length = 1.279
+speeds = [[0, 0.384, 125, 125], [0.384, 1.279, 70, 70]]
+curves = [[0.1, 0.2, 760], [0.3, 0.54, 380], [0.55, 0.76, 1390], [0.98, 1.17, 400]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0, kmTo = 0.012, length = 12 },
+  { kind = "bridge", kmFrom = 0.073, kmTo = 0.1, length = 27 },
+  { kind = "bridge", kmFrom = 0.145, kmTo = 0.165, length = 20 },
+  { kind = "bridge", kmFrom = 0.198, kmTo = 0.213, length = 15 },
+  { kind = "tunnel", kmFrom = 0.384, kmTo = 0.901, length = 517, name = "Tunnel des Chartreux" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_iigGcb~_@kBfEaFrR", v = 125 },
+  { line = "msigGgh}_@cB|CuExEcMbI", tunnel = true, v = 70 },
+  { line = "kkjgGkr|_@_H~CoJ`@", v = 70 },
+]
+posts = [[0, 43.30656, 5.4021], [1, 43.31287, 5.39396]]
+
+[[tracks]]
+track = "2"
+kmFrom = 860.247
+kmTo = 861.544
+length = 1.283
+speeds = [[860.247, 860.365, 110, 110], [860.365, 861.161, 70, 70], [861.161, 861.544, 125, 125]]
+curves = [[860.364, 860.564, 400], [860.784, 861.004, 1270], [861.014, 861.244, 390], [861.324, 861.444, 720]]
+points = []
+structures = [
+  { kind = "tunnel", kmFrom = 860.641, kmTo = 861.161, length = 519, name = "Tunnel des Chartreux" },
+  { kind = "bridge", kmFrom = 861.333, kmTo = 861.348, length = 15 },
+  { kind = "bridge", kmFrom = 861.381, kmTo = 861.4, length = 19 },
+  { kind = "bridge", kmFrom = 861.444, kmTo = 861.485, length = 41 },
+  { kind = "bridge", kmFrom = 861.532, kmTo = 861.544, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_iigGcb~_@iCjH}DrO", v = 125 },
+  { line = "gsigGch}_@{CbF_DzCcM~H", tunnel = true, v = 70 },
+  { line = "gkjgGcr|_@kGvCkEb@", v = 70 },
+  { line = "_zjgGgl|_@{DA", v = 110 },
+]
+posts = [[861, 43.30923, 5.39656]]

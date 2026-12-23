@@ -28,6 +28,8 @@ export const LONG_DISTANCE = new Set([
   "AVE",
   "AVLO",
   "EM",
+  // France: OUIGO (SNCF's low-cost TGV and classic trains)
+  "OUIGO",
   // Germany: Eurostar (ex Thalys), FlixTrain
   "EUR",
   "FLX",
@@ -117,6 +119,10 @@ const CAT_COLORS: Record<string, string> = {
   ITA: PRIVATE_LD,
   SFM: "#1659c9",
   MET: "#1659c9",
+  // France: TGV (INOUI, Lyria) top (RJ), OUIGO second (RJX), TER regional (R)
+  TGV: "#d0102a",
+  OUIGO: "#b8157a",
+  TER: "#5a7590",
   // Hungary, by MÁV's offer levels: expressz and gyors long-distance (EC/IC), sebes fast
   // regional (IR/CJX), zónázó semi-fast (REX), személyvonat (R), HÉV and the Szeged tram-train
   // suburban (S)

@@ -1,0 +1,63 @@
+id = "939001"
+ref = "939001"
+name = "Ligne L'Estaque - Marseille"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 851.699
+kmTo = 861.519
+length = 9.819
+speeds = [[851.699, 852.16, 140, 140], [852.16, 855.998, 60, 60], [855.998, 861.519, 40, 40]]
+curves = [[852.629, 853.128, 720], [853.789, 854.009, 690], [854.149, 854.539, 950], [855.189, 855.349, 610], [856.019, 856.229, 410], [856.269, 856.509, 480], [856.519, 856.719, 2940], [857.019, 857.229, 430], [857.239, 857.369, 2640], [857.379, 857.539, 440], [857.579, 857.729, 280], [857.739, 857.989, 1480], [857.999, 858.339, 390], [858.369, 858.539, 250], [858.549, 858.869, 680], [858.879, 859.049, 310], [859.059, 859.119, 1890], [859.219, 859.819, 360], [859.829, 859.889, 1650], [860.039, 860.789, 450], [861.019, 861.339, 390], [861.349, 861.489, 200]]
+points = [
+  { km = 851.699, kind = "station", label = "L'Estaque", uic = "8775160", pos = [43.36374, 5.32138], measured = true },
+  { km = 859.214, kind = "halt", label = "Arenc-Euroméditerranée", uic = "8758034", pos = [43.31323, 5.36761] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 852.698, kmTo = 852.765, length = 67 },
+  { kind = "bridge", kmFrom = 853.185, kmTo = 853.205, length = 20 },
+  { kind = "bridge", kmFrom = 853.47, kmTo = 853.498, length = 27 },
+  { kind = "bridge", kmFrom = 854.692, kmTo = 854.711, length = 19 },
+  { kind = "bridge", kmFrom = 854.888, kmTo = 854.918, length = 30 },
+  { kind = "tunnel", kmFrom = 855.078, kmTo = 855.243, length = 165, name = "Tunnel de Consolat" },
+  { kind = "bridge", kmFrom = 855.525, kmTo = 855.54, length = 15 },
+  { kind = "tunnel", kmFrom = 855.603, kmTo = 855.998, length = 395, name = "Tunnel de la Calade" },
+  { kind = "bridge", kmFrom = 856.332, kmTo = 856.35, length = 18 },
+  { kind = "tunnel", kmFrom = 856.661, kmTo = 856.959, length = 297, name = "Tunnel de la Madrague" },
+  { kind = "tunnel", kmFrom = 859.321, kmTo = 859.748, length = 427, name = "Tunnel de Lajout 2" },
+  { kind = "bridge", kmFrom = 860.018, kmTo = 860.048, length = 30 },
+  { kind = "bridge", kmFrom = 860.551, kmTo = 860.575, length = 24 },
+  { kind = "bridge", kmFrom = 860.781, kmTo = 860.794, length = 13 },
+  { kind = "bridge", kmFrom = 860.892, kmTo = 860.913, length = 21 },
+  { kind = "bridge", kmFrom = 861.299, kmTo = 861.318, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qaigGouz_@{AyC_C}AuDk@{E\\oClAyMxJmE~GyAjFi@pEFlLpAbHnHvT", v = 40 },
+  { line = "qfjgGelx_@ZvDUzGqA|FqC`F", tunnel = true, v = 40 },
+  { line = "omjgGqnw_@{EzC", v = 40 },
+  { line = "ktjgGuiw_@c@R", tunnel = true, v = 40 },
+  { line = "oujgGaiw_@qHxDoFnH}EzDuD~AcE\\{EwAyD[mGhAgPxMoFvJ{DzDmI~FuHtA", v = 40 },
+  { line = "eangGcfu_@kOpC", tunnel = true, v = 40 },
+  { line = "qqngGqau_@sKfD{K|KoFfC", v = 40 },
+  { line = "qrogGckt_@aTpH", tunnel = true, v = 60 },
+  { line = "sgpgGqat_@gRlG", v = 60 },
+  { line = "{zpgGcys_@gHr@", tunnel = true, v = 60 },
+  { line = "cdqgGows_@kc@|EyH`CsKzHkFfG_\\lh@cCzGcBdK", v = 60 },
+  { line = "qjtgG{{p_@WbD", tunnel = true, v = 60 },
+  { line = "iktgGwvp_@}@rh@", v = 60 },
+  { line = "gmtgGcmo_@{@jb@", v = 140 },
+]
+posts = [[861, 43.30954, 5.38537], [860, 43.31245, 5.37566], [859, 43.31501, 5.3666], [858, 43.32311, 5.36328], [857, 43.33054, 5.35672], [856, 43.33879, 5.35235], [855, 43.34743, 5.34907], [854, 43.35601, 5.34597], [853, 43.36234, 5.33723], [852, 43.3637, 5.3251]]
+
+[[connections]]
+km = 851.699
+station = "L'Estaque"
+lines = [
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", km = 851.699 },
+  { id = "935000", ref = "935000", name = "Ligne Miramas - L'Estaque via Port-de-Bouc", km = 851.699 },
+]

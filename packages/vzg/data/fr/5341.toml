@@ -1,0 +1,28 @@
+id = "5341"
+ref = "5341"
+name = "Raccordement de Pagny"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.682
+kmTo = 3.32
+length = 3.31
+speeds = [[-0.682, 0, 160, 160], [0, 3.32, 125, 125]]
+curves = [[0.654, 2.714, 710], [2.727, 2.868, 2830]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 1.005, kmTo = 1.063, length = 45 },
+  { kind = "bridge", kmFrom = 1.123, kmTo = 1.156, length = 26 },
+  { kind = "bridge", kmFrom = 2.044, kmTo = 2.078, length = 26 },
+  { kind = "bridge", kmFrom = 2.37, kmTo = 2.452, length = 64 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ck}iHggxc@d[wMhKaBxF\\|FrBtF~D|EjGjC~F|B|I`AdJNzIaA`PuIlj@", v = 125 },
+  { line = "cf{iHs`uc@gDzUoD``@", v = 160 },
+]
+posts = [[3, 48.97733, 6.02888], [2, 48.97058, 6.02949], [1, 48.96678, 6.02126], [0, 48.96882, 6.01114]]

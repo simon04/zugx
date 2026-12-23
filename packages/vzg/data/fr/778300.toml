@@ -1,0 +1,27 @@
+id = "778300"
+ref = "778300"
+name = "Raccordement de Mâcon-Sud"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.523
+length = 2.511
+speeds = [[0, 1.884, 160, 160], [1.884, 2.45, "", ""], [2.45, 2.523, 160, 160]]
+curves = [[0.501, 1.053, 1020], [1.203, 1.845, 3070], [1.855, 2.026, 1590], [2.037, 2.421, 680]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0.648, kmTo = 0.662, length = 14 },
+  { kind = "bridge", kmFrom = 1.466, kmTo = 1.479, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mbnyGwtd\\z[w\\rGqEjIwC~]uG|OgG", v = 160 },
+  { line = "sbkyGwnf\\fN{D`F?jGdA" },
+  { line = "}cjyGmrf\\zBx@", v = 160 },
+]
+posts = [[0, 46.28023, 4.78044], [1, 46.27258, 4.787], [2, 46.26392, 4.79019]]

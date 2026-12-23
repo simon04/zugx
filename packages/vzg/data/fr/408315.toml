@@ -1,0 +1,33 @@
+id = "408315"
+ref = "408315"
+name = "Raccordement de la Milesse Fret"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.968
+length = 1.962
+speeds = [[0, 1.968, 100, 100]]
+curves = [[0.271, 0.882, 490], [1.123, 1.454, 1500]]
+points = [
+  { km = 0.384, kind = "signal", signal = "main,train_protection", dir = -1 },
+  { km = 0.408, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 0.885, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 0.924, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 0.927, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 0.952, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 0.957, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 1.253, kind = "signal", signal = "train_protection", dir = 1 },
+  { km = 1.494, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 1.507, kind = "signal", signal = "main", dir = 1 },
+  { km = 1.759, kind = "signal", signal = "electricity", dir = -1 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wfmdHwwZdC`_@YrI{ApIaEvI_OtP_GpIaUzd@", v = 100 },
+]
+posts = [[0, 48.07804, 0.1422], [1, 48.0802, 0.13055]]

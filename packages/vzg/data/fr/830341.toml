@@ -1,0 +1,47 @@
+id = "830341"
+ref = "830341"
+name = "Raccordement de Livron-Nord (bifurcation nord)"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.42
+kmTo = 0.789
+length = 1.154
+speeds = [[-0.42, 0.789, 60, 60]]
+curves = [[0.074, 0.124, 1100], [0.134, 0.634, 360]]
+points = [
+  { km = -0.033, kind = "station", label = "Livron", uic = "8776124", pos = [44.77971, 4.83027] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yshpGezl\\xAeGh@eHYoHaBqGuCgEsY}V", v = 60 },
+]
+posts = [[0, 44.77953, 4.82988]]
+
+[[tracks]]
+track = "2"
+kmFrom = -0.383
+kmTo = 0.789
+length = 1.149
+speeds = [[-0.383, 0.789, 60, 60]]
+curves = [[0.11, 0.161, 1290], [0.171, 0.686, 350]]
+points = [
+  { km = 0, kind = "station", label = "Livron", pos = [44.77971, 4.83027], measured = true, uic = "8776124" },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yshpGezl\\zAuH^wFYmHmAgFyC_F{YoW", v = 60 },
+]
+posts = [[0, 44.77984, 4.83009]]
+
+[[connections]]
+km = -0.033
+station = "Livron"
+lines = [
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", km = 634.333 },
+]

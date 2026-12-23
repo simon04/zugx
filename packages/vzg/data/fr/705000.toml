@@ -1,0 +1,75 @@
+id = "705000"
+ref = "705000"
+name = "Ligne de Montluçon à Moulins"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 328.403
+kmTo = 340.847
+length = 12.417
+speeds = [[328.403, 330.248, 80, 80], [330.248, 340.708, 105, 105], [340.708, 340.847, 30, 30]]
+curves = [[328.503, 328.782, 600], [329.263, 329.603, 500], [330.215, 330.506, 410], [330.516, 330.566, 2070], [330.576, 330.626, 1000], [330.636, 330.977, 290], [330.987, 331.027, 1270], [331.037, 331.077, 1810], [331.087, 331.378, 290], [331.388, 331.428, 1320], [331.438, 331.478, 1550], [331.488, 331.678, 290], [331.688, 331.738, 1480], [331.939, 332.43, 490], [332.5, 332.771, 620], [332.861, 333.523, 3150], [333.533, 333.713, 860], [333.863, 334.214, 510], [334.224, 334.284, 2430], [334.294, 334.475, 560], [334.485, 334.555, 1990], [334.986, 335.237, 1980], [335.628, 335.748, 1080], [336.46, 336.73, 410], [336.74, 336.871, 2630], [336.881, 337.041, 1130], [337.051, 337.282, 380], [337.332, 337.512, 800], [337.572, 337.743, 890], [337.753, 337.873, 2510], [337.883, 338.244, 480], [338.424, 338.825, 580], [339.266, 339.817, 590], [339.948, 340.74, 610]]
+points = [
+  { km = 328.983, kind = "stop", label = "Montluçon-Rimard", uic = "8732367", pos = [46.33548, 2.61126], measured = true },
+  { km = 340.847, kind = "station", label = "Commentry", uic = "8764141", pos = [46.29517, 2.73994], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 328.777, kmTo = 328.788, length = 11 },
+  { kind = "bridge", kmFrom = 329.771, kmTo = 329.782, length = 11 },
+  { kind = "bridge", kmFrom = 330.944, kmTo = 330.97, length = 26 },
+  { kind = "bridge", kmFrom = 331.38, kmTo = 331.405, length = 24 },
+  { kind = "bridge", kmFrom = 331.973, kmTo = 331.989, length = 16 },
+  { kind = "bridge", kmFrom = 332.144, kmTo = 332.224, length = 80 },
+  { kind = "bridge", kmFrom = 333.852, kmTo = 333.867, length = 15 },
+  { kind = "bridge", kmFrom = 340.708, kmTo = 340.724, length = 16 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "uqxyGms{NAeJkAsKaOsi@sAeJOkHvAwt@", v = 80 },
+  { line = "qdyyGe``OB}@", tunnel = true, v = 80 },
+  { line = "mdyyGcb`OzAeLfH_Qz@uGKgGqDcQQuEd@oGbCyJh@kFuAib@fAkMpBsGbJwQpKwe@nL_]vGwUvE_IbLoJ`BuCvJiTvMcVnOs_@tDeNlGq\\lCqRCgIuCuVa@cKd@iHlBqLvAcUxDaSdE{HlQkNtEsHxOol@pDyH~GkGbS{F`HcFlGmLnBqIh@wG", v = 105 },
+  { line = "i`qyGixuO@gJ", v = 30 },
+]
+posts = [[329, 46.33553, 2.61147], [330, 46.33704, 2.62385], [331, 46.33499, 2.63583], [332, 46.33503, 2.64828], [333, 46.33106, 2.65961], [334, 46.32644, 2.67072], [335, 46.31998, 2.67954], [336, 46.31495, 2.69022], [337, 46.31403, 2.7026], [338, 46.31193, 2.715], [339, 46.30572, 2.72387], [340, 46.29919, 2.73159]]
+
+[[tracks]]
+track = "2"
+kmFrom = 327.894
+kmTo = 341.446
+length = 13.525
+speeds = [[327.894, 328.15, 80, 80], [328.15, 328.237, "", ""], [328.237, 330.25, 80, 80], [330.25, 340.708, 105, 105], [340.708, 341.09, 30, 30], [341.09, 341.145, "", ""], [341.145, 341.446, 30, 30]]
+curves = [[327.994, 328.034, 460], [328.261, 328.786, 630], [329.265, 329.586, 490], [330.217, 330.548, 430], [330.558, 330.608, 2170], [330.618, 330.979, 280], [330.989, 331.029, 1610], [331.039, 331.089, 1800], [331.099, 331.37, 300], [331.38, 331.43, 1350], [331.44, 331.48, 1800], [331.49, 331.68, 290], [331.69, 331.74, 1310], [331.941, 332.432, 500], [332.502, 332.823, 640], [333.544, 333.725, 850], [333.865, 334.216, 520], [334.226, 334.296, 2190], [334.306, 334.476, 520], [334.486, 334.557, 1920], [334.998, 335.238, 1990], [335.629, 335.749, 1110], [336.461, 336.741, 410], [336.892, 337.032, 1210], [337.042, 337.293, 390], [337.343, 337.513, 770], [337.583, 337.744, 800], [337.754, 337.884, 2600], [337.894, 338.245, 480], [338.425, 338.826, 580], [339.257, 339.818, 610], [339.959, 341.031, 590], [341.251, 341.341, 700]]
+points = [
+  { km = 328.983, kind = "stop", label = "Montluçon-Rimard", uic = "8732367", pos = [46.33548, 2.61126], measured = true },
+  { km = 340.847, kind = "station", label = "Commentry", uic = "8764141", pos = [46.29517, 2.73994], measured = true },
+  { km = 340.847, kind = "stop", label = "Commentry", uic = "8764141", pos = [46.29524, 2.73993], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 327.903, kmTo = 327.915, length = 11 },
+  { kind = "bridge", kmFrom = 328.39, kmTo = 328.401, length = 11 },
+  { kind = "bridge", kmFrom = 328.78, kmTo = 328.792, length = 12 },
+  { kind = "bridge", kmFrom = 329.773, kmTo = 329.784, length = 11 },
+  { kind = "bridge", kmFrom = 330.945, kmTo = 330.97, length = 25 },
+  { kind = "bridge", kmFrom = 331.384, kmTo = 331.408, length = 24 },
+  { kind = "bridge", kmFrom = 331.974, kmTo = 331.99, length = 16 },
+  { kind = "bridge", kmFrom = 332.147, kmTo = 332.227, length = 80 },
+  { kind = "bridge", kmFrom = 333.856, kmTo = 333.871, length = 15 },
+  { kind = "bridge", kmFrom = 340.708, kmTo = 340.719, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "uqxyGms{Ni@fJyAjG", v = 80 },
+  { line = "yuxyGy_{N|@yD" },
+  { line = "{sxyGse{NdAgQm@sMaAmFeNwf@uAgJMqHtAqt@", v = 80 },
+  { line = "ydyyGa``ODcA", tunnel = true, v = 80 },
+  { line = "sdyyGeb`OzAeLfHcQz@oGIeGsDcQQwEf@sG~BwJh@iFsAib@hAoMnBwGbJsQpKue@nLa]xGyUvEcIbLgJ~AuCvJiTvMcVpOu_@tDcNjGq\\lCqRCgIsCuVa@cKb@iHlBqLxAcUxDaSbE{HnQmNrEqHzOol@pDyH~HgHdRgF~GaFrDyFxBaGlA_Gf@qG", v = 105 },
+  { line = "q`qyGgxuOMgOwBwL", v = 30 },
+  { line = "wdqyGgvvOm@}B" },
+  { line = "efqyGezvOpCfLj@jH", v = 30 },
+]
+posts = [[328, 46.334, 2.60287], [329, 46.33557, 2.61144], [330, 46.33707, 2.62382], [331, 46.33502, 2.6358], [332, 46.33506, 2.64825], [333, 46.3311, 2.65959], [334, 46.32649, 2.67071], [335, 46.32003, 2.67953], [336, 46.31498, 2.6902], [337, 46.31405, 2.70258], [338, 46.31196, 2.71499], [339, 46.30575, 2.72385], [340, 46.29925, 2.73162], [341, 46.29562, 2.74185]]

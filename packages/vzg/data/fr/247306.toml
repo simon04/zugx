@@ -1,0 +1,33 @@
+id = "247306"
+ref = "247306"
+name = "Bifurcation des Usines"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 0.987
+length = 0.987
+speeds = [[0, 0.987, 130, 130]]
+curves = [[0.1, 0.86, 510]]
+points = [
+  { km = 0.221, kind = "halt", label = "Sous le Bois", uic = "8729554", pos = [50.26557, 3.93994] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.535, kmTo = 0.554, length = 18 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ooxqHwcaW?jJ{@vImBnHuBlEoDbEgEzB}Mv@", v = 130 },
+]
+posts = [[0, 50.26568, 3.94316]]
+
+[[connections]]
+km = 0.221
+station = "Sous le Bois"
+lines = [
+  { id = "242000", ref = "242000", name = "Ligne de Creil à Jeumont", km = 226.281 },
+]

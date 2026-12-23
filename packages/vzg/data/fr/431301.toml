@@ -1,0 +1,34 @@
+id = "431301"
+ref = "431301"
+name = "Raccordement Nord d'Auneau"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 68.29
+kmTo = 76.46
+length = 8.16
+speeds = [[68.29, 76.46, "", ""]]
+curves = [[68.391, 68.611, 1080], [72.813, 73.665, 1590], [75.087, 75.498, 820], [75.698, 76.269, 740]]
+points = [
+  { km = 76.46, kind = "station", label = "Auneau", uic = "8754565", pos = [48.44588, 1.78007] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 75.06, kmTo = 75.089, length = 29 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "idufHkwzI}NuL{DkFqEgLqG}[{EaNwcA{xA{GyMsEqM_FoUkVidB{s@grD}Lyy@}DaQ" },
+]
+posts = [[76, 48.44975, 1.78387], [75, 48.45468, 1.79497], [74, 48.46149, 1.80379], [73, 48.46737, 1.81384], [72, 48.47037, 1.8266], [70, 48.4774, 1.85154], [71, 48.47375, 1.83914], [69, 48.48095, 1.864]]
+
+[[connections]]
+km = 76.46
+station = "Auneau"
+lines = [
+  { id = "550000", ref = "550000", name = "Ligne de Brétigny à la Membrolle sur Choisille", km = 76.528 },
+  { id = "556000", ref = "556000", name = "Ligne de Chartres à Orléans", km = 27.125 },
+]

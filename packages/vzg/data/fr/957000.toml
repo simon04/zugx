@@ -1,0 +1,186 @@
+id = "957000"
+ref = "957000"
+name = "Ligne de Bobigny à Sucy−Bonneuil (Grande ceinture complémentaire)"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.016
+kmTo = 21.218
+length = 21.198
+speeds = [[0.016, 1.03, 90, 90], [1.03, 1.069, "", ""], [1.069, 1.318, 90, 90], [1.318, 1.34, "", ""], [1.34, 1.453, 90, 90], [1.453, 1.492, "", ""], [1.492, 1.543, 90, 90], [1.543, 1.563, "", ""], [1.563, 2.957, 90, 90], [2.957, 3, "", ""], [3, 21.218, 90, 90]]
+curves = [[0.236, 0.966, 800], [0.976, 1.986, 1780], [2.436, 3.216, 500], [4.426, 5.216, 840], [5.936, 6.126, 930], [6.916, 7.556, 840], [7.706, 8.016, 680], [8.506, 9.486, 600], [9.936, 10.276, 1000], [10.606, 11.026, 950], [11.186, 11.356, 1070], [11.456, 11.686, 700], [12.196, 12.656, 520], [12.826, 13.036, 740], [13.356, 13.596, 710], [13.856, 14.096, 960], [14.266, 14.696, 500], [15.096, 15.466, 1460], [16.897, 17.087, 840], [17.097, 17.637, 2430], [18.048, 18.198, 870], [18.468, 18.928, 740], [19.409, 19.619, 570], [19.999, 20.56, 500], [20.75, 20.96, 690]]
+points = [
+  { km = 3.962, kind = "signal", label = "C103", signal = "main", dir = 1 },
+  { km = 4.165, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 4.889, kind = "signal", label = "4,8", signal = "main,traversable", dir = 1 },
+  { km = 6.007, kind = "signal", label = "6,0", signal = "main,traversable", dir = 1 },
+  { km = 7.106, kind = "signal", signal = "electricity,support", dir = 1 },
+  { km = 7.34, kind = "signal", label = "7,3", signal = "main", dir = 1 },
+  { km = 7.658, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 7.74, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 8.167, kind = "signal", signal = "electricity,support", dir = 1 },
+  { km = 8.363, kind = "signal", label = "C7401", signal = "main", dir = 1 },
+  { km = 8.741, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 9.127, kind = "signal", label = "C7409", signal = "main", dir = 1 },
+  { km = 9.347, kind = "signal", label = "Cv7412", signal = "main", dir = -1 },
+  { km = 12.291, kind = "station", label = "Bry-sur-Marne", uic = "8775832", pos = [48.84462, 2.52619] },
+  { km = 21.218, kind = "station", label = "Sucy - Bonneuil", uic = "8775819", pos = [48.77107, 2.50754] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.493, kmTo = 0.511, length = 18 },
+  { kind = "bridge", kmFrom = 1.03, kmTo = 1.069, length = 39 },
+  { kind = "bridge", kmFrom = 1.318, kmTo = 1.34, length = 22 },
+  { kind = "bridge", kmFrom = 1.453, kmTo = 1.492, length = 38 },
+  { kind = "bridge", kmFrom = 1.543, kmTo = 1.563, length = 20 },
+  { kind = "bridge", kmFrom = 1.732, kmTo = 1.751, length = 19 },
+  { kind = "bridge", kmFrom = 2.016, kmTo = 2.05, length = 34 },
+  { kind = "bridge", kmFrom = 2.696, kmTo = 2.718, length = 22 },
+  { kind = "bridge", kmFrom = 2.957, kmTo = 3, length = 43 },
+  { kind = "bridge", kmFrom = 3.111, kmTo = 3.149, length = 39 },
+  { kind = "bridge", kmFrom = 3.239, kmTo = 3.273, length = 35 },
+  { kind = "bridge", kmFrom = 3.41, kmTo = 3.427, length = 17 },
+  { kind = "bridge", kmFrom = 3.559, kmTo = 3.594, length = 35 },
+  { kind = "bridge", kmFrom = 3.816, kmTo = 3.87, length = 54 },
+  { kind = "bridge", kmFrom = 3.917, kmTo = 3.941, length = 24 },
+  { kind = "bridge", kmFrom = 4.086, kmTo = 4.119, length = 33 },
+  { kind = "bridge", kmFrom = 4.21, kmTo = 4.245, length = 35 },
+  { kind = "bridge", kmFrom = 4.339, kmTo = 4.362, length = 22 },
+  { kind = "tunnel", kmFrom = 7.125, kmTo = 7.212, length = 87 },
+  { kind = "bridge", kmFrom = 9.82, kmTo = 9.835, length = 15 },
+  { kind = "bridge", kmFrom = 10.647, kmTo = 10.662, length = 16 },
+  { kind = "bridge", kmFrom = 11.07, kmTo = 11.457, length = 386 },
+  { kind = "bridge", kmFrom = 12.011, kmTo = 12.032, length = 21 },
+  { kind = "bridge", kmFrom = 12.18, kmTo = 12.193, length = 13 },
+  { kind = "bridge", kmFrom = 12.272, kmTo = 12.299, length = 26 },
+  { kind = "bridge", kmFrom = 12.467, kmTo = 12.497, length = 30 },
+  { kind = "bridge", kmFrom = 12.722, kmTo = 12.743, length = 21 },
+  { kind = "tunnel", kmFrom = 15.822, kmTo = 16.535, length = 713 },
+  { kind = "tunnel", kmFrom = 18.493, kmTo = 18.952, length = 459 },
+  { kind = "bridge", kmFrom = 19.694, kmTo = 19.709, length = 15 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ozoiHuxyMhO{F|G}GnDeGjCgHhDsR", v = 90 },
+  { line = "arniHqn{MReB" },
+  { line = "mqniHwq{MtA{S", v = 90 },
+  { line = "wnniHsf|MD{@" },
+  { line = "qnniHoh|MPsH", v = 90 },
+  { line = "_nniHcr|MBgB" },
+  { line = "{mniHku|MBkC", v = 90 },
+  { line = "wmniHwy|MAw@" },
+  { line = "ymniHo{|Mu@mZ{Gsm@i@sIh@wNbDeM", v = 90 },
+  { line = "gsniHcn`Np@uA" },
+  { line = "uqniHyp`NlHuHtcA}m@bHqH`FwI|D}NjLyfAdFm[jCmWfBo[fAgI", v = 90 },
+  { line = "_ojiHcqhNdAsE", tunnel = true, v = 90 },
+  { line = "yljiHwwhNxFqNbMkRnCcGbOwo@dCiHjCqEjDkDnDsBrEeAzF@dFnAh\\dT`GlCx`@dFlIm@dQ{ErOyBfd@{UxDu@tEHdEjAhOrIxXrGbFtBfTpOrOzQfFdD", v = 90 },
+  { line = "kn_iHumjNrA^", tunnel = true, v = 90 },
+  { line = "wk_iHuljNzGNd]sDrImCnTeK", v = 90 },
+  { line = "qd}hHmbkNnd@kT", tunnel = true, v = 90 },
+  { line = "a_|hHywkNnVgLvTiDpg@D`UlC", v = 90 },
+  { line = "esxhHwelNxJjD~IpJ", tunnel = true, v = 90 },
+  { line = "k|whHytkNhU|]hPlh@`G~IfDrBzD~@~SEvStB", v = 90 },
+]
+posts = [[1, 48.90424, 2.43921], [2, 48.90402, 2.4527], [3, 48.9041, 2.46557], [4, 48.89605, 2.47154], [5, 48.8886, 2.47879], [6, 48.88595, 2.49183], [7, 48.88355, 2.50496], [8, 48.87819, 2.51566], [9, 48.87298, 2.52628], [10, 48.86458, 2.52273], [11, 48.85574, 2.52145], [12, 48.84714, 2.5252], [13, 48.83863, 2.52448], [14, 48.83027, 2.5198], [15, 48.82204, 2.51652], [16, 48.81347, 2.52045], [17, 48.80505, 2.52519], [18, 48.79611, 2.52597], [19, 48.78774, 2.52209], [20, 48.78205, 2.51171], [21, 48.77391, 2.50803]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0
+kmTo = 21.313
+length = 21.313
+speeds = [[0, 1.015, 90, 90], [1.015, 1.054, "", ""], [1.054, 1.302, 90, 90], [1.302, 1.324, "", ""], [1.324, 1.438, 90, 90], [1.438, 1.476, "", ""], [1.476, 1.527, 90, 90], [1.527, 1.548, "", ""], [1.548, 2.941, 90, 90], [2.941, 2.984, "", ""], [2.984, 8.785, 90, 90], [8.785, 8.844, 60, 60], [8.844, 21.313, 90, 90]]
+curves = [[0.22, 0.95, 800], [0.96, 1.97, 1780], [2.42, 3.2, 500], [4.41, 5.2, 840], [5.92, 6.11, 930], [6.9, 7.54, 840], [7.69, 8, 680], [8.48, 8.67, 620], [8.95, 9.58, 600], [10.06, 10.36, 870], [10.68, 11.14, 980], [11.56, 11.79, 680], [12.29, 12.75, 520], [12.88, 13.17, 990], [13.46, 13.66, 670], [13.96, 14.2, 1020], [14.36, 14.79, 500], [15.2, 15.56, 1470], [16.99, 17.19, 860], [17.2, 17.72, 2430], [18.15, 18.29, 790], [18.57, 19.02, 720], [19.5, 19.71, 570], [20.09, 20.66, 500], [20.85, 21.04, 690], [21.14, 21.21, 910]]
+points = [
+  { km = 3.947, kind = "signal", label = "C103", signal = "main", dir = 1 },
+  { km = 4.149, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 4.873, kind = "signal", label = "4,8", signal = "main,traversable", dir = 1 },
+  { km = 5.991, kind = "signal", label = "6,0", signal = "main,traversable", dir = 1 },
+  { km = 7.09, kind = "signal", signal = "electricity,support", dir = 1 },
+  { km = 7.324, kind = "signal", label = "7,3", signal = "main", dir = 1 },
+  { km = 7.643, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 7.724, kind = "signal", signal = "electricity", dir = 1 },
+  { km = 8.151, kind = "signal", signal = "electricity,support", dir = 1 },
+  { km = 8.348, kind = "signal", label = "C7401", signal = "main", dir = 1 },
+  { km = 8.725, kind = "signal", signal = "speed_limit", dir = 1 },
+  { km = 8.987, kind = "signal", label = "C7404", signal = "main", dir = -1 },
+  { km = 9.412, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 9.841, kind = "signal", label = "C7402", signal = "main", dir = -1 },
+  { km = 12.392, kind = "station", label = "Bry-sur-Marne", uic = "8775832", pos = [48.84462, 2.52619] },
+  { km = 21.313, kind = "station", label = "Sucy - Bonneuil", uic = "8775819", pos = [48.77107, 2.50754] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.477, kmTo = 0.495, length = 18 },
+  { kind = "bridge", kmFrom = 1.015, kmTo = 1.054, length = 39 },
+  { kind = "bridge", kmFrom = 1.302, kmTo = 1.324, length = 22 },
+  { kind = "bridge", kmFrom = 1.438, kmTo = 1.476, length = 38 },
+  { kind = "bridge", kmFrom = 1.527, kmTo = 1.548, length = 20 },
+  { kind = "bridge", kmFrom = 1.716, kmTo = 1.735, length = 19 },
+  { kind = "bridge", kmFrom = 2.001, kmTo = 2.035, length = 34 },
+  { kind = "bridge", kmFrom = 2.681, kmTo = 2.702, length = 22 },
+  { kind = "bridge", kmFrom = 2.941, kmTo = 2.984, length = 43 },
+  { kind = "bridge", kmFrom = 3.095, kmTo = 3.134, length = 39 },
+  { kind = "bridge", kmFrom = 3.223, kmTo = 3.258, length = 35 },
+  { kind = "bridge", kmFrom = 3.394, kmTo = 3.411, length = 17 },
+  { kind = "bridge", kmFrom = 3.544, kmTo = 3.579, length = 35 },
+  { kind = "bridge", kmFrom = 3.8, kmTo = 3.854, length = 54 },
+  { kind = "bridge", kmFrom = 3.901, kmTo = 3.926, length = 24 },
+  { kind = "bridge", kmFrom = 4.071, kmTo = 4.103, length = 33 },
+  { kind = "bridge", kmFrom = 4.195, kmTo = 4.23, length = 35 },
+  { kind = "bridge", kmFrom = 4.324, kmTo = 4.346, length = 22 },
+  { kind = "tunnel", kmFrom = 7.109, kmTo = 7.196, length = 87 },
+  { kind = "bridge", kmFrom = 9.924, kmTo = 9.937, length = 13 },
+  { kind = "bridge", kmFrom = 10.746, kmTo = 10.761, length = 15 },
+  { kind = "bridge", kmFrom = 11.171, kmTo = 11.557, length = 386 },
+  { kind = "bridge", kmFrom = 12.111, kmTo = 12.133, length = 22 },
+  { kind = "bridge", kmFrom = 12.282, kmTo = 12.295, length = 13 },
+  { kind = "bridge", kmFrom = 12.373, kmTo = 12.4, length = 26 },
+  { kind = "bridge", kmFrom = 12.568, kmTo = 12.596, length = 28 },
+  { kind = "bridge", kmFrom = 12.822, kmTo = 12.841, length = 19 },
+  { kind = "tunnel", kmFrom = 15.922, kmTo = 16.635, length = 713 },
+  { kind = "tunnel", kmFrom = 18.59, kmTo = 19.046, length = 457 },
+  { kind = "bridge", kmFrom = 19.781, kmTo = 19.796, length = 15 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ozoiHuxyMhO{F|G}GnDeGjCgHhDsR", v = 90 },
+  { line = "arniHqn{MReB" },
+  { line = "mqniHwq{MtA{S", v = 90 },
+  { line = "wnniHsf|MD{@" },
+  { line = "qnniHoh|MPsH", v = 90 },
+  { line = "_nniHcr|MBgB" },
+  { line = "{mniHku|MBkC", v = 90 },
+  { line = "wmniHwy|MAw@" },
+  { line = "ymniHo{|Mu@mZ{Gsm@i@sIh@wNbDeM", v = 90 },
+  { line = "gsniHcn`Np@uA" },
+  { line = "uqniHyp`NlHuHtcA}m@bHqH`FwI|D}NjLyfAdFm[jCmWfBo[fAgI", v = 90 },
+  { line = "_ojiHcqhNdAsE", tunnel = true, v = 90 },
+  { line = "yljiHwwhNxFqNfLaQrC}FtPks@jBeF`DkF", v = 90 },
+  { line = "_yhiHgdlNiAlB", v = 60 },
+  { line = "i{hiHy`lNlEeFbEcCrFiAdFF`HxBlb@xWxKjBhVdBti@aKbc@iUxDaAdEEpEbAdSnKx[lIpUbPrOzQhFdD", v = 90 },
+  { line = "mn_iHkmjNtA^", tunnel = true, v = 90 },
+  { line = "wk_iHkljN~FR`^wDvImClTgK", v = 90 },
+  { line = "od}hHebkNnd@iT", tunnel = true, v = 90 },
+  { line = "__|hHowkNpVgLrTkDpg@F`UlC", v = 90 },
+  { line = "esxhHmelNvJhDvD~CdDpE", tunnel = true, v = 90 },
+  { line = "o|whHqtkNhU|]fPjh@dG`JfDtBzD~@`TGnMfBfED", v = 90 },
+]
+posts = [[0, 48.91064, 2.43099], [1, 48.9042, 2.43942], [2, 48.90407, 2.4529], [3, 48.904, 2.46572], [4, 48.89592, 2.47163], [5, 48.88853, 2.47897], [6, 48.88591, 2.49203], [7, 48.88352, 2.50517], [8, 48.87812, 2.51585], [9, 48.8738, 2.52569], [10, 48.86538, 2.52325], [11, 48.85661, 2.52112], [12, 48.84796, 2.5246], [13, 48.8395, 2.52481], [14, 48.83104, 2.52043], [15, 48.82293, 2.51632], [16, 48.8143, 2.51991], [17, 48.80588, 2.52473], [18, 48.79698, 2.52595], [19, 48.78839, 2.52291], [20, 48.78251, 2.51275], [21, 48.77476, 2.50819]]
+
+[[connections]]
+km = 12.291
+station = "Bry-sur-Marne"
+lines = [
+  { id = "2000", ref = "2000", name = "Ligne de Gretz-Armainvilliers à Sézanne", km = 8.073 },
+  { id = "ligne-de-fontenay-sous-bois-a-marne-la-vallee-chessy", name = "Ligne de Fontenay-Sous-Bois à Marne-la-Vallée Chessy", km = 6.488 },
+]
+
+[[connections]]
+km = 21.218
+station = "Sucy - Bonneuil"
+lines = [
+  { id = "956000", ref = "956000", name = "Ligne de Paris-Bastille à Marles-en-Brie", km = 76.885 },
+]

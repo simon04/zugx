@@ -1,0 +1,28 @@
+id = "1391"
+ref = "1391"
+name = "Raccordement court de Mulhouse"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.115
+length = 1.115
+speeds = [[0, 0.384, "", ""], [0.384, 1.115, 60, 60]]
+curves = [[0.51, 0.95, 330], [0.96, 1.01, 980]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 0.384, kmTo = 0.683, length = 299 },
+  { kind = "tunnel", kmFrom = 0.786, kmTo = 0.898, length = 113 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "{jibHuluk@kQwO" },
+  { line = "g}ibHm}uk@cJqHcDm@mCN", v = 60 },
+  { line = "}qjbH}gvk@{DjB", tunnel = true, v = 60 },
+  { line = "ywjbHqdvk@gHxJ", v = 60 },
+]
+posts = [[0, 47.73054, 7.32379], [1, 47.73845, 7.32677]]

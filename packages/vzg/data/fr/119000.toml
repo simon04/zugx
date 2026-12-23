@@ -1,0 +1,70 @@
+id = "119000"
+ref = "119000"
+name = "Ligne de Colmar-Central à Metzeral"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 24.271
+length = 24.148
+speeds = [[0, 5.737, 70, 70], [5.737, 6.147, "", ""], [6.147, 6.292, 70, 70], [6.292, 13.373, 100, 100], [13.373, 13.379, "", ""], [13.379, 18.196, 100, 100], [18.196, 18.638, "", ""], [18.638, 24.271, 60, 60]]
+curves = [[0.107, 0.678, 360], [1.606, 1.94, 700], [4.137, 4.569, 990], [5.807, 5.982, 2300], [5.992, 6.321, 470], [8.314, 8.694, 1960], [9.185, 9.646, 1460], [12.945, 13.136, 980], [13.407, 13.789, 1210], [14.592, 15.148, 1890], [15.717, 16.236, 1160], [16.998, 17.797, 2870], [18.802, 18.972, 300], [19.233, 19.374, 560], [19.939, 20.137, 1570], [20.146, 20.185, 2530], [20.195, 20.359, 260], [20.437, 20.597, 390], [20.678, 20.874, 730], [20.884, 21.029, 860], [21.446, 21.678, 320], [22.12, 22.291, 300], [23.042, 23.355, 300], [23.503, 23.668, 210], [23.751, 23.96, 240]]
+points = [
+  { km = 0.011, kind = "signal", label = "Cv1819", signal = "main", measured = true },
+  { km = 0.464, kind = "signal", label = "C1802", signal = "main", dir = 1, measured = true },
+  { km = 0.497, kind = "signal", label = "C1803", signal = "main", dir = -1, measured = true },
+  { km = 0.8, kind = "station", label = "Colmar Saint-Joseph", uic = "8718122", pos = [48.08169, 7.3453], measured = true },
+  { km = 1.745, kind = "station", label = "Colmar Mésanges", uic = "8740229", pos = [48.08597, 7.33367], measured = true },
+  { km = 2.738, kind = "station", label = "Logelbach", uic = "8718234", pos = [48.08727, 7.32122], measured = true },
+  { km = 4.433, kind = "station", label = "Ingersheim Cité Scolaire", uic = "8730387", pos = [48.08895, 7.298], measured = true },
+  { km = 5.52, kind = "signal", label = "C422", signal = "main", measured = true },
+  { km = 5.728, kind = "signal", label = "Cv420", signal = "main", measured = true },
+  { km = 5.869, kind = "signal", label = "C423", signal = "ref", measured = true },
+  { km = 5.871, kind = "station", label = "Turckheim", uic = "8718235", pos = [48.0856, 7.27938], measured = true },
+  { km = 6.023, kind = "signal", label = "C412", signal = "main", measured = true },
+  { km = 6.158, kind = "signal", label = "Cv413", signal = "main", measured = true },
+  { km = 6.875, kind = "signal", label = "C411", signal = "main", measured = true },
+  { km = 7.644, kind = "station", label = "Saint-Gilles Lycée Haut-Rhin", uic = "8718155", pos = [48.07591, 7.26107] },
+  { km = 7.645, kind = "stop", label = "Saint-Gilles Lycée", uic = "8718155", pos = [48.07592, 7.26104], measured = true },
+  { km = 10.52, kind = "stop", label = "Walbach", uic = "8718236", pos = [48.05799, 7.23343], measured = true },
+  { km = 10.52, kind = "station", label = "Walbach - La Forge", uic = "8718236", pos = [48.05801, 7.2334] },
+  { km = 12.73, kind = "station", label = "Wihr-au-Val - Soultzbach", uic = "8718237", pos = [48.04613, 7.20957], measured = true },
+  { km = 15.495, kind = "signal", label = "TT", signal = "ref", dir = 1, measured = true },
+  { km = 15.532, kind = "station", label = "Gunsbach - Griesbach", uic = "8718238", pos = [48.04152, 7.17484], measured = true },
+  { km = 17.13, kind = "station", label = "Munster Badischhof", uic = "8738654", pos = [48.03911, 7.15288], measured = true },
+  { km = 17.84, kind = "signal", label = "C23222", signal = "main", measured = true },
+  { km = 18.175, kind = "signal", label = "Cv23220", signal = "main", measured = true },
+  { km = 18.32, kind = "signal", label = "C23225", signal = "main", measured = true },
+  { km = 18.42, kind = "signal", label = "3V", signal = "ref", measured = true },
+  { km = 18.515, kind = "signal", label = "C23214", signal = "main", measured = true },
+  { km = 18.539, kind = "station", label = "Munster", uic = "8718239", pos = [48.03809, 7.13493], measured = true },
+  { km = 18.675, kind = "signal", label = "Cv23213", signal = "main", measured = true },
+  { km = 19.03, kind = "signal", label = "C23211", signal = "main", measured = true },
+  { km = 19.75, kind = "station", label = "Luttenbach-près-Munster", uic = "8718254", pos = [48.03527, 7.11861], measured = true },
+  { km = 21.095, kind = "station", label = "Breitenbach", uic = "8718265", pos = [48.02845, 7.10396], measured = true },
+  { km = 22.447, kind = "station", label = "Muhlbach-sur-Munster", uic = "8718273", pos = [48.02448, 7.08744], measured = true },
+  { km = 24.156, kind = "station", label = "Metzeral", uic = "8718281", pos = [48.01377, 7.07343], measured = true },
+  { km = 24.204, kind = "signal", label = "TT", signal = "ref", measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.321, kmTo = 1.332, length = 11 },
+  { kind = "bridge", kmFrom = 6.292, kmTo = 6.304, length = 12 },
+  { kind = "bridge", kmFrom = 18.033, kmTo = 18.08, length = 46 },
+  { kind = "bridge", kmFrom = 23.949, kmTo = 23.988, length = 37 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "c{ldHmgzk@iHmBwFEaEpB}DbGq\\vjAeCtOoP|iEr@fR|PvaB", v = 70 },
+  { line = "{wndH_bmk@xDd`@" },
+  { line = "arndHy`lk@rCbI", v = 70 },
+  { line = "mmndHuvkk@dpAd_CrHlKh]l`@nIzNnmBl|ElD|JxGzY", v = 100 },
+  { line = "amfdHot}j@BJ" },
+  { line = "}lfdHct}j@rBjKrAdMrF~sAKpZqD`|@LpQv@`LbM~bAdCtXlAt[Tdi@", v = 100 },
+  { line = "kmedHwgqj@Exc@" },
+  { line = "qmedH}bpj@@fUjEz\\fPbt@tDbSvIrOtFdO~GrMlQjd@l@nF~Bdo@nJjf@pGfWzAdDnBtBxPtHzJ~OvR~E", v = 60 },
+]
+posts = [[0, 48.07618, 7.34855], [1, 48.08276, 7.34244], [2, 48.08641, 7.33074], [3, 48.0876, 7.31718], [4, 48.08878, 7.30381], [5, 48.08759, 7.29067], [6, 48.08535, 7.27769], [7, 48.07987, 7.2673], [8, 48.0737, 7.25754], [9, 48.06695, 7.24868], [10, 48.06078, 7.23904], [11, 48.05541, 7.22826], [12, 48.05005, 7.21747], [13, 48.0447, 7.20664], [14, 48.04182, 7.19409], [15, 48.04096, 7.18115], [16, 48.04187, 7.16746], [17, 48.0394, 7.15457], [18, 48.03818, 7.14132], [19, 48.03791, 7.12797], [20, 48.03434, 7.11584], [21, 48.029, 7.10499], [22, 48.02554, 7.09316], [23, 48.02241, 7.08106], [24, 48.01505, 7.07387]]

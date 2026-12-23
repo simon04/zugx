@@ -1,0 +1,112 @@
+id = "226310"
+ref = "226310"
+name = "Raccordement d'interconnexion nord-sud (LGV)"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 2.309
+kmTo = 56.83
+length = 54.109
+speeds = [[2.309, 6.993, 230, 230], [6.993, 7.172, 80, 80], [7.172, 7.356, 60, 60], [7.356, 8.271, 80, 80], [8.271, 10.566, 230, 230], [10.566, 52.649, 270, 270], [52.649, 56.83, 220, 220]]
+curves = [[8.877, 10.705, 2190], [52.689, 55.407, 2640], [55.758, 56.189, 2320]]
+points = [
+  { km = 6.808, kind = "station", label = "Parking PX", pos = [49.01006, 2.57064] },
+  { km = 7.768, kind = "station", label = "Terminal 2 Gare", pos = [49.00471, 2.57164] },
+  { km = 7.843, kind = "station", label = "Aéroport Charles de Gaulle 2 TGV", uic = "8727149", pos = [49.00402, 2.57111] },
+  { km = 7.843, kind = "station", label = "Aéroport Charles de Gaulle 2 TGV (RER)", uic = "8700147", pos = [49.00397, 2.57067] },
+  { km = 31.34, kind = "station", label = "Marne-la-Vallée Chessy", uic = "8711184", pos = [48.8704, 2.78283] },
+  { km = 31.396, kind = "station", label = "Marne-la-Vallée - Chessy", uic = "8775499", pos = [48.86991, 2.78217] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 4.972, kmTo = 5.201, length = 187 },
+  { kind = "tunnel", kmFrom = 5.479, kmTo = 5.552, length = 60 },
+  { kind = "tunnel", kmFrom = 5.601, kmTo = 5.674, length = 59 },
+  { kind = "tunnel", kmFrom = 6.577, kmTo = 8.863, length = 2319 },
+  { kind = "tunnel", kmFrom = 8.875, kmTo = 9.135, length = 264 },
+  { kind = "bridge", kmFrom = 10.566, kmTo = 10.589, length = 23 },
+  { kind = "bridge", kmFrom = 11.062, kmTo = 11.144, length = 83 },
+  { kind = "bridge", kmFrom = 11.534, kmTo = 11.565, length = 31 },
+  { kind = "bridge", kmFrom = 14.053, kmTo = 14.114, length = 62 },
+  { kind = "bridge", kmFrom = 16.119, kmTo = 16.133, length = 15 },
+  { kind = "tunnel", kmFrom = 19.894, kmTo = 19.974, length = 82 },
+  { kind = "bridge", kmFrom = 21.278, kmTo = 21.559, length = 286 },
+  { kind = "tunnel", kmFrom = 21.743, kmTo = 21.826, length = 85 },
+  { kind = "bridge", kmFrom = 24.18, kmTo = 24.43, length = 255 },
+  { kind = "tunnel", kmFrom = 27.166, kmTo = 27.327, length = 162 },
+  { kind = "bridge", kmFrom = 27.382, kmTo = 28.58, length = 1198 },
+  { kind = "tunnel", kmFrom = 31.121, kmTo = 31.763, length = 678 },
+  { kind = "tunnel", kmFrom = 32.797, kmTo = 33.083, length = 286 },
+  { kind = "bridge", kmFrom = 35.476, kmTo = 35.6, length = 124 },
+  { kind = "bridge", kmFrom = 35.839, kmTo = 35.855, length = 16 },
+  { kind = "bridge", kmFrom = 47.207, kmTo = 47.229, length = 21 },
+  { kind = "bridge", kmFrom = 47.385, kmTo = 47.443, length = 58 },
+  { kind = "bridge", kmFrom = 47.961, kmTo = 47.97, length = 10 },
+  { kind = "bridge", kmFrom = 51.961, kmTo = 51.974, length = 13 },
+  { kind = "bridge", kmFrom = 55.952, kmTo = 55.997, length = 44 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "g{ijH}ctN|xBmN", v = 230 },
+  { line = "iafjHkstNlIw@", tunnel = true, v = 230 },
+  { line = "{vejHcutNtKeA", v = 230 },
+  { line = "ejejHiwtNhBQ", tunnel = true, v = 230 },
+  { line = "{fejH{wtNfAI", v = 230 },
+  { line = "sdejHextNhBM", tunnel = true, v = 230 },
+  { line = "iaejHsxtNtk@qD", v = 230 },
+  { line = "stcjHe~tNfVyA", tunnel = true, v = 230 },
+  { line = "k}bjH_auNfIc@", tunnel = true, v = 80 },
+  { line = "csbjHcbuNqIV", tunnel = true, v = 60 },
+  { line = "u}bjHkauNbs@kE", tunnel = true, v = 80 },
+  { line = "qiajHwguNv`@oC", tunnel = true, v = 230 },
+  { line = "yg`jHgluNTC", v = 230 },
+  { line = "cg`jHkluNpM_C", tunnel = true, v = 230 },
+  { line = "qx_jHkpuN~PgHxPeM~NmQjNiX", v = 230 },
+  { line = "ku}iHqswNhmBa|FzGuVnGq\\nF{f@pBsi@Oad@iDiiAHw\\hAe[jBgVpCgUva@qhC", v = 270 },
+  { line = "ccxiHwxnO`AgE", tunnel = true, v = 270 },
+  { line = "aaxiH__oOfLw`@nMuZhQyYhTiW", v = 270 },
+  { line = "u}uiHqorOxBgC", tunnel = true, v = 270 },
+  { line = "{yuiHysrO~vAw_BjL}N~~B{|D", v = 270 },
+  { line = "otniHkb|OpEsH", tunnel = true, v = 270 },
+  { line = "}mniH_l|OfQ_WtSmSjVoObV}I", v = 270 },
+  { line = "oxkiH{s~Of@M", tunnel = true, v = 270 },
+  { line = "gwkiHit~OtRiD~U}@v_A`G", v = 270 },
+  { line = "ykhiHos~Ozd@rE", tunnel = true, v = 270 },
+  { line = "}egiH{l~OvYlD", v = 270 },
+  { line = "ekfiHmg~OTB", tunnel = true, v = 270 },
+  { line = "ojfiHig~OD?", v = 270 },
+  { line = "ijfiHig~OTB", tunnel = true, v = 270 },
+  { line = "sifiHeg~Or^lD", v = 270 },
+  { line = "_jeiHwa~OF@", tunnel = true, v = 270 },
+  { line = "wieiHua~OJ@", v = 270 },
+  { line = "kieiHsa~O|N|A", tunnel = true, v = 270 },
+  { line = "mydiHu~}OlAL", v = 270 },
+  { line = "_wdiHg~}Od@F", tunnel = true, v = 270 },
+  { line = "yudiH_~}O|xAlNzPv@h\\u@dM}ApPsDxRaHhQgJlsDu`CnXqLz[kHfUiBnS?jqC~JzVnCvObErLxE|MxHnMzJ~M`Nhw@~|@`T~YjJlPbLhW|tBnqF", v = 270 },
+  { line = "k`ghH{ouOvKr\\jEtRnCrPhEde@z@tc@_@xVgBlYcDnWeLnr@oHhdA", v = 220 },
+]
+posts = [[3, 49.03882, 2.56653], [4, 49.03149, 2.56743], [5, 49.02417, 2.56841], [6, 49.01686, 2.56952], [7, 49.00831, 2.57057], [8, 49.00256, 2.5714], [9, 48.99345, 2.57258], [10, 48.98516, 2.57821], [11, 48.97926, 2.58876], [12, 48.97421, 2.60039], [13, 48.96917, 2.61201], [14, 48.96412, 2.62364], [15, 48.96033, 2.63627], [16, 48.9593, 2.65005], [17, 48.96023, 2.66391], [18, 48.95911, 2.67768], [19, 48.95597, 2.69077], [20, 48.95254, 2.70368], [21, 48.94716, 2.71488], [22, 48.93997, 2.72347], [23, 48.93255, 2.73163], [24, 48.92519, 2.73989], [25, 48.91859, 2.74954], [26, 48.91206, 2.75929], [27, 48.90562, 2.76888], [28, 48.89879, 2.77773], [29, 48.89059, 2.78321], [30, 48.88169, 2.78468], [31, 48.87359, 2.78363], [32, 48.86416, 2.78192], [33, 48.85489, 2.78024], [34, 48.84596, 2.77868], [35, 48.83702, 2.77729], [36, 48.82808, 2.77836], [37, 48.81959, 2.78274], [38, 48.81147, 2.78861], [39, 48.80336, 2.79447], [40, 48.79524, 2.80032], [41, 48.78689, 2.80531], [42, 48.778, 2.80714], [43, 48.76903, 2.80652], [44, 48.76005, 2.80579], [45, 48.75108, 2.80497], [46, 48.74243, 2.80143], [47, 48.73481, 2.79428], [48, 48.72754, 2.78626], [49, 48.72113, 2.77676], [50, 48.71578, 2.76581], [51, 48.71045, 2.75485], [52, 48.70511, 2.74388], [53, 48.69991, 2.73282], [54, 48.69689, 2.7201], [55, 48.69717, 2.70661], [56, 48.70019, 2.69384]]
+
+[[connections]]
+km = 7.768
+station = "Terminal 2 Gare"
+lines = [
+  { id = "25000", ref = "25000", name = "Voie 3", km = 31.097 },
+]
+
+[[connections]]
+km = 7.843
+station = "Aéroport Charles de Gaulle 2 TGV"
+lines = [
+  { id = "25000", ref = "25000", name = "Voie 3", km = 31.097 },
+]
+
+[[connections]]
+km = 31.34
+station = "Marne-la-Vallée Chessy"
+lines = [
+  { id = "ligne-de-fontenay-sous-bois-a-marne-la-vallee-chessy", name = "Ligne de Fontenay-Sous-Bois à Marne-la-Vallée Chessy", km = 27.657 },
+]

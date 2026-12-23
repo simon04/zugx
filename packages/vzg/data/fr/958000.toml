@@ -1,0 +1,54 @@
+id = "958000"
+ref = "958000"
+name = "Ligne de Bondy à Aulnay-sous-Bois"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 1.423
+kmTo = 6.439
+length = 5.013
+speeds = [[1.423, 2.964, 50, 50], [2.964, 4.258, "", ""], [4.258, 6.153, 50, 50], [6.153, 6.194, "", ""], [6.194, 6.439, 50, 50]]
+curves = [[1.523, 1.662, 1500], [1.672, 1.932, 390], [3.607, 3.76, 400], [3.768, 3.838, 130], [3.848, 4.01, 560], [4.719, 5.273, 710], [5.553, 6.335, 560]]
+points = [
+  { km = 1.553, kind = "station", label = "Les Coquetiers", uic = "8711384", pos = [48.89251, 2.4994] },
+  { km = 2.303, kind = "station", label = "Allée de la Tour Rendez-Vous", uic = "8711387", pos = [48.89715, 2.50641] },
+  { km = 3.037, kind = "station", label = "Les Pavillons-sous-Bois", uic = "8711385", pos = [48.90246, 2.51172] },
+  { km = 3.696, kind = "station", label = "Gargan", uic = "8711386", pos = [48.90738, 2.5166], measured = true },
+  { km = 4.658, kind = "station", label = "Lycée Henri Sellier", uic = "8798871", pos = [48.91609, 2.51506] },
+  { km = 5.324, kind = "station", label = "L'Abbaye", uic = "8711388", pos = [48.92195, 2.51646] },
+  { km = 5.893, kind = "station", label = "Freinville Sevran", uic = "8711389", pos = [48.92649, 2.51912] },
+  { km = 6.439, kind = "station", label = "Rougemont Chanteloup", uic = "8743179", pos = [48.93089, 2.51516] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 4.009, kmTo = 4.258, length = 246, name = "viaduc de Gargan" },
+  { kind = "bridge", kmFrom = 6.153, kmTo = 6.194, length = 40 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "igliHkyfN]mFsBkMcDwIis@et@", v = 50 },
+  { line = "ieniHcoiNe^c^eE_CyHQuPdD" },
+  { line = "efpiHsmjNa[dHeIXqEq@yEsBkSuP_GiCiJCaI`E", v = 50 },
+  { line = "qksiH{xjN{@z@" },
+  { line = "mmsiH_wjNmE~E_CfE", v = 50 },
+]
+posts = [[2, 48.89487, 2.5041], [3, 48.90239, 2.51166], [4, 48.91026, 2.51694], [5, 48.91915, 2.51475], [6, 48.92748, 2.5189]]
+
+[[connections]]
+km = 1.553
+station = "Les Coquetiers"
+lines = [
+  { id = "70000", ref = "70000", name = "Ligne de Noisy-le-sec à Strasbourg-Ville", km = 11.812 },
+]
+
+[[connections]]
+km = 6.439
+station = "Rougemont Chanteloup"
+lines = [
+  { id = "229000", ref = "229000", name = "Ligne de La Plaine à Hirson et Anor (frontière)", km = 15.939 },
+  { id = "25000", ref = "25000", name = "Voie 3", km = 15.939 },
+  { id = "76000", ref = "76000", name = "Ligne d'Aulnay-sous-Bois à Roissy 2-RER", km = 15.887 },
+]

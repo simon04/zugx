@@ -1,0 +1,43 @@
+id = "292306"
+ref = "292306"
+name = "Raccordement de Saint-André"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 18.519
+kmTo = 19.566
+length = 1.034
+speeds = [[18.519, 19.566, 70, 70]]
+curves = [[18.712, 19.461, 460]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 19.549, kmTo = 19.566, length = 17 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qedtHccmQkJ}N{C_BeDMyH|AeEvCcDxFiCfJ", v = 70 },
+]
+posts = [[19, 50.6568, 3.02453]]
+
+[[tracks]]
+track = "2"
+kmFrom = 18.519
+kmTo = 19.566
+length = 1.041
+speeds = [[18.519, 19.508, 70, 70], [19.508, 19.566, 130, 130]]
+curves = [[18.621, 18.722, 1710], [18.732, 19.464, 470]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 19.549, kmTo = 19.566, length = 17 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qedtHccmQeJcOmC}AyCYuHrAqDlBgDjEsC`I", v = 70 },
+  { line = "csetHo`mQi@vC", v = 130 },
+]
+posts = [[19, 50.65679, 3.02459]]

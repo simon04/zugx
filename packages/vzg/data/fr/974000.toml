@@ -1,0 +1,124 @@
+id = "974000"
+ref = "974000"
+name = "Ligne de Saint-Cloud à Saint-Nom-la-Bretèche"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 14.804
+kmTo = 30.115
+length = 15.408
+speeds = [[14.804, 29.267, 90, 90], [29.267, 29.655, 30, 30], [29.655, 29.893, 40, 40], [29.893, 30.115, 30, 30]]
+curves = [[14.902, 15.114, 430], [15.17, 15.826, 400], [15.89, 16.614, 560], [16.775, 17.153, 640], [18.641, 19.12, 490], [19.13, 19.17, 2460], [19.18, 19.31, 860], [19.53, 19.73, 550], [19.999, 20.309, 500], [21.237, 21.707, 490], [22.146, 22.326, 420], [22.566, 23.175, 410], [23.225, 23.674, 600], [23.734, 23.914, 540], [23.974, 24.433, 470], [24.513, 25.102, 410], [25.112, 25.172, 1470], [25.541, 25.724, 610], [26.47, 26.97, 500], [27.479, 27.768, 510], [27.838, 28.247, 400], [28.457, 28.966, 500], [29.036, 29.444, 400], [29.454, 29.484, 2290], [29.493, 30.015, 250]]
+points = [
+  { km = 16.697, kind = "station", label = "Garches - Marnes-la-Coquette", uic = "8738225", pos = [48.8383, 2.18713] },
+  { km = 16.753, kind = "stop", label = "Garches - Marnes la Coquette", uic = "8738225", pos = [48.83789, 2.18666] },
+  { km = 19.425, kind = "station", label = "Vaucresson", uic = "8738226", pos = [48.83674, 2.15242] },
+  { km = 20.689, kind = "station", label = "La Celle-Saint-Cloud", uic = "8738243", pos = [48.84269, 2.13816] },
+  { km = 22.196, kind = "station", label = "Bougival", uic = "8738244", pos = [48.85419, 2.13211] },
+  { km = 23.497, kind = "station", label = "Louveciennes", uic = "8738245", pos = [48.86122, 2.12308] },
+  { km = 25.964, kind = "station", label = "Marly-le-Roi", uic = "8738246", pos = [48.87147, 2.09668] },
+  { km = 27.586, kind = "station", label = "L'Étang-la-Ville", uic = "8738247", pos = [48.86814, 2.07684] },
+  { km = 29.859, kind = "stop", label = "Saint-Nom-la-Bretèche", uic = "8738248", pos = [48.86741, 2.05119] },
+  { km = 29.893, kind = "signal", signal = "main", dir = 1 },
+  { km = 29.906, kind = "station", label = "Saint-Nom-la-Bretèche - Forêt de Marly", uic = "8738248", pos = [48.86781, 2.05094] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 15.03, kmTo = 15.04, length = 10 },
+  { kind = "bridge", kmFrom = 15.451, kmTo = 15.463, length = 13 },
+  { kind = "bridge", kmFrom = 15.485, kmTo = 15.498, length = 13 },
+  { kind = "bridge", kmFrom = 16.011, kmTo = 16.085, length = 80 },
+  { kind = "tunnel", kmFrom = 19.13, kmTo = 19.214, length = 85, name = "Tunnel de La Marche" },
+  { kind = "tunnel", kmFrom = 19.756, kmTo = 20.042, length = 286, name = "Tunnel du Butard" },
+  { kind = "bridge", kmFrom = 21.103, kmTo = 21.126, length = 23 },
+  { kind = "bridge", kmFrom = 22.498, kmTo = 22.508, length = 10 },
+  { kind = "bridge", kmFrom = 23.641, kmTo = 23.653, length = 12 },
+  { kind = "tunnel", kmFrom = 24.221, kmTo = 24.378, length = 157, name = "Tunnel de Louveciennes" },
+  { kind = "bridge", kmFrom = 25.211, kmTo = 25.237, length = 26 },
+  { kind = "bridge", kmFrom = 25.301, kmTo = 25.582, length = 281 },
+  { kind = "bridge", kmFrom = 25.641, kmTo = 25.66, length = 18 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mebiH{wnLjErNnKbOzAhFr@hH@rGkApJyAdEaF`JwBbIe@tGDxLxA|M`M~[rAnGn@jHnNzcCy@lOuA`GqBtE", v = 90 },
+  { line = "qbaiHq_dLgBhD", tunnel = true, v = 90 },
+  { line = "yeaiHgzcL_KjZ_BpK", v = 90 },
+  { line = "ytaiHirbLwChV", tunnel = true, v = 90 },
+  { line = "qyaiH_{aLkBdIsC|Fyf@pv@uFpFyDxAaETab@yEkRvC{GlEoClFgBtH[nEEtQgBpNyHdSyE|PiEjH", v = 90 },
+  { line = "g_giHox{K}FrD", tunnel = true, v = 90 },
+  { line = "eggiH{r{KeIfA{DdBcEjFsCpJg@|HE|n@cHdmAj@bKhBhInUxf@|EpGbNxI~C|FzAzGvB~Xa@fOsBxJ}HtOoB`J", v = 90 },
+  { line = "yagiHe~pKYjHZlMw@`H", v = 30 },
+  { line = "ocgiHi}oKqCnFcElB", v = 40 },
+  { line = "engiHkroKqDc@iD_C", v = 30 },
+]
+posts = [[15, 48.83979, 2.20837], [16, 48.83916, 2.19647], [17, 48.83668, 2.18381], [18, 48.83497, 2.1704], [19, 48.83443, 2.15702], [20, 48.8387, 2.14518], [21, 48.84474, 2.13526], [22, 48.8528, 2.13178], [23, 48.86082, 2.12815], [24, 48.864, 2.11576], [25, 48.87096, 2.10835], [26, 48.87166, 2.09505], [27, 48.87118, 2.08217], [28, 48.8644, 2.07352], [29, 48.86442, 2.06111], [30, 48.86853, 2.05126]]
+
+[[tracks]]
+track = "2"
+kmFrom = 14.804
+kmTo = 30.115
+length = 15.409
+speeds = [[14.804, 16.483, 90, 90], [16.483, 16.921, 60, 60], [16.921, 29.267, 90, 90], [29.267, 29.655, 30, 30], [29.655, 29.893, 40, 40], [29.893, 30.115, 30, 30]]
+curves = [[14.902, 15.114, 430], [15.17, 15.816, 400], [15.826, 15.863, 1500], [15.872, 15.918, 1630], [15.927, 16.195, 380], [16.204, 16.655, 590], [16.665, 16.815, 2110], [16.825, 17.142, 500], [18.64, 19.119, 490], [19.129, 19.169, 2310], [19.179, 19.319, 980], [19.529, 19.728, 550], [19.998, 20.318, 500], [21.236, 21.706, 490], [22.145, 22.325, 420], [22.574, 23.174, 410], [23.224, 23.673, 600], [23.733, 23.923, 600], [23.933, 23.973, 2300], [23.983, 24.432, 460], [24.512, 25.101, 410], [25.111, 25.171, 1440], [25.54, 25.723, 610], [26.469, 26.968, 500], [27.478, 27.767, 510], [27.837, 28.246, 400], [28.456, 28.975, 500], [29.045, 29.443, 400], [29.453, 29.482, 2570], [29.492, 30.014, 250]]
+points = [
+  { km = 16.699, kind = "stop", label = "Garches - Marnes la Coquette", pos = [48.83828, 2.18715] },
+  { km = 16.699, kind = "station", label = "Garches - Marnes-la-Coquette", uic = "8738225", pos = [48.8383, 2.18713] },
+  { km = 19.425, kind = "station", label = "Vaucresson", uic = "8738226", pos = [48.83674, 2.15242] },
+  { km = 20.689, kind = "station", label = "La Celle-Saint-Cloud", uic = "8738243", pos = [48.84269, 2.13816] },
+  { km = 22.196, kind = "station", label = "Bougival", uic = "8738244", pos = [48.85419, 2.13211] },
+  { km = 23.497, kind = "station", label = "Louveciennes", uic = "8738245", pos = [48.86122, 2.12308] },
+  { km = 25.964, kind = "station", label = "Marly-le-Roi", uic = "8738246", pos = [48.87147, 2.09668] },
+  { km = 27.586, kind = "station", label = "L'Étang-la-Ville", uic = "8738247", pos = [48.86814, 2.07684] },
+  { km = 29.859, kind = "stop", label = "Saint-Nom-la-Bretèche", uic = "8738248", pos = [48.86741, 2.05119] },
+  { km = 29.893, kind = "signal", signal = "main", dir = 1 },
+  { km = 29.906, kind = "station", label = "Saint-Nom-la-Bretèche - Forêt de Marly", uic = "8738248", pos = [48.86781, 2.05094] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 15.03, kmTo = 15.04, length = 10 },
+  { kind = "bridge", kmFrom = 15.451, kmTo = 15.463, length = 13 },
+  { kind = "bridge", kmFrom = 15.485, kmTo = 15.498, length = 13 },
+  { kind = "bridge", kmFrom = 16.011, kmTo = 16.085, length = 80 },
+  { kind = "tunnel", kmFrom = 19.13, kmTo = 19.214, length = 85, name = "Tunnel de La Marche" },
+  { kind = "tunnel", kmFrom = 19.756, kmTo = 20.042, length = 286, name = "Tunnel du Butard" },
+  { kind = "bridge", kmFrom = 21.103, kmTo = 21.126, length = 23 },
+  { kind = "bridge", kmFrom = 22.498, kmTo = 22.508, length = 10 },
+  { kind = "bridge", kmFrom = 23.641, kmTo = 23.653, length = 12 },
+  { kind = "tunnel", kmFrom = 24.221, kmTo = 24.378, length = 157, name = "Tunnel de Louveciennes" },
+  { kind = "bridge", kmFrom = 25.211, kmTo = 25.237, length = 26 },
+  { kind = "bridge", kmFrom = 25.301, kmTo = 25.582, length = 281 },
+  { kind = "bridge", kmFrom = 25.641, kmTo = 25.66, length = 18 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mebiH{wnLjErNvHvJhBpD~AvG^xFI|HaAbHaJvRcBlIKvSfAjK", v = 90 },
+  { line = "u|aiH_tjLtC`KrHzP", v = 60 },
+  { line = "knaiHaviLzBvMzNheCE|Ho@vGuA`GqBtE", v = 90 },
+  { line = "qbaiHq_dLgBhD", tunnel = true, v = 90 },
+  { line = "yeaiHgzcL_KjZ_BpK", v = 90 },
+  { line = "ytaiHirbLwChV", tunnel = true, v = 90 },
+  { line = "qyaiH_{aLkBdIsC|Fyf@pv@uFpFyDxAaETab@yEkRvC{GlEoClFgBtH[nEEtQgBpNyHdSyE|PiEjH", v = 90 },
+  { line = "g_giHox{K}FrD", tunnel = true, v = 90 },
+  { line = "eggiH{r{KeIfA{DdBcEjFsCpJg@|HE|n@cHdmAj@bKhBhInUxf@|EpGbNxI~C|FzAzGvB~Xa@fOsBxJ}HtOoB`J", v = 90 },
+  { line = "yagiHe~pKYjHZlMw@`H", v = 30 },
+  { line = "ocgiHi}oKqCnFcElB", v = 40 },
+  { line = "engiHkroKqDc@iD_C", v = 30 },
+]
+posts = [[15, 48.83979, 2.20837], [16, 48.83916, 2.19647], [17, 48.83668, 2.18381], [18, 48.83497, 2.1704], [19, 48.83443, 2.15702], [20, 48.8387, 2.14518], [21, 48.84474, 2.13526], [22, 48.8528, 2.13178], [23, 48.86082, 2.12815], [24, 48.864, 2.11576], [25, 48.87096, 2.10835], [26, 48.87166, 2.09505], [27, 48.87118, 2.08217], [28, 48.8644, 2.07352], [29, 48.86442, 2.06111], [30, 48.86853, 2.05126]]
+
+[[connections]]
+km = 29.859
+station = "Saint-Nom-la-Bretèche"
+lines = [
+  { id = "990000", ref = "990000", name = "Ligne de la Grande Ceinture de Paris", km = 134.009 },
+]
+
+[[connections]]
+km = 29.906
+station = "Saint-Nom-la-Bretèche - Forêt de Marly"
+lines = [
+  { id = "990000", ref = "990000", name = "Ligne de la Grande Ceinture de Paris", km = 134.047 },
+]

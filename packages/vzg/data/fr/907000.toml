@@ -1,0 +1,34 @@
+id = "907000"
+ref = "907000"
+name = "Ligne de Saint-Rambert d'Albon à Rives"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 571.522
+kmTo = 571.953
+length = 0.433
+speeds = [[571.522, 571.863, "", ""], [571.863, 571.953, 30, 30]]
+curves = []
+points = [
+  { km = 571.729, kind = "station", label = "Saint-Rambert-d'Albon", uic = "8776110", pos = [45.29777, 4.81039], measured = true, ele = 144 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 571.668, kmTo = 571.682, length = 14 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "sqnsGamj\\rQwE" },
+  { line = "__nsGysj\\rC}A", v = 30 },
+]
+posts = []
+
+[[connections]]
+km = 571.729
+station = "Saint-Rambert-d'Albon"
+lines = [
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", km = 571.729 },
+]

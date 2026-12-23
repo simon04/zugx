@@ -1,0 +1,69 @@
+id = "569000"
+ref = "569000"
+name = "Ligne des Aubrais à Orléans"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 118.23
+kmTo = 121.05
+length = 2.787
+speeds = [[118.23, 119.299, "", ""], [119.299, 120.48, 60, 60], [120.48, 121.05, "", ""]]
+curves = [[118.947, 119.215, 560], [120.103, 120.274, 670], [120.284, 120.485, 2470]]
+points = [
+  { km = 118.58, kind = "signal", signal = "speed_limit_distant", dir = 1, measured = true },
+  { km = 118.6, kind = "signal", signal = "main", dir = -1, measured = true },
+  { km = 118.881, kind = "stop", label = "Les Aubrais - Voie 3", uic = "8754301", pos = [47.9267, 1.90627], measured = true },
+  { km = 118.886, kind = "station", label = "Les Aubrais", uic = "8754301", pos = [47.92668, 1.90631] },
+  { km = 119.063, kind = "signal", signal = "main,route,route_distant,speed_limit,speed_limit_distant", dir = 1, measured = true },
+  { km = 119.533, kind = "signal", signal = "main,speed_limit,speed_limit_distant", dir = 1, measured = true },
+  { km = 121.008, kind = "station", label = "Orléans", uic = "8754300", pos = [47.9078, 1.90466] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wzpcHixrJdj@_RzEc@jGV" },
+  { line = "i`ocHuksJpo@fDzO|B", v = 60 },
+  { line = "{~lcHobsJl]nB" },
+]
+posts = [[119, 47.92597, 1.90657], [120, 47.91719, 1.90599], [121, 47.90845, 1.90468]]
+
+[[tracks]]
+track = "2"
+kmFrom = 118.078
+kmTo = 121.05
+length = 2.947
+speeds = [[118.078, 119.37, "", ""], [119.37, 120.452, 60, 60], [120.452, 120.48, 30, 30], [120.48, 121.05, "", ""]]
+curves = [[118.943, 119.226, 610], [120.106, 120.256, 700], [120.346, 120.456, 840]]
+points = [
+  { km = 118.222, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 118.442, kind = "signal", signal = "speed_limit_distant", dir = 1, measured = true },
+  { km = 118.6, kind = "signal", signal = "main", dir = -1, measured = true },
+  { km = 118.602, kind = "signal", signal = "shunting_route,speed_limit,speed_limit_distant", dir = -1, measured = true },
+  { km = 118.881, kind = "stop", label = "Les Aubrais - Voie 4", uic = "8754301", pos = [47.92667, 1.90613], measured = true },
+  { km = 118.886, kind = "station", label = "Les Aubrais", uic = "8754301", pos = [47.92668, 1.90631] },
+  { km = 119.067, kind = "signal", signal = "main,route,speed_limit", dir = 1, measured = true },
+  { km = 119.164, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = -1, measured = true },
+  { km = 119.588, kind = "signal", signal = "main", dir = -1, measured = true },
+  { km = 121.008, kind = "station", label = "Orléans", uic = "8754300", pos = [47.9078, 1.90466] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wzpcHixrJfk@mQrE]|IX" },
+  { line = "}|ncH{jsJnk@rC~NxB", v = 60 },
+  { line = "m`mcHmbsJp@A", v = 30 },
+  { line = "{~lcHobsJl]nB" },
+]
+posts = [[119, 47.92594, 1.90643], [120, 47.91722, 1.90595], [121, 47.90845, 1.90468]]
+
+[[connections]]
+km = 118.886
+station = "Les Aubrais"
+lines = [
+  { id = "556000", ref = "556000", name = "Ligne de Chartres à Orléans", km = 118.886 },
+  { id = "570000", ref = "570000", name = "Ligne de Paris-Austerlitz à Bordeaux-Saint-Jean", km = 118.886 },
+  { id = "590000", ref = "590000", name = "Ligne des Aubrais - Orléans à Montauban-Ville-Bourbon", km = 118.886 },
+]

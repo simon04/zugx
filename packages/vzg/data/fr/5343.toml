@@ -1,0 +1,27 @@
+id = "5343"
+ref = "5343"
+name = "Raccordement de Baudrecourt"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.011
+kmTo = 5.182
+length = 5.175
+speeds = [[0.011, 4.418, 170, 170], [4.418, 5.182, 150, 150]]
+curves = [[0.601, 1.841, 1160], [2.737, 3.537, 1250], [3.947, 4.487, 1030]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 1.058, kmTo = 1.106, length = 48 },
+  { kind = "bridge", kmFrom = 3.476, kmTo = 3.52, length = 44 },
+  { kind = "bridge", kmFrom = 3.775, kmTo = 4.063, length = 288 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "iqyiH}~af@fKcbAZoQu@uSwB{OsDsNye@{fAuD}KcCeLiCwWcAam@PgQfBsQ", v = 170 },
+  { line = "ob{iHmwlf@`Jwe@`DyT", v = 150 },
+]
+posts = [[1, 48.95827, 6.41823], [2, 48.9617, 6.43051], [3, 48.96729, 6.44127], [4, 48.96886, 6.45462], [5, 48.96618, 6.46756]]

@@ -1,0 +1,216 @@
+id = "973000"
+ref = "973000"
+name = "Ligne de Paris-Saint-Lazare à Versailles-Rive-Droite"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.229
+kmTo = 22.872
+length = 22.587
+speeds = [[0.229, 0.277, 30, 30], [0.277, 0.281, "", ""], [0.281, 0.442, 30, 30], [0.442, 0.532, "", ""], [0.532, 1.531, 60, 60], [1.531, 6.613, 70, 70], [6.613, 16.585, 90, 90], [16.585, 21.659, 110, 110], [21.659, 22.522, 80, 80], [22.522, 22.872, "", ""]]
+curves = [[0.446, 0.646, 450], [0.656, 0.756, 1830], [1.246, 1.516, 520], [1.526, 1.686, 660], [1.966, 2.126, 720], [2.136, 2.296, 870], [2.926, 3.076, 630], [3.086, 3.246, 490], [3.256, 3.386, 1910], [4.376, 5.534, 910], [7.977, 8.945, 890], [9.005, 9.608, 950], [10.801, 11.281, 1140], [12.254, 12.685, 1480], [13.421, 13.58, 960], [13.59, 14.752, 820], [14.992, 15.822, 790], [16.962, 17.612, 790], [17.832, 18.282, 1030], [18.802, 19.892, 1030], [21.082, 21.712, 1030], [21.852, 22.312, 1040]]
+points = [
+  { km = 0.335, kind = "station", label = "Europe", pos = [48.87877, 2.32228] },
+  { km = 0.726, kind = "station", label = "Rome", pos = [48.8823, 2.32133] },
+  { km = 1.571, kind = "station", label = "Pont Cardinet", uic = "8738111", pos = [48.88951, 2.31534] },
+  { km = 3.199, kind = "station", label = "Clichy - Levallois", uic = "8738112", pos = [48.89759, 2.29735] },
+  { km = 4.644, kind = "station", label = "Asnières-sur-Seine", uic = "8738113", pos = [48.9059, 2.28348] },
+  { km = 5.7, kind = "station", label = "Bécon-les-Bruyères", uic = "8738200", pos = [48.90556, 2.26878] },
+  { km = 6.05, kind = "signal", label = "140619", signal = "electricity", dir = 1, measured = true },
+  { km = 6.553, kind = "signal", label = "140631", signal = "electricity", dir = 1, measured = true },
+  { km = 6.635, kind = "signal", label = "140632", signal = "electricity", dir = 1, measured = true },
+  { km = 7.399, kind = "station", label = "Courbevoie", uic = "8738220", pos = [48.89827, 2.24832] },
+  { km = 8.41, kind = "stop", label = "La Défense", uic = "8738221", pos = [48.89264, 2.23731] },
+  { km = 8.46, kind = "station", label = "La Défense - Grande Arche", uic = "8738221;8773143", pos = [48.89225, 2.23692] },
+  { km = 8.49, kind = "signal", signal = "main", dir = 1, measured = true },
+  { km = 9.59, kind = "station", label = "Puteaux", uic = "8738238", pos = [48.88342, 2.23372] },
+  { km = 11.084, kind = "station", label = "Suresnes Mont-Valérien", uic = "8738237", pos = [48.87173, 2.22103] },
+  { km = 11.171, kind = "stop", label = "Suresnes-Mont-Valérien", uic = "8738237", pos = [48.87096, 2.22075] },
+  { km = 12.831, kind = "station", label = "Le Val d'Or", uic = "8738236", pos = [48.85639, 2.21657] },
+  { km = 14.083, kind = "station", label = "Saint-Cloud", pos = [48.84613, 2.21762], uic = "8738235" },
+  { km = 16.585, kind = "station", label = "Sèvres Ville-d'Avray", uic = "8738234", pos = [48.82741, 2.20076] },
+  { km = 18.571, kind = "station", label = "Chaville Rive Droite", uic = "8738233", pos = [48.81234, 2.18806] },
+  { km = 20.352, kind = "station", label = "Viroflay Rive Droite", uic = "8738288", pos = [48.80549, 2.16831] },
+  { km = 21.659, kind = "station", label = "Montreuil", uic = "8738287", pos = [48.80652, 2.15111] },
+  { km = 22.651, kind = "signal", signal = "main,route", dir = -1 },
+  { km = 22.868, kind = "station", label = "Versailles Rive Droite", uic = "8738286", pos = [48.80958, 2.13571] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.284, kmTo = 0.39, length = 106 },
+  { kind = "tunnel", kmFrom = 0.7, kmTo = 1.298, length = 598, name = "Tunnel des Batignolles" },
+  { kind = "bridge", kmFrom = 2.091, kmTo = 2.223, length = 132 },
+  { kind = "bridge", kmFrom = 2.418, kmTo = 2.549, length = 131 },
+  { kind = "bridge", kmFrom = 3.607, kmTo = 3.635, length = 28 },
+  { kind = "bridge", kmFrom = 4.023, kmTo = 4.334, length = 311 },
+  { kind = "bridge", kmFrom = 4.68, kmTo = 4.693, length = 13 },
+  { kind = "bridge", kmFrom = 6.483, kmTo = 6.517, length = 33 },
+  { kind = "bridge", kmFrom = 6.718, kmTo = 6.739, length = 21 },
+  { kind = "bridge", kmFrom = 7.147, kmTo = 7.169, length = 22 },
+  { kind = "bridge", kmFrom = 7.46, kmTo = 7.481, length = 21 },
+  { kind = "bridge", kmFrom = 8.028, kmTo = 8.094, length = 66 },
+  { kind = "tunnel", kmFrom = 8.144, kmTo = 8.923, length = 790 },
+  { kind = "bridge", kmFrom = 9.421, kmTo = 9.448, length = 26 },
+  { kind = "bridge", kmFrom = 9.925, kmTo = 9.946, length = 21 },
+  { kind = "bridge", kmFrom = 11.033, kmTo = 11.06, length = 28 },
+  { kind = "bridge", kmFrom = 11.472, kmTo = 11.482, length = 10 },
+  { kind = "bridge", kmFrom = 12.11, kmTo = 12.14, length = 30 },
+  { kind = "bridge", kmFrom = 12.447, kmTo = 12.461, length = 15 },
+  { kind = "tunnel", kmFrom = 14.214, kmTo = 14.394, length = 180, name = "Tunnel de Montretout" },
+  { kind = "tunnel", kmFrom = 15.914, kmTo = 16.418, length = 504, name = "Tunnel de Ville-d'Avray" },
+  { kind = "tunnel", kmFrom = 19.773, kmTo = 19.894, length = 122 },
+  { kind = "bridge", kmFrom = 20.276, kmTo = 20.294, length = 18 },
+  { kind = "bridge", kmFrom = 20.603, kmTo = 20.613, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qb|hHe``Lv@w\\" },
+  { line = "y`|hH}}`Lt@}TtAiMrB}JnGsR", v = 80 },
+  { line = "ip{hHwacLnDwQnAgSk@klB", v = 110 },
+  { line = "ui{hHcvgLMiI", tunnel = true, v = 110 },
+  { line = "cj{hHm`hLqBeSkBmIoDeK_EqHeEoFuMaK", v = 110 },
+  { line = "mq|hHkhjL}@q@", tunnel = true, v = 110 },
+  { line = "ks|hH}ijLyQ{MoFuFyE{HqJeTeJyL}E{CiGgByVkC", v = 110 },
+  { line = "ir_iH{ylLgHu@", v = 90 },
+  { line = "q{_iHq{lLe[_D", tunnel = true, v = 90 },
+  { line = "ww`iHq`mLiOcDmEoCiGmHcGqNaJga@sG{M", v = 90 },
+  { line = "srbiHitoLmGmG", tunnel = true, v = 90 },
+  { line = "a{biHw|oLeIuE_K}@ig@jFs^t@kK}A_x@sTeJeEcFwDc`AogAaEcCiGoB_Mw@", v = 90 },
+  { line = "knkiHursL}H}@gNsFkFcFuEiI", tunnel = true, v = 90 },
+  { line = "suliHumtLwIcViRom@gMmi@", v = 90 },
+  { line = "}aniHw}wLaVudAuEyVs@gIa@{OTmKbAyKtDcObCcGdZ}m@pQs\\zDkKjNcYlW{c@nNw[", v = 70 },
+  { line = "yjkiHq|bMbCaHhCaE", v = 60 },
+  { line = "kbkiHukcM`[a[", tunnel = true, v = 60 },
+  { line = "ifjiHwgdMzFwF", v = 60 },
+  { line = "m~iiHoodMvCuA" },
+  { line = "uyiiHerdMxAk@", v = 30 },
+  { line = "{viiHqsdMtDqA", tunnel = true, v = 30 },
+  { line = "eqiiHcvdMDA", v = 30 },
+  { line = "_qiiHevdME@" },
+  { line = "eqiiHcvdMsAX", tunnel = true, v = 30 },
+]
+posts = [[22, 48.80823, 2.1469], [21, 48.80533, 2.15948], [20, 48.80554, 2.17313], [19, 48.809, 2.18517], [18, 48.81675, 2.19203], [17, 48.8237, 2.20009], [16, 48.83263, 2.20171], [15, 48.83996, 2.20827], [14, 48.84593, 2.21772], [13, 48.85487, 2.21672], [12, 48.86376, 2.21793], [11, 48.87238, 2.22163], [10, 48.87967, 2.22958], [9, 48.88753, 2.23545], [8, 48.89529, 2.24137], [7, 48.90002, 2.25297], [6, 48.90407, 2.2652], [5, 48.90677, 2.27748], [4, 48.9025, 2.28884], [3, 48.89655, 2.29907], [2, 48.89033, 2.30892], [1, 48.88409, 2.31856]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0.332
+kmTo = 23.01
+length = 22.647
+speeds = [[0.332, 0.442, 30, 30], [0.442, 1.516, 60, 60], [1.516, 6.616, 70, 70], [6.616, 6.724, 90, 90], [6.724, 11.014, 80, 80], [11.014, 11.032, 90, 90], [11.032, 11.471, 80, 80], [11.471, 11.482, 90, 90], [11.482, 12.448, 80, 80], [12.448, 12.463, 90, 90], [12.463, 16.578, 80, 80], [16.578, 21.607, 110, 110], [21.607, 22.48, 80, 80], [22.48, 22.583, "", ""], [22.583, 22.66, 80, 80], [22.66, 23.01, "", ""]]
+curves = [[0.439, 0.649, 590], [0.659, 0.769, 1750], [1.229, 1.509, 940], [2.929, 3.079, 800], [3.089, 3.229, 670], [4.369, 5.492, 930], [5.501, 5.631, 2770], [5.641, 5.831, 600], [5.841, 5.992, 500], [7.078, 7.247, 1340], [8.216, 8.545, 420], [8.725, 8.964, 880], [9.024, 9.613, 950], [10.801, 11.39, 1230], [12.222, 12.919, 2050], [13.704, 14.74, 790], [14.98, 15.82, 800], [16.96, 17.6, 770], [17.8, 18.28, 1010], [18.81, 19.87, 1030], [21.07, 21.69, 1020], [21.82, 22.32, 1040]]
+points = [
+  { km = 0.336, kind = "station", label = "Europe", pos = [48.87877, 2.32228] },
+  { km = 0.726, kind = "station", label = "Rome", pos = [48.8823, 2.32133] },
+  { km = 1.564, kind = "station", label = "Pont Cardinet", uic = "8738111", pos = [48.88951, 2.31534] },
+  { km = 3.084, kind = "station", label = "Clichy - Levallois", uic = "8738112", pos = [48.89759, 2.29735] },
+  { km = 4.474, kind = "station", label = "Asnières-sur-Seine", uic = "8738113", pos = [48.9059, 2.28348] },
+  { km = 5.696, kind = "station", label = "Bécon-les-Bruyères", uic = "8738200", pos = [48.90556, 2.26878] },
+  { km = 6.579, kind = "signal", label = "140680", signal = "electricity", dir = -1, measured = true },
+  { km = 6.68, kind = "signal", label = "140681", signal = "electricity", dir = -1, measured = true },
+  { km = 7.212, kind = "station", label = "Courbevoie", uic = "8738220", pos = [48.89827, 2.24832] },
+  { km = 8.417, kind = "stop", label = "La Défense", uic = "8738221", pos = [48.89275, 2.23697] },
+  { km = 8.47, kind = "station", label = "La Défense - Grande Arche", uic = "8738221;8773143", pos = [48.89225, 2.23692] },
+  { km = 9.391, kind = "station", label = "Puteaux", uic = "8738238", pos = [48.88342, 2.23372] },
+  { km = 11.014, kind = "stop", label = "Suresnes-Mont-Valérien", uic = "8738237", pos = [48.87231, 2.2214] },
+  { km = 11.085, kind = "station", label = "Suresnes Mont-Valérien", uic = "8738237", pos = [48.87173, 2.22103] },
+  { km = 12.832, kind = "station", label = "Le Val d'Or", uic = "8738236", pos = [48.85639, 2.21657] },
+  { km = 13.881, kind = "station", label = "Saint-Cloud", pos = [48.84613, 2.21762], uic = "8738235" },
+  { km = 16.578, kind = "station", label = "Sèvres Ville-d'Avray", uic = "8738234", pos = [48.82741, 2.20076] },
+  { km = 18.393, kind = "station", label = "Chaville Rive Droite", uic = "8738233", pos = [48.81234, 2.18806] },
+  { km = 20.338, kind = "station", label = "Viroflay Rive Droite", uic = "8738288", pos = [48.80549, 2.16831] },
+  { km = 21.458, kind = "station", label = "Montreuil", uic = "8738287", pos = [48.80652, 2.15111] },
+  { km = 22.79, kind = "signal", signal = "main,route", dir = -1 },
+  { km = 23.006, kind = "station", label = "Versailles Rive Droite", uic = "8738286", pos = [48.80958, 2.13571] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.332, kmTo = 0.387, length = 55 },
+  { kind = "tunnel", kmFrom = 0.702, kmTo = 1.3, length = 598, name = "Tunnel des Batignolles" },
+  { kind = "bridge", kmFrom = 2.153, kmTo = 2.222, length = 69 },
+  { kind = "bridge", kmFrom = 2.416, kmTo = 2.548, length = 132 },
+  { kind = "bridge", kmFrom = 3.611, kmTo = 3.636, length = 25 },
+  { kind = "bridge", kmFrom = 4.021, kmTo = 4.332, length = 311 },
+  { kind = "bridge", kmFrom = 4.678, kmTo = 4.691, length = 13 },
+  { kind = "bridge", kmFrom = 6.481, kmTo = 6.514, length = 32 },
+  { kind = "bridge", kmFrom = 6.724, kmTo = 6.745, length = 21 },
+  { kind = "bridge", kmFrom = 7.155, kmTo = 7.176, length = 21 },
+  { kind = "bridge", kmFrom = 7.465, kmTo = 7.486, length = 22 },
+  { kind = "bridge", kmFrom = 8.008, kmTo = 8.079, length = 71 },
+  { kind = "tunnel", kmFrom = 8.149, kmTo = 8.937, length = 789 },
+  { kind = "bridge", kmFrom = 9.43, kmTo = 9.455, length = 25 },
+  { kind = "bridge", kmFrom = 9.927, kmTo = 9.948, length = 21 },
+  { kind = "bridge", kmFrom = 11.032, kmTo = 11.06, length = 28 },
+  { kind = "bridge", kmFrom = 11.471, kmTo = 11.482, length = 11 },
+  { kind = "bridge", kmFrom = 12.118, kmTo = 12.144, length = 26 },
+  { kind = "bridge", kmFrom = 12.448, kmTo = 12.463, length = 15 },
+  { kind = "tunnel", kmFrom = 14.212, kmTo = 14.389, length = 179, name = "Tunnel de Montretout" },
+  { kind = "tunnel", kmFrom = 15.908, kmTo = 16.412, length = 504, name = "Tunnel de Ville-d'Avray" },
+  { kind = "bridge", kmFrom = 20.262, kmTo = 20.28, length = 17 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qb|hHe``Lv@w\\" },
+  { line = "y`|hH}}`L[jE", v = 80 },
+  { line = "ua|hHqw`LZuG" },
+  { line = "y`|hHg`aLt@uS|AaNjCoLhGaR", v = 80 },
+  { line = "oo{hHqdcL`D}Q~@oRy@elBg@{MwBaPoF_R}DqHeEkFuMaK", v = 110 },
+  { line = "qq|hHchjL{@o@", tunnel = true, v = 110 },
+  { line = "ms|hHsijL{Q}MoFuF{E{HqJiTcJwL{EwCiGeBwVmC", v = 110 },
+  { line = "ir_iHqylLgHu@", v = 80 },
+  { line = "q{_iHg{lLe[_D", tunnel = true, v = 80 },
+  { line = "ww`iHg`mLkOaDiEoCsGqHcG_OaJ_a@qGuM", v = 80 },
+  { line = "yrbiHatoLkGmG", tunnel = true, v = 80 },
+  { line = "e{biHo|oLkGiCmKwAkv@`G{S_@", v = 80 },
+  { line = "g|eiHo|oLYE", v = 90 },
+  { line = "a}eiHu|oLws@sQ", v = 80 },
+  { line = "yqgiHiopLQE", v = 90 },
+  { line = "krgiHoopL}KwCuI{D", v = 80 },
+  { line = "_jhiHczpL]S", v = 90 },
+  { line = "}jhiHwzpLiGuF_|@adAcEsCgG{BsNmA", v = 80 },
+  { line = "gnkiHmrsL{Fg@wQaFuEoE{DqI", tunnel = true, v = 80 },
+  { line = "muliHyktLeJiWeQgk@uKgd@", v = 80 },
+  { line = "o_niHsuwLsA}F", v = 90 },
+  { line = "cbniHq}wLqP{s@{DoM_FiZk@mISmPXeK~@mJ`GeTjkBgyD", v = 70 },
+  { line = "ikkiHe_cMxGuK", v = 60 },
+  { line = "obkiH{kcM`[a[", tunnel = true, v = 60 },
+  { line = "mfjiH}gdMfFkFjDmB", v = 60 },
+  { line = "yyiiHwrdM`Bc@", v = 30 },
+  { line = "wviiH{sdM|Am@", tunnel = true, v = 30 },
+]
+posts = [[23, 48.80952, 2.13536], [22, 48.80833, 2.14672], [21, 48.80536, 2.15928], [20, 48.80561, 2.17293], [19, 48.80896, 2.18507], [18, 48.81672, 2.19191], [17, 48.82365, 2.20002], [16, 48.83257, 2.20165], [15, 48.83995, 2.20812], [14, 48.84596, 2.21739], [13, 48.85486, 2.2166], [12, 48.86378, 2.21789], [11, 48.87242, 2.22149], [10, 48.8797, 2.22956], [9, 48.88763, 2.23541], [8, 48.89528, 2.24113], [7, 48.90008, 2.25303], [6, 48.9041, 2.26517], [5, 48.90681, 2.27747], [4, 48.90254, 2.28885], [3, 48.89659, 2.2991], [2, 48.89059, 2.3093], [1, 48.88409, 2.31862]]
+
+[[connections]]
+km = 0.335
+station = "Europe"
+lines = [
+  { id = "334000", ref = "334000", name = "Ligne de Paris-Saint-Lazare à Mantes-Station par Conflans-Sainte-Honorine", km = 0.281 },
+  { id = "334900", ref = "334900", name = "Ligne de Paris-Saint-Lazare à Ermont-Eaubonne", km = 0.329 },
+  { id = "340000", ref = "340000", name = "Ligne de Paris-Saint-Lazare au Havre", km = 0.336 },
+  { id = "975000", ref = "975000", name = "Ligne de Paris-Saint-Lazare à Saint-Germain-en-Laye", km = 0.323 },
+]
+
+[[connections]]
+km = 4.644
+station = "Asnières-sur-Seine"
+lines = [
+  { id = "334000", ref = "334000", name = "Ligne de Paris-Saint-Lazare à Mantes-Station par Conflans-Sainte-Honorine", km = 4.669 },
+  { id = "334900", ref = "334900", name = "Ligne de Paris-Saint-Lazare à Ermont-Eaubonne", km = 4.64 },
+  { id = "340000", ref = "340000", name = "Ligne de Paris-Saint-Lazare au Havre", km = 4.553 },
+]
+
+[[connections]]
+km = 5.7
+station = "Bécon-les-Bruyères"
+lines = [
+  { id = "975000", ref = "975000", name = "Ligne de Paris-Saint-Lazare à Saint-Germain-en-Laye", km = 5.669 },
+]
+
+[[connections]]
+km = 8.46
+station = "La Défense - Grande Arche"
+lines = [
+  { id = "979000", ref = "979000", name = "Ligne de Magenta à Bezons (EOLE)", km = 9.39 },
+]

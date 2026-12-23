@@ -1,0 +1,41 @@
+id = "30000"
+ref = "30000"
+name = "Ligne de Neufchâteau à Épinal"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 48.878
+kmTo = 77.35
+length = 28.408
+speeds = [[48.878, 75.95, 40, 40], [75.95, 77.35, 30, 30]]
+curves = [[48.942, 49.064, 180], [49.074, 49.449, 290], [49.509, 49.798, 390], [49.869, 50.323, 920], [50.333, 51.346, 510], [51.465, 51.717, 590], [51.728, 51.859, 2550], [51.87, 52.353, 690], [52.602, 52.95, 490], [53.736, 54.394, 500], [54.474, 55.224, 500], [55.586, 55.836, 580], [55.896, 56.205, 500], [56.815, 57.164, 590], [57.713, 58.123, 1200], [58.583, 58.773, 1090], [59.143, 59.354, 560], [59.364, 59.534, 1210], [59.544, 59.604, 2710], [59.614, 60.024, 490], [60.104, 60.675, 780], [60.735, 61.026, 840], [62.307, 62.858, 800], [62.998, 63.689, 1000], [63.959, 65.491, 990], [66.944, 67.215, 1590], [68.516, 69.119, 990], [69.405, 70.077, 1000], [70.218, 70.947, 1010], [70.957, 71.882, 2970], [73.925, 74.676, 610], [74.786, 75.631, 590], [76.463, 76.596, 640], [76.606, 76.804, 910], [76.814, 76.936, 640]]
+points = [
+  { km = 70.859, kind = "station", label = "Neufchâteau", uic = "8714129", pos = [48.35822, 5.69038], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 49.115, kmTo = 49.137, length = 23 },
+  { kind = "bridge", kmFrom = 50.426, kmTo = 50.468, length = 42 },
+  { kind = "bridge", kmFrom = 52.188, kmTo = 52.21, length = 21 },
+  { kind = "bridge", kmFrom = 52.961, kmTo = 52.982, length = 21 },
+  { kind = "bridge", kmFrom = 54.661, kmTo = 54.673, length = 12 },
+  { kind = "bridge", kmFrom = 55.473, kmTo = 55.528, length = 50 },
+  { kind = "bridge", kmFrom = 55.603, kmTo = 55.614, length = 12 },
+  { kind = "bridge", kmFrom = 72.215, kmTo = 72.237, length = 22 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "evzeH}{cc@jKpm@~D~O`Lxk@", v = 30 },
+  { line = "wvyeHqo`c@~Gja@PdKm@jKwApHuCtH{NnPiE~HeDbOg@pN~U|`EtEx_@nGb[lF|NdHnKhFtE`RvKpJ`L~DjIbOtd@xC`GzErGpGjFrhAvs@vmApoAhE`HvCrHxBtItA~Ir@pJTbN_@pKaApJ_ChLkHdVwGnOgKnL}VlNuElFeDbGal@leBqDbH{HzKeDtH{CdNmC|XeEhLuT~Uo\\lRi`@b\\aJzDqd@tKeHvEg`@lk@cCvHoBzNgBzHaNh\\gEvG_H|DyH\\eFwAwOuKoEi@{Ed@yGnDiMtOu]f^yHjByP_@wKkCoIwHcIaNeIsZwFcJmDaCiDcAeJPmGhD{F`JuFxPeFv]iInNuAtDw@tGVpKx@tD|B`D", v = 40 },
+]
+posts = [[77, 48.30976, 5.91914], [76, 48.30605, 5.9066], [75, 48.30541, 5.89416], [74, 48.31034, 5.88371], [73, 48.3088, 5.87062], [72, 48.30716, 5.85707], [71, 48.3046, 5.84431], [70, 48.29788, 5.83599], [69, 48.29204, 5.82594], [68, 48.2845, 5.81896], [67, 48.27644, 5.81304], [66, 48.26901, 5.80549], [65, 48.26227, 5.79683], [64, 48.2623, 5.7839], [63, 48.26845, 5.77453], [62, 48.27493, 5.76584], [61, 48.27986, 5.75455], [60, 48.28464, 5.74357], [59, 48.29134, 5.73527], [58, 48.29925, 5.72892], [57, 48.30793, 5.72541], [56, 48.31455, 5.71636], [55, 48.31948, 5.70556], [54, 48.32802, 5.70731], [53, 48.33543, 5.69991], [52, 48.34399, 5.69968], [51, 48.34981, 5.70961], [50, 48.35686, 5.70406], [49, 48.35987, 5.69219]]
+
+[[connections]]
+km = 70.859
+station = "Neufchâteau"
+lines = [
+  { id = "32000", ref = "32000", name = "Ligne de Culmont - Chalindrey à Toul", km = 70.859 },
+]

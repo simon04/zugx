@@ -1,0 +1,38 @@
+id = "830900"
+ref = "830900"
+name = "Raquette de Gevrey"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 10.4
+length = 10.4
+speeds = [[0, 0.373, 50, 50], [0.373, 0.807, 60, 60], [0.807, 10.4, "", ""]]
+curves = [[0.54, 0.96, 2270], [0.97, 1.25, 1810], [1.82, 1.99, 1250], [2.25, 2.5, 620], [2.74, 3.11, 850], [3.59, 3.8, 980], [3.81, 4.21, 300], [4.58, 5.04, 760], [5.15, 5.69, 610], [5.82, 6.23, 610], [6.9, 7.33, 670], [7.43, 8.4, 770], [8.48, 8.86, 690], [10.18, 10.3, 1010]]
+points = [
+  { km = 10.4, kind = "halt", label = "Gevrey-Chambertin", uic = "8771350", pos = [47.22754, 4.99895] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.161, kmTo = 0.17, length = 10 },
+  { kind = "bridge", kmFrom = 0.33, kmTo = 0.373, length = 43 },
+  { kind = "bridge", kmFrom = 0.524, kmTo = 0.543, length = 19 },
+  { kind = "bridge", kmFrom = 0.771, kmTo = 0.807, length = 37 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "k{w_H{zu]xSzB", v = 50 },
+  { line = "qfw_H_wu]~VfE", v = 60 },
+  { line = "qnv_Hwpu]bSfGrd@xHlXpBlFOrP{D|GsChDgCtYg\\jGwF`EeBbFRjDvBhT`XdFlEnFdC~Q`DtFdDhF~GnK~UnCfDxDjCxc@tR~HbCpGRpOqClHUjJfAbHtCbHfIlJvU~ExGveA|x@rHpE" },
+]
+posts = [[0, 47.31334, 5.0323], [1, 47.30451, 5.02997], [2, 47.29567, 5.02761], [3, 47.28691, 5.02936], [4, 47.27934, 5.03612], [5, 47.27169, 5.02952], [6, 47.26452, 5.02257], [7, 47.25618, 5.01774], [8, 47.24732, 5.01751], [9, 47.24063, 5.00903], [10, 47.23275, 5.00264]]
+
+[[connections]]
+km = 10.4
+station = "Gevrey-Chambertin"
+lines = [
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", km = 325.367 },
+]

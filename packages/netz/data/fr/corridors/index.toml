@@ -1,0 +1,3530 @@
+day = "2027-03-09"
+begin = "2026-12-22"
+end = "2027-05-31"
+source = "SNCF Voyageurs (data.sncf.com) 2027 (ODbL 1.0)"
+aliases = {}
+
+[[corridors]]
+id = "fr-001000"
+name = "Paris Est – Mulhouse"
+from = "Paris Est"
+to = "Mulhouse"
+km = 490.9
+stations = 26
+trains = 104
+file = "fr-001000.toml"
+major = ["Paris Est", "Nogent-sur-Seine", "Romilly-sur-Seine", "Troyes", "Mulhouse"]
+names = ["Paris Est", "Longueville", "Nogent-sur-Seine", "Romilly-sur-Seine", "Troyes", "Vendeuvre", "Bar-sur-Aube", "Chaumont", "Langres", "Culmont - Chalindrey", "Vesoul", "Lure", "Ronchamp", "Champagney", "Bas Évette", "Trois Chênes", "Belfort-Ville", "Petit-Croix", "Montreux-Vieux", "Dannemarie", "Altkirch", "Walheim", "Illfurth", "Zillisheim", "Flaxlanden", "Mulhouse"]
+cats = { TER = 104 }
+lines = [
+  { id = "1000", ref = "1000", name = "Voie 7", stations = 26 },
+  { id = "838000", ref = "838000", name = "Ligne de Saint-Julien (Troyes) à Gray", stations = 5 },
+  { id = "832000", ref = "832000", name = "Le vélorail de l'Aube", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-020000"
+name = "Saint-Dizier – Chaumont"
+from = "Saint-Dizier"
+to = "Chaumont"
+km = 303.9
+stations = 8
+trains = 11
+file = "fr-020000.toml"
+major = ["Saint-Dizier", "Chaumont"]
+names = ["Saint-Dizier", "Chevillon", "Joinville", "Donjeux", "Froncles", "Vignory", "Bologne", "Chaumont"]
+cats = { TER = 11 }
+lines = [
+  { id = "20000", ref = "20000", name = "Ligne de Blesme-Haussignémont à Chaumont", stations = 7 },
+]
+
+[[corridors]]
+id = "fr-032000"
+name = "Neufchâteau – Toul"
+from = "Neufchâteau"
+to = "Toul"
+km = 114
+stations = 2
+trains = 14
+file = "fr-032000.toml"
+major = ["Neufchâteau", "Toul"]
+names = ["Neufchâteau", "Toul"]
+cats = { TER = 10, IC = 4 }
+
+[[corridors]]
+id = "fr-035000"
+name = "Contrexéville – Vittel"
+from = "Contrexéville"
+to = "Vittel"
+km = 68.7
+stations = 2
+trains = 0
+file = "fr-035000.toml"
+major = ["Contrexéville", "Vittel"]
+names = ["Contrexéville", "Vittel"]
+cats = {}
+
+[[corridors]]
+id = "fr-040000"
+name = "Nancy – Pont-Saint-Vincent"
+from = "Nancy"
+to = "Pont-Saint-Vincent"
+km = 16.9
+stations = 7
+trains = 63
+file = "fr-040000.toml"
+major = ["Nancy", "Pont-Saint-Vincent"]
+names = ["Nancy", "Jarville-la-Malgrange", "Houdemont", "Ludres", "Messein", "Neuves-Maisons", "Pont-Saint-Vincent"]
+cats = { TER = 63 }
+lines = [
+  { id = "40000", ref = "40000", name = "Ligne de Jarville-la-Malgrange à Mirecourt", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-042000"
+name = "Einvaux – Luxeuil-les-Bains"
+from = "Einvaux"
+to = "Luxeuil-les-Bains"
+km = 108.4
+stations = 12
+trains = 64
+file = "fr-042000.toml"
+major = ["Einvaux", "Charmes", "Épinal", "Luxeuil-les-Bains"]
+names = ["Einvaux", "Bayon", "Charmes", "Vincey", "Châtel - Nomexy", "Igney", "Thaon", "Épinal", "Xertigny", "Bains-les-Bains", "Aillevillers", "Luxeuil-les-Bains"]
+cats = { TER = 64 }
+lines = [
+  { id = "42000", ref = "42000", name = "Ligne de Blainville - Damelevières à Lure", stations = 12 },
+]
+
+[[corridors]]
+id = "fr-060000"
+name = "Épinal – Remiremont"
+from = "Épinal"
+to = "Remiremont"
+km = 27.3
+stations = 6
+trains = 54
+file = "fr-060000.toml"
+major = ["Épinal", "Remiremont"]
+names = ["Épinal", "Arches", "Pouxeux", "Éloyes", "Saint-Nabord", "Remiremont"]
+cats = { TER = 50, TGV = 4 }
+lines = [
+  { id = "60000", ref = "60000", name = "Ligne d'Épinal à Remiremont", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-067000"
+name = "Lunéville – Saint-Dié-des-Vosges"
+from = "Lunéville"
+to = "Saint-Dié-des-Vosges"
+km = 435.7
+stations = 12
+trains = 27
+file = "fr-067000.toml"
+major = ["Lunéville", "Saint-Dié-des-Vosges"]
+names = ["Lunéville", "Saint-Clément - Laronxe", "Chenevières", "Ménil - Flin", "Azerailles", "Baccarat", "Bertrichamps", "Thiaville", "Raon-l'Étape", "Étival-Clairefontaine", "Saint-Michel-sur-Meurthe", "Saint-Dié-des-Vosges"]
+cats = { TER = 26, TGV = 1 }
+lines = [
+  { id = "67000", ref = "67000", name = "Ligne de Lunéville à Saint-Dié", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-070000-1"
+name = "Paris Est – Nancy"
+from = "Paris Est"
+to = "Nancy"
+km = 352.4
+stations = 20
+trains = 124
+file = "fr-070000-1.toml"
+major = ["Paris Est", "Épernay", "Châlons-en-Champagne", "Nancy"]
+names = ["Paris Est", "La Ferté-sous-Jouarre", "Château-Thierry", "Dormans", "Épernay", "Châlons-en-Champagne", "Vitry-le-François", "Revigny", "Bar-le-Duc", "Nançois - Tronville", "Lérouville", "Commercy", "Pagny-sur-Meuse", "Foug", "Toul", "Fontenoy-sur-Moselle", "Liverdun", "Frouard", "Champigneulles", "Nancy"]
+cats = { TER = 118, IC = 4, TGV = 2 }
+lines = [
+  { id = "70000", ref = "70000", name = "Ligne de Noisy-le-sec à Strasbourg-Ville", stations = 19 },
+  { id = "2000", ref = "2000", name = "Ligne de Gretz-Armainvilliers à Sézanne", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-070000-2"
+name = "Nancy – Strasbourg"
+from = "Nancy"
+to = "Strasbourg"
+km = 502
+stations = 25
+trains = 336
+file = "fr-070000-2.toml"
+major = ["Nancy", "Lunéville", "Saverne", "Brumath", "Strasbourg"]
+names = ["Nancy", "Jarville-la-Malgrange", "Laneuveville-devant-Nancy", "Varangéville - Saint-Nicolas", "Dombasle-sur-Meurthe", "Rosières-aux-Salines", "Blainville - Damelevières", "Mont-sur-Meurthe", "Lunéville", "Igney - Avricourt", "Sarrebourg", "Réding", "Lutzelbourg", "Saverne", "Steinbourg", "Dettwiller", "Wilwisheim", "Hochfelden", "Schwindratzheim", "Mommenheim", "Brumath", "Stephansfeld", "Vendenheim", "Mundolsheim", "Strasbourg"]
+cats = { TER = 332, TGV = 3, OUIGO = 1 }
+lines = [
+  { id = "70000", ref = "70000", name = "Ligne de Noisy-le-sec à Strasbourg-Ville", stations = 24 },
+]
+
+[[corridors]]
+id = "fr-074000"
+name = "Épernay – Reims"
+from = "Épernay"
+to = "Reims"
+km = 171.9
+stations = 8
+trains = 85
+file = "fr-074000.toml"
+major = ["Épernay", "Reims"]
+names = ["Épernay", "Ay-Champagne", "Avenay", "Germaine", "Rilly-la-Montagne", "Reims Maison Blanche", "Franchet d'Esperey", "Reims"]
+cats = { TER = 85 }
+lines = [
+  { id = "74000", ref = "74000", name = "Ligne d’Épernay à Reims", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-081000"
+name = "Mourmelon-le-Petit – Reims"
+from = "Mourmelon-le-Petit"
+to = "Reims"
+km = 224
+stations = 5
+trains = 41
+file = "fr-081000.toml"
+major = ["Mourmelon-le-Petit", "Reims"]
+names = ["Mourmelon-le-Petit", "Sept-Saulx", "Val-de-Vesle", "Prunay", "Reims"]
+cats = { TER = 41 }
+lines = [
+  { id = "81000", ref = "81000", name = "Ligne de Châlons-en-Champagne à Reims", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-082000"
+name = "Reims – Laon"
+from = "Reims"
+to = "Laon"
+km = 52.1
+stations = 9
+trains = 18
+file = "fr-082000.toml"
+major = ["Reims", "Laon"]
+names = ["Reims", "Courcy - Brimont", "Loivre", "Aguilcourt - Variscourt", "Guignicourt", "Amifontaine", "Saint-Erme", "Coucy-lès-Eppes", "Laon"]
+cats = { TER = 18 }
+lines = [
+  { id = "82000", ref = "82000", name = "Ligne de Reims à Laon", stations = 7 },
+]
+
+[[corridors]]
+id = "fr-085000"
+name = "Verdun – Hagondange"
+from = "Verdun"
+to = "Hagondange"
+km = 344.5
+stations = 12
+trains = 28
+file = "fr-085000.toml"
+major = ["Verdun", "Conflans - Jarny", "Hagondange"]
+names = ["Verdun", "Étain", "Conflans - Jarny", "Hatrize", "Valleroy - Moineville", "Auboué", "Homécourt", "Joeuf", "Moyeuvre-Grande", "Rombas - Clouange", "Gandrange - Amnéville", "Hagondange"]
+cats = { TER = 28 }
+lines = [
+  { id = "85000", ref = "85000", name = "Ligne de Saint-Hilaire-au-Temple à Hagondange", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-089000"
+name = "Onville – Metz"
+from = "Onville"
+to = "Metz"
+km = 353.7
+stations = 5
+trains = 43
+file = "fr-089000.toml"
+major = ["Onville", "Metz"]
+names = ["Onville", "Novéant-sur-Moselle", "Ancy-sur-Moselle", "Ars-sur-Moselle", "Metz"]
+cats = { TER = 43 }
+lines = [
+  { id = "89000", ref = "89000", name = "Voie de jonction J3530 de Metz", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-090000"
+name = "Nancy – Pagny-sur-Moselle"
+from = "Nancy"
+to = "Pagny-sur-Moselle"
+km = 371.9
+stations = 10
+trains = 137
+file = "fr-090000.toml"
+major = ["Nancy", "Pont-à-Mousson", "Pagny-sur-Moselle"]
+names = ["Nancy", "Champigneulles", "Frouard", "Pompey", "Marbache", "Belleville", "Dieulouard", "Pont-à-Mousson", "Vandières", "Pagny-sur-Moselle"]
+cats = { TER = 137 }
+lines = [
+  { id = "90000", ref = "90000", name = "Ligne de Frouard à Novéant", stations = 8 },
+  { id = "70000", ref = "70000", name = "Ligne de Noisy-le-sec à Strasbourg-Ville", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-095000"
+name = "Baroncourt – Pagny-sur-Moselle"
+from = "Baroncourt"
+to = "Pagny-sur-Moselle"
+km = 73.3
+stations = 4
+trains = 12
+file = "fr-095000.toml"
+major = ["Baroncourt", "Pagny-sur-Moselle"]
+names = ["Baroncourt", "Conflans - Jarny", "Onville", "Pagny-sur-Moselle"]
+cats = { TER = 12 }
+lines = [
+  { id = "95000", ref = "95000", name = "Ligne de Longuyon à Onville et Pagny-sur-Moselle", stations = 4 },
+  { id = "85000", ref = "85000", name = "Ligne de Saint-Hilaire-au-Temple à Hagondange", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-110000"
+name = "Strasbourg – Saint-Dié-des-Vosges"
+from = "Strasbourg"
+to = "Saint-Dié-des-Vosges"
+km = 84.5
+stations = 24
+trains = 143
+file = "fr-110000.toml"
+major = ["Strasbourg", "Entzheim Aéroport", "Duppigheim", "Molsheim", "Saint-Dié-des-Vosges"]
+names = ["Strasbourg", "Strasbourg Roethig", "Lingolsheim", "Entzheim Aéroport", "Duppigheim", "Duttlenheim", "Dachstein", "Molsheim", "Mutzig", "Gresswiller", "Heiligenberg - Mollkirch", "Urmatt", "Mullerhof", "Lutzelhouse", "Wisches", "Russ-Hersbach", "Schirmeck - La Broque", "Rothau", "Fouday", "Saint-Blaise-la-Roche", "Bourg-Bruche", "Saales", "Provenchères-sur-Fave", "Saint-Dié-des-Vosges"]
+cats = { TER = 143 }
+lines = [
+  { id = "110000", ref = "110000", name = "Ligne de Strasbourg à Saint-Dié", stations = 22 },
+]
+
+[[corridors]]
+id = "fr-111000"
+name = "Sélestat – Strasbourg"
+from = "Sélestat"
+to = "Strasbourg"
+km = 53.7
+stations = 20
+trains = 143
+file = "fr-111000.toml"
+major = ["Sélestat", "Molsheim", "Entzheim Aéroport", "Strasbourg"]
+names = ["Sélestat", "Scherwiller", "Dambach-la-Ville", "Epfig", "Eichhoffen", "Barr", "Gertwiller", "Goxwiller", "Obernai", "Bischoffsheim", "Rosheim", "Dorlisheim", "Molsheim", "Dachstein", "Duttlenheim", "Duppigheim", "Entzheim Aéroport", "Lingolsheim", "Strasbourg Roethig", "Strasbourg"]
+cats = { TER = 143 }
+lines = [
+  { id = "111000", ref = "111000", name = "Ligne de Sélestat à Saverne", stations = 13 },
+  { id = "110000", ref = "110000", name = "Ligne de Strasbourg à Saint-Dié", stations = 7 },
+]
+
+[[corridors]]
+id = "fr-115000"
+name = "Strasbourg – Saint-Louis"
+from = "Strasbourg"
+to = "Saint-Louis"
+km = 135.2
+stations = 27
+trains = 259
+file = "fr-115000.toml"
+major = ["Strasbourg", "Erstein", "Sélestat", "Colmar", "Mulhouse", "Saint-Louis"]
+names = ["Strasbourg", "Graffenstaden", "Geispolsheim", "Fegersheim - Lipsheim", "Limersheim", "Erstein", "Matzenheim", "Benfeld", "Kogenheim", "Ebersheim", "Sélestat", "Colmar", "Herrlisheim-près-Colmar", "Rouffach", "Merxheim", "Raedersheim", "Bollwiller", "Staffelfelden", "Lutterbach", "Mulhouse Dornach", "Mulhouse", "Rixheim", "Habsheim", "Sierentz", "Bartenheim", "Saint-Louis la Chaussée", "Saint-Louis"]
+cats = { TER = 243, TGV = 12, ICE = 2, OUIGO = 2 }
+lines = [
+  { id = "115000", ref = "115000", name = "Ligne de Strasbourg-Ville à Saint-Louis", stations = 26 },
+]
+
+[[corridors]]
+id = "fr-119000"
+name = "Colmar – Metzeral"
+from = "Colmar"
+to = "Metzeral"
+km = 24.4
+stations = 16
+trains = 36
+file = "fr-119000.toml"
+major = ["Colmar", "Turckheim", "Munster", "Metzeral"]
+names = ["Colmar", "Colmar Saint-Joseph", "Colmar Mésanges", "Logelbach", "Ingersheim Cité Scolaire", "Turckheim", "Saint-Gilles Lycée Haut-Rhin", "Walbach - La Forge", "Wihr-au-Val - Soultzbach", "Gunsbach - Griesbach", "Munster Badischhof", "Munster", "Luttenbach-près-Munster", "Breitenbach", "Muhlbach-sur-Munster", "Metzeral"]
+cats = { TER = 36 }
+lines = [
+  { id = "119000", ref = "119000", name = "Ligne de Colmar-Central à Metzeral", stations = 15 },
+]
+
+[[corridors]]
+id = "fr-130000"
+name = "Mulhouse – Kruth"
+from = "Mulhouse"
+to = "Kruth"
+km = 37.9
+stations = 19
+trains = 138
+file = "fr-130000.toml"
+major = ["Mulhouse", "Cernay", "Vieux-Thann", "Thann", "Kruth"]
+names = ["Mulhouse", "Mulhouse Dornach", "Lutterbach", "Graffenwald", "Cernay", "Vieux-Thann Zone Industrielle", "Vieux-Thann", "Thann", "Thann Centre", "Thann Saint-Jacques", "Bitschwiller-lès-Thann", "Willer-sur-Thur", "Moosch", "Saint-Amarin", "Ranspach", "Wesserling", "Fellering", "Oderen", "Kruth"]
+cats = { TER = 74, TT = 64 }
+lines = [
+  { id = "130000", ref = "130000", name = "Ligne de Lutterbach à Kruth", stations = 17 },
+  { id = "115000", ref = "115000", name = "Ligne de Strasbourg-Ville à Saint-Louis", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-132000"
+name = "Bitschwiller-lès-Thann – Mulhouse Gare Centrale"
+from = "Bitschwiller-lès-Thann"
+to = "Mulhouse Gare Centrale"
+km = 25.7
+stations = 19
+trains = 162
+file = "fr-132000.toml"
+major = ["Bitschwiller-lès-Thann", "Thann", "Lutterbach Tram-train", "Mulhouse Musées", "Mulhouse Dornach Tram Train", "Mulhouse Gare Centrale"]
+names = ["Bitschwiller-lès-Thann", "Thann Saint-Jacques", "Thann Centre", "Thann", "Vieux-Thann", "Vieux-Thann Zone Industrielle", "Cernay", "Graffenwald", "Lutterbach Tram-train", "Mulhouse Musées", "Mulhouse Dornach Tram Train", "Zu Rhein", "Daguerre", "Mulhouse Tour Nessel", "Mulhouse Porte Haute", "Mulhouse Mairie", "Porte Jeune", "Mulhouse République", "Mulhouse Gare Centrale"]
+cats = { TT = 126, TER = 36 }
+lines = [
+  { id = "130000", ref = "130000", name = "Ligne de Lutterbach à Kruth", stations = 9 },
+  { id = "115000", ref = "115000", name = "Ligne de Strasbourg-Ville à Saint-Louis", stations = 5 },
+  { id = "132000", ref = "132000", name = "Ligne 3 & TT", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-140000"
+name = "Sarrebourg – Metz"
+from = "Sarrebourg"
+to = "Metz"
+km = 154.3
+stations = 9
+trains = 85
+file = "fr-140000.toml"
+major = ["Sarrebourg", "Metz"]
+names = ["Sarrebourg", "Berthelming", "Bénestroff", "Morhange", "Rémilly", "Sanry-sur-Nied", "Courcelles-sur-Nied", "Peltre", "Metz"]
+cats = { TER = 85 }
+lines = [
+  { id = "140000", ref = "140000", name = "Voie 9 de Metz", stations = 8 },
+]
+
+[[corridors]]
+id = "fr-142000"
+name = "Strasbourg – Offenburg"
+from = "Strasbourg"
+to = "Offenburg"
+km = 30.5
+stations = 7
+trains = 53
+file = "fr-142000.toml"
+major = ["Strasbourg", "Offenburg"]
+names = ["Strasbourg", "Krimmeri Meinau", "Kehl", "Kork", "Legelshurst", "Appenweier", "Offenburg"]
+cats = { TER = 51, TGV = 2 }
+
+[[corridors]]
+id = "fr-145000"
+name = "Strasbourg – Lauterbourg"
+from = "Strasbourg"
+to = "Lauterbourg"
+km = 55.5
+stations = 16
+trains = 38
+file = "fr-145000.toml"
+major = ["Strasbourg", "Hoenheim Tram", "Lauterbourg"]
+names = ["Strasbourg", "Bischheim", "Hoenheim Tram", "La Wantzenau", "Kilstett", "Gambsheim", "Herrlisheim", "Drusenheim", "Sessenheim", "Rountzenheim", "Roeschwoog", "Roppenheim", "Seltz", "Munchhausen", "Mothern", "Lauterbourg"]
+cats = { TER = 38 }
+lines = [
+  { id = "145000", ref = "145000", stations = 16 },
+]
+
+[[corridors]]
+id = "fr-146000"
+name = "Strasbourg – Wissembourg"
+from = "Strasbourg"
+to = "Wissembourg"
+km = 67.2
+stations = 15
+trains = 176
+file = "fr-146000.toml"
+major = ["Strasbourg", "Vendenheim", "Haguenau", "Wissembourg"]
+names = ["Strasbourg", "Mundolsheim", "Vendenheim", "Hoerdt", "Weyersheim", "Kurtzenhouse", "Bischwiller", "Marienthal", "Haguenau", "Walbourg", "Hoelschloch-Surbourg", "Soultz-sous-Forêts", "Hoffen", "Riedseltz", "Wissembourg"]
+cats = { TER = 176 }
+lines = [
+  { id = "146000", ref = "146000", name = "Ligne de Vendenheim à Wissembourg", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-159000"
+name = "Bischwiller – Faulquemont"
+from = "Bischwiller"
+to = "Faulquemont"
+km = 135.9
+stations = 17
+trains = 174
+file = "fr-159000.toml"
+major = ["Bischwiller", "Haguenau", "Béning-lès-Saint-Avold", "Faulquemont"]
+names = ["Bischwiller", "Marienthal", "Haguenau", "Schweighouse-sur-Moder", "Mertzwiller", "Gundershoffen", "Reichshoffen", "Niederbronn-les-Bains", "Sarreguemines", "Hundling Hôtel de Ville", "Farschviller", "Farébersviller", "Béning-lès-Saint-Avold", "Hombourg-Haut", "Saint-Avold", "Teting-sur-Nied", "Faulquemont"]
+cats = { TER = 174 }
+lines = [
+  { id = "172000", ref = "172000", name = "Ligne de Rémilly à Stiring-Wendel", stations = 5 },
+  { id = "146000", ref = "146000", name = "Ligne de Vendenheim à Wissembourg", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-161000"
+name = "Mommenheim – Sarreguemines"
+from = "Mommenheim"
+to = "Sarreguemines"
+km = 74.5
+stations = 9
+trains = 26
+file = "fr-161000.toml"
+major = ["Mommenheim", "Sarreguemines"]
+names = ["Mommenheim", "Obermodern", "Ingwiller", "Wingen-sur-Moder", "Tieffenbach - Struth", "Diemeringen", "Oermingen", "Kalhausen Gare", "Sarreguemines"]
+cats = { TER = 26 }
+lines = [
+  { id = "161000", ref = "161000", name = "Ligne de Mommenheim à Sarreguemines", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-172000"
+name = "Rémilly – Forbach"
+from = "Rémilly"
+to = "Forbach"
+km = 47.2
+stations = 8
+trains = 55
+file = "fr-172000.toml"
+major = ["Rémilly", "Faulquemont", "Forbach"]
+names = ["Rémilly", "Herny", "Faulquemont", "Teting-sur-Nied", "Saint-Avold", "Hombourg-Haut", "Béning-lès-Saint-Avold", "Forbach"]
+cats = { TER = 55 }
+lines = [
+  { id = "172000", ref = "172000", name = "Ligne de Rémilly à Stiring-Wendel", stations = 7 },
+]
+
+[[corridors]]
+id = "fr-180000"
+name = "Metz – Bettembourg"
+from = "Metz"
+to = "Bettembourg"
+km = 209
+stations = 10
+trains = 134
+file = "fr-180000.toml"
+major = ["Metz", "Thionville", "Bettembourg"]
+names = ["Metz", "Metz Nord", "Woippy", "Maizières-lès-Metz", "Walygator parc", "Hagondange", "Uckange", "Thionville", "Hettange-Grande", "Bettembourg"]
+cats = { TER = 122, TGV = 12 }
+lines = [
+  { id = "180000", ref = "180000", name = "Ligne de Metz-Ville à Zoufftgen", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-204000"
+name = "Charleville-Mézières – Thionville"
+from = "Charleville-Mézières"
+to = "Thionville"
+km = 277.2
+stations = 13
+trains = 52
+file = "fr-204000.toml"
+major = ["Charleville-Mézières", "Sedan", "Thionville"]
+names = ["Charleville-Mézières", "Mohon", "Lumes", "Nouvion-sur-Meuse", "Vrigne-Meuse", "Donchery", "Sedan", "Carignan", "Montmédy", "Longuyon", "Audun-le-Roman", "Hayange", "Thionville"]
+cats = { TER = 48, TGV = 4 }
+lines = [
+  { id = "204000", ref = "204000", name = "Ligne de Mohon à Thionville", stations = 10 },
+]
+
+[[corridors]]
+id = "fr-205000"
+name = "Fismes – Givet"
+from = "Fismes"
+to = "Givet"
+km = 206.1
+stations = 26
+trains = 119
+file = "fr-205000.toml"
+major = ["Fismes", "Reims", "Bazancourt", "Rethel", "Amagne - Lucquy", "Charleville-Mézières", "Givet"]
+names = ["Fismes", "Magneux - Courlandon", "Breuil - Romain", "Jonchery-sur-Vesle", "Muizon", "Reims", "Bazancourt", "Rethel", "Amagne - Lucquy", "Poix-Terron", "Mohon", "Charleville-Mézières", "Nouzonville", "Joigny-sur-Meuse", "Bogny-sur-Meuse", "Monthermé", "Deville", "Laifour", "Anchamps", "Revin", "Fumay", "Haybes", "Fépin", "Vireux-Molhain", "Aubrives", "Givet"]
+cats = { TER = 115, TGV = 4 }
+lines = [
+  { id = "205000", ref = "205000", name = "Ligne de Soissons à Givet", stations = 26 },
+]
+
+[[corridors]]
+id = "fr-229000"
+name = "Paris Gare du Nord – Aulnoye-Aymeries"
+from = "Paris Gare du Nord"
+to = "Aulnoye-Aymeries"
+km = 237.7
+stations = 28
+trains = 61
+file = "fr-229000.toml"
+major = ["Paris Gare du Nord", "Crépy-en-Valois", "Villers-Cotterêts", "Soissons", "Laon", "Aulnoye-Aymeries"]
+names = ["Paris Gare du Nord", "Dammartin - Juilly - Saint-Mard", "Le Plessis-Belleville", "Nanteuil-le-Haudouin", "Crépy-en-Valois", "Vaumoise", "Villers-Cotterêts", "Corcy", "Longpont", "Vierzy", "Soissons", "Crouy", "Margival", "Vauxaillon", "Anizy - Pinon", "Clacy - Mons", "Laon", "Hirson", "Hirson Écoles", "Anor", "Fourmies", "Sains-du-Nord", "Avesnelles", "Avesnes-sur-Helpe", "Saint-Hilaire", "Dompierre", "Leval", "Aulnoye-Aymeries"]
+cats = { TER = 57, OUIGO = 4 }
+lines = [
+  { id = "229000", ref = "229000", name = "Ligne de La Plaine à Hirson et Anor (frontière)", stations = 16 },
+  { id = "267000", ref = "267000", name = "Ligne de Fives à Hirson", stations = 10 },
+]
+
+[[corridors]]
+id = "fr-232000"
+name = "Compiègne – Amiens"
+from = "Compiègne"
+to = "Amiens"
+km = 152.3
+stations = 12
+trains = 88
+file = "fr-232000.toml"
+major = ["Compiègne", "Amiens"]
+names = ["Compiègne", "Rémy", "Estrées-Saint-Denis", "Wacquemoulin", "Tricot", "Montdidier", "Hargicourt - Pierrepont", "Moreuil", "Thézy-Glimont", "Boves", "Longueau", "Amiens"]
+cats = { TER = 88 }
+lines = [
+  { id = "232000", ref = "232000", name = "Ligne d'Ormoy-Villers à Boves", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-242000"
+name = "Paris Gare du Nord – Jeumont"
+from = "Paris Gare du Nord"
+to = "Jeumont"
+km = 237.8
+stations = 39
+trains = 235
+file = "fr-242000.toml"
+major = ["Paris Gare du Nord", "Orry-la-Ville - Coye", "Creil", "Pont-Sainte-Maxence", "Compiègne", "Tergnier", "Saint-Quentin", "Aulnoye-Aymeries", "Jeumont"]
+names = ["Paris Gare du Nord", "Orry-la-Ville - Coye", "Chantilly - Gouvieux", "Creil", "Villers-Saint-Paul", "Rieux - Angicourt", "Pont-Sainte-Maxence", "Chevrières", "Longueil-Sainte-Marie", "Le Meux - La Croix-Saint-Ouen", "Jaux", "Compiègne", "Longueil-Annel", "Thourotte", "Ribécourt", "Ourscamps", "Noyon", "Appilly", "Chauny", "Viry-Noureuil", "Tergnier", "Mennessis", "Montescourt", "Saint-Quentin", "Fresnoy-le-Grand", "Bohain", "Busigny", "Le Cateau", "Ors", "Landrecies", "Hachette", "Aulnoye-Aymeries", "Hautmont", "Sous le Bois", "Louvroil", "Maubeuge", "Les Bons Pères", "Recquignies", "Jeumont"]
+cats = { TER = 229, OUIGO = 6 }
+lines = [
+  { id = "242000", ref = "242000", name = "Ligne de Creil à Jeumont", stations = 35 },
+  { id = "272000", ref = "272000", name = "Ligne de Paris-Nord à Lille", stations = 4 },
+  { id = "232000", ref = "232000", name = "Ligne d'Ormoy-Villers à Boves", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-250000"
+name = "Fresnoy-le-Grand – Douai"
+from = "Fresnoy-le-Grand"
+to = "Douai"
+km = 246
+stations = 15
+trains = 97
+file = "fr-250000.toml"
+major = ["Fresnoy-le-Grand", "Busigny", "Caudry", "Douai"]
+names = ["Fresnoy-le-Grand", "Bohain", "Busigny", "Maurois", "Bertry", "Caudry", "Cattenières", "Wambaix", "Escaudoeuvres", "Iwuy", "Bouchain", "Lourches", "Somain", "Montigny-en-Ostrevent", "Douai"]
+cats = { TER = 97 }
+lines = [
+  { id = "250000", ref = "250000", name = "Ligne de Busigny à Somain", stations = 10 },
+  { id = "242000", ref = "242000", name = "Ligne de Creil à Jeumont", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-254000"
+name = "Cambrai – Valenciennes"
+from = "Cambrai"
+to = "Valenciennes"
+km = 242.4
+stations = 9
+trains = 15
+file = "fr-254000.toml"
+major = ["Cambrai", "Valenciennes"]
+names = ["Cambrai", "Escaudoeuvres", "Iwuy", "Bouchain", "Lourches", "Denain", "Prouvy - Thiant", "Trith-Saint-Léger", "Valenciennes"]
+cats = { TER = 15 }
+lines = [
+  { id = "250000", ref = "250000", name = "Ligne de Busigny à Somain", stations = 4 },
+  { id = "254000", ref = "254000", name = "Ligne de Lourches à Valenciennes", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-259000"
+name = "Montdidier – Douai"
+from = "Montdidier"
+to = "Douai"
+km = 223.6
+stations = 9
+trains = 27
+file = "fr-259000.toml"
+major = ["Montdidier", "Cambrai", "Douai"]
+names = ["Montdidier", "Chaulnes", "Cambrai", "Aubigny-au-Bac", "Brunémont", "Arleux", "Cantin", "Sin-le-Noble", "Douai"]
+cats = { TER = 27 }
+
+[[corridors]]
+id = "fr-261000"
+name = "Villers-Bretonneux – Laon"
+from = "Villers-Bretonneux"
+to = "Laon"
+km = 107.1
+stations = 13
+trains = 66
+file = "fr-261000.toml"
+major = ["Villers-Bretonneux", "Tergnier", "Laon"]
+names = ["Villers-Bretonneux", "Marcelcave", "Rosières", "Chaulnes", "Nesle", "Ham", "Flavy-le-Martel", "Mennessis", "Tergnier", "La Fère", "Versigny", "Crépy - Couvron", "Laon"]
+cats = { TER = 66 }
+lines = [
+  { id = "261000", ref = "261000", name = "Ligne d'Amiens à Laon", stations = 12 },
+]
+
+[[corridors]]
+id = "fr-267000"
+name = "Lille Flandres – Hirson"
+from = "Lille Flandres"
+to = "Hirson"
+km = 122.7
+stations = 26
+trains = 172
+file = "fr-267000.toml"
+major = ["Lille Flandres", "Orchies", "Saint-Amand-les-Eaux", "Valenciennes", "Le Quesnoy", "Hirson"]
+names = ["Lille Flandres", "Mont de Terre", "Lesquin", "Fretin", "Ennevelin", "Templeuve", "Nomain", "Orchies", "Landas", "Rosult", "Saint-Amand-les-Eaux", "Beuvrages", "Valenciennes", "Le Poirier Université", "Le Quesnoy", "Berlaimont", "Leval", "Dompierre", "Saint-Hilaire", "Avesnes-sur-Helpe", "Avesnelles", "Sains-du-Nord", "Fourmies", "Anor", "Hirson Écoles", "Hirson"]
+cats = { TER = 172 }
+lines = [
+  { id = "267000", ref = "267000", name = "Ligne de Fives à Hirson", stations = 25 },
+]
+
+[[corridors]]
+id = "fr-269000"
+name = "Lille Flandres – Tournai"
+from = "Lille Flandres"
+to = "Tournai"
+km = 25.8
+stations = 9
+trains = 34
+file = "fr-269000.toml"
+major = ["Lille Flandres", "FROYENNES", "Tournai"]
+names = ["Lille Flandres", "Lezennes", "Hellemmes", "Pont de bois", "Annappes", "Ascq", "Baisieux", "FROYENNES", "Tournai"]
+cats = { TER = 34 }
+lines = [
+  { id = "269000", ref = "269000", name = "Ligne de Fives à Baisieux", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-272000-1"
+name = "Paris Gare du Nord – Longueau"
+from = "Paris Gare du Nord"
+to = "Longueau"
+km = 126
+stations = 17
+trains = 139
+file = "fr-272000-1.toml"
+major = ["Paris Gare du Nord", "Creil", "Longueau"]
+names = ["Paris Gare du Nord", "Orry-la-Ville - Coye", "Chantilly - Gouvieux", "Creil", "Laigneville", "Liancourt - Rantigny", "Clermont de l'Oise", "Avrechy", "Saint-Remy-en-l'Eau", "Saint-Just-en-Chaussée", "Gannes", "Breteuil-Embranchement", "La Faloise", "Ailly-sur-Noye", "Dommartin - Remiencourt", "Boves", "Longueau"]
+cats = { TER = 139 }
+lines = [
+  { id = "272000", ref = "272000", name = "Ligne de Paris-Nord à Lille", stations = 17 },
+]
+
+[[corridors]]
+id = "fr-272000-2"
+name = "Longueau – Lille Flandres"
+from = "Longueau"
+to = "Lille Flandres"
+km = 250.4
+stations = 27
+trains = 238
+file = "fr-272000-2.toml"
+major = ["Longueau", "Albert", "Arras", "Douai", "Lille Flandres"]
+names = ["Longueau", "Daours", "Corbie", "Heilly", "Méricourt - Ribemont", "Buire-sur-l'Ancre", "Albert", "Miraumont", "Achiet", "Courcelles-le-Comte", "Boisleux", "Arras", "Roeux", "Biache-Saint-Vaast", "Vitry-en-Artois", "Brebières Sud", "Corbehem", "Douai", "Pont de la Deûle", "Leforest", "Ostricourt", "Libercourt", "Phalempin", "Seclin", "Wattignies - Templemars", "Ronchin", "Lille Flandres"]
+cats = { TER = 223, TGV = 15 }
+lines = [
+  { id = "272000", ref = "272000", name = "Ligne de Paris-Nord à Lille", stations = 27 },
+  { id = "259000", ref = "259000", name = "Ligne de Saint-Just-en-Chaussée à Douai", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-278000"
+name = "Lille Flandres – Courtrai"
+from = "Lille Flandres"
+to = "Courtrai"
+km = 28.7
+stations = 7
+trains = 39
+file = "fr-278000.toml"
+major = ["Lille Flandres", "Courtrai"]
+names = ["Lille Flandres", "Croix - Wasquehal", "Croix l'Allumette", "Roubaix", "Tourcoing", "Mouscron", "Courtrai"]
+cats = { TER = 38, OUIGO = 1 }
+lines = [
+  { id = "278000", ref = "278000", name = "Ligne de Fives à Mouscron", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-284000"
+name = "Lens – Lille Flandres"
+from = "Lens"
+to = "Lille Flandres"
+km = 246.7
+stations = 12
+trains = 108
+file = "fr-284000.toml"
+major = ["Lens", "Lille Flandres"]
+names = ["Lens", "Pont de Sallaumines", "Coron de Méricourt", "Billy-Montigny", "Hénin-Beaumont", "Dourges", "Libercourt", "Phalempin", "Seclin", "Wattignies - Templemars", "Ronchin", "Lille Flandres"]
+cats = { TER = 108 }
+lines = [
+  { id = "272000", ref = "272000", name = "Ligne de Paris-Nord à Lille", stations = 6 },
+  { id = "284000", ref = "284000", name = "Ligne de Lens à Ostricourt", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-286000"
+name = "Lens – Don - Sainghin"
+from = "Lens"
+to = "Don - Sainghin"
+km = 227.4
+stations = 7
+trains = 45
+file = "fr-286000.toml"
+major = ["Lens", "Don - Sainghin"]
+names = ["Lens", "Sallaumines", "Loison-sous-Lens", "Pont-à-Vendin", "Meurchin", "Bauvin - Provin", "Don - Sainghin"]
+cats = { TER = 45 }
+lines = [
+  { id = "286000", ref = "286000", name = "Ligne de Lens à Don–Sainghin", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-289000"
+name = "Lille Flandres – Saint-Pol-sur-Ternoise"
+from = "Lille Flandres"
+to = "Saint-Pol-sur-Ternoise"
+km = 72.8
+stations = 18
+trains = 117
+file = "fr-289000.toml"
+major = ["Lille Flandres", "Lille Centre Hospitalier Régional", "Don - Sainghin", "La Bassée", "Saint-Pol-sur-Ternoise"]
+names = ["Lille Flandres", "Lille Porte de Douai", "Lille Centre Hospitalier Régional", "Loos lez Lille", "Haubourdin", "Santes", "Wavrin", "La Fontaine", "Don - Sainghin", "Marquillies", "Salomé", "La Bassée", "Cuinchy", "Beuvry lès Béthune", "Vis à Marles", "Calonne-Ricouart", "Pernes - Camblain", "Saint-Pol-sur-Ternoise"]
+cats = { TER = 117 }
+lines = [
+  { id = "289000", ref = "289000", name = "Ligne de Fives à Abbeville", stations = 13 },
+]
+
+[[corridors]]
+id = "fr-295000"
+name = "Lille Flandres – Calais Ville"
+from = "Lille Flandres"
+to = "Calais Ville"
+km = 106.3
+stations = 20
+trains = 154
+file = "fr-295000.toml"
+major = ["Lille Flandres", "Bailleul", "Hazebrouck", "Calais Ville"]
+names = ["Lille Flandres", "La Madeleine", "Saint-André", "Pérenchies", "Armentières", "Nieppe", "Steenwerck", "Bailleul", "Strazeele", "Hazebrouck", "Ebblinghem", "Renescure", "Saint-Omer", "Watten - Éperlecques", "Ruminghem", "Audruicq", "Nortkerque", "Pont d'Ardres", "Les Fontinettes", "Calais Ville"]
+cats = { TER = 154 }
+lines = [
+  { id = "295000", ref = "295000", name = "Ligne de Lille aux Fontinettes", stations = 18 },
+]
+
+[[corridors]]
+id = "fr-301000"
+name = "Arras – Dunkerque"
+from = "Arras"
+to = "Dunkerque"
+km = 304.8
+stations = 26
+trains = 87
+file = "fr-301000.toml"
+major = ["Arras", "Lens", "Béthune", "Hazebrouck", "Dunkerque"]
+names = ["Arras", "Bailleul-Sir-Berthoult", "Farbus", "Vimy", "Avion", "Lens", "Loos-en-Gohelle", "Liévin", "Bully - Grenay", "Mazingarbe", "Noeux-Les-Mines", "Béthune", "Fouquereuil", "Chocques", "Lillers", "Ham-en-Artois", "Berguette - Isbergues", "Thiennes", "Steenbecque", "Hazebrouck", "Cassel", "Arnèke", "Esquelbecq", "Bergues", "Coudekerque-Branche", "Dunkerque"]
+cats = { TER = 80, TGV = 7 }
+lines = [
+  { id = "301000", ref = "301000", name = "Ligne d'Arras à Dunkerque-Locale", stations = 26 },
+]
+
+[[corridors]]
+id = "fr-304000"
+name = "Dunkerque – Calais Ville"
+from = "Dunkerque"
+to = "Calais Ville"
+km = 45.7
+stations = 8
+trains = 78
+file = "fr-304000.toml"
+major = ["Dunkerque", "Calais Ville"]
+names = ["Dunkerque", "Coudekerque-Branche", "Grande-Synthe", "Bourbourg", "Gravelines", "Beau Marais", "Les Fontinettes", "Calais Ville"]
+cats = { TER = 78 }
+lines = [
+  { id = "304000", ref = "304000", name = "Ligne de Coudekerque-Branche aux Fontinettes", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-307000"
+name = "Arras – Beaurainville"
+from = "Arras"
+to = "Beaurainville"
+km = 272.6
+stations = 14
+trains = 21
+file = "fr-307000.toml"
+major = ["Arras", "Saint-Pol-sur-Ternoise", "Auchy-lès-Hesdin", "Beaurainville"]
+names = ["Arras", "Maroeuil", "Frévin-Capelle", "Aubigny-en-Artois", "Savy-Berlette", "Tincques", "Saint-Pol-sur-Ternoise", "Anvin", "Blangy-sur-Ternoise", "Auchy-lès-Hesdin", "Hesdin", "Aubin-Saint-Vaast", "Maresquel", "Beaurainville"]
+cats = { TER = 21 }
+lines = [
+  { id = "308000", ref = "308000", name = "Ligne de Saint-Pol-sur-Ternoise à Étaples", stations = 7 },
+  { id = "307000", ref = "307000", name = "Ligne d'Arras à Saint-Pol-sur-Ternoise", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-308000"
+name = "Arras – Rang-du-Fliers - Verton - Berck"
+from = "Arras"
+to = "Rang-du-Fliers - Verton - Berck"
+km = 146.6
+stations = 18
+trains = 66
+file = "fr-308000.toml"
+major = ["Arras", "Saint-Pol-sur-Ternoise", "Étaples - Le Touquet", "Rang-du-Fliers - Verton - Berck"]
+names = ["Arras", "Maroeuil", "Frévin-Capelle", "Aubigny-en-Artois", "Savy-Berlette", "Tincques", "Saint-Pol-sur-Ternoise", "Anvin", "Blangy-sur-Ternoise", "Auchy-lès-Hesdin", "Hesdin", "Aubin-Saint-Vaast", "Maresquel", "Beaurainville", "Brimeux", "Montreuil sur Mer", "Étaples - Le Touquet", "Rang-du-Fliers - Verton - Berck"]
+cats = { TER = 63, TGV = 3 }
+lines = [
+  { id = "308000", ref = "308000", name = "Ligne de Saint-Pol-sur-Ternoise à Étaples", stations = 10 },
+  { id = "307000", ref = "307000", name = "Ligne d'Arras à Saint-Pol-sur-Ternoise", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-311000"
+name = "Longueau – Boulogne sur Mer"
+from = "Longueau"
+to = "Boulogne sur Mer"
+km = 253.5
+stations = 19
+trains = 157
+file = "fr-311000.toml"
+major = ["Longueau", "Amiens", "Étaples - Le Touquet", "Boulogne sur Mer"]
+names = ["Longueau", "Amiens", "Saint-Roch", "Dreuil-lès-Amiens", "Ailly-sur-Somme", "Picquigny", "Hangest-sur-Somme", "Longpré-les-Corps-Saints", "Pont-Remy", "Abbeville", "Noyelles-sur-Mer", "Rue", "Rang-du-Fliers - Verton - Berck", "Étaples - Le Touquet", "Dannes - Camiers", "Neufchâtel-Hardelot", "Hesdigneul", "Pont de Briques", "Boulogne sur Mer"]
+cats = { TER = 154, TGV = 3 }
+lines = [
+  { id = "311000", ref = "311000", name = "Ligne de Longueau à Boulogne-Ville", stations = 19 },
+]
+
+[[corridors]]
+id = "fr-314000"
+name = "Boulogne sur Mer – Calais Ville"
+from = "Boulogne sur Mer"
+to = "Calais Ville"
+km = 294.7
+stations = 10
+trains = 95
+file = "fr-314000.toml"
+major = ["Boulogne sur Mer", "Calais Ville"]
+names = ["Boulogne sur Mer", "Boulogne - Tintelleries", "Wimille - Wimereux", "Marquise - Rinxent", "Le Haut Banc", "Caffiers", "Pihen", "Calais - Fréthun", "Les Fontinettes", "Calais Ville"]
+cats = { TER = 92, TGV = 3 }
+lines = [
+  { id = "314000", ref = "314000", name = "Ligne de Boulogne-Ville à Calais-Maritime", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-316000"
+name = "Creil – Beauvais"
+from = "Creil"
+to = "Beauvais"
+km = 87.9
+stations = 12
+trains = 28
+file = "fr-316000.toml"
+major = ["Creil", "Beauvais"]
+names = ["Creil", "Montataire", "Cramoisy", "Cires-lès-Mello", "Balagny Saint-Épin", "Mouy - Bury", "Heilles - Mouchy", "Hermes - Berthecourt", "Villers-Saint-Sépulcre", "Montreuil-sur-Thérain", "Rochy-Condé", "Beauvais"]
+cats = { TER = 28 }
+lines = [
+  { id = "316000", ref = "316000", name = "Ligne de Creil à Beauvais", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-317000"
+name = "Rochy-Condé – Compiègne"
+from = "Rochy-Condé"
+to = "Compiègne"
+km = 62.9
+stations = 3
+trains = 10
+file = "fr-317000.toml"
+major = ["Rochy-Condé", "Compiègne"]
+names = ["Rochy-Condé", "Rémy", "Compiègne"]
+cats = { TER = 10 }
+
+[[corridors]]
+id = "fr-321000"
+name = "Amiens – Rouen Rive Droite"
+from = "Amiens"
+to = "Rouen Rive Droite"
+km = 115.5
+stations = 13
+trains = 72
+file = "fr-321000.toml"
+major = ["Amiens", "Saint-Roch", "Rouen Rive Droite"]
+names = ["Amiens", "Saint-Roch", "Namps - Quevauvillers", "Poix-de-Picardie", "Fouilloy", "Abancourt", "Formerie", "Serqueux", "Sommery", "Montérolier - Buchy", "Longuerue - Vieux-Manoir", "Morgny", "Rouen Rive Droite"]
+cats = { TER = 72 }
+lines = [
+  { id = "321000", ref = "321000", name = "Ligne de Saint-Roch à Darnétal-Bifurcation", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-325000"
+name = "Persan - Beaumont – Le Tréport - Mers-les-Bains"
+from = "Persan - Beaumont"
+to = "Le Tréport - Mers-les-Bains"
+km = 182.5
+stations = 20
+trains = 54
+file = "fr-325000.toml"
+major = ["Persan - Beaumont", "Chambly", "Bornel - Belle-Église", "Beauvais", "Abancourt", "Le Tréport - Mers-les-Bains"]
+names = ["Persan - Beaumont", "Chambly", "Bornel - Belle-Église", "Esches", "Méru", "Laboissière - Le Déluge", "Saint-Sulpice - Auteuil", "Beauvais", "Herchies", "Milly-sur-Thérain", "Saint-Omer-en-Chaussée", "Marseille-en-Beauvaisis", "Grandvilliers", "Feuquières - Broquiers", "Abancourt", "Aumale", "Blangy-sur-Bresle", "Longroy - Gamaches", "Eu", "Le Tréport - Mers-les-Bains"]
+cats = { TER = 54 }
+lines = [
+  { id = "325000", ref = "325000", name = "Ligne d'Épinay-Villetaneuse au Tréport-Mers", stations = 20 },
+]
+
+[[corridors]]
+id = "fr-334000"
+name = "Paris Saint-Lazare – Mantes-la-Jolie"
+from = "Paris Saint-Lazare"
+to = "Mantes-la-Jolie"
+km = 57.6
+stations = 2
+trains = 47
+file = "fr-334000.toml"
+major = ["Paris Saint-Lazare", "Mantes-la-Jolie"]
+names = ["Paris Saint-Lazare", "Mantes-la-Jolie"]
+cats = { TER = 47 }
+
+[[corridors]]
+id = "fr-340000"
+name = "Paris Saint-Lazare – Le Havre"
+from = "Paris Saint-Lazare"
+to = "Le Havre"
+km = 227.9
+stations = 24
+trains = 168
+file = "fr-340000.toml"
+major = ["Paris Saint-Lazare", "Oissel", "Rouen Rive Droite", "Yvetot", "Le Havre"]
+names = ["Paris Saint-Lazare", "Mantes-la-Jolie", "Rosny-sur-Seine", "Bonnières", "Vernon - Giverny", "Gaillon - Aubevoye", "Val-de-Reuil", "Pont-de-l'Arche", "Oissel", "Saint-Étienne-du-Rouvray", "Sotteville", "Rouen Rive Droite", "Maromme", "Malaunay - Le Houlme", "Barentin", "Pavilly", "Motteville", "Yvetot", "Foucart - Alvimare", "Bréauté - Beuzeville", "Étainhus - Saint-Romain", "Saint-Laurent - Gainneville", "Harfleur", "Le Havre"]
+cats = { TER = 166, TGV = 2 }
+lines = [
+  { id = "340000", ref = "340000", name = "Ligne de Paris-Saint-Lazare au Havre", stations = 24 },
+]
+
+[[corridors]]
+id = "fr-350000"
+name = "Rouen Rive Droite – Dieppe"
+from = "Rouen Rive Droite"
+to = "Dieppe"
+km = 200
+stations = 10
+trains = 65
+file = "fr-350000.toml"
+major = ["Rouen Rive Droite", "Maromme", "Dieppe"]
+names = ["Rouen Rive Droite", "Maromme", "Malaunay - Le Houlme", "Montville", "Clères", "Saint-Victor-l'Abbaye", "Auffay", "Longueville-sur-Scie", "Saint-Aubin-sur-Scie", "Dieppe"]
+cats = { TER = 65 }
+lines = [
+  { id = "350000", ref = "350000", name = "Ligne de Malaunay - Le Houlme à Dieppe", stations = 7 },
+  { id = "340000", ref = "340000", name = "Ligne de Paris-Saint-Lazare au Havre", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-366000"
+name = "Paris Saint-Lazare – Cherbourg"
+from = "Paris Saint-Lazare"
+to = "Cherbourg"
+km = 370.3
+stations = 24
+trains = 187
+file = "fr-366000.toml"
+major = ["Paris Saint-Lazare", "Mantes-la-Jolie", "Évreux Normandie", "Lisieux", "Caen", "Cherbourg"]
+names = ["Paris Saint-Lazare", "Mantes-la-Jolie", "Bréval", "Bueil", "Évreux Normandie", "La Bonneville-sur-Iton", "Conches", "Romilly-la-Puthenaye", "Beaumont-le-Roger", "Serquigny", "Bernay", "Lisieux", "Mézidon - Canon", "Moult - Argences", "Frénouville - Cagny", "Caen", "Bretteville - Norrey", "Audrieu", "Bayeux", "Le Molay-Littry", "Lison", "Carentan", "Valognes", "Cherbourg"]
+cats = { TER = 187 }
+lines = [
+  { id = "366000", ref = "366000", name = "Ligne de Mantes-la-Jolie à Cherbourg", stations = 22 },
+]
+
+[[corridors]]
+id = "fr-372000"
+name = "Bernay – Rouen Rive Droite"
+from = "Bernay"
+to = "Rouen Rive Droite"
+km = 81.7
+stations = 10
+trains = 90
+file = "fr-372000.toml"
+major = ["Bernay", "Oissel", "Rouen Rive Droite"]
+names = ["Bernay", "Serquigny", "Brionne", "Bourgtheroulde - Thuit-Hébert", "Elbeuf - Saint-Aubin", "Tourville", "Oissel", "Saint-Étienne-du-Rouvray", "Sotteville", "Rouen Rive Droite"]
+cats = { TER = 90 }
+lines = [
+  { id = "372000", ref = "372000", name = "Ligne de Serquigny - Oissel", stations = 5 },
+  { id = "340000", ref = "340000", name = "Ligne de Paris-Saint-Lazare au Havre", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-379000"
+name = "Dives - Cabourg – Trouville - Deauville"
+from = "Dives - Cabourg"
+to = "Trouville - Deauville"
+km = 47.6
+stations = 6
+trains = 0
+file = "fr-379000.toml"
+major = ["Dives - Cabourg", "Trouville - Deauville"]
+names = ["Dives - Cabourg", "Dives-sur-Mer Port-Guillaume", "Houlgate", "Villers-sur-Mer", "Blonville-sur-Mer - Benerville", "Trouville - Deauville"]
+cats = {}
+lines = [
+  { id = "379000", ref = "379000", name = "Ligne de Mézidon à Trouville-Deauville", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-390000"
+name = "Lisieux – Trouville - Deauville"
+from = "Lisieux"
+to = "Trouville - Deauville"
+km = 219.9
+stations = 4
+trains = 21
+file = "fr-390000.toml"
+major = ["Lisieux", "Trouville - Deauville"]
+names = ["Lisieux", "Le Grand Jardin", "Pont-l'Évêque", "Trouville - Deauville"]
+cats = { TER = 21 }
+lines = [
+  { id = "390000", ref = "390000", name = "Ligne de Lisieux - Trouville-Deauville", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-395000"
+name = "Dreux – Argentan"
+from = "Dreux"
+to = "Argentan"
+km = 197.6
+stations = 7
+trains = 33
+file = "fr-395000.toml"
+major = ["Dreux", "Argentan"]
+names = ["Dreux", "Nonancourt", "Verneuil-sur-Avre", "L'Aigle", "Sainte-Gauburge", "Surdon", "Argentan"]
+cats = { TER = 33 }
+lines = [
+  { id = "395000", ref = "395000", name = "Ligne de Saint-Cyr à Surdon", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-405000"
+name = "Briouze – Granville"
+from = "Briouze"
+to = "Granville"
+km = 130.7
+stations = 6
+trains = 14
+file = "fr-405000.toml"
+major = ["Briouze", "Granville"]
+names = ["Briouze", "Flers", "Vire", "Villedieu-les-Poêles", "Folligny", "Granville"]
+cats = { TER = 14 }
+lines = [
+  { id = "405000", ref = "405000", name = "Ligne d'Argentan à Granville", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-415000"
+name = "Bayeux – Saint-Brieuc"
+from = "Bayeux"
+to = "Saint-Brieuc"
+km = 252.8
+stations = 19
+trains = 115
+file = "fr-415000.toml"
+major = ["Bayeux", "Lison", "Lamballe", "Saint-Brieuc"]
+names = ["Bayeux", "Le Molay-Littry", "Lison", "Saint-Lô", "Coutances", "Folligny", "Avranches", "Pontorson - Mont-Saint-Michel", "Plerguer", "Miniac", "Pleudihen", "La Hisse", "Dinan", "Corseul - Languenan", "Plancoët", "Landébia", "Lamballe", "Yffiniac", "Saint-Brieuc"]
+cats = { TER = 109, TGV = 6 }
+lines = [
+  { id = "415000", ref = "415000", name = "Ligne de Lison à Lamballe", stations = 14 },
+  { id = "366000", ref = "366000", name = "Ligne de Mantes-la-Jolie à Cherbourg", stations = 3 },
+  { id = "420000", ref = "420000", name = "Ligne de Paris-Montparnasse à Brest", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-420000-1"
+name = "Paris Montparnasse Vaugirard – Le Mans"
+from = "Paris Montparnasse Vaugirard"
+to = "Le Mans"
+km = 211
+stations = 27
+trains = 81
+file = "fr-420000-1.toml"
+major = ["Paris Montparnasse Vaugirard", "Versailles Chantiers", "Épernon", "Maintenon", "Chartres", "Le Mans"]
+names = ["Paris Montparnasse Vaugirard", "Versailles Chantiers", "Saint-Quentin en Yvelines", "Rambouillet", "Gazeran", "Épernon", "Maintenon", "Saint-Piat", "Jouy", "La Villette Saint-Prest", "Chartres", "Amilly - Ouerray", "Saint-Aubin - Saint-Luperce", "Courville-sur-Eure", "Pontgouin", "La Loupe", "Bretoncelles", "Condé-sur-Huisne", "Nogent-le-Rotrou", "Le Theil - La Rouge", "La Ferté-Bernard", "Sceaux - Boëssé", "Connerré - Beillé", "Montfort-le-Gesnois", "Saint-Mars-la-Brière", "Champagné", "Le Mans"]
+cats = { TER = 78, OUIGO = 3 }
+lines = [
+  { id = "420000", ref = "420000", name = "Ligne de Paris-Montparnasse à Brest", stations = 27 },
+  { id = "409000", ref = "409000", name = "Ligne de Chartres à Dreux", stations = 10 },
+]
+
+[[corridors]]
+id = "fr-420000-2"
+name = "Le Mans – Rennes"
+from = "Le Mans"
+to = "Rennes"
+km = 373.2
+stations = 20
+trains = 102
+file = "fr-420000-2.toml"
+major = ["Le Mans", "Laval", "Vitré", "Rennes"]
+names = ["Le Mans", "Le Mans Hôpital-Université", "Domfront", "Conlie", "Sillé-le-Guillaume", "Voutré", "Évron", "Neau", "Montsûrs", "Laval", "Le Genest", "Port-Brillet", "Saint-Pierre-la-Cour", "Vitré", "Les Lacs", "Châteaubourg", "Servon", "Noyal - Acigné", "Cesson-Sévigné", "Rennes"]
+cats = { TER = 94, TGV = 5, OUIGO = 3 }
+lines = [
+  { id = "420000", ref = "420000", name = "Ligne de Paris-Montparnasse à Brest", stations = 20 },
+]
+
+[[corridors]]
+id = "fr-420000-3"
+name = "Rennes – Brest"
+from = "Rennes"
+to = "Brest"
+km = 622.4
+stations = 32
+trains = 153
+file = "fr-420000-3.toml"
+major = ["Rennes", "Lamballe", "Saint-Brieuc", "Guingamp", "Morlaix", "Brest"]
+names = ["Rennes", "L'Hermitage - Mordelles", "Breteil", "Montfort-sur-Meu", "Montauban-de-Bretagne", "La Brohinière", "Quédillac", "Caulnes", "Broons", "Plénée-Jugon", "Plestan", "Lamballe", "Yffiniac", "Saint-Brieuc", "La Méaugon", "Plouvara - Plerneuf", "Châtelaudren - Plouagat", "Guingamp", "Belle-Isle - Bégard", "Plouaret Trégor", "Plounérin", "Plouigneau", "Morlaix", "Pleyber-Christ", "Saint-Thégonnec", "Guimiliau", "Landivisiau", "La Roche-Maurice", "Landerneau", "La Forest-Landerneau", "Kerhuon", "Brest"]
+cats = { TER = 131, TGV = 20, OUIGO = 2 }
+lines = [
+  { id = "420000", ref = "420000", name = "Ligne de Paris-Montparnasse à Brest", stations = 32 },
+]
+
+[[corridors]]
+id = "fr-430000"
+name = "Le Mans – Mézidon - Canon"
+from = "Le Mans"
+to = "Mézidon - Canon"
+km = 142.5
+stations = 14
+trains = 61
+file = "fr-430000.toml"
+major = ["Le Mans", "Argentan", "Mézidon - Canon"]
+names = ["Le Mans", "Le Mans Hôpital-Université", "Neuville", "La Guierche", "Montbizot", "Teillé", "Vivoin - Beaumont", "La Hutte Coulombiers", "Alençon", "Sées", "Surdon", "Argentan", "Saint-Pierre-sur-Dives", "Mézidon - Canon"]
+cats = { TER = 61 }
+lines = [
+  { id = "430000", ref = "430000", name = "Ligne du Mans à Mézidon", stations = 12 },
+]
+
+[[corridors]]
+id = "fr-441000"
+name = "Rennes – Saint-Malo"
+from = "Rennes"
+to = "Saint-Malo"
+km = 454.1
+stations = 14
+trains = 76
+file = "fr-441000.toml"
+major = ["Rennes", "Dol-de-Bretagne", "Saint-Malo"]
+names = ["Rennes", "Pontchaillou", "Betton", "Chevaigné", "Saint-Germain-sur-Ille", "Saint-Médard-sur-Ille", "Montreuil-sur-Ille", "Dingé", "Combourg", "Bonnemain", "Dol-de-Bretagne", "La Fresnais", "La Gouesnière - Cancale", "Saint-Malo"]
+cats = { TER = 70, TGV = 6 }
+lines = [
+  { id = "441000", ref = "441000", name = "Ligne de Rennes à Saint-Malo - Saint-Servan", stations = 13 },
+]
+
+[[corridors]]
+id = "fr-450000"
+name = "Le Mans – Angers Saint-Laud"
+from = "Le Mans"
+to = "Angers Saint-Laud"
+km = 307.9
+stations = 11
+trains = 93
+file = "fr-450000.toml"
+major = ["Le Mans", "Angers Saint-Laud"]
+names = ["Le Mans", "Voivres", "La Suze", "Noyen", "Sablé-sur-Sarthe", "Morannes", "Étriché - Châteauneuf", "Tiercé", "Le Vieux Briollay", "Angers Maître École", "Angers Saint-Laud"]
+cats = { TER = 59, TGV = 31, OUIGO = 3 }
+lines = [
+  { id = "450000", ref = "450000", name = "Ligne du Mans à Angers Maître-École", stations = 10 },
+]
+
+[[corridors]]
+id = "fr-466000"
+name = "Châteaubriant – Rennes"
+from = "Châteaubriant"
+to = "Rennes"
+km = 59.9
+stations = 10
+trains = 14
+file = "fr-466000.toml"
+major = ["Châteaubriant", "Retiers", "Rennes"]
+names = ["Châteaubriant", "Martigné-Ferchaud", "Retiers", "Le Theil-de-Bretagne", "Janzé", "Corps-Nuds", "Saint-Armel", "Vern", "La Poterie", "Rennes"]
+cats = { TER = 14 }
+lines = [
+  { id = "466000", ref = "466000", name = "Ligne de Châteaubriant à Rennes", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-468000"
+name = "Rennes – Redon"
+from = "Rennes"
+to = "Redon"
+km = 445
+stations = 13
+trains = 58
+file = "fr-468000.toml"
+major = ["Rennes", "Messac - Guipry", "Redon"]
+names = ["Rennes", "Saint-Jacques-de-la-Lande", "Ker Lann", "Bruz", "Laillé", "Guichen - Bourg-des-Comptes", "Saint-Senoux - Pléchâtel", "Pléchâtel", "Messac - Guipry", "Fougeray - Langon", "Beslé", "Massérac", "Redon"]
+cats = { TER = 51, TGV = 7 }
+lines = [
+  { id = "468000", ref = "468000", name = "Ligne de Rennes à Redon", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-470000"
+name = "Savenay – Landerneau"
+from = "Savenay"
+to = "Landerneau"
+km = 766
+stations = 25
+trains = 112
+file = "fr-470000.toml"
+major = ["Savenay", "Redon", "Vannes", "Auray", "Lorient", "Quimper", "Landerneau"]
+names = ["Savenay", "Pontchâteau", "Drefféac", "Saint-Gildas-des-bois", "Sévérac", "Redon", "Malansac", "Questembert", "Vannes", "Sainte-Anne", "Auray", "Landaul - Mendon", "Landévant", "Brandérion", "Hennebont", "Lorient", "Gestel", "Quimperlé", "Bannalec", "Rosporden", "Quimper", "Châteaulin", "Pont-de-Buis", "Dirinon", "Landerneau"]
+cats = { TER = 93, TGV = 17, OUIGO = 2 }
+lines = [
+  { id = "470000", ref = "470000", name = "Ligne de Savenay à Landerneau", stations = 23 },
+]
+
+[[corridors]]
+id = "fr-485000"
+name = "Guingamp – Carhaix"
+from = "Guingamp"
+to = "Carhaix"
+km = 558
+stations = 10
+trains = 12
+file = "fr-485000.toml"
+major = ["Guingamp", "Callac", "Carhaix"]
+names = ["Guingamp", "Moustéru", "Coat Guégan", "Pont-Melvez", "Plougonver", "Les Mais", "Callac", "Le Pénity", "Carnoët - Locarn", "Carhaix"]
+cats = { TER = 12 }
+lines = [
+  { id = "485000", ref = "485000", name = "Ligne de Guingamp à Carhaix", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-486000"
+name = "Guingamp – Paimpol"
+from = "Guingamp"
+to = "Paimpol"
+km = 541.5
+stations = 10
+trains = 12
+file = "fr-486000.toml"
+major = ["Guingamp", "Gourland", "Paimpol"]
+names = ["Guingamp", "Gourland", "Trégonneau - Squiffiec", "Brélidy - Plouec", "Pontrieux Halte", "Pontrieux", "Frynaudour", "Traou Nez", "Lancerf", "Paimpol"]
+cats = { TER = 12 }
+lines = [
+  { id = "486000", ref = "486000", name = "Ligne de Guingamp à Paimpol", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-500000-1"
+name = "Chartres – Courtalain - Saint-Pellerin"
+from = "Chartres"
+to = "Courtalain - Saint-Pellerin"
+km = 140.9
+stations = 9
+trains = 16
+file = "fr-500000-1.toml"
+major = ["Chartres", "Lucé", "Courtalain - Saint-Pellerin"]
+names = ["Chartres", "Lucé", "La Taye", "Bailleau-le-pin", "Magny - Blandainville", "Illiers-Combray", "Brou", "Arrou", "Courtalain - Saint-Pellerin"]
+cats = { TER = 16 }
+
+[[corridors]]
+id = "fr-500000-2"
+name = "Courtalain - Saint-Pellerin – Niort"
+from = "Courtalain - Saint-Pellerin"
+to = "Niort"
+km = 414.8
+stations = 6
+trains = 6
+file = "fr-500000-2.toml"
+major = ["Courtalain - Saint-Pellerin", "Niort"]
+names = ["Courtalain - Saint-Pellerin", "Château-du-Loir", "Saumur", "Montreuil-Bellay", "Thouars", "Niort"]
+cats = { TER = 6 }
+lines = [
+  { id = "500000", ref = "500000", name = "Ligne de Chartres à Bordeaux-Saint-Jean", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-500000-3"
+name = "Niort – Bordeaux Saint-Jean"
+from = "Niort"
+to = "Bordeaux Saint-Jean"
+km = 613.1
+stations = 25
+trains = 188
+file = "fr-500000-3.toml"
+major = ["Niort", "Saintes", "Saint-Mariens - Saint-Yzan", "Cenon", "Bordeaux Saint-Jean"]
+names = ["Niort", "Fors", "Marigny", "Beauvoir-sur-Niort", "Prissé-la-Charrière", "Villeneuve-la-Comtesse", "Loulay", "Saint-Jean-d'Angély", "Saint-Hilaire - Brizambourg", "Saintes", "Beillant", "Pons", "Jonzac", "Montendre", "Bussac", "Saint-Mariens - Saint-Yzan", "Cavignac", "Gauriaguet", "Aubie - Saint-Antoine", "Saint-André-de-Cubzac", "Cubzac-les-Ponts", "La Grave d'Ambarès", "Sainte-Eulalie - Carbon-Blanc", "Cenon", "Bordeaux Saint-Jean"]
+cats = { TER = 180, IC = 8 }
+lines = [
+  { id = "500000", ref = "500000", name = "Ligne de Chartres à Bordeaux-Saint-Jean", stations = 24 },
+  { id = "566000", ref = "566000", name = "Ligne SEA-Atlantique (LGV)", stations = 3 },
+  { id = "570000", ref = "570000", name = "Ligne de Paris-Austerlitz à Bordeaux-Saint-Jean", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-515000-1"
+name = "Tours – Angers Saint-Laud"
+from = "Tours"
+to = "Angers Saint-Laud"
+km = 343
+stations = 15
+trains = 48
+file = "fr-515000-1.toml"
+major = ["Tours", "Saumur", "Angers Saint-Laud"]
+names = ["Tours", "Saint-Genouph", "Savonnières", "Cinq-Mars-la-Pile", "Langeais", "Saint-Patrice", "La Chapelle-sur-Loire", "Port Boulet", "Saumur", "Les Rosiers-sur-Loire", "La Ménitré", "Saint-Mathurin", "La Bohalle", "Trélazé", "Angers Saint-Laud"]
+cats = { TER = 37, IC = 6, OUIGO = 3, TGV = 2 }
+lines = [
+  { id = "515000", ref = "515000", name = "Ligne de Tours à Saint-Nazaire", stations = 14 },
+  { id = "500000", ref = "500000", name = "Ligne de Chartres à Bordeaux-Saint-Jean", stations = 7 },
+  { id = "525000", ref = "525000", name = "Ligne des Sables-d'Olonne à Tours", stations = 7 },
+]
+
+[[corridors]]
+id = "fr-515000-2"
+name = "Angers Saint-Laud – Saint-Nazaire"
+from = "Angers Saint-Laud"
+to = "Saint-Nazaire"
+km = 494
+stations = 23
+trains = 279
+file = "fr-515000-2.toml"
+major = ["Angers Saint-Laud", "Ancenis", "Nantes", "Savenay", "Saint-Nazaire"]
+names = ["Angers Saint-Laud", "Savennières - Béhuard", "La Possonnière", "Champtocé-sur-Loire", "Ingrandes", "Varades - Saint-Florent-le-Vieil", "Ancenis", "Oudon", "Le Cellier", "Mauves-sur-Loire", "Thouaré", "Nantes", "Chantenay", "La Basse Indre - Saint-Herblain", "Couëron", "Saint-Étienne-de-Montluc", "Cordemais", "Savenay", "Donges", "Montoir-de-Bretagne", "La Croix de Méan", "Penhoët", "Saint-Nazaire"]
+cats = { TER = 220, TGV = 45, OUIGO = 8, IC = 6 }
+lines = [
+  { id = "515000", ref = "515000", name = "Ligne de Tours à Saint-Nazaire", stations = 23 },
+]
+
+[[corridors]]
+id = "fr-516000"
+name = "Saint-Nazaire – Le Croisic"
+from = "Saint-Nazaire"
+to = "Le Croisic"
+km = 519.8
+stations = 7
+trains = 29
+file = "fr-516000.toml"
+major = ["Saint-Nazaire", "Le Croisic"]
+names = ["Saint-Nazaire", "Pornichet", "La Baule les Pins", "La Baule-Escoublac", "Le Pouliguen", "Batz-sur-Mer", "Le Croisic"]
+cats = { TER = 23, TGV = 6 }
+lines = [
+  { id = "516000", ref = "516000", name = "Ligne de Saint-Nazaire au Croisic", stations = 7 },
+]
+
+[[corridors]]
+id = "fr-519000"
+name = "Nantes – Châteaubriant Tram Train"
+from = "Nantes"
+to = "Châteaubriant Tram Train"
+km = 491.8
+stations = 11
+trains = 50
+file = "fr-519000.toml"
+major = ["Nantes", "Haluchère Batignolles Beaujoire", "Châteaubriant Tram Train"]
+names = ["Nantes", "Haluchère Batignolles Beaujoire", "Babinière", "Erdre-Active", "La Chapelle Centre", "La Chapelle - Aulnay", "Sucé-sur-Erdre", "Nort-sur-Erdre", "Abbaretz", "Issé", "Châteaubriant Tram Train"]
+cats = { TT = 50 }
+lines = [
+  { id = "519000", ref = "519000", name = "Ligne de Nantes-Orléans à Châteaubriant", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-523000"
+name = "Angers Saint-Laud – Bressuire"
+from = "Angers Saint-Laud"
+to = "Bressuire"
+km = 105.8
+stations = 7
+trains = 47
+file = "fr-523000.toml"
+major = ["Angers Saint-Laud", "Bressuire"]
+names = ["Angers Saint-Laud", "Savennières - Béhuard", "La Possonnière", "Chalonnes", "Chemillé", "Cholet", "Bressuire"]
+cats = { TER = 47 }
+lines = [
+  { id = "523000", ref = "523000", name = "Ligne de La Possonnière à Niort", stations = 4 },
+  { id = "515000", ref = "515000", name = "Ligne de Tours à Saint-Nazaire", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-525000"
+name = "Les Sables-d'Olonne – Tours"
+from = "Les Sables-d'Olonne"
+to = "Tours"
+km = 250
+stations = 18
+trains = 61
+file = "fr-525000.toml"
+major = ["Les Sables-d'Olonne", "La Mothe-Achard", "Joué-lès-Tours", "Tours"]
+names = ["Les Sables-d'Olonne", "Olonne-sur-Mer", "La Mothe-Achard", "La Chaize-le-Vicomte", "Fougeré", "Bournezeau", "Chantonnay", "Pouzauges", "Cerizay", "Bressuire", "Thouars", "Chinon", "Rivarennes", "Azay-le-Rideau", "Druye", "Ballan", "Joué-lès-Tours", "Tours"]
+cats = { TER = 61 }
+lines = [
+  { id = "525000", ref = "525000", name = "Ligne des Sables-d'Olonne à Tours", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-527000"
+name = "Clisson – Torfou"
+from = "Clisson"
+to = "Torfou"
+km = 17.3
+stations = 4
+trains = 18
+file = "fr-527000.toml"
+major = ["Clisson", "Torfou"]
+names = ["Clisson", "Cugand", "Boussay - La Bruffière", "Torfou"]
+cats = { TER = 18 }
+lines = [
+  { id = "527000", ref = "527000", name = "Ligne de Clisson à Cholet", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-530000"
+name = "Nantes – Saintes"
+from = "Nantes"
+to = "Saintes"
+km = 252
+stations = 23
+trains = 148
+file = "fr-530000.toml"
+major = ["Nantes", "Clisson", "La Roche-sur-Yon", "La Rochelle", "Saintes"]
+names = ["Nantes", "Saint-Sébastien Pas Enchantés", "Saint-Sébastien Frêne Rond", "Vertou", "La Haie-Fouassière", "Le Pallet", "Gorges", "Clisson", "Montaigu", "L'Herbergement - Les Brouzils", "Belleville-Vendée", "La Roche-sur-Yon", "Luçon", "La Rochelle", "Aytré Plage", "Angoulins sur Mer", "Châtelaillon", "Saint-Laurent-de-la-Prée - Fouras", "Rochefort", "Tonnay-Charente", "Bords", "Saint-Savinien", "Saintes"]
+cats = { TER = 136, IC = 8, TGV = 4 }
+lines = [
+  { id = "530000", ref = "530000", name = "Ligne de Nantes-Orléans à Saintes", stations = 22 },
+]
+
+[[corridors]]
+id = "fr-534000"
+name = "Nantes – Challans"
+from = "Nantes"
+to = "Challans"
+km = 60.3
+stations = 7
+trains = 34
+file = "fr-534000.toml"
+major = ["Nantes", "Challans"]
+names = ["Nantes", "Rezé Pont-Rousseau", "Bouaye", "Port-Saint-Père - Saint-Mars", "Sainte-Pazanne", "Machecoul", "Challans"]
+cats = { TER = 34 }
+lines = [
+  { id = "534000", ref = "534000", name = "Ligne de Nantes-État à La Roche-sur-Yon par Sainte-Pazanne", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-535000"
+name = "Saint-Hilaire-de-Riez – Saint-Gilles-Croix-de-Vie"
+from = "Saint-Hilaire-de-Riez"
+to = "Saint-Gilles-Croix-de-Vie"
+km = 12.7
+stations = 2
+trains = 18
+file = "fr-535000.toml"
+major = ["Saint-Hilaire-de-Riez", "Saint-Gilles-Croix-de-Vie"]
+names = ["Saint-Hilaire-de-Riez", "Saint-Gilles-Croix-de-Vie"]
+cats = { TER = 18 }
+
+[[corridors]]
+id = "fr-536000"
+name = "Nantes – Pornic"
+from = "Nantes"
+to = "Pornic"
+km = 55.8
+stations = 10
+trains = 34
+file = "fr-536000.toml"
+major = ["Nantes", "Rezé Pont-Rousseau", "Pornic"]
+names = ["Nantes", "Rezé Pont-Rousseau", "Bouaye", "Port-Saint-Père - Saint-Mars", "Sainte-Pazanne", "Saint-Hilaire-de-Chaléons", "Bourgneuf-en-Retz", "Les Moutiers-en-Retz", "La Bernerie-en-Retz", "Pornic"]
+cats = { TER = 34 }
+lines = [
+  { id = "536000", ref = "536000", name = "Ligne de Sainte-Pazanne à Pornic", stations = 5 },
+  { id = "534000", ref = "534000", name = "Ligne de Nantes-État à La Roche-sur-Yon par Sainte-Pazanne", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-538000"
+name = "Lusignan – La Rochelle"
+from = "Lusignan"
+to = "La Rochelle"
+km = 140.1
+stations = 13
+trains = 35
+file = "fr-538000.toml"
+major = ["Lusignan", "Niort", "Surgères", "La Rochelle"]
+names = ["Lusignan", "Rouillé", "Pamproux", "La Mothe-Saint-Héray", "Saint-Maixent-L'École", "La Crèche", "Niort", "Prin-Deyrançon", "Mauzé", "Surgères", "Aigrefeuille Le Thou", "La Jarrie", "La Rochelle"]
+cats = { TER = 21, TGV = 14 }
+lines = [
+  { id = "538000", ref = "538000", name = "Ligne de Saint-Benoît à La Rochelle-Ville", stations = 12 },
+]
+
+[[corridors]]
+id = "fr-544000"
+name = "Saujon – Royan"
+from = "Saujon"
+to = "Royan"
+km = 37.2
+stations = 2
+trains = 20
+file = "fr-544000.toml"
+major = ["Saujon", "Royan"]
+names = ["Saujon", "Royan"]
+cats = { TER = 20 }
+
+[[corridors]]
+id = "fr-550000"
+name = "Dourdan – Tours"
+from = "Dourdan"
+to = "Tours"
+km = 242.5
+stations = 16
+trains = 32
+file = "fr-550000.toml"
+major = ["Dourdan", "Voves", "Châteaudun", "Tours"]
+names = ["Dourdan", "Auneau", "Voves", "Bonneval", "Châteaudun", "Cloyes", "Fréteval - Morée", "Pezou", "Vendôme", "Saint-Amand de Vendôme", "Château-Renault", "Monnaie", "Notre-Dame-d'Oé", "La Membrolle-sur-Choisille", "Fondettes - Saint-Cyr-sur-Loire", "Tours"]
+cats = { TER = 32 }
+lines = [
+  { id = "550000", ref = "550000", name = "Ligne de Brétigny à la Membrolle sur Choisille", stations = 14 },
+  { id = "500000", ref = "500000", name = "Ligne de Chartres à Bordeaux-Saint-Jean", stations = 13 },
+  { id = "559000", ref = "559000", name = "TTVL - Ligne de Pont-de-Bray à Blois", stations = 6 },
+  { id = "556000", ref = "556000", name = "Ligne de Chartres à Orléans", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-561000"
+name = "Tours – Le Mans"
+from = "Tours"
+to = "Le Mans"
+km = 334
+stations = 14
+trains = 41
+file = "fr-561000.toml"
+major = ["Tours", "Château-du-Loir", "Le Mans"]
+names = ["Tours", "Fondettes - Saint-Cyr-sur-Loire", "La Membrolle-sur-Choisille", "Saint-Antoine-du-Rocher", "Neuillé-Pont-Pierre", "Saint-Paterne", "Château-du-Loir", "Vaas", "Aubigné-Racan", "Mayet", "Écommoy", "Laigné - Saint-Gervais", "Arnage", "Le Mans"]
+cats = { TER = 41 }
+lines = [
+  { id = "561000", ref = "561000", name = "Ligne de Tours au Mans", stations = 12 },
+]
+
+[[corridors]]
+id = "fr-569000"
+name = "Les Aubrais – Orléans"
+from = "Les Aubrais"
+to = "Orléans"
+km = 121.1
+stations = 2
+trains = 41
+file = "fr-569000.toml"
+major = ["Les Aubrais", "Orléans"]
+names = ["Les Aubrais", "Orléans"]
+cats = { TER = 41 }
+
+[[corridors]]
+id = "fr-570000-1"
+name = "Paris Austerlitz – Saint-Pierre-des-Corps"
+from = "Paris Austerlitz"
+to = "Saint-Pierre-des-Corps"
+km = 233
+stations = 32
+trains = 123
+file = "fr-570000-1.toml"
+major = ["Paris Austerlitz", "Les Aubrais", "Blois - Chambord", "Onzain - Chaumont-sur-Loire", "Amboise", "Saint-Pierre-des-Corps"]
+names = ["Paris Austerlitz", "Juvisy", "Étampes", "Guillerval", "Monnerville", "Angerville", "Boisseaux", "Toury", "Château-Gaillard", "Artenay", "Chevilly", "Cercottes", "Les Aubrais", "La Chapelle-Saint-Mesmin", "Chaingy Fourneaux Plage", "Saint-Ay", "Meung-sur-Loire", "Baule", "Beaugency", "Mer", "Suèvres", "Menars", "La Chaussée-Saint-Victor", "Blois - Chambord", "Chouzy", "Onzain - Chaumont-sur-Loire", "Veuves - Monteaux", "Limeray", "Amboise", "Noizay", "Montlouis", "Saint-Pierre-des-Corps"]
+cats = { TER = 107, IC = 6, OUIGO = 6, ICN = 4 }
+lines = [
+  { id = "570000", ref = "570000", name = "Ligne de Paris-Austerlitz à Bordeaux-Saint-Jean", stations = 31 },
+  { id = "556000", ref = "556000", name = "Ligne de Chartres à Orléans", stations = 11 },
+  { id = "559000", ref = "559000", name = "TTVL - Ligne de Pont-de-Bray à Blois", stations = 9 },
+  { id = "684000", ref = "684000", name = "Ligne d'Étampes à Beaune-la-Rolande", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-570000-2"
+name = "Saint-Pierre-des-Corps – Poitiers"
+from = "Saint-Pierre-des-Corps"
+to = "Poitiers"
+km = 336.6
+stations = 18
+trains = 54
+file = "fr-570000-2.toml"
+major = ["Saint-Pierre-des-Corps", "Châtellerault", "Futuroscope", "Poitiers"]
+names = ["Saint-Pierre-des-Corps", "Monts", "Villeperdue", "Sainte-Maure - Noyant", "Maillé", "Port-de-Piles", "Les Ormes", "Dangé-Saint-Romain", "Ingrandes sur Vienne", "Châtellerault", "Nerpuy", "Naintré les Barres", "La Tricherie", "Dissay", "Jaunay-Clan", "Futuroscope", "Chasseneuil-du-Poitou", "Poitiers"]
+cats = { TER = 34, TGV = 19, OUIGO = 1 }
+lines = [
+  { id = "570000", ref = "570000", name = "Ligne de Paris-Austerlitz à Bordeaux-Saint-Jean", stations = 18 },
+]
+
+[[corridors]]
+id = "fr-570000-3"
+name = "Poitiers – Bordeaux Saint-Jean"
+from = "Poitiers"
+to = "Bordeaux Saint-Jean"
+km = 583.8
+stations = 25
+trains = 197
+file = "fr-570000-3.toml"
+major = ["Poitiers", "Angoulême", "Libourne", "Cenon", "Bordeaux Saint-Jean"]
+names = ["Poitiers", "Ligugé", "Iteuil", "Vivonne", "Anché - Voulon", "Épanvilliers", "Saint-Saviol", "Ruffec", "Luxé", "Angoulême", "La Couronne Charente", "Montmoreau", "Chalais", "Saint-Aigulin - La Roche-Chalais", "Les Églisottes", "Coutras", "Saint-Denis-de-Pile", "Libourne", "Vayres", "Saint-Sulpice - Izon", "Saint-Loubès", "La Gorp", "Bassens", "Cenon", "Bordeaux Saint-Jean"]
+cats = { TER = 180, TGV = 13, OUIGO = 4 }
+lines = [
+  { id = "570000", ref = "570000", name = "Ligne de Paris-Austerlitz à Bordeaux-Saint-Jean", stations = 25 },
+]
+
+[[corridors]]
+id = "fr-579000"
+name = "Saintes – Châteauneuf-sur-Charente"
+from = "Saintes"
+to = "Châteauneuf-sur-Charente"
+km = 54.2
+stations = 5
+trains = 22
+file = "fr-579000.toml"
+major = ["Saintes", "Châteauneuf-sur-Charente"]
+names = ["Saintes", "Beillant", "Cognac", "Jarnac", "Châteauneuf-sur-Charente"]
+cats = { TER = 22 }
+lines = [
+  { id = "579000", ref = "579000", name = "Ligne de Beillant à Angoulême", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-584000"
+name = "Cenon – Le Verdon"
+from = "Cenon"
+to = "Le Verdon"
+km = 114
+stations = 17
+trains = 225
+file = "fr-584000.toml"
+major = ["Cenon", "Bordeaux Saint-Jean", "Talence-Médoquine", "Le Verdon"]
+names = ["Cenon", "Bordeaux Saint-Jean", "Talence-Médoquine", "Mérignac Arlac", "Caudéran-Mérignac", "Le Bouscat Sainte-Germaine", "Bruges", "Blanquefort", "Parempuyre", "Ludon", "Macau", "Margaux", "Moulis - Listrac", "Pauillac", "Lesparre", "Soulac-sur-Mer", "Le Verdon"]
+cats = { TER = 225 }
+lines = [
+  { id = "584000", ref = "584000", name = "Ligne de Ravezies à Pointe-de-Grave", stations = 11 },
+  { id = "586000", ref = "586000", name = "Ligne de ceinture de Bordeaux", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-586000"
+name = "Cenon – Pauillac"
+from = "Cenon"
+to = "Pauillac"
+km = 62.2
+stations = 14
+trains = 225
+file = "fr-586000.toml"
+major = ["Cenon", "Bordeaux Saint-Jean", "Talence-Médoquine", "Pauillac"]
+names = ["Cenon", "Bordeaux Saint-Jean", "Talence-Médoquine", "Mérignac Arlac", "Caudéran-Mérignac", "Le Bouscat Sainte-Germaine", "Bruges", "Blanquefort", "Parempuyre", "Ludon", "Macau", "Margaux", "Moulis - Listrac", "Pauillac"]
+cats = { TER = 225 }
+lines = [
+  { id = "584000", ref = "584000", name = "Ligne de Ravezies à Pointe-de-Grave", stations = 8 },
+  { id = "586000", ref = "586000", name = "Ligne de ceinture de Bordeaux", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-590000-1"
+name = "Paris Austerlitz – Limoges Bénédictins"
+from = "Paris Austerlitz"
+to = "Limoges Bénédictins"
+km = 401.2
+stations = 40
+trains = 159
+file = "fr-590000-1.toml"
+major = ["Paris Austerlitz", "Les Aubrais", "Salbris", "Vierzon", "Châteauroux", "Argenton-sur-Creuse", "La Souterraine", "Limoges Bénédictins"]
+names = ["Paris Austerlitz", "Juvisy", "Étampes", "Guillerval", "Monnerville", "Angerville", "Boisseaux", "Toury", "Château-Gaillard", "Artenay", "Chevilly", "Cercottes", "Les Aubrais", "Saint-Cyr-en-Val", "La Ferté-Saint-Aubin", "Lamotte-Beuvron", "Nouan-le-Fuzelier", "Salbris", "Theillay", "Vierzon", "Vierzon Forges", "Reuilly", "Sainte-Lizaigne", "Issoudun", "Neuvy-Pailloux", "Châteauroux", "Luant", "Lothiers", "Chabenet", "Argenton-sur-Creuse", "Éguzon", "Saint-Sébastien", "La Souterraine", "Fromental", "Bersac", "Saint-Sulpice-Laurière", "La Jonchère", "Ambazac", "Les Bardys", "Limoges Bénédictins"]
+cats = { TER = 131, IC = 16, OUIGO = 6, ICN = 6 }
+lines = [
+  { id = "590000", ref = "590000", name = "Ligne des Aubrais - Orléans à Montauban-Ville-Bourbon", stations = 28 },
+  { id = "570000", ref = "570000", name = "Ligne de Paris-Austerlitz à Bordeaux-Saint-Jean", stations = 12 },
+  { id = "556000", ref = "556000", name = "Ligne de Chartres à Orléans", stations = 11 },
+  { id = "684000", ref = "684000", name = "Ligne d'Étampes à Beaune-la-Rolande", stations = 9 },
+  { id = "594000", ref = "594000", name = "Ligne de Joué-lès-Tours à Châteauroux", stations = 7 },
+]
+
+[[corridors]]
+id = "fr-590000-2"
+name = "Limoges Bénédictins – Montauban Ville Bourbon"
+from = "Limoges Bénédictins"
+to = "Montauban Ville Bourbon"
+km = 663.8
+stations = 20
+trains = 52
+file = "fr-590000-2.toml"
+major = ["Limoges Bénédictins", "Uzerche", "Brive-la-Gaillarde", "Montauban Ville Bourbon"]
+names = ["Limoges Bénédictins", "Solignac - Le Vigen", "Pierre-Buffière", "Magnac - Vicq", "Saint-Germain-les-Belles", "La Porcherie", "Masseret", "Uzerche", "Vigeois", "Allassac", "Brive-la-Gaillarde", "Gignac - Cressensac", "Souillac", "Gourdon", "Dégagnac", "Cahors", "Lalbenque - Fontanes", "Caussade", "Albias", "Montauban Ville Bourbon"]
+cats = { TER = 34, IC = 16, ICN = 2 }
+lines = [
+  { id = "590000", ref = "590000", name = "Ligne des Aubrais - Orléans à Montauban-Ville-Bourbon", stations = 19 },
+  { id = "613000", ref = "613000", name = "Ligne de Nexon à Brive-la-Gaillarde", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-593000"
+name = "Vierzon – Tours"
+from = "Vierzon"
+to = "Tours"
+km = 310.9
+stations = 16
+trains = 130
+file = "fr-593000.toml"
+major = ["Vierzon", "Saint-Pierre-des-Corps", "Tours"]
+names = ["Vierzon", "Mennetou-sur-Cher", "Villefranche-sur-Cher", "Gièvres", "Selles-sur-Cher", "Saint-Aignan - Noyers", "Thésée", "Montrichard", "Chissay-en-Touraine", "Chenonceaux", "Bléré - la Croix", "Saint-Martin-le-Beau", "Azay-sur-Cher", "Véretz - Montlouis", "Saint-Pierre-des-Corps", "Tours"]
+cats = { TER = 111, TGV = 13, IC = 6 }
+lines = [
+  { id = "593000", ref = "593000", name = "Ligne de Vierzon à Saint-Pierre-des-Corps", stations = 14 },
+  { id = "594000", ref = "594000", name = "Ligne de Joué-lès-Tours à Châteauroux", stations = 14 },
+]
+
+[[corridors]]
+id = "fr-594000"
+name = "Tours – Loches"
+from = "Tours"
+to = "Loches"
+km = 282.7
+stations = 11
+trains = 32
+file = "fr-594000.toml"
+major = ["Tours", "Joué-lès-Tours", "Loches"]
+names = ["Tours", "Joué-lès-Tours", "La Douzillère", "Montbazon", "Veigné", "Esvres-sur-Indre", "Cormery", "Courcay - Tauxigny", "Reignac", "Chambourg", "Loches"]
+cats = { TER = 32 }
+
+[[corridors]]
+id = "fr-600000"
+name = "Salbris – Valençay"
+from = "Salbris"
+to = "Valençay"
+km = 234.7
+stations = 14
+trains = 24
+file = "fr-600000.toml"
+major = ["Salbris", "Romorantin Blanc Argent", "Gièvres", "Valençay"]
+names = ["Salbris", "La Ferté-Imbault", "Selles-Saint-Denis", "Loreux", "Villeherviers", "Faubourg d'Orléans", "Romorantin Blanc Argent", "Les Quatre Roues", "Base Aérienne", "Pruniers", "Gièvres", "Chabris", "Varennes-sur-Fouzon", "Valençay"]
+cats = { TER = 24 }
+lines = [
+  { id = "600000", ref = "600000", name = "Chemin de fer du Blanc-Argent", stations = 14 },
+]
+
+[[corridors]]
+id = "fr-604000"
+name = "Poitiers – Montmorillon"
+from = "Poitiers"
+to = "Montmorillon"
+km = 389.9
+stations = 4
+trains = 13
+file = "fr-604000.toml"
+major = ["Poitiers", "Montmorillon"]
+names = ["Poitiers", "Mignaloux - Nouaillé", "Lussac-les-Châteaux", "Montmorillon"]
+cats = { TER = 13 }
+lines = [
+  { id = "604000", ref = "604000", name = "Ligne de Mignaloux - Nouaillé à Bersac", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-610000"
+name = "Limoges Bénédictins – Saillat - Chassenon"
+from = "Limoges Bénédictins"
+to = "Saillat - Chassenon"
+km = 446.8
+stations = 7
+trains = 14
+file = "fr-610000.toml"
+major = ["Limoges Bénédictins", "Saillat - Chassenon"]
+names = ["Limoges Bénédictins", "Limoges Montjovis", "Aixe-sur-Vienne", "Saint-Victurnien", "Saint-Brice-sur-Vienne", "Saint-Junien", "Saillat - Chassenon"]
+cats = { TER = 14 }
+lines = [
+  { id = "610000", ref = "610000", name = "Ligne de Limoges-Bénédictins à Angoulême", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-611000"
+name = "Limoges Bénédictins – Périgueux"
+from = "Limoges Bénédictins"
+to = "Périgueux"
+km = 498.4
+stations = 11
+trains = 33
+file = "fr-611000.toml"
+major = ["Limoges Bénédictins", "Périgueux"]
+names = ["Limoges Bénédictins", "L'Aiguille", "Nexon", "Lafarge", "Bussière-Galant", "La Coquille", "Thiviers", "Négrondes", "Agonac", "Château-l'Évêque", "Périgueux"]
+cats = { TER = 33 }
+lines = [
+  { id = "611000", ref = "611000", name = "Ligne de Limoges-Bénédictins à Périgueux", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-613000"
+name = "Limoges Bénédictins – Brive-la-Gaillarde"
+from = "Limoges Bénédictins"
+to = "Brive-la-Gaillarde"
+km = 502.6
+stations = 10
+trains = 44
+file = "fr-613000.toml"
+major = ["Limoges Bénédictins", "Brive-la-Gaillarde"]
+names = ["Limoges Bénédictins", "L'Aiguille", "Nexon", "La Meyze", "Saint-Yrieix", "Objat", "Saint-Aulaire", "Le Burg", "Varetz", "Brive-la-Gaillarde"]
+cats = { TER = 44 }
+
+[[corridors]]
+id = "fr-621000"
+name = "Coutras – Tulle"
+from = "Coutras"
+to = "Tulle"
+km = 173.6
+stations = 22
+trains = 99
+file = "fr-621000.toml"
+major = ["Coutras", "Mussidan", "Périgueux", "Brive-la-Gaillarde", "Tulle"]
+names = ["Coutras", "Saint-Médard-de-Guizières", "Saint-Seurin-sur-l'Isle", "Montpon-Ménestérol", "Mussidan", "Neuvic", "Saint-Léon-sur-l'Isle", "Saint-Astier", "Razac", "Marsac Dordogne", "Périgueux", "Boulazac Isle Manoire", "Niversac", "Saint-Pierre-de-Chignac", "Thenon", "Condat - Le Lardin", "Terrasson", "La Rivière de Mansac", "Brive-la-Gaillarde", "Aubazines - Saint-Hilaire", "Cornil", "Tulle"]
+cats = { TER = 99 }
+lines = [
+  { id = "621000", ref = "621000", name = "Ligne de Coutras à Tulle", stations = 22 },
+]
+
+[[corridors]]
+id = "fr-628000"
+name = "Lalinde – Sarlat"
+from = "Lalinde"
+to = "Sarlat"
+km = 590.2
+stations = 7
+trains = 18
+file = "fr-628000.toml"
+major = ["Lalinde", "Le Buisson", "Sarlat"]
+names = ["Lalinde", "Mauzac", "Trémolat", "Le Buisson", "Siorac-en-Périgord", "Saint-Cyprien", "Sarlat"]
+cats = { TER = 18 }
+lines = [
+  { id = "629000", ref = "629000", name = "Ligne de Libourne au Buisson", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-629000"
+name = "Libourne – Sarlat"
+from = "Libourne"
+to = "Sarlat"
+km = 673.4
+stations = 17
+trains = 39
+file = "fr-629000.toml"
+major = ["Libourne", "Saint-Émilion", "Bergerac", "Sarlat"]
+names = ["Libourne", "Saint-Émilion", "Castillon", "Lamothe-Montravel", "Vélines", "Saint-Antoine-de-Breuilh", "Sainte-Foy-la-Grande", "Gardonne", "Lamonzie-Saint-Martin", "Bergerac", "Lalinde", "Mauzac", "Trémolat", "Le Buisson", "Siorac-en-Périgord", "Saint-Cyprien", "Sarlat"]
+cats = { TER = 39 }
+lines = [
+  { id = "629000", ref = "629000", name = "Ligne de Libourne au Buisson", stations = 12 },
+]
+
+[[corridors]]
+id = "fr-631000"
+name = "Périgueux – Agen"
+from = "Périgueux"
+to = "Agen"
+km = 652.4
+stations = 15
+trains = 69
+file = "fr-631000.toml"
+major = ["Périgueux", "Le Buisson", "Agen"]
+names = ["Périgueux", "Boulazac Isle Manoire", "Niversac", "Les Versannes", "Les Eyzies", "Le Bugue", "Le Buisson", "Siorac-en-Périgord", "Belvès", "Villefranche-du-Périgord", "Sauveterre-la-Lémance", "Monsempron-Libos", "Penne", "Laroque", "Agen"]
+cats = { TER = 69 }
+lines = [
+  { id = "631000", ref = "631000", name = "Ligne de Niversac à Agen", stations = 12 },
+  { id = "621000", ref = "621000", name = "Ligne de Coutras à Tulle", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-640000-1"
+name = "Bordeaux Saint-Jean – Toulouse Matabiau"
+from = "Bordeaux Saint-Jean"
+to = "Toulouse Matabiau"
+km = 256.4
+stations = 38
+trains = 146
+file = "fr-640000-1.toml"
+major = ["Bordeaux Saint-Jean", "Langon", "La Réole", "Marmande", "Agen", "Montauban Ville Bourbon", "Castelnau-d'Estrétefonds", "Toulouse Matabiau"]
+names = ["Bordeaux Saint-Jean", "Bègles", "Villenave-d'Ornon", "Cadaujac", "Saint-Médard-d'Eyrans", "Beautiran", "Portets", "Arbanats", "Podensac", "Cérons", "Barsac", "Preignac", "Langon", "Saint-Macaire", "Saint-Pierre-d'Aurillac", "Caudrot", "Gironde", "La Réole", "Lamothe-Landerron", "Sainte-Bazeille", "Marmande", "Tonneins", "Aiguillon", "Port-Sainte-Marie", "Agen", "Lamagistère", "Valence d'Agen", "Moissac", "Castelsarrasin", "Lavilledieu", "Montauban Ville Bourbon", "Montbartier", "Dieupentale", "Grisolles", "Castelnau-d'Estrétefonds", "Saint-Jory", "Lacourtensourt", "Toulouse Matabiau"]
+cats = { TER = 113, IC = 17, TGV = 12, OUIGO = 2, ICN = 2 }
+lines = [
+  { id = "640000", ref = "640000", name = "Ligne de Bordeaux-Saint-Jean à Sète-Ville", stations = 38 },
+]
+
+[[corridors]]
+id = "fr-640000-2"
+name = "Toulouse Matabiau – Sète"
+from = "Toulouse Matabiau"
+to = "Sète"
+km = 476
+stations = 21
+trains = 125
+file = "fr-640000-2.toml"
+major = ["Toulouse Matabiau", "Narbonne", "Béziers", "Sète"]
+names = ["Toulouse Matabiau", "Montaudran", "Labège Innopole", "Labège Village", "Escalquens", "Montlaur", "Baziège", "Villenouvelle", "Villefranche-de-Lauragais", "Avignonet", "Castelnaudary", "Bram", "Carcassonne", "Lézignan-Corbières", "Narbonne", "Coursan", "Béziers", "Vias", "Agde", "Marseillan Plage", "Sète"]
+cats = { TER = 93, IC = 16, TGV = 16 }
+lines = [
+  { id = "640000", ref = "640000", name = "Ligne de Bordeaux-Saint-Jean à Sète-Ville", stations = 20 },
+]
+
+[[corridors]]
+id = "fr-648000"
+name = "Toulouse Matabiau – Auch"
+from = "Toulouse Matabiau"
+to = "Auch"
+km = 88.4
+stations = 17
+trains = 178
+file = "fr-648000.toml"
+major = ["Toulouse Matabiau", "Saint-Agne", "Saint-Cyprien Arènes", "Auch"]
+names = ["Toulouse Matabiau", "Saint-Agne", "Gallieni-Cancéropôle", "Saint-Cyprien Arènes", "Le Toec", "Lardenne", "Saint-Martin du Touch", "Les Ramassiers", "Colomiers", "Colomiers Lycée International", "Pibrac", "Brax - Léguevin", "Mérenvielle", "L'Isle-Jourdain", "Gimont Cahuzac", "Aubiet", "Auch"]
+cats = { TER = 178 }
+lines = [
+  { id = "648000", ref = "648000", name = "Ligne de Saint-Agne à Auch", stations = 15 },
+]
+
+[[corridors]]
+id = "fr-650000"
+name = "Toulouse Matabiau – Bayonne"
+from = "Toulouse Matabiau"
+to = "Bayonne"
+km = 320.1
+stations = 29
+trains = 175
+file = "fr-650000.toml"
+major = ["Toulouse Matabiau", "Tarbes", "Lourdes", "Pau", "Orthez", "Bayonne"]
+names = ["Toulouse Matabiau", "Saint-Agne", "Portet Saint-Simon", "Muret", "Le Fauga", "Longages - Noé", "Carbonne", "Cazères", "Martres-Tolosane", "Boussens", "Saint-Martory", "Saint-Gaudens", "Montréjeau - Gourdan-Polignan", "Lannemezan", "Capvern", "Tournay", "Tarbes", "Lourdes", "Saint-Pé-de-Bigorre", "Montaut Bétharram", "Coarraze - Nay", "Assat", "Pau", "Artix", "Orthez", "Puyoô", "Peyrehorade", "Urt", "Bayonne"]
+cats = { TER = 162, IC = 7, TGV = 4, ICN = 2 }
+lines = [
+  { id = "650000", ref = "650000", name = "Ligne de Toulouse à Bayonne", stations = 28 },
+]
+
+[[corridors]]
+id = "fr-652000"
+name = "Morcenx – Mont-de-Marsan"
+from = "Morcenx"
+to = "Mont-de-Marsan"
+km = 147
+stations = 5
+trains = 22
+file = "fr-652000.toml"
+major = ["Morcenx", "Mont-de-Marsan"]
+names = ["Morcenx", "Arengosse", "Ygos", "Saint-Martin-d'Oney", "Mont-de-Marsan"]
+cats = { TER = 22 }
+lines = [
+  { id = "652000", ref = "652000", name = "Ligne de Morcenx à Bagnères-de-Bigorre", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-655000"
+name = "Bordeaux Saint-Jean – Hendaye"
+from = "Bordeaux Saint-Jean"
+to = "Hendaye"
+km = 232.8
+stations = 24
+trains = 160
+file = "fr-655000.toml"
+major = ["Bordeaux Saint-Jean", "Pessac", "Biganos Facture", "Dax", "Bayonne", "Hendaye"]
+names = ["Bordeaux Saint-Jean", "Talence-Médoquine", "Pessac", "Pessac-Alouette", "Gazinet - Cestas", "Marcheprime", "Biganos Facture", "Ychoux", "Labouheyre", "Morcenx", "Dax", "Saubusse", "Saint-Geours", "Saint-Vincent-de-Tyrosse", "Bénesse-Maremne", "Labenne", "Ondres", "Boucau", "Bayonne", "Biarritz", "Guéthary", "Saint-Jean-de-Luz - Ciboure", "Les Deux Jumeaux", "Hendaye"]
+cats = { TER = 141, TGV = 13, IC = 2, OUIGO = 2, ICN = 2 }
+lines = [
+  { id = "655000", ref = "655000", name = "Ligne de Bordeaux-Saint-Jean à Irun", stations = 24 },
+]
+
+[[corridors]]
+id = "fr-660000"
+name = "Bayonne – Saint-Jean-Pied-de-Port"
+from = "Bayonne"
+to = "Saint-Jean-Pied-de-Port"
+km = 249.6
+stations = 9
+trains = 14
+file = "fr-660000.toml"
+major = ["Bayonne", "Villefranque", "Saint-Jean-Pied-de-Port"]
+names = ["Bayonne", "Villefranque", "Ustaritz-Jatxou", "Halsou - Larressore", "Cambo-les-Bains", "Itxassou", "Bidarray Pont Noblia", "Ossès - Saint-Martin-d'Arrossa", "Saint-Jean-Pied-de-Port"]
+cats = { TER = 14 }
+lines = [
+  { id = "660000", ref = "660000", name = "Ligne de Bayonne à Saint-Jean-Pied-de-Port", stations = 8 },
+]
+
+[[corridors]]
+id = "fr-664000"
+name = "Pau – Bedous"
+from = "Pau"
+to = "Bedous"
+km = 275.3
+stations = 10
+trains = 16
+file = "fr-664000.toml"
+major = ["Pau", "Croix du Prince", "Bedous"]
+names = ["Pau", "Croix du Prince", "Gan", "Buzy en Béarn", "Ogeu-les-Bains", "Oloron-Sainte-Marie", "Bidos", "Lurbe-Saint-Christau", "Sarrance", "Bedous"]
+cats = { TER = 16 }
+lines = [
+  { id = "664000", ref = "664000", name = "Ligne de Pau à Canfranc et Laruns", stations = 10 },
+]
+
+[[corridors]]
+id = "fr-668000"
+name = "Montréjeau - Gourdan-Polignan – Luchon"
+from = "Montréjeau - Gourdan-Polignan"
+to = "Luchon"
+km = 139.3
+stations = 5
+trains = 12
+file = "fr-668000.toml"
+major = ["Montréjeau - Gourdan-Polignan", "Luchon"]
+names = ["Montréjeau - Gourdan-Polignan", "Loures - Barbazan", "Saléchan - Siradan", "Marignac - Saint-Béat", "Luchon"]
+cats = { TER = 12 }
+lines = [
+  { id = "668000", ref = "668000", name = "Ligne de Montréjeau - Gourdan-Polignan à Luchon", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-669000"
+name = "Villefranche - Vernet-les-Bains – Latour-de-Carol - Enveitg"
+from = "Villefranche - Vernet-les-Bains"
+to = "Latour-de-Carol - Enveitg"
+km = 62.6
+stations = 22
+trains = 0
+file = "fr-669000.toml"
+major = ["Villefranche - Vernet-les-Bains", "Serdinya", "Joncet", "Latour-de-Carol - Enveitg"]
+names = ["Villefranche - Vernet-les-Bains", "Serdinya", "Joncet", "Olette - Canaveilles les Bains", "Nyer", "Thuès les Bains", "Thuès Carença", "Fontpédrouse St-Thomas les B.", "Sauto", "Planès", "Mont-Louis - La Cabanasse", "Bolquère - Eyne", "Font-Romeu-Odeillo-Via", "Estavar", "Saillagouse", "Err", "Sainte-Léocadie", "Osséja", "Bourg-Madame", "Ur les Escaldes", "Bena Fanes", "Latour-de-Carol - Enveitg"]
+cats = {}
+lines = [
+  { id = "669000", ref = "669000", name = "Ligne de Cerdagne", stations = 21 },
+]
+
+[[corridors]]
+id = "fr-672000"
+name = "Toulouse Matabiau – Latour-de-Carol - Enveitg"
+from = "Toulouse Matabiau"
+to = "Latour-de-Carol - Enveitg"
+km = 163.8
+stations = 21
+trains = 133
+file = "fr-672000.toml"
+major = ["Toulouse Matabiau", "Saint-Agne", "Portet Saint-Simon", "Foix", "Latour-de-Carol - Enveitg"]
+names = ["Toulouse Matabiau", "Saint-Agne", "Portet Saint-Simon", "Pins-Justaret", "Venerque - Le Vernet", "Auterive", "Cintegabelle", "Saverdun", "Le Vernet d'Ariège", "Pamiers", "Varilhes", "Saint-Jean-de-Verges", "Foix", "Tarascon-sur-Ariège", "Les Cabannes", "Luzenac - Garanou", "Ax-les-Thermes", "Mérens-les-Vals", "Andorre l'Hospitalet", "Porté-Puymorens", "Latour-de-Carol - Enveitg"]
+cats = { TER = 133 }
+lines = [
+  { id = "672000", ref = "672000", name = "Ligne de Portet-Saint-Simon à Puigcerda", stations = 18 },
+  { id = "650000", ref = "650000", name = "Ligne de Toulouse à Bayonne", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-676000"
+name = "Carcassonne – Limoux"
+from = "Carcassonne"
+to = "Limoux"
+km = 373.3
+stations = 6
+trains = 12
+file = "fr-676000.toml"
+major = ["Carcassonne", "Limoux"]
+names = ["Carcassonne", "Couffoulens - Leuc", "Verzeille", "Pomas", "Limoux - Flassian", "Limoux"]
+cats = { TER = 12 }
+
+[[corridors]]
+id = "fr-677000"
+name = "Narbonne – Cerbère"
+from = "Narbonne"
+to = "Cerbère"
+km = 508.7
+stations = 12
+trains = 51
+file = "fr-677000.toml"
+major = ["Narbonne", "Perpignan", "Cerbère"]
+names = ["Narbonne", "Port-la-Nouvelle", "Leucate la Franqui", "Salses", "Rivesaltes", "Perpignan", "Elne", "Argelès-sur-Mer", "Collioure", "Port-Vendres", "Banyuls-sur-Mer", "Cerbère"]
+cats = { TER = 41, TGV = 10 }
+lines = [
+  { id = "677000", ref = "677000", name = "Ligne de Narbonne à Port-Bou", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-679000"
+name = "Perpignan – Villefranche - Vernet-les-Bains"
+from = "Perpignan"
+to = "Villefranche - Vernet-les-Bains"
+km = 513.1
+stations = 10
+trains = 16
+file = "fr-679000.toml"
+major = ["Perpignan", "Villefranche - Vernet-les-Bains"]
+names = ["Perpignan", "Le Soler", "Saint-Féliu-d'Avall", "Millas", "Ille-sur-Têt", "Vinça", "Marquixanes", "Prades - Molitg-les-Bains", "Ria", "Villefranche - Vernet-les-Bains"]
+cats = { TER = 16 }
+lines = [
+  { id = "679000", ref = "679000", name = "Ligne de Perpignan à Villefranche-Vernet-les-Bains", stations = 8 },
+]
+
+[[corridors]]
+id = "fr-690000"
+name = "Vierzon – Saincaize"
+from = "Vierzon"
+to = "Saincaize"
+km = 291.8
+stations = 12
+trains = 55
+file = "fr-690000.toml"
+major = ["Vierzon", "Bourges", "Saincaize"]
+names = ["Vierzon", "Vierzon Forges", "Foëcy", "Mehun-sur-Yèvre", "Marmagne", "Bourges", "Saint-Germain-du-Puy", "Avord", "Bengy", "Nérondes", "La Guerche-sur-l'Aubois", "Saincaize"]
+cats = { TER = 49, IC = 6 }
+lines = [
+  { id = "690000", ref = "690000", name = "Ligne de Vierzon à Saincaize", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-695000"
+name = "Saint-Florent-sur-Cher – Montluçon"
+from = "Saint-Florent-sur-Cher"
+to = "Montluçon"
+km = 327.6
+stations = 11
+trains = 14
+file = "fr-695000.toml"
+major = ["Saint-Florent-sur-Cher", "Saint-Amand-Montrond - Orval", "Montluçon"]
+names = ["Saint-Florent-sur-Cher", "Lunery", "Châteauneuf-sur-Cher", "Bigny", "Saint-Amand-Montrond - Orval", "Urçay", "Vallon-en-Sully", "Magnette", "Les Trillers", "La Ville Gozet", "Montluçon"]
+cats = { TER = 14 }
+lines = [
+  { id = "695000", ref = "695000", name = "Ligne de Bourges à Miécaze", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-701000"
+name = "Figeac – Rodez"
+from = "Figeac"
+to = "Rodez"
+km = 309.7
+stations = 7
+trains = 21
+file = "fr-701000.toml"
+major = ["Figeac", "Capdenac", "Rodez"]
+names = ["Figeac", "Capdenac", "Viviez - Decazeville", "Aubin", "Cransac", "Saint-Christophe", "Rodez"]
+cats = { TER = 21 }
+lines = [
+  { id = "701000", ref = "701000", name = "Ligne de Capdenac à Rodez", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-702000"
+name = "Montluçon – Limoges Bénédictins"
+from = "Montluçon"
+to = "Limoges Bénédictins"
+km = 479.1
+stations = 14
+trains = 33
+file = "fr-702000.toml"
+major = ["Montluçon", "Saint-Sulpice-Laurière", "Ambazac", "Limoges Bénédictins"]
+names = ["Montluçon", "Huriel", "Lavaufranche", "Parsac - Gouzon", "Busseau sur Creuse", "Guéret", "Montaigut", "Vieilleville", "Marsac", "Saint-Sulpice-Laurière", "La Jonchère", "Ambazac", "Les Bardys", "Limoges Bénédictins"]
+cats = { TER = 33 }
+lines = [
+  { id = "702000", ref = "702000", name = "Ligne de Montluçon à Saint-Sulpice-Laurière", stations = 8 },
+  { id = "590000", ref = "590000", name = "Ligne des Aubrais - Orléans à Montauban-Ville-Bourbon", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-705000"
+name = "Montluçon – Aubiat"
+from = "Montluçon"
+to = "Aubiat"
+km = 403.8
+stations = 10
+trains = 28
+file = "fr-705000.toml"
+major = ["Montluçon", "Commentry", "Aubiat"]
+names = ["Montluçon", "Montluçon Rimard", "Commentry", "Lapeyrouse", "Louroux-de-Bouble", "Bellenaves", "Saint-Bonnet-de-Rochefort", "Gannat", "Aigueperse", "Aubiat"]
+cats = { TER = 28 }
+lines = [
+  { id = "707000", ref = "707000", name = "Ligne de Commentry à Gannat", stations = 6 },
+  { id = "790000", ref = "790000", name = "Ligne de Saint-Germain-des-Fossés à Nîmes-Courbessac", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-707000"
+name = "Montluçon – Clermont-Ferrand"
+from = "Montluçon"
+to = "Clermont-Ferrand"
+km = 436
+stations = 14
+trains = 90
+file = "fr-707000.toml"
+major = ["Montluçon", "Riom - Châtel-Guyon", "Clermont-Ferrand"]
+names = ["Montluçon", "Montluçon Rimard", "Commentry", "Lapeyrouse", "Louroux-de-Bouble", "Bellenaves", "Saint-Bonnet-de-Rochefort", "Gannat", "Aigueperse", "Aubiat", "Pontmort", "Riom - Châtel-Guyon", "Gerzat", "Clermont-Ferrand"]
+cats = { TER = 76, IC = 14 }
+lines = [
+  { id = "790000", ref = "790000", name = "Ligne de Saint-Germain-des-Fossés à Nîmes-Courbessac", stations = 7 },
+  { id = "707000", ref = "707000", name = "Ligne de Commentry à Gannat", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-711000"
+name = "Volvic – Clermont-Ferrand"
+from = "Volvic"
+to = "Clermont-Ferrand"
+km = 507.3
+stations = 5
+trains = 12
+file = "fr-711000.toml"
+major = ["Volvic", "Clermont-Ferrand"]
+names = ["Volvic", "Durtol - Nohanent", "Royat - Chamalières", "Clermont la Rotonde", "Clermont-Ferrand"]
+cats = { TER = 12 }
+lines = [
+  { id = "711000", ref = "711000", name = "Ligne d'Eygurande - Merlines à Clermont-Ferrand", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-713000"
+name = "Limoges Bénédictins – Ussel"
+from = "Limoges Bénédictins"
+to = "Ussel"
+km = 496.6
+stations = 13
+trains = 26
+file = "fr-713000.toml"
+major = ["Limoges Bénédictins", "Meymac", "Ussel"]
+names = ["Limoges Bénédictins", "Saint-Priest-Taurion", "Brignac", "Saint-Léonard-de-Noblat", "Saint-Denis-des-Murs", "Châteauneuf - Bujaleuf", "Eymoutiers Vassivière", "Lacelle Corrèze", "Bugeat", "Pérols-sur-Vézère", "Jassonneix", "Meymac", "Ussel"]
+cats = { TER = 26 }
+lines = [
+  { id = "713000", ref = "713000", name = "Ligne du Palais à Eygurande - Merlines", stations = 12 },
+]
+
+[[corridors]]
+id = "fr-716000"
+name = "Brive-la-Gaillarde – Égletons"
+from = "Brive-la-Gaillarde"
+to = "Égletons"
+km = 632.3
+stations = 7
+trains = 29
+file = "fr-716000.toml"
+major = ["Brive-la-Gaillarde", "Égletons"]
+names = ["Brive-la-Gaillarde", "Aubazines - Saint-Hilaire", "Cornil", "Tulle", "Corrèze", "Montaignac", "Égletons"]
+cats = { TER = 29 }
+lines = [
+  { id = "621000", ref = "621000", name = "Ligne de Coutras à Tulle", stations = 4 },
+  { id = "716000", ref = "716000", name = "Ligne de Tulle à Meymac", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-718000"
+name = "Brive-la-Gaillarde – Toulouse Matabiau"
+from = "Brive-la-Gaillarde"
+to = "Toulouse Matabiau"
+km = 396.2
+stations = 25
+trains = 84
+file = "fr-718000.toml"
+major = ["Brive-la-Gaillarde", "Gaillac", "Lisle-sur-Tarn", "Saint-Sulpice", "Toulouse Matabiau"]
+names = ["Brive-la-Gaillarde", "Turenne", "Les Quatre-Routes", "Saint-Denis-Près-Martel", "Rocamadour - Padirac", "Gramat", "Assier", "Figeac", "Capdenac", "Salles-Courbatiès", "Villefranche-de-Rouergue", "Najac", "Laguépie", "Lexos", "Cordes - Vindrac", "Tessonnières", "Gaillac", "Lisle-sur-Tarn", "Rabastens - Couffouleux", "Saint-Sulpice", "Roquesérière - Buzet", "Montastruc-la-Conseillère", "Gragnague", "Montrabé", "Toulouse Matabiau"]
+cats = { TER = 84 }
+lines = [
+  { id = "718000", ref = "718000", name = "Ligne de Brive-la-Gaillarde à Toulouse-Matabiau via Capdenac", stations = 23 },
+  { id = "736000", ref = "736000", name = "Ligne de Castelnaudary à Rodez", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-719000"
+name = "Saint-Denis-Près-Martel – Laroquebrou"
+from = "Saint-Denis-Près-Martel"
+to = "Laroquebrou"
+km = 688.3
+stations = 7
+trains = 7
+file = "fr-719000.toml"
+major = ["Saint-Denis-Près-Martel", "Laroquebrou"]
+names = ["Saint-Denis-Près-Martel", "Vayrac", "Bétaille", "Puybrun", "Bretenoux - Biars", "Laval-de-Cère", "Laroquebrou"]
+cats = { TER = 5, ICN = 2 }
+lines = [
+  { id = "719000", ref = "719000", name = "Ligne de Souillac à Viescamp-sous-Jallès", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-720000"
+name = "Cordes - Vindrac – Massiac - Blesle"
+from = "Cordes - Vindrac"
+to = "Massiac - Blesle"
+km = 384.9
+stations = 21
+trains = 38
+file = "fr-720000.toml"
+major = ["Cordes - Vindrac", "Lexos", "Capdenac", "Figeac", "Aurillac", "Massiac - Blesle"]
+names = ["Cordes - Vindrac", "Lexos", "Laguépie", "Najac", "Villefranche-de-Rouergue", "Salles-Courbatiès", "Capdenac", "Figeac", "Bagnac", "Maurs", "Boisset", "Le Rouget", "Pers", "Lacapelle-Viescamp", "Ytrac", "Aurillac", "Vic-sur-Cère", "Le Lioran", "Murat", "Neussargues", "Massiac - Blesle"]
+cats = { TER = 36, IC = 2 }
+lines = [
+  { id = "720000", ref = "720000", name = "Ligne de Figeac à Arvant", stations = 14 },
+  { id = "718000", ref = "718000", name = "Ligne de Brive-la-Gaillarde à Toulouse-Matabiau via Capdenac", stations = 8 },
+]
+
+[[corridors]]
+id = "fr-722000"
+name = "Béziers – Neussargues"
+from = "Béziers"
+to = "Neussargues"
+km = 708.4
+stations = 22
+trains = 12
+file = "fr-722000.toml"
+major = ["Béziers", "Magalas", "Bédarieux", "Neussargues"]
+names = ["Béziers", "Magalas", "Bédarieux", "Le Bousquet-d'Orb", "Lunas", "Les Cabrils", "Ceilhes - Roqueredonde", "Montpaon", "Tournemire - Roquefort", "Saint-Rome-de-Cernon", "Saint-Georges-de-Luzençon", "Millau", "Sévérac-le-Château", "Campagnac - Saint-Geniez", "Banassac - La Canourgue", "Le Monastier", "Chirac", "Marvejols", "Aumont-Aubrac", "Saint-Chély-d'Apcher", "Saint-Flour - Chaudes-Aigues", "Neussargues"]
+cats = { TER = 10, IC = 2 }
+lines = [
+  { id = "722000", ref = "722000", name = "Ligne de Béziers à Neussargues", stations = 20 },
+]
+
+[[corridors]]
+id = "fr-723000"
+name = "Marvejols – La Bastide-St-Laurent-les-B."
+from = "Marvejols"
+to = "La Bastide-St-Laurent-les-B."
+km = 692.5
+stations = 14
+trains = 4
+file = "fr-723000.toml"
+major = ["Marvejols", "Le Monastier", "La Bastide-St-Laurent-les-B."]
+names = ["Marvejols", "Chirac", "Le Monastier", "Les Salelles", "Chanac", "Le Bruel", "Barjac", "Balsièges Bourg", "Mende", "Bagnols - Chadenet", "Allenc", "Belvezet", "Chasseradès", "La Bastide-St-Laurent-les-B."]
+cats = { TER = 2, IC = 2 }
+lines = [
+  { id = "723000", ref = "723000", name = "Ligne du Monastier à La Bastide-Saint-Laurent-les-Bains", stations = 12 },
+  { id = "722000", ref = "722000", name = "Ligne de Béziers à Neussargues", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-736000"
+name = "Castres – Rodez"
+from = "Castres"
+to = "Rodez"
+km = 493.9
+stations = 9
+trains = 31
+file = "fr-736000.toml"
+major = ["Castres", "Albi Ville", "Rodez"]
+names = ["Castres", "Albi Ville", "Albi Madeleine", "Carmaux", "Tanus", "Naucelle", "Baraqueville", "Luc-Primaube", "Rodez"]
+cats = { TER = 31 }
+lines = [
+  { id = "736000", ref = "736000", name = "Ligne de Castelnaudary à Rodez", stations = 7 },
+]
+
+[[corridors]]
+id = "fr-737000"
+name = "Montrabé – Mazamet"
+from = "Montrabé"
+to = "Mazamet"
+km = 385.2
+stations = 10
+trains = 41
+file = "fr-737000.toml"
+major = ["Montrabé", "Montastruc-la-Conseillère", "Saint-Sulpice", "Mazamet"]
+names = ["Montrabé", "Montastruc-la-Conseillère", "Saint-Sulpice", "Les Cauquillous", "Lavaur", "Damiatte - Saint-Paul", "Vielmur-sur-Agout", "Castres", "Labruguière", "Mazamet"]
+cats = { TER = 41 }
+lines = [
+  { id = "736000", ref = "736000", name = "Ligne de Castelnaudary à Rodez", stations = 5 },
+  { id = "738000", ref = "738000", name = "Ligne de Montauban-Ville-Bourbon à La Crémade", stations = 5 },
+  { id = "718000", ref = "718000", name = "Ligne de Brive-la-Gaillarde à Toulouse-Matabiau via Capdenac", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-738000"
+name = "Toulouse Matabiau – Mazamet"
+from = "Toulouse Matabiau"
+to = "Mazamet"
+km = 322.6
+stations = 12
+trains = 69
+file = "fr-738000.toml"
+major = ["Toulouse Matabiau", "Saint-Sulpice", "Mazamet"]
+names = ["Toulouse Matabiau", "Montrabé", "Gragnague", "Montastruc-la-Conseillère", "Saint-Sulpice", "Les Cauquillous", "Lavaur", "Damiatte - Saint-Paul", "Vielmur-sur-Agout", "Castres", "Labruguière", "Mazamet"]
+cats = { TER = 69 }
+lines = [
+  { id = "736000", ref = "736000", name = "Ligne de Castelnaudary à Rodez", stations = 5 },
+  { id = "738000", ref = "738000", name = "Ligne de Montauban-Ville-Bourbon à La Crémade", stations = 5 },
+  { id = "718000", ref = "718000", name = "Ligne de Brive-la-Gaillarde à Toulouse-Matabiau via Capdenac", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-750000-1"
+name = "Paris Bercy Bourg. Pays d'Auv. – Nevers"
+from = "Paris Bercy Bourg. Pays d'Auv."
+to = "Nevers"
+km = 253
+stations = 16
+trains = 37
+file = "fr-750000-1.toml"
+major = ["Paris Bercy Bourg. Pays d'Auv.", "Cosne-sur-Loire", "Nevers"]
+names = ["Paris Bercy Bourg. Pays d'Auv.", "Nemours - Saint-Pierre", "Montargis", "Nogent-sur-Vernisson", "Gien", "Briare", "Cosne-sur-Loire", "Tracy Sancerre", "Pouilly-sur-Loire", "Mesves - Bulcy", "La Charité-sur-Loire", "Tronsanges", "Pougues-les-Eaux", "Fourchambault", "Vauzelles", "Nevers"]
+cats = { TER = 23, IC = 14 }
+lines = [
+  { id = "750000", ref = "750000", name = "Ligne de Moret-Veneux-les-Sablons à Lyon-Perrache", stations = 15 },
+]
+
+[[corridors]]
+id = "fr-750000-2"
+name = "Nevers – Saint-Germain-des-Fossés"
+from = "Nevers"
+to = "Saint-Germain-des-Fossés"
+km = 354.4
+stations = 9
+trains = 65
+file = "fr-750000-2.toml"
+major = ["Nevers", "Moulins sur Allier", "Saint-Germain-des-Fossés"]
+names = ["Nevers", "Saincaize", "Saint-Pierre-le-Moûtier", "Chantenay-Saint-Imbert", "Villeneuve-sur-Allier", "Moulins sur Allier", "Bessay", "Varennes-sur-Allier", "Saint-Germain-des-Fossés"]
+cats = { TER = 45, IC = 20 }
+lines = [
+  { id = "750000", ref = "750000", name = "Ligne de Moret-Veneux-les-Sablons à Lyon-Perrache", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-750000-3"
+name = "Saint-Germain-des-Fossés – Lyon Perrache"
+from = "Saint-Germain-des-Fossés"
+to = "Lyon Perrache"
+km = 558.8
+stations = 22
+trains = 156
+file = "fr-750000-3.toml"
+major = ["Saint-Germain-des-Fossés", "Roanne", "Saint-Étienne Châteaucreux", "Lyon Perrache"]
+names = ["Saint-Germain-des-Fossés", "Roanne", "Le Coteau", "Saint-Jodard", "Balbigny", "Feurs", "Montrond-les-Bains", "Veauche - Saint-Galmier", "Bouthéon", "La Fouillouse", "Saint-Étienne La Terrasse", "Saint-Étienne Châteaucreux", "Saint-Chamond", "Rive-de-Gier", "Givors Ville", "Givors Canal", "Grigny le Sablon", "Vernaison", "Irigny - Yvours", "Pierre-Bénite", "Oullins", "Lyon Perrache"]
+cats = { TER = 150, IC = 6 }
+lines = [
+  { id = "750000", ref = "750000", name = "Ligne de Moret-Veneux-les-Sablons à Lyon-Perrache", stations = 12 },
+  { id = "784000", ref = "784000", name = "Ligne de Clermont-Ferrand à Saint-Just-sur-Loire", stations = 8 },
+]
+
+[[corridors]]
+id = "fr-753000"
+name = "Joigny – Clamecy"
+from = "Joigny"
+to = "Clamecy"
+km = 226.7
+stations = 12
+trains = 65
+file = "fr-753000.toml"
+major = ["Joigny", "Laroche - Migennes", "Clamecy"]
+names = ["Joigny", "Laroche - Migennes", "Chemilly - Appoigny", "Monéteau - Gurgy", "Auxerre Saint-Gervais", "Champs - Saint-Bris", "Vincelles", "Cravant - Bazarnes", "Mailly-la-Ville", "Châtel-Censoir", "Coulanges-sur-Yonne", "Clamecy"]
+cats = { TER = 65 }
+lines = [
+  { id = "753000", ref = "753000", name = "Ligne de Laroche-Migennes à Cosne", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-755000"
+name = "Auxerre Saint-Gervais – Avallon"
+from = "Auxerre Saint-Gervais"
+to = "Avallon"
+km = 228.7
+stations = 7
+trains = 3
+file = "fr-755000.toml"
+major = ["Auxerre Saint-Gervais", "Avallon"]
+names = ["Auxerre Saint-Gervais", "Vincelles", "Cravant - Bazarnes", "Vermenton", "Arcy-sur-Cure", "Sermizelles - Vézelay", "Avallon"]
+cats = { TER = 3 }
+lines = [
+  { id = "755000", ref = "755000", name = "Ligne de Cravant-Bazarnes à Dracy-Saint-Loup", stations = 4 },
+  { id = "753000", ref = "753000", name = "Ligne de Laroche-Migennes à Cosne", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-760000"
+name = "Nevers – Chagny"
+from = "Nevers"
+to = "Chagny"
+km = 162.5
+stations = 19
+trains = 50
+file = "fr-760000.toml"
+major = ["Nevers", "Montchanin", "Saint-Léger-sur-Dheune", "Chagny"]
+names = ["Nevers", "Les Perrières", "Nevers le Banlay", "Imphy", "Béard", "Decize", "Cercy-la-Tour", "Luzy", "Étang-sur-Arroux", "Mesvres", "Broye", "Saint-Symphorien-de-Marmagne", "Marmagne sous Creusot", "Le Creusot", "Montchanin", "Saint-Léger-sur-Dheune", "Cheilly-lès-Maranges", "Santenay les Bains", "Chagny"]
+cats = { TER = 50 }
+lines = [
+  { id = "760000", ref = "760000", name = "Ligne de Nevers à Chagny", stations = 18 },
+]
+
+[[corridors]]
+id = "fr-769000"
+name = "Paray-le-Monial – Chagny"
+from = "Paray-le-Monial"
+to = "Chagny"
+km = 139.7
+stations = 11
+trains = 40
+file = "fr-769000.toml"
+major = ["Paray-le-Monial", "Montchanin", "Chagny"]
+names = ["Paray-le-Monial", "Génelard", "Ciry-le-Noble", "Galuzot", "Montceau-les-Mines", "Blanzy", "Montchanin", "Saint-Léger-sur-Dheune", "Cheilly-lès-Maranges", "Santenay les Bains", "Chagny"]
+cats = { TER = 40 }
+lines = [
+  { id = "769000", ref = "769000", name = "Ligne du Coteau à Montchanin", stations = 6 },
+  { id = "760000", ref = "760000", name = "Ligne de Nevers à Chagny", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-770000"
+name = "Dompierre Sept Fons – Paray-le-Monial"
+from = "Dompierre Sept Fons"
+to = "Paray-le-Monial"
+km = 67
+stations = 5
+trains = 11
+file = "fr-770000.toml"
+major = ["Dompierre Sept Fons", "Paray-le-Monial"]
+names = ["Dompierre Sept Fons", "Gilly-sur-Loire", "Saint-Agnan", "Digoin", "Paray-le-Monial"]
+cats = { TER = 11 }
+lines = [
+  { id = "770000", ref = "770000", name = "Ligne de Moulins-sur-Allier à Mâcon", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-775000"
+name = "Dompierre Sept Fons – Givors Canal"
+from = "Dompierre Sept Fons"
+to = "Givors Canal"
+km = 173.9
+stations = 24
+trains = 78
+file = "fr-775000.toml"
+major = ["Dompierre Sept Fons", "Digoin", "Paray-le-Monial", "La Clayette - Baudemont", "Lozanne", "Tassin", "Givors Canal"]
+names = ["Dompierre Sept Fons", "Gilly-sur-Loire", "Saint-Agnan", "Digoin", "Paray-le-Monial", "La Clayette - Baudemont", "Chauffailles", "Lamure-sur-Azergues", "Chamelet", "Bois-d'Oingt - Légny", "Chessy", "Châtillon d'Azergues", "Lozanne", "Civrieux-d'Azergues", "Dommartin - Lissieu", "Dardilly - Le Jubin", "Dardilly les Mouilles", "Les Flachères", "Tassin", "Alaï", "Francheville", "Chaponost", "Brignais", "Givors Canal"]
+cats = { TER = 78 }
+lines = [
+  { id = "775000", ref = "775000", name = "Ligne de Paray-le-Monial à Givors-Canal", stations = 19 },
+  { id = "770000", ref = "770000", name = "Ligne de Moulins-sur-Allier à Mâcon", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-782000"
+name = "Lyon Saint-Paul – Montrond-les-Bains"
+from = "Lyon Saint-Paul"
+to = "Montrond-les-Bains"
+km = 63.2
+stations = 14
+trains = 122
+file = "fr-782000.toml"
+major = ["Lyon Saint-Paul", "Lyon Gorge de Loup", "L'Arbresle", "Montrond-les-Bains"]
+names = ["Lyon Saint-Paul", "Lyon Gorge de Loup", "Écully la Demi-Lune", "Tassin", "Le Méridien La Ferrière", "Charbonnières-les-Bains", "Casino Lacroix Laval", "La Tour-de-Salvagny", "Lentilly Charpenay", "Lentilly", "Fleurieux-sur-l'Arbresle", "L'Arbresle", "Sain-Bel", "Montrond-les-Bains"]
+cats = { TER = 122 }
+lines = [
+  { id = "782000", ref = "782000", name = "Ligne de Lyon-Saint-Paul à Montbrison", stations = 13 },
+]
+
+[[corridors]]
+id = "fr-783000"
+name = "Roanne – Chazay - Marcilly"
+from = "Roanne"
+to = "Chazay - Marcilly"
+km = 489.4
+stations = 11
+trains = 88
+file = "fr-783000.toml"
+major = ["Roanne", "L'Arbresle", "Chazay - Marcilly"]
+names = ["Roanne", "Le Coteau", "Régny", "Saint-Victor - Thizy", "Amplepuis", "Tarare", "Pontcharra - Saint-Forgeux", "Saint-Romain-de-Popey", "L'Arbresle", "Lozanne", "Chazay - Marcilly"]
+cats = { TER = 88 }
+lines = [
+  { id = "783000", ref = "783000", name = "Ligne du Coteau à Saint-Germain-au-Mont-d'Or", stations = 10 },
+]
+
+[[corridors]]
+id = "fr-784000"
+name = "Clermont-Ferrand – Saint-Étienne Châteaucreux"
+from = "Clermont-Ferrand"
+to = "Saint-Étienne Châteaucreux"
+km = 145.8
+stations = 16
+trains = 77
+file = "fr-784000.toml"
+major = ["Clermont-Ferrand", "Saint-Étienne La Terrasse", "Saint-Étienne Châteaucreux"]
+names = ["Clermont-Ferrand", "Aulnat Aéroport", "Pont-du-Château", "Vertaizon", "Lezoux", "Pont de Dore", "Thiers", "Boën", "Montbrison", "Saint-Romain-le-Puy", "Sury-le-Comtal", "Bonson", "Andrézieux", "La Fouillouse", "Saint-Étienne La Terrasse", "Saint-Étienne Châteaucreux"]
+cats = { TER = 77 }
+lines = [
+  { id = "785000", ref = "785000", name = "Ligne de Saint-Germain-des-Fossés à Darsac", stations = 4 },
+  { id = "750000", ref = "750000", name = "Ligne de Moret-Veneux-les-Sablons à Lyon-Perrache", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-790000-1"
+name = "Gannat – Clermont-Ferrand"
+from = "Gannat"
+to = "Clermont-Ferrand"
+km = 419.3
+stations = 7
+trains = 78
+file = "fr-790000-1.toml"
+major = ["Gannat", "Clermont-Ferrand"]
+names = ["Gannat", "Aigueperse", "Aubiat", "Pontmort", "Riom - Châtel-Guyon", "Gerzat", "Clermont-Ferrand"]
+cats = { TER = 64, IC = 14 }
+lines = [
+  { id = "790000", ref = "790000", name = "Ligne de Saint-Germain-des-Fossés à Nîmes-Courbessac", stations = 7 },
+]
+
+[[corridors]]
+id = "fr-790000-2"
+name = "Clermont-Ferrand – Nîmes Centre"
+from = "Clermont-Ferrand"
+to = "Nîmes Centre"
+km = 720
+stations = 33
+trains = 107
+file = "fr-790000-2.toml"
+major = ["Clermont-Ferrand", "Clermont la Pardieu", "Vic-le-Comte", "Issoire", "Alès", "Saint-Geniès-de-Malgoirès", "Nîmes Centre"]
+names = ["Clermont-Ferrand", "Clermont la Pardieu", "Sarliève - Cournon", "Le Cendre - Orcet", "Les Martres-de-Veyre", "Vic-le-Comte", "Parent - Coudes - Champeix", "Issoire", "Le Breuil-sur-Couze", "Brassac-les-Mines - Sainte-Florine", "Arvant", "Brioude", "Paulhaguet", "Saint-Georges-d'Aurac", "Langeac", "Monistrol-d'Allier", "Alleyras", "Chapeauroux", "Langogne", "Luc", "La Bastide-St-Laurent-les-B.", "Villefort", "Génolhac", "Chamborigaud", "Sainte-Cécile-d'Andorge", "La Levade", "Grand-Combe la Pise", "Alès", "Boucoiran", "Nozières - Brignon", "Saint-Geniès-de-Malgoirès", "Fons - Saint-Mamert", "Nîmes Centre"]
+cats = { TER = 105, IC = 2 }
+lines = [
+  { id = "790000", ref = "790000", name = "Ligne de Saint-Germain-des-Fossés à Nîmes-Courbessac", stations = 32 },
+]
+
+[[corridors]]
+id = "fr-798000"
+name = "Brassac-les-Mines - Sainte-Florine – Saint-Étienne Châteaucreux"
+from = "Brassac-les-Mines - Sainte-Florine"
+to = "Saint-Étienne Châteaucreux"
+km = 167.6
+stations = 24
+trains = 30
+file = "fr-798000.toml"
+major = ["Brassac-les-Mines - Sainte-Florine", "Arvant", "Firminy", "Saint-Étienne Bellevue", "Saint-Étienne Châteaucreux"]
+names = ["Brassac-les-Mines - Sainte-Florine", "Arvant", "Brioude", "Paulhaguet", "Saint-Georges-d'Aurac", "Lachaud-Curmilhac", "Darsac", "Le Puy-en-Velay", "Lavoûte-sur-Loire", "Saint-Vincent le Château", "Vorey", "Chamalières-sur-Loire", "Retournac", "Pont de Lignon", "Bas - Monistrol", "Aurec", "Fraisses - Unieux", "Firminy", "Le Chambon-Feugerolles", "La Ricamarie", "Saint-Étienne Bellevue", "Saint-Étienne Le Clapier", "Saint-Étienne Carnot", "Saint-Étienne Châteaucreux"]
+cats = { TER = 28, IC = 2 }
+lines = [
+  { id = "798000", ref = "798000", name = "Ligne de Saint-Georges-d’Aurac à Saint-Étienne-Châteaucreux", stations = 18 },
+  { id = "790000", ref = "790000", name = "Ligne de Saint-Germain-des-Fossés à Nîmes-Courbessac", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-800000"
+name = "Saint-Péray – Bagnols-sur-Cèze"
+from = "Saint-Péray"
+to = "Bagnols-sur-Cèze"
+km = 714.6
+stations = 4
+trains = 0
+file = "fr-800000.toml"
+major = ["Saint-Péray", "Pont-Saint-Esprit", "Bagnols-sur-Cèze"]
+names = ["Saint-Péray", "Le Teil", "Pont-Saint-Esprit", "Bagnols-sur-Cèze"]
+cats = {}
+lines = [
+  { id = "800000", ref = "800000", name = "Ligne de Givors-Canal à Grezan", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-810000"
+name = "Tarascon-sur-Rhône – Sète"
+from = "Tarascon-sur-Rhône"
+to = "Sète"
+km = 104.5
+stations = 19
+trains = 137
+file = "fr-810000.toml"
+major = ["Tarascon-sur-Rhône", "Nîmes Pont du Gard", "Nîmes Centre", "Montpellier Saint-Roch", "Sète"]
+names = ["Tarascon-sur-Rhône", "Beaucaire", "Nîmes Pont du Gard", "Nîmes Centre", "Saint-Césaire", "Milhaud", "Uchaud", "Vergèze - Codognan", "Gallargues", "Lunel", "Lunel-Viel", "Valergues - Lansargues", "Baillargues", "Saint-Aunès", "Montpellier Saint-Roch", "Villeneuve-lès-Maguelone", "Vic - Mireval", "Frontignan", "Sète"]
+cats = { TER = 94, TGV = 25, IC = 16, OUIGO = 2 }
+lines = [
+  { id = "810000", ref = "810000", name = "Ligne de Tarascon à Sète", stations = 19 },
+]
+
+[[corridors]]
+id = "fr-819000"
+name = "Nîmes Centre – Le Grau-du-Roi"
+from = "Nîmes Centre"
+to = "Le Grau-du-Roi"
+km = 45.7
+stations = 10
+trains = 25
+file = "fr-819000.toml"
+major = ["Nîmes Centre", "Saint-Césaire", "Le Grau-du-Roi"]
+names = ["Nîmes Centre", "Saint-Césaire", "Générac", "Beauvoisin", "Vauvert", "Le Cailar", "Aimargues", "Saint-Laurent-d'Aigouze", "Aigues-Mortes", "Le Grau-du-Roi"]
+cats = { TER = 25 }
+lines = [
+  { id = "819000", ref = "819000", name = "Ligne de Saint-Césaire au Grau-du-Roi", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-830000-1"
+name = "Paris Gare de Lyon – Dijon"
+from = "Paris Gare de Lyon"
+to = "Dijon"
+km = 314.2
+stations = 25
+trains = 90
+file = "fr-830000-1.toml"
+major = ["Paris Gare de Lyon", "Paris Bercy Bourg. Pays d'Auv.", "Sens", "Laroche - Migennes", "Dijon"]
+names = ["Paris Gare de Lyon", "Paris Bercy Bourg. Pays d'Auv.", "Champagne-sur-Seine", "Montereau", "Villeneuve-la-Guyard", "Champigny", "Pont-sur-Yonne", "Sens", "Étigny - Véron", "Villeneuve-sur-Yonne", "Saint-Julien-du-Sault", "Joigny", "Laroche - Migennes", "Saint-Florentin - Vergigny", "Tonnerre", "Nuits sous Ravières", "Montbard", "Les Laumes - Alésia", "Thenissey", "Verrey", "Blaisy-Bas", "Mâlain", "Lantenay", "Velars", "Dijon"]
+cats = { TER = 82, TGV = 8 }
+lines = [
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", stations = 24 },
+  { id = "832000", ref = "832000", name = "Le vélorail de l'Aube", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-830000-2"
+name = "Dijon – Lyon Perrache"
+from = "Dijon"
+to = "Lyon Perrache"
+km = 510.9
+stations = 31
+trains = 354
+file = "fr-830000-2.toml"
+major = ["Dijon", "Beaune", "Chalon-sur-Saône", "Mâcon", "Lyon Part Dieu", "Lyon Perrache"]
+names = ["Dijon", "Gevrey-Chambertin", "Vougeot - Gilly-lès-Cîteaux", "Nuits-Saint-Georges", "Corgoloin", "Beaune", "Meursault", "Chagny", "Rully", "Fontaines - Mercurey", "Chalon-sur-Saône", "Sennecey-le-Grand", "Tournus", "Fleurville - Pont-de-Vaux", "Senozan", "Mâcon", "Crêches-sur-Saône", "Pontanevaux", "Romanèche-Thorins-Maison Blanche", "Belleville sur Sâone", "Saint-Georges-de-Reneins", "Villefranche-sur-Saône", "Anse", "Quincieux", "Saint-Germain-au-Mont-d'Or", "Albigny - Neuville", "Couzon-au-Mont-d'Or", "Collonges - Fontaines", "Lyon Vaise", "Lyon Part Dieu", "Lyon Perrache"]
+cats = { TER = 290, TGV = 46, IC = 10, OUIGO = 6, ICE = 2 }
+lines = [
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", stations = 30 },
+]
+
+[[corridors]]
+id = "fr-830000-3"
+name = "Lyon Part Dieu – Marseille Saint-Charles"
+from = "Lyon Part Dieu"
+to = "Marseille Saint-Charles"
+km = 860.8
+stations = 36
+trains = 450
+file = "fr-830000-3.toml"
+major = ["Lyon Part Dieu", "Lyon Perrache", "Vienne", "Valence Ville", "Avignon Centre", "Miramas", "Marseille Saint-Charles"]
+names = ["Lyon Part Dieu", "Lyon Perrache", "Lyon Jean Macé", "Saint-Fons", "Feyzin", "Sérézin", "Chasse-sur-Rhône", "Estressin", "Vienne", "Saint-Clair - Les Roches", "Le Péage-de-Roussillon", "Saint-Rambert-d'Albon", "Saint-Vallier sur Rhône", "Tain-l'Hermitage - Tournon", "Valence Ville", "Livron", "Loriol", "Montélimar", "Donzère", "Pierrelatte", "Bollène la Croisière", "Orange", "Courthézon", "Bédarrides", "Sorgues - Châteauneuf-du-Pape", "Avignon Centre", "Arles", "Saint-Martin-de-Crau", "Miramas", "Saint-Chamas", "Rognac", "Vitrolles Aéroport Marseille P", "Pas des Lanciers", "L'Estaque", "Marseille Arenc Euroméditerranée", "Marseille Saint-Charles"]
+cats = { TER = 388, TGV = 44, IC = 14, OUIGO = 4 }
+lines = [
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", stations = 34 },
+]
+
+[[corridors]]
+id = "fr-849000"
+name = "Dijon – Is-sur-Tille"
+from = "Dijon"
+to = "Is-sur-Tille"
+km = 346.8
+stations = 7
+trains = 6
+file = "fr-849000.toml"
+major = ["Dijon", "Is-sur-Tille"]
+names = ["Dijon", "Dijon Porte Neuve", "Ruffey", "Bretigny - Norges", "Saint-Julien - Clénay", "Gemeaux", "Is-sur-Tille"]
+cats = { TER = 6 }
+lines = [
+  { id = "849000", ref = "849000", name = "Ligne de Dijon à Is-sur-Tille", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-850000"
+name = "Genlis – Vallorbe"
+from = "Genlis"
+to = "Vallorbe"
+km = 461.7
+stations = 11
+trains = 106
+file = "fr-850000.toml"
+major = ["Genlis", "Dole", "Mouchard", "Vallorbe"]
+names = ["Genlis", "Collonges", "Auxonne", "Dole", "Montbarrey", "Arc-et-Senans", "Mouchard", "Andelot", "Frasne", "Labergement-Sainte-Marie", "Vallorbe"]
+cats = { TER = 100, TGV = 6 }
+lines = [
+  { id = "850000", ref = "850000", name = "Ligne de Dijon-Ville à Vallorbe", stations = 10 },
+]
+
+[[corridors]]
+id = "fr-852000"
+name = "Genlis – Belfort-Ville"
+from = "Genlis"
+to = "Belfort-Ville"
+km = 501.8
+stations = 22
+trains = 124
+file = "fr-852000.toml"
+major = ["Genlis", "Dole", "Besançon Viotte", "Montbéliard", "Belfort-Ville"]
+names = ["Genlis", "Collonges", "Auxonne", "Dole", "Orchamps", "Ranchot", "Saint-Vit", "Dannemarie - Velesmes", "Franois", "Besançon Viotte", "Roche-lez-Beaupré", "Novillars", "Deluz", "Laissey", "Baume-les-Dames", "Clerval", "L'Isle-sur-le-Doubs", "Colombier-Fontaine", "Voujeaucourt", "Montbéliard", "Héricourt", "Belfort-Ville"]
+cats = { TER = 120, TGV = 4 }
+lines = [
+  { id = "852000", ref = "852000", name = "Ligne de Dole à Belfort", stations = 17 },
+  { id = "850000", ref = "850000", name = "Ligne de Dijon-Ville à Vallorbe", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-854000"
+name = "Belfort-Ville – Delle"
+from = "Belfort-Ville"
+to = "Delle"
+km = 464.1
+stations = 7
+trains = 32
+file = "fr-854000.toml"
+major = ["Belfort-Ville", "Delle"]
+names = ["Belfort-Ville", "Danjoutin", "Méroux", "Morvillars", "Grandvillars", "Joncherey", "Delle"]
+cats = { TER = 32 }
+lines = [
+  { id = "854000", ref = "854000", name = "Ligne de Belfort à Delle", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-860000"
+name = "Dijon – Louhans"
+from = "Dijon"
+to = "Louhans"
+km = 401.7
+stations = 12
+trains = 20
+file = "fr-860000.toml"
+major = ["Dijon", "Ouges", "Louhans"]
+names = ["Dijon", "Ouges", "Saulon", "Longecourt", "Aiserey", "Brazey-en-Plaine", "Saint-Jean-de-Losne", "Chaugey", "Pagny", "Seurre", "Mervans", "Louhans"]
+cats = { TER = 20 }
+lines = [
+  { id = "860000", ref = "860000", name = "Ligne de Dijon-Ville à Saint-Amour", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-871000"
+name = "Besançon Viotte – Poligny"
+from = "Besançon Viotte"
+to = "Poligny"
+km = 60.1
+stations = 10
+trains = 39
+file = "fr-871000.toml"
+major = ["Besançon Viotte", "Mouchard", "Poligny"]
+names = ["Besançon Viotte", "Franois", "Montferrand - Thoraise", "Torpes - Boussières", "Byans", "Liesle", "Arc-et-Senans", "Mouchard", "Arbois", "Poligny"]
+cats = { TER = 39 }
+lines = [
+  { id = "871000", ref = "871000", name = "Ligne de Franois à Arc-et-Senans", stations = 5 },
+  { id = "880000", ref = "880000", name = "Ligne de Mouchard à Bourg-en-Bresse", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-872000"
+name = "Besançon Viotte – La Chaux-de-Fonds"
+from = "Besançon Viotte"
+to = "La Chaux-de-Fonds"
+km = 492.3
+stations = 17
+trains = 29
+file = "fr-872000.toml"
+major = ["Besançon Viotte", "Besançon Mouillère", "Le Valdahon", "La Chaux-de-Fonds"]
+names = ["Besançon Viotte", "Besançon Mouillère", "Morre", "Saône", "Mamirolle", "L'Hôpital-du-Grosbois", "Étalans", "Le Valdahon Camp Militaire", "Le Valdahon", "Avoudrey", "Gilley", "Morteau", "Le Locle Col des Roches", "Le Locle", "Le Crêt-du-Locle", "La Chaux-de-Fonds Les Forges", "La Chaux-de-Fonds"]
+cats = { TER = 29 }
+lines = [
+  { id = "872000", ref = "872000", name = "Ligne de Besançon au Locle", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-875000"
+name = "Frasne – Pontarlier"
+from = "Frasne"
+to = "Pontarlier"
+km = 453.6
+stations = 4
+trains = 16
+file = "fr-875000.toml"
+major = ["Frasne", "Pontarlier"]
+names = ["Frasne", "La Rivière", "Sainte-Colombe", "Pontarlier"]
+cats = { TER = 16 }
+lines = [
+  { id = "875000", ref = "875000", name = "Ligne de Frasne aux Verrières-de-Joux", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-878000"
+name = "Andelot – Bourg-en-Bresse"
+from = "Andelot"
+to = "Bourg-en-Bresse"
+km = 149
+stations = 18
+trains = 18
+file = "fr-878000.toml"
+major = ["Andelot", "Oyonnax", "Nurieux Gare", "Bourg-en-Bresse"]
+names = ["Andelot", "Champagnole", "Champagnole Paul-Émile Victor", "La Chaux-des-Crotenay", "La Chaumusse - Fort-du-Plasne", "Saint-Laurent-en-Grandvaux", "Morbier", "Morez", "Saint-Claude", "Oyonnax", "Bellignat", "Brion - Montréal-la-Cluse Gare", "Nurieux Gare", "Cize - Bolozon", "Simandre-sur-Suran", "Villereversure", "Ceyzériat", "Bourg-en-Bresse"]
+cats = { TER = 16, TGV = 2 }
+lines = [
+  { id = "878000", ref = "878000", name = "Ligne d'Andelot-en-Montagne à La Cluse", stations = 8 },
+  { id = "884000", ref = "884000", name = "Ligne de Bourg-en-Bresse à Bellegarde", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-880000"
+name = "Arc-et-Senans – Bourg-en-Bresse"
+from = "Arc-et-Senans"
+to = "Bourg-en-Bresse"
+km = 505.5
+stations = 10
+trains = 52
+file = "fr-880000.toml"
+major = ["Arc-et-Senans", "Mouchard", "Bourg-en-Bresse"]
+names = ["Arc-et-Senans", "Mouchard", "Arbois", "Poligny", "Saint-Lothain", "Domblans - Voiteur", "Lons-le-Saunier", "Cousance", "Saint-Amour", "Bourg-en-Bresse"]
+cats = { TER = 52 }
+lines = [
+  { id = "880000", ref = "880000", name = "Ligne de Mouchard à Bourg-en-Bresse", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-883000"
+name = "Mâcon – Ambérieu-en-Bugey"
+from = "Mâcon"
+to = "Ambérieu-en-Bugey"
+km = 68.3
+stations = 10
+trains = 23
+file = "fr-883000.toml"
+major = ["Mâcon", "Bourg-en-Bresse", "Ambérieu-en-Bugey"]
+names = ["Mâcon", "Pont-de-Veyle", "Vonnas", "Mézériat", "Polliat", "Bourg-en-Bresse", "Saint-Martin-du-Mont", "Pont-d'Ain", "Ambronay - Priay", "Ambérieu-en-Bugey"]
+cats = { TER = 23 }
+lines = [
+  { id = "883000", ref = "883000", name = "Ligne de Mâcon à Ambérieu", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-884000"
+name = "Bourg-en-Bresse – Bellegarde"
+from = "Bourg-en-Bresse"
+to = "Bellegarde"
+km = 64.5
+stations = 8
+trains = 24
+file = "fr-884000.toml"
+major = ["Bourg-en-Bresse", "Bellegarde"]
+names = ["Bourg-en-Bresse", "Ceyzériat", "Villereversure", "Simandre-sur-Suran", "Cize - Bolozon", "Nurieux Gare", "Brion - Montréal-la-Cluse Gare", "Bellegarde"]
+cats = { TGV = 16, TER = 8 }
+lines = [
+  { id = "884000", ref = "884000", name = "Ligne de Bourg-en-Bresse à Bellegarde", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-886000"
+name = "Lyon Perrache – Bourg-en-Bresse"
+from = "Lyon Perrache"
+to = "Bourg-en-Bresse"
+km = 65.7
+stations = 12
+trains = 160
+file = "fr-886000.toml"
+major = ["Lyon Perrache", "Lyon Part Dieu", "Bourg-en-Bresse"]
+names = ["Lyon Perrache", "Lyon Part Dieu", "Sathonay - Rillieux", "Les Échets", "Mionnay", "Saint-André-de-Corcy", "Saint-Marcel en Dombes", "Villars-les-Dombes", "Marlieux - Châtillon", "Saint-Paul-de-Varax", "Servas - Lent", "Bourg-en-Bresse"]
+cats = { TER = 106, TGV = 40, IC = 10, OUIGO = 4 }
+lines = [
+  { id = "886000", ref = "886000", name = "Ligne de Lyon-Saint-Clair à Bourg-en-Bresse", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-890000"
+name = "Lyon Part Dieu – Genève Cornavin"
+from = "Lyon Part Dieu"
+to = "Genève Cornavin"
+km = 167.9
+stations = 23
+trains = 132
+file = "fr-890000.toml"
+major = ["Lyon Part Dieu", "Ambérieu-en-Bugey", "Culoz", "Bellegarde", "Genève Cornavin"]
+names = ["Lyon Part Dieu", "Crépieux la Pape", "Miribel", "Saint-Maurice-de-Beynost", "Beynost", "Montluel", "La Valbonne", "Meximieux - Pérouges", "Ambérieu-en-Bugey", "Saint-Rambert-en-Bugey", "Tenay - Hauteville", "Virieu-le-Grand - Belley", "Culoz", "Seyssel - Corbonod", "Bellegarde", "Pougny - Chancy", "La Plaine (Suisse)", "Russin", "Satigny", "Zimeysa", "Meyrin", "Vernier", "Genève Cornavin"]
+cats = { TER = 116, TGV = 16 }
+lines = [
+  { id = "890000", ref = "890000", name = "Ligne de Lyon-Perrache à Genève", stations = 14 },
+]
+
+[[corridors]]
+id = "fr-892000"
+name = "Bellegarde – Évian-les-Bains"
+from = "Bellegarde"
+to = "Évian-les-Bains"
+km = 211.4
+stations = 9
+trains = 58
+file = "fr-892000.toml"
+major = ["Bellegarde", "Annemasse", "Évian-les-Bains"]
+names = ["Bellegarde", "Valleiry", "Saint-Julien-en-Genevois", "Annemasse", "Machilly", "Bons-en-Chablais", "Perrignier", "Thonon-les-Bains", "Évian-les-Bains"]
+cats = { TER = 58 }
+lines = [
+  { id = "892000", ref = "892000", name = "Ligne de Longeray-Léaz au Bouveret", stations = 8 },
+]
+
+[[corridors]]
+id = "fr-895000"
+name = "Annemasse – Saint-Gervais-les-Bains-Le Fayet"
+from = "Annemasse"
+to = "Saint-Gervais-les-Bains-Le Fayet"
+km = 64
+stations = 10
+trains = 58
+file = "fr-895000.toml"
+major = ["Annemasse", "Cluses", "Saint-Gervais-les-Bains-Le Fayet"]
+names = ["Annemasse", "Reignier", "La Roche-sur-Foron", "Saint-Pierre-en-Faucigny", "Bonneville", "Marignier", "Cluses", "Magland", "Sallanches - Combloux - Megève", "Saint-Gervais-les-Bains-Le Fayet"]
+cats = { TER = 58 }
+lines = [
+  { id = "895000", ref = "895000", name = "Ligne La Roche sur Foron > St Gervais les Bains - Le Fayet", stations = 7 },
+]
+
+[[corridors]]
+id = "fr-896000"
+name = "Saint-Gervais-les-Bains-Le Fayet – Vallorcine"
+from = "Saint-Gervais-les-Bains-Le Fayet"
+to = "Vallorcine"
+km = 34.1
+stations = 19
+trains = 41
+file = "fr-896000.toml"
+major = ["Saint-Gervais-les-Bains-Le Fayet", "Chamonix-Mont-Blanc", "Les Praz de Chamonix", "Vallorcine"]
+names = ["Saint-Gervais-les-Bains-Le Fayet", "Chedde", "Servoz", "Vaudagne", "Viaduc sainte-Marie", "Les Houches", "Taconnaz", "Les Bossons", "Les Pélerins", "Les Moussoux", "Chamonix Aiguille du Midi", "Chamonix-Mont-Blanc", "Les Praz de Chamonix", "Les Tines", "La Joux", "Argentière", "Montroc le Planet", "Le Buet", "Vallorcine"]
+cats = { TER = 41 }
+lines = [
+  { id = "896000", ref = "896000", name = "Ligne de Saint-Gervais-les-Bains-Le Fayet à Vallorcine (frontière)", stations = 19 },
+]
+
+[[corridors]]
+id = "fr-897000"
+name = "Chambéry - Challes-les-Eaux – Genève-Sécheron"
+from = "Chambéry - Challes-les-Eaux"
+to = "Genève-Sécheron"
+km = 125.4
+stations = 19
+trains = 336
+file = "fr-897000.toml"
+major = ["Chambéry - Challes-les-Eaux", "Aix-les-Bains le Revard", "Annemasse", "Genève Cornavin", "Genève-Sécheron"]
+names = ["Chambéry - Challes-les-Eaux", "Viviers-du-Lac", "Aix-les-Bains le Revard", "Grésy-sur-Aix", "Albens", "Rumilly", "Annecy", "Pringy", "Groisy - Thorens - La Caille", "La Roche-sur-Foron", "Reignier", "Annemasse", "Chêne-Bourg", "Genève-Eaux-Vives", "Genève-Champel", "Lancy-Bachet", "Lancy-Pont-Rouge", "Genève Cornavin", "Genève-Sécheron"]
+cats = { TER = 326, TGV = 10 }
+lines = [
+  { id = "897000", ref = "897000", name = "Ligne d'Aix-les-Bains-Le Revard à Annemasse", stations = 9 },
+  { id = "900000", ref = "900000", name = "Ligne de la Maurienne", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-899000"
+name = "Chambéry - Challes-les-Eaux – Bourg-Saint-Maurice"
+from = "Chambéry - Challes-les-Eaux"
+to = "Bourg-Saint-Maurice"
+km = 105.7
+stations = 11
+trains = 101
+file = "fr-899000.toml"
+major = ["Chambéry - Challes-les-Eaux", "Albertville", "Bourg-Saint-Maurice"]
+names = ["Chambéry - Challes-les-Eaux", "Montmélian", "Saint-Pierre-d'Albigny", "Grésy-sur-Isère", "Frontenex", "Albertville", "Notre-Dame de Briançon", "Moûtiers-Salins-Brides-les-B.", "Aime - La Plagne", "Landry", "Bourg-Saint-Maurice"]
+cats = { TER = 99, OUIGO = 2 }
+lines = [
+  { id = "899000", ref = "899000", name = "Ligne de la Tarentaise", stations = 8 },
+  { id = "900000", ref = "900000", name = "Ligne de la Maurienne", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-900000"
+name = "Culoz – Modane"
+from = "Culoz"
+to = "Modane"
+km = 236
+stations = 15
+trains = 152
+file = "fr-900000.toml"
+major = ["Culoz", "Aix-les-Bains le Revard", "Chambéry - Challes-les-Eaux", "Montmélian", "Modane"]
+names = ["Culoz", "Vions - Chanaz", "Chindrieux", "Aix-les-Bains le Revard", "Viviers-du-Lac", "Chambéry - Challes-les-Eaux", "Montmélian", "Saint-Pierre-d'Albigny", "Chamousset", "Aiguebelle", "Épierre - Saint-Léger", "Saint-Avre - La Chambre", "Saint-Jean-de-Maurienne Arvan", "Saint-Michel - Valloire", "Modane"]
+cats = { TER = 136, TGV = 16 }
+lines = [
+  { id = "900000", ref = "900000", name = "Ligne de la Maurienne", stations = 15 },
+]
+
+[[corridors]]
+id = "fr-903000"
+name = "Saint-André-le-Gaz – Saint-Pierre-d'Albigny"
+from = "Saint-André-le-Gaz"
+to = "Saint-Pierre-d'Albigny"
+km = 127.5
+stations = 9
+trains = 131
+file = "fr-903000.toml"
+major = ["Saint-André-le-Gaz", "Chambéry - Challes-les-Eaux", "Montmélian", "Saint-Pierre-d'Albigny"]
+names = ["Saint-André-le-Gaz", "Les Abrets - Fitilieu", "Pont-de-Beauvoisin", "Saint-Béron - La Bridoire", "Lépin-le-Lac - La Bauche", "Aiguebelette-le-Lac", "Chambéry - Challes-les-Eaux", "Montmélian", "Saint-Pierre-d'Albigny"]
+cats = { TER = 131 }
+lines = [
+  { id = "903000", ref = "903000", name = "Ligne Saint-André-le-Gaz - Chambéry", stations = 6 },
+  { id = "900000", ref = "900000", name = "Ligne de la Maurienne", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-905000-1"
+name = "Lyon Part Dieu – Grenoble"
+from = "Lyon Part Dieu"
+to = "Grenoble"
+km = 130.5
+stations = 20
+trains = 226
+file = "fr-905000-1.toml"
+major = ["Lyon Part Dieu", "Bourgoin-Jallieu", "La Tour-du-Pin", "Grenoble"]
+names = ["Lyon Part Dieu", "Vénissieux", "Saint-Priest", "Saint-Quentin-Fallavier", "La Verpillière", "L'Isle-d'Abeau", "Bourgoin-Jallieu", "Cessieu", "La Tour-du-Pin", "Saint-André-le-Gaz", "Virieu sur Bourbre", "Châbons", "Le Grand-Lemps", "Rives", "Réaumont - Saint-Cassien", "Voiron", "Moirans", "Voreppe", "Saint-Égrève Saint-Robert", "Grenoble"]
+cats = { TER = 226 }
+lines = [
+  { id = "905000", ref = "905000", name = "Ligne de Lyon-Perrache à Marseille-Saint-Charles (via Grenoble)", stations = 19 },
+  { id = "752340", ref = "752340", name = "Raccordement de Grenay (LGV)", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-905000-2"
+name = "Grenoble – Marseille Saint-Charles"
+from = "Grenoble"
+to = "Marseille Saint-Charles"
+km = 444
+stations = 27
+trains = 104
+file = "fr-905000-2.toml"
+major = ["Grenoble", "Veynes Dévoluy", "Aix-en-Provence", "Gardanne", "Marseille Saint-Charles"]
+names = ["Grenoble", "Pont-de-Claix l'Étoile", "Jarrie - Vizille", "Saint-Georges-de-Commiers", "Vif", "Monestier-de-Clermont", "Clelles - Mens", "Lus-la-Croix-Haute", "Aspres-sur-Buëch", "Veynes Dévoluy", "Serres", "Laragne", "Sisteron", "Château-Arnoux-Saint-Auban", "La Brillanne - Oraison", "Manosque - Gréoux-les-Bains", "Pertuis", "Meyrargues", "Aix-en-Provence", "Gardanne", "Simiane", "Septèmes", "Saint-Antoine", "Saint-Joseph le Castellas", "Sainte-Marthe en Provence", "Picon Busserine", "Marseille Saint-Charles"]
+cats = { TER = 104 }
+lines = [
+  { id = "905000", ref = "905000", name = "Ligne de Lyon-Perrache à Marseille-Saint-Charles (via Grenoble)", stations = 24 },
+]
+
+[[corridors]]
+id = "fr-908000"
+name = "Valence Ville – Moirans"
+from = "Valence Ville"
+to = "Moirans"
+km = 79.9
+stations = 10
+trains = 66
+file = "fr-908000.toml"
+major = ["Valence Ville", "Valence TGV Rhône-Alpes Sud", "Moirans"]
+names = ["Valence Ville", "Valence TGV Rhône-Alpes Sud", "Romans - Bourg-de-Péage", "Saint-Hilaire - Saint-Nazaire", "Saint-Marcellin", "Vinay", "Poliénas", "Tullins Fures", "Moirans la Galifette", "Moirans"]
+cats = { TER = 66 }
+lines = [
+  { id = "908000", ref = "908000", name = "Ligne de Valence à Moirans", stations = 9 },
+]
+
+[[corridors]]
+id = "fr-909000"
+name = "Grenoble – Chambéry - Challes-les-Eaux"
+from = "Grenoble"
+to = "Chambéry - Challes-les-Eaux"
+km = 68
+stations = 9
+trains = 144
+file = "fr-909000.toml"
+major = ["Grenoble", "Chambéry - Challes-les-Eaux"]
+names = ["Grenoble", "Échirolles", "Grenoble Universités - Gières", "Lancey", "Brignoud", "Goncelin", "Pontcharra sur Bréda", "Montmélian", "Chambéry - Challes-les-Eaux"]
+cats = { TER = 144 }
+lines = [
+  { id = "909000", ref = "909000", name = "Ligne de Grenoble à Montmélian", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-909903"
+name = "Grenoble – Chambéry - Challes-les-Eaux"
+from = "Grenoble"
+to = "Chambéry - Challes-les-Eaux"
+km = 201.8
+stations = 9
+trains = 144
+file = "fr-909903.toml"
+major = ["Grenoble", "Chambéry - Challes-les-Eaux"]
+names = ["Grenoble", "Échirolles", "Grenoble Universités - Gières", "Lancey", "Brignoud", "Goncelin", "Pontcharra sur Bréda", "Montmélian", "Chambéry - Challes-les-Eaux"]
+cats = { TER = 144 }
+lines = [
+  { id = "909000", ref = "909000", name = "Ligne de Grenoble à Montmélian", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-912000"
+name = "Crest – Aspres-sur-Buëch"
+from = "Crest"
+to = "Aspres-sur-Buëch"
+km = 109.3
+stations = 5
+trains = 11
+file = "fr-912000.toml"
+major = ["Crest", "Die", "Aspres-sur-Buëch"]
+names = ["Crest", "Saillans", "Die", "Luc-en-Diois", "Aspres-sur-Buëch"]
+cats = { TER = 9, ICN = 2 }
+lines = [
+  { id = "912000", ref = "912000", name = "Ligne de Livron à Aspres-sur-Buëch", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-915000"
+name = "Veynes Dévoluy – Briançon"
+from = "Veynes Dévoluy"
+to = "Briançon"
+km = 348.9
+stations = 7
+trains = 29
+file = "fr-915000.toml"
+major = ["Veynes Dévoluy", "Gap", "Briançon"]
+names = ["Veynes Dévoluy", "Gap", "Chorges", "Embrun", "Mont-Dauphin - Guillestre", "L'Argentière les Écrins", "Briançon"]
+cats = { TER = 27, ICN = 2 }
+lines = [
+  { id = "915000", ref = "915000", name = "Ligne de Veynes à Briançon", stations = 7 },
+]
+
+[[corridors]]
+id = "fr-925000"
+name = "Avignon Centre – Saint-Chamas"
+from = "Avignon Centre"
+to = "Saint-Chamas"
+km = 74.1
+stations = 14
+trains = 56
+file = "fr-925000.toml"
+major = ["Avignon Centre", "Miramas", "Saint-Chamas"]
+names = ["Avignon Centre", "Montfavet", "Morières-lès-Avignon", "Saint-Saturnin-lès-Avignon", "Gadagne", "Le Thor", "L'Isle-sur-Sorgue - Fontaine-V", "Cavaillon", "Orgon", "Sénas", "Lamanon", "Salon", "Miramas", "Saint-Chamas"]
+cats = { TER = 56 }
+lines = [
+  { id = "925000", ref = "925000", name = "Ligne Avignon - Miramas Via Cavaillon", stations = 13 },
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-927000"
+name = "Avignon Centre – Carpentras"
+from = "Avignon Centre"
+to = "Carpentras"
+km = 26.4
+stations = 5
+trains = 66
+file = "fr-927000.toml"
+major = ["Avignon Centre", "Carpentras"]
+names = ["Avignon Centre", "Sorgues - Châteauneuf-du-Pape", "Entraigues-sur-la-Sorgue", "Monteux", "Carpentras"]
+cats = { TER = 66 }
+lines = [
+  { id = "927000", ref = "927000", name = "Ligne Sorgues - Carpentras", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-930000-1"
+name = "Marseille Saint-Charles – Nice-Ville"
+from = "Marseille Saint-Charles"
+to = "Nice-Ville"
+km = 224.1
+stations = 47
+trains = 281
+file = "fr-930000-1.toml"
+major = ["Marseille Saint-Charles", "Toulon", "Cannes", "Juan les Pins", "Antibes", "Cagnes-sur-Mer", "Saint-Laurent-du-Var", "Nice Saint-Augustin", "Nice-Ville"]
+names = ["Marseille Saint-Charles", "Marseille Blancarde", "La Pomme", "Saint-Marcel", "La Barasse", "La Penne-sur-Huveaune", "Aubagne", "Cassis", "La Ciotat-Ceyreste", "Saint-Cyr Les Lecques - La Cadière", "Bandol", "Ollioules - Sanary-sur-Mer", "La Seyne - Six Fours", "Toulon", "Toulon Sainte-Musse", "La Garde", "La Pauline", "Solliès-Pont", "Cuers - Pierrefeu", "Puget-Ville", "Carnoules", "Pignans", "Gonfaron", "Le Luc - Le Cannet", "Vidauban", "Les Arcs - Draguignan", "Fréjus", "Saint-Raphaël Valescure", "Boulouris sur Mer", "Le Dramont", "Agay", "Anthéor Cap Roux", "Le Trayas", "Théoule-sur-Mer", "Mandelieu-la-Napoule", "Cannes La Bocca", "Cannes", "Golfe Juan Vallauris", "Juan les Pins", "Antibes", "Biot", "Villeneuve-Loubet-Plage", "Cagnes-sur-Mer", "Cros de Cagnes", "Saint-Laurent-du-Var", "Nice Saint-Augustin", "Nice-Ville"]
+cats = { TER = 259, TGV = 16, OUIGO = 4, ICN = 2 }
+lines = [
+  { id = "930000", ref = "930000", name = "Ligne de Marseille-St-Charles à Vintimille (frontière)", stations = 46 },
+]
+
+[[corridors]]
+id = "fr-930000-2"
+name = "Nice-Ville – VENTIMIGLIA"
+from = "Nice-Ville"
+to = "VENTIMIGLIA"
+km = 259.2
+stations = 13
+trains = 119
+file = "fr-930000-2.toml"
+major = ["Nice-Ville", "Monaco-Monte-Carlo", "Menton", "VENTIMIGLIA"]
+names = ["Nice-Ville", "Nice Riquier", "Villefranche-sur-Mer", "Beaulieu-sur-Mer", "Èze", "Cap-d'Ail", "Monaco-Monte-Carlo", "Monte-Carlo Country Club", "Roquebrune-Cap-Martin", "Carnoles", "Menton", "Menton Garavan", "VENTIMIGLIA"]
+cats = { TER = 119 }
+lines = [
+  { id = "930000", ref = "930000", name = "Ligne de Marseille-St-Charles à Vintimille (frontière)", stations = 12 },
+]
+
+[[corridors]]
+id = "fr-935000"
+name = "Miramas – Marseille Saint-Charles"
+from = "Miramas"
+to = "Marseille Saint-Charles"
+km = 879.2
+stations = 15
+trains = 84
+file = "fr-935000.toml"
+major = ["Miramas", "L'Estaque", "Marseille Saint-Charles"]
+names = ["Miramas", "Istres", "Rassuen", "Fos-sur-Mer", "Port-de-Bouc", "Croix Sainte", "Martigues", "La Couronne Carro", "Sausset-les-Pins", "Carry-le-Rouet", "La Redonne Ensuès", "Niolon", "L'Estaque", "Marseille Arenc Euroméditerranée", "Marseille Saint-Charles"]
+cats = { TER = 84 }
+lines = [
+  { id = "935000", ref = "935000", name = "Ligne Miramas - L'Estaque via Port-de-Bouc", stations = 13 },
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-939001"
+name = "Rognac – Marseille Saint-Charles"
+from = "Rognac"
+to = "Marseille Saint-Charles"
+km = 861.5
+stations = 6
+trains = 110
+file = "fr-939001.toml"
+major = ["Rognac", "Marseille Saint-Charles"]
+names = ["Rognac", "Vitrolles Aéroport Marseille P", "Pas des Lanciers", "L'Estaque", "Marseille Arenc Euroméditerranée", "Marseille Saint-Charles"]
+cats = { TER = 110 }
+lines = [
+  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-942000"
+name = "Toulon – Hyères"
+from = "Toulon"
+to = "Hyères"
+km = 20.4
+stations = 6
+trains = 72
+file = "fr-942000.toml"
+major = ["Toulon", "Hyères"]
+names = ["Toulon", "Toulon Sainte-Musse", "La Garde", "La Pauline", "La Crau", "Hyères"]
+cats = { TER = 70, TGV = 2 }
+lines = [
+  { id = "930000", ref = "930000", name = "Ligne de Marseille-St-Charles à Vintimille (frontière)", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-945000"
+name = "Nice-Ville – Breil-sur-Roya"
+from = "Nice-Ville"
+to = "Breil-sur-Roya"
+km = 44.1
+stations = 12
+trains = 54
+file = "fr-945000.toml"
+major = ["Nice-Ville", "Nice Pont Michel", "Breil-sur-Roya"]
+names = ["Nice-Ville", "Nice Pont Michel", "L'Ariane La Trinité", "La Trinité Victor", "Drap - Cantaron", "Halte de Fontanil - Lycée de Drap", "Peillon - Sainte-Thècle", "Peille", "L'Escarène", "Touët-de-l'Escarène", "Sospel", "Breil-sur-Roya"]
+cats = { TER = 54 }
+lines = [
+  { id = "945000", ref = "945000", name = "Ligne de Nice à Breil-sur-Roya", stations = 11 },
+]
+
+[[corridors]]
+id = "fr-946000"
+name = "Tende – La Trinité Victor"
+from = "Tende"
+to = "La Trinité Victor"
+km = 113.9
+stations = 13
+trains = 55
+file = "fr-946000.toml"
+major = ["Tende", "Breil-sur-Roya", "Drap - Cantaron", "La Trinité Victor"]
+names = ["Tende", "La Brigue", "Saint-Dalmas de Tende", "Fontan - Saorge", "Breil-sur-Roya", "Sospel", "Touët-de-l'Escarène", "L'Escarène", "Peille", "Peillon - Sainte-Thècle", "Halte de Fontanil - Lycée de Drap", "Drap - Cantaron", "La Trinité Victor"]
+cats = { TER = 55 }
+lines = [
+  { id = "945000", ref = "945000", name = "Ligne de Nice à Breil-sur-Roya", stations = 8 },
+  { id = "946000", ref = "946000", name = "Ferrovia Cuneo-Ventimiglia", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-752000"
+name = "Paris – Lyon – Marseille (LGV Sud-Est, Rhône-Alpes, Méditerranée)"
+from = "Paris Gare de Lyon"
+to = "Marseille Saint-Charles"
+km = 805.3
+stations = 9
+trains = 202
+file = "fr-752000.toml"
+major = ["Paris Gare de Lyon", "Le Creusot-TGV", "Mâcon - Loché TGV", "Lyon Part Dieu", "Lyon Saint-Exupéry TGV", "Valence TGV Rhône-Alpes Sud", "Avignon TGV", "Aix-en-Provence TGV", "Marseille Saint-Charles"]
+names = ["Paris Gare de Lyon", "Le Creusot-TGV", "Mâcon - Loché TGV", "Lyon Part Dieu", "Lyon Saint-Exupéry TGV", "Valence TGV Rhône-Alpes Sud", "Avignon TGV", "Aix-en-Provence TGV", "Marseille Saint-Charles"]
+cats = { TGV = 165, OUIGO = 35, ICE = 2 }
+lines = [
+  { id = "752000", ref = "752000", name = "Ligne de Combs-la-Ville à Saint-Louis (LGV)", stations = 6 },
+]
+
+[[corridors]]
+id = "fr-005000"
+name = "Paris – Strasbourg (LGV Est européenne)"
+from = "Paris Est"
+to = "Strasbourg"
+km = 470.1
+stations = 5
+trains = 66
+file = "fr-005000.toml"
+major = ["Paris Est", "Champagne-Ardenne TGV", "Meuse TGV", "Lorraine TGV", "Strasbourg"]
+names = ["Paris Est", "Champagne-Ardenne TGV", "Meuse TGV", "Lorraine TGV", "Strasbourg"]
+cats = { TGV = 45, ICE = 17, OUIGO = 4 }
+lines = [
+  { id = "5000", ref = "5000", name = "Ligne de Paris à Strasbourg (LGV)", stations = 3 },
+]
+
+[[corridors]]
+id = "fr-014000"
+name = "Dijon – Mulhouse (LGV Rhin-Rhône)"
+from = "Dijon"
+to = "Mulhouse"
+km = 212.7
+stations = 4
+trains = 31
+file = "fr-014000.toml"
+major = ["Dijon", "Besançon Franche-Comté TGV", "Belfort - Montbéliard TGV", "Mulhouse"]
+names = ["Dijon", "Besançon Franche-Comté TGV", "Belfort - Montbéliard TGV", "Mulhouse"]
+cats = { TGV = 27, ICE = 2, OUIGO = 2 }
+
+[[corridors]]
+id = "fr-226000"
+name = "Paris – Lille – Calais (LGV Nord)"
+from = "Paris Gare du Nord"
+to = "Calais - Fréthun"
+km = 340.8
+stations = 5
+trains = 57
+file = "fr-226000.toml"
+major = ["Paris Gare du Nord", "TGV Haute Picardie", "Lille Flandres", "Lille Europe", "Calais - Fréthun"]
+names = ["Paris Gare du Nord", "TGV Haute Picardie", "Lille Flandres", "Lille Europe", "Calais - Fréthun"]
+cats = { TGV = 44, TER = 10, OUIGO = 3 }
+
+[[corridors]]
+id = "fr-226310"
+name = "Lille – Paris CDG – Lyon (LGV Interconnexion Est)"
+from = "Lille Europe"
+to = "Lyon Part Dieu"
+km = 674.4
+stations = 5
+trains = 59
+file = "fr-226310.toml"
+major = ["Lille Europe", "TGV Haute Picardie", "Aéroport Charles de Gaulle 2 TGV", "Marne-la-Vallée Chessy", "Lyon Part Dieu"]
+names = ["Lille Europe", "TGV Haute Picardie", "Aéroport Charles de Gaulle 2 TGV", "Marne-la-Vallée Chessy", "Lyon Part Dieu"]
+cats = { TGV = 44, OUIGO = 15 }
+
+[[corridors]]
+id = "fr-431000"
+name = "Paris – Tours – Bordeaux (LGV Atlantique, Sud Europe Atlantique)"
+from = "Paris Montparnasse"
+to = "Bordeaux Saint-Jean"
+km = 585.6
+stations = 7
+trains = 117
+file = "fr-431000.toml"
+major = ["Paris Montparnasse", "Massy TGV", "Vendôme - Villiers-sur-Loir", "Saint-Pierre-des-Corps", "Poitiers", "Angoulême", "Bordeaux Saint-Jean"]
+names = ["Paris Montparnasse", "Massy TGV", "Vendôme - Villiers-sur-Loir", "Saint-Pierre-des-Corps", "Poitiers", "Angoulême", "Bordeaux Saint-Jean"]
+cats = { TGV = 103, OUIGO = 14 }
+lines = [
+  { id = "570000", ref = "570000", name = "Ligne de Paris-Austerlitz à Bordeaux-Saint-Jean", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-431000-2"
+name = "Paris – Le Mans – Rennes (LGV Atlantique, Bretagne – Pays de la Loire)"
+from = "Paris Montparnasse"
+to = "Rennes"
+km = 374.7
+stations = 5
+trains = 111
+file = "fr-431000-2.toml"
+major = ["Paris Montparnasse", "Massy TGV", "Le Mans", "Laval", "Rennes"]
+names = ["Paris Montparnasse", "Massy TGV", "Le Mans", "Laval", "Rennes"]
+cats = { TGV = 100, OUIGO = 11 }
+lines = [
+  { id = "420000", ref = "420000", name = "Ligne de Paris-Montparnasse à Brest", stations = 4 },
+]
+
+[[corridors]]
+id = "fr-431000-3"
+name = "Paris – Le Mans – Nantes (LGV Atlantique)"
+from = "Paris Montparnasse"
+to = "Nantes"
+km = 399.2
+stations = 5
+trains = 99
+file = "fr-431000-3.toml"
+major = ["Paris Montparnasse", "Massy TGV", "Le Mans", "Angers Saint-Laud", "Nantes"]
+names = ["Paris Montparnasse", "Massy TGV", "Le Mans", "Angers Saint-Laud", "Nantes"]
+cats = { TGV = 83, OUIGO = 10, IC = 6 }
+
+[[corridors]]
+id = "fr-834000"
+name = "Valence – Montpellier (LGV Méditerranée, contournement de Nîmes)"
+from = "Valence TGV Rhône-Alpes Sud"
+to = "Montpellier Saint-Roch"
+km = 221.4
+stations = 4
+trains = 20
+file = "fr-834000.toml"
+major = ["Valence TGV Rhône-Alpes Sud", "Nîmes Pont du Gard", "Montpellier Sud de France", "Montpellier Saint-Roch"]
+names = ["Valence TGV Rhône-Alpes Sud", "Nîmes Pont du Gard", "Montpellier Sud de France", "Montpellier Saint-Roch"]
+cats = { TGV = 16, OUIGO = 4 }
+
+[[corridors]]
+id = "fr-657000"
+name = "Bordeaux – Arcachon"
+from = "Bordeaux Saint-Jean"
+to = "Arcachon"
+km = 59.3
+stations = 12
+trains = 122
+file = "fr-657000.toml"
+major = ["Bordeaux Saint-Jean", "Arcachon"]
+names = ["Bordeaux Saint-Jean", "Talence-Médoquine", "Pessac", "Pessac-Alouette", "Gazinet - Cestas", "Marcheprime", "Biganos Facture", "Le Teich", "Gujan-Mestras", "La Hume", "La Teste", "Arcachon"]
+cats = { TER = 120, TGV = 2 }
+lines = [
+  { id = "655000", ref = "655000", name = "Ligne de Bordeaux-Saint-Jean à Irun", stations = 7 },
+  { id = "657000", ref = "657000", name = "Ligne de Lamothe à Arcachon", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-944000"
+name = "Cannes – Grasse"
+from = "Cannes"
+to = "Grasse"
+km = 15.4
+stations = 6
+trains = 53
+file = "fr-944000.toml"
+major = ["Cannes", "Grasse"]
+names = ["Cannes", "Le Bosquet", "La Frayère", "Ranguin", "Mouans-Sartoux", "Grasse"]
+cats = { TER = 53 }
+lines = [
+  { id = "944000", ref = "944000", name = "Ligne de Cannes-la-Bocca à Grasse", stations = 5 },
+]
+
+[[corridors]]
+id = "fr-178000"
+name = "Thionville – Apach"
+from = "Thionville"
+to = "Apach"
+km = 21.6
+stations = 6
+trains = 0
+file = "fr-178000.toml"
+major = ["Thionville", "Apach"]
+names = ["Thionville", "Basse-Ham", "Koenigsmacker", "Malling", "Sierck-les-Bains", "Apach"]
+cats = {}
+lines = [
+  { id = "178000", ref = "178000", name = "Ligne de Thionville à Apach", stations = 5 },
+]

@@ -1,0 +1,42 @@
+id = "990311"
+ref = "990311"
+name = "Raccordement de Noisy-le-Sec"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 1.114
+length = 1.114
+speeds = [[0, 1.114, 30, 30]]
+curves = [[0.11, 0.56, 510], [0.57, 0.63, 2240], [0.64, 0.7, 1950], [0.71, 0.93, 250], [0.94, 0.96, 2410], [0.97, 1.01, 330]]
+points = [
+  { km = 0.273, kind = "signal", label = "C478", signal = "main", dir = -1 },
+  { km = 0.275, kind = "signal", label = "C478-TLD", signal = "route", dir = -1 },
+  { km = 0.859, kind = "signal", signal = "radio,route_info", dir = -1 },
+  { km = 0.895, kind = "signal", label = "62,1", signal = "speed_limit,speed_limit_distant", dir = -1 },
+  { km = 1.028, kind = "signal", label = "Cv2647", signal = "main", dir = 1 },
+  { km = 1.114, kind = "station", label = "Bondy", uic = "8711340", pos = [48.89403, 2.47913] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 0.606, kmTo = 0.675, length = 69 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "yfmiHyf`NSiNj@uKnB{I~CmG", v = 30 },
+  { line = "q}liHcvaNxAcC", tunnel = true, v = 30 },
+  { line = "wzliHgzaNHM", v = 30 },
+  { line = "mzliHuzaNt@uA", tunnel = true, v = 30 },
+  { line = "wxliHk}aNvBcIh@eT", v = 30 },
+]
+posts = [[0, 48.89725, 2.46397], [1, 48.89436, 2.47617]]
+
+[[connections]]
+km = 1.114
+station = "Bondy"
+lines = [
+  { id = "70000", ref = "70000", name = "Ligne de Noisy-le-sec à Strasbourg-Ville", km = 10.274 },
+]

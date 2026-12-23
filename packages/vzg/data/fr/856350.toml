@@ -1,0 +1,25 @@
+id = "856350"
+ref = "856350"
+name = "Raccordement EST de Besançon TGV"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 2.755
+length = 2.758
+speeds = [[0, 1.862, 160, 160], [1.862, 2.755, 170, 170]]
+curves = [[0.15, 0.661, 1090], [1.172, 1.623, 1240]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 1.001, kmTo = 1.013, length = 12 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "aax_H{cqc@}J}J{GiE_IeCcg@mJaJ}EsMkK", v = 160 },
+  { line = "ua{_Hayrc@ak@ic@", v = 170 },
+]
+posts = [[0, 47.31425, 5.99118], [1, 47.32255, 5.99565], [2, 47.3308, 6.00061]]

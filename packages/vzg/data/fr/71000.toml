@@ -1,0 +1,48 @@
+id = "71000"
+ref = "71000"
+name = "Ligne d'Esbly à Crécy-la-Chapelle"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.042
+kmTo = 9.945
+length = 9.873
+speeds = [[0.042, 9.945, 100, 100]]
+curves = [[0.222, 0.272, 730], [0.282, 1.232, 330], [1.312, 1.902, 700], [2.553, 2.747, 690], [3.418, 3.799, 1480], [4.489, 4.959, 480], [5.39, 5.581, 1170], [5.691, 6.152, 500], [6.583, 6.97, 600], [7.326, 7.53, 560], [8.079, 8.297, 520], [9.15, 9.311, 880]]
+points = [
+  { km = 0.101, kind = "station", label = "Esbly", pos = [48.90318, 2.81066], uic = "8711632" },
+  { km = 0.249, kind = "signal", label = "C106-TECS", signal = "wrong_road", dir = 1 },
+  { km = 0.253, kind = "signal", label = "C106", signal = "main", dir = 1 },
+  { km = 0.313, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = 1 },
+  { km = 0.524, kind = "signal", label = "C105", signal = "main,short_route", dir = -1 },
+  { km = 2.686, kind = "station", label = "Montry - Condé", pos = [48.89083, 2.82623], uic = "8711640" },
+  { km = 5.001, kind = "halt", label = "Couilly - Saint-Germain - Quincy", pos = [48.88269, 2.85423], uic = "8711673" },
+  { km = 8.159, kind = "halt", label = "Villiers - Montbarbin", pos = [48.86329, 2.88307], measured = true, uic = "8711674" },
+  { km = 9.883, kind = "station", label = "Crécy-la-Chapelle", pos = [48.85949, 2.90591], measured = true, uic = "8711677" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.801, kmTo = 0.845, length = 43 },
+  { kind = "bridge", kmFrom = 0.946, kmTo = 0.955, length = 10 },
+  { kind = "bridge", kmFrom = 6.097, kmTo = 6.111, length = 14 },
+  { kind = "bridge", kmFrom = 6.15, kmTo = 6.192, length = 42 },
+  { kind = "bridge", kmFrom = 6.225, kmTo = 6.244, length = 19 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ijniH_zcP`DtShBtFvEhF|Ez@rCe@nD{BvDsGjAmJYyN", v = 100 },
+  { line = "ybmiHk}cPAk@", tunnel = true, v = 100 },
+  { line = "{bmiHw~cPTcPzBcOn\\uy@bT{~@|C{TlHg`AhCwLtBmEpDuDvXqQnOkHfFsFzDkK`Jyi@fBiGtEmIlViYtXko@hQcrAdD{}@", v = 100 },
+]
+posts = [[1, 48.89697, 2.80603], [2, 48.89467, 2.81875], [3, 48.88972, 2.82985], [4, 48.88653, 2.84254], [5, 48.8828, 2.85423], [6, 48.8749, 2.86039], [7, 48.87057, 2.87195], [8, 48.86428, 2.88122], [9, 48.86087, 2.89402]]
+
+[[connections]]
+km = 0.101
+station = "Esbly"
+lines = [
+  { id = "2000", ref = "2000", name = "Ligne de Gretz-Armainvilliers à Sézanne", km = 36.142 },
+  { id = "70000", ref = "70000", name = "Ligne de Noisy-le-sec à Strasbourg-Ville", km = 36.142 },
+]

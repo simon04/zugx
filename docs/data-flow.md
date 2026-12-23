@@ -188,6 +188,22 @@ COUNTRY=hu vp run stations:abbr && COUNTRY=hu vp run netz:build && COUNTRY=hu vp
 vp run route:build
 ```
 
+France: SNCF Voyageurs' GTFS "Horaires SNCF" (ODbL; no Transilien/RER, no Eurostar), about five months ahead and new almost every day. SNCF's licence FAQ wants derived data updated with every new version ([europe-rail-data.md](europe-rail-data.md), question to SNCF in [licence-requests/fr-sncf.md](licence-requests/fr-sncf.md)), so run this by hand every day or two and commit:
+
+```sh
+scripts/update-fr.sh   # downloads the GTFS if it changed and rebuilds the timetable data
+```
+
+The feed has no shapes and no `trip_short_name`: the train number is the headsign, the product (TGV, OUIGO, IC …) is in the trip id, coaches are dropped (fixups in `countries.toml`). HAFAS knows no French train names (`NAMES=0`). The Bildfahrplan sheets follow SNCF Réseau's line numbers (830000 Paris – Marseille): `packages/netz/scripts/fr-rfn.ts` writes `countries/fr-rfn.toml` from SNCF Réseau's station list, with its km and speeds; the high-speed lines are in `countries/fr.toml` by hand. Without shapes, a train that skips stations is kept off a line it would be too fast for (`maxSpeed`: a TGV on the LGV beside the old line); a slow train on a parallel line can't be told apart.
+
+In OSM the numbers have no leading zeros ("5000" is 005000), and some ways carry a second number (`osmRefDrop`). Tracks are just "1" and "2" (`osmPlainTracks`); km positions have gaps and slips, so ends spanning under 90 % of a line's ways come from the ways (`osmFewPositions = 0.9`). The lines change rarely:
+
+```sh
+curl -L -o .cache/france-YYMMDD.osm.pbf https://download.geofabrik.de/europe/france-latest.osm.pbf   # 5 GB
+COUNTRY=fr vp run vzg:extract && COUNTRY=fr vp run vzg:build && COUNTRY=fr vp run vzg:boundaries && COUNTRY=fr vp run vzg:platforms
+COUNTRY=fr vp run stations:abbr && scripts/update-fr.sh --force
+```
+
 Known OSM gaps (2026-12-19) are listed in the hand-made `packages/vzg/data/hu/problems.toml`: the VzG page shows its note above the chart, the line index marks the line with ⚠. Any country can have one; `vzg:build` keeps it. Fix the gaps in OSM, rebuild, then remove the entries.
 
 Austria 2027: MVO's rail GTFS (dataset 66, unzipped by hand into `.cache/at-mvo-2027`) plus the rail part of its Verbund feeds for the private railways (Stubaitalbahn, Zillertalbahn, GKB, StH, SLB, NÖVOG, WLB, Steiermarkbahn). `gtfs:rail --lines=…` also keeps the named tram-type lines (STB, BB), `--prefix=…:` keeps the feeds' ids (shared service ids like "TA+hC") apart; the commands are in `countries.toml`. A fix-up gives the Verbund platforms without a parent their station (`Pat:<state>:<nr>`) and numbers the unnumbered STB/WLB trips by their first departure.

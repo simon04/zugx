@@ -1,0 +1,31 @@
+id = "243301"
+ref = "243301"
+name = "Raccordement d'Agueux"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 76.189
+kmTo = 77.33
+length = 1.141
+speeds = [[76.189, 77.33, 60, 60]]
+curves = [[76.286, 76.438, 450], [76.69, 76.74, 1360], [76.75, 77.23, 300]]
+points = [
+  { km = 77.33, kind = "station", label = "Longueil-Sainte-Marie", uic = "8727630", pos = [49.34256, 2.71764] },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ihdlHohrOYmIh@_H~AgFnCmDxEaBtU@pHkC", v = 60 },
+]
+posts = [[77, 49.34236, 2.72452]]
+
+[[connections]]
+km = 77.33
+station = "Longueil-Sainte-Marie"
+lines = [
+  { id = "232000", ref = "232000", name = "Ligne d'Ormoy-Villers à Boves", km = 76.22 },
+  { id = "242000", ref = "242000", name = "Ligne de Creil à Jeumont", km = 71.271 },
+]

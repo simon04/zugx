@@ -1,0 +1,35 @@
+id = "317000"
+ref = "317000"
+name = "Ligne de Rochy-Condé à Soissons"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 49.061
+kmTo = 62.558
+length = 13.471
+speeds = [[49.061, 62.558, 140, 140]]
+curves = [[49.162, 49.602, 930], [49.792, 50.744, 1260], [51.466, 51.797, 1030], [53.324, 53.535, 1100], [54.394, 54.655, 980], [58.648, 59.056, 980], [60.258, 60.857, 1000], [61.338, 61.848, 500], [62.068, 62.458, 580]]
+points = [
+  { km = 53.811, kind = "stop", label = "Rémy", uic = "8731340", pos = [49.43326, 2.70593], measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 61.495, kmTo = 61.52, length = 25 },
+  { kind = "bridge", kmFrom = 61.533, kmTo = 61.553, length = 20 },
+  { kind = "bridge", kmFrom = 61.831, kmTo = 61.843, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "gnslHexePxApJI`Os@lGcHz[e@pFGpH^xG`A|FfQzp@vBhRZnNHdsBeBrRurAddIiA~JcGpzA~@jlCfA~SlNxhAd@hMCjUwBrVcI~ZwHfOyIpI", v = 140 },
+]
+posts = [[62, 49.42104, 2.81269], [61, 49.42022, 2.79998], [60, 49.41806, 2.78708], [59, 49.41798, 2.77337], [58, 49.42078, 2.76023], [57, 49.42409, 2.74738], [56, 49.42739, 2.73455], [55, 49.43069, 2.72174], [54, 49.43291, 2.70849], [53, 49.43353, 2.69473], [52, 49.43333, 2.68096], [51, 49.43147, 2.66758], [50, 49.43062, 2.65401]]
+
+[[connections]]
+km = 53.811
+station = "Rémy"
+lines = [
+  { id = "232000", ref = "232000", name = "Ligne d'Ormoy-Villers à Boves", km = 53.811 },
+]

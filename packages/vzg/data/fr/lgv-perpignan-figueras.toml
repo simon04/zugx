@@ -1,0 +1,37 @@
+id = "lgv-perpignan-figueras"
+name = "LGV Perpignan-Figueras"
+operator = "Línea Figueras Perpignan S.A."
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 16.154
+length = 16.154
+speeds = [[0, 0.966, 300, 300], [0.966, 1.146, 350, 350], [1.146, 15.629, 300, 300], [15.629, 16.154, 160, 160]]
+curves = []
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 1.346, kmTo = 1.75, length = 404 },
+  { kind = "bridge", kmFrom = 2.798, kmTo = 2.943, length = 145 },
+  { kind = "tunnel", kmFrom = 4.169, kmTo = 4.405, length = 235 },
+  { kind = "bridge", kmFrom = 7.657, kmTo = 7.932, length = 275 },
+  { kind = "bridge", kmFrom = 8.213, kmTo = 8.225, length = 13 },
+  { kind = "bridge", kmFrom = 8.653, kmTo = 8.843, length = 190 },
+  { kind = "bridge", kmFrom = 11.725, kmTo = 11.776, length = 51 },
+  { kind = "bridge", kmFrom = 14.858, kmTo = 14.882, length = 23 },
+  { kind = "bridge", kmFrom = 15.395, kmTo = 15.405, length = 10 },
+  { kind = "bridge", kmFrom = 15.618, kmTo = 15.629, length = 11 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "k|obGenmPst@~J", v = 300 },
+  { line = "_rqbGebmP}HnA", v = 350 },
+  { line = "}{qbGu_mPg`C`]qe@zD", v = 300 },
+  { line = "wcwbGw{kPeLj@", tunnel = true, v = 300 },
+  { line = "}pwbGkzkPanAdFofBnAkf@~Dqi@fKke@lOke@`UaWzOyiAhz@uh@xYcVvJq_@fLsSpEsi@pI", v = 300 },
+  { line = "uijcGyfeP_\\~E", v = 160 },
+]
+posts = [[0, 42.52118, 2.85939], [1, 42.53006, 2.85739], [2, 42.53892, 2.85535], [3, 42.54779, 2.8533], [4, 42.55668, 2.85149], [5, 42.56565, 2.8506], [6, 42.57462, 2.84988], [7, 42.58362, 2.84979], [8, 42.59259, 2.84917], [9, 42.60144, 2.84704], [10, 42.61001, 2.84335], [11, 42.61816, 2.83821], [12, 42.62593, 2.83205], [13, 42.63381, 2.82618], [14, 42.64215, 2.82165], [15, 42.65086, 2.81862], [16, 42.65971, 2.81646]]

@@ -2,8 +2,11 @@
 
 Why: the data is ODbL, but SNCF's licence FAQ (https://data.sncf.com/pages/licence/, point 7,
 rechecked 2026-12-22) requires enriched data to be updated immediately with every update of the
-original database, i.e. almost daily. We ask whether a slower rhythm is acceptable before building
-anything on it (see docs/europe-rail-data.md, France).
+original database, i.e. almost daily. We ask whether a slower rhythm is acceptable (see
+docs/europe-rail-data.md, France).
+
+**Status:** sent on 2026-12-23, no answer yet. Until then zugx rebuilds the data by hand every day
+or two (`scripts/update-fr.sh`).
 
 - **To:** Data_Office_Secretariat_General_SA_Voyageurs@sncf.fr (SNCF Voyageurs' open data team,
   the contact in the dataset's description)

@@ -1,0 +1,46 @@
+id = "fr-719000"
+name = "Saint-Denis-Près-Martel – Laroquebrou"
+day = "2027-03-09"
+begin = "2026-12-22"
+end = "2027-05-31"
+source = "SNCF Voyageurs (data.sncf.com) 2027 (ODbL 1.0)"
+stations = [
+  { id = "59457", name = "Saint-Denis-Près-Martel", km = 638, major = true, hafasId = "8700466" },
+  { id = "59473", name = "Vayrac", km = 641.5, major = false, hafasId = "8704792" },
+  { id = "59474", name = "Bétaille", km = 644, major = false, hafasId = "8702826" },
+  { id = "59475", name = "Puybrun", km = 648.5, major = false, hafasId = "8704332" },
+  { id = "59476", name = "Bretenoux - Biars", km = 653.5, major = false, hafasId = "8702912" },
+  { id = "59479", name = "Laval-de-Cère", km = 663.2, major = false, hafasId = "8703674" },
+  { id = "64513", name = "Laroquebrou", km = 688.3, major = true, hafasId = "8703663" },
+]
+blocks = { up = [], down = [], known = [[641.5, 644], [644, 648.5], [648.5, 653.5], [653.5, 663.2], [663.2, 688.3]] }
+minRun = { TER = [["", ""], [2.5, 2.5], [4.5, 4.5], [5, 5], [8.3, 8.3], [27.9, 27.9]], ICN = [["", ""], [2.5, 2.5], [4.5, 4.5], [5, 5], [8.3, 8.3], [27.9, 27.9]] }
+tracks = [[638, 688.3, 1]]
+format = 2
+texts = ["Aurillac", "Brive-la-Gaillarde", "Neussargues", "Paris Austerlitz"]
+calendars = ["AAAAAB58+fPnz58+PPnz586fHnyA", "AAAAAB9+/fv379+/AAAAAAAAAAAA", "AAAAAACBAgQIECBAgAAAAAAAAAAA", "AAAAAAAAAAAAAAAAPv379+/fn36A", "AAAAAAGDBgwYMGDBwwYMGDFg4YMA", "AAAAAB58+fPgAAAAAPnz586fHnyA", "AAAAAAECBAgQIECBAgQIECFAgQIA", "AAAAAB58+fPnwAA+PPnz586fHnyA", "AAAAAACBAgQIECBAwQIECBAgYIEA", "AAAAAAIECBAgQIECBAgQIEKBAgQA", "AAAAAAAAAAAAAAAAe/fv373+/fuA", "AAAAAB//////////hAgQIEIBAgQA", "AAAAAB////////////////////+A", "37wAAB///9/4cOFAAAAAAAAAAAAA", "AAAAAAAAAAAHjx4AAAAAAAAAAAAA", "AAAAAAAAACAAAAAAAAAAAAAAAAAA", "x4gAADz58+fIECBAAAAAAAAAAAAA", "GDAAAAMGDBgwYEEAAAAAAAAAAAAA"]
+trains = [
+  ["TER", "873901", -1, 0, 1, 0, "6,,342 -1,29,1 -1,10,1 -1,5,1 -1,4,1 -1,3,1 -1,4,"],
+  ["TER", "873931", 1, 1, 2, 1, "0,,464 3,9,1 1,6,1 1,9,1 1,34,"],
+  ["TER", "873931", 1, 1, 2, 2, "0,,472 3,9,1 1,6,1 1,9,1 1,30,"],
+  ["TER", "873905", -1, 0, 1, 3, "6,,478 -1,29,1 -1,10,1 -1,5,1 -3,10,"],
+  ["TER", "873905", -1, 0, 1, 1, "6,,484 -1,31,1 -1,10,1 -1,5,1 -3,9,"],
+  ["TER", "873907", -1, 0, 1, 4, "6,,662 -1,30,1 -1,9,1 -1,6,1 -3,9,"],
+  ["TER", "873935", 1, 1, 0, 5, "0,,710 3,9,1 1,6,1 1,9,1 1,32,"],
+  ["TER", "873937", 1, 1, 0, 6, "0,,722 3,10,1 1,5,1 1,10,1 1,29,"],
+  ["TER", "873909", -1, 0, 1, 5, "6,,730 -1,32,1 -1,10,1 -1,5,1 -3,9,"],
+  ["TER", "873939", 1, 1, 0, 7, "0,,874 1,4,1 1,3,1 1,4,1 1,5,1 1,10,1 1,29,"],
+  ["TER", "873913", -1, 0, 1, 8, "6,,899 -1,30,1 -1,9,2 -1,5,1 -3,10,"],
+  ["TER", "873941", 1, 1, 0, 4, "0,,959 3,10,1 1,5,1 1,10,1 1,29,"],
+  ["TER", "873917", -1, 0, 1, 9, "6,,980 -1,30,1 -1,9,1 -1,5,1 -3,10,"],
+  ["TER", "873921", -1, 0, 1, 10, "6,,1045 -1,30,1 -1,9,1 -1,5,1 -3,10,"],
+  ["TER", "873921", -1, 2, 1, 11, "6,,1045 -1,30,1 -1,9,1 -1,5,1 -3,10,"],
+  ["TER", "873945", 1, 1, 0, 4, "0,,1065 1,4,1 1,3,1 1,4,1 1,5,3 1,10,1 1,30,"],
+  ["TER", "873947", 1, 1, 0, 12, "0,,1361 3,10,1 1,5,1 1,10,1 1,34,"],
+  ["ICN", "3790", -1, 0, 3, 13, "6,,1384 -2,43,2 -4,16,"],
+  ["ICN", "3792", -1, 0, 3, 14, "6,,1384 -2,43,2 -4,16,"],
+  ["ICN", "3790", -1, 0, 3, 15, "6,,1387 -2,43,2 -4,16,"],
+  ["ICN", "3789", 1, 3, 0, 16, "0,,1799 4,17,8 2,39,"],
+  ["ICN", "3789", 1, 3, 0, 17, "0,,1799 4,17,4 2,43,"],
+  ["ICN", "3793", 1, 3, 0, 14, "0,,1808 4,17,5 2,39,"],
+]

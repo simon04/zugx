@@ -1,0 +1,26 @@
+id = "570385"
+ref = "570385"
+name = "Raccordement de Villognon"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 4.442
+length = 4.442
+speeds = [[0, 1.198, 230, 230], [1.198, 1.951, 220, 220], [1.951, 4.442, 200, 200]]
+curves = [[1.07, 4.03, 2510]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 1.772, kmTo = 1.783, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "st|vGagUh_@rNz^rL", v = 230 },
+  { line = "mtzvGyiTbT`DxSN", v = 220 },
+  { line = "ojyvGgdT|NsAjP}DlO}GzN_KvKuKrJoM|HiNvN_[", v = 200 },
+]
+posts = [[0, 45.8633, 0.11393], [1, 45.85475, 0.10994], [2, 45.84588, 0.1084], [3, 45.83728, 0.1119], [4, 45.83031, 0.11992]]

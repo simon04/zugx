@@ -1,0 +1,40 @@
+id = "777300"
+ref = "777300"
+name = "Raccordement de Pont-de-Veyle"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 6.198
+length = 6.198
+speeds = [[0, 2.672, 160, 160], [2.672, 6.198, 220, 220]]
+curves = [[0.44, 1.72, 1040], [4.15, 5.72, 1750]]
+points = [
+  { km = 0, kind = "station", label = "Pont-de-Veyle", uic = "8772580", pos = [46.2679, 4.89302] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.147, kmTo = 1.211, length = 63 },
+  { kind = "bridge", kmFrom = 2.146, kmTo = 2.166, length = 20 },
+  { kind = "bridge", kmFrom = 2.672, kmTo = 2.731, length = 59 },
+  { kind = "bridge", kmFrom = 2.91, kmTo = 2.93, length = 21 },
+  { kind = "bridge", kmFrom = 3.646, kmTo = 3.657, length = 10 },
+  { kind = "bridge", kmFrom = 4.116, kmTo = 4.129, length = 13 },
+  { kind = "bridge", kmFrom = 4.565, kmTo = 4.582, length = 18 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "mzkyGqiz\\yNla@}BjJwBlQQrUz@nMpCpOvTxn@`ItZ", v = 160 },
+  { line = "glkyGcht\\jf@fqBlCbPbBbS\\d\\wA~XoBdOyKtj@", v = 220 },
+]
+posts = [[0, 46.26871, 4.89129], [1, 46.27258, 4.87975], [2, 46.26947, 4.86789], [3, 46.26512, 4.85653], [4, 46.2611, 4.84489], [5, 46.25876, 4.83249], [6, 46.26113, 4.82006]]
+
+[[connections]]
+km = 0
+station = "Pont-de-Veyle"
+lines = [
+  { id = "883000", ref = "883000", name = "Ligne de Mâcon à Ambérieu", km = 7.787 },
+]

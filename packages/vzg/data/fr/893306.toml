@@ -1,0 +1,50 @@
+id = "893306"
+ref = "893306"
+name = "Raccordement de Lyon-Guillotière"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.022
+kmTo = 2.447
+length = 2.451
+speeds = [[0.022, 1.194, 60, 60], [1.194, 1.229, "", ""], [1.229, 2.447, 90, 90]]
+curves = [[0.117, 0.43, 200], [0.439, 0.467, 830], [0.477, 0.667, 310], [0.956, 1.111, 280], [1.158, 1.669, 790], [1.875, 2.07, 560], [2.142, 2.345, 620]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 1.194, kmTo = 1.229, length = 34 },
+  { kind = "bridge", kmFrom = 2.377, kmTo = 2.4, length = 22 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "uldvGcqr\\pBbKpAlBxBhA|C?rGkCdDSfUnArH`D", v = 60 },
+  { line = "cpbvGu|q\\x@\\" },
+  { line = "inbvGw{q\\lEjAxGPtWcDdPR|GqB", v = 90 },
+]
+posts = [[1, 45.73115, 4.84911], [2, 45.72248, 4.84848]]
+
+[[tracks]]
+track = "2"
+kmFrom = 0.022
+kmTo = 2.447
+length = 2.46
+speeds = [[0.022, 0.092, "", ""], [0.092, 1.199, 60, 60], [1.199, 1.233, "", ""], [1.233, 2.401, 70, 70], [2.401, 2.447, "", ""]]
+curves = [[0.117, 0.441, 210], [0.45, 0.479, 1270], [0.488, 0.678, 320], [0.964, 1.107, 280], [1.157, 1.672, 800], [1.867, 2.072, 600], [2.154, 2.336, 570], [2.387, 2.407, 220]]
+points = []
+structures = [
+  { kind = "bridge", kmFrom = 1.199, kmTo = 1.233, length = 34 },
+  { kind = "bridge", kmFrom = 2.376, kmTo = 2.399, length = 22 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "uldvGcqr\\b@vD" },
+  { line = "qkdvGkkr\\fBfGpErC`CI`GiCxC[`VpArHbD", v = 60 },
+  { line = "cpbvGi|q\\x@Z" },
+  { line = "inbvGm{q\\fFnA~FL`WaDbNXhHmA", v = 70 },
+  { line = "qn`vGe_r\\hAu@" },
+]
+posts = [[1, 45.73119, 4.84907], [2, 45.72248, 4.84844]]

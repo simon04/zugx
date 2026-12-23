@@ -1,0 +1,43 @@
+id = "359000"
+ref = "359000"
+name = "Ligne de Bréauté - Beuzeville à Fécamp"
+operator = "SNCF Réseau"
+gauge = "1435"
+source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 182.298
+kmTo = 202.069
+length = 19.771
+speeds = [[182.298, 201.325, 80, 80], [201.325, 202.069, "", ""]]
+curves = [[182.428, 182.988, 250], [182.998, 183.358, 400], [183.428, 184.088, 400], [184.148, 184.588, 500], [184.648, 185.098, 600], [185.148, 185.318, 780], [185.328, 185.538, 880], [185.548, 185.738, 650], [185.968, 186.188, 760], [186.248, 186.838, 580], [186.898, 187.238, 560], [187.988, 188.358, 700], [188.438, 189.258, 610], [189.828, 190.328, 700], [192.688, 193.108, 2440], [198.778, 199.258, 1950], [200.088, 201.518, 750], [201.848, 201.958, 830]]
+points = [
+  { km = 182.325, kind = "station", label = "Fécamp", uic = "8741354", pos = [49.75944, 0.37528] },
+  { km = 202.069, kind = "station", label = "Bréauté - Beuzeville", uic = "8741334", pos = [49.60355, 0.41742] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 183.105, kmTo = 183.232, length = 127 },
+  { kind = "tunnel", kmFrom = 183.313, kmTo = 183.408, length = 95 },
+  { kind = "bridge", kmFrom = 184.015, kmTo = 184.028, length = 13 },
+  { kind = "bridge", kmFrom = 195.223, kmTo = 195.233, length = 10 },
+  { kind = "bridge", kmFrom = 202.018, kmTo = 202.031, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "qsunHwfhAqB}QZkFzAeFnCoDzC_A|CXzDtB", v = 80 },
+  { line = "e_unHgkiApDxE", tunnel = true, v = 80 },
+  { line = "sytnHmdiAtAvD", v = 80 },
+  { line = "}vtnHu~hAlAhF", tunnel = true, v = 80 },
+  { line = "ottnHkwhA`C|HzCnEdEdC~Ed@`Ey@tJoGvEsAlFJfM~DvHCrY}KdJeFxEqArM{BxMThGy@zDoBzDuD|IuQ`EgFrq@{\\jFgFxM}SrE}CnEoAdGK|GbB`b@z[pFhCpKx@jR}Dzs@gRteAie@f`A_RfR{En_Bao@jm@eOvMoElsAgq@jLuJnh@yl@rJcGrKeAtLbCrJ`I~CdFlCxG", v = 80 },
+  { line = "uqwmHyzrAzAlHzCpe@~A`M" },
+]
+posts = [[183, 49.75706, 0.3814], [184, 49.7501, 0.37439], [185, 49.74145, 0.3754], [186, 49.73288, 0.37942], [187, 49.72506, 0.3843], [188, 49.7168, 0.38962], [189, 49.70909, 0.39582], [190, 49.70097, 0.39004], [191, 49.69215, 0.39197], [192, 49.68352, 0.39582], [193, 49.67501, 0.40028], [194, 49.66616, 0.40276], [195, 49.6575, 0.40646], [196, 49.64896, 0.4108], [197, 49.64023, 0.4141], [198, 49.63173, 0.4186], [199, 49.62337, 0.4237], [200, 49.61596, 0.43153], [201, 49.6076, 0.43256], [202, 49.60401, 0.4204]]
+
+[[connections]]
+km = 202.069
+station = "Bréauté - Beuzeville"
+lines = [
+  { id = "340000", ref = "340000", name = "Ligne de Paris-Saint-Lazare au Havre", km = 202.216 },
+]
