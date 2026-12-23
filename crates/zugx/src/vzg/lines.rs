@@ -972,8 +972,11 @@ fn build_track(cx: &Ctx, track: &str, path: &[Edge]) -> Option<Track> {
 }
 
 /// ÖBB section track number "e21" → track 1 ("…1"/"…2" = Regelgleis of direction 1/2)
-fn track_of(r: Option<&str>) -> Option<char> {
+fn track_of(r: Option<&str>, plain: bool) -> Option<char> {
     let c: Vec<char> = r?.chars().collect();
+    if plain && matches!(c[..], ['1' | '2']) {
+        return Some(c[0]);
+    }
     (c.len() == 3 && c[0].is_ascii_alphanumeric() && c[1].is_ascii_digit() && (c[2] == '1' || c[2] == '2'))
         .then(|| c[2])
 }
@@ -1219,7 +1222,7 @@ fn line_tracks(
     r: &str,
     line_ways: &[usize],
     members: &FxHashSet<i64>,
-    few_positions: bool,
+    opts: &Options,
 ) -> Vec<Track> {
     let ex = cx.ex;
     let on_line = |w: &Way| w.tags.get("ref").map(String::as_str) == Some(r) || members.contains(&w.id);
@@ -1243,7 +1246,10 @@ fn line_tracks(
                     2.0
                 };
         }
-        let t = track_of(w.tags.get("railway:track_ref").map(String::as_str));
+        let t = track_of(
+            w.tags.get("railway:track_ref").map(String::as_str),
+            opts.plain_tracks,
+        );
         e.len
             * if d.is_some() && t == d {
                 0.5
@@ -1257,7 +1263,10 @@ fn line_tracks(
         line_ways
             .iter()
             .copied()
-            .filter(|&wi| track_of(ex.ways[wi].tags.get("railway:track_ref").map(String::as_str)) == Some(d))
+            .filter(|&wi| {
+                let r = ex.ways[wi].tags.get("railway:track_ref").map(String::as_str);
+                track_of(r, opts.plain_tracks) == Some(d)
+            })
             .collect()
     };
     let seeds = [seeds('1'), seeds('2')];
@@ -1283,7 +1292,9 @@ fn line_tracks(
         .collect();
     let far = farthest_ends(ex, &in_service);
     let span = |e: &Option<Ext>| match (e, &far) {
-        (Some(e), Some(far)) if few_positions => dist_km(ex.coords[&e.lo], ex.coords[&e.hi]) >= far.km / 3.0,
+        (Some(e), Some(far)) if opts.min_span > 0.0 => {
+            dist_km(ex.coords[&e.lo], ex.coords[&e.hi]) >= far.km * opts.min_span
+        }
         _ => true,
     };
     let mut candidates: Vec<Option<Ext>> = vec![if rel.is_empty() {
@@ -1291,25 +1302,33 @@ fn line_tracks(
     } else {
         farthest_ends(ex, &rel)
     }];
+    // ends spanning too little (and the biggest connected piece's): only if the others give no
+    // track at all (a line in separate pieces)
+    let mut short: Vec<Option<Ext>> = Vec::new();
     for &d in &directions {
         let e = km_extremes(cx, &seeds[(d as u8 - b'1') as usize], Some(&g.comps));
-        if span(&e) {
-            candidates.push(e);
-        }
+        if span(&e) { &mut candidates } else { &mut short }.push(e);
     }
     let e = km_extremes(cx, &in_service, Some(&g.comps));
-    if span(&e) {
-        candidates.push(e);
-    }
+    if span(&e) { &mut candidates } else { &mut short }.push(e);
     candidates.push(far);
     candidates.push(if rel.is_empty() {
         None
     } else {
         farthest_ends(ex, &biggest_part(ex, &rel))
     });
+    let full = candidates.len();
+    if opts.min_span > 0.5 {
+        candidates.push(farthest_ends(ex, &biggest_part(ex, &in_service)));
+        candidates.append(&mut short);
+    }
 
     let mut fallback: Option<(Vec<Track>, f64)> = None;
-    for ext in candidates.into_iter().flatten() {
+    for (i, ext) in candidates.into_iter().enumerate() {
+        if i >= full && fallback.is_some() {
+            break;
+        }
+        let Some(ext) = ext else { continue };
         let mut ts: Vec<Track> = Vec::new();
         let mut paths: Vec<Vec<Edge>> = Vec::new();
         let mut ratios: Vec<f64> = Vec::new();
@@ -1378,7 +1397,11 @@ fn common(ex: &Extract, ways: &[usize], key: &str) -> Option<String> {
 
 pub struct Options {
     pub light_rail: bool,
-    pub few_positions: bool,
+    /// the share of a line its km positions must span to give its ends, else the ways give them
+    /// (osmFewPositions: a third, or the number given); 0 = any span will do
+    pub min_span: f64,
+    /// `railway:track_ref` is just "1" and "2" for the two directions (osmPlainTracks)
+    pub plain_tracks: bool,
 }
 
 /// a line's name without its number in front: OSM names often repeat it ("1: Budapest-Keleti –
@@ -1583,7 +1606,7 @@ pub fn build_lines(ex: &Extract, line_ref: &Re, opts: &Options) -> Vec<Line> {
                 } else {
                     format!("\u{0}{}", g.key)
                 };
-                let tracks = line_tracks(&cx, &graphs, &r, &line_ways, &members, opts.few_positions);
+                let tracks = line_tracks(&cx, &graphs, &r, &line_ways, &members, opts);
                 if tracks.is_empty() {
                     return None;
                 }
@@ -1684,12 +1707,15 @@ mod tests {
         assert_eq!(parse_speed(Some("60mph")), Some(97.0));
         assert_eq!(parse_speed(Some("signals")), None);
         assert_eq!(parse_ele(Some("582,5 m")), Some(583.0));
-        assert_eq!(track_of(Some("e21")), Some('1'));
-        assert_eq!(track_of(Some("E22")), Some('2'));
-        assert_eq!(track_of(Some("e23")), None);
-        assert_eq!(track_of(Some("312")), Some('2'));
-        assert_eq!(track_of(Some("3")), None);
-        assert_eq!(track_of(None), None);
+        assert_eq!(track_of(Some("e21"), false), Some('1'));
+        assert_eq!(track_of(Some("E22"), false), Some('2'));
+        assert_eq!(track_of(Some("e23"), false), None);
+        assert_eq!(track_of(Some("312"), false), Some('2'));
+        assert_eq!(track_of(Some("3"), false), None);
+        assert_eq!(track_of(None, false), None);
+        assert_eq!(track_of(Some("2"), false), None);
+        assert_eq!(track_of(Some("2"), true), Some('2'));
+        assert_eq!(track_of(Some("2bis"), true), None);
         assert_eq!(parse_position(Some("-0.264")), Some(-0.264));
         assert_eq!(parse_position(None), None);
     }

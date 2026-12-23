@@ -16,6 +16,7 @@ use std::path::PathBuf;
 use std::time::Instant;
 
 use osmpbf::{Element, RelMemberType};
+use zugx::js::Re;
 use zugx::json::{self, js_object};
 use zugx::{country, lap, pbf, round7};
 
@@ -102,6 +103,8 @@ struct Options {
     line_members: bool,
     railway_only: bool,
     railway_routes: bool,
+    /// what to cut from a `ref` (osmRefDrop)
+    ref_drop: Option<Re>,
     name_key: String,
     train_routes: HashMap<i64, TrainRoute>,
 }
@@ -143,6 +146,11 @@ fn way(o: &Options, id: i64, refs: Vec<i64>, t: &[(&str, &str)]) -> Option<Pass1
                 .filter_map(|k| get(t, k).map(|v| ((*k).to_string(), v.to_string()))),
         )
         .collect();
+    if let Some(drop) = &o.ref_drop
+        && let Some(e) = tags.iter_mut().find(|(k, _)| k == "ref")
+    {
+        e.1 = drop.replace_all(&e.1, "");
+    }
     // osmRailwayOnly: a way's ref is the other numbering (not the relations' line numbers)
     if o.railway_only {
         tags.retain(|(k, _)| k != "ref");
@@ -215,7 +223,10 @@ fn relation(o: &Options, id: i64, ways: Vec<i64>, t: &[(&str, &str)]) -> Option<
     });
     let line = Line {
         id,
-        r#ref: s("ref").unwrap_or_default(),
+        r#ref: s("ref").map_or_else(String::new, |r| match &o.ref_drop {
+            Some(drop) => drop.replace_all(&r, ""),
+            None => r,
+        }),
         name,
         operator: s("operator").unwrap_or_default(),
         from: opt("from"),
@@ -286,6 +297,7 @@ fn main() {
         line_members: c.flag("osmLineMembers"),
         railway_only,
         railway_routes: railway_only || c.flag("osmRailwayRoutes"),
+        ref_drop: c.str("osmRefDrop").map(|p| Re::new(p, "")),
         name_key: c.str("osmNameKey").unwrap_or("name").to_string(),
         train_routes,
     };

@@ -20,6 +20,11 @@ export interface Country {
   /** pattern of the national railway line numbers in OSM (`route=tracks` ref), e.g. "101 01" */
   lineRef: string;
   /**
+   * pattern of what to cut from an OSM `ref` before matching `lineRef` (France: some lines carry
+   * their timetable number too, "890000,191")
+   */
+  osmRefDrop?: string;
+  /**
    * keep sidings and yard tracks that a line relation (`route=tracks`) lists (where
    * through-station tracks are mapped as sidings); off for Austria, whose relations also list real
    * sidings. Tracks under construction listed by a relation are kept in every country.
@@ -49,9 +54,11 @@ export interface Country {
   osmLightRail?: boolean;
   /**
    * km positions (milestones) only here and there (Denmark): a line's ends come from its ways
-   * where the positions span under a third of them
+   * where the positions span under a third of them (a number: under that share, France 0.9)
    */
-  osmFewPositions?: boolean;
+  osmFewPositions?: boolean | number;
+  /** `railway:track_ref` is just "1" and "2" for the two directions of a line (France) */
+  osmPlainTracks?: boolean;
   /** the name tag of the line relations, if not `name` (Italy: `name:it`, South Tyrol's are bilingual) */
   osmNameKey?: string;
   /**

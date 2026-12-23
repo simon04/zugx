@@ -27,7 +27,12 @@ fn main() {
     let line_ref = Re::new(c.str("lineRef").expect("lineRef"), "");
     let opts = Options {
         light_rail: c.flag("osmLightRail"),
-        few_positions: c.flag("osmFewPositions"),
+        min_span: match c.table.get("osmFewPositions") {
+            Some(toml::Value::Float(x)) => *x,
+            Some(toml::Value::Boolean(true)) => 1.0 / 3.0,
+            _ => 0.0,
+        },
+        plain_tracks: c.flag("osmPlainTracks"),
     };
     let mut lines = build_lines(&ex, &line_ref, &opts);
     // connecting lines at the stations (after all lines are built)
