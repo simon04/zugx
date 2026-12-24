@@ -59,12 +59,12 @@ posts = [[0, 50.62568, 3.08484], [1, 50.6342, 3.08487], [2, 50.64174, 3.09201], 
 track = "2"
 kmFrom = 0
 kmTo = 12.925
-length = 12.978
-speeds = [[0, 0.73, "", ""], [0.73, 0.752, 100, 100], [0.752, 0.795, 80, 80], [0.795, 11.524, 100, 100], [11.524, 11.606, "", ""], [11.606, 12.134, 100, 100], [12.134, 12.766, "", ""], [12.766, 12.925, 100, 100]]
-curves = [[0.097, 0.301, 640], [0.544, 0.642, 410], [0.894, 1.108, 440], [1.147, 1.313, 350], [9.255, 9.694, 1220], [9.874, 10.623, 1500], [11.002, 11.132, 1050], [11.582, 11.672, 1250], [11.682, 12.3, 430], [12.637, 12.746, 550]]
+length = 12.887
+speeds = [[0, 0.612, "", ""], [0.612, 11.524, 100, 100], [11.524, 11.606, "", ""], [11.606, 12.134, 100, 100], [12.134, 12.766, "", ""], [12.766, 12.925, 100, 100]]
+curves = [[0.102, 0.315, 630], [0.569, 1.066, 540], [1.107, 1.279, 350], [9.256, 9.695, 1220], [9.875, 10.624, 1500], [11.004, 11.134, 890], [11.584, 11.673, 910], [11.683, 12.301, 430], [12.638, 12.739, 550]]
 points = [
-  { km = 1.353, kind = "station", label = "Madeleine Caulier", pos = [50.63668, 3.08685] },
-  { km = 1.957, kind = "station", label = "Saint-Maurice Pellevoisin", pos = [50.64233, 3.08872] },
+  { km = 1.32, kind = "station", label = "Madeleine Caulier", pos = [50.63668, 3.08685] },
+  { km = 1.951, kind = "station", label = "Saint-Maurice Pellevoisin", pos = [50.64233, 3.08872] },
   { km = 7.245, kind = "station", label = "Croix - Wasquehal", uic = "8728671", pos = [50.67866, 3.13794] },
   { km = 7.256, kind = "stop", label = "Croix – Wasquehal", uic = "8728671", pos = [50.67873, 3.13807] },
   { km = 8.554, kind = "stop", label = "Croix – L'Allumette", uic = "8728105", pos = [50.6869, 3.15122] },
@@ -76,12 +76,11 @@ points = [
   { km = 12.416, kind = "station", label = "Tourcoing", uic = "8728654", pos = [50.71649, 3.16822] },
 ]
 structures = [
-  { kind = "bridge", kmFrom = 0.413, kmTo = 0.587, length = 179 },
-  { kind = "bridge", kmFrom = 0.73, kmTo = 0.773, length = 44 },
-  { kind = "bridge", kmFrom = 0.817, kmTo = 0.838, length = 21 },
-  { kind = "bridge", kmFrom = 1.103, kmTo = 1.118, length = 16 },
-  { kind = "bridge", kmFrom = 1.277, kmTo = 1.291, length = 14 },
-  { kind = "bridge", kmFrom = 1.445, kmTo = 1.463, length = 19 },
+  { kind = "bridge", kmFrom = 0.43, kmTo = 0.612, length = 179 },
+  { kind = "bridge", kmFrom = 0.761, kmTo = 0.783, length = 21 },
+  { kind = "bridge", kmFrom = 1.059, kmTo = 1.075, length = 16 },
+  { kind = "bridge", kmFrom = 1.241, kmTo = 1.255, length = 14 },
+  { kind = "bridge", kmFrom = 1.416, kmTo = 1.435, length = 19 },
   { kind = "bridge", kmFrom = 4.646, kmTo = 4.666, length = 20 },
   { kind = "bridge", kmFrom = 4.696, kmTo = 4.722, length = 27 },
   { kind = "bridge", kmFrom = 5.011, kmTo = 5.048, length = 36 },
@@ -101,16 +100,14 @@ structures = [
 
 [tracks.geo]
 segments = [
-  { line = "oy~sHgoyQuM`FoQtAcGs@" },
-  { line = "yb`tHcgyQg@M", v = 100 },
-  { line = "ad`tHqgyQnAN", v = 80 },
-  { line = "qa`tHagyQ{HiD}JqOgs@}i@{ToSeMmOg{DowF}JeQm|@kgBaJ{KgTsNgTaEgJHg[xCkXnE", v = 100 },
+  { line = "sy~sHqoyQ}JlEcTfB" },
+  { line = "uz_tH{eyQiIkAsDkBoCuCgGsKsp@qg@mV{T_KiLo~Ds{F}JeQm|@kgBwJqLqS}M}HsBeKoAkIJg[xCkXnE", v = 100 },
   { line = "wkotHyvhRkCp@" },
   { line = "cpotHguhRiGl@eGcAaEwCwCeF", v = 100 },
   { line = "mkptH{aiRuBoHkGai@" },
   { line = "owptHmujRq@uL", v = 100 },
 ]
-posts = [[0, 50.62568, 3.08484], [1, 50.63385, 3.08455], [2, 50.64171, 3.09204], [3, 50.64938, 3.0994], [4, 50.65626, 3.10843], [5, 50.66314, 3.11751], [6, 50.67005, 3.12661], [7, 50.67696, 3.13573], [8, 50.68351, 3.14546], [9, 50.68964, 3.15586], [10, 50.69693, 3.16382], [11, 50.70585, 3.16398], [12, 50.7147, 3.16333]]
+posts = [[0, 50.6257, 3.08489], [1, 50.6342, 3.08494], [2, 50.64174, 3.09207], [3, 50.64938, 3.0994], [4, 50.65626, 3.10843], [5, 50.66314, 3.11751], [6, 50.67005, 3.12661], [7, 50.67696, 3.13573], [8, 50.68351, 3.14546], [9, 50.68964, 3.15586], [10, 50.69693, 3.16382], [11, 50.70585, 3.16398], [12, 50.7147, 3.16333]]
 
 [[connections]]
 km = 1.323

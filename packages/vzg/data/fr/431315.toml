@@ -9,29 +9,33 @@ source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, 
 track = "1"
 kmFrom = 214.699
 kmTo = 217.389
-length = 2.68
-speeds = [[214.699, 216.629, 160, 160], [216.629, 217.389, 150, 150]]
-curves = [[215.444, 216.405, 1010]]
+length = 2.725
+speeds = [[214.699, 216.678, 160, 160], [216.678, 217.389, 150, 150]]
+curves = [[215.212, 216.356, 1000]]
 points = [
-  { km = 215.1, kind = "signal", label = "16708;201217", signal = "main,train_protection", dir = -1, measured = true },
-  { km = 215.25, kind = "signal", label = "201211", signal = "train_protection_distant", dir = -1, measured = true },
-  { km = 215.35, kind = "signal", label = "201220", signal = "train_protection_distant", dir = -1, measured = true },
-  { km = 215.45, kind = "signal", label = "201223;289241", signal = "electricity,train_protection_distant", dir = -1, measured = true },
-  { km = 215.954, kind = "signal", label = "289243;289242;201229", signal = "electricity", dir = -1, measured = true },
-  { km = 216.066, kind = "signal", label = "267340", signal = "electricity", dir = -1, measured = true },
-  { km = 216.63, kind = "signal", label = "201236", signal = "main", dir = -1, measured = true },
-  { km = 216.633, kind = "signal", label = "201235", signal = "electricity", dir = -1, measured = true },
+  { km = 215.17, kind = "signal", label = "16696", signal = "train_protection", dir = 1, measured = true },
+  { km = 215.423, kind = "signal", label = "201333", signal = "electricity", dir = 1, measured = true },
+  { km = 215.426, kind = "signal", label = "201331;201332;16704", signal = "main", dir = 1, measured = true },
+  { km = 215.456, kind = "signal", label = "201330;16697", signal = "main,train_protection", dir = -1, measured = true },
+  { km = 215.484, kind = "signal", label = "289238", signal = "electricity", dir = -1, measured = true },
+  { km = 215.669, kind = "signal", label = "201329", signal = "train_protection_distant", dir = -1, measured = true },
+  { km = 215.782, kind = "signal", label = "201328", signal = "train_protection_distant", dir = -1, measured = true },
+  { km = 215.872, kind = "signal", label = "201327", signal = "train_protection_distant", dir = -1, measured = true },
+  { km = 215.988, kind = "signal", label = "267375", signal = "electricity", dir = 1, measured = true },
+  { km = 215.994, kind = "signal", label = "289240;289239;201257", signal = "electricity", dir = -1, measured = true },
+  { km = 216.1, kind = "signal", label = "201251", signal = "electricity", dir = 1, measured = true },
+  { km = 216.106, kind = "signal", label = "201256", signal = "electricity", dir = -1, measured = true },
 ]
 structures = [
-  { kind = "bridge", kmFrom = 215.395, kmTo = 215.441, length = 45 },
+  { kind = "bridge", kmFrom = 215.358, kmTo = 215.403, length = 45 },
 ]
 
 [tracks.geo]
 segments = [
-  { line = "anh`Hos{C~_@~k@jDbHrCrIfCxMdAhNH`Lm@tV", v = 160 },
-  { line = "w}f`H{owCeE`}@", v = 150 },
+  { line = "}mh`Hws{Cr^va@bEnHrDhKrC`OdAnO?~Mw@xZ", v = 160 },
+  { line = "o}f`HyowC{@rVqCje@", v = 150 },
 ]
-posts = [[215, 47.39627, 0.79932], [216, 47.39068, 0.78921], [217, 47.39091, 0.77658]]
+posts = [[215, 47.39611, 0.79957], [216, 47.39044, 0.78982], [217, 47.39083, 0.77664]]
 
 [[tracks]]
 track = "2"

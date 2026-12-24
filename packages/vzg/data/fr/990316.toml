@@ -8,19 +8,17 @@ source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, 
 [[tracks]]
 track = "1"
 kmFrom = 79.985
-kmTo = 84.869
-length = 4.866
-speeds = [[79.985, 81.301, 90, 90], [81.301, 82.326, 60, 60], [82.326, 82.371, 30, 30], [82.371, 84.869, 60, 60]]
-curves = [[81.934, 81.988, 1130], [81.999, 82.279, 250], [82.289, 82.649, 550], [82.719, 82.899, 960], [83.419, 83.699, 790], [83.709, 84.179, 1400]]
+kmTo = 83.23
+length = 3.228
+speeds = [[79.985, 81.301, 90, 90], [81.301, 83.23, 60, 60]]
+curves = [[81.936, 81.989, 1090], [82, 82.29, 250], [82.3, 82.64, 620], [82.72, 82.9, 900]]
 points = [
   { km = 81.666, kind = "signal", label = "Cv418", signal = "main", dir = -1 },
   { km = 81.912, kind = "signal", signal = "speed_limit", dir = -1 },
   { km = 82.156, kind = "signal", label = "C483", signal = "main", dir = 1 },
   { km = 82.157, kind = "signal", label = "C482", signal = "main,shunting_route", dir = -1 },
   { km = 82.326, kind = "signal", signal = "speed_limit", dir = 1 },
-  { km = 82.902, kind = "signal", label = "C486", signal = "main", dir = -1 },
-  { km = 84.09, kind = "signal", label = "13,3V2R", signal = "main,traversable", dir = -1 },
-  { km = 84.869, kind = "station", label = "Villeneuve-Saint-Georges", uic = "8768182", pos = [48.73015, 2.44622] },
+  { km = 82.877, kind = "signal", label = "C2301", signal = "main", dir = 1 },
 ]
 structures = [
   { kind = "bridge", kmFrom = 82.161, kmTo = 82.233, length = 73 },
@@ -29,12 +27,10 @@ structures = [
 
 [tracks.geo]
 segments = [
-  { line = "m}lhHky|M}QLw]pDaZgA_c@~GcO|E_I?", v = 60 },
-  { line = "ihqhHue|MoAY", v = 30 },
-  { line = "yjqhHof|MkFwB}CwGoHq|@", v = 60 },
+  { line = "ayohHsr|M}T|DyO~EwJ]mDoA_CyCwAkF{Ggz@", v = 60 },
   { line = "s`rhHqp~M{OgkB", v = 90 },
 ]
-posts = [[84, 48.73969, 2.44551], [83, 48.74861, 2.44477], [82, 48.75665, 2.44607], [81, 48.75864, 2.45927], [80, 48.76069, 2.47242]]
+posts = [[83, 48.7486, 2.44482], [82, 48.75665, 2.44607], [81, 48.75864, 2.45927], [80, 48.76069, 2.47242]]
 
 [[tracks]]
 track = "2"
@@ -63,10 +59,3 @@ segments = [
   { line = "{`rhHop~MsOikB", v = 90 },
 ]
 posts = [[84, 48.73972, 2.44551], [83, 48.74864, 2.44476], [82, 48.75668, 2.44605], [81, 48.75867, 2.45922], [80, 48.76069, 2.47241]]
-
-[[connections]]
-km = 84.869
-station = "Villeneuve-Saint-Georges"
-lines = [
-  { id = "830000", ref = "830000", name = "Ligne de Paris-Lyon à Marseille-Saint-Charles", km = 14.386 },
-]

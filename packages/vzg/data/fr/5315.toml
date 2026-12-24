@@ -23,16 +23,20 @@ posts = [[3, 49.21386, 4.03806], [2, 49.20702, 4.03118], [1, 49.20628, 4.01765]]
 
 [[tracks]]
 track = "2"
-kmFrom = 0.012
+kmFrom = 0.093
 kmTo = 3.57
-length = 3.559
-speeds = [[0.012, 1.721, 160, 160], [1.721, 3.57, 130, 130]]
-curves = [[0.74, 1.629, 1170], [1.999, 2.899, 650], [3.31, 3.47, 820]]
+length = 3.488
+speeds = [[0.093, 0.329, 170, 170], [0.329, 2.947, 130, 130], [2.947, 3.57, 120, 120]]
+curves = [[0.37, 0.6, 2220], [0.78, 1.45, 650], [1.56, 1.77, 1180], [1.995, 2.807, 650], [3.195, 3.456, 1030]]
 points = []
+structures = [
+  { kind = "bridge", kmFrom = 1.126, kmTo = 1.161, length = 35 },
+]
 
 [tracks.geo]
 segments = [
-  { line = "ialkH_psWlJ}BhYc@|Gj@vGvCjG~GzEjLbBbJlCzY", v = 130 },
-  { line = "asikHqrqWpAbPXlLKpLs@tLaDtSmSty@", v = 160 },
+  { line = "ialkH_psWrKyCvPc@", v = 120 },
+  { line = "}bkkH}usWnKPhGzAnGrErE|GrElO|D|`@tDlWl@bIDrHgAlOkBpIsNtb@", v = 130 },
+  { line = "k`jkHuenWsEpP", v = 170 },
 ]
-posts = [[3, 49.21386, 4.03806], [2, 49.20702, 4.03118], [1, 49.20628, 4.01765]]
+posts = [[3, 49.21449, 4.03822], [2, 49.20699, 4.03127], [1, 49.2054, 4.01788]]

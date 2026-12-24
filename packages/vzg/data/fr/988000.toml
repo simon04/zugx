@@ -51,35 +51,32 @@ posts = [[0, 48.6169, 2.47444], [1, 48.62221, 2.46411], [2, 48.62332, 2.45079], 
 
 [[tracks]]
 track = "2"
-kmFrom = 32.042
-kmTo = 42.985
-length = 10.931
-speeds = [[32.042, 32.138, "", ""], [32.138, 32.651, 60, 60], [32.651, 42.448, 100, 100], [42.448, 42.859, 120, 120], [42.859, 42.936, "", ""], [42.936, 42.985, 120, 120]]
-curves = [[32.244, 32.474, 440], [32.714, 33.044, 710], [33.594, 33.884, 690], [34.404, 34.824, 670], [34.884, 35.294, 950], [36.044, 36.174, 2020], [36.184, 36.914, 600], [37.034, 37.904, 600], [38.214, 38.684, 610], [38.694, 39.114, 2090], [39.414, 39.974, 590], [39.984, 40.114, 1590], [41.434, 42.224, 750], [42.234, 42.484, 3390]]
+kmFrom = 0
+kmTo = 10.212
+length = 10.212
+speeds = [[0, 0.416, 60, 60], [0.416, 10.212, 100, 100]]
+curves = [[0.1, 0.25, 550], [0.48, 0.81, 710], [1.36, 1.65, 690], [2.17, 2.59, 670], [2.65, 3.06, 950], [3.81, 3.94, 2010], [3.95, 4.68, 600], [4.8, 5.67, 600], [5.98, 6.45, 610], [6.46, 6.88, 2090], [7.18, 7.74, 590], [7.75, 7.88, 1560], [9.2, 10.02, 750]]
 points = [
-  { km = 32.138, kind = "station", label = "Corbeil-Essonnes", uic = "8768100", pos = [48.614, 2.47361] },
-  { km = 34.218, kind = "station", label = "Le Bras de Fer", pos = [48.62328, 2.4504], uic = "8768139" },
-  { km = 35.801, kind = "stop", label = "Évry Courcouronnes-Centre", pos = [48.6259, 2.42992] },
-  { km = 35.876, kind = "station", label = "Évry - Courcouronnes", uic = "8768138", pos = [48.62599, 2.42891] },
-  { km = 36.108, kind = "station", label = "Évry-Courcouronnes T12", uic = "8774603", pos = [48.62493, 2.4255] },
-  { km = 38.036, kind = "station", label = "Orangis - Bois de l'Épine", uic = "8768134", pos = [48.63635, 2.40773] },
-  { km = 40.77, kind = "station", label = "Grigny-Centre", pos = [48.65424, 2.39638], uic = "8768137" },
+  { km = 1.982, kind = "station", label = "Le Bras de Fer", pos = [48.62328, 2.4504], uic = "8768139" },
+  { km = 3.565, kind = "stop", label = "Évry Courcouronnes-Centre", pos = [48.6259, 2.42992] },
+  { km = 3.641, kind = "station", label = "Évry - Courcouronnes", uic = "8768138", pos = [48.62599, 2.42891] },
+  { km = 3.873, kind = "station", label = "Évry-Courcouronnes T12", uic = "8774603", pos = [48.62493, 2.4255] },
+  { km = 5.801, kind = "station", label = "Orangis - Bois de l'Épine", uic = "8768134", pos = [48.63635, 2.40773] },
+  { km = 8.535, kind = "station", label = "Grigny-Centre", pos = [48.65424, 2.39638], uic = "8768137" },
 ]
 structures = [
-  { kind = "bridge", kmFrom = 32.131, kmTo = 32.143, length = 10 },
-  { kind = "bridge", kmFrom = 32.651, kmTo = 33.092, length = 441 },
-  { kind = "bridge", kmFrom = 33.186, kmTo = 33.275, length = 90 },
-  { kind = "tunnel", kmFrom = 33.746, kmTo = 33.81, length = 64 },
-  { kind = "tunnel", kmFrom = 33.97, kmTo = 34.473, length = 504 },
-  { kind = "tunnel", kmFrom = 35.51, kmTo = 36.256, length = 746 },
-  { kind = "tunnel", kmFrom = 39.869, kmTo = 40.679, length = 810 },
-  { kind = "bridge", kmFrom = 41.731, kmTo = 41.823, length = 92 },
+  { kind = "bridge", kmFrom = 0.416, kmTo = 0.857, length = 441 },
+  { kind = "bridge", kmFrom = 0.95, kmTo = 1.04, length = 90 },
+  { kind = "tunnel", kmFrom = 1.511, kmTo = 1.575, length = 64 },
+  { kind = "tunnel", kmFrom = 1.734, kmTo = 2.238, length = 504 },
+  { kind = "tunnel", kmFrom = 3.274, kmTo = 4.021, length = 746 },
+  { kind = "tunnel", kmFrom = 7.633, kmTo = 8.443, length = 810 },
+  { kind = "bridge", kmFrom = 9.495, kmTo = 9.588, length = 92 },
 ]
 
 [tracks.geo]
 segments = [
-  { line = "snvgHghbNtCQ" },
-  { line = "}ivgHyhbNmDd@sDxBiK~P", v = 60 },
+  { line = "kovgHsgbNqF~DkIxN", v = 60 },
   { line = "iawgHyqaNcE~IyBrIsIpr@w@hK", v = 100 },
   { line = "swwgHi|~MIjD", tunnel = true, v = 100 },
   { line = "}wwgH}v~MNpL", v = 100 },
@@ -93,8 +90,5 @@ segments = [
   { line = "ahzgHsfuMEdSaAvLgC~JwEjJyKrO_QxQsHvDoJZ", v = 100 },
   { line = "gi|gHgcrMiIwCy^aT", tunnel = true, v = 100 },
   { line = "ks}gHa}rM_h@kZ}LqC}FBeHhBcGpEwIxK", v = 100 },
-  { line = "in`hHefsMmPzU", v = 120 },
-  { line = "w_ahHiorMmBbC" },
-  { line = "ecahHekrM`AwA", v = 120 },
 ]
-posts = [[33, 48.6216, 2.46692], [34, 48.62341, 2.45373], [35, 48.62471, 2.44064], [36, 48.6261, 2.42723], [37, 48.63148, 2.41798], [38, 48.63633, 2.40823], [39, 48.63987, 2.39654], [40, 48.64789, 2.3922], [41, 48.65614, 2.39762], [42, 48.66469, 2.40057]]
+posts = [[0, 48.61702, 2.47434], [1, 48.62223, 2.46386], [2, 48.62327, 2.45053], [3, 48.62527, 2.43756], [4, 48.62642, 2.42407], [5, 48.63349, 2.41701], [6, 48.63634, 2.40502], [7, 48.64158, 2.39465], [8, 48.64985, 2.39343], [9, 48.65808, 2.39893], [10, 48.66656, 2.39911]]

@@ -49,33 +49,28 @@ posts = [[0, 48.86063, 2.32618], [1, 48.85722, 2.33872], [2, 48.8519, 2.34955], 
 [[tracks]]
 track = "2"
 kmFrom = 0
-kmTo = 3.844
-length = 3.844
-speeds = [[0, 0.334, 60, 60], [0.334, 0.412, 50, 50], [0.412, 0.481, "", ""], [0.481, 1.635, 50, 50], [1.635, 1.907, "", ""], [1.907, 3.385, 60, 60], [3.385, 3.446, "", ""], [3.446, 3.844, 60, 60]]
-curves = [[0.63, 0.75, 1410], [0.76, 0.89, 530], [0.92, 1.16, 440], [1.17, 1.35, 1370], [1.46, 1.66, 1090], [1.67, 1.77, 500], [1.78, 1.81, 2010], [1.82, 1.96, 680], [1.97, 2.35, 2480], [2.72, 2.91, 380], [3.44, 3.64, 230], [3.67, 3.79, 220]]
+kmTo = 3.366
+length = 3.366
+speeds = [[0, 1.163, 50, 50], [1.163, 1.435, "", ""], [1.435, 3.366, 60, 60]]
+curves = [[0.2, 0.43, 510], [0.44, 0.69, 420], [0.7, 0.88, 1350], [0.99, 1.18, 1040], [1.19, 1.3, 490], [1.31, 1.34, 2230], [1.35, 1.49, 660], [1.5, 1.87, 2480], [2.25, 2.44, 380], [2.98, 3.16, 180], [3.17, 3.19, 1890], [3.2, 3.26, 210]]
 points = [
-  { km = 0, kind = "station", label = "Musée d'Orsay", pos = [48.86059, 2.32591], uic = "8754730" },
-  { km = 1.685, kind = "station", label = "Saint-Michel", pos = [48.85329, 2.34351] },
-  { km = 1.804, kind = "station", label = "Saint-Michel Notre-Dame", uic = "8754731", pos = [48.85335, 2.34578] },
-  { km = 2.172, kind = "station", label = "Maubert - Mutualité", pos = [48.85006, 2.34843] },
-  { km = 3.446, kind = "station", label = "Quai de la Rapée", pos = [48.84648, 2.3659] },
-  { km = 3.765, kind = "station", label = "Gare d'Austerlitz", uic = "8754700", pos = [48.8424, 2.36499] },
-  { km = 3.844, kind = "station", label = "Paris Austerlitz", uic = "8754700", pos = [48.84124, 2.36646] },
-  { km = 3.844, kind = "station", label = "Paris Austerlitz RER", uic = "8754702", pos = [48.84063, 2.367] },
+  { km = 1.213, kind = "station", label = "Saint-Michel", pos = [48.85329, 2.34351] },
+  { km = 1.333, kind = "station", label = "Saint-Michel Notre-Dame", uic = "8754731", pos = [48.85335, 2.34578] },
+  { km = 1.7, kind = "station", label = "Maubert - Mutualité", pos = [48.85006, 2.34843] },
+  { km = 2.969, kind = "station", label = "Quai de la Rapée", pos = [48.84648, 2.3659] },
+  { km = 3.294, kind = "station", label = "Gare d'Austerlitz", uic = "8754700", pos = [48.8424, 2.36499] },
+  { km = 3.366, kind = "station", label = "Paris Austerlitz", uic = "8754700", pos = [48.84124, 2.36646] },
+  { km = 3.366, kind = "station", label = "Paris Austerlitz RER", uic = "8754702", pos = [48.84063, 2.367] },
 ]
 structures = [
-  { kind = "tunnel", kmFrom = 0, kmTo = 2.862, length = 2862 },
-  { kind = "tunnel", kmFrom = 3.189, kmTo = 3.346, length = 157 },
-  { kind = "tunnel", kmFrom = 3.385, kmTo = 3.446, length = 61 },
-  { kind = "tunnel", kmFrom = 3.474, kmTo = 3.844, length = 370 },
+  { kind = "tunnel", kmFrom = 0, kmTo = 2.391, length = 2391 },
+  { kind = "tunnel", kmFrom = 2.717, kmTo = 2.875, length = 157 },
+  { kind = "tunnel", kmFrom = 3.002, kmTo = 3.366, length = 363 },
 ]
 
 [tracks.geo]
 segments = [
-  { line = "}afiHsieMjGqX", tunnel = true, v = 60 },
-  { line = "qyeiHecfMz@}D", tunnel = true, v = 50 },
-  { line = "uweiHcifMs@hD", tunnel = true },
-  { line = "iyeiHycfMvFiYf@mLrA{HrEcK~H}LvBaF", tunnel = true, v = 50 },
+  { line = "qyeiHccfM~F_Zf@mLrA{HrEcK~H}LvBaF", tunnel = true, v = 50 },
   { line = "iydiHqvhMvAqDfC}M", tunnel = true },
   { line = "irdiHakiM|IcYhKif@tAuD", tunnel = true, v = 60 },
   { line = "kxciHerkMx@wA", v = 60 },
@@ -86,12 +81,10 @@ segments = [
   { line = "srciHuzkMJS", tunnel = true, v = 60 },
   { line = "grciHi{kM`FkI", v = 60 },
   { line = "ekciHuelMfEoH", tunnel = true, v = 60 },
-  { line = "}dciHeolMp@gA", v = 60 },
-  { line = "kcciHmqlMhA{B", tunnel = true },
-  { line = "aaciHiulMb@s@", v = 60 },
-  { line = "}_ciH}vlMvBcCtHoAlDwC", tunnel = true, v = 60 },
+  { line = "}dciHeolMbDqF", v = 60 },
+  { line = "y_ciHwvlM|CqCxEc@bFkC", tunnel = true, v = 60 },
 ]
-posts = [[0, 48.86063, 2.32618], [1, 48.85775, 2.33702], [2, 48.85251, 2.34791], [3, 48.84797, 2.35959]]
+posts = [[0, 48.85929, 2.33026], [1, 48.85511, 2.34195], [2, 48.85048, 2.35355], [3, 48.84494, 2.3641]]
 
 [[connections]]
 km = 3.304

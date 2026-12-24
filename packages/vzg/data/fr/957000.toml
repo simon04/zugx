@@ -88,79 +88,68 @@ posts = [[1, 48.90424, 2.43921], [2, 48.90402, 2.4527], [3, 48.9041, 2.46557], [
 
 [[tracks]]
 track = "2"
-kmFrom = 0
-kmTo = 21.313
-length = 21.313
-speeds = [[0, 1.015, 90, 90], [1.015, 1.054, "", ""], [1.054, 1.302, 90, 90], [1.302, 1.324, "", ""], [1.324, 1.438, 90, 90], [1.438, 1.476, "", ""], [1.476, 1.527, 90, 90], [1.527, 1.548, "", ""], [1.548, 2.941, 90, 90], [2.941, 2.984, "", ""], [2.984, 8.785, 90, 90], [8.785, 8.844, 60, 60], [8.844, 21.313, 90, 90]]
-curves = [[0.22, 0.95, 800], [0.96, 1.97, 1780], [2.42, 3.2, 500], [4.41, 5.2, 840], [5.92, 6.11, 930], [6.9, 7.54, 840], [7.69, 8, 680], [8.48, 8.67, 620], [8.95, 9.58, 600], [10.06, 10.36, 870], [10.68, 11.14, 980], [11.56, 11.79, 680], [12.29, 12.75, 520], [12.88, 13.17, 990], [13.46, 13.66, 670], [13.96, 14.2, 1020], [14.36, 14.79, 500], [15.2, 15.56, 1470], [16.99, 17.19, 860], [17.2, 17.72, 2430], [18.15, 18.29, 790], [18.57, 19.02, 720], [19.5, 19.71, 570], [20.09, 20.66, 500], [20.85, 21.04, 690], [21.14, 21.21, 910]]
+kmFrom = -0.007
+kmTo = 21.218
+length = 21.201
+speeds = [[-0.007, 21.218, 90, 90]]
+curves = [[0.203, 0.923, 810], [0.933, 2.003, 1780], [2.423, 3.193, 500], [4.464, 5.225, 840], [5.916, 6.116, 1550], [6.897, 7.568, 860], [7.708, 8.019, 700], [8.499, 9.471, 600], [9.951, 10.252, 870], [10.572, 11.033, 980], [11.043, 11.363, 1930], [11.453, 11.684, 680], [12.184, 12.645, 520], [12.775, 13.055, 990], [13.356, 13.556, 670], [13.857, 14.097, 1020], [14.257, 14.688, 500], [15.088, 15.459, 1470], [16.891, 17.081, 860], [17.091, 17.622, 2430], [18.052, 18.192, 790], [18.473, 18.913, 720], [19.404, 19.614, 570], [19.985, 20.566, 500], [20.756, 20.946, 690], [21.046, 21.116, 910]]
 points = [
-  { km = 3.947, kind = "signal", label = "C103", signal = "main", dir = 1 },
-  { km = 4.149, kind = "signal", signal = "speed_limit", dir = 1 },
-  { km = 4.873, kind = "signal", label = "4,8", signal = "main,traversable", dir = 1 },
-  { km = 5.991, kind = "signal", label = "6,0", signal = "main,traversable", dir = 1 },
-  { km = 7.09, kind = "signal", signal = "electricity,support", dir = 1 },
-  { km = 7.324, kind = "signal", label = "7,3", signal = "main", dir = 1 },
-  { km = 7.643, kind = "signal", signal = "electricity", dir = 1 },
-  { km = 7.724, kind = "signal", signal = "electricity", dir = 1 },
-  { km = 8.151, kind = "signal", signal = "electricity,support", dir = 1 },
-  { km = 8.348, kind = "signal", label = "C7401", signal = "main", dir = 1 },
-  { km = 8.725, kind = "signal", signal = "speed_limit", dir = 1 },
-  { km = 8.987, kind = "signal", label = "C7404", signal = "main", dir = -1 },
-  { km = 9.412, kind = "signal", signal = "speed_limit", dir = -1 },
-  { km = 9.841, kind = "signal", label = "C7402", signal = "main", dir = -1 },
-  { km = 12.392, kind = "station", label = "Bry-sur-Marne", uic = "8775832", pos = [48.84462, 2.52619] },
-  { km = 21.313, kind = "station", label = "Sucy - Bonneuil", uic = "8775819", pos = [48.77107, 2.50754] },
+  { km = 3.927, kind = "signal", signal = "stop", dir = 1 },
+  { km = 4.488, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 4.587, kind = "signal", label = "C102", signal = "main", dir = -1 },
+  { km = 5.456, kind = "signal", label = "5,4", signal = "main,traversable", dir = -1 },
+  { km = 6.359, kind = "signal", label = "6,3", signal = "main,traversable", dir = -1 },
+  { km = 7.225, kind = "signal", label = "7,2", signal = "main,traversable", dir = -1 },
+  { km = 7.255, kind = "signal", signal = "electricity,support", dir = -1 },
+  { km = 7.676, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 7.757, kind = "signal", signal = "electricity", dir = -1 },
+  { km = 8.034, kind = "signal", label = "8,0", signal = "main", dir = -1 },
+  { km = 8.256, kind = "signal", signal = "electricity,support", dir = -1 },
+  { km = 8.528, kind = "signal", label = "Cv7411", signal = "main", dir = 1 },
+  { km = 8.875, kind = "signal", label = "C7404", signal = "main", dir = -1 },
+  { km = 9.301, kind = "signal", signal = "speed_limit", dir = -1 },
+  { km = 9.73, kind = "signal", label = "C7402", signal = "main", dir = -1 },
+  { km = 12.285, kind = "station", label = "Bry-sur-Marne", uic = "8775832", pos = [48.84462, 2.52619] },
+  { km = 21.218, kind = "station", label = "Sucy - Bonneuil", uic = "8775819", pos = [48.77107, 2.50754] },
 ]
 structures = [
-  { kind = "bridge", kmFrom = 0.477, kmTo = 0.495, length = 18 },
-  { kind = "bridge", kmFrom = 1.015, kmTo = 1.054, length = 39 },
-  { kind = "bridge", kmFrom = 1.302, kmTo = 1.324, length = 22 },
-  { kind = "bridge", kmFrom = 1.438, kmTo = 1.476, length = 38 },
-  { kind = "bridge", kmFrom = 1.527, kmTo = 1.548, length = 20 },
-  { kind = "bridge", kmFrom = 1.716, kmTo = 1.735, length = 19 },
-  { kind = "bridge", kmFrom = 2.001, kmTo = 2.035, length = 34 },
-  { kind = "bridge", kmFrom = 2.681, kmTo = 2.702, length = 22 },
-  { kind = "bridge", kmFrom = 2.941, kmTo = 2.984, length = 43 },
-  { kind = "bridge", kmFrom = 3.095, kmTo = 3.134, length = 39 },
-  { kind = "bridge", kmFrom = 3.223, kmTo = 3.258, length = 35 },
-  { kind = "bridge", kmFrom = 3.394, kmTo = 3.411, length = 17 },
-  { kind = "bridge", kmFrom = 3.544, kmTo = 3.579, length = 35 },
-  { kind = "bridge", kmFrom = 3.8, kmTo = 3.854, length = 54 },
-  { kind = "bridge", kmFrom = 3.901, kmTo = 3.926, length = 24 },
-  { kind = "bridge", kmFrom = 4.071, kmTo = 4.103, length = 33 },
-  { kind = "bridge", kmFrom = 4.195, kmTo = 4.23, length = 35 },
-  { kind = "bridge", kmFrom = 4.324, kmTo = 4.346, length = 22 },
-  { kind = "tunnel", kmFrom = 7.109, kmTo = 7.196, length = 87 },
-  { kind = "bridge", kmFrom = 9.924, kmTo = 9.937, length = 13 },
-  { kind = "bridge", kmFrom = 10.746, kmTo = 10.761, length = 15 },
-  { kind = "bridge", kmFrom = 11.171, kmTo = 11.557, length = 386 },
-  { kind = "bridge", kmFrom = 12.111, kmTo = 12.133, length = 22 },
-  { kind = "bridge", kmFrom = 12.282, kmTo = 12.295, length = 13 },
-  { kind = "bridge", kmFrom = 12.373, kmTo = 12.4, length = 26 },
-  { kind = "bridge", kmFrom = 12.568, kmTo = 12.596, length = 28 },
-  { kind = "bridge", kmFrom = 12.822, kmTo = 12.841, length = 19 },
-  { kind = "tunnel", kmFrom = 15.922, kmTo = 16.635, length = 713 },
-  { kind = "tunnel", kmFrom = 18.59, kmTo = 19.046, length = 457 },
-  { kind = "bridge", kmFrom = 19.781, kmTo = 19.796, length = 15 },
+  { kind = "bridge", kmFrom = 0.47, kmTo = 0.488, length = 17 },
+  { kind = "bridge", kmFrom = 1.011, kmTo = 1.051, length = 40 },
+  { kind = "bridge", kmFrom = 1.298, kmTo = 1.321, length = 23 },
+  { kind = "bridge", kmFrom = 1.436, kmTo = 1.471, length = 35 },
+  { kind = "bridge", kmFrom = 1.528, kmTo = 1.551, length = 23 },
+  { kind = "bridge", kmFrom = 1.714, kmTo = 1.733, length = 19 },
+  { kind = "bridge", kmFrom = 1.999, kmTo = 2.033, length = 34 },
+  { kind = "bridge", kmFrom = 2.677, kmTo = 2.699, length = 22 },
+  { kind = "bridge", kmFrom = 2.935, kmTo = 2.978, length = 43 },
+  { kind = "bridge", kmFrom = 3.088, kmTo = 3.126, length = 38 },
+  { kind = "bridge", kmFrom = 3.217, kmTo = 3.252, length = 35 },
+  { kind = "bridge", kmFrom = 3.387, kmTo = 3.404, length = 17 },
+  { kind = "bridge", kmFrom = 3.536, kmTo = 3.572, length = 36 },
+  { kind = "bridge", kmFrom = 3.793, kmTo = 3.847, length = 54 },
+  { kind = "bridge", kmFrom = 3.891, kmTo = 3.916, length = 25 },
+  { kind = "bridge", kmFrom = 4.059, kmTo = 4.094, length = 35 },
+  { kind = "bridge", kmFrom = 4.188, kmTo = 4.223, length = 35 },
+  { kind = "bridge", kmFrom = 4.317, kmTo = 4.339, length = 22 },
+  { kind = "tunnel", kmFrom = 7.113, kmTo = 7.2, length = 87 },
+  { kind = "bridge", kmFrom = 9.813, kmTo = 9.827, length = 13 },
+  { kind = "bridge", kmFrom = 10.636, kmTo = 10.651, length = 15 },
+  { kind = "bridge", kmFrom = 11.062, kmTo = 11.449, length = 386 },
+  { kind = "bridge", kmFrom = 12.003, kmTo = 12.025, length = 22 },
+  { kind = "bridge", kmFrom = 12.174, kmTo = 12.187, length = 13 },
+  { kind = "bridge", kmFrom = 12.266, kmTo = 12.292, length = 26 },
+  { kind = "bridge", kmFrom = 12.461, kmTo = 12.489, length = 28 },
+  { kind = "bridge", kmFrom = 12.715, kmTo = 12.734, length = 19 },
+  { kind = "tunnel", kmFrom = 15.819, kmTo = 16.533, length = 713 },
+  { kind = "tunnel", kmFrom = 18.491, kmTo = 18.948, length = 457 },
+  { kind = "bridge", kmFrom = 19.684, kmTo = 19.699, length = 15 },
 ]
 
 [tracks.geo]
 segments = [
-  { line = "ozoiHuxyMhO{F|G}GnDeGjCgHhDsR", v = 90 },
-  { line = "arniHqn{MReB" },
-  { line = "mqniHwq{MtA{S", v = 90 },
-  { line = "wnniHsf|MD{@" },
-  { line = "qnniHoh|MPsH", v = 90 },
-  { line = "_nniHcr|MBgB" },
-  { line = "{mniHku|MBkC", v = 90 },
-  { line = "wmniHwy|MAw@" },
-  { line = "ymniHo{|Mu@mZ{Gsm@i@sIh@wNbDeM", v = 90 },
-  { line = "gsniHcn`Np@uA" },
-  { line = "uqniHyp`NlHuHtcA}m@bHqH`FwI|D}NjLyfAdFm[jCmWfBo[fAgI", v = 90 },
-  { line = "_ojiHcqhNdAsE", tunnel = true, v = 90 },
-  { line = "yljiHwwhNxFqNfLaQrC}FtPks@jBeF`DkF", v = 90 },
-  { line = "_yhiHgdlNiAlB", v = 60 },
-  { line = "i{hiHy`lNlEeFbEcCrFiAdFF`HxBlb@xWxKjBhVdBti@aKbc@iUxDaAdEEpEbAdSnKx[lIpUbPrOzQhFdD", v = 90 },
+  { line = "kzoiHkxyMfO{F~HiI`HsOpDcT~AeU\\iZiAeXmHqq@LgMxAqJnCeHtEqFnfAuo@hHoHnEyH`C}GfBuIbKw`A~D{WnCgWnC{b@fAoI", v = 90 },
+  { line = "{njiH_qhNfAsE", tunnel = true, v = 90 },
+  { line = "sljiHswhNpFcNnM_SjCaGbOuo@`CcHjCmEjDmDdE}B|D{@fFAvFrAh]|TfGrCr_@fErHe@`RaFrO{Bfd@{UnEw@zDJbEjAlPdJvWhG`FtBfThOrOzQhFdD", v = 90 },
   { line = "mn_iHkmjNtA^", tunnel = true, v = 90 },
   { line = "wk_iHkljN~FR`^wDvImClTgK", v = 90 },
   { line = "od}hHebkNnd@iT", tunnel = true, v = 90 },
@@ -168,7 +157,7 @@ segments = [
   { line = "esxhHmelNvJhDvD~CdDpE", tunnel = true, v = 90 },
   { line = "o|whHqtkNhU|]fPjh@dG`JfDtBzD~@`TGnMfBfED", v = 90 },
 ]
-posts = [[0, 48.91064, 2.43099], [1, 48.9042, 2.43942], [2, 48.90407, 2.4529], [3, 48.904, 2.46572], [4, 48.89592, 2.47163], [5, 48.88853, 2.47897], [6, 48.88591, 2.49203], [7, 48.88352, 2.50517], [8, 48.87812, 2.51585], [9, 48.8738, 2.52569], [10, 48.86538, 2.52325], [11, 48.85661, 2.52112], [12, 48.84796, 2.5246], [13, 48.8395, 2.52481], [14, 48.83104, 2.52043], [15, 48.82293, 2.51632], [16, 48.8143, 2.51991], [17, 48.80588, 2.52473], [18, 48.79698, 2.52595], [19, 48.78839, 2.52291], [20, 48.78251, 2.51275], [21, 48.77476, 2.50819]]
+posts = [[0, 48.91056, 2.43097], [1, 48.90416, 2.43946], [2, 48.90403, 2.45294], [3, 48.90394, 2.46574], [4, 48.89585, 2.47162], [5, 48.88845, 2.47891], [6, 48.88581, 2.49193], [7, 48.8835, 2.50509], [8, 48.87812, 2.51576], [9, 48.87287, 2.52628], [10, 48.86448, 2.52261], [11, 48.85565, 2.52143], [12, 48.84707, 2.52518], [13, 48.83858, 2.52437], [14, 48.83023, 2.51969], [15, 48.822, 2.51648], [16, 48.81344, 2.52041], [17, 48.80502, 2.52515], [18, 48.79609, 2.52592], [19, 48.78774, 2.52202], [20, 48.78206, 2.51163], [21, 48.77391, 2.50798]]
 
 [[connections]]
 km = 12.291

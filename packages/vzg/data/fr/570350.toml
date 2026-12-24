@@ -29,20 +29,22 @@ posts = [[0, 47.02454, 0.5924], [1, 47.03271, 0.58699], [2, 47.04158, 0.58626], 
 [[tracks]]
 track = "2"
 kmFrom = 0
-kmTo = 4.075
-length = 4.07
-speeds = [[0, 1.169, 160, 160], [1.169, 2.938, 220, 220], [2.938, 4.075, 230, 230]]
-curves = [[0.791, 3.034, 1910]]
+kmTo = 3.979
+length = 3.974
+speeds = [[0, 1.17, 160, 160], [1.17, 3.979, 170, 170]]
+curves = [[0.731, 1.772, 2020], [2.133, 3.094, 1200]]
 points = []
 structures = [
-  { kind = "bridge", kmFrom = 2.037, kmTo = 2.048, length = 11 },
-  { kind = "bridge", kmFrom = 3.379, kmTo = 3.39, length = 11 },
+  { kind = "bridge", kmFrom = 2.046, kmTo = 2.057, length = 11 },
+  { kind = "tunnel", kmFrom = 2.524, kmTo = 2.589, length = 65 },
+  { kind = "bridge", kmFrom = 3.415, kmTo = 3.427, length = 12 },
 ]
 
 [tracks.geo]
 segments = [
-  { line = "kn_~GourBsh@r[sQ~G", v = 160 },
-  { line = "sja~G{oqBoLhBgJXqIYqLkBuKsDgJcFcJqHgHeI", v = 220 },
-  { line = "ygd~GmprB_n@m~@", v = 230 },
+  { line = "kn_~GourBkh@b\\wQxG", v = 160 },
+  { line = "oja~GqoqBqOtBkNDgZmB{NqE", v = 170 },
+  { line = "quc~GuuqBiBgA", tunnel = true, v = 170 },
+  { line = "{xc~G}wqBkGeFqGcIgVke@uNgV", v = 170 },
 ]
-posts = [[0, 47.02454, 0.5924], [1, 47.03271, 0.58699], [2, 47.04158, 0.58626], [3, 47.04951, 0.59212], [4, 47.05612, 0.60106]]
+posts = [[0, 47.02454, 0.5924], [1, 47.03269, 0.58692], [2, 47.04158, 0.58597], [3, 47.04968, 0.59083]]

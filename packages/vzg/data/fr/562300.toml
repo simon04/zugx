@@ -8,6 +8,36 @@ source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, 
 [[tracks]]
 track = "1"
 kmFrom = 233.248
+kmTo = 235.544
+length = 2.295
+speeds = [[233.248, 234.321, "", ""], [234.321, 235.423, 100, 100], [235.423, 235.483, "", ""], [235.483, 235.544, 100, 100]]
+curves = [[233.348, 233.54, 590], [233.551, 233.714, 2240], [233.724, 233.969, 550], [234.051, 234.369, 610], [235.079, 235.249, 1270]]
+points = [
+  { km = 233.521, kind = "signal", signal = "speed_limit_distant", dir = 1, measured = true },
+  { km = 233.531, kind = "signal", signal = "speed_limit", dir = 1, measured = true },
+  { km = 233.583, kind = "signal", signal = "main,route", dir = 1, measured = true },
+  { km = 233.583, kind = "signal", signal = "main,route,shunting_route", dir = -1, measured = true },
+  { km = 233.653, kind = "signal", signal = "caption", dir = 1, measured = true },
+  { km = 233.735, kind = "signal", signal = "shunting", dir = 1, measured = true },
+]
+structures = [
+  { kind = "bridge", kmFrom = 234.009, kmTo = 234.019, length = 10 },
+  { kind = "bridge", kmFrom = 234.312, kmTo = 234.321, length = 10 },
+  { kind = "bridge", kmFrom = 234.872, kmTo = 234.884, length = 12 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "swe`HovkChCnM~JxYrCvZrB`J" },
+  { line = "a_e`HkfiCdWvx@pH|Q", v = 100 },
+  { line = "i}c`HuyfCgAwB" },
+  { line = "q_d`Hm}fCbA|B", v = 100 },
+]
+posts = [[234, 47.38141, 0.71176], [235, 47.37727, 0.70008]]
+
+[[tracks]]
+track = "2"
+kmFrom = 233.248
 kmTo = 235.431
 length = 2.176
 speeds = [[233.248, 233.646, "", ""], [233.646, 233.718, 60, 60], [233.718, 234.329, "", ""], [234.329, 235.431, 100, 100]]

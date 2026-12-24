@@ -9,19 +9,23 @@ source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, 
 track = "1"
 kmFrom = 493.427
 kmTo = 496.34
-length = 2.907
-speeds = [[493.427, 495.217, 220, 220], [495.217, 496.34, 160, 160]]
-curves = [[494.68, 495.892, 1870]]
+length = 2.948
+speeds = [[493.427, 495.05, 220, 220], [495.05, 495.995, 160, 160], [495.995, 496.34, 140, 140]]
+curves = [[494.293, 495.885, 2020]]
 points = [
-  { km = 495.365, kind = "station", label = "Valence TGV Sud Rhône-Alpes", uic = "8776302", pos = [44.99193, 4.97843] },
+  { km = 495.374, kind = "station", label = "Valence TGV Sud Rhône-Alpes", uic = "8776302", pos = [44.99193, 4.97843] },
+]
+structures = [
+  { kind = "bridge", kmFrom = 494.941, kmTo = 495.05, length = 110 },
 ]
 
 [tracks.geo]
 segments = [
-  { line = "y}uqGi`k]~lAaBhKd@zHpA", v = 220 },
-  { line = "syrqGs_k]|J|CjLjG`]rZ", v = 160 },
+  { line = "y}uqGs`k]zXaBvc@eFdNLfLvA", v = 220 },
+  { line = "wbsqGugk]~K|CbKzExJdH`JrI", v = 160 },
+  { line = "wrqqGahj]nOjP", v = 140 },
 ]
-posts = [[494, 45.00459, 4.97711], [495, 44.99562, 4.9772], [496, 44.98736, 4.97262]]
+posts = [[494, 45.00458, 4.97758], [495, 44.99561, 4.97815], [496, 44.98745, 4.97293]]
 
 [[tracks]]
 track = "2"
@@ -42,7 +46,7 @@ segments = [
 posts = [[494, 45.00459, 4.97711], [495, 44.99562, 4.9772], [496, 44.98736, 4.97262]]
 
 [[connections]]
-km = 495.365
+km = 495.374
 station = "Valence TGV Sud Rhône-Alpes"
 lines = [
   { id = "752000", ref = "752000", name = "Ligne de Combs-la-Ville à Saint-Louis (LGV)", km = 495.411 },

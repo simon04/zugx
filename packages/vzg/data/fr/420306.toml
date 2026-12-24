@@ -8,30 +8,29 @@ source = "OpenStreetMap (france-261222.osm.pbf), © OpenStreetMap contributors, 
 [[tracks]]
 track = "1"
 kmFrom = 0
-kmTo = 1.661
-length = 1.661
-speeds = [[0, 0.572, 60, 60], [0.572, 0.626, 100, 100], [0.626, 1.661, 60, 60]]
-curves = [[0.1, 0.53, 300], [0.54, 0.59, 1660], [0.6, 1.24, 1310]]
+kmTo = 1.616
+length = 1.616
+speeds = [[0, 0.062, 60, 60], [0.062, 0.124, 100, 100], [0.124, 1.616, 60, 60]]
+curves = [[0.23, 0.67, 300], [0.68, 0.74, 1950], [0.75, 1.36, 1280]]
 points = [
-  { km = 0.464, kind = "signal", signal = "main", dir = 1 },
-  { km = 0.772, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = 1 },
-  { km = 0.773, kind = "signal", signal = "main,speed_limit,speed_limit_distant", dir = -1 },
-  { km = 1.513, kind = "signal", signal = "main,speed_limit,speed_limit_distant", dir = 1 },
-  { km = 1.514, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = -1 },
+  { km = 0.622, kind = "signal", signal = "main", dir = 1 },
+  { km = 0.676, kind = "signal", signal = "speed_limit_distant", dir = -1 },
+  { km = 0.784, kind = "signal", signal = "main", dir = -1 },
+  { km = 1.498, kind = "signal", signal = "speed_limit,speed_limit_distant", dir = -1 },
 ]
 structures = [
-  { kind = "bridge", kmFrom = 0.152, kmTo = 0.165, length = 14 },
-  { kind = "bridge", kmFrom = 0.424, kmTo = 0.46, length = 36 },
-  { kind = "bridge", kmFrom = 1.311, kmTo = 1.327, length = 16 },
+  { kind = "bridge", kmFrom = 0.275, kmTo = 0.288, length = 14 },
+  { kind = "bridge", kmFrom = 0.544, kmTo = 0.58, length = 35 },
+  { kind = "bridge", kmFrom = 1.429, kmTo = 1.445, length = 16 },
 ]
 
 [tracks.geo]
 segments = [
-  { line = "i{{cHglf@kGaAcE}EmB}HKiK", v = 60 },
-  { line = "sm|cHokg@HqC", v = 100 },
-  { line = "im|cHapg@A{RcA{P_Kml@", v = 60 },
+  { line = "i{{cHglf@oBG", v = 60 },
+  { line = "y~{cHolf@nBA", v = 100 },
+  { line = "i{{cHqlf@_E[eCsAgCoDyAmF_@uF\\qUe@uPyAkO}EcX", v = 60 },
 ]
-posts = [[0, 47.98917, 0.2018], [1, 47.99225, 0.21253]]
+posts = [[0, 47.98917, 0.2018], [1, 47.99201, 0.21095]]
 
 [[tracks]]
 track = "2"

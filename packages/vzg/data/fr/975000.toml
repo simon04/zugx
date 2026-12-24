@@ -211,16 +211,23 @@ posts = [[1, 48.88424, 2.31863], [2, 48.89072, 2.30927], [3, 48.89672, 2.29909],
 km = 0.036
 station = "Paris-Saint-Lazare"
 lines = [
-  { id = "334000", ref = "334000", name = "Ligne de Paris-Saint-Lazare à Mantes-Station par Conflans-Sainte-Honorine", km = -0.049 },
+  { id = "334000", ref = "334000", name = "Ligne de Paris-Saint-Lazare à Mantes-Station par Conflans-Sainte-Honorine", km = 0.028 },
   { id = "334900", ref = "334900", name = "Ligne de Paris-Saint-Lazare à Ermont-Eaubonne", km = 0.034 },
-  { id = "340000", ref = "340000", name = "Ligne de Paris-Saint-Lazare au Havre", km = -0.036 },
-  { id = "979000", ref = "979000", name = "Ligne de Magenta à Bezons (EOLE)", km = 2.328 },
+  { id = "979000", ref = "979000", name = "Ligne de Magenta à Bezons (EOLE)", km = 2.319 },
+]
+
+[[connections]]
+km = 0.036
+station = "Saint-Lazare"
+lines = [
+  { id = "979000", ref = "979000", name = "Ligne de Magenta à Bezons (EOLE)", km = 2.305 },
 ]
 
 [[connections]]
 km = 0.323
 station = "Europe"
 lines = [
+  { id = "340000", ref = "340000", name = "Ligne de Paris-Saint-Lazare au Havre", km = 0.336 },
   { id = "973000", ref = "973000", name = "Ligne de Paris-Saint-Lazare à Versailles-Rive-Droite", km = 0.335 },
 ]
 
@@ -244,11 +251,4 @@ km = 8.108
 station = "La Garenne-Colombes"
 lines = [
   { id = "340000", ref = "340000", name = "Ligne de Paris-Saint-Lazare au Havre", km = 8.127 },
-]
-
-[[connections]]
-km = 12.424
-station = "Nanterre-Préfecture"
-lines = [
-  { id = "979000", ref = "979000", name = "Ligne de Magenta à Bezons (EOLE)", km = 10.708 },
 ]

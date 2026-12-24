@@ -42,15 +42,15 @@ posts = [[234, 47.38149, 0.71178], [235, 47.38432, 0.69978]]
 [[tracks]]
 track = "2"
 kmFrom = 233.166
-kmTo = 236.727
-length = 2.739
-speeds = [[233.166, 233.263, "", ""], [233.263, 233.344, 140, 140], [233.344, 233.646, "", ""], [233.646, 235.637, 60, 60], [235.637, 236.173, 40, 40], [236.173, 236.727, "", ""]]
-curves = [[233.256, 233.342, 1240], [233.59, 235.47, 920], [235.489, 235.92, 990]]
+kmTo = 236.581
+length = 2.593
+speeds = [[233.166, 233.263, "", ""], [233.263, 233.344, 140, 140], [233.344, 233.646, "", ""], [233.646, 235.637, 60, 60], [235.637, 236.173, 40, 40], [236.173, 236.581, "", ""]]
+curves = [[233.256, 233.342, 1240], [233.59, 235.489, 920], [235.507, 236.298, 1980], [236.308, 236.448, 1100]]
 points = [
   { km = 233.583, kind = "signal", signal = "main,route", dir = -1, measured = true },
   { km = 234.3, kind = "signal", signal = "main", dir = -1, measured = true },
   { km = 234.302, kind = "signal", signal = "lightbox", dir = -1, measured = true },
-  { km = 236.723, kind = "station", label = "Tours", uic = "8757100", pos = [47.38943, 0.69393] },
+  { km = 236.578, kind = "station", label = "Tours", uic = "8757100", pos = [47.38943, 0.69393] },
 ]
 structures = [
   { kind = "bridge", kmFrom = 234.012, kmTo = 234.022, length = 10 },
@@ -64,6 +64,13 @@ segments = [
   { line = "kte`H_kkCpFbP" },
   { line = "yle`H{yjCxChL|@~Gv@pNYjOcA|J_CbL}DpKsEbI", v = 60 },
   { line = "ywe`H{sgCqKxM", v = 40 },
-  { line = "kdf`HaegCwQjS" },
+  { line = "kdf`HaegCyQhR" },
 ]
 posts = [[234, 47.38152, 0.71174], [235, 47.38251, 0.70312], [236, 47.38579, 0.69802]]
+
+[[connections]]
+km = 235.716
+station = "Tours"
+lines = [
+  { id = "515000", ref = "515000", name = "Ligne de Tours à Saint-Nazaire", km = 235.723 },
+]

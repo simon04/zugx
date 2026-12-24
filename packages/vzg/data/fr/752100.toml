@@ -58,50 +58,50 @@ posts = [[39, 48.57244, 2.74956], [38, 48.57832, 2.74031], [37, 48.5845, 2.7305]
 track = "2"
 kmFrom = 0
 kmTo = 39.406
-length = 39.35
-speeds = [[0, 1.1, 140, 140], [1.1, 10.428, 160, 160], [10.428, 10.447, 150, 150], [10.447, 10.544, 160, 160], [10.544, 11.369, 150, 150], [11.369, 11.604, 160, 160], [11.604, 39.406, 270, 270]]
-curves = [[0.109, 0.269, 1800], [0.279, 0.967, 770], [2.047, 3.384, 1170], [3.624, 4.355, 1990], [5.585, 6.626, 1300], [7.705, 8.286, 1350], [9.239, 9.74, 760], [10.051, 11.415, 1300]]
+length = 39.342
+speeds = [[0, 1.1, 140, 140], [1.1, 11.602, 160, 160], [11.602, 39.406, 270, 270]]
+curves = [[0.102, 0.323, 2340], [0.333, 0.963, 770], [2.048, 3.384, 1160], [3.624, 4.353, 1980], [5.581, 6.63, 1310], [7.715, 8.296, 1340], [9.238, 9.739, 760], [10.05, 11.413, 1290]]
 points = [
-  { km = 0.299, kind = "station", label = "Créteil Pompadour", uic = "8760880", pos = [48.77149, 2.4353] },
-  { km = 1.1, kind = "signal", signal = "speed_limit", dir = 1, measured = true },
-  { km = 38.477, kind = "signal", label = "6603", signal = "train_protection", dir = 1, measured = true },
-  { km = 38.631, kind = "signal", label = "6604", signal = "train_protection", dir = -1, measured = true },
+  { km = 0.288, kind = "station", label = "Créteil Pompadour", uic = "8760880", pos = [48.77149, 2.4353] },
+  { km = 0.488, kind = "signal", label = "C1270", signal = "main", dir = -1, measured = true },
+  { km = 1.1, kind = "signal", signal = "speed_limit", dir = -1, measured = true },
+  { km = 2.03, kind = "signal", signal = "speed_limit_distant", dir = -1, measured = true },
+  { km = 2.51, kind = "signal", label = "2,5", signal = "main,traversable", dir = -1, measured = true },
+  { km = 38.477, kind = "signal", label = "6601", signal = "train_protection", dir = 1, measured = true },
+  { km = 38.631, kind = "signal", label = "6602", signal = "train_protection", dir = -1, measured = true },
 ]
 structures = [
-  { kind = "bridge", kmFrom = 0.265, kmTo = 0.668, length = 404 },
-  { kind = "bridge", kmFrom = 1.129, kmTo = 1.202, length = 72 },
-  { kind = "bridge", kmFrom = 2.819, kmTo = 3.731, length = 911 },
-  { kind = "tunnel", kmFrom = 4.223, kmTo = 5.905, length = 1681, name = "Tunnels de Limeil-Brévannes" },
-  { kind = "tunnel", kmFrom = 7.629, kmTo = 10.428, length = 2792, name = "Tranchée couverte de Villecresnes" },
-  { kind = "bridge", kmFrom = 10.447, kmTo = 10.544, length = 96 },
-  { kind = "tunnel", kmFrom = 14.888, kmTo = 14.96, length = 72 },
-  { kind = "bridge", kmFrom = 22.419, kmTo = 22.463, length = 44 },
-  { kind = "tunnel", kmFrom = 23.321, kmTo = 23.375, length = 53 },
-  { kind = "bridge", kmFrom = 29.719, kmTo = 29.79, length = 70 },
-  { kind = "bridge", kmFrom = 35.964, kmTo = 36.012, length = 48 },
-  { kind = "bridge", kmFrom = 36.159, kmTo = 36.205, length = 47 },
-  { kind = "bridge", kmFrom = 37.018, kmTo = 37.198, length = 179 },
-  { kind = "bridge", kmFrom = 37.496, kmTo = 37.528, length = 32 },
+  { kind = "bridge", kmFrom = 0.258, kmTo = 0.663, length = 408 },
+  { kind = "bridge", kmFrom = 1.129, kmTo = 1.202, length = 73 },
+  { kind = "bridge", kmFrom = 2.818, kmTo = 3.729, length = 909 },
+  { kind = "tunnel", kmFrom = 4.221, kmTo = 5.901, length = 1682, name = "Tunnels de Limeil-Brévannes" },
+  { kind = "tunnel", kmFrom = 7.633, kmTo = 10.43, length = 2792, name = "Tranchée couverte de Villecresnes" },
+  { kind = "bridge", kmFrom = 10.449, kmTo = 10.544, length = 95 },
+  { kind = "tunnel", kmFrom = 14.892, kmTo = 14.968, length = 76 },
+  { kind = "bridge", kmFrom = 22.424, kmTo = 22.467, length = 43 },
+  { kind = "tunnel", kmFrom = 23.322, kmTo = 23.375, length = 53 },
+  { kind = "bridge", kmFrom = 29.723, kmTo = 29.794, length = 70 },
+  { kind = "bridge", kmFrom = 35.964, kmTo = 36.013, length = 49 },
+  { kind = "bridge", kmFrom = 36.161, kmTo = 36.207, length = 46 },
+  { kind = "bridge", kmFrom = 37.019, kmTo = 37.198, length = 179 },
+  { kind = "bridge", kmFrom = 37.482, kmTo = 37.514, length = 32 },
 ]
 
 [tracks.geo]
 segments = [
-  { line = "wdmgHcxxOg`@ji@uJnQe]xt@oL~RcLnOcR|RcTlPkRjK}V~IcVvEmY~AiUy@qUcEgy@_X{QkKoa@g\\_M_IuTgJaTsEwQsAsM@irAbJuXvDkzAp^uPpF}RbKiW|S}ThY{Pz[gOzb@", v = 270 },
-  { line = "sdfhHiooOo@|B", tunnel = true, v = 270 },
-  { line = "cffhHkkoOqIfa@qFdd@uOdgCqDjw@yAtrBeDraI", v = 270 },
-  { line = "ovghHamyNAbE", tunnel = true, v = 270 },
-  { line = "qvghH}fyNw@h_@qAdTaCvUeJth@kEhP_Ml]sKnTiPfVgRfS", v = 270 },
-  { line = "uojhHg`rN_J`J", v = 160 },
-  { line = "uzjhHeuqNyHxJaE~H_FpNcD~O", v = 150 },
-  { line = "uvkhHy~oNs@xF", v = 160 },
-  { line = "ixkhH_woNGn@", v = 150 },
-  { line = "qxkhHouoNkAvTZjk@w@`OmC|Ma^jmAoEjYy@xQ", tunnel = true, v = 160 },
-  { line = "sgmhHyxhNoF`aBcDrUkGvS", v = 160 },
-  { line = "s|mhHkkdNaIbOwV`ZoS~RsUnQ", tunnel = true, v = 160 },
-  { line = "qiphHuyaNySdIe[~DsGbByJ|FoJxK}GdN{EtPsRnwA", v = 160 },
-  { line = "}}shHgx|MkEdV}BnGeD|F{IfImPnG", v = 140 },
+  { line = "qdmgHywxOi`@hi@sJlQa`@jy@qK~PmMtPsRtRmP`MmRjK}V`JeVtEwV|AiS_@}UiD{m@}QyNqF{QmKoa@g\\}L}HsTgJcTsEuQsAqM@krAbJ{ZjEcxA|]eRhGmQhJgW|S{TdYiRr^{Mf`@", v = 270 },
+  { line = "odfhH_ooOo@|B", tunnel = true, v = 270 },
+  { line = "_ffhHakoO{Itb@wFnf@aOdcCqDhw@yAtrBcD|`I", v = 270 },
+  { line = "evghHwmyNClE", tunnel = true, v = 270 },
+  { line = "ivghHigyNc@dXy@dQoDj`@yF`^uHzZ_Mr]uKnTiPhViRfS", v = 270 },
+  { line = "qojhH}_rN{P|Q}GxLaHlT}ChS", v = 160 },
+  { line = "kxkhHmuoNiAtTZlk@w@dOmCzMc^pmAeDlRaBnX", tunnel = true, v = 160 },
+  { line = "kgmhHwxhNoF~`BeDvUkGxS", v = 160 },
+  { line = "m|mhHekdNcIbOwVbZoS~RsUnQ", tunnel = true, v = 160 },
+  { line = "miphHmyaN{SfIe[~DsGbByJzFmJxKoHjO}EvQ}QbuA", v = 160 },
+  { line = "w}shHcx|M{D~TgCjHwCnFwIrIuPlH", v = 140 },
 ]
-posts = [[39, 48.57244, 2.74956], [38, 48.57832, 2.74031], [37, 48.5845, 2.7305], [36, 48.59206, 2.72322], [35, 48.60057, 2.71899], [34, 48.60951, 2.71815], [33, 48.61827, 2.721], [32, 48.62672, 2.72554], [31, 48.63466, 2.73186], [30, 48.6434, 2.73475], [29, 48.65236, 2.734], [28, 48.66134, 2.73271], [27, 48.67012, 2.72989], [26, 48.67887, 2.72683], [25, 48.68713, 2.72163], [24, 48.69397, 2.71289], [23, 48.69873, 2.70141], [22, 48.70107, 2.68832], [21, 48.7027, 2.67488], [20, 48.70399, 2.66144], [19, 48.70431, 2.64786], [16, 48.70496, 2.6071], [17, 48.70475, 2.62069], [18, 48.70453, 2.63427], [15, 48.70519, 2.59351], [14, 48.70649, 2.58012], [13, 48.7104, 2.56795], [12, 48.71655, 2.55813], [11, 48.72368, 2.54997], [10, 48.72636, 2.53734], [9, 48.72845, 2.52454], [8, 48.73286, 2.51272], [7, 48.73415, 2.49925], [6, 48.7364, 2.48624], [5, 48.74316, 2.4774], [4, 48.75109, 2.47106], [3, 48.75982, 2.46815], [2, 48.76531, 2.45794], [1, 48.76814, 2.44498]]
+posts = [[39, 48.57241, 2.74951], [38, 48.57829, 2.74027], [37, 48.58448, 2.73045], [36, 48.59204, 2.72316], [35, 48.60056, 2.71893], [34, 48.60951, 2.71809], [33, 48.61828, 2.72095], [32, 48.62674, 2.72548], [31, 48.63469, 2.73181], [30, 48.64343, 2.7347], [29, 48.6524, 2.73393], [28, 48.6613, 2.73266], [27, 48.67009, 2.72985], [26, 48.67884, 2.72679], [25, 48.68711, 2.72159], [24, 48.69394, 2.71284], [23, 48.69871, 2.70136], [22, 48.70105, 2.68826], [21, 48.70265, 2.67491], [20, 48.70395, 2.66148], [19, 48.70427, 2.64789], [16, 48.70492, 2.60711], [17, 48.70471, 2.6207], [18, 48.70449, 2.6343], [15, 48.70514, 2.59351], [14, 48.70645, 2.58011], [13, 48.71036, 2.56793], [12, 48.71651, 2.5581], [11, 48.72365, 2.54994], [10, 48.72632, 2.53731], [9, 48.72842, 2.5245], [8, 48.73283, 2.51268], [7, 48.73411, 2.49929], [6, 48.73635, 2.48625], [5, 48.74312, 2.47738], [4, 48.75106, 2.47102], [3, 48.75981, 2.46811], [2, 48.76528, 2.45792], [1, 48.76806, 2.44513]]
 
 [[connections]]
 km = 0.299
