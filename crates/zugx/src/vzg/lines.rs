@@ -971,11 +971,12 @@ fn build_track(cx: &Ctx, track: &str, path: &[Edge]) -> Option<Track> {
     })
 }
 
-/// ÖBB section track number "e21" → track 1 ("…1"/"…2" = Regelgleis of direction 1/2)
+/// ÖBB section track number "e21" → track 1 ("…1"/"…2" = Regelgleis of direction 1/2); plain
+/// (France): "1" or "V1"
 fn track_of(r: Option<&str>, plain: bool) -> Option<char> {
     let c: Vec<char> = r?.chars().collect();
-    if plain && matches!(c[..], ['1' | '2']) {
-        return Some(c[0]);
+    if plain && let ['1' | '2'] | ['V', '1' | '2'] = c[..] {
+        return c.last().copied();
     }
     (c.len() == 3 && c[0].is_ascii_alphanumeric() && c[1].is_ascii_digit() && (c[2] == '1' || c[2] == '2'))
         .then(|| c[2])
@@ -1078,6 +1079,30 @@ fn km_extremes(cx: &Ctx, ways: &[usize], comps: Option<&Components>) -> Option<E
         hi: hi.0,
         km: hi.1,
     })
+}
+
+/// the ends of a track (nodes used by one end of its ways only) nearest to a node, with their
+/// distance from it: up to 4 within 10 km
+fn track_ends(ex: &Extract, ways: &[usize], near: i64) -> Vec<(i64, f64)> {
+    let Some(&c) = ex.coords.get(&near) else {
+        return Vec::new();
+    };
+    let mut deg: FxHashMap<i64, u32> = FxHashMap::default();
+    for &wi in ways {
+        let w = &ex.ways[wi];
+        for n in [w.nodes[0], w.nodes[w.nodes.len() - 1]] {
+            *deg.entry(n).or_default() += 1;
+        }
+    }
+    let mut ends: Vec<(i64, f64)> = deg
+        .into_iter()
+        .filter(|&(n, k)| k == 1 && n != near)
+        .filter_map(|(n, _)| ex.coords.get(&n).map(|&p| (n, dist_km(c, p))))
+        .filter(|e| e.1 <= 10.0)
+        .collect();
+    ends.sort_by(|a, b| ord(a.1 - b.1).then(a.0.cmp(&b.0)));
+    ends.truncate(4);
+    ends
 }
 
 /// the two ends of a line's ways (nodes used by one way end only) that are farthest apart
@@ -1334,21 +1359,67 @@ fn line_tracks(
         let mut ratios: Vec<f64> = Vec::new();
         let ratio_of = |t: &Track| (t.length - 2.0) / jmax(1.0, t.km_to - t.km_from);
         for &(track, d) in &runs {
-            let mut path = shortest_path(&g.adj, ext.lo, ext.hi, |e| cost(e, d));
-            // the path the candidate is judged by: a much shorter path over crossovers drops a
-            // detour (via another line's station tracks), but must not change which candidate wins
-            let mut judged: Option<Vec<Edge>> = None;
-            if let (Some(p), Some(_)) = (&path, d)
-                && let Some(alt) = shortest_path(&g.paths, ext.lo, ext.hi, |e| cost(e, d))
-            {
-                let len = |p: &[Edge]| p.iter().fold(0.0, |s, e| s + e.len);
-                let sum = |p: &[Edge]| p.iter().fold(0.0, |s, e| s + cost(e, d));
-                let tol = 0.005 * len(p) + 0.3;
-                if sum(&alt) < sum(p) - 1.0 && len(&alt) - len(p) <= tol {
-                    if len(p) - len(&alt) > tol {
-                        judged = path.take();
+            let route = |lo: i64, hi: i64| {
+                let mut path = shortest_path(&g.adj, lo, hi, |e| cost(e, d));
+                // the path the candidate is judged by: a much shorter path over crossovers drops a
+                // detour (via another line's station tracks), but must not change which candidate wins
+                let mut judged: Option<Vec<Edge>> = None;
+                if let (Some(p), Some(_)) = (&path, d)
+                    && let Some(alt) = shortest_path(&g.paths, lo, hi, |e| cost(e, d))
+                {
+                    let len = |p: &[Edge]| p.iter().fold(0.0, |s, e| s + e.len);
+                    let sum = |p: &[Edge]| p.iter().fold(0.0, |s, e| s + cost(e, d));
+                    let tol = 0.005 * len(p) + 0.3;
+                    if sum(&alt) < sum(p) - 1.0 && len(&alt) - len(p) <= tol {
+                        if len(p) - len(&alt) > tol {
+                            judged = path.take();
+                        }
+                        path = Some(alt);
                     }
-                    path = Some(alt);
+                }
+                (path, judged)
+            };
+            let (mut path, mut judged) = route(ext.lo, ext.hi);
+            // the ends lie on one of the two tracks: the other one's path starts on it and changes
+            // over at the first crossover (LGV 566000: 21 km on track 2, then 170 km/h over the
+            // points). It gets the end of its own track instead, where that is cheaper: moving the
+            // end costs more per km than the wrong track (4), so cutting a stretch never pays.
+            if let (true, Some(own)) = (opts.plain_tracks, d) {
+                let score = |p: &[Edge], moved: f64| p.iter().fold(5.0 * moved, |s, e| s + cost(e, d));
+                let wrong = |p: &[Edge]| {
+                    p.iter().any(|e| {
+                        let t = &ex.ways[e.way].tags;
+                        t.get("service").map(String::as_str) == Some("crossover")
+                            || track_of(t.get("railway:track_ref").map(String::as_str), true)
+                                .is_some_and(|x| x != own)
+                    })
+                };
+                let (mut lo, mut hi) = (ext.lo, ext.hi);
+                for low in [true, false] {
+                    let Some(p) = path.as_ref().filter(|p| wrong(p)) else {
+                        break;
+                    };
+                    let mut best = score(p, 0.0);
+                    let from = if low { ext.lo } else { ext.hi };
+                    let (mut end, mut found) = (from, None);
+                    for (n, km) in track_ends(ex, &seeds[(own as u8 - b'1') as usize], from) {
+                        let (a, b) = if low { (n, hi) } else { (lo, n) };
+                        if a == b {
+                            continue;
+                        }
+                        let r = route(a, b);
+                        if let Some(p) = &r.0
+                            && score(p, km) < best - 1.0
+                        {
+                            best = score(p, km);
+                            end = n;
+                            found = Some(r);
+                        }
+                    }
+                    if let Some(r) = found {
+                        (path, judged) = r;
+                    }
+                    *(if low { &mut lo } else { &mut hi }) = end;
                 }
             }
             if let Some(path) = path
