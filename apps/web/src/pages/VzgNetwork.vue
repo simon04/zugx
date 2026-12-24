@@ -175,6 +175,10 @@ const GAUGES: Record<string, string> = {
   "760": "#d95f02",
   "900": "#7570b3",
 };
+/**
+ * by rank: ÖBB red, then ColorBrewer's Dark2
+ * (https://colorbrewer2.org/#type=qualitative&scheme=Dark2&n=7)
+ */
 const OPERATOR_COLORS = [
   "#c8102e",
   "#1b9e77",
