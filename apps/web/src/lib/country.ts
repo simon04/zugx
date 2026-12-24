@@ -36,25 +36,27 @@ export function completeCountry(c: Partial<Omit<CountryInfo, "id">> | undefined)
   );
 }
 
-/** the countries; an incomplete entry is left out (with a warning), not breaking the others */
+/** the countries by id (the order of the menu); an incomplete entry is left out (with a warning), not breaking the others */
 export const COUNTRIES: CountryInfo[] = Object.entries(
   countriesToml as Record<string, Partial<Omit<CountryInfo, "id">>>,
-).flatMap(([id, c]) => {
-  if (completeCountry(c))
-    return [
-      {
-        id,
-        name: c.name!,
-        uic: c.uic!,
-        timezone: c.timezone!,
-        ...(c.licence ? { licence: c.licence } : {}),
-        ...(c.vzgOnly ? { vzgOnly: true } : {}),
-        ...(c.dataUntil ? { dataUntil: c.dataUntil } : {}),
-      },
-    ];
-  console.warn(`zugx: country "${id}" in countries.toml is incomplete, left out`);
-  return [];
-});
+)
+  .toSorted(([a], [b]) => a.localeCompare(b))
+  .flatMap(([id, c]) => {
+    if (completeCountry(c))
+      return [
+        {
+          id,
+          name: c.name!,
+          uic: c.uic!,
+          timezone: c.timezone!,
+          ...(c.licence ? { licence: c.licence } : {}),
+          ...(c.vzgOnly ? { vzgOnly: true } : {}),
+          ...(c.dataUntil ? { dataUntil: c.dataUntil } : {}),
+        },
+      ];
+    console.warn(`zugx: country "${id}" in countries.toml is incomplete, left out`);
+    return [];
+  });
 
 export const DEFAULT_COUNTRY = "at";
 const known = (id: unknown): id is string => COUNTRIES.some((c) => c.id === id);
