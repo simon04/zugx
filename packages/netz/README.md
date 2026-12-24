@@ -235,7 +235,7 @@ Only the Netzgrafiks: `vpx packages/netz/src/build.ts --netz-only [--regions=AT-
   enters/starts, `dep` null where it leaves/ends within the corridor. `dir` 1 = increasing km.
 - Corridors are defined by anchor stations (`src/corridors.ts`): Westbahn (Wien Hbf – Meidling –
   Tullnerfeld – St. Pölten – … – Salzburg), Südbahn (Wien Hbf – Baden – Wiener Neustadt –
-  Semmering – Bruck/Mur – Graz), Koralmbahn (Graz – Weststeiermark – St. Paul – Klagenfurt –
+  Semmering – Bruck/Mur – Graz), Koralmbahn (Graz – Hengsberg – Weststeiermark – St. Paul – Klagenfurt –
   Villach), Brenner (Kufstein – Wörgl – Jenbach – Innsbruck – Brennero).
 - Stations: anchors plus every station served between two consecutive anchors by a trip stopping
   at both — unless that trip's anchor-to-anchor distance is > 12 % longer than the shortest (a

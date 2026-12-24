@@ -131,6 +131,8 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
     name: "Koralmbahn Graz – Klagenfurt – Villach",
     anchors: [
       "Pat:46:3040", // Graz Hbf
+      // on the new line only: else the GKB trains via Lieboch, about as long, bring their stops
+      "Pat:46:8499", // Hengsberg
       "Pat:46:30077", // Weststeiermark
       "Pat:42:3721", // St. Paul im Lavanttal
       "Pat:42:3831", // Kühnsdorf-Klopeiner See
