@@ -1281,7 +1281,7 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
           {{ $t("trains.today") }}
         </button>
       </span>
-      <span class="flex items-center gap-1">
+      <span class="flex flex-wrap items-center gap-1">
         <button
           class="btn"
           v-tip="`${$t('bf.hourEarlier')} (↑)`"
