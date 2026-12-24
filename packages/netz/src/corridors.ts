@@ -249,6 +249,8 @@ const ZUGX_CORRIDORS: CorridorDef[] = [
     name: "GKB Graz – Deutschlandsberg – Wies-Eibiswald",
     anchors: [
       "Pat:46:3040", // Graz Hbf
+      // on the old line only: else the S-Bahn on the Koralmbahn brings its stops (Hengsberg)
+      "Pat:46:1278", // Lieboch
       "Pat:46:3146", // Wettmannstätten
       "Pat:46:1497", // Deutschlandsberg Stadt
       "Pat:46:1291", // Wies-Eibiswald
