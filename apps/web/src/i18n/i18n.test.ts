@@ -2,9 +2,7 @@ import "vue"; // load Vue before the DOM stubs below (it probes `document` at lo
 import { beforeAll, describe, expect, it, vi } from "vite-plus/test";
 import de from "./de.ts";
 import en from "./en.ts";
-import es from "./es.ts";
-import it_ from "./it.ts";
-import sl from "./sl.ts";
+import { LOCALES } from "./locales.ts";
 
 // the module reads browser globals at load time
 vi.stubGlobal("localStorage", { getItem: () => null, setItem: () => {} });
@@ -20,12 +18,19 @@ const shape = (o: unknown, p = ""): string[] =>
     ? Object.entries(o).flatMap(([k, v]) => shape(v, `${p}${k}.`))
     : [`${p.slice(0, -1)}:${Array.isArray(o) ? `[${o.length}]` : typeof o}`];
 
+/** the placeholders of each message (in any order, once each) */
+const placeholders = (o: unknown, p = ""): string[] =>
+  typeof o === "object" && o
+    ? Object.entries(o).flatMap(([k, v]) => placeholders(v, `${p}${k}.`))
+    : [`${p}${[...new Set(String(o).match(/\{\w+\}/g))].toSorted().join()}`];
+
 describe("i18n", () => {
-  it("de, it, sl and es have exactly the keys of en", () => {
-    expect(shape(de)).toEqual(shape(en));
-    expect(shape(it_)).toEqual(shape(en));
-    expect(shape(sl)).toEqual(shape(en));
-    expect(shape(es)).toEqual(shape(en));
+  it.each(LOCALES)("%s has exactly the keys and placeholders of en", async (l) => {
+    await i18n.loadLocale(l);
+    i18n.setLocale(l);
+    const all = Object.fromEntries(Object.keys(en).map((k) => [k, i18n.tm(k as keyof typeof en)]));
+    expect(shape(all)).toEqual(shape(en));
+    expect(placeholders(all)).toEqual(placeholders(en));
   });
   it("interpolates named params, missing params stay visible", () => {
     i18n.setLocale("en");

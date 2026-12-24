@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // End-user help: all views and features, keyboard shortcuts, where the data comes from.
-// German, English, Slovenian and Spanish (Italian UI shows the English text).
+// German, English, Slovenian and Spanish (the other languages show the English text).
 import { useI18n } from "../i18n/index.ts";
 const { locale } = useI18n();
 </script>

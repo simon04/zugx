@@ -8,8 +8,8 @@ import { CACHE_DIR, REPO_ROOT } from "./feed.ts";
 
 export interface Country {
   id: string;
-  /** name per app language (UI, data headers) */
-  name: { de: string; en: string; it: string; sl: string; es: string };
+  /** name per app language (UI: apps/web/src/i18n/locales.ts; data headers: de, en) */
+  name: { de: string; en: string } & Record<string, string>;
   /** UIC country code: station ids (HAFAS/UIC) of this country start with it, e.g. "81" */
   uic: string;
   timezone: string;

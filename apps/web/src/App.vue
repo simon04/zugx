@@ -5,21 +5,19 @@ import { useRoute, useRouter } from "vue-router";
 import CommandPalette from "./components/CommandPalette.vue";
 import ModalDialog from "./components/ModalDialog.vue";
 import DebugPanel from "./components/DebugPanel.vue";
-import { locale, LOCALES, setLocale, type Locale, type MessageKey } from "./i18n/index.ts";
+import {
+  locale,
+  LOCALE_NAMES,
+  LOCALES,
+  setLocale,
+  type Locale,
+  type MessageKey,
+} from "./i18n/index.ts";
 import { useKeys } from "./lib/keys.ts";
 import { state } from "./lib/store.ts";
 import { scheme, toggleScheme } from "./lib/theme.ts";
 import { liveAvailable, liveMode } from "./lib/live.ts";
 import { COUNTRIES, country, hasTimetable } from "./lib/country.ts";
-
-/** each language in its own name (the language menu) */
-const LOCALE_NAMES: Record<Locale, string> = {
-  en: "English",
-  de: "Deutsch",
-  it: "Italiano",
-  sl: "Slovenščina",
-  es: "Español",
-};
 
 const router = useRouter();
 const route = useRoute();

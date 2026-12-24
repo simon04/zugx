@@ -577,7 +577,7 @@ test("command palette is a native modal dialog (Esc and backdrop close it)", asy
 
 test("accessibility basics: lang, skip link, named controls", async ({ page }) => {
   await page.goto("/station/8103000");
-  await expect(page.locator("html")).toHaveAttribute("lang", /^(en|de|it|sl|es)$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", /^[a-z]{2}$/);
   // the app must have rendered (under load, Tab could otherwise land before it exists)
   await expect(page.locator("h1").first()).toBeVisible();
   await page.locator("body").focus();

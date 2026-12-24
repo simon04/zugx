@@ -4,6 +4,7 @@ import { fromLocalInput, toLocalInput, viennaDate, viennaMinutes } from "./forma
 import { normalize, searchKeys } from "./normalize.ts";
 import { categoryBadgeColor } from "./products.ts";
 import countriesToml from "@zugx/gtfs/countries.toml";
+import { LOCALE_NAMES } from "../i18n/locales.ts";
 import {
   COUNTRIES,
   completeCountry,
@@ -178,7 +179,7 @@ describe("countries are independent", () => {
     expect(COUNTRIES.length).toBe(Object.keys(countriesToml).length);
   });
   it("a VzG-only country needs no licence, and its stations count as abroad", () => {
-    const name = { de: "Ungarn", en: "Hungary", it: "Ungheria", sl: "Madžarska", es: "Hungría" };
+    const name = LOCALE_NAMES; // any name per language
     const hu = { name, uic: "55", timezone: "Europe/Budapest" };
     expect(completeCountry(hu)).toBe(false);
     expect(completeCountry({ ...hu, vzgOnly: true })).toBe(true);

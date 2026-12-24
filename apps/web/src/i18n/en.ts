@@ -1,7 +1,7 @@
 export default {
   app: {
     tagline:
-      "Trains in Austria, Germany, Switzerland, Italy, Croatia, Finland, Norway, Sweden, Denmark, Estonia, Latvia, Lithuania, Romania, Slovenia and Spain, fast. Departures, connections, train runs – live.",
+      "Trains in Austria, Germany, Switzerland, Italy, Croatia, Finland, Norway, Sweden, Denmark, Estonia, Latvia, Lithuania, Romania, Slovenia, Spain, Hungary and France, fast. Departures, connections, train runs – live.",
   },
   stations: {
     title: "Stations",

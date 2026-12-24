@@ -4,10 +4,11 @@
 import { useLocalStorage } from "@vueuse/core";
 import { computed } from "vue";
 import countriesToml from "@zugx/gtfs/countries.toml";
+import { LOCALES, type Locale } from "../i18n/locales.ts";
 
 export interface CountryInfo {
   id: string;
-  name: { de: string; en: string; it: string; sl: string; es: string };
+  name: Record<Locale, string>;
   /** UIC country code: its HAFAS station ids start with it ("81", "79") */
   uic: string;
   /** time zone of its timetable */
@@ -30,7 +31,7 @@ export function completeCountry(c: Partial<Omit<CountryInfo, "id">> | undefined)
     !!c.uic &&
     !!c.timezone &&
     !!c.name &&
-    (["de", "en", "it", "sl", "es"] as const).every((l) => !!c.name![l]) &&
+    LOCALES.every((l) => !!c.name![l]) &&
     (c.vzgOnly === true ||
       (!!c.licence && (["name", "url", "source", "page"] as const).every((k) => !!c.licence![k])))
   );

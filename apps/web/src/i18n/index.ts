@@ -5,9 +5,9 @@
 import { useLocalStorage } from "@vueuse/core";
 import { shallowReactive, watch, watchEffect, type App } from "vue";
 import en from "./en.ts";
+import { LOCALES, type Locale } from "./locales.ts";
 
-export const LOCALES = ["en", "de", "it", "sl", "es"] as const;
-export type Locale = (typeof LOCALES)[number];
+export { LOCALE_NAMES, LOCALES, type Locale } from "./locales.ts";
 
 type Messages = typeof en;
 const LOADERS: Record<Exclude<Locale, "en">, () => Promise<{ default: Messages }>> = {
@@ -15,6 +15,17 @@ const LOADERS: Record<Exclude<Locale, "en">, () => Promise<{ default: Messages }
   it: () => import("./it.ts"),
   sl: () => import("./sl.ts"),
   es: () => import("./es.ts"),
+  fr: () => import("./fr.ts"),
+  ro: () => import("./ro.ts"),
+  hr: () => import("./hr.ts"),
+  fi: () => import("./fi.ts"),
+  nb: () => import("./nb.ts"),
+  sv: () => import("./sv.ts"),
+  da: () => import("./da.ts"),
+  et: () => import("./et.ts"),
+  lv: () => import("./lv.ts"),
+  lt: () => import("./lt.ts"),
+  hu: () => import("./hu.ts"),
 };
 /** the messages loaded so far (reactive: a locale's arriving re-renders what fell back) */
 const MESSAGES = shallowReactive<Partial<Record<Locale, Messages>>>({ en });
@@ -52,7 +63,8 @@ const isLocale = (l: unknown): l is Locale => (LOCALES as readonly unknown[]).in
 /** the browser's language, if supported, else English */
 function browserLocale(): Locale {
   for (const l of navigator.languages ?? [navigator.language]) {
-    const short = l.slice(0, 2) as Locale;
+    // Norwegian: "no" and Nynorsk get Bokmål
+    const short = l.slice(0, 2).replace(/^n[on]$/, "nb") as Locale;
     if (LOCALES.includes(short)) return short;
   }
   return "en";
@@ -109,6 +121,6 @@ declare module "vue" {
   }
 }
 
-/** HAFAS language code for the current locale (ÖBB HAFAS has no Slovenian or Spanish: English texts) */
-export const hafasLang = () =>
-  ({ en: "eng", de: "deu", it: "ita", sl: "eng", es: "eng" } as const)[locale.value];
+/** HAFAS language code for the current locale (the others get ÖBB HAFAS's English texts) */
+export const hafasLang = (): "deu" | "eng" | "ita" =>
+  locale.value === "de" ? "deu" : locale.value === "it" ? "ita" : "eng";
