@@ -37,7 +37,15 @@ describe("punctuality", () => {
 
   it("summarizes a train's runs", () => {
     const delays = [...Array(18).fill(2), 5.4, 5.5, 60, 90, -0.4, -0.4];
-    expect(summarize(delays, 3)).toEqual([24, 88, 2, 6, 3]);
+    expect(summarize(delays, 3)).toEqual([
+      24,
+      88,
+      2,
+      6,
+      3,
+      // -0.4 twice, 2 min 18 times, 5.4, 5.5, 60, 90
+      [8, 8, 8, 83, 83, 83, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 96, 100],
+    ]);
     expect(Object.is(summarize(Array(MIN_RUNS).fill(-0.4), 0)![2], 0)).toBe(true);
     expect(summarize(Array(MIN_RUNS - 1).fill(0), 0)).toBeUndefined();
   });
@@ -51,7 +59,8 @@ describe("punctuality", () => {
     p.add(run({ day: day(40), arrActual: "", depActual: "" }));
     const files = p.files();
     expect(files.map((f) => [f.year, f.from, f.days])).toEqual([[2026, "2025-12-14", 41]]);
-    expect(files[0]!.trains["113"]).toEqual([40, 100, 4, 4, 1]);
+    expect(files[0]!.trains["113"]).toEqual([40, 100, 4, 4, 1, [0, 0, 0, 0, 100]]);
+    expect(files[0]!.all).toEqual(files[0]!.trains["113"]);
   });
 });
 
@@ -63,8 +72,15 @@ describe.each(readdirSync(dir).filter((f) => /^punctuality-\d{4}\.toml$/.test(f)
     expect(yearOf(f.from)).toBe(f.year);
     expect(yearOf(f.to)).toBe(f.year);
     const bad = Object.entries(f.trains).filter(
-      ([nr, [n, share, median, p90, cancelled]]) =>
-        !/^\d+$/.test(nr) || n < MIN_RUNS || n + cancelled > f.days || share > 100 || p90 < median,
+      ([nr, [n, share, median, p90, cancelled, dist]]) =>
+        !/^\d+$/.test(nr) ||
+        n < MIN_RUNS ||
+        n + cancelled > f.days ||
+        share > 100 ||
+        p90 < median ||
+        dist.some((x, i) => x < (dist[i - 1] ?? 0) || x > 100) ||
+        share < dist[Math.min(5, dist.length - 1)]! ||
+        share > (dist[6] ?? 100),
     );
     expect(bad).toEqual([]);
     expect(Object.keys(f.trains).length).toBeGreaterThan(5000);

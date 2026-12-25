@@ -13,7 +13,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { CsvParser, dataDir, newestInCache, streamZip, timetableYear } from "@zugx/gtfs";
 import { readToml, sortKeys, writeToml } from "@zugx/toml";
-import type { PunctualityFile, PunctualityRow } from "./index.ts";
+import { DELAY_STEPS, type PunctualityFile, type PunctualityRow } from "./index.ts";
 
 /** late from 5:30 min on, as ÖBB counts it */
 const LATE_MIN = 5.5;
@@ -59,15 +59,19 @@ const quantile = (sorted: number[], q: number) =>
 export function summarize(delays: number[], cancelled: number): PunctualityRow | undefined {
   if (delays.length < MIN_RUNS) return undefined;
   const s = [...delays].sort((a, b) => a - b);
-  const onTime = s.filter((d) => d < LATE_MIN).length;
+  /** share of runs less than `min` minutes late, % */
+  const below = (min: number) => Math.round((100 * s.filter((d) => d < min).length) / s.length);
+  const distribution = DELAY_STEPS.map(below);
+  const full = distribution.indexOf(100);
   // `+ 0`: no negative zero in the file
   const round = (d: number) => Math.round(d) + 0;
   return [
     s.length,
-    Math.round((100 * onTime) / s.length),
+    below(LATE_MIN),
     round(quantile(s, 0.5)),
     round(quantile(s, 0.9)),
     cancelled,
+    full < 0 ? distribution : distribution.slice(0, full + 1),
   ];
 }
 
@@ -101,6 +105,7 @@ export class Punctuality {
     return [...this.years]
       .sort(([a], [b]) => a - b)
       .filter(([, y]) => y.days.size >= MIN_DAYS)
+      .filter(([, y]) => [...y.trains.values()].some((t) => t.delays.length >= MIN_RUNS))
       .map(([year, y]) => {
         const days = [...y.days].sort();
         const trains: Record<string, PunctualityRow> = {};
@@ -108,12 +113,17 @@ export class Punctuality {
           const row = summarize(t.delays, t.cancelled);
           if (row) trains[nr] = row;
         }
+        const all = [...y.trains.values()];
         return {
           year,
           from: days[0]!,
           to: days.at(-1)!,
           days: days.length,
           source: "ÖBB-Infrastruktur AG, Zugfahrten (CC BY 3.0 AT)",
+          all: summarize(
+            all.flatMap((t) => t.delays),
+            all.reduce((n, t) => n + t.cancelled, 0),
+          )!,
           trains: sortKeys(trains),
         };
       });

@@ -136,7 +136,8 @@ export const runsBucket = (nr: string) => nr.replace(/\D/g, "").padStart(2, "0")
 /**
  * punctuality of one train at its last point in Austria: measured runs, share of them less than
  * 5:30 min late (%), median delay, delay not exceeded by 9 of 10 runs (whole minutes), cancelled
- * runs (not among the measured ones)
+ * runs (not among the measured ones), and the distribution: share of runs (%) less than
+ * {@link DELAY_STEPS} minutes late, up to the first 100
  */
 export type PunctualityRow = [
   runs: number,
@@ -144,7 +145,10 @@ export type PunctualityRow = [
   median: number,
   p90: number,
   cancelled: number,
+  distribution: number[],
 ];
+/** minutes of the punctuality distribution (between 5 and 6 the row's onTime: 5.5) */
+export const DELAY_STEPS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 90, 120];
 
 /** data/punctuality-<year>.toml (src/punctuality.ts), by train number */
 export interface PunctualityFile {
@@ -155,5 +159,7 @@ export interface PunctualityFile {
   to: string;
   days: number;
   source: string;
+  /** all runs of all trains together */
+  all: PunctualityRow;
   trains: Record<string, PunctualityRow>;
 }
