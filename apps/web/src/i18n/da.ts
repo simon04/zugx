@@ -178,6 +178,11 @@ export default {
       p90: "9 ud af 10 ture højst {delay}",
       cancelled: "{n} af {total} aflyst",
       basis: "Ved sidste målepunkt i Østrig, {runs} ture i køreplan {year} ({from} – {to})",
+      curve: "Ture med mindre forsinkelse end …",
+      delay: "Forsinkelse",
+      lateTip:
+        "Et tog regnes som forsinket fra 5 minutter og 30 sekunder, som hos ÖBB. Derunder er det rettidigt.",
+      all: "alle tog i Østrig",
     },
   },
   him: {

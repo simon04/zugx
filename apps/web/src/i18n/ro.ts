@@ -181,6 +181,11 @@ export default {
       cancelled: "anulate {n} din {total}",
       basis:
         "La ultimul punct de măsurare din Austria; circulații în mersul trenurilor {year}: {runs} ({from} – {to})",
+      curve: "Curse cu întârziere mai mică de …",
+      delay: "Întârziere",
+      lateTip:
+        "Un tren este considerat întârziat de la 5 minute și 30 de secunde, ca la ÖBB. Sub această limită este punctual.",
+      all: "toate trenurile din Austria",
     },
   },
   him: {

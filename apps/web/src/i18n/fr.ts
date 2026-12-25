@@ -188,6 +188,11 @@ export default {
       cancelled: "{n} sur {total} supprimées",
       basis:
         "Au dernier point de mesure en Autriche, {runs} circulations au service {year} ({from} – {to})",
+      curve: "Circulations avec un retard inférieur à …",
+      delay: "Retard",
+      lateTip:
+        "Un train est compté en retard à partir de 5 min 30 s, comme aux ÖBB. En dessous, il est à l’heure.",
+      all: "tous les trains en Autriche",
     },
   },
   him: {

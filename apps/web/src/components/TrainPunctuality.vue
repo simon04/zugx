@@ -2,11 +2,12 @@
 // Box "Pünktlichkeit" on the train page: how late this train number usually is at its last point
 // in Austria (ÖBB-Infrastruktur open data, see lib/punctuality.ts). Hidden without statistics.
 import { computed, shallowRef, watch } from "vue";
+import PunctualityCurve from "./PunctualityCurve.vue";
 import { useI18n } from "../i18n/index.ts";
 import { fmtSignedDelay } from "../lib/delay.ts";
 import { punctualityOf, type Punctuality } from "../lib/punctuality.ts";
 
-const props = defineProps<{ nr: string; day: string }>();
+const props = defineProps<{ nr: string; name: string; day: string }>();
 const { locale } = useI18n();
 
 const stats = shallowRef<Punctuality>();
@@ -49,6 +50,7 @@ const date = (iso: string) =>
         }}</template
       >
     </p>
+    <PunctualityCurve :name="name" :curve="stats.curve" :all="stats.allCurve" class="my-2" />
     <p class="muted m-0 mt-1">
       {{
         $t("trip.punctuality.basis", {

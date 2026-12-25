@@ -222,6 +222,7 @@ function goDay(delta: number) {
       <TrainPunctuality
         v-if="inAustria && tripDate"
         :nr="trip.line.trainNumber ?? trip.line.number"
+        :name="trainName"
         :day="tripDate"
         class="card my-2 p-2"
       />

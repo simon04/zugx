@@ -179,6 +179,11 @@ export default {
       cancelled: "peruttu {n}/{total}",
       basis:
         "Viimeisessä mittauspisteessä Itävallassa, ajokertoja {runs}, aikataulukausi {year} ({from} – {to})",
+      curve: "Vuorot, joiden myöhästyminen on alle …",
+      delay: "Myöhästyminen",
+      lateTip:
+        "Juna lasketaan myöhässä olevaksi 5 minuutista 30 sekunnista alkaen, kuten ÖBB:llä. Sitä pienempi ero on ajoissa.",
+      all: "kaikki junat Itävallassa",
     },
   },
   him: {

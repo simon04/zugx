@@ -178,6 +178,11 @@ export default {
       p90: "9 no 10 reisiem ne vairāk kā {delay}",
       cancelled: "atcelti {n} no {total}",
       basis: "Pēdējā mērījumu punktā Austrijā, reisi: {runs}, saraksta gads {year} ({from} – {to})",
+      curve: "Reisi ar kavējumu, mazāku par …",
+      delay: "Kavējums",
+      lateTip:
+        "Vilciens skaitās kavējies no 5 minūtēm 30 sekundēm, kā to uzskaita ÖBB. Zem šīs robežas tas ir laikā.",
+      all: "visi vilcieni Austrijā",
     },
   },
   him: {

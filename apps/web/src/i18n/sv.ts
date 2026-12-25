@@ -179,6 +179,11 @@ export default {
       p90: "9 av 10 turer högst {delay}",
       cancelled: "{n} av {total} inställda",
       basis: "Vid sista mätpunkten i Österrike, {runs} turer i tidtabellen {year} ({from} – {to})",
+      curve: "Turer med mindre försening än …",
+      delay: "Försening",
+      lateTip:
+        "Ett tåg räknas som försenat från 5 minuter och 30 sekunder, som hos ÖBB. Under det är det i tid.",
+      all: "alla tåg i Österrike",
     },
   },
   him: {

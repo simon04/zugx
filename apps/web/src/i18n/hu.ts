@@ -187,6 +187,11 @@ export default {
       cancelled: "{total} közlekedésből {n} kimaradt",
       basis:
         "Az utolsó ausztriai mérési ponton, {runs} közlekedés, menetrendi év: {year} ({from} – {to})",
+      curve: "Menetek ennél kisebb késéssel: …",
+      delay: "Késés",
+      lateTip:
+        "A vonat 5 perc 30 másodperctől számít késettnek, ahogy az ÖBB is számolja. Ez alatt pontos.",
+      all: "minden vonat Ausztriában",
     },
   },
   him: {

@@ -182,6 +182,11 @@ export default {
       cancelled: "{n} von {total} ausgefallen",
       basis:
         "Am letzten Messpunkt in Österreich, {runs} Fahrten im Fahrplan {year} ({from} – {to})",
+      curve: "Fahrten mit weniger Verspätung als …",
+      delay: "Verspätung",
+      lateTip:
+        "Als verspätet zählt ein Zug ab 5 Minuten 30 Sekunden, wie bei der ÖBB. Darunter gilt er als pünktlich.",
+      all: "alle Züge in Österreich",
     },
   },
   him: {

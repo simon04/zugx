@@ -182,6 +182,11 @@ export default {
       cancelled: "{n} de {total} suprimidos",
       basis:
         "En su último punto de medición en Austria, {runs} viajes en el horario {year} ({from} – {to})",
+      curve: "Viajes con un retraso inferior a …",
+      delay: "Retraso",
+      lateTip:
+        "Un tren cuenta como retrasado a partir de 5 minutos y 30 segundos, como en ÖBB. Por debajo es puntual.",
+      all: "todos los trenes en Austria",
     },
   },
   him: {

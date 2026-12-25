@@ -179,6 +179,11 @@ export default {
       cancelled: "{n} av {total} innstilt",
       basis:
         "Ved siste målepunkt i Østerrike, {runs} turer i ruteplanen for {year} ({from} – {to})",
+      curve: "Turer med mindre forsinkelse enn …",
+      delay: "Forsinkelse",
+      lateTip:
+        "Et tog regnes som forsinket fra 5 minutter og 30 sekunder, slik ÖBB teller. Under dette er det i rute.",
+      all: "alle tog i Østerrike",
     },
   },
   him: {

@@ -180,6 +180,11 @@ export default {
       cancelled: "tühistatud {n}/{total}",
       basis:
         "Viimases mõõtepunktis Austrias, sõite: {runs}, sõiduplaaniaasta {year} ({from} – {to})",
+      curve: "Sõidud, mille hilinemine on alla …",
+      delay: "Hilinemine",
+      lateTip:
+        "Rong loetakse hilinenuks alates 5 minutist ja 30 sekundist, nagu ÖBB arvestab. Alla selle on rong õigel ajal.",
+      all: "kõik rongid Austrias",
     },
   },
   him: {

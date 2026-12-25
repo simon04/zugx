@@ -179,6 +179,11 @@ export default {
       cancelled: "odpovedanih {n} od {total}",
       basis:
         "Na zadnji merilni točki v Avstriji, število voženj v voznem redu {year}: {runs} ({from} – {to})",
+      curve: "Vožnje z manjšo zamudo od …",
+      delay: "Zamuda",
+      lateTip:
+        "Vlak velja za zamujajočega od 5 minut in 30 sekund naprej, kot pri ÖBB. Pod tem je točen.",
+      all: "vsi vlaki v Avstriji",
     },
   },
   him: {

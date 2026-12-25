@@ -179,6 +179,11 @@ export default {
       cancelled: "otkazano {n} od {total}",
       basis:
         "Na posljednjoj mjernoj točki u Austriji, broj vožnji: {runs}, vozni red {year} ({from} – {to})",
+      curve: "Vožnje s kašnjenjem manjim od …",
+      delay: "Kašnjenje",
+      lateTip:
+        "Vlak se smatra zakašnjelim od 5 minuta i 30 sekundi, kao kod ÖBB-a. Ispod toga je točan.",
+      all: "svi vlakovi u Austriji",
     },
   },
   him: {

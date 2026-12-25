@@ -181,6 +181,11 @@ export default {
       cancelled: "{n} su {total} soppresse",
       basis:
         "All’ultimo punto di misura in Austria, {runs} corse nell’orario {year} ({from} – {to})",
+      curve: "Corse con un ritardo inferiore a …",
+      delay: "Ritardo",
+      lateTip:
+        "Un treno è considerato in ritardo a partire da 5 minuti e 30 secondi, come per le ÖBB. Al di sotto è puntuale.",
+      all: "tutti i treni in Austria",
     },
   },
   him: {

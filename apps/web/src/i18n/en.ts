@@ -179,6 +179,11 @@ export default {
       cancelled: "{n} of {total} cancelled",
       basis:
         "At its last measuring point in Austria, {runs} runs in the {year} timetable ({from} – {to})",
+      curve: "Runs with less delay than …",
+      delay: "Delay",
+      lateTip:
+        "A train counts as late from 5 min 30 s on, as ÖBB counts it. Below that it is on time.",
+      all: "all trains in Austria",
     },
   },
   him: {

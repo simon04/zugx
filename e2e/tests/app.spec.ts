@@ -28,6 +28,12 @@ test("station and train page show ÖBB-Infrastruktur data", async ({ page }) => 
   await expect(page.locator("section.card", { hasText: "ÖBB-Infrastruktur AG" })).toContainText(
     /\d+ % /,
   );
+  // its distribution: the arrow keys read it off, from 5:30 on
+  const curve = page.locator("figure", { hasText: "all trains in Austria" });
+  await curve.locator("svg").press("ArrowRight");
+  await expect(curve.locator(".readout")).toContainText(/< 5:30.*\d+ %/);
+  await curve.locator("svg").press("ArrowRight");
+  await expect(curve.locator(".readout")).toContainText(/< 6′.*\d+ %/);
 });
 
 test("journeys render timeline and details", async ({ page }) => {

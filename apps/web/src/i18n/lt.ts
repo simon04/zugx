@@ -186,6 +186,11 @@ export default {
       cancelled: "atšaukta {n} iš {total}",
       basis:
         "Paskutiniame matavimo punkte Austrijoje, reisų: {runs}, {year} m. tvarkaraštis ({from} – {to})",
+      curve: "Reisai, vėlavę mažiau nei …",
+      delay: "Vėlavimas",
+      lateTip:
+        "Traukinys laikomas vėluojančiu nuo 5 minučių 30 sekundžių, kaip skaičiuoja ÖBB. Mažiau – jis punktualus.",
+      all: "visi traukiniai Austrijoje",
     },
   },
   him: {
