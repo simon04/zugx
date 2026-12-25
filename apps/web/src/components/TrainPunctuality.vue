@@ -32,9 +32,11 @@ const date = (iso: string) =>
   <section v-if="stats" class="text-xs" :aria-label="$t('trip.punctuality.title')">
     <h2 class="muted m-0 mb-1 text-xs uppercase">{{ $t("trip.punctuality.title") }}</h2>
     <p class="m-0 text-sm">
-      <strong :class="cls" v-tip="$t('trip.punctuality.onTimeTip')">{{
-        $t("trip.punctuality.onTime", { share: stats.onTime })
-      }}</strong>
+      <strong :class="cls"
+        ><abbr v-tip="$t('trip.punctuality.onTimeTip')">{{
+          $t("trip.punctuality.onTime", { share: stats.onTime })
+        }}</abbr></strong
+      >
       · {{ $t("trip.punctuality.typical", { delay: fmtSignedDelay(stats.median) }) }} ·
       {{ $t("trip.punctuality.p90", { delay: fmtSignedDelay(stats.p90) }) }}
       <template v-if="stats.cancelled">
