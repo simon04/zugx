@@ -254,7 +254,8 @@ export default defineConfig({
       manifest: {
         name: "zugx",
         short_name: "zugx",
-        description: "Austrian trains, fast: departures, connections, train runs, live",
+        description:
+          "Trains in Austria and more of Europe, fast: departures, connections, train runs, live",
         theme_color: "#0b0d10",
         background_color: "#0b0d10",
         display: "standalone",
