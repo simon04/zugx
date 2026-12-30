@@ -133,6 +133,8 @@ const CAT_COLORS: Record<string, string> = {
   SZ: "#5a7590",
   HÉV: "#1659c9",
   TT: "#1659c9",
+  // Germany, Switzerland, Romania …: Regional-Express, the same level as REX
+  RE: "#2a7a2e",
 };
 
 const PRODUCT_COLORS: Record<ProductId, string> = {
@@ -164,13 +166,13 @@ const DARK: Record<string, string> = {
   "#4b4f55": "#d0d4d8", // ICE
   "#26296b": "#aab0ff", // NJ/EN
   "#8448b8": "#b07fea", // IR/CJX
-  "#2a7a2e": "#4fb052", // REX
+  "#2a7a2e": "#4fb052", // REX/RE
   "#5a7590": "#7f9cc0", // R
   "#1659c9": "#2f7ff0", // S
   "#b35800": "#f0902a", // private long-distance
   "#795548": "#a58670", // rail replacement
   "#6b6b6b": "#7a7a7a", // bus, other
-  "#2773d1": "#5a9ae8", // other regional (RE, RB …)
+  "#2773d1": "#5a9ae8", // other regional (RB, IRE …)
 };
 /** a badge colour as line/text colour for the current scheme */
 const onSurface = (hex: string) => (scheme.value === "dark" ? (DARK[hex] ?? hex) : hex);

@@ -957,7 +957,7 @@ Request (planner feedback): colours by offer level as common in Austrian timetab
 
 Root causes: four medium-dark reds (RJX, RJ, EC/IC, D); the white-text limit; red/green is the classic CVD pair.
 
-**Adopted badge palette** (light; all ≥ 4.5:1 with white): RJX `#b8157a` (magenta), RJ `#d0102a` (red; swapped with RJX on planner feedback, current usage), EC/IC/D `#7d1a14` (brown-red, one colour), ICE `#4b4f55`, NJ/EN `#26296b`, IR/CJX `#8448b8`, REX `#2a7a2e`, R `#5a7590`, S `#1659c9`, private long-distance `#b35800`, rail replacement `#795548`, bus/other `#6b6b6b`. Remaining pairs below the targets:
+**Adopted badge palette** (light; all ≥ 4.5:1 with white): RJX `#b8157a` (magenta), RJ `#d0102a` (red; swapped with RJX on planner feedback, current usage), EC/IC/D `#7d1a14` (brown-red, one colour), ICE `#4b4f55`, NJ/EN `#26296b`, IR/CJX `#8448b8`, REX/RE `#2a7a2e`, R `#5a7590`, S `#1659c9`, private long-distance `#b35800`, rail replacement `#795548`, bus/other `#6b6b6b`. Remaining pairs below the targets:
 
 | Pair                          | ΔE normal | ΔE CVD  | Note                                                |
 | ----------------------------- | --------- | ------- | --------------------------------------------------- |

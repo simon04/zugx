@@ -155,8 +155,8 @@ const { locale } = useI18n();
         Aufenthalte. Ein Klick auf einen Zug (im Diagramm oder in den Tabellen) öffnet seinen
         Zuglauf seitlich, Strg/⌘-Klick die ganze Zugseite. Die Farben folgen der Angebotsebene wie
         in der Fahrplanplanung üblich: RJX magenta, RJ rot, EC/IC braunrot, ICE dunkelgrau, IR und
-        CJX violett, REX grün, R graublau, S blau, Nightjet nachtblau, private Fernverkehrsanbieter
-        (WESTbahn, RegioJet) orange.
+        CJX violett, REX und RE grün, R graublau, S blau, Nightjet nachtblau, private
+        Fernverkehrsanbieter (WESTbahn, RegioJet) orange.
       </p>
       <ul>
         <li>
@@ -628,8 +628,9 @@ const { locale } = useI18n();
         svoje vrste; strme črte so počasne, navpični deli so postanki. Kliknite vlak (v diagramu ali
         tabelah), da se njegov potek odpre v stranski plošči, Ctrl/⌘ + klik za celotno stran vlaka.
         Barve sledijo ravni ponudbe, kot je običajno pri načrtovanju voznega reda: RJX magenta, RJ
-        rdeča, EC/IC rjavo-rdeča, ICE temno siva, IR in CJX vijolična, REX zelena, R sivo-modra, S
-        modra, Nightjet nočno modra, zasebni daljinski prevozniki (WESTbahn, RegioJet) oranžna.
+        rdeča, EC/IC rjavo-rdeča, ICE temno siva, IR in CJX vijolična, REX in RE zelena, R
+        sivo-modra, S modra, Nightjet nočno modra, zasebni daljinski prevozniki (WESTbahn, RegioJet)
+        oranžna.
       </p>
       <ul>
         <li>
@@ -1093,9 +1094,9 @@ const { locale } = useI18n();
         son lentas, los tramos verticales son paradas. Haga clic en un tren (en el gráfico o en las
         tablas) para abrir su recorrido en un panel lateral, Ctrl/⌘ + clic para la página completa
         del tren. Los colores siguen el nivel de oferta, como es habitual en la planificación de
-        horarios: RJX magenta, RJ rojo, EC/IC rojo pardo, ICE gris oscuro, IR y CJX violeta, REX
-        verde, R azul pizarra, S azul, Nightjet azul noche, operadores privados de larga distancia
-        (WESTbahn, RegioJet) naranja.
+        horarios: RJX magenta, RJ rojo, EC/IC rojo pardo, ICE gris oscuro, IR y CJX violeta, REX y
+        RE verde, R azul pizarra, S azul, Nightjet azul noche, operadores privados de larga
+        distancia (WESTbahn, RegioJet) naranja.
       </p>
       <ul>
         <li>
@@ -1571,8 +1572,8 @@ const { locale } = useI18n();
         steep lines are slow, vertical parts are stops. Click a train (in the chart or the tables)
         to open its run in a side panel, Ctrl/⌘-click for the full train page. Colours follow the
         offer level as usual in timetable planning: RJX magenta, RJ red, EC/IC brown-red, ICE dark
-        grey, IR and CJX violet, REX green, R slate blue, S blue, Nightjet night blue, private
-        long-distance operators (WESTbahn, RegioJet) orange.
+        grey, IR and CJX violet, REX and RE green, R slate blue, S blue, Nightjet night blue,
+        private long-distance operators (WESTbahn, RegioJet) orange.
       </p>
       <ul>
         <li>
