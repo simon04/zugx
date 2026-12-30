@@ -674,7 +674,9 @@ export const OEBB_CORRIDORS: CorridorDef[] = [
     id: "401",
     oebb: "401",
     // the branches to Buchs (430) and St. Margrethen show where they share the line
-    name: "Bludenz – Feldkirch – Bregenz – Lindau",
+    // REX 1 goes on to Friedrichshafen (from Reutin under another number, by the curve to Aeschach:
+    // it passes Insel, 1.5 km off, on the sheet only)
+    name: "Bludenz – Feldkirch – Bregenz – Lindau – Friedrichshafen",
     anchors: [
       "Pat:48:130", // Bludenz
       "Pat:48:817", // Feldkirch
@@ -682,6 +684,10 @@ export const OEBB_CORRIDORS: CorridorDef[] = [
       "Pat:48:452", // Bregenz
       "Pde:09776:1592", // Lindau-Reutin
       "Pde:09776:1546", // Lindau-Insel
+      "Pde:09776:9013", // Lindau-Aeschach
+      "Pde:09776:1824", // Wasserburg (Bodensee)
+      "Pde:08435:44160", // Langenargen
+      "Pde:08435:44002", // Friedrichshafen Stadt
     ],
   },
   {
