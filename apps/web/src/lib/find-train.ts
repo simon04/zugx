@@ -8,6 +8,7 @@
 import type { TripMatch, When } from "@zugx/hafas";
 import { api } from "./api.ts";
 import { country, countryOfStation } from "./country.ts";
+import { furthest } from "./furthest.ts";
 
 const RENFE = /^renfe/i;
 /** categories used as operator / own product names → HAFAS operator names */
@@ -43,7 +44,7 @@ export async function findTrains(
       (!cat || (op ? op.test(m.line.operator ?? "") : m.line.category.toUpperCase() === c)),
   );
   // by operator: other operators' trains of that number aren't candidates
-  const out = exact.length || op ? exact : found;
+  const out = furthest(exact.length || op ? exact : found);
   const home = (m: TripMatch) =>
     [m.origin?.id, m.destination?.id].some((id) => !!id && countryOfStation(id) === inCountry);
   return out.sort((a, b) => +home(b) - +home(a));
