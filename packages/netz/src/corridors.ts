@@ -1532,6 +1532,18 @@ function shapeBox(shape: Shape) {
   return b;
 }
 
+/**
+ * a passing time in tenths of a minute, never a whole minute (6 s beside it instead): the sheets
+ * tell passing from stopping by that (isPass in the web app), stops have whole minutes. Between
+ * the stops' times `from` and `to`; the same minute at both leaves no room for it.
+ */
+export function passTime(t: number, from: number, to: number): number {
+  const v = Math.round(t * 10);
+  if (v % 10 !== 0 || to <= from) return v / 10;
+  const later = v / 10 >= to ? false : v / 10 <= from || t * 10 >= v;
+  return (later ? v + 1 : v - 1) / 10;
+}
+
 export function passingPoints(
   feed: Feed,
   stations: CorridorStation[],
@@ -1632,7 +1644,7 @@ export function passingPoints(
       ps.forEach((p, k) => {
         acc += w[k]!;
         const t = a.dep + (acc / total) * (b.arr - a.dep);
-        const tm = Math.round(t * 10) / 10;
+        const tm = passTime(t, a.dep, b.arr);
         extra.push({ st: p.id, arr: tm, dep: tm, dist: p.alongM, pass: true });
       });
     }

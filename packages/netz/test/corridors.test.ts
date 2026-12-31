@@ -8,6 +8,7 @@ import {
   corridorStations,
   encodeDays,
   passingPoints,
+  passTime,
   shapeOnLine,
   speedOnLine,
 } from "../src/corridors.ts";
@@ -290,9 +291,12 @@ describe("passing points (trains running through a sheet without stopping)", () 
   const idx = new Map(stations.map((s, i) => [s.id, i]));
   const add = passingPoints(f, stations, new Map([["s", straight]]));
 
-  it("interpolates passing times by track distance", () => {
+  it("interpolates passing times by track distance, off the whole minutes of stops", () => {
     const t = add(express);
-    expect(t.stops.map((s) => [s.st, s.arr])).toEqual([
+    // 105, 110 … as good as exactly: 6 s beside them
+    const near = [105, 110, 115, 120].flatMap((m) => [m - 0.1, m + 0.1]);
+    expect(t.stops.filter((s) => s.pass).every((s) => near.includes(s.arr))).toBe(true);
+    expect(t.stops.map((s) => [s.st, Math.round(s.arr)])).toEqual([
       ["X", 100],
       ["A", 105],
       ["m1", 110],
@@ -303,6 +307,16 @@ describe("passing points (trains running through a sheet without stopping)", () 
     const runs = corridorRuns(t, idx);
     expect(runs).toHaveLength(1);
     expect(runs[0]!.pts.map((p) => p[0])).toEqual([0, 1, 2, 3]);
+  });
+
+  it("moves a passing time off a whole minute, staying between the stops", () => {
+    expect(passTime(105.04, 100, 125)).toBe(105.1);
+    expect(passTime(104.96, 100, 125)).toBe(104.9);
+    expect(passTime(99.99, 99, 100)).toBe(99.9);
+    expect(passTime(99.01, 99, 100)).toBe(99.1);
+    expect(passTime(105.32, 100, 125)).toBe(105.3);
+    // both stops in the same minute: no room
+    expect(passTime(100, 100, 100)).toBe(100);
   });
 
   it("weights passing times by the permitted speed where known", () => {
