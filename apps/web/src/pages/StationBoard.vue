@@ -251,6 +251,9 @@ watch(sel, (i) =>
       <RouterLink :to="`/station/${id}/tracks`" class="text-xs" v-tip="$t('tracks.linkTip')">{{
         $t("tracks.link")
       }}</RouterLink>
+      <RouterLink :to="`/station/${id}/clock`" class="text-xs" v-tip="$t('clock.linkTip')">{{
+        $t("clock.title")
+      }}</RouterLink>
       <div class="ml-auto flex gap-1">
         <button class="btn" :class="!arrivals && 'btn-on'" @click="setQuery({ arr: undefined })">
           {{ $t("board.departures") }}

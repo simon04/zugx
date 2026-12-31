@@ -46,6 +46,11 @@ export const router = createRouter({
       meta: { wide: true },
     },
     {
+      path: "/station/:id/clock",
+      component: () => import("./pages/StationClock.vue"),
+      meta: { wide: true },
+    },
+    {
       path: "/station/:id/plan",
       component: () => import("./pages/DeparturePoster.vue"),
       meta: { wide: true },

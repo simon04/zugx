@@ -7,6 +7,7 @@ Fast, mobile-friendly, information-dense timetable browser for trains in Austria
 - Train runs (Zuglauf) with delay profile and map; friendly URLs like `/train/RJX-162?d=2026-11-13`
 - **Live radar** of train positions
 - **Train index** of every train running in the selected country in the timetable year (`/trains`), with vehicle workings ("comes from / continues as") on the train page
+- **Node clock** (Knotenuhr) per station and day (`/station/<id>/clock`): which trains meet at which minute of the hour
 - **Track occupancy** per station and day (`/station/<id>/tracks`) and **timetable statistics** — train-km, train-hours, trains, operating days per category, operator, line; stops per station (`/stats`)
 - **Bildfahrplan** (time–distance diagrams) for every ÖBB Fahrplanbild, any day of the timetable year: live overlay, single/double track, Kursbuch-style timetable tables, a second-monitor mode, and **planning views** — Taktknoten and transfers (all lines at a station), crossings on single track, running-time reserve, punctuality, capacity (blocking times) and **path search** for an extra train; turnarounds of the vehicles
 - **Netzgrafik** of the integrated interval timetable (+ export for SBB's Netzgrafik-Editor)

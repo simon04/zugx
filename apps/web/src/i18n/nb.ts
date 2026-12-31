@@ -439,6 +439,15 @@ export default {
       stops: "Stopp",
     },
   },
+  clock: {
+    title: "Knutepunktsur",
+    linkTip: "Hvilke tog som møtes i hvilket minutt av timen, fra årsruteplanen",
+    takt: "Taktmønster",
+    taktTip:
+      "Det som gjentar seg i løpet av dagen: samme linje, retning og minutt minst {n} ganger",
+    note: "Ringen = én time. Hver bue er et tog fra ankomst (○) til avgang (●); en ○ alene ender her, en ● alene starter her. I taktmønsteret: jo kraftigere, jo oftere. Små ur: ankomster inni, avganger utenfor.",
+    noTakt: "Denne dagen gjentas ingen tog {n} ganger på samme minutt; velg en time.",
+  },
   tracks: {
     title: "Sporbelegging",
     link: "Sporbelegging",

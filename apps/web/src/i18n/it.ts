@@ -446,6 +446,15 @@ export default {
       stops: "Fermate",
     },
   },
+  clock: {
+    title: "Orologio di nodo",
+    linkTip: "Quali treni si incontrano a quale minuto dell’ora, dall’orario annuale",
+    takt: "Schema cadenzato",
+    taktTip: "Ciò che si ripete nel giorno: stessa linea, direzione e minuto almeno {n} volte",
+    note: "Anello = un’ora. Ogni arco è un treno dall’arrivo (○) alla partenza (●); un ○ da solo termina qui, un ● da solo ha origine qui. Nello schema cadenzato: più marcato, più frequente. Orologi piccoli: arrivi all’interno, partenze all’esterno.",
+    noTakt:
+      "In questo giorno nessun treno si ripete {n} volte allo stesso minuto; scegliere un’ora.",
+  },
   tracks: {
     title: "Occupazione binari",
     link: "Occupazione binari",

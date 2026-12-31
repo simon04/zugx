@@ -3,99 +3,27 @@
 // (timetable, not live) — grouped by hour in columns like the posters in the stations, in zugx's
 // own style: train badges, stations linked to their plans. Data: packages/trains/data/departures
 // (one file per station, loaded on demand; built by `vp run departures:build`).
-import { computed, shallowRef, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { computed } from "vue";
 import { useI18n } from "../i18n/index.ts";
-import { addDays, daysBetween, viennaDate } from "../lib/format.ts";
+import { addDays } from "../lib/format.ts";
 import LineBadge from "../components/LineBadge.vue";
-import { useKeys } from "../lib/keys.ts";
 import { usePageTitle } from "../lib/title.ts";
-import { loadStations, stationById } from "../lib/stations.ts";
-import { countryOfPath, countryOfStation, trainLink } from "../lib/country.ts";
-import { departurePlans } from "../lib/departure-files.ts";
+import { stationById } from "../lib/stations.ts";
+import { trainLink } from "../lib/country.ts";
+import { useDeparturePlan, type DepRow } from "../lib/departure-plan.ts";
 import { posterStations } from "../lib/poster-stations.ts";
 
-/** [minutes after midnight of the service day, category, number, destination id, following stop ids, days index, platform] */
-type Row = [number, string, string, string, string[], number, string];
-interface Departures {
-  id: string;
-  name: string;
-  begin: string;
-  end: string;
-  source: string;
-  days: string[];
-  deps: Row[];
-  names: Record<string, string>;
-}
-
-const { t, locale } = useI18n();
-const route = useRoute();
-const router = useRouter();
-const id = computed(() => String(route.params.id));
-const data = shallowRef<Departures>();
-const missing = shallowRef(false);
-/** the country whose data the plan comes from (its trains' lines) */
-const dataCountry = shallowRef<string>();
-watch(
-  id,
-  async (sid) => {
-    // a station abroad can have a plan in several countries' data (București Nord also in
-    // Austria's, for ÖBB's trains there): its own country's first, which has all its trains
-    const own = countryOfStation(sid);
-    const all = await departurePlans<Departures>(sid);
-    if (sid !== id.value) return;
-    const file = all.find(([p]) => own && countryOfPath(p) === own) ?? all[0];
-    const load = file?.[1];
-    dataCountry.value = file && countryOfPath(file[0]);
-    missing.value = !load;
-    data.value = load ? (await load()).default : undefined;
-  },
-  { immediate: true },
-);
-
-// ---- date (like the Bildfahrplan: ?d=, ←/→, today) ----
-const today = viennaDate();
-const date = computed(() => {
-  const q = typeof route.query.d === "string" ? route.query.d : "";
-  if (/^\d{4}-\d\d-\d\d$/.test(q)) return q;
-  const d = data.value;
-  return d && (today < d.begin || today > d.end) ? d.begin : today;
-});
-const setDate = (d: string | undefined) =>
-  void router.replace({ query: { ...route.query, d: d === today ? undefined : d } });
-useKeys({
-  ArrowLeft: () => setDate(addDays(date.value, -1)),
-  ArrowRight: () => setDate(addDays(date.value, 1)),
-});
-const weekday = computed(() =>
-  Temporal.PlainDate.from(date.value).toLocaleString(locale.value, { weekday: "short" }),
-);
+const { t } = useI18n();
+const { id, data, missing, dataCountry, stationsReady, name, ...day } = useDeparturePlan();
+const { today, date, setDate, weekday, dayQuery, runs } = day;
 
 // ---- the day's departures ----
-const bits = computed(() =>
-  (data.value?.days ?? []).map((b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))),
-);
-const runs = (di: number, i: number) =>
-  ((bits.value[di]?.[i >> 3] ?? 0) >> (7 - (i & 7))) % 2 === 1;
-// names as in the search (station index), else the timetable's, without "Bahnhof"/"Bahnhst"
-const stationsReady = shallowRef(false);
-void loadStations().then(() => (stationsReady.value = true));
-const name = (sid: string) => {
-  void stationsReady.value;
-  const n =
-    stationById(sid)?.name ??
-    data.value?.names[sid] ??
-    (sid === data.value?.id ? data.value.name : sid);
-  return n.replace(/\s+(Bahnhof|Bahnhst|Bhf)$/, "");
-};
 const hours = computed(() => {
   const d = data.value;
   if (!d) return [];
-  const i = daysBetween(d.begin, date.value);
-  if (i < 0) return [];
-  const byHour = new Map<number, Row[]>();
+  const byHour = new Map<number, DepRow[]>();
   for (const r of d.deps) {
-    if (!runs(r[5], i)) continue;
+    if (!runs.value(r[5])) continue;
     const h = Math.floor(r[0] / 60);
     byHour.set(h, [...(byHour.get(h) ?? []), r]);
   }
@@ -106,7 +34,7 @@ const hh = (h: number) => String(h % 24).padStart(2, "0");
 /** another station: its plan on the same day (stations without one: the live board) */
 const stationLink = (sid: string) =>
   stationById(sid)?.local || posterStations.has(sid)
-    ? { path: `/station/${sid}/plan`, query: route.query.d ? { d: route.query.d } : {} }
+    ? { path: `/station/${sid}/plan`, query: dayQuery.value }
     : `/station/${sid}`;
 const mm = (m: number) => String(m % 60).padStart(2, "0");
 
@@ -127,10 +55,16 @@ usePageTitle(() => [t("poster.title"), data.value ? name(data.value.id) : undefi
         >{{ $t("poster.live") }} →</RouterLink
       >
       <RouterLink
-        :to="{ path: `/station/${id}/tracks`, query: route.query.d ? { d: route.query.d } : {} }"
+        :to="{ path: `/station/${id}/tracks`, query: dayQuery }"
         class="text-sm"
         v-tip="$t('tracks.linkTip')"
         >{{ $t("tracks.link") }} →</RouterLink
+      >
+      <RouterLink
+        :to="{ path: `/station/${id}/clock`, query: dayQuery }"
+        class="text-sm"
+        v-tip="$t('clock.linkTip')"
+        >{{ $t("clock.title") }} →</RouterLink
       >
     </div>
     <div class="mb-3 flex flex-wrap items-center gap-1 text-xs">

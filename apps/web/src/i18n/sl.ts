@@ -442,6 +442,14 @@ export default {
       stops: "Postanki",
     },
   },
+  clock: {
+    title: "Ura vozlišča",
+    linkTip: "Kateri vlaki se srečajo ob kateri minuti v uri, iz letnega voznega reda",
+    takt: "Taktni vzorec",
+    taktTip: "Kar se čez dan ponavlja: ista linija, smer in minuta vsaj {n}-krat",
+    note: "Obroč = ena ura. Vsak lok je vlak od prihoda (○) do odhoda (●); sam ○ tu konča, sam ● tu začne. V taktnem vzorcu: močneje pomeni pogosteje. Male ure: prihodi znotraj, odhodi zunaj.",
+    noTakt: "Ta dan se noben vlak ne ponovi {n}-krat ob isti minuti; izberite uro.",
+  },
   tracks: {
     title: "Zasedenost tirov",
     link: "Zasedenost tirov",

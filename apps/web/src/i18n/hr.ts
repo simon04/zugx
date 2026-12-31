@@ -443,6 +443,14 @@ export default {
       stops: "Zaustavljanja",
     },
   },
+  clock: {
+    title: "Sat čvora",
+    linkTip: "Koji se vlakovi sastaju u kojoj minuti sata, iz godišnjeg voznog reda",
+    takt: "Taktni uzorak",
+    taktTip: "Što se ponavlja tijekom dana: ista linija, smjer i minuta najmanje {n} puta",
+    note: "Prsten = jedan sat. Svaki luk je vlak od dolaska (○) do odlaska (●); sam ○ ovdje završava, sam ● ovdje počinje. U taktnom uzorku: što jače, to češće. Mali satovi: dolasci unutra, odlasci izvana.",
+    noTakt: "Tog se dana nijedan vlak ne ponavlja {n} puta u istoj minuti; odaberite sat.",
+  },
   tracks: {
     title: "Zauzetost kolosijeka",
     link: "Zauzetost kolosijeka",

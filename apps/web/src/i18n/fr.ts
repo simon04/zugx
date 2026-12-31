@@ -456,6 +456,14 @@ export default {
       stops: "Arrêts",
     },
   },
+  clock: {
+    title: "Horloge de nœud",
+    linkTip: "Quels trains se rencontrent à quelle minute de l’heure, selon l’horaire annuel",
+    takt: "Trame cadencée",
+    taktTip: "Ce qui se répète dans la journée : même ligne, direction et minute au moins {n} fois",
+    note: "L’anneau = une heure. Chaque arc est un train, de l’arrivée (○) au départ (●) ; un ○ seul est terminus ici, un ● seul est origine ici. Dans la trame : plus c’est marqué, plus c’est fréquent. Petites horloges : arrivées à l’intérieur, départs à l’extérieur.",
+    noTakt: "Aucun train ne se répète {n} fois à la même minute ce jour-là ; choisissez une heure.",
+  },
   tracks: {
     title: "Occupation des voies",
     link: "Occupation des voies",

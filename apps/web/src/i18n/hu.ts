@@ -451,6 +451,16 @@ export default {
       stops: "Megállások",
     },
   },
+  clock: {
+    title: "Csomóponti óra",
+    linkTip: "Mely vonatok találkoznak az óra melyik percében, az éves menetrend alapján",
+    takt: "Ütemes minta",
+    taktTip:
+      "Ami a nap során ismétlődik: ugyanaz a viszonylat, irány és perc legalább {n} alkalommal",
+    note: "A gyűrű egy óra. Minden ív egy vonat az érkezéstől (○) az indulásig (●); a magában álló ○ itt végállomásozik, a magában álló ● innen indul. Az ütemes mintában minél erősebb, annál gyakoribb. Kis órák: érkezések belül, indulások kívül.",
+    noTakt:
+      "Ezen a napon egyetlen vonat sem ismétlődik {n} alkalommal ugyanabban a percben; válasszon egy órát.",
+  },
   tracks: {
     title: "Vágányfoglaltság",
     link: "Vágányfoglaltság",

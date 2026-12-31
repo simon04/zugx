@@ -443,6 +443,14 @@ export default {
       stops: "Uppehåll",
     },
   },
+  clock: {
+    title: "Nodklocka",
+    linkTip: "Vilka tåg som möts vid vilken minut i timmen, ur årstidtabellen",
+    takt: "Taktmönster",
+    taktTip: "Det som upprepas under dagen: samma linje, riktning och minut minst {n} gånger",
+    note: "Ringen = en timme. Varje båge är ett tåg från ankomst (○) till avgång (●); en ensam ○ slutar här, en ensam ● börjar här. I taktmönstret: ju kraftigare, desto oftare. Små klockor: ankomster inuti, avgångar utanför.",
+    noTakt: "Den här dagen upprepas inget tåg {n} gånger på samma minut; välj en timme.",
+  },
   tracks: {
     title: "Spårbeläggning",
     link: "Spårbeläggning",

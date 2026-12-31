@@ -447,6 +447,16 @@ export default {
       stops: "Halte",
     },
   },
+  clock: {
+    title: "Knotenuhr",
+    linkTip: "Welche Züge sich zu welcher Minute der Stunde treffen, aus dem Jahresfahrplan",
+    takt: "Taktbild",
+    taktTip:
+      "Was sich über den Tag wiederholt: gleiche Linie, Richtung und Minute mindestens {n}-mal",
+    note: "Ring = eine Stunde. Jeder Bogen ist ein Zug von der Ankunft (○) bis zur Abfahrt (●); ein ○ allein endet hier, ein ● allein beginnt hier. Im Taktbild: je kräftiger, desto öfter. Kleine Uhren: Ankünfte innen, Abfahrten außen.",
+    noTakt:
+      "An diesem Tag wiederholt sich kein Zug {n}-mal zur selben Minute; bitte eine Stunde wählen.",
+  },
   tracks: {
     title: "Gleisbelegung",
     link: "Gleisbelegung",

@@ -445,6 +445,14 @@ export default {
       stops: "Paradas",
     },
   },
+  clock: {
+    title: "Reloj de nodo",
+    linkTip: "Qué trenes coinciden en qué minuto de la hora, según el horario anual",
+    takt: "Patrón cadenciado",
+    taktTip: "Lo que se repite en el día: misma línea, dirección y minuto al menos {n} veces",
+    note: "Anillo = una hora. Cada arco es un tren desde su llegada (○) hasta su salida (●); un ○ solo termina aquí, un ● solo empieza aquí. En el patrón: cuanto más intenso, más frecuente. Relojes pequeños: llegadas dentro, salidas fuera.",
+    noTakt: "Ese día ningún tren se repite {n} veces en el mismo minuto; elija una hora.",
+  },
   tracks: {
     title: "Ocupación de vías",
     link: "Ocupación de vías",

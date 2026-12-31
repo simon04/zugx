@@ -440,6 +440,14 @@ export default {
       stops: "Stops",
     },
   },
+  clock: {
+    title: "Node clock",
+    linkTip: "Which trains meet at which minute of the hour, from the annual timetable",
+    takt: "Regular pattern",
+    taktTip: "What repeats over the day: the same line, direction and minute at least {n} times",
+    note: "Ring = one hour. Each arc is a train from its arrival (○) to its departure (●); a lone ○ ends here, a lone ● starts here. In the regular pattern, the stronger the more often. Small clocks: arrivals inside, departures outside.",
+    noTakt: "No train repeats in the same minute {n} times on this day; choose an hour.",
+  },
   tracks: {
     title: "Track occupancy",
     link: "Track occupancy",

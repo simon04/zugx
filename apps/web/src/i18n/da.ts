@@ -442,6 +442,15 @@ export default {
       stops: "Stop",
     },
   },
+  clock: {
+    title: "Knudepunktsur",
+    linkTip: "Hvilke tog der mødes i hvilket minut af timen, fra årskøreplanen",
+    takt: "Fast mønster",
+    taktTip:
+      "Det, der gentager sig i løbet af dagen: samme linje, retning og minut mindst {n} gange",
+    note: "Ringen = en time. Hver bue er et tog fra ankomst (○) til afgang (●); et enligt ○ ender her, et enligt ● starter her. I det faste mønster: jo kraftigere, jo oftere. Små ure: ankomster indeni, afgange udenfor.",
+    noTakt: "Denne dag gentages intet tog {n} gange i samme minut; vælg en time.",
+  },
   tracks: {
     title: "Sporbelægning",
     link: "Sporbelægning",

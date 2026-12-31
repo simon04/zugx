@@ -449,6 +449,14 @@ export default {
       stops: "Sustojimai",
     },
   },
+  clock: {
+    title: "Mazgo laikrodis",
+    linkTip: "Kurie traukiniai susitinka kurią valandos minutę, pagal metinį tvarkaraštį",
+    takt: "Taktinis raštas",
+    taktTip: "Kas kartojasi per dieną: ta pati linija, kryptis ir minutė bent {n} kartus",
+    note: "Žiedas = viena valanda. Kiekvienas lankas – traukinys nuo atvykimo (○) iki išvykimo (●); vienas ○ čia baigia, vienas ● čia pradeda. Taktiniame rašte: kuo ryškiau, tuo dažniau. Maži laikrodžiai: atvykimai viduje, išvykimai išorėje.",
+    noTakt: "Šią dieną joks traukinys nesikartoja {n} kartus tą pačią minutę; pasirinkite valandą.",
+  },
   tracks: {
     title: "Kelių užimtumas",
     link: "Kelių užimtumas",

@@ -442,6 +442,14 @@ export default {
       stops: "Pysähdykset",
     },
   },
+  clock: {
+    title: "Solmukello",
+    linkTip: "Mitkä junat kohtaavat millä tunnin minuutilla, vuosiaikataulusta",
+    takt: "Vakiokuvio",
+    taktTip: "Päivän aikana toistuva: sama linja, suunta ja minuutti vähintään {n} kertaa",
+    note: "Rengas = yksi tunti. Jokainen kaari on juna saapumisesta (○) lähtöön (●); pelkkä ○ päättyy tähän, pelkkä ● alkaa tästä. Vakiokuviossa vahvempi tarkoittaa useammin. Pienet kellot: saapuvat sisällä, lähtevät ulkona.",
+    noTakt: "Tänä päivänä mikään juna ei toistu {n} kertaa samalla minuutilla; valitse tunti.",
+  },
   tracks: {
     title: "Raiteiden käyttö",
     link: "Raiteiden käyttö",

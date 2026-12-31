@@ -446,6 +446,14 @@ export default {
       stops: "Opriri",
     },
   },
+  clock: {
+    title: "Ceasul nodului",
+    linkTip: "Ce trenuri se întâlnesc în ce minut al orei, din mersul anual",
+    takt: "Model cadențat",
+    taktTip: "Ce se repetă în cursul zilei: aceeași linie, direcție și minut de cel puțin {n} ori",
+    note: "Inelul = o oră. Fiecare arc este un tren de la sosire (○) la plecare (●); un ○ singur are aici capătul, un ● singur pornește de aici. În modelul cadențat: mai intens înseamnă mai des. Ceasurile mici: sosiri în interior, plecări în exterior.",
+    noTakt: "În această zi niciun tren nu se repetă de {n} ori în același minut; alegeți o oră.",
+  },
   tracks: {
     title: "Ocuparea liniilor",
     link: "Ocuparea liniilor",

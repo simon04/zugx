@@ -443,6 +443,14 @@ export default {
       stops: "Peatused",
     },
   },
+  clock: {
+    title: "Sõlmekell",
+    linkTip: "Millised rongid kohtuvad tunni mis minutil, aastase sõiduplaani järgi",
+    takt: "Taktimuster",
+    taktTip: "Päeva jooksul korduv: sama liin, suund ja minut vähemalt {n} korda",
+    note: "Rõngas = üks tund. Iga kaar on rong saabumisest (○) väljumiseni (●); üksik ○ lõpetab siin, üksik ● alustab siit. Taktimustris: mida tugevam, seda sagedasem. Väikesed kellad: saabumised sees, väljumised väljas.",
+    noTakt: "Sel päeval ei kordu ükski rong {n} korda samal minutil; valige tund.",
+  },
   tracks: {
     title: "Teede hõivatus",
     link: "Teede hõivatus",

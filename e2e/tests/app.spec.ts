@@ -401,6 +401,19 @@ test("departure poster: all departures of a day from the timetable, by hour", as
   await expect(page).toHaveURL(/d=2027-03-10/);
 });
 
+test("node clock: regular pattern, one hour, train link", async ({ page }) => {
+  await page.goto("/station/8100013/clock?d=2027-03-09");
+  await expect(page.locator("h1")).toHaveText(/Linz/, { timeout: 15_000 });
+  await expect(page.locator("svg.node-clock .train").first()).toBeVisible();
+  await expect(page.locator(".list")).toContainText("×");
+  await page.getByRole("button", { name: "08:00", exact: true }).click();
+  await expect(page).toHaveURL(/h=8/);
+  await expect(page.locator(".list tbody a").first()).toHaveAttribute(
+    "href",
+    /\/train\/.*d=2027-03-09.*land=at/,
+  );
+});
+
 test("document titles: view · selection · zugx", async ({ page }) => {
   await page.goto("/bf/400?from=7&d=2027-03-09");
   await expect(page).toHaveTitle(/^[^·]+ · 400 .+ · zugx$/);

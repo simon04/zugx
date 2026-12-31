@@ -441,6 +441,15 @@ export default {
       stops: "Pieturas",
     },
   },
+  clock: {
+    title: "Mezgla pulkstenis",
+    linkTip: "Kuri vilcieni satiekas kurā stundas minūtē, pēc gada saraksta",
+    takt: "Takts raksts",
+    taktTip: "Kas dienas laikā atkārtojas: tā pati līnija, virziens un minūte vismaz {n} reizes",
+    note: "Gredzens = viena stunda. Katrs loks ir vilciens no pienākšanas (○) līdz atiešanai (●); atsevišķs ○ šeit beidz, atsevišķs ● šeit sāk. Takts rakstā: jo izteiktāks, jo biežāk. Mazie pulksteņi: pienākšanas iekšpusē, atiešanas ārpusē.",
+    noTakt:
+      "Šajā dienā neviens vilciens neatkārtojas {n} reizes tajā pašā minūtē; izvēlieties stundu.",
+  },
   tracks: {
     title: "Ceļu aizņemtība",
     link: "Ceļu aizņemtība",
