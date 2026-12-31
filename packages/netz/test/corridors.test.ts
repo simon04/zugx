@@ -11,6 +11,7 @@ import {
   passTime,
   shapeOnLine,
   speedOnLine,
+  straightOnLine,
 } from "../src/corridors.ts";
 import { shapeDistanceKm, type Shape } from "../src/gtfs.ts";
 import { feed, lineStations, trip } from "./helpers.ts";
@@ -234,6 +235,42 @@ describe("trains on a parallel line (GTFS shapes)", () => {
     expect(corridorRuns(express("parallel"), idx, onLine)).toEqual([]);
     // without shape: drawn as before
     expect(corridorRuns({ ...express("x"), shape: undefined }, idx, onLine)).toHaveLength(1);
+  });
+});
+
+describe("shapes with straight lines between the stops", () => {
+  // a1 lies 11 km off the straight line A – C, as the line makes a bend
+  const st = lineStations(["A", "a1", "C"], [20, 20]);
+  const at = (id: string) => st.get(id)!;
+  const bend = new Map(st).set("a1", { ...at("a1"), lat: at("a1").lat + 0.1 });
+  const f = { ...feed(st, [local("1", 360)]), stations: bend };
+  const sheet = ["A", "a1", "C"].map((id, i) => ({ id, name: id, km: i * 20, major: true }));
+  const idx = new Map(sheet.map((s, i) => [s.id, i]));
+  const shape = (...p: [number, number][]): Shape => ({
+    lat: Float32Array.from(p, (x) => x[0]),
+    lon: Float32Array.from(p, (x) => x[1]),
+    dist: Float32Array.from(p, () => NaN),
+  });
+  const [A, C] = [at("A"), at("C")];
+  const shapes = new Map([
+    ["straight", shape([A.lat, A.lon], [C.lat, C.lon])],
+    ["other", shape([A.lat, A.lon], [A.lat - 0.1, (A.lon + C.lon) / 2], [C.lat, C.lon])],
+  ]);
+  const on = straightOnLine(f, sheet, shapes, shapeOnLine(f, sheet, shapes));
+  // C → A, 40 km
+  const run = (id: string, min: number) => ({
+    ...trip("ICE", "218", [
+      ["C", 0, 0, NaN],
+      ["A", min, min, NaN],
+    ]),
+    shape: id,
+  });
+  it("the running time decides", () => {
+    expect(corridorRuns(run("straight", 25), idx, on)).toHaveLength(1);
+    expect(corridorRuns(run("straight", 12), idx, on)).toEqual([]);
+  });
+  it("a shape along another line still counts", () => {
+    expect(corridorRuns(run("other", 25), idx, on)).toEqual([]);
   });
 });
 

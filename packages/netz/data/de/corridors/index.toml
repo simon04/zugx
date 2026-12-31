@@ -11,11 +11,11 @@ from = "Hamburg Hbf"
 to = "Rostock Hbf"
 km = 185.5
 stations = 20
-trains = 180
+trains = 210
 file = "de-100.toml"
 major = ["Hamburg Hbf", "Schwerin Hbf", "Rostock Hbf"]
 names = ["Hamburg Hbf", "Hamburg-Bergedorf", "Schwarzenbek", "Müssen", "Büchen", "Schwanheide", "Boizenburg(Elbe)", "Brahlstorf", "Pritzier", "Hagenow Land", "Holthusen", "Schwerin Süd", "Schwerin Mitte", "Schwerin Hbf", "Bad Kleinen", "Ventschow", "Blankenberg(Meckl)", "Bützow", "Schwaan", "Rostock Hbf"]
-cats = { RE = 134, RB = 39, IC = 4, ICE = 3 }
+cats = { RE = 134, RB = 39, ICE = 24, IC = 13 }
 lines = [
   { id = "6100", ref = "6100", name = "6100 Berlin - Hamburg", stations = 10 },
   { id = "1151", ref = "1151", name = "1151: Wittenberge–Buchholz", stations = 6 },
@@ -31,11 +31,11 @@ from = "Hamburg Hbf"
 to = "Hannover Hbf"
 km = 159.3
 stations = 24
-trains = 598
+trains = 601
 file = "de-110.toml"
 major = ["Hamburg Hbf", "Celle", "Hannover Hbf"]
 names = ["Hamburg Hbf", "Hamburg-Harburg", "Winsen(Luhe)", "Lüneburg", "Bienenbüttel", "Bad Bevensen", "Uelzen", "Suderburg", "Unterlüß", "Eschede", "Celle", "Ehlershausen", "Otze", "Burgdorf", "Großburgwedel", "Aligse", "Lehrte", "Isernhagen", "Ahlten", "Hannover Anderten-Misburg", "Langenhagen Mitte", "Hannover Karl-Wiechert-Allee", "Hannover-Kleefeld", "Hannover Hbf"]
-cats = { S = 308, RE = 108, RB = 99, ICE = 73, NJ = 8, IC = 2 }
+cats = { RE = 198, RB = 139, S = 128, ICE = 122, NJ = 8, IC = 6 }
 lines = [
   { id = "1720", ref = "1720", name = "1720 Lehrte - Cuxhaven", stations = 15 },
   { id = "1730", ref = "1730", name = "1730 Hannover - Braunschweig", stations = 6 },
@@ -99,11 +99,11 @@ from = "Hamburg Hbf"
 to = "Bremen Hbf"
 km = 117.8
 stations = 15
-trains = 267
+trains = 275
 file = "de-120.toml"
 major = ["Hamburg Hbf", "Rotenburg(Wümme)", "Bremen Hbf"]
 names = ["Hamburg Hbf", "Hamburg-Harburg", "Hittfeld", "Klecken", "Buchholz(Nordheide)", "Sprötze", "Tostedt", "Lauenbrück", "Scheeßel", "Rotenburg(Wümme)", "Sottrum", "Ottersberg(Han)", "Sagehorn", "Bremen-Oberneuland", "Bremen Hbf"]
-cats = { RB = 98, RE = 86, ICE = 73, NJ = 8, IC = 2 }
+cats = { RB = 98, RE = 86, ICE = 81, NJ = 8, IC = 2 }
 lines = [
   { id = "2200", ref = "2200", name = "2200 Wanne-Eickel - Hamburg", stations = 15 },
   { id = "1283", ref = "1283", name = "1283 Rotenburg (Wümme) - Buchholz (drittes Gleis)", stations = 6 },
@@ -186,11 +186,11 @@ from = "Verden(Aller)"
 to = "Bremen-Farge"
 km = 67.4
 stations = 22
-trains = 237
+trains = 252
 file = "de-126.toml"
 major = ["Verden(Aller)", "Achim", "Bremen Hbf", "Bremen-Burg", "Bremen-Vegesack", "Bremen-Farge"]
 names = ["Verden(Aller)", "Langwedel", "Etelsen", "Baden(Verden)", "Achim", "Bremen-Mahndorf", "Bremen-Sebaldsbrück", "Bremen Hbf", "Bremen-Walle", "Bremen-Oslebshausen", "Bremen-Burg", "Bremen-Lesum", "Bremen-St Magnus", "Bremen-Schönebeck", "Bremen-Vegesack", "Bremen-Aumund", "Klinikum Bremen-Nord/Beckedorf", "Bremen-Blumenthal", "Bremen Mühlenstraße", "Bremen Kreinsloger", "Bremen Turnerstraße", "Bremen-Farge"]
-cats = { S = 171, RE = 42, RB = 24 }
+cats = { S = 171, RE = 42, RB = 24, IC = 15 }
 lines = [
   { id = "1740", ref = "1740", name = "Wunstorf, W 18 - DB-Grenze, (Bremerhaven-Seehafen)", stations = 11 },
   { id = "9145", ref = "9145", stations = 7 },
@@ -322,11 +322,11 @@ from = "Rostock Hbf"
 to = "Güstrow"
 km = 45.4
 stations = 9
-trains = 72
+trains = 83
 file = "de-183.toml"
 major = ["Rostock Hbf", "Laage(Meckl)", "Güstrow"]
 names = ["Rostock Hbf", "Kavelstorf", "Scharstorf", "Kronskamp", "Laage(Meckl)", "Subzin-Liessow", "Plaaz", "Priemerburg", "Güstrow"]
-cats = { S = 36, RE = 36 }
+cats = { RE = 47, S = 36 }
 lines = [
   { id = "6325", ref = "6325", name = "6325 Neustrelitz Hbf - Warnemünde", stations = 7 },
 ]
@@ -489,11 +489,11 @@ from = "Berlin-Wannsee (S)"
 to = "Oranienburg (S)"
 km = 52.2
 stations = 43
-trains = 3387
+trains = 2824
 file = "de-200.1.toml"
 major = ["Berlin-Wannsee (S)", "Berlin Friedrichstraße (S)", "Oranienburg (S)"]
 names = ["Berlin-Wannsee (S)", "Berlin-Nikolassee", "Berlin-Schlachtensee", "Berlin Mexikoplatz", "Berlin-Zehlendorf", "Berlin Sundgauer Str", "Berlin-Lichterfelde West", "Berlin Botanischer Garten", "Berlin-Grunewald", "Berlin Rathaus Steglitz", "Berlin Westkreuz", "Berlin Feuerbachstr.", "Berlin-Friedenau", "Berlin Charlottenburg (S)", "Berlin-Schöneberg", "Berlin Savignyplatz", "Berlin Julius-Leber-Brücke", "Berlin Zoologischer Garten (S)", "Berlin-Tiergarten", "Berlin Yorckstr.(S1)", "Berlin Bellevue", "Berlin Anhalter Bf", "Berlin Potsdamer Platz (S)", "Berlin Hbf (Tiefgeschoß)", "Berlin Brandenburger Tor", "Berlin Friedrichstraße (S)", "Berlin Oranienburger Straße", "Berlin Nordbahnhof", "Berlin Humboldthain", "Berlin Gesundbrunnen(S)", "Berlin Bornholmer Str.", "Berlin Wollankstraße", "Berlin-Schönholz", "Berlin-Wilhelmsruh", "Berlin-Wittenau (Wilhelmsruher Damm)", "Berlin-Waidmannslust", "Berlin-Hermsdorf", "Berlin-Frohnau", "Hohen Neuendorf(b Berlin)", "Birkenwerder(b Berlin)", "Borgsdorf", "Lehnitz", "Oranienburg (S)"]
-cats = { S = 2603, RE = 402, FEX = 163, RB = 104, ICE = 101, IC = 12, TGV = 2 }
+cats = { S = 2040, RE = 402, FEX = 163, RB = 104, ICE = 101, IC = 12, TGV = 2 }
 lines = [
   { id = "6030", ref = "6030", name = "6030 Berlin-Gesundbrunnen - Oranienburg", stations = 14 },
   { id = "6033", ref = "6033", name = "6033 Schöneberg - Wannsee", stations = 12 },
@@ -540,11 +540,11 @@ from = "Erkner (S)"
 to = "Berlin-Spandau (S)"
 km = 45.9
 stations = 31
-trains = 1659
+trains = 1687
 file = "de-200.3.toml"
 major = ["Erkner (S)", "Berlin Hbf (Tiefgeschoß)", "Berlin-Spandau (S)"]
 names = ["Erkner (S)", "Berlin-Wilhelmshagen", "Berlin-Rahnsdorf", "Berlin-Friedrichshagen", "Berlin-Hirschgarten", "Berlin-Köpenick", "Berlin-Wuhlheide", "Berlin-Karlshorst (S)", "Berlin Betriebsbf Rummelsburg", "Berlin-Rummelsburg", "Berlin Ostkreuz", "Berlin Warschauer Straße", "Berlin Ostbahnhof", "Berlin Jannowitzbrücke", "Berlin Alexanderplatz (S)", "Berlin Hackescher Markt", "Berlin Friedrichstraße (S)", "Berlin Hbf (Tiefgeschoß)", "Berlin Bellevue", "Berlin-Tiergarten", "Berlin Zoologischer Garten (S)", "Berlin Savignyplatz", "Berlin Charlottenburg (S)", "Berlin Jungfernheide (S)", "Berlin Westkreuz", "Berlin Messe Süd (Eichkamp)", "Berlin Heerstraße", "Berlin Olympiastadion", "Berlin-Pichelsberg", "Berlin-Stresow", "Berlin-Spandau (S)"]
-cats = { S = 1183, RE = 306, RB = 75, ICE = 71, IC = 24 }
+cats = { S = 1183, RE = 306, RB = 93, ICE = 81, IC = 24 }
 lines = [
   { id = "6109", ref = "6109", name = "6109 Berlin Ostbahnhopf - Berlin-Spandau", stations = 14 },
   { id = "6024", ref = "6024", name = "6024 Berlin Ostbahnhof - Potsdam Hbf", stations = 13 },
@@ -641,11 +641,11 @@ from = "Berlin-Spandau (S)"
 to = "Flughafen BER"
 km = 36.8
 stations = 33
-trains = 2505
+trains = 2776
 file = "de-200.9.toml"
 major = ["Berlin-Spandau (S)", "Berlin Hbf (Tiefgeschoß)", "Flughafen BER"]
 names = ["Berlin-Spandau (S)", "Berlin-Stresow", "Berlin-Pichelsberg", "Berlin Olympiastadion", "Berlin Heerstraße", "Berlin Messe Süd (Eichkamp)", "Berlin Westkreuz", "Berlin Jungfernheide (S)", "Berlin Charlottenburg (S)", "Berlin Savignyplatz", "Berlin Zoologischer Garten (S)", "Berlin-Tiergarten", "Berlin Bellevue", "Berlin Hbf (Tiefgeschoß)", "Berlin Friedrichstraße (S)", "Berlin Potsdamer Platz (S)", "Berlin Hackescher Markt", "Berlin Alexanderplatz (S)", "Berlin Jannowitzbrücke", "Berlin Ostbahnhof", "Berlin Südkreuz", "Berlin Warschauer Straße", "Berlin Treptower Park", "Berlin Plänterwald", "Berlin Baumschulenweg", "Berlin-Schöneweide (S)", "Berlin-Johannisthal", "Berlin-Adlershof", "Berlin-Altglienicke", "Berlin Grünbergallee", "Waßmannsdorf", "Schönefeld(bei Berlin)", "Flughafen BER"]
-cats = { S = 1756, RE = 415, FEX = 163, RB = 76, ICE = 71, IC = 24 }
+cats = { S = 1788, RE = 415, ICE = 198, RB = 170, FEX = 163, IC = 37, NJ = 4, TGV = 1 }
 lines = [
   { id = "6109", ref = "6109", name = "6109 Berlin Ostbahnhopf - Berlin-Spandau", stations = 14 },
   { id = "6024", ref = "6024", name = "6024 Berlin Ostbahnhof - Potsdam Hbf", stations = 13 },
@@ -842,11 +842,11 @@ from = "Senftenberg (Oberspreewald-Lausitz)"
 to = "Nauen"
 km = 178.8
 stations = 35
-trains = 1860
+trains = 1879
 file = "de-202.toml"
 major = ["Senftenberg (Oberspreewald-Lausitz)", "Lübbenau(Spreewald)", "Berlin Hbf (Tiefgeschoß)", "Nauen"]
 names = ["Senftenberg (Oberspreewald-Lausitz)", "Sedlitz Ost", "Großräschen", "Altdöbern", "Luckaitztal", "Calau(Nl)", "Lübbenau(Spreewald)", "Lübben(Spreewald)", "Lubolz", "Schönwalde(Spreewald)", "Brand b.Lübben Tropical Islands", "Oderin", "Halbe", "Groß Köris", "Bestensee", "Zeesen", "Königs Wusterhausen", "Flughafen BER", "Berlin Ostkreuz", "Berlin Südkreuz", "Berlin Ostbahnhof", "Berlin Alexanderplatz (S)", "Berlin Potsdamer Platz (S)", "Berlin Friedrichstraße (S)", "Berlin Hbf (Tiefgeschoß)", "Berlin Zoologischer Garten (S)", "Berlin Jungfernheide (S)", "Berlin Charlottenburg (S)", "Berlin-Spandau (S)", "Albrechtshof", "Seegefeld", "Falkensee", "Finkenkrug", "Brieselang", "Nauen"]
-cats = { S = 788, RE = 574, RB = 175, FEX = 163, ICE = 136, IC = 24 }
+cats = { S = 788, RE = 504, ICE = 207, RB = 175, FEX = 163, IC = 37, NJ = 4, TGV = 1 }
 lines = [
   { id = "6345", ref = "6345", name = "Bahnstrecke 6345 Halle (Saale) - Guben", stations = 12 },
   { id = "6142", ref = "6142", name = "6142 Berlin - Görlitz", stations = 11 },
@@ -885,11 +885,11 @@ from = "Rostock Hbf"
 to = "Berlin Südkreuz"
 km = 271.6
 stations = 18
-trains = 659
+trains = 660
 file = "de-205.toml"
 major = ["Rostock Hbf", "Waren(Müritz)", "Neubrandenburg", "Neustrelitz Hbf", "Berlin Südkreuz"]
 names = ["Rostock Hbf", "Güstrow", "Langhagen", "Waren(Müritz)", "Neubrandenburg", "Burg Stargard(Meckl)", "Cammin(Meckl)", "Blankensee(Meckl)", "Neustrelitz Hbf", "Fürstenberg(Havel)", "Dannenwalde(Gransee)", "Gransee", "Löwenberg(Mark)", "Oranienburg (S)", "Berlin Gesundbrunnen(S)", "Berlin Hbf (Tiefgeschoß)", "Berlin Potsdamer Platz (S)", "Berlin Südkreuz"]
-cats = { RE = 278, FEX = 163, ICE = 159, RB = 38, IC = 13, NJ = 6, TGV = 2 }
+cats = { RE = 278, FEX = 163, ICE = 159, RB = 38, IC = 14, NJ = 6, TGV = 2 }
 lines = [
   { id = "6088", ref = "6088", name = "6088 Berlin - Neustrelitz - Stralsund", stations = 11 },
   { id = "6134", ref = "6134", name = "6134 Berlin Hbf (tief) - Berlin Südkreuz Süd", stations = 3 },
@@ -904,11 +904,11 @@ from = "Wittenberge"
 to = "Hennigsdorf (S)"
 km = 128.7
 stations = 22
-trains = 104
+trains = 90
 file = "de-206.toml"
 major = ["Wittenberge", "Neuruppin West", "Kremmen", "Hennigsdorf (S)"]
 names = ["Wittenberge", "Weisen", "Perleberg", "Groß Pankow", "Pritzwalk", "Heiligengrabe", "Liebenthal(Prignitz)", "Wittstock(Dosse)", "Dossow(Prign)", "Fretzdorf", "Netzeband", "Walsleben", "Neuruppin West", "Neuruppin Rheinsberger Tor", "Wustrau-Radensleben", "Beetz-Sommerfeld", "Kremmen", "Schwante", "Vehlefanz", "Bärenklau", "Velten(Mark)", "Hennigsdorf (S)"]
-cats = { RE = 54, RB = 50 }
+cats = { RB = 50, RE = 40 }
 lines = [
   { id = "6941", ref = "6941", name = "6941 Wittenberge - Buschhof (b Neustrelitz)", stations = 11 },
   { id = "6504", ref = "6504", name = "6504 Kremmen - Wittstock (Dosse)", stations = 10 },
@@ -941,11 +941,11 @@ from = "Berlin Hbf (Tiefgeschoß)"
 to = "Flughafen BER"
 km = 23.4
 stations = 20
-trains = 2460
+trains = 2709
 file = "de-209.toml"
 major = ["Berlin Hbf (Tiefgeschoß)", "Flughafen BER"]
 names = ["Berlin Hbf (Tiefgeschoß)", "Berlin Friedrichstraße (S)", "Berlin Potsdamer Platz (S)", "Berlin Hackescher Markt", "Berlin Alexanderplatz (S)", "Berlin Jannowitzbrücke", "Berlin Ostbahnhof", "Berlin Südkreuz", "Berlin Warschauer Straße", "Berlin Treptower Park", "Berlin Plänterwald", "Berlin Baumschulenweg", "Berlin-Schöneweide (S)", "Berlin-Johannisthal", "Berlin-Adlershof", "Berlin-Altglienicke", "Berlin Grünbergallee", "Waßmannsdorf", "Schönefeld(bei Berlin)", "Flughafen BER"]
-cats = { S = 1753, RE = 377, FEX = 163, RB = 72, ICE = 71, IC = 24 }
+cats = { S = 1785, RE = 377, ICE = 194, FEX = 163, RB = 148, IC = 37, NJ = 4, TGV = 1 }
 lines = [
   { id = "6007", ref = "6007", name = "6007 Berlin Warschauer Straße - Königs Wusterhausen", stations = 6 },
   { id = "6024", ref = "6024", name = "6024 Berlin Ostbahnhof - Potsdam Hbf", stations = 6 },
@@ -963,11 +963,11 @@ from = "Nauen"
 to = "Berlin Südkreuz"
 km = 46.1
 stations = 22
-trains = 1735
+trains = 1733
 file = "de-209.10.toml"
 major = ["Nauen", "Berlin-Spandau (S)", "Berlin Hbf (Tiefgeschoß)", "Berlin Südkreuz"]
 names = ["Nauen", "Brieselang", "Finkenkrug", "Falkensee", "Seegefeld", "Albrechtshof", "Berlin-Spandau (S)", "Berlin-Stresow", "Berlin-Pichelsberg", "Berlin Olympiastadion", "Berlin Heerstraße", "Berlin Messe Süd (Eichkamp)", "Berlin Westkreuz", "Berlin Jungfernheide (S)", "Berlin Charlottenburg (S)", "Berlin Savignyplatz", "Berlin Zoologischer Garten (S)", "Berlin-Tiergarten", "Berlin Bellevue", "Berlin Hbf (Tiefgeschoß)", "Berlin Potsdamer Platz (S)", "Berlin Südkreuz"]
-cats = { S = 791, RE = 456, ICE = 182, FEX = 163, RB = 117, IC = 18, NJ = 6, TGV = 2 }
+cats = { S = 791, RE = 455, ICE = 185, FEX = 163, RB = 113, IC = 18, NJ = 6, TGV = 2 }
 lines = [
   { id = "6109", ref = "6109", name = "6109 Berlin Ostbahnhopf - Berlin-Spandau", stations = 9 },
   { id = "6024", ref = "6024", name = "6024 Berlin Ostbahnhof - Potsdam Hbf", stations = 8 },
@@ -1041,11 +1041,11 @@ from = "Leipzig Hbf"
 to = "Frankfurt(Oder)"
 km = 246.2
 stations = 55
-trains = 451
+trains = 310
 file = "de-210.toml"
 major = ["Leipzig Hbf", "Falkenberg(Elster)", "Cottbus Hbf", "Eisenhüttenstadt", "Frankfurt(Oder)"]
 names = ["Leipzig Hbf", "Leipzig Nord", "Leipzig Mockauer Straße", "Leipzig-Thekla", "Leipzig-Heiterblick", "Taucha(Leipzig)", "Pönitz(Leipzig)", "Jesewitz(Leipzig)", "Eilenburg", "Eilenburg Ost", "Doberschütz", "Mockrehna", "Torgau", "Beilrode", "Rehfeld(Falkenberg)", "Falkenberg(Elster)", "Uebigau", "Beutersitz", "Bad Liebenwerda", "Schönborn(Doberl)", "Elsterwerda-Biehla", "Doberlug-Kirchhain", "Plessa", "Lauchhammer", "Finsterwalde(Niederlausitz)", "Ruhland", "Schwarzheide Ost", "Gollmitz(Niederlausitz)", "Senftenberg (Oberspreewald-Lausitz)", "Sedlitz Ost", "Calau(Nl)", "Bahnsdorf", "Neupetershain", "Drebkau", "Leuthen(Cottbus)", "Kolkwitz Süd", "Cottbus Hbf", "Cottbus-Sandow", "Cottbus-Merzdorf", "Cottbus-Willmersdorf Nord", "Teichland", "Peitz Ost", "Jänschwalde", "Jänschwalde Ost", "Kerkwitz", "Guben", "Coschen", "Wellmitz", "Neuzelle", "Eisenhüttenstadt", "Ziltendorf", "Wiesenau b.Eisenhüttenstadt", "Finkenheerd", "Kraftwerk Finkenheerd", "Frankfurt(Oder)"]
-cats = { RE = 212, RB = 168, S = 71 }
+cats = { RE = 155, RB = 84, S = 71 }
 lines = [
   { id = "6253", ref = "6253", name = "6253 Großenhain - Frankfurt (Oder)", stations = 27 },
   { id = "6345", ref = "6345", name = "Bahnstrecke 6345 Halle (Saale) - Guben", stations = 12 },
@@ -1159,11 +1159,11 @@ from = "Dresden Hbf"
 to = "Senftenberg (Oberspreewald-Lausitz)"
 km = 74.7
 stations = 15
-trains = 570
+trains = 514
 file = "de-227.1.toml"
 major = ["Dresden Hbf", "Kamenz(Sachs)", "Senftenberg (Oberspreewald-Lausitz)"]
 names = ["Dresden Hbf", "Dresden Mitte", "Dresden-Neustadt", "Dresden Industriegelände", "Dresden-Klotzsche", "Langebrück(Sachs)", "Radeberg", "Arnsdorf(Dresden)", "Kleinröhrsdorf", "Großröhrsdorf", "Pulsnitz Süd", "Pulsnitz", "Bischheim-Gersdorf", "Kamenz(Sachs)", "Senftenberg (Oberspreewald-Lausitz)"]
-cats = { S = 302, RE = 114, RB = 90, ICE = 29, IC = 27, NJ = 8 }
+cats = { S = 246, RE = 114, RB = 90, ICE = 29, IC = 27, NJ = 8 }
 lines = [
   { id = "6200", ref = "6200", name = "6200 Kamenz (Sachs) - Pirna", stations = 13 },
   { id = "6198", ref = "6198", name = "6198 Brieske - Hosena Streckenwechsel 6198/6194", stations = 10 },
@@ -1179,11 +1179,11 @@ from = "Dresden Hbf"
 to = "Zgorzelec"
 km = 103.1
 stations = 25
-trains = 565
+trains = 531
 file = "de-230.toml"
 major = ["Dresden Hbf", "Görlitz", "Zgorzelec"]
 names = ["Dresden Hbf", "Dresden Mitte", "Dresden-Neustadt", "Dresden Industriegelände", "Dresden-Klotzsche", "Langebrück(Sachs)", "Radeberg", "Arnsdorf(Dresden)", "Großharthau", "Weickersdorf(Sachs)", "Bischofswerda", "Demitz-Thumitz", "Seitschen", "Bautzen", "Kubschütz", "Pommritz", "Breitendorf", "Löbau(Sachs)", "Zoblitz", "Reichenbach(Oberlausitz)", "Gersdorf(Görlitz)", "Görlitz-Rauschwalde", "Görlitz", "Zgorzelec(Gr)", "Zgorzelec"]
-cats = { S = 246, RE = 159, RB = 96, ICE = 29, IC = 27, NJ = 8 }
+cats = { S = 246, RE = 125, RB = 96, ICE = 29, IC = 27, NJ = 8 }
 lines = [
   { id = "6212", ref = "6212", name = "6212 Görlitz - Dresden-Neustadt", stations = 21 },
   { id = "6216", ref = "6216", name = "6216 Bautzen - Bad Schandau", stations = 11 },
@@ -1243,11 +1243,11 @@ from = "Meißen Triebischtal"
 to = "Schöna"
 km = 72.1
 stations = 33
-trains = 533
+trains = 535
 file = "de-241.1.toml"
 major = ["Meißen Triebischtal", "Coswig(b Dresden)", "Dresden Hbf", "Pirna", "Schöna"]
 names = ["Meißen Triebischtal", "Meißen Altstadt", "Meißen", "Neusörnewitz", "Coswig(b Dresden)", "Radebeul-Zitzschewig", "Radebeul-Kötzschenbroda", "Radebeul-Weintraube", "Radebeul Ost", "Dresden-Trachau", "Dresden-Pieschen", "Dresden Bischofsplatz", "Dresden-Neustadt", "Dresden Mitte", "Dresden Freiberger Straße", "Dresden Hbf", "Dresden-Strehlen", "Dresden-Reick", "Dresden-Dobritz", "Dresden-Niedersedlitz", "Dresden-Zschachwitz", "Heidenau", "Heidenau Süd", "Heidenau-Großsedlitz", "Pirna", "Obervogelgesang", "Stadt Wehlen(Sachs)", "Kurort Rathen", "Königstein(Sächs Schw)", "Bad Schandau", "Krippen", "Schmilka-Hirschmühle", "Schöna"]
-cats = { S = 257, RE = 114, RB = 98, ICE = 29, IC = 27, NJ = 8 }
+cats = { S = 257, RE = 114, RB = 99, ICE = 30, IC = 27, NJ = 8 }
 lines = [
   { id = "6240", ref = "6240", name = "6240 Bad Schandau Grenze - Dresden Hbf", stations = 20 },
   { id = "6216", ref = "6216", name = "6216 Bautzen - Bad Schandau", stations = 15 },
@@ -1305,11 +1305,11 @@ from = "Dresden-Neustadt"
 to = "Riesa"
 km = 51.7
 stations = 15
-trains = 115
+trains = 117
 file = "de-245.toml"
 major = ["Dresden-Neustadt", "Cossebaude", "Weinböhla Hp", "Priestewitz", "Riesa"]
 names = ["Dresden-Neustadt", "Dresden-Friedrichstadt", "Dresden-Cotta", "Dresden-Kemnitz", "Dresden-Stetzsch", "Cossebaude", "Niederwartha", "Radebeul-Naundorf", "Coswig(b Dresden)", "Weinböhla Hp", "Niederau", "Priestewitz", "Nünchritz", "Glaubitz(Riesa)", "Riesa"]
-cats = { RE = 74, S = 41 }
+cats = { RE = 74, S = 41, ICE = 2 }
 lines = [
   { id = "6363", ref = "6363", name = "6363 Leipzig Hbf - Dresden-Neustadt", stations = 8 },
   { id = "6248", ref = "6248", name = "6248 Dresden-Friedrichstadt - Elsterwerda Streckenwechsel 6135/6248", stations = 7 },
@@ -1423,11 +1423,11 @@ from = "Hannover Hbf"
 to = "Wolfsburg Hbf"
 km = 82.7
 stations = 11
-trains = 139
+trains = 143
 file = "de-300.toml"
 major = ["Hannover Hbf", "Gifhorn", "Wolfsburg Hbf"]
 names = ["Hannover Hbf", "Lehrte", "Immensen-Arpke", "Dollbergen", "Dedenhausen", "Meinersen", "Leiferde(b Gifhorn)", "Gifhorn", "Calberlah", "Fallersleben", "Wolfsburg Hbf"]
-cats = { RE = 125, S = 14 }
+cats = { RE = 125, S = 14, ICE = 2, IC = 2 }
 lines = [
   { id = "6107", ref = "6107", name = "6107 Berlin Hbf (tief) - Lehrte", stations = 9 },
 ]
@@ -1452,11 +1452,11 @@ from = "Uelzen"
 to = "Schönebeck-Bad Salzelmen"
 km = 192.1
 stations = 31
-trains = 467
+trains = 489
 file = "de-305.toml"
 major = ["Uelzen", "Stendal Hbf", "Zielitz Ort", "Magdeburg Hbf", "Schönebeck-Bad Salzelmen"]
 names = ["Uelzen", "Stederdorf(Kr Uelzen)", "Wieren", "Soltendieck", "Schnega", "Salzwedel", "Pretzier(Altm)", "Fleetmark", "Brunau-Packebusch", "Hohenwulsch", "Kläden(Stendal)", "Stendal Hbf", "Demker", "Tangerhütte", "Mahlwinkel", "Angern-Rogätz", "Zielitz", "Zielitz Ort", "Wolmirstedt", "Magdeburg-Rothensee", "Magdeburg-Eichenweiler", "Magdeburg-Neustadt", "Magdeburg Hbf", "Magdeburg-Buckau", "Magdeburg SKET Industriepark", "Magdeburg-Salbke", "Magdeburg Südost", "Schönebeck-Frohse", "Schönebeck(Elbe)", "Schönebeck Süd", "Schönebeck-Bad Salzelmen"]
-cats = { RE = 269, RB = 156, S = 42 }
+cats = { RE = 269, RB = 156, S = 42, IC = 22 }
 lines = [
   { id = "6402", ref = "6402", name = "6402 Magdeburg Hbf - Stendal", stations = 12 },
   { id = "6899", ref = "6899", name = "6899 Stendal - Uelzen", stations = 11 },
@@ -1471,11 +1471,11 @@ from = "Wolfsburg Hbf"
 to = "Magdeburg Hbf"
 km = 76
 stations = 14
-trains = 274
+trains = 271
 file = "de-308.toml"
 major = ["Wolfsburg Hbf", "Magdeburg Hbf"]
 names = ["Wolfsburg Hbf", "Oebisfelde", "Bösdorf(Sachs-Anh)", "Rätzlingen", "Wegenstedt", "Flechtingen", "Haldensleben", "Vahldorf", "Groß Ammensleben", "Meitzendorf", "Barleben", "Magdeburg-Eichenweiler", "Magdeburg-Neustadt", "Magdeburg Hbf"]
-cats = { RE = 137, RB = 97, S = 40 }
+cats = { RE = 134, RB = 97, S = 40 }
 lines = [
   { id = "6409", ref = "6409", name = "6409 Abzw Glindenberg - Oebisfelde", stations = 9 },
   { id = "6402", ref = "6402", name = "6402 Magdeburg Hbf - Stendal", stations = 3 },
@@ -1489,11 +1489,11 @@ from = "Burg(Magdeburg)"
 to = "Braunschweig Hbf"
 km = 111.6
 stations = 22
-trains = 292
+trains = 347
 file = "de-310.toml"
 major = ["Burg(Magdeburg)", "Magdeburg Hbf", "Helmstedt", "Braunschweig Hbf"]
 names = ["Burg(Magdeburg)", "Möser", "Gerwisch", "Biederitz", "Magdeburg Herrenkrug", "Magdeburg-Neustadt", "Magdeburg Hbf", "Magdeburg-Sudenburg", "Niederndodeleben", "Wellen(Magdeburg)", "Ochtmersleben", "Dreileben-Drackenstedt", "Ovelgünne", "Eilsleben(b Magdeburg)", "Wefensleben", "Marienborn", "Helmstedt", "Frellstedt", "Königslutter", "Schandelah", "Weddel(Braunschw)", "Braunschweig Hbf"]
-cats = { RE = 168, RB = 84, S = 40 }
+cats = { RE = 168, RB = 84, ICE = 55, S = 40 }
 lines = [
   { id = "6110", ref = "6110", name = "6110 Potsdam Griebnitzsee - Eilsleben", stations = 14 },
   { id = "6400", ref = "6400", name = "6400 Eilsleben - Helmstedt", stations = 10 },
@@ -1523,11 +1523,11 @@ from = "Magdeburg Hbf"
 to = "Blankenburg(Harz)"
 km = 68.6
 stations = 16
-trains = 328
+trains = 272
 file = "de-315.toml"
 major = ["Magdeburg Hbf", "Halberstadt Hbf", "Blankenburg(Harz)"]
 names = ["Magdeburg Hbf", "Magdeburg-Buckau", "Magdeburg SKET Industriepark", "Beyendorf", "Dodendorf", "Osterweddingen", "Langenweddingen", "Hadmersleben", "Oschersleben(Bode)", "Nienhagen(Halberst)", "Halberstadt Hbf", "Halberstadt Oststr", "Halberstadt-Spiegelsberge", "Langenstein", "Börnecke(Harz)", "Blankenburg(Harz)"]
-cats = { RE = 244, RB = 43, S = 41 }
+cats = { RE = 188, RB = 43, S = 41 }
 lines = [
   { id = "6404", ref = "6404", name = "6404 Magdeburg Hbf – Halberstadt", stations = 11 },
   { id = "6866", ref = "6866", name = "6866 Halberstadt - Blankenburg (Harz)", stations = 6 },
@@ -1541,11 +1541,11 @@ from = "Hannover Hbf"
 to = "Bad Harzburg"
 km = 91.8
 stations = 24
-trains = 469
+trains = 523
 file = "de-320.toml"
 major = ["Hannover Hbf", "Hildesheim Hbf", "Goslar", "Bad Harzburg"]
 names = ["Hannover Hbf", "Hannover-Kleefeld", "Hannover Karl-Wiechert-Allee", "Hannover Anderten-Misburg", "Hannover Messe/Laatzen", "Ahlten", "Lehrte", "Rethen(Leine)", "Sehnde", "Braunschweig Hbf", "Sarstedt", "Algermissen", "Barnten", "Emmerke", "Harsum", "Hildesheim Hbf", "Hildesheim Ost", "Groß Düngen", "Derneburg(Han)", "Baddeckenstedt", "Salzgitter-Ringelheim", "Goslar", "Oker", "Bad Harzburg"]
-cats = { S = 248, RE = 113, RB = 108 }
+cats = { RE = 184, S = 128, RB = 128, ICE = 83 }
 lines = [
   { id = "1730", ref = "1730", name = "1730 Hannover - Braunschweig", stations = 7 },
   { id = "1734", ref = "1734", name = "1734 Hannover Hbf - Lehrte", stations = 5 },
@@ -1680,11 +1680,11 @@ from = "Hannover Hbf"
 to = "Göttingen"
 km = 112.2
 stations = 12
-trains = 129
+trains = 137
 file = "de-350.toml"
 major = ["Hannover Hbf", "Elze(Han)", "Kreiensen", "Northeim(Han)", "Göttingen"]
 names = ["Hannover Hbf", "Sarstedt", "Nordstemmen", "Elze(Han)", "Banteln", "Alfeld(Leine)", "Freden(Leine)", "Kreiensen", "Einbeck-Salzderhelden", "Northeim(Han)", "Nörten-Hardenberg", "Göttingen"]
-cats = { RB = 75, RE = 54 }
+cats = { RB = 75, RE = 54, ICE = 6, NJ = 2 }
 lines = [
   { id = "1732", ref = "1732", name = "1732 Hannover Bismarckstr - Kassel Hbf", stations = 11 },
   { id = "1733", ref = "1733", name = "1733 Hannover - Würzburg", stations = 3 },
@@ -1804,11 +1804,11 @@ from = "Bremen Hbf"
 to = "Nordenham"
 km = 75.2
 stations = 15
-trains = 205
+trains = 206
 file = "de-391.toml"
 major = ["Bremen Hbf", "Hude", "Nordenham"]
 names = ["Bremen Hbf", "Bremen Neustadt", "Heidkrug", "Delmenhorst", "Hoykenkamp", "Schierbrok", "Bookholzberg", "Hude", "Berne", "Elsfleth", "Kirchhammelwarden", "Brake(Unterweser)", "Rodenkirchen(Oldb)", "Kleinensiel", "Nordenham"]
-cats = { S = 114, RB = 36, IC = 36, RE = 19 }
+cats = { S = 114, RB = 36, IC = 36, RE = 20 }
 lines = [
   { id = "1500", ref = "1500", name = "1500 Oldenburg - Bremen", stations = 8 },
   { id = "1503", ref = "1503", name = "1503 Hude - Nordenham", stations = 8 },
@@ -1821,11 +1821,11 @@ from = "Wilhelmshaven"
 to = "Osnabrück Hbf"
 km = 162.1
 stations = 20
-trains = 273
+trains = 230
 file = "de-392.toml"
 major = ["Wilhelmshaven", "Oldenburg(Oldb)Hbf", "Cloppenburg", "Osnabrück Hbf"]
 names = ["Wilhelmshaven", "Sande", "Varel(Oldb)", "Jaderberg", "Rastede", "Oldenburg(Oldb)Hbf", "Sandkrug", "Huntlosen", "Großenkneten", "Ahlhorn", "Cloppenburg", "Essen(Oldb)", "Quakenbrück", "Bersenbrück", "Hesepe", "Bramsche", "Achmer", "Halen", "Osnabrück Altstadt", "Osnabrück Hbf"]
-cats = { RE = 149, RB = 108, S = 16 }
+cats = { RB = 108, RE = 106, S = 16 }
 lines = [
   { id = "1502", ref = "1502", name = "1502 Oldenburg - Osnabrück", stations = 12 },
   { id = "1522", ref = "1522", name = "1522 Oldenburg (Oldb) Hbf - Wilhelmshaven", stations = 6 },
@@ -1855,11 +1855,11 @@ from = "Bremen Hbf"
 to = "Osnabrück Hbf"
 km = 127.2
 stations = 22
-trains = 323
+trains = 322
 file = "de-394.toml"
 major = ["Bremen Hbf", "Vechta", "Bramsche", "Osnabrück Hbf"]
 names = ["Bremen Hbf", "Bremen Neustadt", "Delmenhorst", "Ganderkesee", "Brettorf", "Wildeshausen", "Rechterfeld", "Goldenstedt(Oldb)", "Lutten", "Vechta", "Lohne(Oldb)", "Mühlen(Oldb)", "Steinfeld(Oldb)", "Holdorf(Oldb)", "Neuenkirchen(Oldb)", "Rieste", "Hesepe", "Bramsche", "Achmer", "Halen", "Osnabrück Altstadt", "Osnabrück Hbf"]
-cats = { S = 105, RE = 104, RB = 78, IC = 36 }
+cats = { S = 105, RE = 103, RB = 78, IC = 36 }
 lines = [
   { id = "1560", ref = "1560", name = "1560 Delmenhorst - Hesepe", stations = 14 },
   { id = "1502", ref = "1502", name = "1502 Oldenburg - Osnabrück", stations = 4 },
@@ -1873,11 +1873,11 @@ from = "Norddeich Mole"
 to = "Rheine"
 km = 182
 stations = 18
-trains = 136
+trains = 157
 file = "de-395.toml"
 major = ["Norddeich Mole", "Emden Hbf", "Leer(Ostfriesl)", "Rheine"]
 names = ["Norddeich Mole", "Norddeich", "Norden", "Marienhafe", "Emden Hbf", "Neermoor", "Leer(Ostfriesl)", "Papenburg(Ems)", "Aschendorf", "Dörpen", "Lathen", "Haren(Ems)", "Meppen", "Geeste", "Lingen(Ems)", "Leschede", "Salzbergen", "Rheine"]
-cats = { RE = 60, IC = 40, RB = 36 }
+cats = { RE = 61, IC = 60, RB = 36 }
 lines = [
   { id = "2931", ref = "2931", name = "2931 Hamm (Westf) - Emden", stations = 13 },
 ]
@@ -1983,11 +1983,11 @@ from = "Düsseldorf Hbf"
 to = "Dortmund Hbf"
 km = 84
 stations = 28
-trains = 1413
+trains = 1415
 file = "de-416.toml"
 major = ["Düsseldorf Hbf", "Duisburg Hbf", "Oberhausen (Rheinland) Hbf", "Gelsenkirchen Hbf", "Dortmund Hbf"]
 names = ["Düsseldorf Hbf", "Düsseldorf Wehrhahn", "Düsseldorf-Zoo", "Düsseldorf-Derendorf", "Düsseldorf-Unterrath", "Düsseldorf Flughafen", "Angermund", "Duisburg-Rahm", "Duisburg-Großenbaum", "Duisburg-Buchholz", "Duisburg-Schlenk", "Duisburg Hbf", "Oberhausen (Rheinland) Hbf", "Essen-Dellwig", "Essen-Bergeborbeck", "Essen-Altenessen", "Essen-Zollverein Nord", "Gelsenkirchen Hbf", "Herne-Wanne-Eickel Hbf", "Herne", "Castrop-Rauxel Hbf", "Dortmund-Mengede", "Dortmund-Nette/Oestrich", "Dortmund-Westerfilde", "Dortmund-Huckarde", "Dortmund-Wischlingen", "Dortmund-Dorstfeld", "Dortmund Hbf"]
-cats = { S = 593, RE = 462, RB = 184, ICE = 151, IC = 13, NJ = 6, EUR = 4 }
+cats = { S = 593, RE = 462, RB = 184, ICE = 151, IC = 13, NJ = 8, EUR = 4 }
 lines = [
   { id = "2650", ref = "2650", name = "2650 Köln-Deutz - Hamm", stations = 23 },
   { id = "2670", ref = "2670", name = "2670 Köln - Duisburg", stations = 12 },
@@ -2075,11 +2075,11 @@ from = "Dortmund Hbf"
 to = "Hagen Hbf"
 km = 28.8
 stations = 8
-trains = 196
+trains = 232
 file = "de-427.toml"
 major = ["Dortmund Hbf", "Witten Hbf", "Hagen Hbf"]
 names = ["Dortmund Hbf", "Dortmund-Barop", "Dortmund-Kruckel", "Witten-Annen Nord", "Witten Hbf", "Wetter(Ruhr)", "Hagen-Vorhalle", "Hagen Hbf"]
-cats = { RE = 79, S = 78, RB = 39 }
+cats = { RE = 81, S = 78, RB = 40, IC = 19, ICE = 14 }
 lines = [
   { id = "2801", ref = "2801", name = "2801 Hagen - Dortmund", stations = 8 },
   { id = "2143", ref = "2143", name = "2143 Witten Hbf - Schwelm", stations = 3 },
@@ -2124,11 +2124,11 @@ from = "Dortmund Hbf"
 to = "Lüdenscheid"
 km = 42.4
 stations = 21
-trains = 511
+trains = 447
 file = "de-434.toml"
 major = ["Dortmund Hbf", "Hagen Hbf", "Lüdenscheid"]
 names = ["Dortmund Hbf", "Dortmund Signal Iduna Park", "Dortmund Tierpark", "Dortmund-Barop", "Dortmund-Kirchhörde", "Dortmund-Kruckel", "Dortmund-Löttringhausen", "Witten-Annen Nord", "Witten Hbf", "Wittbräucke", "Herdecke", "Wetter(Ruhr)", "Hagen-Vorhalle", "Hagen Hbf", "Hagen-Oberhagen", "Dahl", "Rummenohl", "Dahlerbrück", "Schalksmühle", "Lüdenscheid-Brügge(Westf)", "Lüdenscheid"]
-cats = { RB = 323, S = 118, RE = 70 }
+cats = { RB = 247, RE = 89, S = 78, IC = 19, ICE = 14 }
 lines = [
   { id = "2423", ref = "2423", name = "2423 Düsseldorf-Gerresheim - Dornap-Hahnenfurth", stations = 8 },
   { id = "2657", ref = "2657", name = "2657 Siegburg/Bonn - Olpe \"Aggertalbahn\"", stations = 8 },
@@ -2177,11 +2177,11 @@ from = "Dortmund Hbf"
 to = "Winterberg(Westf)"
 km = 100.8
 stations = 17
-trains = 305
+trains = 260
 file = "de-438.toml"
 major = ["Dortmund Hbf", "Bestwig", "Winterberg(Westf)"]
 names = ["Dortmund Hbf", "Dortmund Signal Iduna Park", "Dortmund-Hörde", "Dortmund-Aplerbeck Süd", "Schwerte(Ruhr)", "Fröndenberg", "Wickede(Ruhr)", "Arnsberg-Neheim-Hüsten", "Arnsberg(Westf)", "Arnsberg-Oeventrop", "Meschede-Freienohl", "Meschede", "Bestwig", "Bigge", "Siedlinghausen", "Winterberg-Silbach", "Winterberg(Westf)"]
-cats = { RB = 171, RE = 134 }
+cats = { RB = 171, RE = 89 }
 lines = [
   { id = "2550", ref = "2550", name = "2550 Aachen - Kassel", stations = 9 },
   { id = "2854", ref = "2854", name = "2854 Abzw Nuttlar - Frankenberg (Eder)", stations = 4 },
@@ -2268,11 +2268,11 @@ from = "Solingen Hbf"
 to = "Dortmund Hbf"
 km = 101.2
 stations = 41
-trains = 1404
+trains = 1407
 file = "de-450.1.toml"
 major = ["Solingen Hbf", "Düsseldorf Hbf", "Düsseldorf Flughafen", "Duisburg Hbf", "Essen Hbf", "Bochum Hbf", "Dortmund Hbf"]
 names = ["Solingen Hbf", "Solingen Vogelpark", "Hilden Süd", "Hilden", "Düsseldorf-Eller", "Düsseldorf-Eller Mitte", "Düsseldorf-Oberbilk", "Düsseldorf Volksgarten", "Düsseldorf Hbf", "Düsseldorf Wehrhahn", "Düsseldorf-Zoo", "Düsseldorf-Derendorf", "Düsseldorf-Unterrath", "Düsseldorf Flughafen", "Angermund", "Duisburg-Rahm", "Duisburg-Großenbaum", "Duisburg-Buchholz", "Duisburg-Schlenk", "Duisburg Hbf", "Mülheim(Ruhr)Styrum", "Mülheim(Ruhr)Hbf", "Essen-Frohnhausen", "Essen West", "Essen Hbf", "Essen-Steele", "Essen-Kray Süd", "Essen-Steele Ost", "Essen-Eiberg", "Wattenscheid", "Wattenscheid-Höntrop", "Bochum-Ehrenfeld", "Bochum Hbf", "Bochum-Langendreer West", "Bochum-Langendreer", "Dortmund-Kley", "Dortmund-Oespel", "Dortmund Universität", "Dortmund-Dorstfeld Süd", "Dortmund-Dorstfeld", "Dortmund Hbf"]
-cats = { S = 684, RE = 469, ICE = 151, RB = 77, IC = 13, NJ = 6, EUR = 4 }
+cats = { S = 684, RE = 469, ICE = 154, RB = 77, IC = 13, NJ = 6, EUR = 4 }
 lines = [
   { id = "2650", ref = "2650", name = "2650 Köln-Deutz - Hamm", stations = 15 },
   { id = "2670", ref = "2670", name = "2670 Köln - Duisburg", stations = 14 },
@@ -2297,11 +2297,11 @@ from = "Essen Hbf"
 to = "Dortmund Hbf"
 km = 40.1
 stations = 22
-trains = 694
+trains = 584
 file = "de-450.2.toml"
 major = ["Essen Hbf", "Gelsenkirchen Hbf", "Herne", "Dortmund Hbf"]
 names = ["Essen Hbf", "Essen-Kray Nord", "Gelsenkirchen-Rotthausen", "Gelsenkirchen Hbf", "Herne-Wanne-Eickel Hbf", "Herne", "Herne-Börnig", "Castrop-Rauxel Hbf", "Castrop-Rauxel Süd", "Castrop-Rauxel-Merklinde", "Dortmund-Bövinghausen", "Dortmund-Lütgendortmund Nord", "Dortmund-Mengede", "Dortmund-Nette/Oestrich", "Dortmund-Westerfilde", "Dortmund-Marten", "Dortmund-Rahm", "Dortmund-Huckarde", "Dortmund-Huckarde Nord", "Dortmund-Wischlingen", "Dortmund-Dorstfeld", "Dortmund Hbf"]
-cats = { S = 337, RB = 188, RE = 150, IC = 12, ICE = 7 }
+cats = { S = 261, RB = 150, RE = 150, IC = 12, ICE = 7, EUR = 4 }
 lines = [
   { id = "2191", ref = "2191", name = "2191 Dortmund-Mengede - Dortmund-Dorstfeld", stations = 6 },
   { id = "2650", ref = "2650", name = "2650 Köln-Deutz - Hamm", stations = 6 },
@@ -2354,11 +2354,11 @@ from = "Hagen Hbf"
 to = "Dortmund Hbf"
 km = 29.2
 stations = 8
-trains = 196
+trains = 232
 file = "de-450.5.toml"
 major = ["Hagen Hbf", "Wetter(Ruhr)", "Witten Hbf", "Dortmund Hbf"]
 names = ["Hagen Hbf", "Hagen-Vorhalle", "Wetter(Ruhr)", "Witten Hbf", "Witten-Annen Nord", "Dortmund-Kruckel", "Dortmund-Barop", "Dortmund Hbf"]
-cats = { RE = 79, S = 78, RB = 39 }
+cats = { RE = 81, S = 78, RB = 40, IC = 19, ICE = 14 }
 lines = [
   { id = "2801", ref = "2801", name = "2801 Hagen - Dortmund", stations = 8 },
   { id = "2143", ref = "2143", name = "2143 Witten Hbf - Schwelm", stations = 3 },
@@ -2371,11 +2371,11 @@ from = "Köln Hbf"
 to = "Essen(Oldb)"
 km = 252.2
 stations = 26
-trains = 1343
+trains = 1499
 file = "de-450.6.toml"
 major = ["Köln Hbf", "Langenfeld(Rhld)", "Düsseldorf Hbf", "Ratingen Ost", "Essen(Oldb)"]
 names = ["Köln Hbf", "Köln Messe/Deutz", "Köln-Buchforst", "Köln-Mülheim", "Köln-Stammheim", "Leverkusen Chempark", "Leverkusen Mitte", "Leverkusen-Küppersteg", "Leverkusen-Rheindorf", "Langenfeld(Rhld)", "Langenfeld(Rhld)-Berghausen", "Düsseldorf-Hellerhof", "Düsseldorf-Garath", "Düsseldorf-Benrath", "Düsseldorf-Reisholz", "Düsseldorf-Eller Süd", "Düsseldorf-Oberbilk", "Düsseldorf Volksgarten", "Düsseldorf Hbf", "Düsseldorf Wehrhahn", "Düsseldorf-Zoo", "Düsseldorf-Derendorf", "Düsseldorf-Rath Mitte", "Düsseldorf-Rath", "Ratingen Ost", "Essen(Oldb)"]
-cats = { S = 723, RB = 331, RE = 288, ICE = 1 }
+cats = { S = 723, RB = 331, RE = 290, ICE = 130, IC = 13, NJ = 8, EUR = 4 }
 lines = [
   { id = "2670", ref = "2670", name = "2670 Köln - Duisburg", stations = 22 },
   { id = "2650", ref = "2650", name = "2650 Köln-Deutz - Hamm", stations = 21 },
@@ -2416,11 +2416,11 @@ from = "Mönchengladbach Hbf"
 to = "Hagen(Han)"
 km = 302.2
 stations = 30
-trains = 942
+trains = 773
 file = "de-450.8.toml"
 major = ["Mönchengladbach Hbf", "Düsseldorf Hbf", "Wuppertal Hbf", "Hagen(Han)"]
 names = ["Mönchengladbach Hbf", "Mönchengladbach-Lürrip", "Korschenbroich", "Kleinenbroich", "Büttgen", "Neuss Hbf", "Neuss Am Kaiser", "Neuss Rheinparkcenter", "Düsseldorf-Hamm", "Düsseldorf Völklinger Str.", "Düsseldorf-Bilk", "Düsseldorf Friedrichstadt", "Düsseldorf Hbf", "Düsseldorf-Flingern", "Düsseldorf-Gerresheim", "Erkrath", "Erkrath-Nord", "Hochdahl", "Neanderthal", "Hochdahl-Millrath", "Mettmann Zentrum", "Mettmann Stadtwald", "Haan-Gruiten", "Wuppertal-Hahnenfurth/Düssel", "Wuppertal-Vohwinkel", "Wuppertal-Sonnborn", "Wuppertal-Zoologischer Garten", "Wuppertal-Steinbeck", "Wuppertal Hbf", "Hagen(Han)"]
-cats = { S = 596, RE = 225, RB = 120, ICE = 1 }
+cats = { S = 427, RE = 225, RB = 120, ICE = 1 }
 lines = [
   { id = "2550", ref = "2550", name = "2550 Aachen - Kassel", stations = 24 },
   { id = "2525", ref = "2525", name = "2525 Neuss - Schwelm", stations = 19 },
@@ -2457,11 +2457,11 @@ from = "Düsseldorf Flughafen Terminal"
 to = "Bergisch Gladbach"
 km = 71.5
 stations = 36
-trains = 1765
+trains = 1769
 file = "de-450.11.toml"
 major = ["Düsseldorf Flughafen Terminal", "Düsseldorf Hbf", "Neuss Hbf", "Köln Hbf", "Bergisch Gladbach"]
 names = ["Düsseldorf Flughafen Terminal", "Düsseldorf-Unterrath", "Düsseldorf-Derendorf", "Düsseldorf-Zoo", "Düsseldorf Wehrhahn", "Düsseldorf Hbf", "Düsseldorf Friedrichstadt", "Düsseldorf-Bilk", "Düsseldorf Völklinger Str.", "Düsseldorf-Hamm", "Neuss Rheinparkcenter", "Neuss Am Kaiser", "Neuss Hbf", "Neuss Süd", "Norf", "Neuss Allerheiligen", "Nievenheim", "Dormagen", "Dormagen Chempark", "Köln-Worringen", "Köln-Blumenberg", "Köln-Chorweiler Nord", "Köln-Chorweiler", "Köln Volkhovener Weg", "Köln-Longerich", "Köln Geldernstr./Parkgürtel", "Köln-Nippes", "Köln Hansaring", "Köln Hbf", "Köln Messe/Deutz", "Köln-Buchforst", "Köln-Mülheim", "Köln-Holweide", "Köln-Dellbrück", "Duckterath", "Bergisch Gladbach"]
-cats = { S = 940, RE = 444, RB = 379, ICE = 2 }
+cats = { S = 940, RE = 444, RB = 379, ICE = 4, NJ = 2 }
 lines = [
   { id = "2610", ref = "2610", name = "2610 Köln - Kleve", stations = 12 },
   { id = "2620", ref = "2620", name = "2620 Köln Hbf - Köln-Worringen", stations = 10 },
@@ -2509,11 +2509,11 @@ from = "Düren"
 to = "Au(Sieg)"
 km = 108.2
 stations = 30
-trains = 1296
+trains = 1297
 file = "de-450.19.toml"
 major = ["Düren", "Köln Hbf", "Köln/Bonn Flughafen", "Troisdorf", "Siegburg Bahnhof", "Hennef(Sieg)", "Au(Sieg)"]
 names = ["Düren", "Merzenich", "Buir", "Sindorf", "Horrem", "Frechen-Königsdorf", "Köln-Weiden West", "Lövenich", "Köln-Müngersdorf Technologiepark", "Köln-Ehrenfeld", "Köln Hansaring", "Köln Hbf", "Köln Messe/Deutz", "Köln Trimbornstr", "Köln Frankfurter Straße", "Köln/Bonn Flughafen", "Porz-Wahn", "Spich", "Troisdorf", "Siegburg Bahnhof", "Hennef(Sieg)", "Hennef im Siegbogen", "Blankenberg(Sieg)", "Merten(Sieg)", "Eitorf", "Herchen", "Dattenfeld(Sieg)", "Schladern(Sieg)", "Rosbach(Sieg)", "Au(Sieg)"]
-cats = { S = 609, RB = 333, RE = 288, ICE = 66 }
+cats = { S = 609, RB = 333, RE = 289, ICE = 66 }
 lines = [
   { id = "2651", ref = "2651", name = "2651 Köln Messe/Deutz - Gießen", stations = 16 },
   { id = "2600", ref = "2600", name = "2600 Köln Hbf - Aachen Süd Grenze", stations = 12 },
@@ -2549,11 +2549,11 @@ from = "Langenfeld(Rhld)"
 to = "Wuppertal-Vohwinkel"
 km = 41.3
 stations = 22
-trains = 860
+trains = 691
 file = "de-450.68.toml"
 major = ["Langenfeld(Rhld)", "Düsseldorf Hbf", "Wuppertal-Vohwinkel"]
 names = ["Langenfeld(Rhld)", "Langenfeld(Rhld)-Berghausen", "Düsseldorf-Hellerhof", "Düsseldorf-Garath", "Düsseldorf-Benrath", "Düsseldorf-Reisholz", "Düsseldorf-Eller Süd", "Düsseldorf-Oberbilk", "Düsseldorf Volksgarten", "Düsseldorf Hbf", "Düsseldorf-Flingern", "Düsseldorf-Gerresheim", "Erkrath", "Erkrath-Nord", "Hochdahl", "Neanderthal", "Hochdahl-Millrath", "Mettmann Zentrum", "Mettmann Stadtwald", "Haan-Gruiten", "Wuppertal-Hahnenfurth/Düssel", "Wuppertal-Vohwinkel"]
-cats = { S = 644, RE = 144, RB = 72 }
+cats = { S = 475, RE = 144, RB = 72 }
 lines = [
   { id = "2650", ref = "2650", name = "2650 Köln-Deutz - Hamm", stations = 10 },
   { id = "2670", ref = "2670", name = "2670 Köln - Duisburg", stations = 10 },
@@ -2659,11 +2659,11 @@ from = "Mönchengladbach Hbf"
 to = "Koblenz Hbf"
 km = 144.4
 stations = 39
-trains = 1494
+trains = 1456
 file = "de-465.toml"
 major = ["Mönchengladbach Hbf", "Köln Hbf", "Köln Messe/Deutz", "Neuwied", "Koblenz Hbf"]
 names = ["Mönchengladbach Hbf", "Rheydt Hbf", "Rheydt-Odenkirchen", "Hochneukirch", "Jüchen", "Grevenbroich", "Rommerskirchen", "Stommeln", "Pulheim", "Köln-Ehrenfeld", "Köln Hbf", "Köln Messe/Deutz", "Porz(Rhein)", "Köln/Bonn Flughafen", "Troisdorf", "Friedrich Wilhelmshütte", "Sankt Augustin-Menden", "Bonn Vilich-Rheindorf Vilich", "Bonn-Beuel", "Bonn-Oberkassel", "Niederdollendorf", "Königswinter", "Rhöndorf", "Bad Honnef(Rhein)", "Unkel", "Erpel(Rhein)", "Linz(Rhein)", "Leubsdorf(Rhein)", "Bad Hönningen", "Rheinbrohl", "Leutesdorf(Rhein)", "Neuwied", "Urmitz Rheinbrücke", "Engers", "Vallendar", "Koblenz-Lützel", "Koblenz-Ehrenbreitstein", "Koblenz Stadtmitte (Löhr-Center)", "Koblenz Hbf"]
-cats = { S = 565, RB = 518, RE = 405, ICE = 6 }
+cats = { S = 565, RB = 516, RE = 369, ICE = 6 }
 lines = [
   { id = "2324", ref = "2324", name = "2324 Mülheim (Ruhr)-Speldorf - Niederlahnstein", stations = 21 },
   { id = "2611", ref = "2611", name = "2611 Köln-Ehrenfeld - Rheydt Hbf", stations = 8 },
@@ -2681,11 +2681,11 @@ from = "Koblenz Hbf"
 to = "Mönchengladbach Hbf"
 km = 144.4
 stations = 39
-trains = 1494
+trains = 1456
 file = "de-465.2.toml"
 major = ["Koblenz Hbf", "Neuwied", "Köln Messe/Deutz", "Köln Hbf", "Mönchengladbach Hbf"]
 names = ["Koblenz Hbf", "Koblenz Stadtmitte (Löhr-Center)", "Koblenz-Ehrenbreitstein", "Koblenz-Lützel", "Vallendar", "Engers", "Urmitz Rheinbrücke", "Neuwied", "Leutesdorf(Rhein)", "Rheinbrohl", "Bad Hönningen", "Leubsdorf(Rhein)", "Linz(Rhein)", "Erpel(Rhein)", "Unkel", "Bad Honnef(Rhein)", "Rhöndorf", "Königswinter", "Niederdollendorf", "Bonn-Oberkassel", "Bonn-Beuel", "Bonn Vilich-Rheindorf Vilich", "Sankt Augustin-Menden", "Friedrich Wilhelmshütte", "Troisdorf", "Köln/Bonn Flughafen", "Porz(Rhein)", "Köln Messe/Deutz", "Köln Hbf", "Köln-Ehrenfeld", "Pulheim", "Stommeln", "Rommerskirchen", "Grevenbroich", "Jüchen", "Hochneukirch", "Rheydt-Odenkirchen", "Rheydt Hbf", "Mönchengladbach Hbf"]
-cats = { S = 565, RB = 518, RE = 405, ICE = 6 }
+cats = { S = 565, RB = 516, RE = 369, ICE = 6 }
 lines = [
   { id = "2324", ref = "2324", name = "2324 Mülheim (Ruhr)-Speldorf - Niederlahnstein", stations = 21 },
   { id = "2611", ref = "2611", name = "2611 Köln-Ehrenfeld - Rheydt Hbf", stations = 8 },
@@ -2703,11 +2703,11 @@ from = "Neuwied"
 to = "Wiesbaden Hbf"
 km = 97.6
 stations = 30
-trains = 353
+trains = 316
 file = "de-466.toml"
 major = ["Neuwied", "Koblenz Hbf", "Rüdesheim(Rhein)", "Wiesbaden Hbf"]
 names = ["Neuwied", "Urmitz Rheinbrücke", "Engers", "Vallendar", "Koblenz-Lützel", "Koblenz-Ehrenbreitstein", "Koblenz Stadtmitte (Löhr-Center)", "Koblenz Hbf", "Niederlahnstein", "Oberlahnstein", "Braubach", "Osterspai", "Filsen", "Kamp-Bornhofen", "Kestert", "St Goarshausen", "Kaub", "Lorchhausen", "Lorch(Rhein)", "Assmannshausen", "Rüdesheim(Rhein)", "Geisenheim", "Oestrich-Winkel", "Hattenheim", "Erbach(Rheingau)", "Eltville", "Niederwalluf", "Wiesbaden-Schierstein", "Wiesbaden-Biebrich", "Wiesbaden Hbf"]
-cats = { RB = 228, RE = 125 }
+cats = { RB = 227, RE = 89 }
 lines = [
   { id = "3507", ref = "3507", name = "3507 Wiesbaden-Ost - Niederlahnstein", stations = 20 },
   { id = "2324", ref = "2324", name = "2324 Mülheim (Ruhr)-Speldorf - Niederlahnstein", stations = 4 },
@@ -2722,11 +2722,11 @@ from = "Koblenz Hbf"
 to = "Frankfurt(Main)Hbf"
 km = 106.6
 stations = 30
-trains = 1045
+trains = 1030
 file = "de-471.toml"
 major = ["Koblenz Hbf", "Mainz Hbf", "Frankfurt(Main)Hbf"]
 names = ["Koblenz Hbf", "Rhens", "Spay", "Boppard Hbf", "Boppard-Bad Salzig", "Boppard-Hirzenach", "St Goar", "Oberwesel", "Bacharach", "Niederheimbach", "Trechtingshausen", "Bingen(Rhein) Hbf", "Bingen(Rhein) Stadt", "Bingen-Gaulsheim", "Gau Algesheim", "Ingelheim", "Heidesheim(Rheinhess)", "Uhlerborn", "Budenheim", "Mainz-Mombach", "Mainz Hbf", "Mainz Römisches Theater", "Hochheim(Main)", "Mainz-Bischofsheim", "Rüsselsheim", "Frankfurt(M) Flughafen Regionalbf", "Frankfurt(M) Flughafen Fernbf", "Frankfurt-Höchst", "Frankfurt-Niederrad", "Frankfurt(Main)Hbf"]
-cats = { RB = 438, S = 272, RE = 252, ICE = 83 }
+cats = { RB = 431, S = 272, RE = 172, ICE = 132, IC = 14, NJ = 9 }
 lines = [
   { id = "2630", ref = "2630", name = "2630 Köln - Bingen", stations = 12 },
   { id = "3510", ref = "3510", name = "3510 Bingen Hbf - Mainz", stations = 9 },
@@ -2808,11 +2808,11 @@ from = "Aachen Hbf"
 to = "Köln Hbf"
 km = 74.1
 stations = 22
-trains = 938
+trains = 953
 file = "de-480.toml"
 major = ["Aachen Hbf", "Düren", "Köln Hbf"]
 names = ["Aachen Hbf", "Aachen-Rothe Erde", "Eilendorf", "Stolberg(Rheinl)Hbf", "Eschweiler Hbf", "Eschweiler-West", "Eschweiler Talbahnhof", "Eschweiler-Nothberg", "Eschweiler-Weisweiler", "Langerwehe", "Düren", "Merzenich", "Buir", "Sindorf", "Horrem", "Frechen-Königsdorf", "Köln-Weiden West", "Lövenich", "Köln-Müngersdorf Technologiepark", "Köln-Ehrenfeld", "Köln Hansaring", "Köln Hbf"]
-cats = { S = 480, RB = 335, RE = 123 }
+cats = { S = 480, RB = 335, RE = 122, ICE = 10, EUR = 5, NJ = 1 }
 lines = [
   { id = "2600", ref = "2600", name = "2600 Köln Hbf - Aachen Süd Grenze", stations = 18 },
   { id = "2622", ref = "2622", name = "2622 Köln Hbf - Düren", stations = 10 },
@@ -2862,11 +2862,11 @@ from = "Liège-Guillemins"
 to = "Aachen Hbf"
 km = 53.8
 stations = 10
-trains = 34
+trains = 65
 file = "de-483.toml"
 major = ["Liège-Guillemins", "Verviers Central", "Aachen Hbf"]
 names = ["Liège-Guillemins", "Angleur", "Chenee", "Chaudfontaine", "Trooz", "Fraipont", "Nessonvaux", "Pepinster", "Verviers Central", "Aachen Hbf"]
-cats = { RB = 34 }
+cats = { RB = 34, ICE = 20, EUR = 10, NJ = 1 }
 
 [[corridors]]
 id = "de-485"
@@ -2875,11 +2875,11 @@ from = "Aachen Hbf"
 to = "Dortmund Hbf"
 km = 167.3
 stations = 66
-trains = 1820
+trains = 1759
 file = "de-485.toml"
 major = ["Aachen Hbf", "Lindern", "Rheydt Hbf", "Mönchengladbach Hbf", "Hagen Hbf", "Dortmund Hbf"]
 names = ["Aachen Hbf", "Aachen Schanz", "Aachen West", "Kohlscheid", "Herzogenrath", "Übach-Palenberg", "Geilenkirchen", "Lindern", "Brachelen", "Hückelhoven-Baal", "Erkelenz", "Herrath", "Wickrath", "Rheydt Hbf", "Mönchengladbach Hbf", "Mönchengladbach-Lürrip", "Korschenbroich", "Kleinenbroich", "Büttgen", "Neuss Hbf", "Neuss Am Kaiser", "Neuss Rheinparkcenter", "Düsseldorf-Hamm", "Düsseldorf Völklinger Str.", "Düsseldorf-Bilk", "Düsseldorf Friedrichstadt", "Düsseldorf Hbf", "Düsseldorf-Flingern", "Düsseldorf-Gerresheim", "Erkrath", "Hochdahl", "Hochdahl-Millrath", "Haan-Gruiten", "Wuppertal-Vohwinkel", "Wuppertal-Sonnborn", "Wuppertal-Zoologischer Garten", "Wuppertal-Steinbeck", "Wuppertal Hbf", "Wuppertal-Unterbarmen", "Wuppertal-Barmen", "Wuppertal-Oberbarmen", "Wuppertal-Langerfeld", "Schwelm West", "Schwelm", "Gevelsberg West", "Gevelsberg-Kipp", "Ennepetal", "Gevelsberg Hbf", "Gevelsberg-Knapp", "Hagen-Westerbauer", "Hagen-Heubing", "Hagen-Wehringhausen", "Hagen Hbf", "Hagen-Vorhalle", "Wetter(Ruhr)", "Herdecke", "Wittbräucke", "Witten Hbf", "Witten-Annen Nord", "Dortmund-Löttringhausen", "Dortmund-Kruckel", "Dortmund-Kirchhörde", "Dortmund-Barop", "Dortmund Tierpark", "Dortmund Signal Iduna Park", "Dortmund Hbf"]
-cats = { S = 706, RB = 655, RE = 397, ICE = 43, IC = 19 }
+cats = { S = 666, RB = 617, RE = 414, ICE = 43, IC = 19 }
 lines = [
   { id = "2550", ref = "2550", name = "2550 Aachen - Kassel", stations = 47 },
   { id = "2423", ref = "2423", name = "2423 Düsseldorf-Gerresheim - Dornap-Hahnenfurth", stations = 27 },
@@ -2968,11 +2968,11 @@ from = "Leipzig Hbf"
 to = "Dresden Hbf"
 km = 122.1
 stations = 17
-trains = 658
+trains = 662
 file = "de-500.toml"
 major = ["Leipzig Hbf", "Riesa", "Dresden Hbf"]
 names = ["Leipzig Hbf", "Leipzig Engelsdorf", "Borsdorf(Sachs)", "Wurzen", "Kühren", "Dahlen(Sachs)", "Oschatz", "Riesa", "Glaubitz(Riesa)", "Nünchritz", "Priestewitz", "Niederau", "Weinböhla Hp", "Coswig(b Dresden)", "Dresden-Neustadt", "Dresden Mitte", "Dresden Hbf"]
-cats = { S = 426, RE = 114, RB = 54, ICE = 29, IC = 27, NJ = 8 }
+cats = { S = 426, RE = 114, RB = 54, IC = 31, ICE = 29, NJ = 8 }
 lines = [
   { id = "6363", ref = "6363", name = "6363 Leipzig Hbf - Dresden-Neustadt", stations = 15 },
   { id = "6198", ref = "6198", name = "6198 Brieske - Hosena Streckenwechsel 6198/6194", stations = 4 },
@@ -3043,11 +3043,11 @@ from = "Geithain"
 to = "Halle-Nietleben"
 km = 90.9
 stations = 40
-trains = 552
+trains = 475
 file = "de-501.3.toml"
 major = ["Geithain", "Borna(Leipzig)", "Leipzig Hbf", "Halle(Saale)Hbf", "Halle-Nietleben"]
 names = ["Geithain", "Frohburg", "Neukirchen-Wyhra", "Petergrube", "Borna(Leipzig)", "Lobstädt", "Neukieritzsch", "Böhlen Werke", "Böhlen(Leipzig)", "Großdeuben", "Markkleeberg-Gaschwitz", "Markkleeberg-Großstädteln", "Markkleeberg", "Markkleeberg Nord", "Leipzig-Connewitz", "Leipzig MDR", "Leipzig Bayerischer Bahnhof", "Leipzig Wilhelm-Leuschner-Platz", "Leipzig Markt", "Leipzig Hbf", "Leipzig-Gohlis", "Leipzig Olbrichtstraße", "Leipzig Slevogtstraße", "Leipzig Messe", "Leipzig-Wahren", "Leipzig-Lützschena", "Schkeuditz", "Leipzig/Halle Flughafen", "Schkeuditz West", "Großkugel", "Gröbers", "Dieskau", "Halle Messe", "Halle(Saale)Hbf", "Halle Rosengarten", "Halle-Silberhöhe", "Halle Südstadt", "Halle Zscherbener Straße", "Halle-Neustadt", "Halle-Nietleben"]
-cats = { S = 534, IC = 18 }
+cats = { S = 453, IC = 18, NJ = 4 }
 lines = [
   { id = "6362", ref = "6362", name = "6362 Leipzig - Hof", stations = 9 },
   { id = "6403", ref = "6403", name = "Magdeburg-Leipzig", stations = 9 },
@@ -3090,11 +3090,11 @@ from = "Zwickau(Sachs)Hbf"
 to = "Halle-Trotha"
 km = 123.3
 stations = 36
-trains = 688
+trains = 799
 file = "de-501.5.toml"
 major = ["Zwickau(Sachs)Hbf", "Altenburg b.Zwickau", "Leipzig Hbf", "Leipzig/Halle Flughafen", "Halle(Saale)Hbf", "Halle-Trotha"]
 names = ["Zwickau(Sachs)Hbf", "Lichtentanne(Sachs)", "Steinpleis", "Werdau", "Werdau Nord", "Schweinsburg-Culten", "Glauchau-Schönbörnchen", "Crimmitschau", "Glauchau(Sachs)", "Meerane", "Ponitz", "Gößnitz (Sachsen-Anhalt)", "Lehndorf(Altenburg)", "Altenburg b.Zwickau", "Treben-Lehma", "Regis-Breitingen", "Deutzen", "Neukieritzsch", "Böhlen Werke", "Böhlen(Leipzig)", "Markkleeberg", "Markkleeberg Nord", "Leipzig-Connewitz", "Leipzig MDR", "Leipzig Bayerischer Bahnhof", "Leipzig Wilhelm-Leuschner-Platz", "Leipzig Markt", "Leipzig Hbf", "Leipzig Messe", "Leipzig/Halle Flughafen", "Halle(Saale)Hbf", "Halle Steintorbrücke", "Halle Dessauer Brücke", "Halle Zoo", "Halle Wohnstadt Nord", "Halle-Trotha"]
-cats = { S = 556, RB = 69, RE = 41, IC = 18, NJ = 4 }
+cats = { S = 581, RB = 121, RE = 75, IC = 18, NJ = 4 }
 lines = [
   { id = "6362", ref = "6362", name = "6362 Leipzig - Hof", stations = 17 },
   { id = "6344", ref = "6344", name = "Bahnstrecke 6344 Halle (Saale) Hbf – Vienenburg", stations = 6 },
@@ -3113,11 +3113,11 @@ from = "Naumburg(Saale)Hbf"
 to = "Leipzig Hbf"
 km = 52.3
 stations = 15
-trains = 251
+trains = 253
 file = "de-501.6.toml"
 major = ["Naumburg(Saale)Hbf", "Leipzig Hbf"]
 names = ["Naumburg(Saale)Hbf", "Leißling", "Weißenfels", "Großkorbetha", "Bad Dürrenberg", "Kötzschau", "Großlehna", "Markranstädt", "Leipzig-Miltitz", "Leipzig-Rückmarsdorf", "Leipzig-Leutzsch", "Leipzig-Möckern", "Leipzig Coppiplatz", "Leipzig-Gohlis", "Leipzig Hbf"]
-cats = { S = 150, RE = 49, RB = 46, IC = 4, ICE = 2 }
+cats = { S = 150, RE = 49, RB = 46, ICE = 4, IC = 4 }
 lines = [
   { id = "6367", ref = "6367", name = "6367 Leipzig Hbf - Großkorbetha", stations = 12 },
   { id = "6340", ref = "6340", name = "6340 Halle (Saale) Hbf - Baunatal-Guntershausen", stations = 4 },
@@ -3228,11 +3228,11 @@ from = "Dresden Hbf"
 to = "Hof (Saale) Hbf"
 km = 178.8
 stations = 53
-trains = 444
+trains = 409
 file = "de-510.toml"
 major = ["Dresden Hbf", "Chemnitz Hbf", "Zwickau(Sachs)Hbf", "Plauen(Vogtl) ob Bf", "Hof (Saale) Hbf"]
 names = ["Dresden Hbf", "Dresden-Plauen", "Freital-Potschappel", "Freital-Deuben", "Freital-Hainsberg", "Freital-Hainsberg West", "Tharandt", "Edle Krone", "Klingenberg-Colmnitz", "Niederbobritzsch", "Muldenhütten", "Freiberg(Sachs)", "Kleinschirma", "Frankenstein(Sachs)", "Oederan", "Falkenau(Sachs)Süd", "Flöha", "Niederwiesa", "Chemnitz-Hilbersdorf", "Chemnitz Hbf", "Chemnitz Süd", "Chemnitz Mitte", "Chemnitz-Schönau", "Chemnitz-Siegmar", "Grüna(Sachs)Hp", "Wüstenbrand", "Hohenstein-Ernstthal", "St Egidien", "Glauchau(Sachs)", "Glauchau-Schönbörnchen", "Mosel", "Oberrothenbach", "Zwickau-Pölbitz", "Zwickau(Sachs)Hbf", "Lichtentanne(Sachs)", "Steinpleis", "Neumark(Sachs)", "Reichenbach(Vogtl) ob Bf", "Netzschkau", "Limbach(Vogtl)", "Herlasgrün", "Ruppertsgrün", "Jocketa", "Jößnitz", "Plauen(Vogtl) ob Bf", "Syrau", "Mehltheuer", "Schönberg(Vogtl)", "Reuth(b Plauen,Vogtl)", "Grobau", "Gutenfürst", "Feilitzsch", "Hof (Saale) Hbf"]
-cats = { RB = 278, S = 89, RE = 71, IC = 6 }
+cats = { RB = 278, S = 89, RE = 36, IC = 6 }
 lines = [
   { id = "6258", ref = "6258", name = "6258 Dresden - Abzweig Werdau Bogendreieck", stations = 36 },
   { id = "6362", ref = "6362", name = "6362 Leipzig - Hof", stations = 16 },
@@ -3247,11 +3247,11 @@ from = "Dresden Hbf"
 to = "Freiberg(Sachs)"
 km = 35.7
 stations = 12
-trains = 138
+trains = 144
 file = "de-510.3.toml"
 major = ["Dresden Hbf", "Tharandt", "Freiberg(Sachs)"]
 names = ["Dresden Hbf", "Dresden-Plauen", "Freital-Potschappel", "Freital-Deuben", "Freital-Hainsberg", "Freital-Hainsberg West", "Tharandt", "Edle Krone", "Klingenberg-Colmnitz", "Niederbobritzsch", "Muldenhütten", "Freiberg(Sachs)"]
-cats = { S = 64, RB = 40, RE = 34 }
+cats = { S = 64, RB = 40, RE = 34, IC = 6 }
 lines = [
   { id = "6258", ref = "6258", name = "6258 Dresden - Abzweig Werdau Bogendreieck", stations = 12 },
   { id = "6259", ref = "6259", stations = 5 },
@@ -3512,11 +3512,11 @@ from = "Glauchau(Sachs)"
 to = "Göttingen"
 km = 246.5
 stations = 39
-trains = 620
+trains = 621
 file = "de-540.1.toml"
 major = ["Glauchau(Sachs)", "Gößnitz (Sachsen-Anhalt)", "Lehndorf(Altenburg)", "Gera Hbf", "Erfurt Hbf", "Göttingen"]
 names = ["Glauchau(Sachs)", "Glauchau-Schönbörnchen", "Meerane", "Gößnitz (Sachsen-Anhalt)", "Lehndorf(Altenburg)", "Schmölln(Thür)", "Nöbdenitz", "Ronneburg(Thür)", "Gera Süd", "Gera Hbf", "Töppeln", "Kraftsdorf", "Hermsdorf-Klosterlausnitz", "Papiermühle(Stadtr)", "Stadtroda", "Neue Schenke", "Jena-Göschwitz", "Jena West", "Großschwabhausen", "Mellingen(Thür)", "Oberweimar", "Weimar", "Vieselbach", "Erfurt Hbf", "Erfurt-Bischleben", "Neudietendorf", "Wandersleben", "Seebergen", "Gotha Ost", "Gotha", "Bad Langensalza", "Großengottern", "Mühlhausen(Thür)", "Silberhausen", "Leinefelde", "Heilbad Heiligenstadt", "Uder", "Arenshausen", "Göttingen"]
-cats = { RB = 322, RE = 233, S = 65 }
+cats = { RB = 322, RE = 217, S = 65, ICE = 17 }
 lines = [
   { id = "6307", ref = "6307", name = "Holzlandbahn", stations = 12 },
   { id = "6340", ref = "6340", name = "6340 Halle (Saale) Hbf - Baunatal-Guntershausen", stations = 8 },
@@ -3684,11 +3684,11 @@ from = "Naumburg(Saale)Hbf"
 to = "Saalfeld(Saale)"
 km = 74
 stations = 17
-trains = 176
+trains = 172
 file = "de-560.toml"
 major = ["Naumburg(Saale)Hbf", "Jena-Göschwitz", "Saalfeld(Saale)"]
 names = ["Naumburg(Saale)Hbf", "Bad Kösen", "Camburg(Saale)", "Dornburg(Saale)", "Porstendorf", "Jena-Zwätzen", "Jena Saalbf", "Jena Paradies", "Jena-Göschwitz", "Rothenstein(Saale)", "Kahla(Thür)", "Orlamünde", "Zeutsch", "Uhlstädt", "Rudolstadt(Thür)", "Rudolstadt-Schwarza", "Saalfeld(Saale)"]
-cats = { RB = 101, RE = 63, IC = 8, ICE = 4 }
+cats = { RB = 101, RE = 63, ICE = 4, IC = 4 }
 lines = [
   { id = "6305", ref = "6305", name = "6305 - Saalbahn", stations = 14 },
 ]
@@ -3768,11 +3768,11 @@ from = "Erfurt Hbf"
 to = "Rennsteig"
 km = 50.3
 stations = 18
-trains = 215
+trains = 207
 file = "de-566.toml"
 major = ["Erfurt Hbf", "Plaue(Thür)", "Ilmenau", "Rennsteig"]
 names = ["Erfurt Hbf", "Erfurt-Bischleben", "Neudietendorf", "Sülzenbrücken", "Haarhausen", "Arnstadt Hbf", "Arnstadt Süd", "Plaue(Thür)", "Martinroda", "Geraberg", "Elgersburg", "Ilmenau-Roda", "Ilmenau Pörlitzer Höhe", "Ilmenau", "Ilmenau Bad", "Manebach", "Stützerbach", "Rennsteig"]
-cats = { RB = 137, RE = 78 }
+cats = { RB = 137, RE = 70 }
 lines = [
   { id = "6694", ref = "6694", name = "6694 Plaue (Thür) – Rennsteig", stations = 11 },
   { id = "6298", ref = "6298", name = "6298 Neudietendorf - Ritschenhausen", stations = 5 },
@@ -3786,11 +3786,11 @@ from = "Erfurt Hbf"
 to = "Rennsteig"
 km = 50.3
 stations = 18
-trains = 215
+trains = 207
 file = "de-566.1.toml"
 major = ["Erfurt Hbf", "Plaue(Thür)", "Ilmenau", "Rennsteig"]
 names = ["Erfurt Hbf", "Erfurt-Bischleben", "Neudietendorf", "Sülzenbrücken", "Haarhausen", "Arnstadt Hbf", "Arnstadt Süd", "Plaue(Thür)", "Martinroda", "Geraberg", "Elgersburg", "Ilmenau-Roda", "Ilmenau Pörlitzer Höhe", "Ilmenau", "Ilmenau Bad", "Manebach", "Stützerbach", "Rennsteig"]
-cats = { RB = 137, RE = 78 }
+cats = { RB = 137, RE = 70 }
 lines = [
   { id = "6694", ref = "6694", name = "6694 Plaue (Thür) – Rennsteig", stations = 11 },
   { id = "6298", ref = "6298", name = "6298 Neudietendorf - Ritschenhausen", stations = 5 },
@@ -3858,11 +3858,11 @@ from = "Bad Kissingen"
 to = "Würzburg Hbf"
 km = 60.4
 stations = 12
-trains = 212
+trains = 243
 file = "de-570.7.toml"
 major = ["Bad Kissingen", "Ebenhausen(Unterfr)", "Schweinfurt Hbf", "Würzburg Hbf"]
 names = ["Bad Kissingen", "Oerlenbach", "Ebenhausen(Unterfr)", "Poppenhausen", "Oberwerrn", "Schweinfurt Hbf", "Waigolshausen", "Eßleben", "Bergtheim", "Seligenstadt(b Würzburg)", "Rottendorf", "Würzburg Hbf"]
-cats = { RB = 127, RE = 85 }
+cats = { RB = 127, RE = 116 }
 lines = [
   { id = "5102", ref = "5102", name = "5102 Bamberg - Rottendorf", stations = 6 },
   { id = "5240", ref = "5240", name = "5240 Schweinfurt Hbf - Meiningen", stations = 4 },
@@ -4005,11 +4005,11 @@ from = "Halle(Saale)Hbf"
 to = "Kassel-Wilhelmshöhe"
 km = 317.6
 stations = 67
-trains = 747
+trains = 755
 file = "de-590.toml"
 major = ["Halle(Saale)Hbf", "Erfurt Hbf", "Sangerhausen", "Nordhausen", "Kassel-Wilhelmshöhe"]
 names = ["Halle(Saale)Hbf", "Halle-Ammendorf", "Schkopau", "Merseburg Hbf", "Leuna Werke Süd", "Großkorbetha", "Weißenfels", "Leißling", "Naumburg(Saale)Hbf", "Bad Kösen", "Großheringen", "Bad Sulza", "Niedertrebra", "Apolda", "Oßmannstedt", "Weimar", "Hopfgarten(Weimar)", "Vieselbach", "Erfurt Hbf", "Erfurt Ost", "Stotternheim", "Großrudestedt", "Sömmerda", "Leubingen", "Griefstedt", "Etzleben", "Heldrungen", "Bretleben", "Reinsdorf(Artern)", "Artern", "Voigtstedt", "Oberröblingen", "Sangerhausen", "Wallhausen(Helme)", "Bennungen", "Roßla", "Berga-Kelbra", "Görsbach", "Heringen(Helme)", "Nordhausen", "Werther", "Wolkramshausen", "Nohra(Wipper)", "Wipperdorf", "Bleicherode Ost", "Gebra(Hainleite)", "Sollstedt", "Bernterode", "Gernrode-Niederorschel", "Hausen(Eichsfeld)", "Leinefelde", "Beuren", "Wingerode", "Bodenrode", "Heilbad Heiligenstadt", "Uder", "Arenshausen", "Eichenberg", "Witzenhausen Nord", "Gertenbach", "Hedemünden", "Hann Münden", "Speele", "Fuldatal-Ihringshausen", "Vellmar-Niedervellmar", "Kassel Hbf", "Kassel-Wilhelmshöhe"]
-cats = { RE = 313, RB = 287, S = 141, IC = 4, ICE = 2 }
+cats = { RE = 313, RB = 287, S = 141, NJ = 8, IC = 4, ICE = 2 }
 lines = [
   { id = "6343", ref = "6343", name = "6343 Halle (Saale) Hbf – Hann Münden", stations = 31 },
   { id = "6340", ref = "6340", name = "6340 Halle (Saale) Hbf - Baunatal-Guntershausen", stations = 19 },
@@ -4042,11 +4042,11 @@ from = "Nordhausen"
 to = "Erfurt Hbf"
 km = 69.8
 stations = 19
-trains = 133
+trains = 118
 file = "de-601.toml"
 major = ["Nordhausen", "Sondershausen", "Straußfurt", "Erfurt Hbf"]
 names = ["Nordhausen", "Werther", "Wolkramshausen", "Kleinfurra", "Großfurra", "Glückauf", "Sondershausen", "Hohenebra Ort", "Niederspier", "Wasserthaleben", "Greußen", "Gangloffsömmern", "Straußfurt", "Ringleben-Gebesee", "Walschleben", "Kühnhausen", "Erfurt-Gispersleben", "Erfurt Nord", "Erfurt Hbf"]
-cats = { RE = 86, RB = 47 }
+cats = { RE = 71, RB = 47 }
 lines = [
   { id = "6302", ref = "6302", name = "Nordhausen-Erfurter Eisenbahn", stations = 17 },
   { id = "6343", ref = "6343", name = "6343 Halle (Saale) Hbf – Hann Münden", stations = 3 },
@@ -4059,11 +4059,11 @@ from = "Leinefelde"
 to = "Erfurt Hbf"
 km = 93.1
 stations = 20
-trains = 249
+trains = 266
 file = "de-603.toml"
 major = ["Leinefelde", "Mühlhausen(Thür)", "Bad Langensalza", "Gotha", "Erfurt Hbf"]
 names = ["Leinefelde", "Birkungen", "Silberhausen", "Dachrieden", "Ammern", "Mühlhausen(Thür)", "Seebach(Mühlhausen)", "Großengottern", "Schönstedt", "Bad Langensalza", "Eckardtsleben", "Ballstädt(Gotha)", "Bufleben", "Gotha Ost", "Gotha", "Seebergen", "Wandersleben", "Neudietendorf", "Erfurt-Bischleben", "Erfurt Hbf"]
-cats = { RB = 176, RE = 73 }
+cats = { RB = 176, RE = 73, ICE = 17 }
 lines = [
   { id = "6296", ref = "6296", name = "Gotha–Leinefelde", stations = 14 },
   { id = "6340", ref = "6340", name = "6340 Halle (Saale) Hbf - Baunatal-Guntershausen", stations = 6 },
@@ -4076,11 +4076,11 @@ from = "Bebra"
 to = "Erfurt Hbf"
 km = 100.6
 stations = 22
-trains = 254
+trains = 274
 file = "de-605.toml"
 major = ["Bebra", "Eisenach Hbf", "Gotha", "Erfurt Hbf"]
 names = ["Bebra", "Ronshausen", "Wildeck-Hönebach", "Wildeck-Bosserode", "Wildeck-Obersuhl", "Gerstungen", "Herleshausen Hp", "Hörschel Hp", "Eisenach Opelwerke Hp", "Eisenach West", "Eisenach Hbf", "Wutha", "Schönau(Hörsel)", "Sättelstädt", "Mechterstädt", "Fröttstädt", "Gotha", "Seebergen", "Wandersleben", "Neudietendorf", "Erfurt-Bischleben", "Erfurt Hbf"]
-cats = { RB = 172, RE = 65, ICE = 17 }
+cats = { RB = 172, RE = 65, ICE = 37 }
 lines = [
   { id = "6340", ref = "6340", name = "6340 Halle (Saale) Hbf - Baunatal-Guntershausen", stations = 22 },
 ]
@@ -4108,11 +4108,11 @@ from = "Kassel Hbf"
 to = "Fulda"
 km = 107.3
 stations = 24
-trains = 262
+trains = 275
 file = "de-610.toml"
 major = ["Kassel Hbf", "Melsungen", "Bebra", "Fulda"]
 names = ["Kassel Hbf", "Kassel-Wilhelmshöhe", "Kassel-Oberzwehren", "Baunatal-Rengershausen", "Baunatal-Guntershausen", "Guxhagen", "Körle", "Melsungen-Röhrenfurth", "Melsungen-Schwarzenberg", "Melsungen Bartenwetzerbrücke", "Melsungen", "Malsfeld", "Malsfeld-Beiseförth", "Altmorschen", "Heinebach", "Rotenburg a.d. Fulda", "Lispenhausen", "Bebra", "Ludwigsau-Friedlos", "Bad Hersfeld", "Haunetal-Neukirchen", "Burghaun(Hünfeld)", "Hünfeld", "Fulda"]
-cats = { RE = 112, RB = 82, S = 68 }
+cats = { RE = 109, RB = 82, S = 68, ICE = 16 }
 lines = [
   { id = "6340", ref = "6340", name = "6340 Halle (Saale) Hbf - Baunatal-Guntershausen", stations = 14 },
   { id = "3600", ref = "3600", name = "3600 Frankfurt (M) Hbf - Göttingen", stations = 7 },
@@ -4146,11 +4146,11 @@ from = "Göttingen"
 to = "Fulda"
 km = 128.2
 stations = 10
-trains = 188
+trains = 203
 file = "de-613.toml"
 major = ["Göttingen", "Eichenberg", "Bebra", "Bad Hersfeld", "Fulda"]
 names = ["Göttingen", "Friedland(Han)", "Eichenberg", "Bebra", "Ludwigsau-Friedlos", "Bad Hersfeld", "Haunetal-Neukirchen", "Burghaun(Hünfeld)", "Hünfeld", "Fulda"]
-cats = { RB = 133, RE = 55 }
+cats = { RB = 133, RE = 52, ICE = 18 }
 lines = [
   { id = "3600", ref = "3600", name = "3600 Frankfurt (M) Hbf - Göttingen", stations = 10 },
   { id = "1732", ref = "1732", name = "1732 Hannover Bismarckstr - Kassel Hbf", stations = 3 },
@@ -4163,11 +4163,11 @@ from = "Bebra"
 to = "Frankfurt(Oder)"
 km = 695.2
 stations = 24
-trains = 199
+trains = 230
 file = "de-615.toml"
 major = ["Bebra", "Fulda", "Hanau Hbf", "Offenbach(Main)Hbf", "Frankfurt(Oder)"]
 names = ["Bebra", "Ludwigsau-Friedlos", "Bad Hersfeld", "Haunetal-Neukirchen", "Burghaun(Hünfeld)", "Hünfeld", "Fulda", "Neuhof(Kr Fulda)", "Flieden", "Schlüchtern", "Steinau(Straße)", "Bad Soden-Salmünster", "Wächtersbach", "Wirtheim", "Haitz-Höchst", "Gelnhausen", "Hailer-Meerholz", "Niedermittlau", "Langenselbold", "Rodenbach(b Hanau)", "Wolfgang(Kr Hanau)", "Hanau Hbf", "Offenbach(Main)Hbf", "Frankfurt(Oder)"]
-cats = { RE = 105, RB = 94 }
+cats = { RE = 102, RB = 94, ICE = 34 }
 lines = [
   { id = "3600", ref = "3600", name = "3600 Frankfurt (M) Hbf - Göttingen", stations = 23 },
   { id = "3677", ref = "3677", name = "3677 Wolfgang (Kr Hanau) - Gelnhausen", stations = 4 },
@@ -4196,11 +4196,11 @@ from = "Kassel Hbf"
 to = "Gießen"
 km = 117.9
 stations = 31
-trains = 442
+trains = 379
 file = "de-620.toml"
 major = ["Kassel Hbf", "Marburg (Lahn)", "Gießen"]
 names = ["Kassel Hbf", "Kassel-Wilhelmshöhe", "Kassel-Oberzwehren", "Baunatal-Rengershausen", "Baunatal-Guntershausen", "Edermünde-Grifte", "Felsberg-Wolfershausen", "Felsberg-Altenbrunslar", "Felsberg-Gensungen", "Wabern(Bz Kassel)", "Singlis", "Borken(Hess)", "Zimmersrode", "Schlierbach(Schwalm-Eder-Kr.)", "Treysa", "Schwalmstadt-Wiera", "Neustadt(Kr Marburg)", "Stadtallendorf", "Kirchhain(Bz Kassel)", "Anzefahr", "Bürgeln", "Cölbe", "Marburg (Lahn)", "Marburg (Lahn) Süd", "Niederweimar", "Niederwalgern", "Fronhausen(Lahn)", "Friedelhausen", "Lollar", "Gießen Oswaldsgarten", "Gießen"]
-cats = { RB = 202, RE = 152, S = 68, ICE = 20 }
+cats = { RB = 202, RE = 99, S = 68, ICE = 10 }
 lines = [
   { id = "3900", ref = "3900", name = "3900 Kassel - Frankfurt", stations = 31 },
 ]
@@ -4212,11 +4212,11 @@ from = "Koblenz Hbf"
 to = "Gießen"
 km = 94.6
 stations = 31
-trains = 339
+trains = 315
 file = "de-625.toml"
 major = ["Koblenz Hbf", "Limburg(Lahn)", "Wetzlar", "Gießen"]
 names = ["Koblenz Hbf", "Niederlahnstein", "Friedrichssegen", "Nievern", "Bad Ems West", "Bad Ems", "Dausenau", "Nassau(Lahn)", "Obernhof(Lahn)", "Laurenburg(Lahn)", "Balduinstein", "Fachingen(Lahn)", "Diez", "Limburg(Lahn)", "Eschhofen", "Kerkerbach", "Runkel", "Villmar", "Arfurt(Lahn)", "Aumenau", "Fürfurt", "Gräveneck", "Weilburg", "Löhnberg", "Stockhausen(Lahn)", "Leun/Braunfels", "Solms", "Albshausen", "Wetzlar", "Dutenhofen(Wetzlar)", "Gießen"]
-cats = { RB = 244, RE = 95 }
+cats = { RB = 244, RE = 71 }
 lines = [
   { id = "2651", ref = "2651", name = "2651 Köln Messe/Deutz - Gießen", stations = 3 },
 ]
@@ -4273,11 +4273,11 @@ from = "Gießen"
 to = "Frankfurt(Oder)"
 km = 560.8
 stations = 9
-trains = 147
+trains = 198
 file = "de-630.toml"
 major = ["Gießen", "Friedberg(Hess)", "Frankfurt(Oder)"]
 names = ["Gießen", "Großen Linden", "Langgöns", "Kirch Göns", "Butzbach", "Ostheim(b Butzbach)", "Bad Nauheim", "Friedberg(Hess)", "Frankfurt(Oder)"]
-cats = { RB = 130, RE = 17 }
+cats = { RB = 130, RE = 58, ICE = 10 }
 lines = [
   { id = "3900", ref = "3900", name = "3900 Kassel - Frankfurt", stations = 8 },
 ]
@@ -4388,11 +4388,11 @@ from = "Frankfurt(Main)Hbf"
 to = "Aschaffenburg Hbf"
 km = 47.1
 stations = 16
-trains = 327
+trains = 360
 file = "de-640.toml"
 major = ["Frankfurt(Main)Hbf", "Frankfurt(Main)Ost", "Hanau Hbf", "Aschaffenburg Hbf"]
 names = ["Frankfurt(Main)Hbf", "Frankfurt(Main)Süd", "Frankfurt(Main)Ost", "Frankfurt-Mainkur", "Maintal West", "Maintal Ost", "Hanau-Wilhelmsbad", "Hanau West", "Hanau Hbf", "Großauheim(Kr Hanau)", "Großkrotzenburg", "Kahl(Main)", "Dettingen(Main)", "Rückersbacher Schlucht", "Kleinostheim", "Aschaffenburg Hbf"]
-cats = { RE = 158, RB = 134, ICE = 35 }
+cats = { RE = 158, RB = 134, ICE = 68 }
 lines = [
   { id = "3660", ref = "3660", name = "3660 Frankfurt (Main) Süd - Aschaffenburg Hbf", stations = 15 },
 ]
@@ -4404,11 +4404,11 @@ from = "Frankfurt(Main)Hbf"
 to = "Eberbach"
 km = 105.9
 stations = 32
-trains = 518
+trains = 507
 file = "de-641.toml"
 major = ["Frankfurt(Main)Hbf", "Hanau Hbf", "Groß-Umstadt Wiebelsbach", "Eberbach"]
 names = ["Frankfurt(Main)Hbf", "Frankfurt(Main)Süd", "Frankfurt(Main)Ost", "Frankfurt(M) Flughafen Fernbf", "Offenbach(Main)Hbf", "Frankfurt-Mainkur", "Maintal West", "Maintal Ost", "Hanau-Wilhelmsbad", "Hanau West", "Hanau Hbf", "Hanau Klein-Auheim", "Hainburg (b.Hanau) Hainstadt", "Seligenstadt(Hess)", "Mainhausen Zellhausen", "Babenhausen(Hess)", "Babenhausen Langstadt", "Groß-Umstadt Klein-Umstadt", "Groß-Umstadt Mitte", "Groß-Umstadt Wiebelsbach", "Höchst Hetschbach", "Höchst(Odenw)", "Höchst Mümling-Grumbach", "Bad König", "Bad König Zell", "Michelstadt", "Erbach(Odenw) Nord", "Erbach(Odenw)", "Oberzent-Hetzbach", "Oberzent-Schöllenbach", "Oberzent-Kailbach", "Eberbach"]
-cats = { RB = 232, RE = 207, ICE = 75, NJ = 4 }
+cats = { RB = 196, RE = 154, ICE = 147, NJ = 8, IC = 2 }
 lines = [
   { id = "4113", ref = "4113", name = "4113 Eberbach - Hanau Hbf", stations = 22 },
   { id = "3660", ref = "3660", name = "3660 Frankfurt (Main) Süd - Aschaffenburg Hbf", stations = 8 },
@@ -4439,11 +4439,11 @@ from = "Wiesbaden Hbf"
 to = "Rödermark-Ober Roden"
 km = 61.6
 stations = 46
-trains = 1973
+trains = 1425
 file = "de-645.1.toml"
 major = ["Wiesbaden Hbf", "Frankfurt(Main)Hbf", "Offenbach(Main)Ost", "Rödermark-Ober Roden"]
 names = ["Wiesbaden Hbf", "Wiesbaden Ost", "Mainz Nord", "Mainz Hbf", "Mainz-Kastel", "Mainz Römisches Theater", "Mainz-Gustavsburg", "Hochheim(Main)", "Mainz-Bischofsheim", "Rüsselsheim Opelwerk", "Rüsselsheim", "Flörsheim(Main)", "Raunheim", "Eddersheim", "Hattersheim(Main)", "Frankfurt-Sindlingen", "Kelsterbach", "Frankfurt-Höchst Farbwerke", "Frankfurt-Höchst", "Frankfurt(M) Flughafen Regionalbf", "Frankfurt(M) Flughafen Fernbf", "Frankfurt(Main)-Gateway Gardens", "Frankfurt-Nied", "Frankfurt am Main - Stadion", "Frankfurt-Griesheim", "Frankfurt-Niederrad", "Frankfurt(Main)Hbf", "Frankfurt(M)Taunusanlage", "Frankfurt(M)Hauptwache", "Frankfurt(M)Konstablerwache", "Frankfurt(M)Ostendstraße", "Frankfurt(M)Mühlberg", "Offenbach(Main) Kaiserlei", "Offenbach(Main) Ledermuseum", "Offenbach(Main) Marktplatz", "Offenbach(Main)Ost", "Offenbach-Bieber", "Offenbach-Waldhof", "Obertshausen(Kr Of)", "Rodgau-Weiskirchen", "Rodgau-Hainhausen", "Rodgau-Jügesheim", "Rodgau-Dudenhofen", "Rodgau-Nieder Roden", "Rodgau-Rollwald", "Rödermark-Ober Roden"]
-cats = { S = 1685, RB = 182, RE = 84, ICE = 22 }
+cats = { S = 1105, RB = 182, RE = 88, ICE = 40, NJ = 8, IC = 2 }
 lines = [
   { id = "3603", ref = "3603", name = "3603 Frankfurt (Main) Hbf - Wiesbaden Hbf", stations = 12 },
   { id = "3520", ref = "3520", name = "3520 Mainz Hbf - Frankfurt (Main) Hbf", stations = 11 },
@@ -4504,11 +4504,11 @@ from = "Friedberg(Hess)"
 to = "Darmstadt Hbf"
 km = 62.3
 stations = 33
-trains = 1134
+trains = 1263
 file = "de-645.6.toml"
 major = ["Friedberg(Hess)", "Bad Vilbel", "Frankfurt(Main)Hbf", "Frankfurt(Main)Süd", "Langen(Hess)", "Darmstadt Hbf"]
 names = ["Friedberg(Hess)", "Bruchenbrücken", "Nieder Wöllstadt", "Okarben", "Groß Karben", "Dortelweil", "Bad Vilbel", "Bad Vilbel Süd", "Frankfurt-Berkersheim", "Frankfurt-Frankfurter Berg", "Frankfurt-Eschersheim", "Frankfurt-Ginnheim", "Frankfurt(Main)West", "Frankfurt(Main)Messe", "Frankfurt(M)Galluswarte", "Frankfurt(Main)Hbf", "Frankfurt(M)Taunusanlage", "Frankfurt(M)Hauptwache", "Frankfurt(M)Konstablerwache", "Frankfurt(M)Ostendstraße", "Frankfurt(M)Lokalbahnhof", "Frankfurt(Main)Süd", "Frankfurt(M)Stresemannallee", "Frankfurt-Louisa", "Neu-Isenburg", "Dreieich-Buchschlag", "Langen-Flugsicherung", "Langen(Hess)", "Egelsbach", "Erzhausen", "Darmstadt-Wixhausen", "Darmstadt-Arheilgen", "Darmstadt Hbf"]
-cats = { S = 920, RB = 168, RE = 39, ICE = 7 }
+cats = { S = 920, RB = 241, RE = 93, ICE = 7, NJ = 2 }
 lines = [
   { id = "3900", ref = "3900", name = "3900 Kassel - Frankfurt", stations = 16 },
   { id = "3688", ref = "3688", name = "3688 Frankfurt Süd - Darmstadt Hbf", stations = 12 },
@@ -4563,11 +4563,11 @@ from = "Frankfurt(Main)Hbf"
 to = "Wiesloch-Walldorf"
 km = 110.8
 stations = 63
-trains = 1981
+trains = 2202
 file = "de-650.toml"
 major = ["Frankfurt(Main)Hbf", "Mannheim Hbf", "Wiesloch-Walldorf"]
 names = ["Frankfurt(Main)Hbf", "Frankfurt-Niederrad", "Frankfurt am Main - Stadion", "Frankfurt-Höchst", "Frankfurt(M) Flughafen Fernbf", "Zeppelinheim", "Langen(Hess)", "Walldorf(Hess)", "Mörfelden", "Hochheim(Main)", "Groß Gerau-Dornberg", "Mainz Römisches Theater", "Mainz Hbf", "Darmstadt Hbf", "Groß Gerau-Dornheim", "Darmstadt Süd", "Riedstadt-Wolfskehlen", "Nierstein", "Oppenheim", "Riedstadt-Goddelau", "Darmstadt-Eberstadt", "Stockstadt(Rhein)", "Biebesheim", "Guntersblum", "Bickenbach(Bergstr)", "Hähnlein-Alsbach", "Gernsheim", "Zwingenberg(Bergstr)", "Bensheim-Auerbach", "Groß-Rohrheim", "Osthofen", "Bensheim", "Biblis", "Heppenheim(Bergstr)", "Bobstadt", "Laudenbach(Bergstr)", "Bürstadt", "Worms Hbf", "Hemsbach", "Weinheim-Sulzbach", "Weinheim(Bergstr)Hbf", "Lampertheim", "Weinheim-Lützelsachsen", "Heddesheim/Hirschberg", "Frankenthal Hbf", "Frankenthal Süd", "Ladenburg", "Neu-Edingen/Friedrichsfeld", "Mannheim-Waldhof", "Mannheim-Luzenberg", "Mannheim-Neckarstadt", "Ludwigshafen(Rh)Hbf", "Mannheim Handelshafen/Jungbusch", "Ludwigshafen(Rhein) Mitte", "Mannheim Hbf", "Mannheim ARENA/Maimarkt", "Mannheim-Seckenheim", "Mannheim-Friedrichsfeld Süd", "Heidelberg-Pfaffengrund/Wieblingen", "Heidelberg Hbf", "Heidelberg-Kirchheim/Rohrbach", "St Ilgen-Sandhausen", "Wiesloch-Walldorf"]
-cats = { S = 1066, RB = 422, RE = 379, ICE = 102, IC = 12 }
+cats = { S = 1033, RB = 490, RE = 338, ICE = 288, IC = 20, NJ = 17, TGV = 16 }
 lines = [
   { id = "3601", ref = "3601", name = "3601 Frankfurt (Main) Hbf - Abzw Heidelberg-Wieblingen", stations = 20 },
   { id = "4010", ref = "4010", name = "4010 Mannheim Hbf - Frankfurt am Main Stadion", stations = 17 },
@@ -4603,11 +4603,11 @@ from = "Frankfurt(Main)Hbf"
 to = "Mannheim Hbf"
 km = 81.7
 stations = 57
-trains = 1901
+trains = 2164
 file = "de-650.2.toml"
 major = ["Frankfurt(Main)Hbf", "Mannheim Hbf"]
 names = ["Frankfurt(Main)Hbf", "Frankfurt-Niederrad", "Frankfurt am Main - Stadion", "Frankfurt-Höchst", "Frankfurt(M) Flughafen Fernbf", "Zeppelinheim", "Langen(Hess)", "Walldorf(Hess)", "Mörfelden", "Hochheim(Main)", "Groß Gerau-Dornberg", "Mainz Römisches Theater", "Mainz Hbf", "Darmstadt Hbf", "Groß Gerau-Dornheim", "Darmstadt Süd", "Riedstadt-Wolfskehlen", "Nierstein", "Oppenheim", "Riedstadt-Goddelau", "Darmstadt-Eberstadt", "Stockstadt(Rhein)", "Biebesheim", "Guntersblum", "Bickenbach(Bergstr)", "Hähnlein-Alsbach", "Gernsheim", "Zwingenberg(Bergstr)", "Bensheim-Auerbach", "Groß-Rohrheim", "Osthofen", "Bensheim", "Biblis", "Heppenheim(Bergstr)", "Bobstadt", "Laudenbach(Bergstr)", "Bürstadt", "Worms Hbf", "Hemsbach", "Weinheim-Sulzbach", "Weinheim(Bergstr)Hbf", "Lampertheim", "Weinheim-Lützelsachsen", "Heddesheim/Hirschberg", "Frankenthal Hbf", "Frankenthal Süd", "Ladenburg", "Neu-Edingen/Friedrichsfeld", "Mannheim-Seckenheim", "Mannheim-Waldhof", "Mannheim-Luzenberg", "Mannheim ARENA/Maimarkt", "Mannheim-Neckarstadt", "Ludwigshafen(Rh)Hbf", "Mannheim Handelshafen/Jungbusch", "Ludwigshafen(Rhein) Mitte", "Mannheim Hbf"]
-cats = { S = 1144, RB = 381, RE = 293, ICE = 83 }
+cats = { S = 1141, RB = 445, ICE = 283, RE = 248, IC = 20, TGV = 16, NJ = 11 }
 lines = [
   { id = "3601", ref = "3601", name = "3601 Frankfurt (Main) Hbf - Abzw Heidelberg-Wieblingen", stations = 19 },
   { id = "4010", ref = "4010", name = "4010 Mannheim Hbf - Frankfurt am Main Stadion", stations = 17 },
@@ -4644,11 +4644,11 @@ from = "Worms Hbf"
 to = "Bensheim"
 km = 22.3
 stations = 24
-trains = 788
+trains = 583
 file = "de-653.toml"
 major = ["Worms Hbf", "Bensheim"]
 names = ["Worms Hbf", "Bobenheim", "Hofheim (Ried)", "Frankenthal Hbf", "Frankenthal Süd", "Ludwigshafen-Oggersheim", "Bürstadt", "Ludwigshafen(Rh)Hbf", "Ludwigshafen(Rhein) Mitte", "Mannheim Hbf", "Mannheim ARENA/Maimarkt", "Mannheim-Seckenheim", "Neu-Edingen/Friedrichsfeld", "Riedrode", "Ladenburg", "Heddesheim/Hirschberg", "Weinheim-Lützelsachsen", "Weinheim(Bergstr)Hbf", "Weinheim-Sulzbach", "Hemsbach", "Laudenbach(Bergstr)", "Lorsch", "Heppenheim(Bergstr)", "Bensheim"]
-cats = { S = 475, RB = 172, RE = 141 }
+cats = { S = 261, RB = 198, RE = 93, ICE = 31 }
 lines = [
   { id = "3601", ref = "3601", name = "3601 Frankfurt (Main) Hbf - Abzw Heidelberg-Wieblingen", stations = 10 },
   { id = "3522", ref = "3522", name = "3522 Mainz - Mannheim", stations = 8 },
@@ -4680,11 +4680,11 @@ from = "Frankfurt(Main)Hbf"
 to = "Mannheim Hbf"
 km = 81.7
 stations = 57
-trains = 1901
+trains = 2164
 file = "de-655.toml"
 major = ["Frankfurt(Main)Hbf", "Mannheim Hbf"]
 names = ["Frankfurt(Main)Hbf", "Frankfurt-Niederrad", "Frankfurt am Main - Stadion", "Frankfurt-Höchst", "Frankfurt(M) Flughafen Fernbf", "Zeppelinheim", "Langen(Hess)", "Walldorf(Hess)", "Mörfelden", "Hochheim(Main)", "Groß Gerau-Dornberg", "Mainz Römisches Theater", "Mainz Hbf", "Darmstadt Hbf", "Groß Gerau-Dornheim", "Darmstadt Süd", "Riedstadt-Wolfskehlen", "Nierstein", "Oppenheim", "Riedstadt-Goddelau", "Darmstadt-Eberstadt", "Stockstadt(Rhein)", "Biebesheim", "Guntersblum", "Bickenbach(Bergstr)", "Hähnlein-Alsbach", "Gernsheim", "Zwingenberg(Bergstr)", "Bensheim-Auerbach", "Groß-Rohrheim", "Osthofen", "Bensheim", "Biblis", "Heppenheim(Bergstr)", "Bobstadt", "Laudenbach(Bergstr)", "Bürstadt", "Worms Hbf", "Hemsbach", "Weinheim-Sulzbach", "Weinheim(Bergstr)Hbf", "Lampertheim", "Weinheim-Lützelsachsen", "Heddesheim/Hirschberg", "Frankenthal Hbf", "Frankenthal Süd", "Ladenburg", "Neu-Edingen/Friedrichsfeld", "Mannheim-Seckenheim", "Mannheim-Waldhof", "Mannheim-Luzenberg", "Mannheim ARENA/Maimarkt", "Mannheim-Neckarstadt", "Ludwigshafen(Rh)Hbf", "Mannheim Handelshafen/Jungbusch", "Ludwigshafen(Rhein) Mitte", "Mannheim Hbf"]
-cats = { S = 1144, RB = 381, RE = 293, ICE = 83 }
+cats = { S = 1141, RB = 445, ICE = 283, RE = 248, IC = 20, TGV = 16, NJ = 11 }
 lines = [
   { id = "3601", ref = "3601", name = "3601 Frankfurt (Main) Hbf - Abzw Heidelberg-Wieblingen", stations = 19 },
   { id = "4010", ref = "4010", name = "4010 Mannheim Hbf - Frankfurt am Main Stadion", stations = 17 },
@@ -4704,11 +4704,11 @@ from = "Frankfurt(Oder)"
 to = "Karlsruhe Hbf"
 km = 668.6
 stations = 48
-trains = 1127
+trains = 1582
 file = "de-659.toml"
 major = ["Frankfurt(Oder)", "Speyer Hbf", "Karlsruhe Hbf"]
 names = ["Frankfurt(Oder)", "Speyer Hbf", "Speyer Nord-West", "Berghausen(Pfalz)", "Heiligenstein(Pfalz)", "Schifferstadt Süd", "Schifferstadt", "Limburgerhof", "Ludwigshafen-Rheingönheim", "Ludwigshafen-Mundenheim", "Mannheim ARENA/Maimarkt", "Mannheim-Seckenheim", "Ludwigshafen(Rh)Hbf", "Ludwigshafen(Rhein) Mitte", "Mannheim-Friedrichsfeld Süd", "Mannheim Hbf", "Lingenfeld", "Heidelberg-Pfaffengrund/Wieblingen", "Philippsburg(Baden)", "Heidelberg-Kirchheim/Rohrbach", "Heidelberg Hbf", "St Ilgen-Sandhausen", "Rheinsheim", "Germersheim", "Wiesloch-Walldorf", "Germersheim Mitte/Rhein", "Rot-Malsch", "Bad Schönborn-Kronau", "Sondernheim", "Bad Schönborn Süd", "Bellheim Bf", "Stettfeld-Weiher", "Ubstadt-Weiher", "Graben-Neudorf", "Rülzheim Bf", "Rülzheim Freizeitzentrum", "Bruchsal", "Bruchsal Bildungszentrum", "Rheinzabern Bf", "Rheinzabern Alte Römerstraße", "Untergrombach", "Jockgrim Bf", "Weingarten(Baden)", "Wörth(Rhein)", "Karlsruhe-Knielingen", "Karlsruhe-Durlach", "Karlsruhe-Mühlburg", "Karlsruhe Hbf"]
-cats = { S = 1047, RE = 42, RB = 38 }
+cats = { S = 1029, RE = 277, RB = 145, ICE = 79, IC = 20, MEX = 12, NJ = 12, TGV = 8 }
 lines = [
   { id = "4000", ref = "4000", name = "4000 Mannheim - Konstanz", stations = 20 },
   { id = "3400", ref = "3400", name = "3400 Schifferstadt - Berg (Pfalz) Grenze", stations = 17 },
@@ -4728,11 +4728,11 @@ from = "Mainz Hbf"
 to = "Mannheim Hbf"
 km = 71.8
 stations = 36
-trains = 1133
+trains = 733
 file = "de-660.toml"
 major = ["Mainz Hbf", "Worms Hbf", "Ludwigshafen(Rh)Hbf", "Mannheim Hbf"]
 names = ["Mainz Hbf", "Mainz Römisches Theater", "Mainz Waggonfabrik", "Mainz-Gonsenheim", "Mainz-Marienborn", "Mainz-Laubenheim", "Klein Winternheim-Ober Olm", "Bodenheim", "Nackenheim", "Nieder Olm", "Saulheim", "Nierstein", "Wörrstadt", "Oppenheim", "Dienheim", "Armsheim", "Albig", "Alzey", "Guntersblum", "Alzey Süd", "Alsheim", "Eppelsheim(Rheinhess)", "Mettenheim", "Gundersheim in Rheinhessen", "Nieder Flörsheim-Dalsheim", "Monsheim", "Osthofen", "Worms-Pfeddersheim", "Worms Hbf", "Bobenheim", "Frankenthal Hbf", "Frankenthal Süd", "Ludwigshafen-Oggersheim", "Ludwigshafen(Rh)Hbf", "Ludwigshafen(Rhein) Mitte", "Mannheim Hbf"]
-cats = { S = 547, RB = 420, RE = 166 }
+cats = { S = 332, RB = 255, RE = 128, IC = 12, ICE = 5, NJ = 1 }
 lines = [
   { id = "3522", ref = "3522", name = "3522 Mainz - Mannheim", stations = 20 },
   { id = "3523", ref = "3523", name = "3523 Morschheim - Mainz Hbf, W 326", stations = 12 },
@@ -4892,11 +4892,11 @@ from = "Heidelberg Hbf"
 to = "Grünheide, Fangschleuse - alter"
 km = 589.3
 stations = 12
-trains = 451
+trains = 452
 file = "de-669.toml"
 major = ["Heidelberg Hbf", "Mannheim Hbf", "Weinheim(Bergstr)Hbf", "Grünheide, Fangschleuse - alter"]
 names = ["Heidelberg Hbf", "Heidelberg-Pfaffengrund/Wieblingen", "Mannheim-Friedrichsfeld Süd", "Mannheim-Seckenheim", "Mannheim ARENA/Maimarkt", "Mannheim Hbf", "Neu-Edingen/Friedrichsfeld", "Ladenburg", "Heddesheim/Hirschberg", "Weinheim-Lützelsachsen", "Weinheim(Bergstr)Hbf", "Grünheide, Fangschleuse - alter"]
-cats = { S = 254, RB = 92, RE = 82, IC = 12, ICE = 11 }
+cats = { S = 254, RB = 93, RE = 82, IC = 12, ICE = 11 }
 lines = [
   { id = "3601", ref = "3601", name = "3601 Frankfurt (Main) Hbf - Abzw Heidelberg-Wieblingen", stations = 6 },
   { id = "4000", ref = "4000", name = "4000 Mannheim - Konstanz", stations = 6 },
@@ -4909,11 +4909,11 @@ from = "Saarbrücken Hbf"
 to = "Mannheim Hbf"
 km = 128
 stations = 34
-trains = 613
+trains = 597
 file = "de-670.toml"
 major = ["Saarbrücken Hbf", "Kaiserslautern Hbf", "Mannheim Hbf"]
 names = ["Saarbrücken Hbf", "Saarbrücken Ost", "Schafbrücke", "Scheidt(Saar)", "Rentrisch", "St Ingbert", "Rohrbach(Saar)", "Kirkel", "Limbach(b Homburg,Saar)", "Homburg(Saar)Hbf", "Bruchmühlbach-Miesau", "Hauptstuhl", "Landstuhl", "Kindsbach", "Einsiedlerhof", "Vogelweh", "Kennelgarten", "Kaiserslautern Hbf", "Hochspeyer", "Frankenstein(Pfalz)", "Weidenthal", "Neidenfels", "Lambrecht(Pfalz)", "Neustadt(Weinstr)Hbf", "Neustadt-Böbig", "Haßloch(Pfalz)", "Böhl-Iggelheim", "Schifferstadt", "Limburgerhof", "Ludwigshafen-Rheingönheim", "Ludwigshafen-Mundenheim", "Ludwigshafen(Rh)Hbf", "Ludwigshafen(Rhein) Mitte", "Mannheim Hbf"]
-cats = { S = 356, RB = 156, RE = 95, ICE = 6 }
+cats = { S = 355, RB = 156, RE = 72, TGV = 8, ICE = 6 }
 lines = [
   { id = "3280", ref = "3280", name = "3280 Homburg - Ludwigshafen", stations = 22 },
   { id = "3450", ref = "3450", name = "3450 Rheinsheim - Rohrbach (Saar)", stations = 22 },
@@ -5108,11 +5108,11 @@ from = "Saarbrücken Hbf"
 to = "Mainz Hbf"
 km = 154.2
 stations = 46
-trains = 359
+trains = 379
 file = "de-680.toml"
 major = ["Saarbrücken Hbf", "Sulzbach(Saar)", "Türkismühle", "Bad Kreuznach", "Mainz Hbf"]
 names = ["Saarbrücken Hbf", "Jägersfreude", "Dudweiler", "Sulzbach(Saar)", "Sulzbach(Saar)Altenwald", "Friedrichsthal(Saar)", "Friedrichsthal(Saar) Mitte", "Bildstock", "Landsweiler-Reden", "Neunkirchen(Saar)Hbf", "Wiebelskirchen", "Ottweiler(Saar)", "Niederlinxweiler", "Oberlinxweiler", "St Wendel", "Baltersweiler", "Hofeld", "Namborn", "Walhausen(Saar)", "Türkismühle", "Nohfelden", "Neubrücke(Nahe)", "Hoppstädten(Nahe)", "Heimbach(Nahe)", "Nohen", "Kronweiler", "Idar-Oberstein", "Fischbach-Weierbach", "Kirnsulzbach", "Kirn", "Hochstetten(Nahe)", "Martinstein", "Monzingen", "Bad Sobernheim", "Staudernheim", "Norheim", "Bad Münster a Stein", "Bad Kreuznach", "Gensingen-Horrweiler", "Ockenheim", "Gau Algesheim", "Ingelheim", "Heidesheim(Rheinhess)", "Uhlerborn", "Budenheim", "Mainz Hbf"]
-cats = { RB = 180, S = 112, RE = 67 }
+cats = { RB = 180, S = 112, RE = 87 }
 lines = [
   { id = "3511", ref = "3511", name = "3511 Bingen (Rhein) Hbf - Saarbrücken Hbf", stations = 38 },
   { id = "3510", ref = "3510", name = "3510 Bingen Hbf - Mainz", stations = 6 },
@@ -5270,11 +5270,11 @@ from = "Mannheim Hbf"
 to = "Karlsruhe Hbf"
 km = 67.3
 stations = 16
-trains = 104
+trains = 113
 file = "de-700.toml"
 major = ["Mannheim Hbf", "Schwetzingen", "Graben-Neudorf", "Karlsruhe Hbf"]
 names = ["Mannheim Hbf", "Mannheim-Neckarau", "Mannheim-Rheinau", "Schwetzingen-Hirschacker", "Schwetzingen Nordstadt", "Schwetzingen", "Oftersheim", "Hockenheim", "Neulußheim", "Waghäusel", "Wiesental", "Graben-Neudorf", "Friedrichstal(Baden)", "Blankenloch", "Karlsruhe-Hagsfeld", "Karlsruhe Hbf"]
-cats = { S = 86, RE = 18 }
+cats = { S = 86, RE = 18, NJ = 6, ICE = 1, IC = 1, TGV = 1 }
 lines = [
   { id = "4020", ref = "4020", name = "4020 Mannheim Hbf - Rastatt", stations = 8 },
   { id = "4080", ref = "4080", name = "4080 Schnellfahrstrecke Mannheim-Stuttgart", stations = 3 },
@@ -5287,11 +5287,11 @@ from = "Heidelberg Hbf"
 to = "Karlsruhe Hbf"
 km = 57.3
 stations = 32
-trains = 1217
+trains = 1192
 file = "de-701.toml"
 major = ["Heidelberg Hbf", "Karlsruhe Hbf"]
 names = ["Heidelberg Hbf", "Heidelberg-Pfaffengrund/Wieblingen", "Heidelberg-Kirchheim/Rohrbach", "St Ilgen-Sandhausen", "Mannheim-Friedrichsfeld Süd", "Mannheim-Seckenheim", "Mannheim ARENA/Maimarkt", "Mannheim Hbf", "Wiesloch-Walldorf", "Ludwigshafen(Rhein) Mitte", "Ludwigshafen(Rh)Hbf", "Rot-Malsch", "Speyer Hbf", "Bad Schönborn-Kronau", "Bad Schönborn Süd", "Stettfeld-Weiher", "Ubstadt-Weiher", "Germersheim", "Germersheim Mitte/Rhein", "Sondernheim", "Bruchsal", "Bellheim Bf", "Bruchsal Bildungszentrum", "Rülzheim Bf", "Untergrombach", "Rheinzabern Bf", "Rheinzabern Alte Römerstraße", "Jockgrim Bf", "Weingarten(Baden)", "Wörth(Rhein)", "Karlsruhe-Durlach", "Karlsruhe Hbf"]
-cats = { S = 983, RE = 119, RB = 95, MEX = 12, IC = 4, ICE = 4 }
+cats = { S = 722, RE = 243, RB = 96, ICE = 79, IC = 20, MEX = 12, NJ = 12, TGV = 8 }
 lines = [
   { id = "4000", ref = "4000", name = "4000 Mannheim - Konstanz", stations = 20 },
   { id = "3400", ref = "3400", name = "3400 Schifferstadt - Berg (Pfalz) Grenze", stations = 10 },
@@ -5307,11 +5307,11 @@ from = "Basel Bad Bf"
 to = "Karlsruhe Hbf"
 km = 170.1
 stations = 37
-trains = 554
+trains = 606
 file = "de-702.toml"
 major = ["Basel Bad Bf", "Müllheim im Markgräflerland", "Freiburg(Breisgau) Hbf", "Offenburg", "Karlsruhe Hbf"]
 names = ["Basel Bad Bf", "Müllheim im Markgräflerland", "Buggingen", "Heitersheim", "Bad Krozingen", "Norsingen", "Schallstadt", "Ebringen", "Freiburg-St Georgen", "Freiburg(Breisgau) Hbf", "Freiburg-Herdern", "Freiburg-Zähringen", "Gundelfingen(Breisgau)", "Denzlingen", "Kollmarsreute", "Emmendingen", "Teningen-Mundingen", "Köndringen", "Riegel-Malterdingen", "Kenzingen", "Herbolzheim(Breisg)", "Ringsheim/Europa-Park", "Orschweier", "Lahr(Schwarzw)", "Friesenheim(Baden)", "Offenburg", "Appenweier", "Renchen", "Achern", "Bühl(Baden)", "Baden-Baden", "Rastatt", "Muggensturm", "Malsch", "Bruchhausen(b Ettlingen)", "Ettlingen West", "Karlsruhe Hbf"]
-cats = { RB = 347, RE = 79, S = 72, ICE = 42, NJ = 12, TGV = 2 }
+cats = { RB = 347, RE = 115, S = 72, ICE = 48, NJ = 16, IC = 6, TGV = 2 }
 lines = [
   { id = "4000", ref = "4000", name = "4000 Mannheim - Konstanz", stations = 36 },
   { id = "4280", ref = "4280", name = "Ausbau- und Neubaustrecke Karlsruhe-Basel", stations = 6 },
@@ -5390,11 +5390,11 @@ from = "Karlsruhe Hbf"
 to = "Öhringen Hbf"
 km = 97.2
 stations = 77
-trains = 893
+trains = 910
 file = "de-710.4.toml"
 major = ["Karlsruhe Hbf", "Eppingen", "Heilbronn Hauptbahnhof/Willy-Brandt-Pl.", "Öhringen Hbf"]
 names = ["Karlsruhe Hbf", "Karlsruhe Hbf", "Karlsruhe Hbf", "Tivoli, Karlsruhe", "Kongresszentrum (U), Karlsruhe", "Werderstraße, Karlsruhe", "Ettlinger Tor/Staatstheater (U), Karlsruhe", "Rüppurrer Tor, Karlsruhe", "Karlsruhe Marktplatz (Pyramide U)", "Karlsruhe Marktplatz (Pyramide U)", "Karlsruhe Marktplatz (Pyramide U)", "Karlsruhe Durlacher Tor / KIT-Campus Süd", "Karlsruhe Durlacher Tor / KIT-Campus Süd", "Gottesauer Platz/BGV, Karlsruhe", "Tullastraße/Alter Schlachthof, Karlsruhe", "Weinweg, Karlsruhe", "Karlsruhe-Durlach", "Karlsruhe-Durlach", "Grötzingen", "Grötzingen Oberausstraße", "Berghausen (Baden) Hummelberg", "Jöhlingen West", "Jöhlingen", "Wössingen", "Wössingen Ost", "Dürrenbüchig", "Rinklingen", "Bretten", "Bretten Stadtmitte", "Bretten Wannenweg", "Bretten Schulzentrum", "Bretten Kupferhälde", "Gölshausen", "Gölshausen Industriegebiet", "Bauerbach", "Oberderdingen-Flehingen", "Flehingen", "Zaisenhausen", "Sulzfeld(Baden)", "Eppingen West", "Eppingen", "Gemmingen West", "Gemmingen", "Stetten am Heuchelberg", "Schwaigern(Württ) West", "Schwaigern(Württ)", "Schwaigern Ost", "Leingarten West", "Leingarten Mitte", "Leingarten", "Leingarten Ost", "Böckingen West", "Heilbr.-Böckingen Berufsschulzentrum", "Böckingen Sonnenbrunnen", "Heilbronn Hauptbahnhof/Willy-Brandt-Pl.", "Heilbronn Neckarturm", "Heilbronn Rathaus", "Heilbronn Harmonie", "Heilbronn Friedensplatz", "Heilbronn Finanzamt", "Heilbronn Pfühlpark", "Heilbronn Trappensee", "Weinsberg West", "Weinsberg", "Weinsberg/Ellhofen Gewerbegebiet", "Ellhofen", "Sülzbach", "Sülzbach Schule", "Willsbach", "Affaltrach", "Eschenau(b Heilbronn)", "Wieslensdorf", "Scheppach", "Bretzfeld", "Bitzfeld", "Öhringen West", "Öhringen Hbf"]
-cats = { S = 839, RB = 38, RE = 16 }
+cats = { S = 839, RB = 54, RE = 17 }
 lines = [
   { id = "4950", ref = "4950", name = "4950 Crailsheim - Eppingen", stations = 30 },
   { id = "4201", ref = "4201", name = "Kraichgaubahn", stations = 23 },
@@ -5412,11 +5412,11 @@ from = "Pforzheim Hbf"
 to = "Wörth(Rhein)"
 km = 41.3
 stations = 43
-trains = 509
+trains = 526
 file = "de-710.5.toml"
 major = ["Pforzheim Hbf", "Karlsruhe-Durlach", "Wörth(Rhein)"]
 names = ["Pforzheim Hbf", "Ispringen", "Ersingen", "Ersingen West", "Bilfingen", "Königsbach(Baden)", "Wilferdingen-Singen", "Kleinsteinbach", "Söllingen Kapellenstraße", "Söllingen(b Karlsr)", "Söllingen Reetzstr.", "Berghausen (Baden) Am Stadion", "Berghausen(Baden)", "Berghausen (Baden) Pfinzbrücke", "Grötzingen Krappmühlenweg", "Grötzingen Oberausstraße", "Grötzingen", "Durlach Hubstraße, Karlsruhe", "Karlsruhe-Durlach", "Karlsruhe-Durlach", "Weinweg, Karlsruhe", "Tullastraße/Alter Schlachthof, Karlsruhe", "Gottesauer Platz/BGV, Karlsruhe", "Karlsruhe Durlacher Tor / KIT-Campus Süd", "Karlsruhe Marktplatz (Pyramide U)", "Karlsruhe Marktplatz (Kaiserstraße U)", "Europaplatz (U), Karlsruhe", "Karlsruhe Mühlburger Tor", "Karlsruhe Mühlburger Tor", "Händelstraße, Karlsruhe", "Karlsruhe Entenfang", "Karlsruhe Entenfang", "Karlsruhe-Mühlburg", "Karlsruhe-Mühlburg", "Mühlburg West, Karlsruhe", "Karlsruhe-Knielingen", "Karlsruhe-Knielingen", "Karlsruhe-Kniel. Rheinbergstr.", "Karlsruhe-Kniel. Rheinbergstr.", "Maxau", "Maximiliansau Eisenbahnstraße", "Maximiliansau West", "Wörth(Rhein)"]
-cats = { S = 421, RE = 43, RB = 33, MEX = 12 }
+cats = { S = 421, RE = 60, RB = 33, MEX = 12 }
 lines = [
   { id = "4200", ref = "4200", name = "4200 Karlsruhe - Mühlacker", stations = 18 },
   { id = "9499", ref = "9499", stations = 11 },
@@ -5448,11 +5448,11 @@ from = "Achern"
 to = "Karlsruhe Hbf"
 km = 55
 stations = 20
-trains = 459
+trains = 292
 file = "de-710.7.toml"
 major = ["Achern", "Baden-Baden", "Rastatt", "Karlsruhe Hbf"]
 names = ["Achern", "Bühl(Baden)", "Baden-Baden Rebland", "Sinzheim", "Sinzheim Nord", "Baden-Baden", "Baden-Baden Haueneberstein", "Rastatt", "Ötigheim", "Muggensturm", "Muggensturm Badesee", "Bietigheim(Baden)", "Malsch Süd", "Malsch", "Durmersheim", "Durmersheim Nord", "Bruchhausen(b Ettlingen)", "Forchheim(b Karlsruhe)", "Ettlingen West", "Karlsruhe Hbf"]
-cats = { RB = 237, S = 152, RE = 70 }
+cats = { RE = 104, RB = 80, S = 76, ICE = 20, NJ = 12 }
 lines = [
   { id = "4000", ref = "4000", name = "4000 Mannheim - Konstanz", stations = 15 },
   { id = "4280", ref = "4280", name = "Ausbau- und Neubaustrecke Karlsruhe-Basel", stations = 7 },
@@ -5466,11 +5466,11 @@ from = "Karlsruhe Hbf"
 to = "Baiersbronn Bf"
 km = 72.1
 stations = 42
-trains = 436
+trains = 262
 file = "de-710.8.toml"
 major = ["Karlsruhe Hbf", "Rastatt", "Forbach(Schwarzw)", "Raumünzach", "Baiersbronn Bf"]
 names = ["Karlsruhe Hbf", "Ettlingen West", "Forchheim(b Karlsruhe)", "Bruchhausen(b Ettlingen)", "Durmersheim Nord", "Durmersheim", "Malsch", "Malsch Süd", "Bietigheim(Baden)", "Muggensturm Badesee", "Muggensturm", "Ötigheim", "Rastatt", "Rastatt Beinle", "Kuppenheim", "Bischweier", "Bad Rotenfels Schloss", "Bad Rotenfels Bf", "Bad Rotenfels Weinbrennerstraße", "Gaggenau Bf", "Gaggenau Mercedes-Benz Werk", "Ottenau", "Hörden", "Gernsbach Bf", "Gernsbach Mitte", "Obertsrot", "Hilpertsau", "Weisenbach", "Au im Murgtal", "Langenbrand", "Gausbach", "Forbach(Schwarzw)", "Raumünzach", "Kirschbaumwasen", "Schönmünzach", "Schwarzenberg", "Huzenbach", "Röt", "Heselbach", "Klosterreichenbach", "Baiersbronn Schule", "Baiersbronn Bf"]
-cats = { RB = 238, S = 152, RE = 46 }
+cats = { RE = 105, RB = 81, S = 76 }
 lines = [
   { id = "4240", ref = "4240", name = "Murgtalbahn", stations = 30 },
   { id = "4000", ref = "4000", name = "4000 Mannheim - Konstanz", stations = 8 },
@@ -5500,11 +5500,11 @@ from = "Germersheim"
 to = "Karlsruhe Hbf"
 km = 29.9
 stations = 50
-trains = 1859
+trains = 1465
 file = "de-710.51.toml"
 major = ["Germersheim", "Karlsruhe Hbf"]
 names = ["Germersheim", "Germersheim Mitte/Rhein", "Germersheim Süd/Nolte", "Lingenfeld", "Rheinsheim", "Sondernheim", "Heiligenstein(Pfalz)", "Philippsburg(Baden)", "Berghausen(Pfalz)", "Bellheim Am Mühlbuckel", "Bellheim Bf", "Speyer Hbf", "Speyer Nord-West", "Schifferstadt Süd", "Schifferstadt", "Rülzheim Bf", "Limburgerhof", "Ludwigshafen-Rheingönheim", "Ludwigshafen-Mundenheim", "Rülzheim Freizeitzentrum", "Ludwigshafen(Rh)Hbf", "Ludwigshafen(Rhein) Mitte", "Mannheim ARENA/Maimarkt", "Mannheim Hbf", "Mannheim-Seckenheim", "Mannheim-Friedrichsfeld Süd", "Heidelberg-Pfaffengrund/Wieblingen", "Graben-Neudorf", "St Ilgen-Sandhausen", "Heidelberg-Kirchheim/Rohrbach", "Wiesloch-Walldorf", "Heidelberg Hbf", "Rot-Malsch", "Bad Schönborn-Kronau", "Bad Schönborn Süd", "Stettfeld-Weiher", "Ubstadt-Weiher", "Rheinzabern Bf", "Rheinzabern Rappengasse", "Rheinzabern Alte Römerstraße", "Bruchsal", "Bruchsal Bildungszentrum", "Jockgrim Bf", "Untergrombach", "Wörth(Rhein)", "Weingarten(Baden)", "Karlsruhe-Knielingen", "Karlsruhe-Mühlburg", "Karlsruhe-Durlach", "Karlsruhe Hbf"]
-cats = { S = 1518, RE = 196, RB = 117, MEX = 12, ICE = 12, IC = 4 }
+cats = { S = 898, RE = 291, RB = 145, ICE = 79, IC = 20, MEX = 12, NJ = 12, TGV = 8 }
 lines = [
   { id = "3400", ref = "3400", name = "3400 Schifferstadt - Berg (Pfalz) Grenze", stations = 20 },
   { id = "4000", ref = "4000", name = "4000 Mannheim - Konstanz", stations = 20 },
@@ -5589,11 +5589,11 @@ from = "Offenburg"
 to = "Konstanz"
 km = 151
 stations = 30
-trains = 295
+trains = 294
 file = "de-720.toml"
 major = ["Offenburg", "Villingen(Schwarzw)", "Singen(Hohentwiel)", "Konstanz"]
 names = ["Offenburg", "Offenburg Kreisschulzentrum", "Gengenbach", "Biberach(Baden)", "Steinach(Baden)", "Haslach(Baden)", "Hausach", "Hornberg(Schwarzw)", "Triberg", "St Georgen(Schwarzw)", "Villingen(Schwarzw)", "Donaueschingen", "Geisingen", "Immendingen", "Engen", "Welschingen-Neuhausen", "Mühlhausen(b Engen)", "Singen Landesgartenschau", "Singen(Hohentwiel)", "Singen Industriegebiet", "Böhringen-Rickelshausen", "Radolfzell", "Markelfingen", "Allensbach", "Hegne", "Reichenau(Baden)", "Konstanz-Wollmatingen", "Konstanz-Fürstenberg", "Konstanz-Petershausen", "Konstanz"]
-cats = { S = 110, RE = 86, RB = 65, IC = 34 }
+cats = { S = 110, RE = 85, RB = 65, IC = 34 }
 lines = [
   { id = "4250", ref = "4250", name = "4250 Offenburg - Singen", stations = 18 },
 ]
@@ -5605,11 +5605,11 @@ from = "Offenburg"
 to = "Hornberg(Schwarzw)"
 km = 41.9
 stations = 9
-trains = 93
+trains = 92
 file = "de-721.toml"
 major = ["Offenburg", "Hausach", "Hornberg(Schwarzw)"]
 names = ["Offenburg", "Offenburg Kreisschulzentrum", "Gengenbach", "Biberach(Baden)", "Steinach(Baden)", "Haslach(Baden)", "Hausach", "Gutach Freilichtmuseum", "Hornberg(Schwarzw)"]
-cats = { RB = 56, RE = 37 }
+cats = { RB = 56, RE = 36 }
 lines = [
   { id = "4250", ref = "4250", name = "4250 Offenburg - Singen", stations = 8 },
 ]
@@ -5767,11 +5767,11 @@ from = "Stuttgart Hbf"
 to = "Singen(Hohentwiel)"
 km = 152.4
 stations = 28
-trains = 328
+trains = 267
 file = "de-740.toml"
 major = ["Stuttgart Hbf", "Eutingen im Gäu", "Horb", "Rottweil", "Tuttlingen", "Singen(Hohentwiel)"]
 names = ["Stuttgart Hbf", "Stuttgart-Vaihingen", "Böblingen", "Gärtringen", "Herrenberg", "Gäufelden", "Bondorf(b Herrenberg)", "Ergenzingen", "Eutingen im Gäu", "Horb", "Sulz(Neckar)", "Oberndorf(Neckar)", "Rottweil", "Rottweil Göllsdorf", "Rottweil Saline", "Rottweil Neufra", "Aldingen(b Spaichingen)", "Spaichingen Mitte", "Spaichingen", "Balgheim", "Rietheim(Württ)", "Weilheim(Württ)", "Wurmlingen Nord", "Wurmlingen Mitte", "Tuttlingen Schulen", "Tuttlingen", "Engen", "Singen(Hohentwiel)"]
-cats = { IC = 126, RB = 101, RE = 98, MEX = 2, S = 1 }
+cats = { RB = 101, RE = 97, IC = 66, MEX = 2, S = 1 }
 lines = [
   { id = "4600", ref = "4600", name = "4600 Plochingen - Immendingen", stations = 17 },
   { id = "4860", ref = "4860", name = "Gäubahn", stations = 10 },
@@ -5836,11 +5836,11 @@ from = "Stuttgart Hbf"
 to = "Ulm Hbf"
 km = 90.7
 stations = 22
-trains = 363
+trains = 412
 file = "de-750.toml"
 major = ["Stuttgart Hbf", "Göppingen", "Geislingen(Steige)", "Ulm Hbf"]
 names = ["Stuttgart Hbf", "Stuttgart-Bad Cannstatt", "Esslingen(Neckar)", "Plochingen", "Reichenbach(Fils)", "Ebersbach(Fils)", "Uhingen", "Faurndau", "Göppingen", "Eislingen(Fils)", "Salach", "Süßen", "Gingen(Fils)", "Kuchen", "Geislingen(Steige)West", "Geislingen(Steige)", "Amstetten(Württ)", "Urspring", "Lonsee", "Westerstetten", "Beimerstetten", "Ulm Hbf"]
-cats = { MEX = 299, RE = 60, S = 4 }
+cats = { MEX = 299, RE = 60, ICE = 39, NJ = 6, S = 4, RB = 4 }
 lines = [
   { id = "4700", ref = "4700", name = "4700 Stuttgart - Neu-Ulm", stations = 22 },
   { id = "4701", ref = "4701", name = "4701 Stuttgart Hbf - Plochingen", stations = 3 },
@@ -5866,11 +5866,11 @@ from = "Ulm Hbf"
 to = "Lindau (Bodensee) Reutin"
 km = 128.7
 stations = 32
-trains = 475
+trains = 473
 file = "de-751.toml"
 major = ["Ulm Hbf", "Aulendorf", "Friedrichshafen Stadt", "Lindau (Bodensee) Reutin"]
 names = ["Ulm Hbf", "Ulm-Donautal", "Erbach(Württ)", "Laupheim Stadt", "Laupheim West", "Schemmerberg", "Warthausen", "Biberach(Riß)", "Biberach(Riß) Süd", "Bad Schussenried", "Aulendorf", "Mochenwangen", "Niederbiegen", "Weingarten Berg", "Ravensburg", "Weißenau", "Oberzell", "Meckenbeuren", "Kehlen", "Friedrichshafen Flughafen", "Friedrichshafen Löwental", "Friedrichshafen Stadt", "Friedrichshafen Ost", "Eriskirch", "Langenargen", "Kressbronn am Bodensee", "Nonnenhorn", "Wasserburg (Bodensee)", "Enzisweiler Bahnhof", "Lindau (Bodensee) Insel", "Lindau (Bodensee) Aeschach Bahnhof", "Lindau (Bodensee) Reutin"]
-cats = { RB = 310, RE = 135, S = 26, ICE = 4 }
+cats = { RB = 310, RE = 135, S = 26, ICE = 2 }
 lines = [
   { id = "4500", ref = "4500", name = "4500 Ulm Hbf - Friedrichshafen Stadt", stations = 21 },
   { id = "4530", ref = "4530", name = "4530 Friedrichshafen Stadt - Abzw Lindau-Aeschach", stations = 8 },
@@ -5900,11 +5900,11 @@ from = "Donaueschingen"
 to = "Ulm Hbf"
 km = 140.9
 stations = 35
-trains = 253
+trains = 235
 file = "de-755.toml"
 major = ["Donaueschingen", "Tuttlingen", "Sigmaringen", "Ulm Hbf"]
 names = ["Donaueschingen", "Geisingen", "Immendingen Zimmern", "Immendingen", "Immendingen Mitte", "Möhringen Rathaus", "Möhringen Bahnhof", "Tuttlingen Gänsäcker", "Tuttlingen", "Tuttlingen Zentrum", "Tuttlingen Nord", "Nendingen(b Tuttlingen)", "Stetten(Donau)", "Mühlheim(b Tuttlingen)", "Fridingen(b Tuttlingen)", "Beuron", "Hausen i Tal", "Sigmaringen", "Sigmaringendorf", "Mengen", "Herbertingen", "Riedlingen", "Rechtenstein", "Munderkingen", "Rottenacker", "Ehingen(Donau)", "Allmendingen", "Schmiechen", "Schelklingen", "Blaubeuren", "Gerhausen", "Herrlingen", "Blaustein", "Ulm-Söflingen", "Ulm Hbf"]
-cats = { RB = 139, RE = 114 }
+cats = { RB = 139, RE = 96 }
 lines = [
   { id = "4540", ref = "4540", name = "4540 Ulm Hbf - Sigmaringen", stations = 18 },
   { id = "4660", ref = "4660", name = "4660 Tuttlingen - Abzw Inzigkofen", stations = 9 },
@@ -5919,11 +5919,11 @@ from = "Aalen Hbf"
 to = "Ulm Hbf"
 km = 62.2
 stations = 22
-trains = 111
+trains = 96
 file = "de-757.toml"
 major = ["Aalen Hbf", "Heidenheim", "Langenau(Württ)", "Ulm Hbf"]
 names = ["Aalen Hbf", "Unterkochen", "Oberkochen", "Königsbronn", "Itzelberg", "Heidenheim-Schnaitheim", "Heidenheim", "Heidenheim Voithwerk", "Heidenheim-Mergelstetten", "Herbrechtingen", "Giengen(Brenz)", "Hermaringen", "Bergenweiler", "Sontheim-Brenz", "Niederstotzingen", "Rammingen(Württ)", "Langenau(Württ)", "Unterelchingen", "Oberelchingen", "Thalfingen(b Ulm)", "Ulm Ost", "Ulm Hbf"]
-cats = { RB = 78, RE = 33 }
+cats = { RB = 78, RE = 18 }
 lines = [
   { id = "4760", ref = "4760", name = "4760 Aalen Hbf - Ulm Hbf", stations = 21 },
 ]
@@ -6053,11 +6053,11 @@ from = "Karlsruhe Hbf"
 to = "Stuttgart Hbf"
 km = 80.1
 stations = 25
-trains = 729
+trains = 736
 file = "de-770.toml"
 major = ["Karlsruhe Hbf", "Pforzheim Hbf", "Mühlacker", "Vaihingen(Enz)", "Stuttgart Hbf"]
 names = ["Karlsruhe Hbf", "Karlsruhe-Durlach", "Grötzingen", "Söllingen(b Karlsr)", "Kleinsteinbach", "Wilferdingen-Singen", "Königsbach(Baden)", "Bilfingen", "Ersingen West", "Ersingen", "Ispringen", "Pforzheim Hbf", "Eutingen(Baden)", "Niefern", "Enzberg", "Mühlacker", "Mühlacker Rößlesweg", "Illingen(Württ)", "Vaihingen(Enz)", "Sersheim", "Sachsenheim", "Ellental", "Bietigheim-Bissingen", "Ludwigsburg", "Stuttgart Hbf"]
-cats = { S = 377, MEX = 161, RE = 137, RB = 35, IC = 16, ICE = 3 }
+cats = { S = 377, MEX = 161, RE = 137, RB = 35, IC = 22, ICE = 4 }
 lines = [
   { id = "4200", ref = "4200", name = "4200 Karlsruhe - Mühlacker", stations = 16 },
   { id = "4800", ref = "4800", name = "4800 Stuttgart - Bretten Strw 4130/4800", stations = 10 },
@@ -6073,11 +6073,11 @@ from = "Mannheim Hbf"
 to = "Stuttgart Hbf"
 km = 124.4
 stations = 40
-trains = 736
+trains = 742
 file = "de-771.toml"
 major = ["Mannheim Hbf", "Heidelberg Hbf", "Bruchsal", "Mühlacker", "Vaihingen(Enz)", "Stuttgart Hbf"]
 names = ["Mannheim Hbf", "Mannheim ARENA/Maimarkt", "Mannheim-Seckenheim", "Mannheim-Friedrichsfeld Süd", "Heidelberg-Pfaffengrund/Wieblingen", "Heidelberg Hbf", "Heidelberg-Kirchheim/Rohrbach", "St Ilgen-Sandhausen", "Wiesloch-Walldorf", "Rot-Malsch", "Bad Schönborn-Kronau", "Bad Schönborn Süd", "Stettfeld-Weiher", "Ubstadt-Weiher", "Bruchsal", "Bruchsal Tunnelstraße", "Bruchsal Schlachthof", "Heidelsheim Nord", "Heidelsheim", "Helmsheim", "Gondelsheim Schlossstadion", "Gondelsheim(Baden)", "Diedelsheim", "Bretten", "Bretten Rechberg", "Bretten-Ruit", "Knittlingen-Kleinvillars", "Ölbronn-Dürrn", "Maulbronn West", "Ötisheim", "Mühlacker", "Mühlacker Rößlesweg", "Illingen(Württ)", "Vaihingen(Enz)", "Sersheim", "Sachsenheim", "Ellental", "Bietigheim-Bissingen", "Ludwigsburg", "Stuttgart Hbf"]
-cats = { S = 219, RE = 196, MEX = 159, RB = 114, IC = 27, ICE = 19, NJ = 2 }
+cats = { S = 219, RE = 196, MEX = 159, RB = 114, IC = 32, ICE = 20, NJ = 2 }
 lines = [
   { id = "4000", ref = "4000", name = "4000 Mannheim - Konstanz", stations = 15 },
   { id = "4800", ref = "4800", name = "4800 Stuttgart - Bretten Strw 4130/4800", stations = 15 },
@@ -6142,11 +6142,11 @@ from = "Stuttgart Hbf"
 to = "Würzburg Hbf"
 km = 149.6
 stations = 28
-trains = 457
+trains = 418
 file = "de-780.toml"
 major = ["Stuttgart Hbf", "Heilbronn Hbf", "Würzburg Hbf"]
 names = ["Stuttgart Hbf", "Ludwigsburg", "Bietigheim-Bissingen", "Besigheim", "Walheim(Württ)", "Kirchheim(Neckar)", "Lauffen(Neckar)", "Nordheim(Württ)", "Heilbronn Hbf", "Heilbronn Sülmertor", "Neckarsulm", "Bad Friedrichshall Hbf", "Möckmühl", "Roigheim", "Osterburken", "Eubigheim", "Boxberg-Wölchingen", "Lauda", "Gerlachsheim", "Grünsfeld", "Zimmern(Main-Tauber)", "Wittighausen", "Gaubüttelbrunn", "Kirchheim(Unterfr)", "Geroldshausen", "Reichenberg(Unterfr)", "Würzburg Süd", "Würzburg Hbf"]
-cats = { RB = 177, RE = 155, MEX = 124, S = 1 }
+cats = { RB = 176, MEX = 124, RE = 117, S = 1 }
 lines = [
   { id = "4900", ref = "4900", name = "4900 Bietigheim-Bissingen - Osterburken", stations = 13 },
   { id = "4120", ref = "4120", name = "4120 Mosbach-Neckarelz - Würzburg-Heidingsfeld West", stations = 11 },
@@ -6195,11 +6195,11 @@ from = "Heilbronn Hbf"
 to = "Crailsheim"
 km = 76.6
 stations = 22
-trains = 172
+trains = 155
 file = "de-783.toml"
 major = ["Heilbronn Hbf", "Öhringen Hbf", "Schwäbisch Hall", "Crailsheim"]
 names = ["Heilbronn Hbf", "Weinsberg", "Weinsberg/Ellhofen Gewerbegebiet", "Ellhofen", "Sülzbach", "Sülzbach Schule", "Willsbach", "Affaltrach", "Eschenau(b Heilbronn)", "Wieslensdorf", "Scheppach", "Bretzfeld", "Bitzfeld", "Öhringen West", "Öhringen Hbf", "Neuenstein", "Waldenburg(Württ)", "Wackershofen", "Schwäbisch Hall", "Schwäbisch Hall-Hessental", "Eckartshausen-Ilshofen", "Crailsheim"]
-cats = { S = 86, RE = 39, RB = 39, MEX = 8 }
+cats = { S = 86, RE = 38, RB = 23, MEX = 8 }
 lines = [
   { id = "4950", ref = "4950", name = "4950 Crailsheim - Eppingen", stations = 22 },
 ]
@@ -6228,11 +6228,11 @@ from = "Stuttgart Hbf"
 to = "Nürnberg Hbf"
 km = 182.5
 stations = 43
-trains = 1248
+trains = 1063
 file = "de-785.toml"
 major = ["Stuttgart Hbf", "Backnang", "Schwäbisch Hall-Hessental", "Crailsheim", "Nürnberg Hbf"]
 names = ["Stuttgart Hbf", "Stuttgart Nordbahnhof", "Stuttgart-Bad Cannstatt", "Stuttgart-Feuerbach", "Stuttgart-Zuffenhausen", "Kornwestheim Pbf", "Waiblingen", "Ludwigsburg", "Favoritepark", "Freiberg(Neckar)", "Benningen(Neckar)", "Marbach(Neckar)", "Erdmannhausen", "Winnenden", "Kirchberg(Murr)", "Burgstall(Murr)", "Backnang", "Oppenweiler(Württ)", "Sulzbach(Murr)", "Murrhardt", "Fornsbach", "Fichtenberg", "Gaildorf West", "Schwäbisch Hall-Hessental", "Eckartshausen-Ilshofen", "Crailsheim", "Schnelldorf", "Dombühl", "Leutershausen-Wiedersbach", "Ansbach", "Sachsen(b Ansbach)", "Wicklesgreuth", "Petersaurach Nord", "Heilsbronn", "Raitersaich", "Roßtal Wegbrücke", "Roßtal", "Anwanden", "Oberasbach", "Unterasbach", "Nürnberg-Stein", "Nürnberg-Schweinau", "Nürnberg Hbf"]
-cats = { S = 815, MEX = 356, RE = 59, IC = 14, RB = 4 }
+cats = { S = 606, MEX = 350, RE = 80, IC = 14, RB = 7, ICE = 6 }
 lines = [
   { id = "5902", ref = "5902", name = "5902 Nürnberg Hbf - Schnelldorf Streckenwechsel 4951/5902", stations = 17 },
   { id = "4930", ref = "4930", name = "4930 Waiblingen - Schwäbisch Hall-Hessental", stations = 10 },
@@ -6339,11 +6339,11 @@ from = "Aschaffenburg Hbf"
 to = "Würzburg Hbf"
 km = 69.1
 stations = 17
-trains = 122
+trains = 161
 file = "de-800.toml"
 major = ["Aschaffenburg Hbf", "Würzburg Hbf"]
 names = ["Aschaffenburg Hbf", "Hösbach", "Laufach", "Heigenbrücken", "Wiesthal", "Partenstein", "Lohr Bahnhof", "Langenprozelten", "Gemünden(Main)", "Wernfeld", "Karlstadt(Main)", "Himmelstadt", "Retzbach-Zellingen", "Thüngersheim", "Veitshöchheim", "Würzburg-Zell", "Würzburg Hbf"]
-cats = { RB = 78, RE = 44 }
+cats = { RB = 78, RE = 44, ICE = 39 }
 lines = [
   { id = "5200", ref = "5200", name = "5200 Würzburg - Aschaffenburg", stations = 17 },
   { id = "5201", ref = "5201", name = "5201 Würzburg Hbf - Veitshöchheim", stations = 3 },
@@ -6388,11 +6388,11 @@ from = "Würzburg Hbf"
 to = "Nürnberg Hbf"
 km = 105.4
 stations = 23
-trains = 356
+trains = 434
 file = "de-805.toml"
 major = ["Würzburg Hbf", "Nürnberg Hbf"]
 names = ["Würzburg Hbf", "Rottendorf", "Dettelbach Bahnhof", "Buchbrunn-Mainstockheim", "Kitzingen", "Schweinfurt Hbf", "Iphofen", "Haßfurt", "Markt Bibart", "Bamberg", "Neustadt(Aisch)Bahnhof", "Neustadt(Aisch)Mitte", "Hirschaid", "Emskirchen", "Hagenbüchach", "Forchheim(Oberfr)", "Puschendorf", "Erlangen", "Siegelsdorf", "Fürth in Bayern Burgfarrnbach", "Fürth in Bayern Unterfürberg", "Fürth in Bayern Hbf", "Nürnberg Hbf"]
-cats = { RE = 200, RB = 87, S = 69 }
+cats = { RE = 193, ICE = 119, RB = 87, S = 23, NJ = 8, IC = 4 }
 lines = [
   { id = "5910", ref = "5910", name = "5910 Fürth - Würzburg", stations = 16 },
   { id = "5900", ref = "5900", name = "5900 Nürnberg - Bamberg", stations = 6 },
@@ -6457,11 +6457,11 @@ from = "Würzburg Hbf"
 to = "Bamberg"
 km = 80.5
 stations = 15
-trains = 191
+trains = 219
 file = "de-810.toml"
 major = ["Würzburg Hbf", "Bamberg"]
 names = ["Würzburg Hbf", "Rottendorf", "Seligenstadt(b Würzburg)", "Bergtheim", "Eßleben", "Waigolshausen", "Schweinfurt Hbf", "Schweinfurt Mitte", "Schweinfurt Stadt", "Schonungen", "Haßfurt", "Zeil am Main", "Ebelsbach-Eltmann", "Oberhaid", "Bamberg"]
-cats = { RB = 106, RE = 85 }
+cats = { RE = 113, RB = 106 }
 lines = [
   { id = "5102", ref = "5102", name = "5102 Bamberg - Rottendorf", stations = 14 },
 ]
@@ -6489,11 +6489,11 @@ from = "Sonneberg(Thür)Hbf"
 to = "Nürnberg Hbf"
 km = 122.3
 stations = 39
-trains = 597
+trains = 624
 file = "de-820.toml"
 major = ["Sonneberg(Thür)Hbf", "Lichtenfels", "Bamberg", "Nürnberg Hbf"]
 names = ["Sonneberg(Thür)Hbf", "Neustadt(b Coburg)", "Mönchröden", "Rödental Mitte", "Rödental", "Dörfles-Esbach", "Coburg Nord", "Coburg", "Creidlitz", "Grub am Forst", "Ebersdorf(b Coburg)", "Schney", "Lichtenfels", "Bad Staffelstein", "Ebensfeld", "Zapfendorf", "Ebing", "Breitengüßbach", "Hallstadt(b Bamberg)", "Bamberg", "Strullendorf", "Hirschaid", "Buttenheim", "Eggolsheim", "Forchheim Nord", "Forchheim(Oberfr)", "Kersbach", "Baiersdorf", "Bubenreuth", "Erlangen", "Erlangen Paul-Gossen-Straße", "Erlangen-Bruck", "Eltersdorf", "Vach", "Fürth in Bayern Klinikum", "Fürth in Bayern Hbf", "Nürnberg Rothenburger Str.", "Nürnberg-Steinbühl", "Nürnberg Hbf"]
-cats = { S = 254, RE = 227, RB = 116 }
+cats = { S = 254, RE = 213, RB = 116, ICE = 37, IC = 4 }
 lines = [
   { id = "5900", ref = "5900", name = "5900 Nürnberg - Bamberg", stations = 20 },
   { id = "5919", ref = "5919", name = "5919 Eltersdorf - Leipzig Hbf", stations = 19 },
@@ -6575,11 +6575,11 @@ from = "Lichtenfels"
 to = "Saalfeld(Saale)"
 km = 77.1
 stations = 18
-trains = 154
+trains = 160
 file = "de-840.toml"
 major = ["Lichtenfels", "Kronach", "Saalfeld(Saale)"]
 names = ["Lichtenfels", "Michelau(Oberfr)", "Hochstadt-Marktzeuln", "Redwitz(Rodach)", "Küps", "Neuses(b Kronach)", "Kronach", "Gundelsdorf", "Stockheim(Oberfr)", "Pressig-Rothenkirchen", "Förtschendorf", "Steinbach am Wald", "Ludwigsstadt", "Probstzella", "Unterloquitz", "Kaulsdorf(Saale)", "Breternitz", "Saalfeld(Saale)"]
-cats = { RB = 82, RE = 72 }
+cats = { RB = 82, RE = 72, IC = 4, ICE = 2 }
 lines = [
   { id = "5010", ref = "5010", name = "5010 Hochstadt-Marktzeuln - Probstzella Streckenwechsel 6383/5010", stations = 11 },
   { id = "6383", ref = "6383", name = "Leipzig-Probstzella", stations = 5 },
@@ -6592,11 +6592,11 @@ from = "Bamberg"
 to = "Hof(Münstertal)"
 km = 506.2
 stations = 18
-trains = 207
+trains = 214
 file = "de-850.toml"
 major = ["Bamberg", "Lichtenfels", "Neuenmarkt-Wirsberg", "Hof(Münstertal)"]
 names = ["Bamberg", "Hallstadt(b Bamberg)", "Breitengüßbach", "Ebing", "Zapfendorf", "Ebensfeld", "Bad Staffelstein", "Lichtenfels", "Michelau(Oberfr)", "Hochstadt-Marktzeuln", "Burgkunstadt", "Mainroth", "Mainleus", "Kulmbach", "Untersteinach(b Stadtsteinach)", "Ludwigschorgast", "Neuenmarkt-Wirsberg", "Hof(Münstertal)"]
-cats = { RB = 105, RE = 102 }
+cats = { RB = 105, RE = 102, IC = 4, ICE = 3 }
 lines = [
   { id = "5919", ref = "5919", name = "5919 Eltersdorf - Leipzig Hbf", stations = 6 },
   { id = "5003", ref = "5003", name = "Bayreuth Altstadt - Kulmbach", stations = 4 },
@@ -6625,11 +6625,11 @@ from = "Hof (Saale) Hbf"
 to = "Regensburg Hbf"
 km = 168.5
 stations = 41
-trains = 443
+trains = 383
 file = "de-855.toml"
 major = ["Hof (Saale) Hbf", "Marktredwitz", "Weiden(Oberpf)", "Schwandorf", "Regensburg Hbf"]
 names = ["Hof (Saale) Hbf", "Oberkotzau", "Wurlitz", "Rehau", "Martinlamitz", "Schönwald(Oberfr)", "Kirchenlamitz Ost", "Selb-Plößberg(Gr)", "As(CZ)", "Selb-Plößberg", "Vojtanov obec", "Hazlov", "Marktleuthen", "Frantiskovy Lazne", "Frantiskovy Lazne Aquaforum", "Cheb", "Cheb-Skalka", "Pomezi nad Ohri", "Cheb(Gr)", "Schirnding", "Röslau", "Arzberg(Oberfr)", "Wunsiedel-Holenbrunn", "Marktredwitz", "Pechbrunn", "Wiesau(Oberpf)", "Reuth(b Erbendorf)", "Windischeschenbach", "Altenstadt/Waldnaab", "Weiden(Oberpf)", "Luhe-Wildenau", "Luhe", "Wernberg (Oberpfalz)", "Pfreimd", "Nabburg", "Schwarzenfeld(Opf)", "Irrenlohe", "Schwandorf", "Maxhütte-Haidhof", "Regenstauf", "Regensburg Hbf"]
-cats = { RB = 267, RE = 176 }
+cats = { RB = 225, RE = 158 }
 lines = [
   { id = "5860", ref = "5860", name = "5860 Regensburg - Weiden (Oberpf)", stations = 17 },
   { id = "5050", ref = "5050", name = "5050 Weiden (Oberpf) - Oberkotzau", stations = 13 },
@@ -6677,11 +6677,11 @@ from = "Nürnberg Hbf"
 to = "Bayreuth Hbf"
 km = 80.1
 stations = 8
-trains = 116
+trains = 211
 file = "de-860.toml"
 major = ["Nürnberg Hbf", "Pegnitz", "Bayreuth Hbf"]
 names = ["Nürnberg Hbf", "Lauf(rechts Pegnitz)", "Hersbruck(r Pegnitz)", "Neuhaus(Pegnitz)", "Pegnitz", "Schnabelwaid", "Creußen(Oberfr)", "Bayreuth Hbf"]
-cats = { RE = 109, RB = 7 }
+cats = { RE = 204, RB = 7 }
 lines = [
   { id = "5903", ref = "5903", name = "5903 Nürnberg Hbf - Schirnding Grenze", stations = 6 },
   { id = "5060", ref = "5060", name = "5060 Neukirchen (b Sulzbach-Rosenberg) - Weiden (Oberpf)", stations = 4 },
@@ -6746,11 +6746,11 @@ from = "Schwandorf"
 to = "Domazlice"
 km = 436.7
 stations = 8
-trains = 42
+trains = 54
 file = "de-875.toml"
 major = ["Schwandorf", "Cham(Oberpf)", "Furth(b Deisenhofen)", "Domazlice"]
 names = ["Schwandorf", "Bodenwöhr Nord", "Neubäu", "Roding", "Pösing", "Cham(Oberpf)", "Furth(b Deisenhofen)", "Domazlice"]
-cats = { RB = 36, RE = 6 }
+cats = { RB = 36, RE = 18 }
 lines = [
   { id = "5800", ref = "5800", name = "5800 Schwandorf - Furth im Wald", stations = 6 },
 ]
@@ -6795,11 +6795,11 @@ from = "Nürnberg Hbf"
 to = "Obertraubling"
 km = 109.6
 stations = 29
-trains = 551
+trains = 460
 file = "de-880.toml"
 major = ["Nürnberg Hbf", "Regensburg Hbf", "Obertraubling"]
 names = ["Nürnberg Hbf", "Lauf(links Pegnitz)", "Hersbruck(r Pegnitz)", "Hersbruck(l Pegnitz)", "Hartmannshof", "Etzelwang", "Neukirchen(b Sulzb)", "Neumarkt(Oberpf)", "Sulzbach-Rosenberg", "Deining(Oberpf)", "Amberg in Bayern", "Batzhausen", "Seubersdorf", "Freihöls", "Parsberg", "Irrenlohe", "Schwandorf", "Mausheim", "Beratzhausen", "Maxhütte-Haidhof", "Laaber", "Deuerling", "Undorf", "Regenstauf", "Etterzhausen", "Regensburg-Prüfening", "Regensburg Hbf", "Regensburg-Burgweinting", "Obertraubling"]
-cats = { RB = 312, RE = 239 }
+cats = { RE = 300, RB = 156, ICE = 4 }
 lines = [
   { id = "5850", ref = "5850", name = "5850 Regensburg - Nürnberg", stations = 14 },
   { id = "5904", ref = "5904", name = "5904 Nürnberg Hbf - Irrenlohe", stations = 10 },
@@ -6814,11 +6814,11 @@ from = "Bamberg"
 to = "Hartmannshof"
 km = 104.1
 stations = 39
-trains = 609
+trains = 651
 file = "de-890.1.toml"
 major = ["Bamberg", "Erlangen", "Fürth in Bayern Hbf", "Nürnberg Hbf", "Hartmannshof"]
 names = ["Bamberg", "Strullendorf", "Hirschaid", "Buttenheim", "Eggolsheim", "Forchheim Nord", "Forchheim(Oberfr)", "Kersbach", "Baiersdorf", "Bubenreuth", "Erlangen", "Erlangen Paul-Gossen-Straße", "Erlangen-Bruck", "Eltersdorf", "Vach", "Fürth in Bayern Klinikum", "Fürth in Bayern Hbf", "Nürnberg Rothenburger Str.", "Nürnberg-Steinbühl", "Nürnberg Hbf", "Nürnberg-Dürrenhof", "Nürnberg Ostring", "Nürnberg-Mögeldorf", "Nürnberg-Rehhof", "Nürnberg-Laufamholz", "Schwaig", "Röthenbach(Pegnitz)", "Röthenbach-Steinberg", "Röthenbach-Seespitze", "Lauf West", "Lauf(rechts Pegnitz)", "Lauf(links Pegnitz)", "Ottensoos", "Henfenfeld", "Hersbruck(r Pegnitz)", "Hersbruck(l Pegnitz)", "Happurg", "Pommelsbrunn", "Hartmannshof"]
-cats = { S = 353, RE = 221, RB = 35 }
+cats = { S = 353, RE = 226, RB = 35, ICE = 33, IC = 4 }
 lines = [
   { id = "5900", ref = "5900", name = "5900 Nürnberg - Bamberg", stations = 20 },
   { id = "5904", ref = "5904", name = "5904 Nürnberg Hbf - Irrenlohe", stations = 18 },
@@ -6904,11 +6904,11 @@ from = "Nürnberg Hbf"
 to = "München Hbf"
 km = 172.4
 stations = 31
-trains = 295
+trains = 304
 file = "de-900.toml"
 major = ["Nürnberg Hbf", "Ingolstadt Hbf", "München Hbf"]
 names = ["Nürnberg Hbf", "Schwabach", "Roth", "Allersberg(Rothsee)", "Unterheckenhofen", "Georgensgmünd", "Mühlstetten", "Pleinfeld", "Ellingen(Bay)", "Weißenburg(Bay)", "Treuchtlingen", "Pappenheim", "Solnhofen", "Kinding(Altmühltal)", "Dollnstein", "Eichstätt Bahnhof", "Adelschlag", "Tauberfeld", "Eitensheim", "Gaimersheim", "Ingolstadt Audi", "Ingolstadt Nord", "Ingolstadt Hbf", "Baar-Ebenhausen", "Rohrbach(Ilm)", "Pfaffenhofen(Ilm)", "Reichertshausen(Ilm)", "Paindorf", "Petershausen(Obb)", "Dachau Bahnhof", "München Hbf"]
-cats = { RB = 168, RE = 127 }
+cats = { RE = 116, RB = 105, ICE = 51, S = 28, NJ = 4 }
 lines = [
   { id = "5501", ref = "5501", name = "5501 München - Treuchtlingen", stations = 20 },
   { id = "5320", ref = "5320", name = "5320 Treuchtlingen - Nürnberg Hbf, W 44", stations = 10 },
@@ -6923,11 +6923,11 @@ from = "München Hbf"
 to = "Fulda"
 km = 375.5
 stations = 57
-trains = 1213
+trains = 1190
 file = "de-900.1.toml"
 major = ["München Hbf", "Nürnberg Hbf", "Würzburg Hbf", "Fulda"]
 names = ["München Hbf", "München-Pasing", "Dachau Bahnhof", "Petershausen(Obb)", "Paindorf", "Reichertshausen(Ilm)", "Pfaffenhofen(Ilm)", "Augsburg Hauptbahnhof", "Rohrbach(Ilm)", "Baar-Ebenhausen", "Ingolstadt Hbf", "Ingolstadt Nord", "Ingolstadt Audi", "Gaimersheim", "Donauwörth", "Eitensheim", "Tauberfeld", "Adelschlag", "Eichstätt Bahnhof", "Dollnstein", "Solnhofen", "Pappenheim", "Kinding(Altmühltal)", "Treuchtlingen", "Weißenburg(Bay)", "Ellingen(Bay)", "Pleinfeld", "Mühlstetten", "Georgensgmünd", "Unterheckenhofen", "Roth", "Allersberg(Rothsee)", "Schwabach", "Nürnberg Hbf", "Fürth in Bayern Hbf", "Fürth in Bayern Unterfürberg", "Fürth in Bayern Burgfarrnbach", "Siegelsdorf", "Erlangen", "Puschendorf", "Forchheim(Oberfr)", "Hagenbüchach", "Emskirchen", "Hirschaid", "Neustadt(Aisch)Mitte", "Neustadt(Aisch)Bahnhof", "Bamberg", "Markt Bibart", "Haßfurt", "Iphofen", "Schweinfurt Hbf", "Kitzingen", "Buchbrunn-Mainstockheim", "Dettelbach Bahnhof", "Rottendorf", "Würzburg Hbf", "Fulda"]
-cats = { RB = 557, RE = 484, ICE = 103, S = 69 }
+cats = { RE = 446, RB = 420, ICE = 254, S = 51, NJ = 13, IC = 4, TGV = 2 }
 lines = [
   { id = "5501", ref = "5501", name = "5501 München - Treuchtlingen", stations = 20 },
   { id = "5910", ref = "5910", name = "5910 Fürth - Würzburg", stations = 16 },
@@ -7062,11 +7062,11 @@ from = "Würzburg Hbf"
 to = "Treuchtlingen"
 km = 134.8
 stations = 16
-trains = 100
+trains = 104
 file = "de-920.toml"
 major = ["Würzburg Hbf", "Ansbach", "Treuchtlingen"]
 names = ["Würzburg Hbf", "Würzburg Süd", "Würzburg-Heidingsfeld Ost", "Winterhausen", "Goßmannsdorf", "Ochsenfurt", "Marktbreit", "Uffenheim", "Steinach(bei Rothenburg ob der Tauber)", "Burgbernheim-Wildbad", "Oberdachstetten", "Ansbach", "Triesdorf", "Muhr am See", "Gunzenhausen", "Treuchtlingen"]
-cats = { RB = 53, RE = 47 }
+cats = { RB = 53, RE = 47, ICE = 4 }
 lines = [
   { id = "5321", ref = "5321", name = "5321 Treuchtlingen - Würzburg", stations = 16 },
   { id = "5330", ref = "5330", name = "5330 Nördlingen - Pleinfeld", stations = 3 },
@@ -7127,11 +7127,11 @@ from = "Passau Hbf"
 to = "München Hbf"
 km = 182.7
 stations = 19
-trains = 169
+trains = 170
 file = "de-931.toml"
 major = ["Passau Hbf", "Landshut(Bay)Hbf", "München Hbf"]
 names = ["Passau Hbf", "Vilshofen(Niederbay)", "Osterhofen in Niederbayern", "Plattling", "Wallersdorf", "Landau(Isar)", "Dingolfing", "Wörth(Isar)", "Landshut(Bay)Hbf", "Gündlkofen", "Bruckberg(Oberbay)", "Moosburg (Oberbayern)", "Langenbach(Oberbay)", "Marzling", "Freising", "Unterschleißheim", "München-Feldmoching", "München-Moosach", "München Hbf"]
-cats = { RE = 128, RB = 41 }
+cats = { RE = 129, RB = 41 }
 lines = [
   { id = "5500", ref = "5500", name = "5500 München - Regensburg", stations = 11 },
   { id = "5634", ref = "5634", name = "5634 Landshut (Bay) Hbf - Bayerisch Eisenstein Grenze", stations = 6 },
@@ -7228,11 +7228,11 @@ from = "Salzburg Hbf"
 to = "Landshut(Bay)Hbf"
 km = 121.7
 stations = 21
-trains = 339
+trains = 351
 file = "de-945.toml"
 major = ["Salzburg Hbf", "Mühldorf (Oberbayern)", "Landshut(Bay)Hbf"]
 names = ["Salzburg Hbf", "Salzburg Mülln-Altstadt Bahnhst", "Salzburg Aiglhof Bahnhst", "Salzburg Taxham Europark Bahnhst", "Salzburg Liefering Bahnhst", "Freilassing (Oberbayern)", "Laufen in Oberbayern", "Kirchanschöring", "Fridolfing", "Tittmoning-Wiesmühl", "Kirchweidach", "Garching(Alz)", "Tüßling", "Mühldorf (Oberbayern)", "Neumarkt-St Veit", "Egglkofen", "Aich(Niederbay)", "Vilsbiburg", "Geisenhausen", "Landshut(Bay)Süd", "Landshut(Bay)Hbf"]
-cats = { RB = 151, S = 108, RE = 40, ICE = 18, NJ = 18, IC = 4 }
+cats = { RB = 163, S = 108, RE = 40, ICE = 18, NJ = 18, IC = 4 }
 lines = [
   { id = "5723", ref = "5723", name = "5723 Mühldorf (Oberbay) - Freilassing", stations = 9 },
   { id = "5720", ref = "5720", name = "5720 Neumarkt-St. Veit - Landshut (Bay) Hbf", stations = 7 },
@@ -7263,11 +7263,11 @@ from = "Mühldorf (Oberbayern)"
 to = "Traunstein"
 km = 49.5
 stations = 13
-trains = 123
+trains = 125
 file = "de-947.toml"
 major = ["Mühldorf (Oberbayern)", "Garching(Alz)", "Traunstein"]
 names = ["Mühldorf (Oberbayern)", "Tüßling", "Garching(Alz)", "Wiesmühl(Alz)", "Tacherting", "Schalchen(Alz)", "Trostberg", "Altenmarkt(Alz)", "Stein(Traun)", "Hörpolding", "Matzing", "Traunstein Klinikum", "Traunstein"]
-cats = { RB = 123 }
+cats = { RB = 125 }
 lines = [
   { id = "5730", ref = "5730", name = "5730 Traunstein - Garching (Alz)", stations = 11 },
   { id = "5723", ref = "5723", name = "5723 Mühldorf (Oberbay) - Freilassing", stations = 3 },
@@ -7296,11 +7296,11 @@ from = "München Hbf"
 to = "Kufstein Bahnhof"
 km = 95
 stations = 32
-trains = 1079
+trains = 576
 file = "de-950.toml"
 major = ["München Hbf", "Rosenheim in Oberbayern", "Kufstein Bahnhof"]
 names = ["München Hbf", "München Donnersbergerbrücke", "München Heimeranplatz", "München Harras", "München Ost", "München-Mittersendling", "München Siemenswerke", "München-Solln", "Deisenhofen", "Holzkirchen", "Kreuzstraße", "Grafing Bahnhof", "Westerham", "Feldolling", "Aßling(Oberbay)", "Bruckmühl b.Rosenheim", "Heufeldmühle", "Hinrichssegen", "Ostermünchen", "Heufeld", "Bad Aibling", "Bad Aibling Kurpark", "Großkarolinenfeld", "Kolbermoor", "Rosenheim in Oberbayern Aicherpark", "Rosenheim in Oberbayern", "Raubling", "Brannenburg", "Flintsbach am Inn", "Oberaudorf", "Kiefersfelden", "Kufstein Bahnhof"]
-cats = { RB = 749, S = 261, RE = 41, ICE = 24, NJ = 4 }
+cats = { RB = 329, S = 142, RE = 45, ICE = 36, NJ = 17, IC = 7 }
 lines = [
   { id = "5622", ref = "5622", name = "5622 Holzkirchen - Rosenheim", stations = 13 },
   { id = "5505", ref = "5505", name = "5505 München Hbf - Lenggries", stations = 9 },
@@ -7316,11 +7316,11 @@ from = "München Hbf"
 to = "Salzburg Hbf"
 km = 140.9
 stations = 35
-trains = 1128
+trains = 618
 file = "de-951.toml"
 major = ["München Hbf", "Rosenheim in Oberbayern", "Traunstein", "Salzburg Hbf"]
 names = ["München Hbf", "München Donnersbergerbrücke", "München Heimeranplatz", "München Harras", "München Ost", "München-Mittersendling", "München Siemenswerke", "München-Solln", "Deisenhofen", "Holzkirchen", "Kreuzstraße", "Grafing Bahnhof", "Westerham", "Feldolling", "Aßling(Oberbay)", "Bruckmühl b.Rosenheim", "Heufeldmühle", "Hinrichssegen", "Ostermünchen", "Heufeld", "Bad Aibling", "Bad Aibling Kurpark", "Großkarolinenfeld", "Kolbermoor", "Rosenheim in Oberbayern Aicherpark", "Rosenheim in Oberbayern", "Bad Endorf", "Prien am Chiemsee", "Bernau a Chiemsee", "Übersee", "Bergen(Oberbay)", "Traunstein", "Teisendorf", "Freilassing (Oberbayern)", "Salzburg Hbf"]
-cats = { RB = 729, S = 261, RE = 85, ICE = 31, NJ = 18, IC = 4 }
+cats = { RB = 341, S = 142, RE = 48, ICE = 43, NJ = 25, IC = 19 }
 lines = [
   { id = "5622", ref = "5622", name = "5622 Holzkirchen - Rosenheim", stations = 13 },
   { id = "5505", ref = "5505", name = "5505 München Hbf - Lenggries", stations = 9 },
@@ -7450,11 +7450,11 @@ from = "Innsbruck Hbf"
 to = "München Hbf"
 km = 118.5
 stations = 27
-trains = 492
+trains = 480
 file = "de-960.toml"
 major = ["Innsbruck Hbf", "Mittenwald", "München Hbf"]
 names = ["Innsbruck Hbf", "Innsbruck Westbahnhof", "Innsbruck Hötting Bahnhof", "Innsbruck Allerheiligenhöfe Bahnhof", "Kranebitten Bahnhst", "Hochzirl Bahnhof", "Leithen b.Reith Bahnhst", "Reith b.Seefeld Bahnhst", "Seefeld in Tirol Bahnhof", "Gießenbach Bahnhst", "Scharnitz Bahnhof", "Mittenwald(Gr)", "Mittenwald", "Klais", "Garmisch-Partenkirchen", "Farchant", "Oberau b.Garmisch-Partenkirchen", "Eschenlohe", "Ohlstadt", "Murnau", "Uffing a Staffelsee", "Huglfing", "Weilheim(Oberbay)", "Tutzing", "Starnberg", "München-Pasing", "München Hbf"]
-cats = { RB = 243, RE = 148, ICE = 71, S = 30 }
+cats = { RB = 242, RE = 137, ICE = 71, S = 30 }
 lines = [
   { id = "5504", ref = "5504", name = "5504 München Hbf - Mittenwald Grenze", stations = 14 },
 ]
@@ -7545,11 +7545,11 @@ from = "München Hbf"
 to = "Lindau (Bodensee) Reutin"
 km = 188.2
 stations = 20
-trains = 638
+trains = 654
 file = "de-971.toml"
 major = ["München Hbf", "Memmingen", "Lindau (Bodensee) Reutin"]
 names = ["München Hbf", "München-Pasing", "Geltendorf", "Kaufering", "Buchloe", "Türkheim(Bay)Bf", "Rammingen(Bay)", "Mindelheim", "Stetten(Schwab)", "Sontheim(Schwab)", "Memmingen", "Tannheim(Württ)", "Marstetten-Aitrach", "Aichstetten", "Leutkirch", "Kißlegg", "Wangen(Allgäu)", "Hergatz", "Lindau (Bodensee) Insel", "Lindau (Bodensee) Reutin"]
-cats = { RB = 315, RE = 226, ICE = 71, S = 26 }
+cats = { RB = 315, RE = 226, ICE = 71, S = 26, IC = 16 }
 lines = [
   { id = "5360", ref = "5360", name = "5360 Buchloe - Memmingen", stations = 7 },
   { id = "4570", ref = "4570", name = "4570 Leutkirch - Memmingen", stations = 4 },
@@ -7565,11 +7565,11 @@ from = "Augsburg Hauptbahnhof"
 to = "Memmingen"
 km = 91
 stations = 13
-trains = 237
+trains = 253
 file = "de-972.toml"
 major = ["Augsburg Hauptbahnhof", "Buchloe", "Türkheim(Bay)Bf", "Memmingen"]
 names = ["Augsburg Hauptbahnhof", "Augsburg Morellstr.", "Augsburg Messe", "Inningen", "Bobingen", "Schwabmünchen", "Buchloe", "Türkheim(Bay)Bf", "Rammingen(Bay)", "Mindelheim", "Stetten(Schwab)", "Sontheim(Schwab)", "Memmingen"]
-cats = { RE = 135, RB = 102 }
+cats = { RE = 135, RB = 102, IC = 16 }
 lines = [
   { id = "5340", ref = "5340", name = "Staudenbahn", stations = 8 },
   { id = "5304", ref = "5304", name = "5304 Augsburg Hbf - Buchloe", stations = 7 },
@@ -7666,11 +7666,11 @@ from = "Ulm Hbf"
 to = "München Hbf"
 km = 140.9
 stations = 28
-trains = 852
+trains = 917
 file = "de-980.toml"
 major = ["Ulm Hbf", "Augsburg Hauptbahnhof", "München Hbf"]
 names = ["Ulm Hbf", "Neu-Ulm", "Nersingen", "Leipheim", "Günzburg", "Offingen", "Mindelaltheim", "Burgau(Schwab)", "Jettingen", "Freihalden", "Dinkelscherben", "Kutzenhausen", "Gessertshausen", "Diedorf(Schwab)", "Westheim(Schwab)", "Neusäß", "Augsburg-Oberhausen", "Augsburg Hauptbahnhof", "Augsburg Haunstetter Straße Bf", "Augsburg Hochzoll Bahnhof", "Kissing", "Mering-St Afra", "Mering", "Althegnenberg", "Haspelmoor", "Mammendorf", "München-Pasing", "München Hbf"]
-cats = { RB = 568, RE = 192, ICE = 92 }
+cats = { RB = 568, RE = 192, ICE = 149, NJ = 6, TGV = 2 }
 lines = [
   { id = "5302", ref = "5302", name = "5302 Augsburg - Ulm", stations = 17 },
   { id = "5503", ref = "5503", name = "5503 München - Augsburg", stations = 11 },
@@ -7883,11 +7883,11 @@ from = "Mammendorf"
 to = "Holzkirchen"
 km = 68
 stations = 36
-trains = 2627
+trains = 1482
 file = "de-999.3.toml"
 major = ["Mammendorf", "München Donnersbergerbrücke", "Holzkirchen"]
 names = ["Mammendorf", "Malching(Oberbay)", "Maisach", "Gernlinden", "Esting", "Olching", "Gröbenzell", "München-Lochhausen", "München-Langwied", "München-Pasing", "München-Laim", "München Hirschgarten", "München Donnersbergerbrücke", "München Hackerbrücke", "München Heimeranplatz", "München Hbf", "München Karlsplatz", "München Harras", "München Marienplatz", "München Isartor", "München-Mittersendling", "München Rosenheimer Platz", "München Ost", "München St.Martin-Str.", "München Siemenswerke", "München-Giesing", "München-Solln", "München-Fasangarten", "Fasanenpark", "Unterhaching", "Taufkirchen b.München", "Furth(b Deisenhofen)", "Deisenhofen", "Sauerlach", "Otterfing", "Holzkirchen"]
-cats = { S = 2389, RB = 238 }
+cats = { S = 1206, RB = 260, RE = 16 }
 lines = [
   { id = "5503", ref = "5503", name = "5503 München - Augsburg", stations = 15 },
   { id = "5505", ref = "5505", name = "5505 München Hbf - Lenggries", stations = 12 },
@@ -7915,11 +7915,11 @@ from = "Geltendorf"
 to = "Zorneding"
 km = 68.8
 stations = 29
-trains = 1088
+trains = 1147
 file = "de-999.4.toml"
 major = ["Geltendorf", "München-Trudering", "Zorneding"]
 names = ["Geltendorf", "Türkenfeld", "Grafrath", "Schöngeising", "Buchenau(Oberbay)", "Fürstenfeldbruck", "Eichenau(Oberbay)", "Puchheim b.München", "München-Aubing", "München Leienfelsstr.", "München-Pasing", "München-Laim", "München Hirschgarten", "München Donnersbergerbrücke", "München Hackerbrücke", "München Hbf", "München Karlsplatz", "München Marienplatz", "München Isartor", "München Rosenheimer Platz", "München Ost", "München Leuchtenbergring", "München-Berg am Laim", "München-Trudering", "Gronsdorf", "Haar", "Vaterstetten", "Baldham", "Zorneding"]
-cats = { S = 1061, RB = 27 }
+cats = { S = 1061, RE = 51, RB = 35 }
 lines = [
   { id = "5510", ref = "5510", name = "5510 München Hbf - Rosenheim", stations = 12 },
   { id = "5520", ref = "5520", name = "5520 München-Pasing - Buchloe", stations = 10 },
@@ -8024,11 +8024,11 @@ from = "Herrsching"
 to = "München Flughafen Terminal"
 km = 71.3
 stations = 40
-trains = 1803
+trains = 1323
 file = "de-999.8.toml"
 major = ["Herrsching", "München Hbf", "München Flughafen Terminal"]
 names = ["Herrsching", "Seefeld-Hechendorf", "Steinebach", "Weßling(Oberbay)", "Neugilching", "Gilching-Argelsried", "Geisenbrunn", "Germering-Unterpfaffenhofen", "Harthaus", "München-Freiham", "München-Neuaubing", "München-Westkreuz", "München-Pasing", "München-Laim", "München Hirschgarten", "München Donnersbergerbrücke", "München Hackerbrücke", "München Hbf", "München Karlsplatz", "München Marienplatz", "München Isartor", "München Rosenheimer Platz", "München Ost", "München Leuchtenbergring", "München-Moosach", "München-Fasanerie", "München-Daglfing", "München-Englschalking", "München-Johanneskirchen", "München-Feldmoching", "Unterföhring", "Oberschleißheim", "Ismaning", "Unterschleißheim", "Lohhof", "Eching b.München", "Neufahrn(b Freising)", "Hallbergmoos", "München Flughafen Besucherpark", "München Flughafen Terminal"]
-cats = { S = 1787, RE = 16 }
+cats = { S = 1290, RE = 17, RB = 16 }
 lines = [
   { id = "5500", ref = "5500", name = "5500 München - Regensburg", stations = 13 },
   { id = "5541", ref = "5541", name = "5541 München-Westkreuz - Herrsching", stations = 12 },
@@ -8053,11 +8053,11 @@ from = "Hamburg Hbf"
 to = "Frankfurt(Main)Hbf"
 km = 550
 stations = 58
-trains = 1193
+trains = 1061
 file = "de-hh-ffm.toml"
 major = ["Hamburg Hbf", "Hamburg-Harburg", "Lüneburg", "Uelzen", "Celle", "Hannover Hbf", "Göttingen", "Kassel-Wilhelmshöhe", "Fulda", "Hanau Hbf", "Frankfurt(Main)Hbf"]
 names = ["Hamburg Hbf", "Hamburg-Harburg", "Meckelfeld", "Maschen", "Stelle", "Ashausen", "Winsen(Luhe)", "Radbruch", "Bardowick", "Lüneburg", "Bienenbüttel", "Bad Bevensen", "Uelzen", "Suderburg", "Unterlüß", "Eschede", "Celle", "Ehlershausen", "Otze", "Burgdorf", "Großburgwedel", "Aligse", "Lehrte", "Isernhagen", "Ahlten", "Hannover Anderten-Misburg", "Langenhagen Mitte", "Hannover Karl-Wiechert-Allee", "Hannover-Kleefeld", "Hannover Hbf", "Göttingen", "Kassel-Wilhelmshöhe", "Fulda", "Neuhof(Kr Fulda)", "Flieden", "Schlüchtern", "Steinau(Straße)", "Bad Soden-Salmünster", "Wächtersbach", "Wirtheim", "Haitz-Höchst", "Gelnhausen", "Hailer-Meerholz", "Niedermittlau", "Langenselbold", "Rodenbach(b Hanau)", "Wolfgang(Kr Hanau)", "Hanau Hbf", "Hanau West", "Hanau-Wilhelmsbad", "Maintal Ost", "Maintal West", "Frankfurt-Mainkur", "Offenbach(Main)Hbf", "Frankfurt(M) Flughafen Fernbf", "Frankfurt(Main)Ost", "Frankfurt(Main)Süd", "Frankfurt(Main)Hbf"]
-cats = { RE = 321, S = 308, RB = 299, ICE = 239, NJ = 20, IC = 6 }
+cats = { RE = 339, ICE = 310, RB = 258, S = 128, NJ = 18, IC = 8 }
 lines = [
   { id = "1720", ref = "1720", name = "1720 Lehrte - Cuxhaven", stations = 21 },
   { id = "3600", ref = "3600", name = "3600 Frankfurt (M) Hbf - Göttingen", stations = 19 },
@@ -8080,11 +8080,11 @@ from = "Frankfurt(Main)Hbf"
 to = "München Hbf"
 km = 414
 stations = 31
-trains = 1005
+trains = 1002
 file = "de-ffm-muc.toml"
 major = ["Frankfurt(Main)Hbf", "Mannheim Hbf", "Stuttgart Hbf", "Ulm Hbf", "Augsburg Hauptbahnhof", "München-Pasing", "München Hbf"]
 names = ["Frankfurt(Main)Hbf", "Mannheim Hbf", "Stuttgart Hbf", "Ulm Hbf", "Neu-Ulm", "Nersingen", "Leipheim", "Günzburg", "Offingen", "Mindelaltheim", "Burgau(Schwab)", "Jettingen", "Freihalden", "Dinkelscherben", "Kutzenhausen", "Gessertshausen", "Diedorf(Schwab)", "Westheim(Schwab)", "Neusäß", "Augsburg-Oberhausen", "Augsburg Hauptbahnhof", "Augsburg Haunstetter Straße Bf", "Augsburg Hochzoll Bahnhof", "Kissing", "Mering-St Afra", "Mering", "Althegnenberg", "Haspelmoor", "Mammendorf", "München-Pasing", "München Hbf"]
-cats = { RB = 568, ICE = 214, RE = 192, TGV = 18, NJ = 7, IC = 6 }
+cats = { RB = 568, ICE = 207, RE = 192, TGV = 18, NJ = 11, IC = 6 }
 lines = [
   { id = "5302", ref = "5302", name = "5302 Augsburg - Ulm", stations = 17 },
   { id = "5503", ref = "5503", name = "5503 München - Augsburg", stations = 11 },
@@ -8101,11 +8101,11 @@ from = "München Hbf"
 to = "Nürnberg Hbf"
 km = 172.4
 stations = 13
-trains = 164
+trains = 294
 file = "de-muc-nue.toml"
 major = ["München Hbf", "Ingolstadt Hbf", "Nürnberg Hbf"]
 names = ["München Hbf", "Dachau Bahnhof", "Petershausen(Obb)", "Paindorf", "Reichertshausen(Ilm)", "Pfaffenhofen(Ilm)", "Rohrbach(Ilm)", "Baar-Ebenhausen", "Ingolstadt Hbf", "Ingolstadt Nord", "Kinding(Altmühltal)", "Allersberg(Rothsee)", "Nürnberg Hbf"]
-cats = { RB = 103, RE = 33, S = 28 }
+cats = { ICE = 126, RB = 103, RE = 33, S = 28, NJ = 4 }
 lines = [
   { id = "5501", ref = "5501", name = "5501 München - Treuchtlingen", stations = 10 },
   { id = "5934", ref = "5934", name = "5934 Nürnberg - Ingolstadt", stations = 4 },
@@ -8118,11 +8118,11 @@ from = "Berlin Hbf (Tiefgeschoß)"
 to = "Nürnberg Hbf"
 km = 470.1
 stations = 38
-trains = 821
+trains = 857
 file = "de-ber-nue.toml"
 major = ["Berlin Hbf (Tiefgeschoß)", "Halle(Saale)Hbf", "Erfurt Hbf", "Coburg", "Bamberg", "Erlangen", "Nürnberg Hbf"]
 names = ["Berlin Hbf (Tiefgeschoß)", "Berlin Südkreuz", "Lutherstadt Wittenberg Hbf", "Bitterfeld", "Halle(Saale)Hbf", "Erfurt Hbf", "Coburg", "Creidlitz", "Grub am Forst", "Ebersdorf(b Coburg)", "Schney", "Lichtenfels", "Bad Staffelstein", "Ebensfeld", "Zapfendorf", "Ebing", "Breitengüßbach", "Hallstadt(b Bamberg)", "Bamberg", "Strullendorf", "Hirschaid", "Buttenheim", "Eggolsheim", "Forchheim Nord", "Forchheim(Oberfr)", "Kersbach", "Baiersdorf", "Bubenreuth", "Erlangen", "Erlangen Paul-Gossen-Straße", "Erlangen-Bruck", "Eltersdorf", "Vach", "Fürth in Bayern Klinikum", "Fürth in Bayern Hbf", "Nürnberg Rothenburger Str.", "Nürnberg-Steinbühl", "Nürnberg Hbf"]
-cats = { S = 254, ICE = 236, RE = 184, RB = 116, NJ = 14, IC = 13, TGV = 4 }
+cats = { ICE = 257, S = 254, RE = 197, RB = 116, IC = 17, NJ = 12, TGV = 4 }
 lines = [
   { id = "5900", ref = "5900", name = "5900 Nürnberg - Bamberg", stations = 20 },
   { id = "5919", ref = "5919", name = "5919 Eltersdorf - Leipzig Hbf", stations = 20 },
@@ -8165,11 +8165,11 @@ from = "Hamburg Hbf"
 to = "Berlin Hbf (Tiefgeschoß)"
 km = 303.3
 stations = 51
-trains = 1523
+trains = 1466
 file = "de-hh-ber.toml"
 major = ["Hamburg Hbf", "Ludwigslust", "Wittenberge", "Berlin-Spandau (S)", "Berlin Hbf (Tiefgeschoß)"]
 names = ["Hamburg Hbf", "Hamburg-Bergedorf", "Büchen", "Ludwigslust", "Grabow(Meckl)", "Karstädt", "Wittenberge", "Weisen", "Perleberg", "Bad Wilsnack", "Groß Pankow", "Glöwen", "Pritzwalk", "Breddin", "Heiligengrabe", "Liebenthal(Prignitz)", "Wittstock(Dosse)", "Dossow(Prign)", "Fretzdorf", "Neustadt(Dosse)", "Netzeband", "Walsleben", "Friesack(Mark)", "Neuruppin West", "Neuruppin Rheinsberger Tor", "Wustrau-Radensleben", "Paulinenaue", "Beetz-Sommerfeld", "Kremmen", "Nauen", "Velten(Mark)", "Brieselang", "Hennigsdorf (S)", "Finkenkrug", "Falkensee", "Seegefeld", "Albrechtshof", "Berlin-Spandau (S)", "Berlin-Stresow", "Berlin-Pichelsberg", "Berlin Olympiastadion", "Berlin Heerstraße", "Berlin Messe Süd (Eichkamp)", "Berlin Westkreuz", "Berlin Jungfernheide (S)", "Berlin Charlottenburg (S)", "Berlin Savignyplatz", "Berlin Zoologischer Garten (S)", "Berlin-Tiergarten", "Berlin Bellevue", "Berlin Hbf (Tiefgeschoß)"]
-cats = { S = 791, RE = 581, RB = 116, ICE = 30, IC = 5 }
+cats = { S = 791, RE = 440, RB = 162, ICE = 64, IC = 9 }
 lines = [
   { id = "6100", ref = "6100", name = "6100 Berlin - Hamburg", stations = 21 },
   { id = "6941", ref = "6941", name = "6941 Wittenberge - Buschhof (b Neustrelitz)", stations = 12 },
@@ -8190,11 +8190,11 @@ from = "München Hbf"
 to = "Salzburg Hbf"
 km = 140.8
 stations = 20
-trains = 380
+trains = 326
 file = "de-muc-sbg.toml"
 major = ["München Hbf", "Rosenheim in Oberbayern", "Freilassing (Oberbayern)", "Salzburg Hbf"]
 names = ["München Hbf", "München Ost", "Grafing Bahnhof", "Aßling(Oberbay)", "Ostermünchen", "Großkarolinenfeld", "Rosenheim in Oberbayern", "Bad Endorf", "Prien am Chiemsee", "Bernau a Chiemsee", "Übersee", "Bergen(Oberbay)", "Traunstein", "Teisendorf", "Freilassing (Oberbayern)", "Salzburg Liefering Bahnhst", "Salzburg Taxham Europark Bahnhst", "Salzburg Aiglhof Bahnhst", "Salzburg Mülln-Altstadt Bahnhst", "Salzburg Hbf"]
-cats = { S = 108, RB = 101, RE = 76, ICE = 58, NJ = 28, IC = 9 }
+cats = { S = 108, RB = 91, RE = 44, ICE = 40, NJ = 25, IC = 18 }
 lines = [
   { id = "5703", ref = "5703", name = "5703 Rosenheim - Salzburg Grenze", stations = 9 },
   { id = "5510", ref = "5510", name = "5510 München Hbf - Rosenheim", stations = 7 },

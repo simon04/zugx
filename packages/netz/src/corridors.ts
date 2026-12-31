@@ -1468,6 +1468,74 @@ export function shapeOnLine(
   };
 }
 
+/**
+ * the shape is only a straight line between two stops (no point of it is more than 1 km away from
+ * both): it doesn't tell which line the train takes
+ */
+export function straightBetween(
+  shape: Shape,
+  a: { lat: number; lon: number },
+  b: { lat: number; lon: number },
+): boolean {
+  const nearest = (p: { lat: number; lon: number }) => {
+    let [at, best] = [-1, 1];
+    for (let i = 0; i < shape.lat.length; i++) {
+      const d = haversineKm(p, { lat: shape.lat[i]!, lon: shape.lon[i]! });
+      if (d < best) [at, best] = [i, d];
+    }
+    return at;
+  };
+  const [i, j] = [nearest(a), nearest(b)].sort((x, y) => x - y) as [number, number];
+  if (i < 0 || i === j) return false;
+  for (let k = i + 1; k < j; k++) {
+    const p = { lat: shape.lat[k]!, lon: shape.lon[k]! };
+    if (haversineKm(p, a) > 1 && haversineKm(p, b) > 1) return false;
+  }
+  return true;
+}
+
+/** top speed (km/h) assumed where the line's permitted speed isn't known */
+const CLASSIC_LINE = 160;
+
+/**
+ * {@link OnLine} for shapes with straight lines between the stops (DELFI's long-distance trains:
+ * ICE 218 Ravensburg – Biberach passes 6 km from Aulendorf): where the shape says no but knows
+ * nothing in between, the running time decides, at the line's permitted speeds. A train on the
+ * high-speed line is too fast for the old one.
+ */
+export function straightOnLine(
+  feed: Feed,
+  stations: CorridorStation[],
+  shapes: Map<string, Shape>,
+  byShape: OnLine,
+  speed?: SpeedLookup,
+): OnLine {
+  const straight = new Map<string, boolean>();
+  const byCat = new Map<string, OnLine>();
+  return (trip, i, j, skipped) => {
+    if (byShape(trip, i, j, skipped)) return true;
+    const shape = trip.shape ? shapes.get(trip.shape) : undefined;
+    const [a, b] = [trip.stops[i]!.st, trip.stops[j]!.st];
+    const [A, B] = [feed.stations.get(a), feed.stations.get(b)];
+    if (!shape || !A || !B) return false;
+    const key = `${trip.shape}|${a}|${b}`;
+    let only = straight.get(key);
+    if (only === undefined) straight.set(key, (only = straightBetween(shape, A, B)));
+    if (!only) return false;
+    let bySpeed = byCat.get(trip.cat);
+    if (!bySpeed) {
+      const v = stations
+        .slice(1)
+        .map(
+          (s, k) =>
+            speed?.(stations[k]!.id, s.id, trip.cat, s.km - stations[k]!.km) ?? CLASSIC_LINE,
+        );
+      byCat.set(trip.cat, (bySpeed = speedOnLine(stations, v)));
+    }
+    return bySpeed(trip, i, j, skipped);
+  };
+}
+
 /** {@link OnLine} from the running time: see CorridorDef.maxSpeed */
 export function speedOnLine(stations: CorridorStation[], maxSpeed: number | number[]): OnLine {
   return (trip, i, j, skipped) => {
@@ -1910,8 +1978,15 @@ export function buildCorridor(
   const oneWay = new Set<string>();
   const stations = corridorStations(feed, def, names, year?.feed, oneWay);
   const idx = new Map(stations.map((s, i) => [s.id, i]));
+  const allFeed = year?.feed ?? feed;
   const byShape = shapes
-    ? shapeOnLine(year?.feed ?? feed, stations, shapes, tolerance?.line)
+    ? straightOnLine(
+        allFeed,
+        stations,
+        shapes,
+        shapeOnLine(allFeed, stations, shapes, tolerance?.line),
+        speed,
+      )
     : undefined;
   const bySpeed = def.maxSpeed ? speedOnLine(stations, def.maxSpeed) : undefined;
   const onLine: OnLine | undefined = bySpeed
