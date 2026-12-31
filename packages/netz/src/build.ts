@@ -75,7 +75,7 @@ function loadHafasMap(): Map<string, string> | undefined {
     map.set(k, String(id));
     // stops without parent station (e.g. Küb: `at:43:8764:0:1`) are stations under their derived
     // parent DHID in the corridors (`Pat:43:8764`, see loadFeed)
-    if (k.startsWith("at:")) {
+    if (/^[a-z]{2}:/.test(k)) {
       const parent = parentDhid(k);
       if (!map.has(parent)) map.set(parent, String(id));
     }
