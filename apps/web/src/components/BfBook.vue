@@ -35,6 +35,9 @@ const props = defineProps<{
   /** realtime (Echtzeit on): delay and expected time per train and station */
   live?: Map<string, LiveRun>;
 }>();
+/** for the narrow station column: "Innsbruck Westbahnhof" → "Innsbruck Westbf" (not "Ötztal-Bahnhof") */
+const shortName = (name = "") =>
+  name.replace(/\bHauptbahnhof\b/g, "Hbf").replace(/(?<=\p{Ll})bahnhof\b/gu, "bf");
 const stationLink = (k: number) => {
   const h = props.stations[k]?.hafasId;
   if (!h) return undefined;
@@ -244,9 +247,9 @@ watch(
               "
             >
               <a v-if="stationLink(row.k)" :href="href(stationLink(row.k)!)" class="stn-link">{{
-                row.name
+                shortName(row.name)
               }}</a>
-              <template v-else>{{ row.name }}</template>
+              <template v-else>{{ shortName(row.name) }}</template>
               <template v-if="rows[j - 1]?.name !== row.name"
                 ><a
                   v-for="sh in (row.name && sheets?.[row.name]) || []"
@@ -337,9 +340,9 @@ th.stn {
   position: sticky;
   left: 0;
   z-index: 1;
-  width: 13rem;
-  min-width: 13rem;
-  max-width: 13rem;
+  width: 12rem;
+  min-width: 12rem;
+  max-width: 12rem;
   overflow: hidden;
   text-overflow: ellipsis;
   text-align: left;
@@ -373,7 +376,7 @@ tr.major th.stn {
 }
 th.kind {
   position: sticky;
-  left: 13rem;
+  left: 12rem;
   z-index: 1;
   background: var(--bg2);
   width: 1.5rem;
@@ -451,12 +454,6 @@ tfoot tr.note th {
 .bf-book.printed th.stn,
 .bf-book.printed th.kind {
   position: static;
-}
-/* no links to other sheets: the station names need less room */
-.bf-book.printed th.stn {
-  width: 12rem;
-  min-width: 12rem;
-  max-width: 12rem;
 }
 /* short sheets share a page, a block never splits */
 .bf-book.printed .print-page {
