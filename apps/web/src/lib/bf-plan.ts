@@ -7,6 +7,14 @@ import type { CorridorTrain } from "@zugx/netz";
  * passingPoints in @zugx/netz); stops have whole minutes
  */
 export const isPass = (a: number | null, d: number | null) => a !== null && a === d && a % 1 !== 0;
+/**
+ * the train halts there: also where its line on the sheet starts or ends, with one time only (it
+ * may just pass the sheet's first or last station)
+ */
+export const isStop = (a: number | null, d: number | null) => {
+  const t = a ?? d;
+  return t !== null && ((a !== null && d !== null && a !== d) || t % 1 === 0);
+};
 
 /**
  * a train stopping at a station: arrival (null where it starts), departure (null where it ends);

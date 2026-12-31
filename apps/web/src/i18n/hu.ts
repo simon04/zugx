@@ -701,6 +701,8 @@ export default {
     wheel: "Görgő",
     wheelHint:
       "Egérgörgő az ábrán: a görgetés az időben mozog, a Ctrl/⌘ + görgetés nagyít (ki: az oldal görög)",
+    stops: "Megállások",
+    stopsTip: "Minden megállás pontként a vonat vonalán, a tartózkodási idővel megnyújtva",
     outside: "a menetrendi időszakon kívül: {begin} – {end}",
     prevDay: "Előző nap",
     nextDay: "Következő nap",

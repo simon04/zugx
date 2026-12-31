@@ -689,6 +689,8 @@ export default {
     wheel: "Hiireratas",
     wheelHint:
       "Hiireratas graafikul: kerimine liigutab aega, Ctrl/⌘ + kerimine suumib (väljas: keritakse lehte)",
+    stops: "Peatused",
+    stopsTip: "Näita iga peatust rongi joonel punktina, mis on venitatud peatusaja pikkuseks",
     outside: "väljaspool sõiduplaaniperioodi {begin} – {end}",
     prevDay: "Eelmine päev",
     nextDay: "Järgmine päev",

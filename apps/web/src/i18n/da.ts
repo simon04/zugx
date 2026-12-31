@@ -688,6 +688,8 @@ export default {
     wheel: "Musehjul",
     wheelHint:
       "Musehjulet i diagrammet: rulning flytter i tid, Ctrl/⌘ + rulning zoomer (fra: siden ruller)",
+    stops: "Stop",
+    stopsTip: "Vis hvert stop som en prik på togets linje, forlænget over opholdstiden",
     outside: "uden for køreplansperioden {begin} – {end}",
     prevDay: "Forrige dag",
     nextDay: "Næste dag",

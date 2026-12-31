@@ -69,6 +69,7 @@ import { hhmm } from "../lib/bf-table.ts";
 import {
   bufferClass,
   crossings,
+  isStop,
   RESERVE_DEFAULTS,
   type ReserveParams,
   lossesOf,
@@ -582,6 +583,8 @@ const hourTicks = computed(() => {
 interface Drawn {
   t: CorridorTrain;
   d: string;
+  /** its stops: per stop a line over the standing time, round caps make it a dot */
+  stops: string;
   color: string;
   label?: { x: number; y: number };
   /** realtime run of this train (live overlay) */
@@ -839,15 +842,20 @@ const liveDrawn = computed(() => {
     .filter((p) => p.past || p.future);
 });
 
+/** stops as dots on the trains' lines (button, remembered) */
+const showStops = useLocalStorage("zugx:bf-stops", false);
 const drawn = computed<Drawn[]>(() => {
   const c = data.value;
   if (!c) return [];
   const out: Drawn[] = [];
   for (const t of [...trainsOnDate.value, ...hafasOnlyTrains.value]) {
     const coords: [number, number][] = [];
+    let stops = "";
     for (const [i, a, d] of t.pts) {
       const st = c.stations[i];
       if (!st || !inRange(i)) continue;
+      if (showStops.value && isStop(a, d))
+        stops += `M${x(st.km).toFixed(1)},${y((a ?? d)!).toFixed(1)}V${y((d ?? a)!).toFixed(1)}`;
       if (a !== null) coords.push([x(st.km), y(a)]);
       if (d !== null && d !== a) coords.push([x(st.km), y(d)]);
       else if (d !== null && a === null) coords.push([x(st.km), y(d)]);
@@ -866,6 +874,7 @@ const drawn = computed<Drawn[]>(() => {
     out.push({
       t,
       d: path,
+      stops,
       color: categoryColor(t.cat, t.nr),
       label: mid ? { x: mid[0], y: mid[1] } : undefined,
       ...(live ? { live } : {}),
@@ -1372,6 +1381,15 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
       >
         {{ b.arrow }} {{ b.to }}
       </button>
+      <button
+        class="btn"
+        :class="showStops && 'btn-on'"
+        :aria-pressed="showStops"
+        v-tip="$t('bf.stopsTip')"
+        @click="showStops = !showStops"
+      >
+        <span aria-hidden="true">•</span> {{ $t("bf.stops") }}
+      </button>
       <span class="chips flex flex-wrap gap-1">
         <button
           v-for="c in cats"
@@ -1525,6 +1543,15 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
               "
               :opacity="hover && hover !== r.t ? 0.35 : r.live && hover !== r.t ? 0.25 : 1"
               :stroke-dasharray="r.live?.hafasOnly ? '1 2' : undefined"
+            />
+            <path
+              v-if="r.stops"
+              :d="r.stops"
+              fill="none"
+              :stroke="r.color"
+              stroke-width="5"
+              stroke-linecap="round"
+              :opacity="hover && hover !== r.t ? 0.35 : r.live && hover !== r.t ? 0.25 : 1"
             />
             <text
               v-if="r.label && span <= 8"
@@ -1680,6 +1707,15 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
             stroke-width="3"
             stroke-linejoin="round"
             :stroke-dasharray="hoverDrawn.live?.hafasOnly ? '1 2' : undefined"
+            class="pointer-events-none"
+          />
+          <path
+            v-if="hoverDrawn?.stops"
+            :d="hoverDrawn.stops"
+            fill="none"
+            :stroke="hoverDrawn.color"
+            stroke-width="7"
+            stroke-linecap="round"
             class="pointer-events-none"
           />
           <!-- live overlay: actual path (solid) and forecast (dashed), delay at "now"; hovering or

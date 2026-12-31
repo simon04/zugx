@@ -3,6 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   connections,
   crossings,
+  isStop,
   linesAtNode,
   lossesOf,
   lossTable,
@@ -20,6 +21,17 @@ const train = (
   headsign: string,
   pts: CorridorTrain["pts"],
 ): CorridorTrain => ({ cat, nr, dir, origin: "", headsign, pts, days: "" });
+
+describe("isStop", () => {
+  it("tells stops from passing, also at the ends of a train's line", () => {
+    expect(isStop(480, 482)).toBe(true);
+    expect(isStop(480, 480)).toBe(true);
+    expect(isStop(null, 480)).toBe(true);
+    expect(isStop(480.1, 480.1)).toBe(false);
+    expect(isStop(480.1, null)).toBe(false);
+    expect(isStop(null, null)).toBe(false);
+  });
+});
 
 describe("connections", () => {
   // station 1 is the node; R 1 arrives 8:00 and ends, RJ 2 leaves → at 8:02 (too short),

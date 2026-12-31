@@ -686,6 +686,8 @@ export default {
     wheel: "Kolešček",
     wheelHint:
       "Kolešček v diagramu: drsenje premika čas, Ctrl/⌘ + drsenje povečuje (izklopljeno: drsi stran)",
+    stops: "Postanki",
+    stopsTip: "Prikaži vsak postanek kot piko na črti vlaka, podaljšano za čas postanka",
     outside: "zunaj voznoredne dobe {begin} – {end}",
     prevDay: "Prejšnji dan",
     nextDay: "Naslednji dan",

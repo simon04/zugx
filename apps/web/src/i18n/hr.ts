@@ -690,6 +690,8 @@ export default {
     wheel: "Kotačić",
     wheelHint:
       "Kotačić miša u grafikonu: pomicanje se kreće kroz vrijeme, Ctrl/⌘ + pomicanje povećava (isključeno: pomiče se stranica)",
+    stops: "Zaustavljanja",
+    stopsTip: "Prikaži svako zaustavljanje kao točku na crti vlaka, produljenu za vrijeme stajanja",
     outside: "izvan razdoblja voznog reda {begin} – {end}",
     prevDay: "Prethodni dan",
     nextDay: "Sljedeći dan",

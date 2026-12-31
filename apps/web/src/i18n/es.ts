@@ -691,6 +691,9 @@ export default {
     wheel: "Rueda",
     wheelHint:
       "Rueda del ratón en el diagrama: desplazar mueve en el tiempo, Ctrl/⌘ + rueda amplía (desactivado: se desplaza la página)",
+    stops: "Paradas",
+    stopsTip:
+      "Mostrar cada parada como un punto en la línea del tren, alargado según el tiempo de parada",
     outside: "fuera del período de horario {begin} – {end}",
     prevDay: "Día anterior",
     nextDay: "Día siguiente",

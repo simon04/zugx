@@ -689,6 +689,9 @@ export default {
     wheel: "Rulla",
     wheelHint:
       "Hiiren rulla kaaviossa: vieritys siirtää aikaa, Ctrl/⌘ + vieritys zoomaa (pois: sivu vierii)",
+    stops: "Pysähdykset",
+    stopsTip:
+      "Näytä jokainen pysähdys pisteenä junan viivalla, venytettynä pysähdysajan pituiseksi",
     outside: "aikataulukauden {begin} – {end} ulkopuolella",
     prevDay: "Edellinen päivä",
     nextDay: "Seuraava päivä",

@@ -694,6 +694,8 @@ export default {
     wheel: "Mausrad",
     wheelHint:
       "Mausrad im Diagramm: scrollen verschiebt die Zeit, Strg/⌘ + scrollen zoomt (aus: die Seite scrollt)",
+    stops: "Halte",
+    stopsTip: "Jeden Halt als Punkt auf der Zuglinie zeigen, über die Haltezeit verlängert",
     outside: "außerhalb des Fahrplanzeitraums {begin} – {end}",
     prevDay: "Vortag",
     nextDay: "Folgetag",

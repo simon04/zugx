@@ -704,6 +704,9 @@ export default {
     wheel: "Molette",
     wheelHint:
       "Molette sur le graphique : défiler déplace dans le temps, Ctrl/⌘ + défilement zoome (désactivé : la page défile)",
+    stops: "Arrêts",
+    stopsTip:
+      "Afficher chaque arrêt par un point sur la ligne du train, allongé selon la durée de l’arrêt",
     outside: "hors de la période de l’horaire {begin} – {end}",
     prevDay: "Jour précédent",
     nextDay: "Jour suivant",

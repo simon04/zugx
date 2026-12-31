@@ -688,6 +688,9 @@ export default {
     wheel: "Ritentiņš",
     wheelHint:
       "Peles ritentiņš grafikā: ritinot pārvietojas laikā, Ctrl/⌘ + ritināšana maina tālummaiņu (izslēgts: ritina lapu)",
+    stops: "Pieturas",
+    stopsTip:
+      "Rādīt katru pieturu kā punktu uz vilciena līnijas, pagarinātu atbilstoši stāvēšanas laikam",
     outside: "ārpus saraksta perioda {begin} – {end}",
     prevDay: "Iepriekšējā diena",
     nextDay: "Nākamā diena",

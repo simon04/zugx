@@ -689,6 +689,8 @@ export default {
     wheel: "Hjul",
     wheelHint:
       "Mushjulet i diagrammet: rullning flyttar i tid, Ctrl/⌘ + rullning zoomar (av: sidan rullas)",
+    stops: "Uppehåll",
+    stopsTip: "Visa varje uppehåll som en punkt på tågets linje, utdragen över uppehållstiden",
     outside: "utanför tidtabellsperioden {begin} – {end}",
     prevDay: "Föregående dag",
     nextDay: "Nästa dag",

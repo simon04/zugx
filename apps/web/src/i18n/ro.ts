@@ -694,6 +694,8 @@ export default {
     wheel: "Rotiță",
     wheelHint:
       "Rotița mausului în grafic: derularea deplasează timpul, Ctrl/⌘ + derulare mărește/micșorează (dezactivat: se derulează pagina)",
+    stops: "Opriri",
+    stopsTip: "Arată fiecare oprire ca un punct pe linia trenului, alungit pe durata staționării",
     outside: "în afara perioadei de valabilitate a orarului {begin} – {end}",
     prevDay: "Ziua anterioară",
     nextDay: "Ziua următoare",

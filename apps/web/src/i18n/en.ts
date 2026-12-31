@@ -685,6 +685,8 @@ export default {
     wheel: "Wheel",
     wheelHint:
       "Mouse wheel in the diagram: scroll moves in time, Ctrl/⌘ + scroll zooms (off: the page scrolls)",
+    stops: "Stops",
+    stopsTip: "Show each stop as a dot on the train’s line, stretched over the time it stands",
     outside: "outside the timetable period {begin} – {end}",
     prevDay: "Previous day",
     nextDay: "Next day",

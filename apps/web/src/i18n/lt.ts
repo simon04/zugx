@@ -696,6 +696,9 @@ export default {
     wheel: "Ratukas",
     wheelHint:
       "Pelės ratukas grafike: sukant slenkamas laikas, su Vald/⌘ keičiamas mastelis (išjungta: slenkamas puslapis)",
+    stops: "Sustojimai",
+    stopsTip:
+      "Rodyti kiekvieną sustojimą kaip tašką traukinio linijoje, pailgintą pagal stovėjimo laiką",
     outside: "už tvarkaraščio laikotarpio {begin} – {end} ribų",
     prevDay: "Ankstesnė diena",
     nextDay: "Kita diena",

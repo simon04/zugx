@@ -694,6 +694,9 @@ export default {
     wheel: "Rotellina",
     wheelHint:
       "Rotellina nel diagramma: scorrere sposta nel tempo, Ctrl/⌘ + scorrere per lo zoom (spento: scorre la pagina)",
+    stops: "Fermate",
+    stopsTip:
+      "Mostra ogni fermata come un punto sulla linea del treno, allungato per la durata della sosta",
     outside: "fuori dal periodo d'orario {begin} – {end}",
     prevDay: "Giorno precedente",
     nextDay: "Giorno successivo",
