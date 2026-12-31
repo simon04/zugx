@@ -22,6 +22,8 @@ const props = defineProps<{
   t1: number;
   date: string;
   hover?: CorridorTrain;
+  /** HAFAS id of a station whose row is highlighted (pointed at in the train's side panel) */
+  hoverStation?: string;
   /** scroll the hovered train's column into view (table in its own window, hover from the chart) */
   follow?: boolean;
   /** other sheets branching off at a station (by name): linked after the name */
@@ -238,7 +240,12 @@ watch(
           <tr
             v-for="(row, j) in rows"
             :key="j"
-            :class="[row.band && 'band', row.major && 'major', row.kind === 'an' && 'an']"
+            :class="[
+              row.band && 'band',
+              row.major && 'major',
+              row.kind === 'an' && 'an',
+              hoverStation && stations[row.k]?.hafasId === hoverStation && 'pointed',
+            ]"
           >
             <th
               class="stn"
@@ -438,6 +445,10 @@ tfoot tr.note th {
 }
 /* the station under the pointer: its row, stronger where it crosses the train's column (opaque: the
    station names stay put above the scrolling columns) */
+tbody tr.pointed td,
+tbody tr.pointed th {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg2));
+}
 @media (hover: hover) {
   tbody tr:hover td,
   tbody tr:hover th {

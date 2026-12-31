@@ -25,7 +25,7 @@ const props = defineProps<{
   /** the country whose train of that name is meant (the sheet's; default: the selected one) */
   country?: string;
 }>();
-const emit = defineEmits<{ close: [] }>();
+const emit = defineEmits<{ close: []; hoverStop: [id: string | undefined] }>();
 
 const trip = shallowRef<Trip>();
 const error = ref<string>();
@@ -118,7 +118,7 @@ const pageLink = computed(() => ({
       <Status v-else :error="error" @retry="load" />
       <template v-if="trip">
         <TrainParts :trip="trip" class="mb-2" />
-        <TripStops :trip="trip" :now="now" />
+        <TripStops :trip="trip" :now="now" @hover-stop="emit('hoverStop', $event)" />
         <Remarks :remarks="trip.remarks" class="mt-3" />
       </template>
     </div>

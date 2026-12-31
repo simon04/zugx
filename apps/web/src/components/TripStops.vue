@@ -11,6 +11,8 @@ import { ms } from "../lib/format.ts";
 import { lineColor } from "../lib/products.ts";
 
 const props = defineProps<{ trip: Trip; now: number }>();
+/** the HAFAS id of the station under the pointer (undefined: none) */
+const emit = defineEmits<{ hoverStop: [id: string | undefined] }>();
 
 const t = (s: Stopover) => ms(s.dep?.actual ?? s.dep?.planned ?? s.arr?.actual ?? s.arr?.planned);
 const tArr = (s: Stopover) =>
@@ -52,6 +54,8 @@ defineExpose({ position });
       :key="i"
       class="relative grid grid-cols-[1.25rem_4.4rem_4.4rem_1fr_auto] items-center gap-x-2 py-0.5 text-sm"
       :class="[s.cancelled && 'line-through muted', i <= position && 'opacity-60']"
+      @mouseenter="emit('hoverStop', s.stop.id)"
+      @mouseleave="emit('hoverStop', undefined)"
     >
       <span class="relative flex h-full justify-center">
         <span

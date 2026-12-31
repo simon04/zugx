@@ -976,6 +976,10 @@ function onWheel(e: WheelEvent) {
 const panelTrain = computed(() =>
   typeof route.query.train === "string" ? slugToTrain(route.query.train) : undefined,
 );
+/** the station pointed at in the panel's stop list: its row in the timetable is highlighted */
+const panelStation = ref<string>();
+// the panel may close or change under the pointer
+watch(panelTrain, () => (panelStation.value = undefined));
 function openTrain(t: CorridorTrain, e?: MouseEvent) {
   const slug = trainSlug(`${t.cat} ${t.nr}`);
   // Ctrl/⌘/Shift click: the full train page in a new tab
@@ -1973,6 +1977,7 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
         :hover="hover"
         :follow="part === 'table'"
         :sheets="transposed ? undefined : branchSheets"
+        :hover-station="transposed ? undefined : panelStation"
         :live="liveOn && !transposed ? liveRuns : undefined"
         @hover="hover = $event"
       />
@@ -1983,6 +1988,7 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
       :date="date"
       :country="sheetCountry ?? country"
       @close="closeTrain"
+      @hover-stop="panelStation = $event"
     />
   </section>
 </template>
