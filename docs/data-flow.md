@@ -36,6 +36,14 @@ COUNTRY=de vp run stations:abbr && COUNTRY=de vp run netz:build && COUNTRY=de vp
 vp run route:build
 ```
 
+DELFI's route geometry is patchy, and there's no better file to download: `shapes.txt` is all it publishes as GTFS (its NeTEx version is unchecked). In the feed of December 2026 about 60 % of the rail trips have track geometry, the others mostly straight lines from stop to stop (DB Fernverkehr: about half; rough count: shapes with at most 1.6 points per stop + 2). Consequences:
+
+- Whether a train skipping stations runs along a sheet's line: where the shape has no point between two stops, `straightOnLine` (`packages/netz/src/corridors.ts`) decides by the running time at the line's permitted speeds (160 km/h if unknown). ICE 218 Ravensburg – Biberach passes 6 km off Aulendorf and is drawn through; trains on a high-speed line are too fast for the old one and are cut there.
+- Two lines of about the same running time can't be told apart, the train is on both sheets (21 of 796 stretches, e.g. Mainz – Mannheim via Worms or Biblis).
+- No passing times at skipped stations off the straight line, and a less exact traffic density.
+
+Idea, not tried: [pfaedle](https://github.com/ad-freiburg/pfaedle) (GPL-3.0) computes the shapes on the OSM tracks (`-m rail`, from the Geofabrik extract we have). By default it only fills in missing shapes, so the straight ones have to be removed first. It finds a likely route, not the real one: keep the running-time check. Its shapes are under the ODbL; check what that means for the files built from them. Test on Ulm – Lindau and Mainz – Mannheim before all of Germany.
+
 Switzerland: opentransportdata.swiss's "Timetable 2027 (GTFS2020)" (anonymous download, its permalink always gives the newest file; the terms ask for data as current as the source, which changes twice a week), all modes, so extract the rail part first. The Bildfahrplan sheets come from the official timetable tables (Fahrplanfelder, `packages/netz/kbs/ch-index.toml`) via `scripts/kbs.ts`:
 
 ```sh
