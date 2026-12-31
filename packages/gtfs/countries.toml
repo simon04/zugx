@@ -165,7 +165,7 @@ lineRef = '^\d{4}$'
 # the S-Bahn (71,600 of 181,700 trips) stays out of the timetable journey search (the day files
 # would grow from 2 to 10 MB for every user); boards, departure plans and sheets have it
 routeSkip = ["S"]
-day = "2026-11-24"
+day = "2026-12-15"
 licence = { name = "CC BY 4.0", url = "https://creativecommons.org/licenses/by/4.0/", source = "DELFI e.V. (opendata-oepnv.de)", page = "https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite" }
 # DELFI's quirks:
 # - stations: a DHID is <country>:<municipality>:<station>[:<area>:<platform>], but parents are
@@ -200,6 +200,9 @@ fixups = [
   update stops set parent_station = (select station from dh where dh.stop_id = stops.stop_id)
   where stop_id in (select stop_id from dh where station <> stop_id)
   """,
+  # Berlin Hbf is two stations since the timetable 2027: one again
+  "update stops set parent_station = 'de:11000:900003201' where parent_station = 'de:11000:900003200' or (stop_id = 'de:11000:900003200' and coalesce(location_type, 0) = 0)",
+  "delete from stops where stop_id = 'de:11000:900003200' and location_type = 1",
   "delete from stops where coalesce(location_type, 0) = 1 and stop_id like 'de:%' and (substr(stop_id, -2) = '_G' or length(stop_id) - length(replace(stop_id, ':', '')) > 2) and stop_id not in (select parent_station from stops where parent_station is not null)",
   """
   create temp table de_cat as
