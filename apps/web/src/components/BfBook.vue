@@ -431,6 +431,17 @@ tfoot tr.note th {
 .hovered {
   background: color-mix(in srgb, var(--accent) 18%, transparent) !important;
 }
+/* the station under the pointer: its row, stronger where it crosses the train's column (opaque: the
+   station names stay put above the scrolling columns) */
+@media (hover: hover) {
+  tbody tr:hover td,
+  tbody tr:hover th {
+    background: color-mix(in srgb, var(--accent) 18%, var(--bg2));
+  }
+  tbody tr:hover td.hovered {
+    background: color-mix(in srgb, var(--accent) 36%, var(--bg2)) !important;
+  }
+}
 </style>
 
 <style>
