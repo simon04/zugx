@@ -3,7 +3,7 @@
 // a Trip without realtime data, so the train page can show them like any other.
 import type { Line, ProductId, Trip } from "@zugx/hafas";
 import { runsBucket, runsOn, type RunsFile } from "@zugx/trains";
-import { COUNTRIES, loadPerCountry, usableFiles } from "./country.ts";
+import { COUNTRIES, country as selected, loadPerCountry, usableFiles } from "./country.ts";
 import { LONG_DISTANCE, NIGHT, REGIONAL, SUBURBAN } from "./products.ts";
 import { loadStations, stationById } from "./stations.ts";
 
@@ -22,19 +22,24 @@ function productOf(cat: string): ProductId {
 
 /**
  * a train ("C 19799", or the bare number) on `date` (YYYY-MM-DD) from the timetable, undefined if
- * no runs file has it on that day
+ * no runs file has it on that day; the train of `inCountry` if several countries have one
  */
-export async function timetableTrip(name: string, date: string): Promise<Trip | undefined> {
+export async function timetableTrip(
+  name: string,
+  date: string,
+  inCountry: string = selected.value,
+): Promise<Trip | undefined> {
   const [cat, nr] = name.includes(" ") ? (name.split(" ") as [string, string]) : ["", name];
   const bucket = runsBucket(nr);
   const paths = Object.keys(files).filter((p) => p.endsWith(`/${bucket}.toml`));
   if (!paths.length) return undefined;
   const [, loaded] = await Promise.all([
     loadStations(),
-    // each country on its own (a broken file doesn't hide the other countries' trains), the
-    // selected country first
+    // each country on its own (a broken file doesn't hide the other countries' trains),
+    // country's own first (below)
     loadPerCountry(paths.map((p) => [p, async () => (await files[p]!()).default] as const)),
   ]);
+  loaded.sort(([a], [b]) => +(b === inCountry) - +(a === inCountry));
   for (const [countryId, f] of loaded) {
     const key = Object.keys(f.trains).find(
       (k) => k.endsWith(` ${nr}`) && (!cat || k.split(" ")[0] === cat.toUpperCase()),

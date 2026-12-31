@@ -2,6 +2,7 @@ import { useLocalStorage, usePreferredReducedMotion } from "@vueuse/core";
 import { nextTick } from "vue";
 import { createRouter, createWebHistory } from "vue-router";
 import { t, type MessageKey } from "./i18n/index.ts";
+import { country, linkCountry, needsCountry } from "./lib/country.ts";
 
 const TITLES: Record<string, MessageKey> = {
   "/trains": "nav.trains",
@@ -80,6 +81,12 @@ export const router = createRouter({
     { path: "/copyright", component: () => import("./pages/Copyright.vue") },
     { path: "/:rest(.*)*", component: () => import("./pages/NotFound.vue") },
   ],
+});
+
+// the country in the address of the pages that depend on it: a shared link shows the same to everyone
+router.beforeEach((to) => {
+  if (!needsCountry(to) || linkCountry(to.query)) return;
+  return { path: to.path, hash: to.hash, query: { ...to.query, land: country.value } };
 });
 
 // document title per page (detail pages set a more specific title themselves)

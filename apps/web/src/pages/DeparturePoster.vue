@@ -8,11 +8,10 @@ import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "../i18n/index.ts";
 import { addDays, daysBetween, viennaDate } from "../lib/format.ts";
 import LineBadge from "../components/LineBadge.vue";
-import { trainSlug } from "../lib/url.ts";
 import { useKeys } from "../lib/keys.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { loadStations, stationById } from "../lib/stations.ts";
-import { countryOfPath, countryOfStation } from "../lib/country.ts";
+import { countryOfPath, countryOfStation, trainLink } from "../lib/country.ts";
 import { departurePlans } from "../lib/departure-files.ts";
 import { posterStations } from "../lib/poster-stations.ts";
 
@@ -178,9 +177,7 @@ usePageTitle(() => [t("poster.title"), data.value ? name(data.value.id) : undefi
           </h2>
           <div v-for="(r, k) in rows" :key="k" class="dep">
             <span class="time mono">{{ hh(h) }}:{{ mm(r[0]) }}</span>
-            <RouterLink
-              class="train"
-              :to="{ path: `/train/${trainSlug(`${r[1]} ${r[2]}`)}`, query: { d: date } }"
+            <RouterLink class="train" :to="trainLink(`${r[1]} ${r[2]}`, date, dataCountry)"
               ><LineBadge :cat="r[1]" :nr="r[2]" :country="dataCountry" small
             /></RouterLink>
             <span class="dest">

@@ -93,9 +93,10 @@ const { locale } = useI18n();
         Ein Zug mit allen Halten, geplanten und tatsächlichen Zeiten, Bahnsteigen,
         Verspätungsverlauf und Karte. Erreichbar über einen Klick auf einen Zug oder direkt per
         Adresse, z. B.
-        <code>/train/RJX-162</code>, mit <code>?d=2026-11-13</code> für ein anderes Datum. Bei
-        Verspätung steht die erwartete Ist-Zeit unter der Soll-Zeit. Zeichen wie im ÖBB-Kursbuch: ◗
-        hält nur zum Einsteigen, ◖ hält nur zum Aussteigen, | kein Halt zum Ein- oder Aussteigen.
+        <code>/train/RJX-162</code>, mit <code>?d=2026-11-13</code> für ein anderes Datum und
+        <code>?land=at</code> für das Land, dessen Zug gemeint ist. Bei Verspätung steht die
+        erwartete Ist-Zeit unter der Soll-Zeit. Zeichen wie im ÖBB-Kursbuch: ◗ hält nur zum
+        Einsteigen, ◖ hält nur zum Aussteigen, | kein Halt zum Ein- oder Aussteigen.
       </p>
 
       <p>
@@ -570,9 +571,9 @@ const { locale } = useI18n();
       <p>
         Vlak z vsemi postanki, načrtovanimi in dejanskimi časi, tiri, profilom zamude in
         zemljevidom. Kliknite vlak kjer koli ali odprite npr. <code>/train/RJX-162</code> (dodajte
-        <code>?d=2026-11-13</code> za drug datum). Pri zamudi je pod načrtovanim časom prikazan
-        pričakovani dejanski čas. Znaki kot v knjigi voznega reda ÖBB: ◗ samo vstop, ◖ samo izstop,
-        | brez postanka za potnike.
+        <code>?d=2026-11-13</code> za drug datum, <code>?land=at</code> za državo vlaka). Pri zamudi
+        je pod načrtovanim časom prikazan pričakovani dejanski čas. Znaki kot v knjigi voznega reda
+        ÖBB: ◗ samo vstop, ◖ samo izstop, | brez postanka za potnike.
       </p>
 
       <p>
@@ -1030,9 +1031,10 @@ const { locale } = useI18n();
       <p>
         Un tren con todas sus paradas, horas programadas y reales, vías, evolución del retraso y
         mapa. Haga clic en un tren en cualquier lugar o abra p. ej.
-        <code>/train/RJX-162</code> (añada <code>?d=2026-11-13</code> para otra fecha). Si hay
-        retraso, la hora real prevista aparece bajo la programada. Signos como en el Kursbuch de
-        ÖBB: ◗ solo para subir, ◖ solo para bajar, | sin parada para viajeros.
+        <code>/train/RJX-162</code> (añada <code>?d=2026-11-13</code> para otra fecha,
+        <code>?land=at</code> para el país del tren). Si hay retraso, la hora real prevista aparece
+        bajo la programada. Signos como en el Kursbuch de ÖBB: ◗ solo para subir, ◖ solo para bajar,
+        | sin parada para viajeros.
       </p>
 
       <p>
@@ -1512,9 +1514,10 @@ const { locale } = useI18n();
       <h2 id="zuglauf">Train run</h2>
       <p>
         A train with all stops, planned and actual times, platforms, delay profile and map. Click a
-        train anywhere, or open e.g. <code>/train/RJX-162</code> (add <code>?d=2026-11-13</code>
-        for another date). When late, the expected actual time is shown under the planned one. Signs
-        as in the ÖBB Kursbuch: ◗ boarding only, ◖ alighting only, | no stop for passengers.
+        train anywhere, or open e.g. <code>/train/RJX-162</code> (add <code>?d=2026-11-13</code> for
+        another date, <code>?land=at</code> for the country whose train is meant). When late, the
+        expected actual time is shown under the planned one. Signs as in the ÖBB Kursbuch: ◗
+        boarding only, ◖ alighting only, | no stop for passengers.
       </p>
 
       <p>

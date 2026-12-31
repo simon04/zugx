@@ -10,10 +10,9 @@ import { addDays, daysBetween, viennaDate, viennaMinutes } from "../lib/format.t
 import { useKeys } from "../lib/keys.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { loadStations, stationById } from "../lib/stations.ts";
-import { countryOfPath, countryOfStation } from "../lib/country.ts";
+import { countryOfPath, countryOfStation, trainLink } from "../lib/country.ts";
 import { departurePlans } from "../lib/departure-files.ts";
 import { categoryColor } from "../lib/products.ts";
-import { trainSlug } from "../lib/url.ts";
 import type { TipContent } from "../lib/tip.ts";
 
 type Dep = [number, string, string, string, string[], number, string, number?];
@@ -36,6 +35,8 @@ const router = useRouter();
 const id = computed(() => String(route.params.id));
 const data = shallowRef<Departures>();
 const missing = shallowRef(false);
+/** the country whose data the plan comes from */
+const dataCountry = shallowRef<string>();
 watch(
   id,
   async (sid) => {
@@ -43,6 +44,7 @@ watch(
     const all = await departurePlans<Departures>(sid);
     if (sid !== id.value) return;
     const file = all.find(([p]) => own && countryOfPath(p) === own) ?? all[0];
+    dataCountry.value = file && countryOfPath(file[0]);
     missing.value = !file;
     data.value = file ? (await file[1]()).default : undefined;
   },
@@ -202,7 +204,7 @@ watch([data, date], async () => {
   scroller.value?.scrollTo({ left: Math.max(0, xOf(m) - LEFT) });
 });
 const open = (o: Occ) =>
-  void router.push({ path: `/train/${trainSlug(`${o.cat} ${o.nr}`)}`, query: { d: date.value } });
+  void router.push(trainLink(`${o.cat} ${o.nr}`, date.value, dataCountry.value));
 
 usePageTitle(() => [t("tracks.title"), data.value ? name(data.value.id) : undefined]);
 </script>

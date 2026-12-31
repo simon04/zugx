@@ -1,10 +1,13 @@
 // The country selector (navbar): whose overviews are shown — train index, Bildfahrplan sheets,
 // VzG lines and network map. Lookups (station search, departure plans, journeys) cover all
-// countries. Remembered; ?land=si in a link selects it. Countries: packages/gtfs/countries.toml.
+// countries. Remembered; ?land=si in a link selects it (on a train's page: only names the country
+// whose train is meant). Countries: packages/gtfs/countries.toml.
 import { useLocalStorage } from "@vueuse/core";
 import { computed } from "vue";
+import type { LocationQueryRaw, RouteLocationNormalized } from "vue-router";
 import countriesToml from "@zugx/gtfs/countries.toml";
 import { LOCALES, type Locale } from "../i18n/locales.ts";
+import { isJourneyId, trainSlug } from "./url.ts";
 
 export interface CountryInfo {
   id: string;
@@ -69,6 +72,28 @@ export const country = computed<string>({
   set: (v) => {
     if (known(v)) stored.value = v;
   },
+});
+
+/** the country in a link (?land=si), if it's a known one */
+export function linkCountry(query: { land?: unknown }): string | undefined {
+  const l = typeof query.land === "string" ? query.land.toLowerCase() : undefined;
+  return known(l) ? l : undefined;
+}
+
+const OVERVIEW = /^\/(trains|stats|stations|kursbuch|vzg|netz)(\/|$)|^\/bf\/?$/;
+/**
+ * whether a page's address needs ?land to show the same to everyone: the overviews of the selected
+ * country, VzG lines (some ids exist in several countries) and trains by name. A sheet, a station
+ * and a journey id say it themselves.
+ */
+export const needsCountry = (to: Pick<RouteLocationNormalized, "path" | "params">): boolean =>
+  OVERVIEW.test(to.path) || (isTrainPage(to.path) && !isJourneyId(String(to.params.id)));
+export const isTrainPage = (path: string) => path.startsWith("/train/");
+
+/** link to a train's page by its name ("RE 4814"), with the country whose train is meant */
+export const trainLink = (name: string, day?: string, land: string = country.value) => ({
+  path: `/train/${trainSlug(name)}`,
+  query: { ...(day ? { d: day } : {}), land } as LocationQueryRaw,
 });
 
 /**

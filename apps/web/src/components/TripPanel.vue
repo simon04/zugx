@@ -15,7 +15,7 @@ import { delayColor, fmtSignedDelay } from "../lib/delay.ts";
 import { fromLocalInput } from "../lib/format.ts";
 import { useKeys } from "../lib/keys.ts";
 import { useAutoRefresh } from "../lib/refresh.ts";
-import { trainSlug } from "../lib/url.ts";
+import { trainLink } from "../lib/country.ts";
 
 const props = defineProps<{
   /** "RJX 162" */
@@ -70,10 +70,7 @@ useAutoRefresh(() => {
 useKeys({ Escape: () => emit("close") });
 
 const delay = computed(() => (trip.value ? currentDelay(trip.value.stopovers) : undefined));
-const pageLink = computed(() => ({
-  path: `/train/${trainSlug(props.name)}`,
-  query: { d: props.date },
-}));
+const pageLink = computed(() => trainLink(props.name, props.date, props.country));
 </script>
 
 <template>

@@ -4,7 +4,7 @@ import { useRouter } from "vue-router";
 import StationInput from "../components/StationInput.vue";
 import { toLocalInput } from "../lib/format.ts";
 import { addRecent, addRecentJourney, state, type SavedStation } from "../lib/store.ts";
-import { trainSlug } from "../lib/url.ts";
+import { trainLink } from "../lib/country.ts";
 
 const router = useRouter();
 const from = ref<SavedStation>();
@@ -38,7 +38,7 @@ function swap() {
 }
 
 function goTrain() {
-  if (train.value.trim()) void router.push(`/train/${trainSlug(train.value.toUpperCase())}`);
+  if (train.value.trim()) void router.push(trainLink(train.value.toUpperCase()));
 }
 
 const nowInput = () => (when.value = toLocalInput());

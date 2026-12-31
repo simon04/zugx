@@ -29,8 +29,7 @@ import {
   type TrainEntry,
   type TrainIndex,
 } from "../lib/trains.ts";
-import { trainSlug } from "../lib/url.ts";
-import { COUNTRIES, country } from "../lib/country.ts";
+import { COUNTRIES, country, trainLink as linkTo } from "../lib/country.ts";
 
 const { t, tm, locale } = useI18n();
 const route = useRoute();
@@ -204,8 +203,7 @@ function nextRun(x: TrainEntry): string | undefined {
 }
 
 function trainLink(x: TrainEntry) {
-  const d = nextRun(x);
-  return { path: `/train/${trainSlug(`${x.cat} ${x.nr}`)}`, query: d ? { d } : {} };
+  return linkTo(`${x.cat} ${x.nr}`, nextRun(x));
 }
 
 /** 53 weeks × 7 days mini heat strip */

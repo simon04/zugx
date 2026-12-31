@@ -17,7 +17,14 @@ import { useKeys } from "./lib/keys.ts";
 import { state } from "./lib/store.ts";
 import { scheme, toggleScheme } from "./lib/theme.ts";
 import { liveAvailable, liveMode } from "./lib/live.ts";
-import { COUNTRIES, country, hasTimetable } from "./lib/country.ts";
+import {
+  COUNTRIES,
+  country,
+  hasTimetable,
+  isTrainPage,
+  linkCountry,
+  needsCountry,
+} from "./lib/country.ts";
 
 const router = useRouter();
 const route = useRoute();
@@ -151,14 +158,20 @@ function isActive(to: string): boolean {
   return p === to || p.startsWith(`${to}/`);
 }
 
-// ?land=si in a link selects the country (remembered like a choice in the navbar)
+// ?land=si in a link selects the country (remembered like a choice in the navbar); a train's page
+// only looks for that country's train
 watch(
-  () => route.query.land,
+  () => (isTrainPage(route.path) ? undefined : linkCountry(route.query)),
   (l) => {
-    if (typeof l === "string") country.value = l.toLowerCase();
+    if (l) country.value = l;
   },
   { immediate: true },
 );
+// … and another choice in the navbar changes the address
+watch(country, (c) => {
+  if (isTrainPage(route.path) || !needsCountry(route) || linkCountry(route.query) === c) return;
+  void router.replace({ query: { ...route.query, land: c }, hash: route.hash });
+});
 
 /**
  * Live switch: on a station page it also switches between live board and departure plan; on the

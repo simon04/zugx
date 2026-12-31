@@ -2,10 +2,10 @@
 // Box "Umlauf": the train this one's vehicle comes from and continues as on the day (timetable
 // data: block_id, else matched at the terminus; see lib/workings.ts).
 import { ref, watch } from "vue";
-import { trainSlug } from "../lib/url.ts";
+import { trainLink } from "../lib/country.ts";
 import { trainWorkings, type WorkingLink } from "../lib/workings.ts";
 
-const props = defineProps<{ name: string; date: string }>();
+const props = defineProps<{ name: string; date: string; country?: string }>();
 const links = ref<WorkingLink[]>([]);
 watch(
   () => [props.name, props.date],
@@ -25,11 +25,7 @@ const hhmm = (m: number) =>
       <li v-for="l in links" :key="`${l.kind}${l.train}`" class="py-0.5">
         <span class="muted">{{ $t(l.kind === -1 ? "trip.comesFrom" : "trip.continuesAs") }}</span>
         {{ " " }}
-        <RouterLink
-          :to="{ path: `/train/${trainSlug(l.train)}`, query: { d: date } }"
-          class="mono"
-          >{{ l.train }}</RouterLink
-        >
+        <RouterLink :to="trainLink(l.train, date, country)" class="mono">{{ l.train }}</RouterLink>
         <span class="muted">
           · {{ l.station }}
           {{ l.kind === -1 ? hhmm(l.arr) : hhmm(l.dep) }}

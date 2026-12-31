@@ -84,7 +84,7 @@ import { categoryBadgeColor, categoryColor } from "../lib/products.ts";
 import { slugToTrain, trainSlug } from "../lib/url.ts";
 import { lineFor } from "../lib/lines.ts";
 import { liveMode } from "../lib/live.ts";
-import { country, countryOfPath, loadPerCountry } from "../lib/country.ts";
+import { country, countryOfPath, loadPerCountry, trainLink } from "../lib/country.ts";
 import { corridorFiles, corridorIndexFiles } from "../lib/corridor-files.ts";
 import { useKeys } from "../lib/keys.ts";
 import { usePageTitle } from "../lib/title.ts";
@@ -981,16 +981,13 @@ const panelStation = ref<string>();
 // the panel may close or change under the pointer
 watch(panelTrain, () => (panelStation.value = undefined));
 function openTrain(t: CorridorTrain, e?: MouseEvent) {
-  const slug = trainSlug(`${t.cat} ${t.nr}`);
+  const name = `${t.cat} ${t.nr}`;
   // Ctrl/⌘/Shift click: the full train page in a new tab
   if (e && (e.ctrlKey || e.metaKey || e.shiftKey)) {
-    window.open(
-      router.resolve({ path: `/train/${slug}`, query: { d: date.value } }).href,
-      "_blank",
-    );
+    window.open(router.resolve(trainLink(name, date.value, sheetCountry.value)).href, "_blank");
     return;
   }
-  void router.push({ query: { ...route.query, train: slug } });
+  void router.push({ query: { ...route.query, train: trainSlug(name) } });
 }
 const closeTrain = () => {
   const { train: _, ...q } = route.query;

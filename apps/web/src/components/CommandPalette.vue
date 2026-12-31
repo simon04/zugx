@@ -11,7 +11,7 @@ import { loadStations, searchStations } from "../lib/stations.ts";
 import { loadTrains, yearFor, type TrainIndex } from "../lib/trains.ts";
 import { state } from "../lib/store.ts";
 import { scheme, toggleScheme } from "../lib/theme.ts";
-import { trainSlug } from "../lib/url.ts";
+import { trainLink } from "../lib/country.ts";
 
 const open = defineModel<boolean>({ default: false });
 const { t } = useI18n();
@@ -64,7 +64,7 @@ const commands = computed<Cmd[]>(() => {
     out.push({
       label: `🚆 ${name}`,
       hint: t("trip.title"),
-      run: () => router.push(`/train/${trainSlug(name)}`),
+      run: () => router.push(trainLink(name)),
     });
   }
   out.push(...pages.filter((p) => p.label.toLowerCase().includes(query)));
@@ -77,7 +77,7 @@ const commands = computed<Cmd[]>(() => {
       out.push({
         label: `🚆 ${name} »${x.name}«`,
         hint: t("trip.title"),
-        run: () => router.push(`/train/${trainSlug(name)}`),
+        run: () => router.push(trainLink(name)),
       });
     }
   }

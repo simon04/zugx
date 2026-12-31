@@ -28,7 +28,8 @@ import { liveMode } from "../lib/live.ts";
 import { useAutoRefresh } from "../lib/refresh.ts";
 import type { TipContent } from "../lib/tip.ts";
 import { usePageTitle } from "../lib/title.ts";
-import { slugToTrain, trainSlug } from "../lib/url.ts";
+import { trainLink } from "../lib/country.ts";
+import { slugToTrain } from "../lib/url.ts";
 import { vzgElevation, vzgFile, vzgLine } from "../lib/vzg-data.ts";
 
 const route = useRoute();
@@ -531,7 +532,7 @@ const vzgHref = (l: { line: VzgLine; track: { track: string }; from: number; dir
   <section>
     <div class="flex flex-wrap items-center gap-2">
       <h1 class="m-0 text-xl">{{ $t("bfp.title") }}</h1>
-      <RouterLink :to="`/train/${trainSlug(name)}`" class="text-lg font-semibold">{{
+      <RouterLink :to="trainLink(name, undefined, 'at')" class="text-lg font-semibold">{{
         name
       }}</RouterLink>
       <span v-if="trip" class="muted text-sm">→ {{ trip.direction }}</span>

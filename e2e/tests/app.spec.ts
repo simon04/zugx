@@ -933,7 +933,7 @@ test("VzG chart: section from/to station cuts chart and elevation profile", asyn
   await expect(page).toHaveURL(/rev=1/);
   await expect(from).toHaveValue("Kolbnitz");
   await page.getByRole("button", { name: /Whole route|Ganze/ }).click();
-  await expect(page).toHaveURL(/\/vzg\/222-01$/);
+  await expect(page).toHaveURL(/\/vzg\/222-01\?land=at$/);
 });
 
 test("VzG chart links connecting lines at junction stations", async ({ page }) => {
@@ -970,7 +970,7 @@ test("help page explains the views and data sources", async ({ page }) => {
 test("VzG line map: drawn from the line's geometry, exportable as SVG", async ({ page }) => {
   await page.goto("/vzg/101-03");
   await page.getByRole("link", { name: /^(Map|Karte|Mappa)$/ }).click();
-  await expect(page).toHaveURL(/\/vzg\/101-03\/map$/);
+  await expect(page).toHaveURL(/\/vzg\/101-03\/map\?land=at$/);
   const svg = page.locator(".map-card svg");
   await expect(svg.locator("text", { hasText: "Salzburg-Tiroler-Bahn" }).first()).toBeVisible();
   await expect(svg.locator("text", { hasText: "Wörgl" }).first()).toBeVisible();
@@ -1000,7 +1000,7 @@ test("VzG line map: drawn from the line's geometry, exportable as SVG", async ({
   expect(strokes).toBeGreaterThan(3);
   // links: connecting line → its map, station → departure board
   await svg.locator("a", { hasText: "222 01" }).first().click();
-  await expect(page).toHaveURL(/\/vzg\/222-01\/map$/);
+  await expect(page).toHaveURL(/\/vzg\/222-01\/map\?land=at$/);
   await page.locator(".map-card svg a", { hasText: "Schwarzach" }).first().click();
   await expect(page).toHaveURL(/\/station\/\d+/);
 });
@@ -1046,7 +1046,7 @@ test("network map: all lines, colour by attribute, line links", async ({ page })
       name: /Infrastructure network map|Infrastrukturnetzkarte|infrastruttura di rete/,
     })
     .click();
-  await expect(page).toHaveURL(/\/vzg\/netz$/);
+  await expect(page).toHaveURL(/\/vzg\/netz\?land=at$/);
   const svg = page.locator(".map-card svg");
   await expect(svg.locator("a.net-line").first()).toBeAttached();
   expect(await svg.locator("a.net-line").count()).toBeGreaterThan(150);

@@ -6,7 +6,7 @@ import { fmtDuration, ms } from "../lib/format.ts";
 import { neededChange, useChangeTimes } from "../lib/station-infra.ts";
 import EventTime from "./EventTime.vue";
 import LineBadge from "./LineBadge.vue";
-import { trainSlug } from "../lib/url.ts";
+import { countryOfStation, trainLink } from "../lib/country.ts";
 import Platform from "./Platform.vue";
 import Remarks from "./Remarks.vue";
 
@@ -99,10 +99,7 @@ const changes = computed(() =>
           <!-- timetable search (Live off): no HAFAS journey id, the train page by name and day -->
           <RouterLink
             v-else-if="l.line"
-            :to="{
-              path: `/train/${trainSlug(l.line.name)}`,
-              query: { d: l.dep.planned.slice(0, 10) },
-            }"
+            :to="trainLink(l.line.name, l.dep.planned.slice(0, 10), countryOfStation(l.origin.id))"
             class="no-underline"
           >
             <LineBadge :line="l.line" />

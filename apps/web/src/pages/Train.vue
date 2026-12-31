@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Train run ("Zuglauf"): by journey id, or friendly /train/RJX-260?d=2026-11-13.
+// Train run ("Zuglauf"): by journey id, or friendly /train/RJX-260?d=2026-11-13&land=at.
 import { useAutoRefresh } from "../lib/refresh.ts";
 import type { Stopover, Trip, TripMatch } from "@zugx/hafas";
 import { computed, defineAsyncComponent, onMounted, ref, shallowRef, watch } from "vue";
@@ -12,6 +12,7 @@ import TrainPunctuality from "../components/TrainPunctuality.vue";
 import TripStops from "../components/TripStops.vue";
 import Status from "../components/Status.vue";
 import { api } from "../lib/api.ts";
+import { country, countryOfStation, linkCountry, trainLink } from "../lib/country.ts";
 import { findTrains } from "../lib/find-train.ts";
 import { addDays, fromLocalInput, hhmm, ms, viennaDate } from "../lib/format.ts";
 import { timetableTrip } from "../lib/train-runs.ts";
@@ -30,6 +31,15 @@ const id = computed(() => String(route.params.id));
 const date = computed(() => (typeof route.query.d === "string" ? route.query.d : ""));
 
 const trip = shallowRef<Trip>();
+/** the country whose train is meant: the link's; of a journey id: where it starts or ends */
+const land = computed(() => {
+  const ends = [trip.value?.stopovers[0], trip.value?.stopovers.at(-1)];
+  return (
+    linkCountry(route.query) ??
+    ends.map((s) => s && countryOfStation(s.stop.id)).find((c) => c) ??
+    country.value
+  );
+});
 usePageTitle(() => [trip.value && `${trip.value.line.name} → ${trip.value.direction}`]);
 const matches = shallowRef<TripMatch[]>([]);
 const loading = ref(false);
@@ -46,11 +56,11 @@ async function load(background = false) {
     if (!isJourneyId(jid)) {
       const name = slugToTrain(jid);
       const when = (date.value && fromLocalInput(date.value)) || Temporal.Now.instant();
-      matches.value = await findTrains(name, when);
+      matches.value = await findTrains(name, when, linkCountry(route.query));
       if (!matches.value.length) {
         // not in HAFAS (Spain: Cercanías): the train from the timetable, without realtime data
         const day = date.value || viennaDate();
-        trip.value = await timetableTrip(name, day);
+        trip.value = await timetableTrip(name, day, linkCountry(route.query));
         fromTimetable.value = !!trip.value;
         if (!trip.value) error.value = "notFound";
         return;
@@ -70,7 +80,7 @@ async function load(background = false) {
   }
 }
 
-watch([id, date], () => load());
+watch([id, date, () => linkCountry(route.query)], () => load());
 onMounted(() => load());
 useAutoRefresh(() => {
   now.value = Date.now();
@@ -138,10 +148,9 @@ const tripDate = computed(() => {
 
 function goDay(delta: number) {
   if (!trip.value) return;
-  void router.push({
-    path: `/train/${trainSlug(trainName.value)}`,
-    query: { d: addDays(tripDate.value, delta) },
-  });
+  // the name of the link (HAFAS's own is another one for some: NRE 4814 for RE 4814)
+  const name = isJourneyId(id.value) ? trainName.value : slugToTrain(id.value);
+  void router.push(trainLink(name, addDays(tripDate.value, delta), land.value));
 }
 </script>
 
@@ -218,7 +227,7 @@ function goDay(delta: number) {
       </p>
       <Remarks :remarks="trip.remarks" class="my-2" />
       <TrainParts :trip="trip" class="card my-2 p-2" />
-      <TrainWorkings :name="trainName" :date="tripDate" class="card my-2 p-2" />
+      <TrainWorkings :name="trainName" :date="tripDate" :country="land" class="card my-2 p-2" />
       <TrainPunctuality
         v-if="inAustria && tripDate"
         :nr="trip.line.trainNumber ?? trip.line.number"
