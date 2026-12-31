@@ -38,6 +38,11 @@ export interface CorridorDef {
    */
   nonstop?: string[];
   /**
+   * stations where trains go on under another number (REX 5598 Bludenz – Lindau-Reutin as REX 25956
+   * to Friedrichshafen): they show the destination, or origin, of the whole journey
+   */
+  through?: string[];
+  /**
    * the line's stations in order, where known (Italy: from the route diagram): a trip that
    * between two anchors stops at none of the line's stations between them, and mostly at others,
    * runs on another line (the loop via Tropea beside the Tirrenica meridionale) and is left out
@@ -674,9 +679,7 @@ export const OEBB_CORRIDORS: CorridorDef[] = [
     id: "401",
     oebb: "401",
     // the branches to Buchs (430) and St. Margrethen show where they share the line
-    // REX 1 goes on to Friedrichshafen (from Reutin under another number, by the curve to Aeschach:
-    // it passes Insel, 1.5 km off, on the sheet only)
-    name: "Bludenz – Feldkirch – Bregenz – Lindau – Friedrichshafen",
+    name: "Bludenz – Feldkirch – Bregenz – Lindau",
     anchors: [
       "Pat:48:130", // Bludenz
       "Pat:48:817", // Feldkirch
@@ -684,11 +687,9 @@ export const OEBB_CORRIDORS: CorridorDef[] = [
       "Pat:48:452", // Bregenz
       "Pde:09776:1592", // Lindau-Reutin
       "Pde:09776:1546", // Lindau-Insel
-      "Pde:09776:9013", // Lindau-Aeschach
-      "Pde:09776:1824", // Wasserburg (Bodensee)
-      "Pde:08435:44160", // Langenargen
-      "Pde:08435:44002", // Friedrichshafen Stadt
     ],
+    // REX 1 goes on to Friedrichshafen under another number, by the curve past Insel
+    through: ["Pde:09776:1592"], // Lindau-Reutin
   },
   {
     id: "420",
@@ -1826,6 +1827,62 @@ export interface YearTrips {
   workings?: Working[];
 }
 
+/** trip id → the trips it goes on as (`next`) or comes from (`prev`) at some stations */
+interface Throughs {
+  next: Map<string, Working[]>;
+  prev: Map<string, Working[]>;
+}
+/** some of a trip's days, with the ends of the whole journey if it is longer than the trip */
+interface Variant {
+  origin?: string;
+  headsign?: string;
+  days: Set<number>;
+}
+/** the workings at the stations in which the train goes on, not back, after a short stop */
+function throughLinks(ws: Working[], at: Set<string>): Throughs {
+  const out: Throughs = { next: new Map(), prev: new Map() };
+  const push = (m: Map<string, Working[]>, id: string, w: Working) =>
+    m.set(id, [...(m.get(id) ?? []), w]);
+  for (const w of ws) {
+    const a = w.from.stops.at(-1)!;
+    const b = w.to.stops[0]!;
+    if (w.inferred || !at.has(a.st) || b.dep - a.arr > 15) continue;
+    if (w.from.stops.at(-2)?.st === w.to.stops[1]?.st) continue;
+    push(out.next, w.from.id, w);
+    push(out.prev, w.to.id, w);
+  }
+  return out;
+}
+/**
+ * a trip's running days by the destination and origin of the whole journey (undefined: its own);
+ * the days on which the train runs only as this trip first
+ */
+function throughVariants(
+  trip: Trip,
+  days: Set<number>,
+  { next, prev }: Throughs,
+  name: (st: string) => string,
+): Variant[] {
+  const to = next.get(trip.id);
+  const from = prev.get(trip.id);
+  if (!to && !from) return [{ days }];
+  const out = new Map<string, Variant>();
+  for (const d of days) {
+    const headsign = to?.find((w) => w.days.has(d))?.to.headsign;
+    const first = from?.find((w) => w.days.has(d))?.from.stops[0]!.st;
+    const origin = first === undefined ? undefined : name(first);
+    const k = `${origin ?? ""}|${headsign ?? ""}`;
+    let v = out.get(k);
+    if (!v)
+      out.set(
+        k,
+        (v = { ...(origin ? { origin } : {}), ...(headsign ? { headsign } : {}), days: new Set() }),
+      );
+    v.days.add(d);
+  }
+  return [...out].sort(([a], [b]) => a.length - b.length).map(([, v]) => v);
+}
+
 /**
  * Builds a corridor: stations from the reference-day feed, trains from the whole
  * timetable year; runs with identical times are merged and carry their running days.
@@ -1871,6 +1928,7 @@ export function buildCorridor(
     { t: Omit<CorridorTrain, "days">; days: Uint8Array; segs?: [number, number, string][] }
   >();
   const src = (year ?? { feed }).feed;
+  const throughs = def.through && throughLinks(year?.workings ?? [], new Set(def.through));
   /** station pairs (lo-hi) where trains leave the line in between → their train-days */
   const bypass = new Map<string, number>();
   /** trip id → key of its run that ends at the trip's last stop / starts at its first stop */
@@ -1911,37 +1969,48 @@ export function buildCorridor(
     });
     const lastStop = trip.stops.at(-1)!;
     const firstStop = trip.stops[0]!;
-    for (const run of runs) {
-      const { pts, headsign, ...head } = run;
-      const t = { ...head, origin, headsign, pts }; // key order of the JSON lines
-      const key = JSON.stringify(t);
-      const [ei] = pts.at(-1)!;
-      if (ei === idx.get(lastStop.st)) endKey.set(trip.id, key);
-      const [si] = pts[0]!;
-      if (si === idx.get(firstStop.st) && !startKey.has(trip.id)) startKey.set(trip.id, key);
-      let m = merged.get(key);
-      if (!m) {
-        merged.set(key, (m = { t, days: new Uint8Array(tripBits.length) }));
-        // the line of each stretch between two of its corridor stations (once per run)
-        if (lineOf) {
-          const distAt = new Map<number, number>();
-          for (const s of tp.stops) {
-            const k = idx.get(s.st);
-            if (k !== undefined && !distAt.has(k) && Number.isFinite(s.dist)) distAt.set(k, s.dist);
-          }
-          m.segs = [];
-          for (let q = 1; q < pts.length; q++) {
-            const [i] = pts[q - 1]!;
-            const [j] = pts[q]!;
-            const a = distAt.get(i);
-            const b = distAt.get(j);
-            const line = a !== undefined && b !== undefined && b > a ? lineOf(tp, a, b) : undefined;
-            if (line) m.segs.push([i, j, line]);
+    const variants: Variant[] = throughs
+      ? throughVariants(trip, tripDays, throughs, (st) => src.stations.get(st)?.name ?? st)
+      : [{ days: tripDays }];
+    for (const v of variants)
+      for (const run of runs) {
+        const { pts, headsign: own, ...head } = run;
+        // key order of the JSON lines
+        const t = { ...head, origin: v.origin ?? origin, headsign: v.headsign ?? own, pts };
+        const bits = v.days === tripDays ? tripBits : dayBits(v.days, n);
+        const key = JSON.stringify(t);
+        const [ei] = pts.at(-1)!;
+        if (ei === idx.get(lastStop.st)) {
+          // turnarounds are of the days it does not go on
+          if (!v.headsign || !endKey.has(trip.id)) endKey.set(trip.id, key);
+        }
+        const [si] = pts[0]!;
+        if (si === idx.get(firstStop.st) && !startKey.has(trip.id)) startKey.set(trip.id, key);
+        let m = merged.get(key);
+        if (!m) {
+          merged.set(key, (m = { t, days: new Uint8Array(tripBits.length) }));
+          // the line of each stretch between two of its corridor stations (once per run)
+          if (lineOf) {
+            const distAt = new Map<number, number>();
+            for (const s of tp.stops) {
+              const k = idx.get(s.st);
+              if (k !== undefined && !distAt.has(k) && Number.isFinite(s.dist))
+                distAt.set(k, s.dist);
+            }
+            m.segs = [];
+            for (let q = 1; q < pts.length; q++) {
+              const [i] = pts[q - 1]!;
+              const [j] = pts[q]!;
+              const a = distAt.get(i);
+              const b = distAt.get(j);
+              const line =
+                a !== undefined && b !== undefined && b > a ? lineOf(tp, a, b) : undefined;
+              if (line) m.segs.push([i, j, line]);
+            }
           }
         }
+        for (let b = 0; b < tripBits.length; b++) m.days[b]! |= bits[b]!;
       }
-      for (let b = 0; b < tripBits.length; b++) m.days[b]! |= tripBits[b]!;
-    }
   }
   // the line of every stretch (merged where consecutive stretches share it); the build keeps only
   // those on another line than the sheet's own (see build.ts)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { buildCorridor } from "../src/corridors.ts";
+import { buildCorridor, encodeDays } from "../src/corridors.ts";
 import { decodeCorridor, encodeCorridor } from "../src/format.ts";
 import { workings } from "../src/workings.ts";
 import { feed, lineStations, trip } from "./helpers.ts";
@@ -60,5 +60,44 @@ describe("turnarounds on a sheet", () => {
     const i2 = c.trains.findIndex((t) => t.nr === "2");
     expect(c.turns).toEqual([[i1, i2, c.trains[i1]!.days, 1]]);
     expect(decodeCorridor(encodeCorridor(c)).turns).toEqual(c.turns);
+  });
+});
+
+describe("trains going on under another number", () => {
+  const st = lineStations(["A", "B", "C", "D"], [10, 10, 10]);
+  // 1 A → C goes on as 91 to D on day 0 only
+  const first = { ...out("1", 400), block: "b" };
+  const on = trip("R", "91", [
+    ["C", 425, 425, 0],
+    ["D", 440, 440, 10],
+  ]);
+  const trips = [first, { ...on, block: "b", service: "day0" }];
+  const f = feed(st, trips);
+  const days = new Map([
+    ["s", new Set([0, 1])],
+    ["day0", new Set([0])],
+  ]);
+  const sheet = (through?: string[]) =>
+    buildCorridor(
+      f,
+      { id: "x", name: "A – C", anchors: ["A", "C"], ...(through ? { through } : {}) },
+      "2027-03-09",
+      "test",
+      undefined,
+      {
+        feed: f,
+        days,
+        begin: "2027-03-09",
+        end: "2027-03-10",
+        workings: workings(trips, days),
+      },
+    ).trains.map((t) => [t.nr, t.headsign, t.days]);
+
+  it("shows the destination of the whole journey on its days, at `through` stations", () => {
+    expect(sheet(["C"]).sort((a, b) => a[1]!.localeCompare(b[1]!))).toEqual([
+      ["1", "C", encodeDays([1], 2)],
+      ["1", "D", encodeDays([0], 2)],
+    ]);
+    expect(sheet()).toEqual([["1", "C", encodeDays([0, 1], 2)]]);
   });
 });
