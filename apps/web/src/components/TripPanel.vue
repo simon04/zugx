@@ -118,9 +118,18 @@ const pageLink = computed(() => ({
       <Status v-else :error="error" @retry="load" />
       <template v-if="trip">
         <TrainParts :trip="trip" class="mb-2" />
-        <TripStops :trip="trip" :now="now" @hover-stop="emit('hoverStop', $event)" />
+        <TripStops class="stops" :trip="trip" :now="now" @hover-stop="emit('hoverStop', $event)" />
         <Remarks :remarks="trip.remarks" class="mt-3" />
       </template>
     </div>
   </aside>
 </template>
+
+<style scoped>
+/* the stop under the pointer, in the colour of its row in the timetable (BfBook) */
+@media (hover: hover) {
+  .stops :deep(li:hover) {
+    background: color-mix(in srgb, var(--accent) 18%, var(--bg2));
+  }
+}
+</style>
