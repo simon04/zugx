@@ -30,8 +30,12 @@ export const router = createRouter({
   history: createWebHistory(),
   // an in-page link (#kb-502 in the Kursbuch's contents, the skip link): to its element; other
   // hashes are page state (/j/…#3) and scroll to the top as any navigation
-  scrollBehavior: (to, _from, saved) =>
-    saved ?? (hashTarget(to.hash) ? { el: to.hash } : { top: 0 }),
+  scrollBehavior: (to, from, saved) => {
+    // on a Bildfahrplan sheet the query is its view (a train's panel, time window, options): the
+    // page stays where it is, also going back
+    if (to.path === from.path && to.hash === from.hash && to.path.startsWith("/bf/")) return false;
+    return saved ?? (hashTarget(to.hash) ? { el: to.hash } : { top: 0 });
+  },
   routes: [
     { path: "/", component: () => import("./pages/Home.vue") },
     { path: "/s", component: () => import("./pages/StationSearch.vue") },
