@@ -6,6 +6,19 @@ import type { CorridorIndexEntry } from "@zugx/netz";
 export const sheetNumber = (c: Pick<CorridorIndexEntry, "id" | "oebb">): string | undefined =>
   c.oebb ?? /^[a-z]{2}-([a-z]?\d+[a-z]?(?:-\d|\.\d+)?)$/.exec(c.id)?.[1]?.toUpperCase();
 
+/**
+ * short label of a link to a sheet, from its id: the number ("300", "de-960" → "960"), else its
+ * first word, abbreviated ("stubaitalbahn" → "Stub.", "gkb-wies" → "GKB")
+ */
+export function sheetLabel(id: string): string {
+  const nr = /^\d/.test(id) ? id : sheetNumber({ id });
+  if (nr) return nr;
+  const word = id.replace(/^[a-z]{2}-/, "").split("-")[0]!;
+  if (word.length <= 3) return word.toUpperCase();
+  const short = word.length > 5 ? `${word.slice(0, 4)}.` : word;
+  return short[0]!.toUpperCase() + short.slice(1);
+}
+
 /** book order of sheet numbers: alphabetical, numbers by value ("2" < "10", "L101" < "M101") */
 export const compareSheetNumbers: (a: string, b: string) => number = new Intl.Collator("en", {
   numeric: true,

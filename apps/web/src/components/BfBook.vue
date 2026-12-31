@@ -12,6 +12,7 @@ import { tableRuns, type TableRun, type TableStation } from "../lib/bf-table.ts"
 import { trainKey, type LiveRun } from "../lib/bf-live.ts";
 import { lineFor } from "../lib/lines.ts";
 import { posterStations } from "../lib/poster-stations.ts";
+import { sheetLabel } from "../lib/sheets.ts";
 
 const props = defineProps<{
   stations: TableStation[];
@@ -253,7 +254,7 @@ watch(
                   :href="href({ path: `/bf/${sh.id}`, query: viewQuery })"
                   class="sheet mono"
                   v-tip="sh.name"
-                  >{{ sh.id }}</a
+                  >{{ sheetLabel(sh.id) }}</a
                 ></template
               >
             </th>
@@ -336,9 +337,9 @@ th.stn {
   position: sticky;
   left: 0;
   z-index: 1;
-  width: 12rem;
-  min-width: 12rem;
-  max-width: 12rem;
+  width: 13rem;
+  min-width: 13rem;
+  max-width: 13rem;
   overflow: hidden;
   text-overflow: ellipsis;
   text-align: left;
@@ -358,6 +359,7 @@ th.stn.has-sheets {
   text-overflow: clip;
 }
 .sheet {
+  white-space: nowrap;
   margin-left: 0.25rem;
   font-size: 0.625rem;
   font-weight: 400;
@@ -371,7 +373,7 @@ tr.major th.stn {
 }
 th.kind {
   position: sticky;
-  left: 12rem;
+  left: 13rem;
   z-index: 1;
   background: var(--bg2);
   width: 1.5rem;
@@ -449,6 +451,12 @@ tfoot tr.note th {
 .bf-book.printed th.stn,
 .bf-book.printed th.kind {
   position: static;
+}
+/* no links to other sheets: the station names need less room */
+.bf-book.printed th.stn {
+  width: 12rem;
+  min-width: 12rem;
+  max-width: 12rem;
 }
 /* short sheets share a page, a block never splits */
 .bf-book.printed .print-page {
