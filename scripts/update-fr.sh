@@ -4,9 +4,21 @@
 # Only what is really different changes: days gone by stay, and the few days a version adds at the end
 # wait until it's four weeks (packages/gtfs/src/keep-past.ts).
 #   scripts/update-fr.sh        then look at `git diff --stat` and commit
+#   scripts/update-fr.sh --keep-end --minutes=1
+#                               a small update: no new days at the end, no moves by a minute only
+#   scripts/update-fr.sh --force  rebuild although SNCF's file is unchanged
 set -eu
 cd "$(dirname "$0")/.."
 export COUNTRY=fr
+force=
+options=
+for a in "$@"; do
+  case $a in
+    --force) force=1 ;;
+    --keep-end | --minutes=*) options="$options $a" ;;
+    *) echo "unknown option $a" >&2; exit 2 ;;
+  esac
+done
 # SNCF's version as downloaded, and merged into the one before: what is built
 zip=.cache/fr-sncf/download.zip
 gtfs=.cache/fr-sncf/gtfs.zip
@@ -26,13 +38,14 @@ if [ -s "$new" ]; then
   mv "$new" "$zip"
 fi
 rm -f "$new"
-if [ "$before" = "$(cksum "$zip")" ] && [ "${1:-}" != "--force" ]; then
+if [ "$before" = "$(cksum "$zip")" ] && [ -z "$force" ]; then
   echo "SNCF's GTFS is unchanged (--force rebuilds anyway)"
   exit 0
 fi
 if [ -f "$gtfs" ]; then
   merged=.cache/fr-sncf/merged.zip
-  pnpm exec vpx packages/gtfs/src/keep-past.ts "$gtfs" "$zip" "$merged"
+  # shellcheck disable=SC2086 # several options
+  pnpm exec vpx packages/gtfs/src/keep-past.ts "$gtfs" "$zip" "$merged" $options
   mv "$merged" "$gtfs"
 else
   cp "$zip" "$gtfs"

@@ -1,10 +1,13 @@
 // A new version of a GTFS that only looks ahead (SNCF: from today on), merged into the one before:
-//   vpx packages/gtfs/src/keep-past.ts <before.zip> <new.zip> <out.zip>
+//   vpx packages/gtfs/src/keep-past.ts <before.zip> <new.zip> <out.zip> [--keep-end] [--minutes=1]
 // - the days before the new version's first day stay as they were, so the period and the running
 //   days of an unchanged train don't change with every version, nor do the files built from them;
 // - a trip that is still there keeps its id and place (SNCF's ids carry a date and change).
 // From the new version's first day on only the new version counts. The last day stays as well, until
 // the new version goes four weeks further: a few days more at the end would change every train.
+// - `--keep-end`: no new days at the end, however many there are;
+// - `--minutes`: a train whose times move by so many minutes at most stays as it was. It's always
+//   compared with what was kept, so small changes don't add up to more than that.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -24,6 +27,8 @@ interface Trip {
   row: string[];
   times: string[][];
   days: Set<string>;
+  /** what makes two trips the same but for their times */
+  way: string;
 }
 
 const column = (t: Table, name: string) => {
@@ -68,18 +73,25 @@ function tripsOf(g: Gtfs): { trips: Trip[]; keys: string[] } {
       seen.add(r[block]!);
     }
   }
+  const seq = ["arrival_time", "departure_time"].map((c) => column(times, c));
+  const name = (row: string[]) => [
+    // SNCF: number and product, the id's parts before the line
+    row[id]!.split(":").slice(0, 2).join(":"),
+    ...row.filter((_, i) => i !== id && i !== service && i !== block),
+  ];
   const out = trips.rows.map((row) => ({
     row: block >= 0 ? row.with(block, "") : row,
     times: byTrip.get(row[id]!) ?? [],
     days: days.get(row[service]!) ?? new Set<string>(),
+    way: [
+      ...name(row),
+      ...(byTrip.get(row[id]!) ?? []).map((r) =>
+        r.filter((_, i) => i !== tt && !seq.includes(i)).join(","),
+      ),
+    ].join("|"),
   }));
   const keys = out.map(({ row, times: ts }) =>
-    [
-      // SNCF: number and product, the id's parts before the line
-      row[id]!.split(":").slice(0, 2).join(":"),
-      ...row.filter((_, i) => i !== id && i !== service),
-      ...ts.map((r) => r.filter((_, i) => i !== tt).join(",")),
-    ].join("|"),
+    [...name(row), ...ts.map((r) => r.filter((_, i) => i !== tt).join(","))].join("|"),
   );
   return { trips: out, keys };
 }
@@ -88,7 +100,19 @@ function tripsOf(g: Gtfs): { trips: Trip[]; keys: string[] } {
 const EXTEND = 28;
 const time = (d: string) => Date.parse(d.replace(/^(....)(..)/, "$1-$2-"));
 
-export function keepPast(before: Gtfs, next: Gtfs): Gtfs {
+const minute = (t: string) => {
+  const [h, m] = t.split(":").map(Number);
+  return h! * 60 + m!;
+};
+
+export interface KeepOptions {
+  /** no new days at the end */
+  keepEnd?: boolean;
+  /** times moved by so many minutes at most: the trip stays as before */
+  minutes?: number;
+}
+
+export function keepPast(before: Gtfs, next: Gtfs, o: KeepOptions = {}): Gtfs {
   for (const n of ["trips", "stop_times", "calendar_dates"])
     if (before[n]?.header.join() !== next[n]?.header.join())
       throw new Error(`GTFS: ${n}.txt has other columns than before`);
@@ -103,7 +127,11 @@ export function keepPast(before: Gtfs, next: Gtfs): Gtfs {
     return last;
   };
   const [end, newEnd] = [lastDay(a.trips), lastDay(b.trips)];
-  if (begin <= end && newEnd > end && time(newEnd) - time(end) < EXTEND * 86_400_000) {
+  if (
+    begin <= end &&
+    newEnd > end &&
+    (o.keepEnd || time(newEnd) - time(end) < EXTEND * 86_400_000)
+  ) {
     for (const t of b.trips) t.days = new Set([...t.days].filter((d) => d <= end));
     b.trips.forEach((t, i) => {
       // only beyond the period: not there yet
@@ -124,7 +152,7 @@ export function keepPast(before: Gtfs, next: Gtfs): Gtfs {
   });
   const merged: Trip[] = [];
   const taken = new Set<number>();
-  a.trips.forEach((t, i) => {
+  const matches = a.trips.map((t, i) => {
     const ahead = [...t.days].filter((d) => d >= begin);
     // several trips alike (on different days): the one with the most days in common
     let best: number | undefined;
@@ -134,11 +162,35 @@ export function keepPast(before: Gtfs, next: Gtfs): Gtfs {
       const n = ahead.filter((d) => b.trips[j]!.days.has(d)).length;
       if (n > most) [best, most] = [j, n];
     }
+    if (best !== undefined) taken.add(best);
+    return best;
+  });
+  // moved by a minute only: that day stays with the trip of before
+  const kept = a.trips.map(() => [] as string[]);
+  if (o.minutes) {
+    const clock = ["arrival_time", "departure_time"].map((c) => column(next.stop_times!, c));
+    const near = (x: Trip, y: Trip) =>
+      x.times.every((r, i) =>
+        clock.every((c) => Math.abs(minute(r[c]!) - minute(y.times[i]![c]!)) <= o.minutes!),
+      );
+    const byWay = Map.groupBy(b.trips, (t) => t.way);
+    a.trips.forEach((t, i) => {
+      const now = matches[i] === undefined ? undefined : b.trips[matches[i]]!;
+      const others = (byWay.get(t.way) ?? []).filter((x) => x !== now && near(t, x));
+      for (const d of t.days) {
+        if (d < begin || now?.days.has(d)) continue;
+        const other = others.find((x) => x.days.has(d));
+        if (!other) continue;
+        other.days.delete(d);
+        kept[i]!.push(d);
+      }
+    });
+  }
+  a.trips.forEach((t, i) => {
     const days = new Set([...t.days].filter((d) => d < begin && d >= yearBegin));
-    if (best !== undefined) {
-      taken.add(best);
-      for (const d of b.trips[best]!.days) days.add(d);
-    }
+    for (const d of kept[i]!) days.add(d);
+    const now = matches[i];
+    if (now !== undefined) for (const d of b.trips[now]!.days) days.add(d);
     if (days.size) merged.push({ ...t, days });
   });
   const ids = column(next.trips!, "trip_id");
@@ -226,10 +278,13 @@ async function read(path: string): Promise<Gtfs> {
 const quote = (s: string) => (/[",\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s);
 
 if (import.meta.main) {
-  const [before, next, to] = process.argv.slice(2).filter((x) => x !== "--");
+  const args = process.argv.slice(2).filter((x) => x !== "--");
+  const [before, next, to] = args.filter((x) => !x.startsWith("--"));
+  const minutes = Number(args.find((x) => x.startsWith("--minutes="))?.split("=")[1] ?? 0);
+  if (!Number.isInteger(minutes) || minutes < 0) throw new Error("--minutes: a whole number");
   if (!before || !next || !to) throw new Error("keep-past.ts <before.zip> <new.zip> <out.zip>");
   const [a, b] = [await read(before), await read(next)];
-  const g = keepPast(a, b);
+  const g = keepPast(a, b, { keepEnd: args.includes("--keep-end"), minutes });
   const dir = mkdtempSync(join(tmpdir(), "keep-past-"));
   try {
     const files = Object.entries(g).map(([n, t]) => {

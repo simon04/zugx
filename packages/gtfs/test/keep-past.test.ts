@@ -8,10 +8,10 @@ const feed = (...trips: [string, string, string, string[], string?][]): Gtfs => 
     rows: trips.map(([id, nr, , , b], i) => ["R", `s${i}`, `X${nr}:TER:${id}`, nr, b ?? `${i}`]),
   },
   stop_times: {
-    header: ["trip_id", "departure_time", "stop_id"],
+    header: ["trip_id", "arrival_time", "departure_time", "stop_id"],
     rows: trips.flatMap(([id, nr, dep]) => [
-      [`X${nr}:TER:${id}`, dep, "A"],
-      [`X${nr}:TER:${id}`, "12:00:00", "B"],
+      [`X${nr}:TER:${id}`, dep, dep, "A"],
+      [`X${nr}:TER:${id}`, "12:00:00", "12:00:00", "B"],
     ]),
   },
   calendar_dates: {
@@ -69,6 +69,25 @@ describe("keepPast", () => {
       "X1:TER:a 10:00:00: 20261222 20261226 20270124",
       ...list(old).slice(1),
       "X4:TER:n 08:00:00: 20270124",
+    ]);
+  });
+  it("keepEnd: no new days at the end, however many", () => {
+    const next = feed(
+      ["a", "1", "10:00:00", ["20261226", "20270301"]],
+      ["b", "2", "11:00:00", ["20261227"]],
+      ["c", "3", "09:00:00", ["20261227"]],
+      ["n", "4", "08:00:00", ["20270301"]],
+    );
+    expect(list(keepPast(old, next, { keepEnd: true }))).toEqual(list(old));
+  });
+  it("minutes: a small move stays as before, also over several versions", () => {
+    const at = (t: string) => feed(["z", "1", t, ["20261226"]]);
+    const before = feed(["a", "1", "10:00:00", ["20261222", "20261226"]]);
+    const first = keepPast(before, at("10:01:00"), { minutes: 1 });
+    expect(list(first)).toEqual(list(before));
+    expect(list(keepPast(first, at("10:02:00"), { minutes: 1 }))).toEqual([
+      "X1:TER:a 10:00:00: 20261222",
+      "X1:TER:z 10:02:00: 20261226",
     ]);
   });
   it("drops the timetable year before", () => {
