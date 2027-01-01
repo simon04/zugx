@@ -111,7 +111,9 @@ usePageTitle(() => [t("poster.title"), data.value ? name(data.value.id) : undefi
           </h2>
           <div v-for="(r, k) in rows" :key="k" class="dep">
             <span class="time mono">{{ hh(h) }}:{{ mm(r[0]) }}</span>
-            <RouterLink class="train" :to="trainLink(`${r[1]} ${r[2]}`, date, dataCountry)"
+            <RouterLink
+              class="train"
+              :to="trainLink(`${r[1]} ${r[2]}`, date, dataCountry, data && [data.id])"
               ><LineBadge :cat="r[1]" :nr="r[2]" :country="dataCountry" small
             /></RouterLink>
             <span class="dest">

@@ -38,17 +38,13 @@ describe("matchTrain", () => {
     const ice = train("ICE 402", "ICE", "highspeed", "8000105", "402");
     const r = { "NJ 402": [nj], "402": [nj, ice] };
     expect(await matchTrain("NJ", "402", search("80", r, [nj]))).toEqual([nj]);
-    expect(await matchTrain("NJ", "402", search("80", r))).toEqual([ice]);
+    expect(await matchTrain("NJ", "402", search("80", r))).toEqual([nj]);
   });
-  it("another category: the same level first, no buses", async () => {
-    const tgd = train("TGD 5376", "TGD", "highspeed", "8700011", "5376");
-    const ter = train("TER 5376", "TER", "regional", "8700011", "5376");
-    const bus = train("Bus 5", "Bus", "bus", "8700011", "5376");
-    const r = { "TGV 5376": [], "5376": [bus, ter, tgd] };
-    expect(await matchTrain("TGV", "5376", search("87", r))).toEqual([tgd]);
-    expect(await matchTrain("TT", "5376", search("87", { "TT 5376": [], "5376": [bus] }))).toEqual(
-      [],
-    );
+  it("never another category's train of that number", async () => {
+    const tram = train("RT 82", "RT", "regional", "8100151", "427");
+    const ic = train("IC 427", "IC", "intercity", "5100172", "427");
+    const r = { "EN 427": [], "427": [tram, ic] };
+    expect(await matchTrain("EN", "427", search("81", r))).toEqual([]);
   });
   it("the number alone is too much for HAFAS: what the name found", async () => {
     const ic = train("IC 42", "IC", "intercity", "8503000", "42");

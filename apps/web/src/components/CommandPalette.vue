@@ -77,7 +77,7 @@ const commands = computed<Cmd[]>(() => {
       out.push({
         label: `🚆 ${name} »${x.name}«`,
         hint: t("trip.title"),
-        run: () => router.push(trainLink(name)),
+        run: () => router.push(trainLink(name, undefined, undefined, [x.from[0], x.to[0]])),
       });
     }
   }

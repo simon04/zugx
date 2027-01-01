@@ -90,11 +90,27 @@ export const needsCountry = (to: Pick<RouteLocationNormalized, "path" | "params"
   OVERVIEW.test(to.path) || (isTrainPage(to.path) && !isJourneyId(String(to.params.id)));
 export const isTrainPage = (path: string) => path.startsWith("/train/");
 
-/** link to a train's page by its name ("RE 4814"), with the country whose train is meant */
-export const trainLink = (name: string, day?: string, land: string = country.value) => ({
+/**
+ * link to a train's page by its name ("RE 4814"), with the country whose train is meant; `at`:
+ * stations it calls at, as some numbers exist several times in a country (S-Bahn)
+ */
+export const trainLink = (
+  name: string,
+  day?: string,
+  land: string = country.value,
+  at: readonly string[] = [],
+) => ({
   path: `/train/${trainSlug(name)}`,
-  query: { ...(day ? { d: day } : {}), land } as LocationQueryRaw,
+  query: {
+    ...(day ? { d: day } : {}),
+    land,
+    ...(at.length ? { at: at.join(",") } : {}),
+  } as LocationQueryRaw,
 });
+
+/** the stations in a link to a train (?at=8000105,8000261) */
+export const linkStations = (query: { at?: unknown }): string[] =>
+  typeof query.at === "string" ? query.at.split(",").filter(Boolean) : [];
 
 /**
  * the country of a data file: `packages/<pkg>/data/<country>/…`, Austria's directly in `data/`

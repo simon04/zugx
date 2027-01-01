@@ -976,6 +976,12 @@ function onWheel(e: WheelEvent) {
 const panelTrain = computed(() =>
   typeof route.query.train === "string" ? slugToTrain(route.query.train) : undefined,
 );
+/** the sheet's stations a train calls at: they tell trains of the same number apart */
+const callsOf = (t: CorridorTrain) => t.pts.flatMap(([i]) => data.value?.stations[i]?.id ?? []);
+const panelAt = computed(() => {
+  const t = trainsOnDate.value.find((x) => `${x.cat} ${x.nr}` === panelTrain.value);
+  return t && callsOf(t);
+});
 /** the station pointed at in the panel's stop list: its row in the timetable is highlighted */
 const panelStation = ref<string>();
 // the panel may close or change under the pointer
@@ -984,7 +990,10 @@ function openTrain(t: CorridorTrain, e?: MouseEvent) {
   const name = `${t.cat} ${t.nr}`;
   // Ctrl/⌘/Shift click: the full train page in a new tab
   if (e && (e.ctrlKey || e.metaKey || e.shiftKey)) {
-    window.open(router.resolve(trainLink(name, date.value, sheetCountry.value)).href, "_blank");
+    window.open(
+      router.resolve(trainLink(name, date.value, sheetCountry.value, callsOf(t))).href,
+      "_blank",
+    );
     return;
   }
   void router.push({ query: { ...route.query, train: trainSlug(name) } });
@@ -1997,6 +2006,7 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
       :name="panelTrain"
       :date="date"
       :country="sheetCountry ?? country"
+      :at="panelAt"
       @close="closeTrain"
       @hover-stop="panelStation = $event"
     />

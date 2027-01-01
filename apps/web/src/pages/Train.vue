@@ -12,7 +12,7 @@ import TrainPunctuality from "../components/TrainPunctuality.vue";
 import TripStops from "../components/TripStops.vue";
 import Status from "../components/Status.vue";
 import { api } from "../lib/api.ts";
-import { country, countryOfStation, linkCountry, trainLink } from "../lib/country.ts";
+import { country, countryOfStation, linkCountry, linkStations, trainLink } from "../lib/country.ts";
 import { t as translate } from "../i18n/index.ts";
 import { findTrains } from "../lib/find-train.ts";
 import { addDays, fromLocalInput, hhmm, ms, viennaDate } from "../lib/format.ts";
@@ -64,11 +64,12 @@ async function load(background = false) {
     if (!isJourneyId(jid)) {
       const name = slugToTrain(jid);
       const when = (date.value && fromLocalInput(date.value)) || Temporal.Now.instant();
-      matches.value = await findTrains(name, when, linkCountry(route.query));
+      const at = linkStations(route.query);
+      matches.value = await findTrains(name, when, linkCountry(route.query), at);
       if (!matches.value.length) {
-        // not in HAFAS (Spain: Cercanías): the train from the timetable, without realtime data
+        // not in HAFAS, or only others of that number: the train from the timetable, without realtime data
         const day = date.value || viennaDate();
-        trip.value = await timetableTrip(name, day, linkCountry(route.query));
+        trip.value = await timetableTrip(name, day, linkCountry(route.query), at);
         fromTimetable.value = !!trip.value;
         if (!trip.value) error.value = "notFound";
         return;
@@ -88,7 +89,7 @@ async function load(background = false) {
   }
 }
 
-watch([id, date, () => linkCountry(route.query)], () => load());
+watch([id, date, () => linkCountry(route.query), () => route.query.at], () => load());
 onMounted(() => load());
 useAutoRefresh(() => {
   now.value = Date.now();
@@ -137,10 +138,15 @@ const points = computed<MapPoint[]>(() =>
     })),
 );
 
-/** "RJX 162" or, for S-Bahn lines, category + train number ("S 22734") */
+/**
+ * "RJX 162" or, for S-Bahn lines, category + train number ("S 22734"); the link's name if it has
+ * the category: HAFAS's own is another one for some (IC 427 for EN 427, NRE 4814 for RE 4814)
+ */
 const trainName = computed(() => {
   const l = trip.value?.line;
   if (!l) return "";
+  const linked = isJourneyId(id.value) ? "" : slugToTrain(id.value);
+  if (linked.includes(" ")) return linked;
   return l.trainNumber ? `${l.category.toUpperCase()} ${l.trainNumber}` : l.name;
 });
 
@@ -150,15 +156,22 @@ const inAustria = computed(
 );
 
 const tripDate = computed(() => {
+  // the link's day: HAFAS counts a train from abroad from its first station, maybe the day before
+  if (date.value && !isJourneyId(id.value)) return date.value.slice(0, 10);
   const d = trip.value?.date;
   return d ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}` : "";
 });
 
 function goDay(delta: number) {
   if (!trip.value) return;
-  // the name of the link (HAFAS's own is another one for some: NRE 4814 for RE 4814)
-  const name = isJourneyId(id.value) ? trainName.value : slugToTrain(id.value);
-  void router.push(trainLink(name, addDays(tripDate.value, delta), land.value));
+  void router.push(
+    trainLink(
+      trainName.value,
+      addDays(tripDate.value, delta),
+      land.value,
+      linkStations(route.query),
+    ),
+  );
 }
 </script>
 
@@ -192,6 +205,7 @@ function goDay(delta: number) {
       <p v-if="fromTimetable" class="muted m-0 mb-1 text-xs">{{ $t("trip.fromTimetable") }}</p>
       <div class="flex flex-wrap items-center gap-2">
         <LineBadge :line="trip.line" />
+        <span v-if="trainName !== trip.line.name" class="text-sm">{{ trainName }}</span>
         <h1 class="m-0 text-xl">→ {{ trip.direction }}</h1>
         <span class="muted text-sm"
           >{{ trip.line.categoryLong

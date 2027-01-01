@@ -16,6 +16,7 @@ import { fromLocalInput } from "../lib/format.ts";
 import { useKeys } from "../lib/keys.ts";
 import { useAutoRefresh } from "../lib/refresh.ts";
 import { trainLink } from "../lib/country.ts";
+import { timetableTrip } from "../lib/train-runs.ts";
 
 const props = defineProps<{
   /** "RJX 162" */
@@ -24,17 +25,21 @@ const props = defineProps<{
   date: string;
   /** the country whose train of that name is meant (the sheet's; default: the selected one) */
   country?: string;
+  /** stations it calls at: the number can exist several times in the country */
+  at?: string[];
 }>();
 const emit = defineEmits<{ close: []; hoverStop: [id: string | undefined] }>();
 
 const trip = shallowRef<Trip>();
 const error = ref<string>();
+/** HAFAS doesn't have the train: no realtime data */
+const fromTimetable = ref(false);
 const now = ref(Date.now());
 
 /** the HAFAS journey of a train name on a day (exact category/operator and number, if any) */
 async function findJourney(name: string, date: string): Promise<string | undefined> {
   const when = fromLocalInput(date) || Temporal.Now.instant();
-  return (await findTrains(name, when, props.country))[0]?.journeyId;
+  return (await findTrains(name, when, props.country, props.at))[0]?.journeyId;
 }
 
 let jid: string | undefined;
@@ -44,12 +49,18 @@ async function load(background = false) {
   try {
     if (!background || !jid) jid = await findJourney(props.name, props.date);
     if (!jid) {
-      trip.value = undefined;
-      error.value = "notFound";
+      // not in HAFAS, or only others of that number: the train from the timetable
+      const own = await timetableTrip(props.name, props.date, props.country, props.at);
+      if (key !== `${props.name}@${props.date}`) return;
+      trip.value = own;
+      fromTimetable.value = !!own;
+      if (!own) error.value = "notFound";
       return;
     }
     const t = await api(background).trip(jid, true);
-    if (key === `${props.name}@${props.date}`) trip.value = t;
+    if (key !== `${props.name}@${props.date}`) return;
+    trip.value = t;
+    fromTimetable.value = false;
   } catch (e) {
     error.value = e instanceof Error ? e.message : String(e);
   }
@@ -65,12 +76,20 @@ watch(
 );
 useAutoRefresh(() => {
   now.value = Date.now();
-  if (trip.value) void load(true);
+  if (trip.value && !fromTimetable.value) void load(true);
 }, 30_000);
 useKeys({ Escape: () => emit("close") });
 
 const delay = computed(() => (trip.value ? currentDelay(trip.value.stopovers) : undefined));
-const pageLink = computed(() => trainLink(props.name, props.date, props.country));
+const pageLink = computed(() =>
+  // the first and last one are enough for a link
+  trainLink(
+    props.name,
+    props.date,
+    props.country,
+    props.at?.filter((_, i, l) => i === 0 || i === l.length - 1),
+  ),
+);
 </script>
 
 <template>
@@ -82,6 +101,7 @@ const pageLink = computed(() => trainLink(props.name, props.date, props.country)
       <div v-if="trip" class="min-w-0 flex-1">
         <div class="flex flex-wrap items-center gap-1.5">
           <LineBadge :line="trip.line" />
+          <span v-if="name !== trip.line.name" class="text-sm">{{ name }}</span>
           <strong class="truncate text-sm">→ {{ trip.direction }}</strong>
         </div>
         <div class="mt-1 flex flex-wrap items-center gap-2 text-xs">
@@ -114,6 +134,7 @@ const pageLink = computed(() => trainLink(props.name, props.date, props.country)
       </p>
       <Status v-else :error="error" @retry="load" />
       <template v-if="trip">
+        <p v-if="fromTimetable" class="muted m-0 mb-2 text-xs">{{ $t("trip.fromTimetable") }}</p>
         <TrainParts :trip="trip" class="mb-2" />
         <TripStops class="stops" :trip="trip" :now="now" @hover-stop="emit('hoverStop', $event)" />
         <Remarks :remarks="trip.remarks" class="mt-3" />

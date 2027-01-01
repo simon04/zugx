@@ -99,7 +99,12 @@ const changes = computed(() =>
           <!-- timetable search (Live off): no HAFAS journey id, the train page by name and day -->
           <RouterLink
             v-else-if="l.line"
-            :to="trainLink(l.line.name, l.dep.planned.slice(0, 10), countryOfStation(l.origin.id))"
+            :to="
+              trainLink(l.line.name, l.dep.planned.slice(0, 10), countryOfStation(l.origin.id), [
+                l.origin.id,
+                l.destination.id,
+              ])
+            "
             class="no-underline"
           >
             <LineBadge :line="l.line" />

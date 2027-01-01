@@ -138,7 +138,9 @@ watch([data, date], async () => {
   scroller.value?.scrollTo({ left: Math.max(0, xOf(m) - LEFT) });
 });
 const open = (o: Occ) =>
-  void router.push(trainLink(`${o.cat} ${o.nr}`, date.value, dataCountry.value));
+  void router.push(
+    trainLink(`${o.cat} ${o.nr}`, date.value, dataCountry.value, data.value && [data.value.id]),
+  );
 
 usePageTitle(() => [t("tracks.title"), data.value ? name(data.value.id) : undefined]);
 </script>

@@ -204,7 +204,7 @@ function nextRun(x: TrainEntry): string | undefined {
 }
 
 function trainLink(x: TrainEntry) {
-  return linkTo(`${x.cat} ${x.nr}`, nextRun(x));
+  return linkTo(`${x.cat} ${x.nr}`, nextRun(x), undefined, [x.from[0], x.to[0]]);
 }
 
 /** 53 weeks × 7 days mini heat strip */

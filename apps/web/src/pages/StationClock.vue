@@ -78,7 +78,8 @@ const now = computed(() =>
     ? viennaMinutes() % 60
     : undefined,
 );
-const link = (x: ClockTrain) => trainLink(`${x.cat} ${x.nr}`, date.value, dataCountry.value);
+const link = (x: ClockTrain) =>
+  trainLink(`${x.cat} ${x.nr}`, date.value, dataCountry.value, data.value && [data.value.id]);
 function open(i: number) {
   if (hour.value !== undefined) void router.push(link(shown.value[i]!));
 }
