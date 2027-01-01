@@ -1,0 +1,214 @@
+day = "2027-01-12"
+begin = "2026-12-30"
+end = "2027-07-02"
+source = "Administration des transports publics (data.public.lu), modified by zugx 2027 (CC BY 4.0)"
+aliases = {}
+
+[[corridors]]
+id = "lu-10"
+name = "Luxembourg – Ettelbruck – Troisvierges – Gouvy"
+from = "Luxembourg"
+to = "Gouvy"
+km = 78
+stations = 21
+trains = 183
+file = "lu-10.toml"
+major = ["Luxembourg", "Mersch", "Ettelbruck", "Kautenbach", "Troisvierges", "Gouvy"]
+names = ["Luxembourg", "Pfaffenthal-Kirchberg", "Dommeldange", "Walferdange", "Heisdorf", "Lorentzweiler", "Lintgen", "Mersch", "Cruchten", "Colmar-Berg", "Schieren", "Ettelbruck", "Michelau", "Goebelsmühle", "Kautenbach", "Wilwerwiltz", "Drauffelt", "Clervaux", "Troisvierges", "Troisvierges-Frontière", "Gouvy"]
+cats = { RB = 78, RE = 70, IC = 35 }
+lines = [
+  { id = "1", ref = "1", stations = 18 },
+]
+
+[[corridors]]
+id = "lu-10a"
+name = "Ettelbruck – Diekirch"
+from = "Ettelbruck"
+to = "Diekirch"
+km = 4.4
+stations = 2
+trains = 78
+file = "lu-10a.toml"
+major = ["Ettelbruck", "Diekirch"]
+names = ["Ettelbruck", "Diekirch"]
+cats = { RB = 78 }
+
+[[corridors]]
+id = "lu-10b"
+name = "Kautenbach – Wiltz"
+from = "Kautenbach"
+to = "Wiltz"
+km = 8.1
+stations = 4
+trains = 76
+file = "lu-10b.toml"
+major = ["Kautenbach", "Wiltz"]
+names = ["Kautenbach", "Merkholtz", "Paradiso", "Wiltz"]
+cats = { RE = 76 }
+lines = [
+  { id = "1b", ref = "1b", stations = 4 },
+]
+
+[[corridors]]
+id = "lu-30"
+name = "Luxembourg – Oetrange – Wasserbillig – Trier"
+from = "Luxembourg"
+to = "Trier Hbf"
+km = 48.5
+stations = 17
+trains = 96
+file = "lu-30.toml"
+major = ["Luxembourg", "Oetrange", "Wasserbillig", "Trier Hbf"]
+names = ["Luxembourg", "Cents-Hamm", "Sandweiler-Contern", "Oetrange", "Munsbach", "Roodt-sur-Syre", "Betzdorf", "Wecker", "Manternach", "Mertert", "Wasserbillig", "Wasserbillig-Frontière", "Igel", "Kreuz-Konz", "Konz Karthaus", "Trier Süd", "Trier Hbf"]
+cats = { RB = 73, RE = 23 }
+lines = [
+  { id = "3", ref = "3", stations = 11 },
+]
+
+[[corridors]]
+id = "lu-30a"
+name = "Wasserbillig – Trier West – Trier Hafenstraße"
+from = "Wasserbillig"
+to = "Trier Hafenstrasse"
+km = 18.6
+stations = 8
+trains = 57
+file = "lu-30a.toml"
+major = ["Wasserbillig", "Trier West", "Trier Hafenstrasse"]
+names = ["Wasserbillig", "Wasserbillig-Frontière", "Igel", "Trier-Zewen", "Trier-Euren", "Trier West", "Trier Pallien", "Trier Hafenstrasse"]
+cats = { RB = 34, RE = 23 }
+
+[[corridors]]
+id = "lu-50"
+name = "Luxembourg – Kleinbettingen – Arlon"
+from = "Luxembourg"
+to = "Arlon"
+km = 28.9
+stations = 8
+trains = 121
+file = "lu-50.toml"
+major = ["Luxembourg", "Kleinbettingen", "Arlon"]
+names = ["Luxembourg", "Bertrange", "Mamer-Lycée", "Mamer", "Capellen", "Kleinbettingen", "Arlon Sterpenich-Frontière", "Arlon"]
+cats = { RB = 75, IC = 46 }
+lines = [
+  { id = "5", ref = "5", stations = 5 },
+]
+
+[[corridors]]
+id = "lu-60"
+name = "Luxembourg – Bettembourg – Esch-sur-Alzette – Pétange – Rodange"
+from = "Luxembourg"
+to = "Rodange"
+km = 35.8
+stations = 17
+trains = 350
+file = "lu-60.toml"
+major = ["Luxembourg", "Bettembourg", "Noertzange", "Esch-sur-Alzette", "Pétange", "Rodange"]
+names = ["Luxembourg", "Howald", "Berchem", "Bettembourg", "Noertzange", "Schifflange", "Esch-sur-Alzette", "Belval-Université", "Belval-Lycée", "Belval-Rédange", "Belvaux-Soleuvre", "Oberkorn", "Differdange", "Niederkorn", "Pétange", "Lamadelaine", "Rodange"]
+cats = { RB = 126, RE = 125, TER = 99 }
+lines = [
+  { id = "6f", ref = "6f", stations = 9 },
+  { id = "6a", ref = "6a", stations = 4 },
+  { id = "6", ref = "6", stations = 3 },
+  { id = "6g", ref = "6g", stations = 3 },
+  { id = "6h", ref = "6h", stations = 3 },
+  { id = "6j", ref = "6j", stations = 3 },
+]
+
+[[corridors]]
+id = "lu-60a"
+name = "Bettembourg – Dudelange – Volmerange-les-Mines"
+from = "Bettembourg"
+to = "Volmerange-les-Mines"
+km = 7.9
+stations = 6
+trains = 79
+file = "lu-60a.toml"
+major = ["Bettembourg", "Dudelange-Ville", "Volmerange-les-Mines"]
+names = ["Bettembourg", "Dudelange-Burange", "Dudelange-Ville", "Dudelange-Centre", "Dudelange-Usines", "Volmerange-les-Mines"]
+cats = { RB = 77, RE = 2 }
+lines = [
+  { id = "6b", ref = "6b", stations = 6 },
+]
+
+[[corridors]]
+id = "lu-60b"
+name = "Noertzange – Rumelange"
+from = "Noertzange"
+to = "Rumelange"
+km = 6.3
+stations = 4
+trains = 43
+file = "lu-60b.toml"
+major = ["Noertzange", "Rumelange"]
+names = ["Noertzange", "Kayl", "Tétange", "Rumelange"]
+cats = { RB = 43 }
+lines = [
+  { id = "6c", ref = "6c", stations = 4 },
+]
+
+[[corridors]]
+id = "lu-60c"
+name = "Esch-sur-Alzette – Audun-le-Tiche"
+from = "Esch-sur-Alzette"
+to = "Audun-le-Tiche"
+km = 2.9
+stations = 2
+trains = 63
+file = "lu-60c.toml"
+major = ["Esch-sur-Alzette", "Audun-le-Tiche"]
+names = ["Esch-sur-Alzette", "Audun-le-Tiche"]
+cats = { RB = 63 }
+
+[[corridors]]
+id = "lu-70"
+name = "Luxembourg – Pétange – Rodange – Longwy"
+from = "Luxembourg"
+to = "Longwy"
+km = 32.8
+stations = 11
+trains = 186
+file = "lu-70.toml"
+major = ["Luxembourg", "Dippach-Reckange", "Pétange", "Rodange", "Longwy"]
+names = ["Luxembourg", "Hollerich", "Leudelange", "Dippach-Reckange", "Schouweiler", "Bascharage/Sanem", "Pétange", "Lamadelaine", "Rodange", "Rodange-Frontière", "Longwy"]
+cats = { RB = 94, RE = 92 }
+lines = [
+  { id = "7", ref = "7", stations = 6 },
+  { id = "6g", ref = "6g", stations = 3 },
+  { id = "6h", ref = "6h", stations = 3 },
+  { id = "6j", ref = "6j", stations = 3 },
+]
+
+[[corridors]]
+id = "lu-70a"
+name = "Pétange – Rodange – Athus"
+from = "Pétange"
+to = "Athus"
+km = 5
+stations = 5
+trains = 186
+file = "lu-70a.toml"
+major = ["Pétange", "Rodange", "Athus"]
+names = ["Pétange", "Lamadelaine", "Rodange", "Rodange-Frontière (Athus)", "Athus"]
+cats = { RB = 94, RE = 92 }
+lines = [
+  { id = "6g", ref = "6g", stations = 3 },
+  { id = "6h", ref = "6h", stations = 3 },
+  { id = "6j", ref = "6j", stations = 3 },
+]
+
+[[corridors]]
+id = "lu-90"
+name = "Luxembourg – Bettembourg – Thionville"
+from = "Luxembourg"
+to = "Thionville"
+km = 32.5
+stations = 7
+trains = 252
+file = "lu-90.toml"
+major = ["Luxembourg", "Bettembourg", "Thionville"]
+names = ["Luxembourg", "Howald", "Berchem", "Bettembourg", "Bettembourg-frontière", "Hettange-Grande", "Thionville"]
+cats = { TER = 99, RE = 91, RB = 49, TGV = 13 }
+lines = [
+  { id = "6", ref = "6", stations = 3 },
+]

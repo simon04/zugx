@@ -1,0 +1,126 @@
+# Bildfahrplan sheets (corridors) of Luxembourg by CFL's passenger line numbers (10 to 90; the
+# letters of the branches are zugx's own). Anchors:
+# stop ids of ATP's GTFS in corridor order; the stations between them come from the trains (see
+# CorridorDef in src/corridors.ts). The trains end at the first station abroad.
+
+[[corridors]]
+id = "lu-10"
+name = "Luxembourg – Ettelbruck – Troisvierges – Gouvy"
+anchors = [
+  "000200405060", # Luxembourg
+  "000160904011", # Mersch
+  "000140701022", # Ettelbruck
+  "000120603003", # Kautenbach
+  "000110606008", # Troisvierges
+  "000300000035", # Gouvy
+]
+
+[[corridors]]
+id = "lu-10a"
+name = "Ettelbruck – Diekirch"
+anchors = [
+  "000140701022", # Ettelbruck
+  "000140401018", # Diekirch
+]
+
+[[corridors]]
+id = "lu-10b"
+name = "Kautenbach – Wiltz"
+anchors = [
+  "000120603003", # Kautenbach
+  "000120903020", # Wiltz
+]
+
+[[corridors]]
+id = "lu-30"
+name = "Luxembourg – Oetrange – Wasserbillig – Trier"
+anchors = [
+  "000200405060", # Luxembourg
+  "000200204007", # Oetrange
+  "000180703009", # Wasserbillig
+  "000500000079", # Trier Hbf
+]
+
+[[corridors]]
+id = "lu-30a"
+name = "Wasserbillig – Trier West – Trier Hafenstraße"
+anchors = [
+  "000180703009", # Wasserbillig
+  "000500000169", # Trier West
+  "000500000168", # Trier Hafenstraße
+]
+
+[[corridors]]
+id = "lu-50"
+name = "Luxembourg – Kleinbettingen – Arlon"
+anchors = [
+  "000200405060", # Luxembourg
+  "000191103004", # Kleinbettingen
+  "000300000015", # Arlon
+]
+
+[[corridors]]
+id = "lu-60"
+name = "Luxembourg – Bettembourg – Esch-sur-Alzette – Pétange – Rodange"
+anchors = [
+  "000200405060", # Luxembourg
+  "000220102018", # Bettembourg
+  "000220105006", # Noertzange
+  "000220402046", # Esch-sur-Alzette
+  "000220902007", # Pétange
+  "000220903011", # Rodange
+]
+
+[[corridors]]
+id = "lu-60a"
+name = "Bettembourg – Dudelange – Volmerange-les-Mines"
+anchors = [
+  "000220102018", # Bettembourg
+  "000220301082", # Dudelange-Ville
+  "000400000106", # Volmerange-les-Mines
+]
+
+[[corridors]]
+id = "lu-60b"
+name = "Noertzange – Rumelange"
+anchors = [
+  "000220105006", # Noertzange
+  "000221201014", # Rumelange
+]
+
+[[corridors]]
+id = "lu-60c"
+name = "Esch-sur-Alzette – Audun-le-Tiche"
+anchors = [
+  "000220402046", # Esch-sur-Alzette
+  "000400000002", # Audun-le-Tiche
+]
+
+[[corridors]]
+id = "lu-70"
+name = "Luxembourg – Pétange – Rodange – Longwy"
+anchors = [
+  "000200405060", # Luxembourg
+  "000190301004", # Dippach-Reckange
+  "000220902007", # Pétange
+  "000220903011", # Rodange
+  "000400000070", # Longwy
+]
+
+[[corridors]]
+id = "lu-70a"
+name = "Pétange – Rodange – Athus"
+anchors = [
+  "000220902007", # Pétange
+  "000220903011", # Rodange
+  "000300000017", # Athus
+]
+
+[[corridors]]
+id = "lu-90"
+name = "Luxembourg – Bettembourg – Thionville"
+anchors = [
+  "000200405060", # Luxembourg
+  "000220102018", # Bettembourg
+  "000400000098", # Thionville
+]
