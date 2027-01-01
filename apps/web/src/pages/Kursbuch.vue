@@ -13,7 +13,7 @@ import { daysBetween, viennaDate } from "../lib/format.ts";
 import { usePageTitle } from "../lib/title.ts";
 import { country, ofCountry } from "../lib/country.ts";
 import { corridorFiles, corridorIndexFiles } from "../lib/corridor-files.ts";
-import { compareSheetNumbers, sheetGroup, sheetNumber } from "../lib/sheets.ts";
+import { compareSheetNumbers, pickedSheets, sheetGroup, sheetNumber } from "../lib/sheets.ts";
 
 const { t, locale } = useI18n();
 const route = useRoute();
@@ -39,35 +39,36 @@ const part = computed(() => (typeof route.query.teil === "string" ? route.query.
 const pageNumbers = computed(() => route.query.seiten !== "0");
 
 const index = shallowRef<CorridorIndex>();
-/** the sheets in book order: a single ÖBB number in the range, ascending */
+/** chosen sheets (?bilder=100,101,koralm: sheet ids or numbers); none = the range von–bis */
+const choice = computed(() =>
+  (typeof route.query.bilder === "string" ? route.query.bilder.split(",") : []).filter(Boolean),
+);
+/** ids of the chosen sheets */
+const picked = computed(() => pickedSheets(index.value?.corridors ?? [], choice.value));
 /**
- * every sheet with a single number in the book (sheetNumber), in book order (the choice for the
- * selection)
+ * every sheet with a single number (sheetNumber), in book order (the choice for the selection);
+ * the others (no number, several) only if chosen: a sheet's own Kursbuch link
  */
 const allSheets = computed(() =>
   (index.value?.corridors ?? [])
     .map((c) => ({ ...c, nr: sheetNumber(c) ?? "" }))
-    .filter((c) => /^[A-Z]?\d+[A-Z]?(-\d)?$/.test(c.nr))
+    .filter((c) => /^[A-Z]?\d+[A-Z]?(-\d)?$/.test(c.nr) || picked.value.has(c.id))
     .sort((a, b) => compareSheetNumbers(a.nr, b.nr) || a.id.localeCompare(b.id)),
 );
-/** chosen sheets (?bilder=100,101,300); none = the range von–bis */
-const picked = computed(
-  () =>
-    new Set(
-      (typeof route.query.bilder === "string" ? route.query.bilder.split(",") : []).filter(Boolean),
-    ),
-);
+/** the sheets shown: the chosen ones, else those in the range */
 const sheets = computed<typeof allSheets.value>((prev) => {
   const list = allSheets.value.filter((c) =>
-    picked.value.size
-      ? picked.value.has(c.nr)
+    choice.value.length
+      ? picked.value.has(c.id)
       : // the range (?von/?bis) counts the numeric part (M101 → 101)
         +c.nr.replace(/^[A-Z]|[A-Z]$|-\d$/g, "") >= from.value &&
         +c.nr.replace(/^[A-Z]|[A-Z]$|-\d$/g, "") <= to.value,
   );
   // the same sheets (any route change, e.g. a contents link's #hash): the same list, so the book
   // is neither loaded nor rendered again
-  return prev?.length === list.length && prev.every((c, i) => c === list[i]) ? prev : list;
+  return prev?.length === list.length && prev.every((c, i) => c.file === list[i]!.file)
+    ? prev
+    : list;
 });
 /** the selection by hundreds (1xx, 2xx …), as the book's sections */
 const groups = computed(() => {
@@ -80,19 +81,18 @@ const groups = computed(() => {
 });
 function setPicked(next: Set<string>) {
   const { bilder: _, ...q } = route.query;
-  void router.replace({ query: next.size ? { ...q, bilder: [...next].sort().join(",") } : q });
+  void router.replace({ query: { ...q, bilder: [...next].sort().join(",") || "-" } });
 }
-function togglePick(nrs: string[]) {
-  const cur = new Set(picked.value.size ? picked.value : sheets.value.map((c) => c.nr));
-  const all = nrs.every((n) => cur.has(n));
-  for (const n of nrs) {
+function togglePick(ids: string[]) {
+  const cur = new Set(sheets.value.map((c) => c.id));
+  const all = ids.every((n) => cur.has(n));
+  for (const n of ids) {
     if (all) cur.delete(n);
     else cur.add(n);
   }
   setPicked(cur);
 }
-const isPicked = (nr: string) =>
-  picked.value.size ? picked.value.has(nr) : sheets.value.some((c) => c.nr === nr);
+const isPicked = (id: string) => sheets.value.some((c) => c.id === id);
 const date = computed(() => {
   const q = typeof route.query.d === "string" ? route.query.d : "";
   if (/^\d{4}-\d\d-\d\d$/.test(q)) return q;
@@ -159,7 +159,7 @@ const book = computed(() =>
     const stations = c.stations.map((s, i) => ({ ...s, i }));
     return {
       id: c.id,
-      nr: ref?.nr ?? c.id,
+      nr: ref ? ref.nr : c.id,
       name: ref?.name ?? c.name,
       stations,
       reverse: [...stations].reverse(),
@@ -236,10 +236,10 @@ usePageTitle(() => [t("kursbuch.title"), date.value]);
           {{ $t("kursbuch.pick", { n: sheets.length, total: allSheets.length }) }}
         </summary>
         <div class="mt-1 flex flex-wrap gap-1 text-xs">
-          <button class="btn py-0" @click="setPicked(new Set(allSheets.map((c) => c.nr)))">
+          <button class="btn py-0" @click="setPicked(new Set(allSheets.map((c) => c.id)))">
             {{ $t("kursbuch.pickAll") }}
           </button>
-          <button class="btn py-0" @click="setPicked(new Set(['-']))">
+          <button class="btn py-0" @click="setPicked(new Set())">
             {{ $t("kursbuch.pickNone") }}
           </button>
         </div>
@@ -249,17 +249,17 @@ usePageTitle(() => [t("kursbuch.title"), date.value]);
               <label>
                 <input
                   type="checkbox"
-                  :checked="list.every((c) => isPicked(c.nr))"
+                  :checked="list.every((c) => isPicked(c.id))"
                   :indeterminate.prop="
-                    list.some((c) => isPicked(c.nr)) && !list.every((c) => isPicked(c.nr))
+                    list.some((c) => isPicked(c.id)) && !list.every((c) => isPicked(c.id))
                   "
-                  @change="togglePick(list.map((c) => c.nr))"
+                  @change="togglePick(list.map((c) => c.id))"
                 />
                 <span class="mono">{{ g }}</span>
               </label>
             </legend>
             <label v-for="c in list" :key="c.id" class="pick-item">
-              <input type="checkbox" :checked="isPicked(c.nr)" @change="togglePick([c.nr])" />
+              <input type="checkbox" :checked="isPicked(c.id)" @change="togglePick([c.id])" />
               <span class="mono">{{ c.nr }}</span> {{ c.name }}
             </label>
           </fieldset>
@@ -333,7 +333,7 @@ usePageTitle(() => [t("kursbuch.title"), date.value]);
         :t1="30 * 60"
         :date="date"
         :per-page="cols"
-        :title="`${c.nr} · ${c.name}`"
+        :title="c.nr ? `${c.nr} · ${c.name}` : c.name"
       />
     </section>
   </section>

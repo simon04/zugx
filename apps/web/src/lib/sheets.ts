@@ -24,6 +24,23 @@ export const compareSheetNumbers: (a: string, b: string) => number = new Intl.Co
   numeric: true,
 }).compare;
 
+/**
+ * the ids of the sheets chosen in a link (the Kursbuch's ?bilder=101,koralm): each entry is a sheet
+ * id, else a sheet number ("960" → "de-960"; several sheets can share one). Ids win: "501" is the
+ * sheet 501 only, not the Koralmbahn's, which has the same number.
+ */
+export function pickedSheets(
+  sheets: readonly Pick<CorridorIndexEntry, "id" | "oebb">[],
+  entries: readonly string[],
+): Set<string> {
+  const ids = new Set(sheets.map((c) => c.id));
+  return new Set(
+    entries.flatMap((e) =>
+      ids.has(e) ? [e] : sheets.filter((c) => sheetNumber(c) === e).map((c) => c.id),
+    ),
+  );
+}
+
 /** a sheet number's section in the book: hundreds (1xx), tens for two digits, else its letter (M, R) */
 export function sheetGroup(nr: string): string {
   if (/^\d{3,}(?:\.\d+)?$/.test(nr)) return `${nr[0]}00`;
