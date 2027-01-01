@@ -324,7 +324,7 @@ x = -765.6
 y = 201.4
 hafasId = "8700038"
 trainruns = 2
-nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0 }
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0 }
 
 [[nodes]]
 id = "69600"
@@ -336,7 +336,7 @@ x = -761.8
 y = 67.7
 hafasId = "8700399"
 trainruns = 4
-nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 0 }
+nodeTimes = { arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], dep = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], minutes = [], type = "", share = 1 }
 
 [[nodes]]
 id = "74700"
@@ -991,41 +991,6 @@ travel = [69, 25, 37, 15, 77, 36, 35, 74]
 halts = [1, 0, 0, 1, 1, 0, 0, 0]
 
 [[trainruns]]
-id = "IC-clermont-ferrand-nevers"
-category = "IC"
-name = "Clermont-Ferrand – Nevers"
-frequency = ""
-symmetry = -2
-
-[trainruns.fwd]
-to = "Paris Bercy Bourg. Pays d'Auv."
-frequency = ""
-trips = 7
-numbers = "IC 5950, 5962, 5966, 5970, 5978, …"
-first = "05:27"
-last = "19:29"
-stops = [
-  { node = "73400", arr = "", dep = 29 },
-  { node = "69600", arr = 56, dep = "" },
-]
-travel = [87]
-halts = [3]
-
-[trainruns.back]
-to = "Clermont-Ferrand"
-frequency = ""
-trips = 7
-numbers = "IC 5951, 5955, 5959, 5963, 5971–5973, …"
-first = "08:58"
-last = "20:59"
-stops = [
-  { node = "69600", arr = "", dep = 58 },
-  { node = "73400", arr = 28, dep = "" },
-]
-travel = [90]
-halts = [3]
-
-[[trainruns]]
 id = "IC-nancy-lyon-perrache"
 category = "IC"
 name = "Nancy – Lyon Perrache"
@@ -1147,6 +1112,41 @@ stops = [
 ]
 travel = [8, 157, 67, 62, 53, 42]
 halts = [0, 3, 1, 0, 1, 0]
+
+[[trainruns]]
+id = "IC-nevers-clermont-ferrand"
+category = "IC"
+name = "Nevers – Clermont-Ferrand"
+frequency = ""
+symmetry = -2
+
+[trainruns.fwd]
+to = "Clermont-Ferrand"
+frequency = ""
+trips = 7
+numbers = "IC 5951, 5955, 5959, 5963, 5971–5973, …"
+first = "08:58"
+last = "20:59"
+stops = [
+  { node = "69600", arr = "", dep = 58 },
+  { node = "73400", arr = 28, dep = "" },
+]
+travel = [90]
+halts = [3]
+
+[trainruns.back]
+to = "Paris Bercy Bourg. Pays d'Auv."
+frequency = 120
+trips = 6
+numbers = "IC 5950, 5962, 5970, 5978, 5982, …"
+first = "05:27"
+last = "19:29"
+stops = [
+  { node = "73400", arr = "", dep = 29 },
+  { node = "69600", arr = 56, dep = "" },
+]
+travel = [87]
+halts = [3]
 
 [[trainruns]]
 id = "IC-paris-austerlitz-toulouse-matabiau"
@@ -3832,7 +3832,7 @@ source = "69600"
 target = "73400"
 km = 161.3
 sections = [
-  { trainrun = "IC-clermont-ferrand-nevers", sourceDeparture = 58, targetArrival = 28, targetDeparture = 29, sourceArrival = 56, travelTime = 90, backwardTravelTime = 87 },
+  { trainrun = "IC-nevers-clermont-ferrand", sourceDeparture = 58, targetArrival = 28, targetDeparture = 29, sourceArrival = 56, travelTime = 90, backwardTravelTime = 87 },
 ]
 
 [[edges]]
