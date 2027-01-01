@@ -3,7 +3,7 @@ import type en from "./en.ts";
 export default {
   app: {
     tagline:
-      "Les trains d’Autriche, d’Allemagne, de Suisse, d’Italie, de Croatie, de Finlande, de Norvège, de Suède, du Danemark, d’Estonie, de Lettonie, de Lituanie, de Roumanie, de Slovénie, d’Espagne, de Hongrie et de France, en un clin d’œil. Départs, itinéraires, parcours des trains – en direct.",
+      "Les trains d’Autriche, d’Allemagne, de Suisse, d’Italie, de Croatie, de Finlande, de Norvège, de Suède, du Danemark, d’Estonie, de Lettonie, de Lituanie, de Roumanie, de Slovénie, d’Espagne, de Hongrie, du Luxembourg et de France, en un clin d’œil. Départs, itinéraires, parcours des trains – en direct.",
   },
   stations: {
     title: "Gares",

@@ -1,7 +1,7 @@
 export default {
   app: {
     tagline:
-      "Trenuri în Austria, Germania, Elveția, Italia, Croația, Finlanda, Norvegia, Suedia, Danemarca, Estonia, Letonia, Lituania, România, Slovenia, Spania, Ungaria și Franța, rapid. Plecări, legături, parcursul trenurilor – în timp real.",
+      "Trenuri în Austria, Germania, Elveția, Italia, Croația, Finlanda, Norvegia, Suedia, Danemarca, Estonia, Letonia, Lituania, România, Slovenia, Spania, Ungaria, Luxemburg și Franța, rapid. Plecări, legături, parcursul trenurilor – în timp real.",
   },
   stations: {
     title: "Stații",

@@ -1,7 +1,7 @@
 export default {
   app: {
     tagline:
-      "Junat Itävallassa, Saksassa, Sveitsissä, Italiassa, Kroatiassa, Suomessa, Norjassa, Ruotsissa, Tanskassa, Virossa, Latviassa, Liettuassa, Romaniassa, Sloveniassa, Espanjassa, Unkarissa ja Ranskassa, nopeasti. Lähdöt, yhteydet ja junien kulku – reaaliajassa.",
+      "Junat Itävallassa, Saksassa, Sveitsissä, Italiassa, Kroatiassa, Suomessa, Norjassa, Ruotsissa, Tanskassa, Virossa, Latviassa, Liettuassa, Romaniassa, Sloveniassa, Espanjassa, Unkarissa, Luxemburgissa ja Ranskassa, nopeasti. Lähdöt, yhteydet ja junien kulku – reaaliajassa.",
   },
   stations: {
     title: "Asemat",

@@ -24,6 +24,7 @@ const GEOFABRIK: Record<string, string> = {
   lv: "latvia",
   lt: "lithuania",
   hu: "hungary",
+  lu: "luxembourg",
   fr: "france",
 };
 /** countries with timetable data (a VzG-only country has no licence to name) */

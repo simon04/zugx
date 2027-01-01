@@ -1,7 +1,7 @@
 export default {
   app: {
     tagline:
-      "Vilcieni Austrijā, Vācijā, Šveicē, Itālijā, Horvātijā, Somijā, Norvēģijā, Zviedrijā, Dānijā, Igaunijā, Latvijā, Lietuvā, Rumānijā, Slovēnijā, Spānijā, Ungārijā un Francijā – ātri. Atiešanas laiki, savienojumi, vilcienu gaita – tiešraidē.",
+      "Vilcieni Austrijā, Vācijā, Šveicē, Itālijā, Horvātijā, Somijā, Norvēģijā, Zviedrijā, Dānijā, Igaunijā, Latvijā, Lietuvā, Rumānijā, Slovēnijā, Spānijā, Ungārijā, Luksemburgā un Francijā – ātri. Atiešanas laiki, savienojumi, vilcienu gaita – tiešraidē.",
   },
   stations: {
     title: "Stacijas",

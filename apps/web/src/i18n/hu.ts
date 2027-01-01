@@ -3,7 +3,7 @@ import type en from "./en.ts";
 export default {
   app: {
     tagline:
-      "Vonatok Ausztriában, Németországban, Svájcban, Olaszországban, Horvátországban, Finnországban, Norvégiában, Svédországban, Dániában, Észtországban, Lettországban, Litvániában, Romániában, Szlovéniában, Spanyolországban, Magyarországon és Franciaországban, gyorsan. Indulások, eljutások, vonatok útvonala – élőben.",
+      "Vonatok Ausztriában, Németországban, Svájcban, Olaszországban, Horvátországban, Finnországban, Norvégiában, Svédországban, Dániában, Észtországban, Lettországban, Litvániában, Romániában, Szlovéniában, Spanyolországban, Magyarországon, Luxemburgban és Franciaországban, gyorsan. Indulások, eljutások, vonatok útvonala – élőben.",
   },
   stations: {
     title: "Állomások",

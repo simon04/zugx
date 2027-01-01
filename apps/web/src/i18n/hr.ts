@@ -1,7 +1,7 @@
 export default {
   app: {
     tagline:
-      "Vlakovi u Austriji, Njemačkoj, Švicarskoj, Italiji, Hrvatskoj, Finskoj, Norveškoj, Švedskoj, Danskoj, Estoniji, Latviji, Litvi, Rumunjskoj, Sloveniji, Španjolskoj, Mađarskoj i Francuskoj, brzo. Polasci, veze, vožnje vlakova – uživo.",
+      "Vlakovi u Austriji, Njemačkoj, Švicarskoj, Italiji, Hrvatskoj, Finskoj, Norveškoj, Švedskoj, Danskoj, Estoniji, Latviji, Litvi, Rumunjskoj, Sloveniji, Španjolskoj, Mađarskoj, Luksemburgu i Francuskoj, brzo. Polasci, veze, vožnje vlakova – uživo.",
   },
   stations: {
     title: "Kolodvori",

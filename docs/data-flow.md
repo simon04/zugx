@@ -196,6 +196,20 @@ COUNTRY=hu vp run stations:abbr && COUNTRY=hu vp run netz:build && COUNTRY=hu vp
 vp run route:build
 ```
 
+Luxembourg: the Administration des transports publics' GTFS (CC BY 4.0; anonymous, new about weekly, about six months ahead), all modes. Trains end at the first station abroad ([europe-rail-data.md](europe-rail-data.md)). The fixups build "RB 2800" from route and zero-padded number and clean the station names ("Mersch, Gare"). HAFAS has Thionville 2.6 km off, so its entry in `packages/stations/data/lu/gtfs-hafas-map.toml` is set by hand (the build keeps it, `REMAP=1` would not). OSM: CFL's line numbers are on the ways ("1", "6a"), km positions are rare (`osmFewPositions = 0.9`). The Bildfahrplan sheets follow CFL's passenger lines 10 to 90. The file's URL changes with every version:
+
+```sh
+url=$(curl -sSL https://data.public.lu/api/1/datasets/5a2a58b9111e9b7f34fc6606/ | jq -r '[.resources[] | select(.url | endswith(".zip"))] | max_by(.last_modified).url')
+curl -fL -o ".cache/lu-download/$(basename "$url")" "$url"
+curl -L -o .cache/luxembourg-YYMMDD.osm.pbf https://download.geofabrik.de/europe/luxembourg-latest.osm.pbf
+vp run gtfs:rail -- .cache/lu-download/gtfs-<from>-<to>.zip .cache/lu-rail
+COUNTRY=lu vp run vzg:extract && COUNTRY=lu vp run vzg:build && COUNTRY=lu vp run vzg:boundaries && COUNTRY=lu vp run vzg:platforms
+COUNTRY=lu vp run db:build && COUNTRY=lu vp run stations:build
+COUNTRY=lu NAMES=0 vp run trains:build && COUNTRY=lu vp run departures:build && COUNTRY=lu vp run stations:abbr
+COUNTRY=lu vp run netz:build && COUNTRY=lu vp run netz:check
+COUNTRY=lu vp run route:export && vp run route:build
+```
+
 France: SNCF Voyageurs' GTFS "Horaires SNCF" (ODbL; no Transilien/RER, no Eurostar), about five months ahead and new almost every day. SNCF's licence FAQ wants derived data updated with every new version ([europe-rail-data.md](europe-rail-data.md), question to SNCF in [licence-requests/fr-sncf.md](licence-requests/fr-sncf.md)), so run this by hand every day or two and commit:
 
 ```sh

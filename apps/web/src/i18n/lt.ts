@@ -3,7 +3,7 @@ import type en from "./en.ts";
 export default {
   app: {
     tagline:
-      "Austrijos, Vokietijos, Šveicarijos, Italijos, Kroatijos, Suomijos, Norvegijos, Švedijos, Danijos, Estijos, Latvijos, Lietuvos, Rumunijos, Slovėnijos, Ispanijos, Vengrijos ir Prancūzijos traukiniai – greitai. Išvykimai, jungtys, traukinių maršrutai – tiesiogiai.",
+      "Austrijos, Vokietijos, Šveicarijos, Italijos, Kroatijos, Suomijos, Norvegijos, Švedijos, Danijos, Estijos, Latvijos, Lietuvos, Rumunijos, Slovėnijos, Ispanijos, Vengrijos, Liuksemburgo ir Prancūzijos traukiniai – greitai. Išvykimai, jungtys, traukinių maršrutai – tiesiogiai.",
   },
   stations: {
     title: "Stotys",

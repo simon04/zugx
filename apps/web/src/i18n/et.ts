@@ -1,7 +1,7 @@
 export default {
   app: {
     tagline:
-      "Rongid Austrias, Saksamaal, Šveitsis, Itaalias, Horvaatias, Soomes, Norras, Rootsis, Taanis, Eestis, Lätis, Leedus, Rumeenias, Sloveenias, Hispaanias, Ungaris ja Prantsusmaal, kiiresti. Väljumised, ühendused, rongide teekonnad – reaalajas.",
+      "Rongid Austrias, Saksamaal, Šveitsis, Itaalias, Horvaatias, Soomes, Norras, Rootsis, Taanis, Eestis, Lätis, Leedus, Rumeenias, Sloveenias, Hispaanias, Ungaris, Luksemburgis ja Prantsusmaal, kiiresti. Väljumised, ühendused, rongide teekonnad – reaalajas.",
   },
   stations: {
     title: "Jaamad",

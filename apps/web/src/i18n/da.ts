@@ -1,7 +1,7 @@
 export default {
   app: {
     tagline:
-      "Tog i Østrig, Tyskland, Schweiz, Italien, Kroatien, Finland, Norge, Sverige, Danmark, Estland, Letland, Litauen, Rumænien, Slovenien, Spanien, Ungarn og Frankrig – hurtigt. Afgange, forbindelser, togløb – live.",
+      "Tog i Østrig, Tyskland, Schweiz, Italien, Kroatien, Finland, Norge, Sverige, Danmark, Estland, Letland, Litauen, Rumænien, Slovenien, Spanien, Ungarn, Luxembourg og Frankrig – hurtigt. Afgange, forbindelser, togløb – live.",
   },
   stations: {
     title: "Stationer",

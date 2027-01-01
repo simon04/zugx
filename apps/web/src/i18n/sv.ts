@@ -1,7 +1,7 @@
 export default {
   app: {
     tagline:
-      "Tåg i Österrike, Tyskland, Schweiz, Italien, Kroatien, Finland, Norge, Sverige, Danmark, Estland, Lettland, Litauen, Rumänien, Slovenien, Spanien, Ungern och Frankrike, snabbt. Avgångar, resförslag, tågens gång – live.",
+      "Tåg i Österrike, Tyskland, Schweiz, Italien, Kroatien, Finland, Norge, Sverige, Danmark, Estland, Lettland, Litauen, Rumänien, Slovenien, Spanien, Ungern, Luxemburg och Frankrike, snabbt. Avgångar, resförslag, tågens gång – live.",
   },
   stations: {
     title: "Stationer",

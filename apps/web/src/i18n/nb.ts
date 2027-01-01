@@ -1,7 +1,7 @@
 export default {
   app: {
     tagline:
-      "Tog i Østerrike, Tyskland, Sveits, Italia, Kroatia, Finland, Norge, Sverige, Danmark, Estland, Latvia, Litauen, Romania, Slovenia, Spania, Ungarn og Frankrike, raskt. Avganger, reiseforslag, togturer – direkte.",
+      "Tog i Østerrike, Tyskland, Sveits, Italia, Kroatia, Finland, Norge, Sverige, Danmark, Estland, Latvia, Litauen, Romania, Slovenia, Spania, Ungarn, Luxembourg og Frankrike, raskt. Avganger, reiseforslag, togturer – direkte.",
   },
   stations: {
     title: "Stasjoner",
