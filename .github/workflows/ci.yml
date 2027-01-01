@@ -7,14 +7,21 @@ on:
 
 permissions:
   contents: read
-  packages: write
+
+# a new push to a pull request replaces its run; every commit on master runs to the end
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: voidzero-dev/setup-vp@v1.23.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
           node-version: "26"
           cache: true
@@ -25,14 +32,17 @@ jobs:
 
   e2e:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     # the tests in two halves on two runners (each builds the app, ~30 s)
     strategy:
       fail-fast: false
       matrix:
         shard: [1, 2]
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: voidzero-dev/setup-vp@v1.23.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
           node-version: "26"
           cache: true
@@ -40,7 +50,7 @@ jobs:
       - id: pw
         run: echo "version=$(pnpm --filter @zugx/e2e exec playwright --version)" >> "$GITHUB_OUTPUT"
       - id: browsers
-        uses: actions/cache@v6.1.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ steps.pw.outputs.version }}
@@ -49,9 +59,11 @@ jobs:
       - if: steps.browsers.outputs.cache-hit == 'true'
         run: pnpm --filter @zugx/e2e exec playwright install-deps chromium
       # playwright directly: vp run passes a literal "--" on, after which --shard is ignored
-      - run: pnpm --filter @zugx/e2e exec playwright test --shard=${{ matrix.shard }}/2
+      - run: pnpm --filter @zugx/e2e exec playwright test --shard="$SHARD/2"
+        env:
+          SHARD: ${{ matrix.shard }}
       # screenshots, traces and error context of failed tests
-      - uses: actions/upload-artifact@v7.0.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: e2e-results-${{ matrix.shard }}
@@ -63,14 +75,22 @@ jobs:
   image:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write # push to ghcr.io
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - id: version
         run: |
-          echo "hash=$(git log -1 --format=%h)" >> "$GITHUB_OUTPUT"
-          echo "date=$(TZ=Europe/Vienna git log -1 --date='format-local:%Y-%m-%d %H:%M' --format=%cd)" >> "$GITHUB_OUTPUT"
-          echo "day=$(TZ=Europe/Vienna date +%F)" >> "$GITHUB_OUTPUT"
-      - uses: voidzero-dev/setup-vp@v1.23.3
+          {
+            echo "hash=$(git log -1 --format=%h)"
+            echo "date=$(TZ=Europe/Vienna git log -1 --date='format-local:%Y-%m-%d %H:%M' --format=%cd)"
+            echo "day=$(TZ=Europe/Vienna date +%F)"
+          } >> "$GITHUB_OUTPUT"
+      - uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
           node-version: "26"
           cache: true
@@ -80,14 +100,14 @@ jobs:
       # from the committed routing input of every country (packages/route/data, route:export).
       # The same input on the same day gives the same files: kept for the day's later pushes
       - id: route
-        uses: actions/cache@v6.1.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: apps/web/public/route
           key: route-${{ steps.version.outputs.day }}-${{ hashFiles('packages/route/**', 'packages/gtfs/countries.toml', 'pnpm-lock.yaml') }}
       - if: steps.route.outputs.cache-hit != 'true'
         run: DAYS=14 vp run route:build
       # gzip/zstd of the assets by content (apps/web/precompress.ts): only changed files compressed
-      - uses: actions/cache@v6.1.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: apps/web/node_modules/.cache/zugx-precompress
           key: precompress-${{ github.sha }}
@@ -97,7 +117,7 @@ jobs:
           VITE_COMMIT_HASH: ${{ steps.version.outputs.hash }}
           VITE_COMMIT_DATE: ${{ steps.version.outputs.date }}
       - run: mkdir -p .image && mv apps/web/dist .image/srv && cp deploy/Caddyfile .image/
-      - uses: redhat-actions/buildah-build@v3.2.0
+      - uses: redhat-actions/buildah-build@fe349219661724c38ee6c7c550cf888f5516b32e # v3.2.0
         id: build
         with:
           image: zugx
@@ -106,7 +126,7 @@ jobs:
           context: .image
           # v3 squashes by default: keep Caddy's base layers shared between deploys
           squash: false
-      - uses: redhat-actions/push-to-registry@v3.0.1
+      - uses: redhat-actions/push-to-registry@8574edeb4472e7345a0730cd12948183718000d3 # v3.0.1
         with:
           image: ${{ steps.build.outputs.image }}
           tags: ${{ steps.build.outputs.tags }}
@@ -119,8 +139,16 @@ jobs:
   publish:
     needs: [check, e2e, image]
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      packages: write # retag in ghcr.io
     steps:
       # retag in the registry, no layers move
       - run: |
-          echo "${{ secrets.GITHUB_TOKEN }}" | skopeo login ghcr.io -u "${{ github.actor }}" --password-stdin
-          skopeo copy --all "docker://ghcr.io/${{ github.repository_owner }}/zugx:${{ github.sha }}" "docker://ghcr.io/${{ github.repository_owner }}/zugx:latest"
+          echo "$TOKEN" | skopeo login ghcr.io -u "$ACTOR" --password-stdin
+          skopeo copy --all "docker://$IMAGE:$SHA" "docker://$IMAGE:latest"
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+          IMAGE: ghcr.io/${{ github.repository_owner }}/zugx
+          SHA: ${{ github.sha }}
