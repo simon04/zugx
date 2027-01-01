@@ -61,6 +61,9 @@ const SPLIT: Record<string, (string | [string, string])[]> = {
  */
 const EXTRA: Record<string, Record<string, number>> = {
   "070000": { "11300": 0 }, // Paris Est
+  // on to Luxembourg, where all trains through Thionville go (Howald, Luxembourg; km by CFL's
+  // distances from Bettembourg)
+  "180000": { "8200250": 217.56, "8200100": 219.96 },
   "229000": { "27100": 0 }, // Paris Nord
   "242000": { "27100": 0 },
   "340000": { "38400": 0 }, // Paris Saint-Lazare
