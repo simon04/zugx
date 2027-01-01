@@ -687,6 +687,8 @@ export default {
     showBoth: "Visa diagram och tabell",
     chartNewWindow: "Diagram i nytt fönster",
     tableNewWindow: "Tabell i nytt fönster",
+    kursbuchTip:
+      "Detta tidtabellsblad för den valda dagen i Kursbuch-layout, för utskrift eller som PDF",
     newWindowTip:
       "För en andra skärm: öppnar den här delen i ett eget fönster, det här fönstret behåller den andra. Båda hålls synkroniserade: datum, tid, avsnitt och tåget under muspekaren.",
     tableTo: "till",

@@ -688,6 +688,8 @@ export default {
     showBoth: "Prikaži grafikon i tablicu",
     chartNewWindow: "Grafikon u novom prozoru",
     tableNewWindow: "Tablica u novom prozoru",
+    kursbuchTip:
+      "Ovaj list voznog reda za odabrani dan u rasporedu Kursbucha, za ispis ili spremanje kao PDF",
     newWindowTip:
       "Za drugi zaslon: otvara ovaj dio u zasebnom prozoru, a u ovome ostaje drugi dio. Oba ostaju usklađena: datum, vrijeme, odsjek i vlak pod pokazivačem.",
     tableTo: "do",

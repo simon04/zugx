@@ -687,6 +687,8 @@ export default {
     showBoth: "Näita graafikut ja tabelit",
     chartNewWindow: "Graafik uues aknas",
     tableNewWindow: "Tabel uues aknas",
+    kursbuchTip:
+      "See sõiduplaanileht valitud päeva kohta Kursbuchi kujunduses, printimiseks või PDF-ina salvestamiseks",
     newWindowTip:
       "Teise ekraani jaoks: avab selle osa eraldi aknas, siia jääb teine osa. Mõlemad püsivad sünkroonis: kuupäev, kellaaeg, lõik ja kursori all olev rong.",
     tableTo: "kuhu",

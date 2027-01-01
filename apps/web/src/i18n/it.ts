@@ -693,6 +693,8 @@ export default {
     showBoth: "Grafico e tabella",
     chartNewWindow: "Grafico in nuova finestra",
     tableNewWindow: "Tabella in nuova finestra",
+    kursbuchTip:
+      "Questa tabella oraria per il giorno scelto nel formato del Kursbuch, da stampare o salvare come PDF",
     newWindowTip:
       "Per un secondo monitor: apre questa parte in una finestra propria, questa mantiene l'altra. Restano sincronizzate: data, ora, tratta e il treno sotto il puntatore.",
     tableTo: "per",

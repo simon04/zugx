@@ -683,6 +683,8 @@ export default {
     showBoth: "Vis diagram og tabell",
     chartNewWindow: "Diagram i nytt vindu",
     tableNewWindow: "Tabell i nytt vindu",
+    kursbuchTip:
+      "Dette rutebladet for den valgte dagen i Kursbuch-oppsett, for utskrift eller som PDF",
     newWindowTip:
       "For en ekstra skjerm: åpner denne delen i et eget vindu, dette vinduet beholder den andre delen. Begge holdes synkronisert: dato, tid, strekning og toget under pekeren.",
     tableTo: "til",

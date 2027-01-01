@@ -701,6 +701,8 @@ export default {
     showBoth: "Ábra és táblázat",
     chartNewWindow: "Ábra új ablakban",
     tableNewWindow: "Táblázat új ablakban",
+    kursbuchTip:
+      "Ez a menetrendi lap a kiválasztott napra Kursbuch-elrendezésben, nyomtatáshoz vagy PDF-be mentéshez",
     newWindowTip:
       "Második monitorhoz: ezt a részt külön ablakban nyitja meg, a másik rész ebben marad. A kettő szinkronban van: dátum, idő, szakasz és az egérmutató alatti vonat.",
     tableTo: "hová",

@@ -687,6 +687,8 @@ export default {
     showBoth: "Vis diagram og tabel",
     chartNewWindow: "Diagram i nyt vindue",
     tableNewWindow: "Tabel i nyt vindue",
+    kursbuchTip:
+      "Dette køreplansblad for den valgte dag i Kursbuch-layout, til udskrift eller som PDF",
     newWindowTip:
       "Til en ekstra skærm: åbner denne del i sit eget vindue, mens dette vindue beholder den anden del. Begge holdes synkroniseret: dato, tid, afsnit og toget under musen.",
     tableTo: "til",

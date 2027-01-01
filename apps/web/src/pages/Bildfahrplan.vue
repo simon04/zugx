@@ -1227,6 +1227,17 @@ watch([plan, nodeHafas, date, t0, t1, nodeAll], () => void loadNodeBoards(), {
           {{ c.oebb ? `${c.oebb} · ` : "" }}{{ c.name }}
         </option>
       </select>
+      <!-- this sheet alone, without the book's cover and contents -->
+      <RouterLink
+        v-if="data"
+        :to="{
+          path: '/kursbuch',
+          query: { bilder: id, teil: 'bilder', d: date, land: sheetCountry ?? country },
+        }"
+        class="no-print text-sm"
+        v-tip="$t('bf.kursbuchTip')"
+        >⎙ {{ $t("kursbuch.title") }} (PDF)</RouterLink
+      >
     </div>
     <div v-if="data" class="mt-2 flex flex-wrap items-center gap-1 text-xs">
       <SectionPicker

@@ -687,6 +687,8 @@ export default {
     showBoth: "Rādīt grafiku un tabulu",
     chartNewWindow: "Grafiks jaunā logā",
     tableNewWindow: "Tabula jaunā logā",
+    kursbuchTip:
+      "Šī saraksta lapa izvēlētajai dienai Kursbuch izkārtojumā, drukāšanai vai saglabāšanai PDF formātā",
     newWindowTip:
       "Otram monitoram: atver šo daļu atsevišķā logā, otra daļa paliek šajā. Abi logi ir sinhronizēti: datums, laiks, posms un vilciens zem kursora.",
     tableTo: "uz",

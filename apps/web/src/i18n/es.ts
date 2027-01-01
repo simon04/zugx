@@ -689,6 +689,8 @@ export default {
     showBoth: "Mostrar gráfico y tabla",
     chartNewWindow: "Gráfico en ventana nueva",
     tableNewWindow: "Tabla en ventana nueva",
+    kursbuchTip:
+      "Esta hoja de horario del día elegido con el formato del Kursbuch, para imprimir o guardar como PDF",
     newWindowTip:
       "Para un segundo monitor: abre esta parte en su propia ventana; esta conserva la otra parte. Ambas permanecen sincronizadas: fecha, hora, tramo y el tren bajo el cursor.",
     tableTo: "a",

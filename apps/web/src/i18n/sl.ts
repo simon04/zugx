@@ -684,6 +684,8 @@ export default {
     showBoth: "Prikaži diagram in tabelo",
     chartNewWindow: "Diagram v novem oknu",
     tableNewWindow: "Tabela v novem oknu",
+    kursbuchTip:
+      "Ta list voznega reda za izbrani dan v postavitvi Kursbuch, za tiskanje ali shranjevanje kot PDF",
     newWindowTip:
       "Za drugi zaslon: odpre ta del v lastnem oknu, to okno obdrži drugi del. Oba ostaneta usklajena: datum, čas, odsek in vlak pod kazalcem.",
     tableTo: "do",

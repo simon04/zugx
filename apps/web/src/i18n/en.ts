@@ -683,6 +683,8 @@ export default {
     showBoth: "Show chart and table",
     chartNewWindow: "Chart in new window",
     tableNewWindow: "Table in new window",
+    kursbuchTip:
+      "This timetable sheet for the chosen day in the Kursbuch layout, to print or save as PDF",
     newWindowTip:
       "For a second monitor: opens this part in its own window, this one keeps the other part. Both stay in sync: date, time, section and the hovered train.",
     tableTo: "to",

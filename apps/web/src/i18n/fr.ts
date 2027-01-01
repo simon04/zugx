@@ -702,6 +702,8 @@ export default {
     showBoth: "Afficher graphique et tableau",
     chartNewWindow: "Graphique dans une nouvelle fenêtre",
     tableNewWindow: "Tableau dans une nouvelle fenêtre",
+    kursbuchTip:
+      "Ce tableau horaire pour le jour choisi, dans la mise en page du Kursbuch, à imprimer ou enregistrer en PDF",
     newWindowTip:
       "Pour un second écran : ouvre cette partie dans sa propre fenêtre, celle-ci garde l’autre. Les deux restent synchronisées : date, heure, section et train survolé.",
     tableTo: "à",

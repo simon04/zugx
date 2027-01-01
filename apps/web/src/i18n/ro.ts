@@ -692,6 +692,8 @@ export default {
     showBoth: "Arată graficul și tabelul",
     chartNewWindow: "Graficul în fereastră nouă",
     tableNewWindow: "Tabelul în fereastră nouă",
+    kursbuchTip:
+      "Acest tabel de mers pentru ziua aleasă, în formatul Kursbuch, pentru tipărire sau ca PDF",
     newWindowTip:
       "Pentru un al doilea monitor: deschide această parte într-o fereastră proprie, iar aceasta o păstrează pe cealaltă. Ambele rămân sincronizate: data, ora, porțiunea și trenul de sub cursor.",
     tableTo: "la",

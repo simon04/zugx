@@ -687,6 +687,8 @@ export default {
     showBoth: "Näytä kaavio ja taulukko",
     chartNewWindow: "Kaavio uuteen ikkunaan",
     tableNewWindow: "Taulukko uuteen ikkunaan",
+    kursbuchTip:
+      "Tämä aikataulusivu valitulle päivälle Kursbuch-asettelussa, tulostettavaksi tai PDF-tiedostoksi",
     newWindowTip:
       "Toista näyttöä varten: avaa tämän osan omaan ikkunaan, toinen osa jää tähän. Molemmat pysyvät synkronoituina: päivä, aika, osuus ja osoitettu juna.",
     tableTo: "mihin",

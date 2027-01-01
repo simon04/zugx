@@ -694,6 +694,8 @@ export default {
     showBoth: "Rodyti grafiką ir lentelę",
     chartNewWindow: "Grafikas naujame lange",
     tableNewWindow: "Lentelė naujame lange",
+    kursbuchTip:
+      "Šis tvarkaraščio lapas pasirinktai dienai Kursbuch išdėstymu, spausdinti arba išsaugoti kaip PDF",
     newWindowTip:
       "Antram monitoriui: šią dalį atveria atskirame lange, šiame lieka kita dalis. Abu langai sinchronizuojami: data, laikas, ruožas ir pelės žymeklio rodomas traukinys.",
     tableTo: "į",
