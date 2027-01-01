@@ -9,7 +9,7 @@ catalog:
   "@types/node": ^26.6.12
   fflate: ^0.8.4
   # tsrs: the Rust port of TypeScript 7, with the JS API that the Vue content mapper needs
-  typescript: npm:tsrs@^7.1.0
+  typescript: npm:tsrs@^7.1.1
   vite-plus: ^1.12.0
   vite: npm:@voidzero-dev/vite-plus-core@^8.4.5000
   maplibre-gl: ^6.23.1
@@ -44,14 +44,4 @@ onlyBuiltDependencies:
 
 minimumReleaseAgeExclude:
   - gtfs@4.21.2
-  # released a day before the migration to tsrs; can go once older than the release age
-  - "@tsrs/darwin-arm64@7.1.0"
-  - "@tsrs/darwin-x64@7.1.0"
-  - "@tsrs/linux-arm64-gnu@7.1.0"
-  - "@tsrs/linux-arm64-musl@7.1.0"
-  - "@tsrs/linux-x64-gnu@7.1.0"
-  - "@tsrs/linux-x64-musl@7.1.0"
-  - "@tsrs/win32-arm64@7.1.0"
-  - "@tsrs/win32-x64@7.1.0"
   - "@vue/content-mapper@4.0.0-alpha.15"
-  - tsrs@7.1.0
