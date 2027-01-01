@@ -1159,6 +1159,8 @@ usePageTitle(() => {
     t("nav.bildfahrplan"),
     sheet && [sheet.oebb, sheet.name].filter(Boolean).join(" "),
     partial && st.length > 1 && `${st[0]!.name} – ${st.at(-1)!.name}`,
+    sheet && plan.value && t(`bf.plan.tab.${plan.value}`),
+    sheet && panelTrain.value,
   ];
 });
 

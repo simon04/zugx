@@ -32,7 +32,6 @@ function stationRows(s: StatsStation): number[] {
   return out;
 }
 const { t, locale } = useI18n();
-usePageTitle(() => [t("stats.title")]);
 const route = useRoute();
 const router = useRouter();
 
@@ -87,6 +86,11 @@ const date = computed(() => {
   if (!d) return qDate.value;
   return qDate.value < d.begin ? d.begin : qDate.value > d.end ? d.end : qDate.value;
 });
+usePageTitle(() => [
+  t("stats.title"),
+  t(`stats.by.${by.value}`),
+  scope.value === "day" ? date.value : data.value && `${t("stats.year")} ${data.value.year}`,
+]);
 const weekday = computed(() =>
   Temporal.PlainDate.from(date.value).toLocaleString(locale.value, { weekday: "long" }),
 );

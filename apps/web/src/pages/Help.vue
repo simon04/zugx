@@ -2,7 +2,9 @@
 // End-user help: all views and features, keyboard shortcuts, where the data comes from.
 // German, English, Slovenian and Spanish (the other languages show the English text).
 import { useI18n } from "../i18n/index.ts";
-const { locale } = useI18n();
+import { usePageTitle } from "../lib/title.ts";
+const { t, locale } = useI18n();
+usePageTitle(() => [t("nav.help")]);
 </script>
 
 <template>

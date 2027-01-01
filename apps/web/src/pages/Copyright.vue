@@ -2,8 +2,10 @@
 // Copyright and data sources: every source zugx uses (built into the app or loaded live) with its
 // licence. Keep in sync with README.md → "Data & licences" and packages/gtfs/countries.toml.
 import { useI18n } from "../i18n/index.ts";
+import { usePageTitle } from "../lib/title.ts";
 import { COUNTRIES } from "../lib/country.ts";
 const { t, locale } = useI18n();
+usePageTitle(() => [t("common.copyright")]);
 
 const ODBL = "https://opendatacommons.org/licenses/odbl/1-0/";
 /** Geofabrik extract page of each country (OSM data for lines, platforms, abbreviations) */

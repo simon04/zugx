@@ -3,8 +3,10 @@
 // Keep in sync with the actual data flows: deploy/Caddyfile (log, proxy), MapView (tile hosts),
 // lib/store.ts + useLocalStorage keys, StationInput (geolocation).
 import { useI18n } from "../i18n/index.ts";
+import { usePageTitle } from "../lib/title.ts";
 import { setLocale } from "../i18n/index.ts";
-const { locale } = useI18n();
+const { t, locale } = useI18n();
+usePageTitle(() => [t("common.privacy")]);
 const EMAIL = "simon.legner@gmail.com";
 </script>
 

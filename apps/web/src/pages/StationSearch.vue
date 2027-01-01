@@ -2,12 +2,15 @@
 import type { Location } from "@zugx/hafas";
 import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import { t } from "../i18n/index.ts";
 import { api } from "../lib/api.ts";
 import { loadStations, searchStations, type Station } from "../lib/stations.ts";
+import { usePageTitle } from "../lib/title.ts";
 
 const route = useRoute();
 const router = useRouter();
 const q = ref(typeof route.query.q === "string" ? route.query.q : "");
+usePageTitle(() => [t("nav.search"), q.value.trim()]);
 const local = ref<Station[]>([]);
 const online = ref<Location[]>([]);
 

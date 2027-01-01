@@ -1,8 +1,10 @@
 <script setup lang="ts">
 // Impressum / Offenlegung (§ 25 MedienG, § 5 ECG). German is authoritative; English, Slovenian and Spanish as a courtesy.
 import { useI18n } from "../i18n/index.ts";
+import { usePageTitle } from "../lib/title.ts";
 import { setLocale } from "../i18n/index.ts";
-const { locale } = useI18n();
+const { t, locale } = useI18n();
+usePageTitle(() => [t("common.imprint")]);
 const EMAIL = "simon.legner@gmail.com";
 </script>
 

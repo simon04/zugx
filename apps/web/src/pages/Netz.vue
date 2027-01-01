@@ -4,8 +4,10 @@ import { country, usableFiles } from "../lib/country.ts";
 import type { NetzModel, NetzNode, RegionIndex, Trainrun, TrainrunSection } from "@zugx/netz";
 import { computed, onMounted, ref, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import { t } from "../i18n/index.ts";
 import { NGE_APP, ngeLink } from "../lib/nge.ts";
 import { categoryColor } from "../lib/products.ts";
+import { usePageTitle } from "../lib/title.ts";
 import regionIndex from "../../../../packages/netz/data/regions/index.toml";
 
 // one model per day type: netz.toml (Mon–Fri), netz-saturday.toml, netz-sunday.toml; Austria's in
@@ -64,6 +66,11 @@ const region = computed(() => {
 });
 const setRegion = (r: string) =>
   void router.replace({ query: { ...route.query, region: r || undefined } });
+usePageTitle(() => [
+  t("netz.title"),
+  regions.find((r) => r.code === region.value)?.name,
+  dayType.value !== "weekday" && t(`netz.${dayType.value}`),
+]);
 const availableTypes = computed(() =>
   DAY_TYPES.filter((d) => pathFor("netz", d.id, Object.keys(files), region.value)),
 );

@@ -13,6 +13,7 @@ import TripStops from "../components/TripStops.vue";
 import Status from "../components/Status.vue";
 import { api } from "../lib/api.ts";
 import { country, countryOfStation, linkCountry, trainLink } from "../lib/country.ts";
+import { t as translate } from "../i18n/index.ts";
 import { findTrains } from "../lib/find-train.ts";
 import { addDays, fromLocalInput, hhmm, ms, viennaDate } from "../lib/format.ts";
 import { timetableTrip } from "../lib/train-runs.ts";
@@ -40,7 +41,14 @@ const land = computed(() => {
     country.value
   );
 });
-usePageTitle(() => [trip.value && `${trip.value.line.name} → ${trip.value.direction}`]);
+usePageTitle(() => [
+  trip.value
+    ? `${trip.value.line.name} → ${trip.value.direction}`
+    : isJourneyId(id.value)
+      ? translate("trip.title")
+      : slugToTrain(id.value),
+  date.value.slice(0, 10),
+]);
 const matches = shallowRef<TripMatch[]>([]);
 const loading = ref(false);
 const error = ref<string>();

@@ -9,10 +9,12 @@ import CalendarButton from "../components/CalendarButton.vue";
 import EventTime from "../components/EventTime.vue";
 import LegList from "../components/LegList.vue";
 import Status from "../components/Status.vue";
+import { t } from "../i18n/index.ts";
 import { api } from "../lib/api.ts";
 import { useAsync } from "../lib/async.ts";
 import { fmtDuration, instant, toLocalInput } from "../lib/format.ts";
 import { lineColor } from "../lib/products.ts";
+import { usePageTitle } from "../lib/title.ts";
 import { unb64url } from "../lib/url.ts";
 import type { MapLine, MapPoint } from "../viz/MapView.vue";
 // MapLibre (~300 KB gzip) only when the map is shown: the page renders without waiting for it
@@ -31,6 +33,14 @@ const recon = computed(() => {
 let background = false;
 const j = useAsync<Journey | undefined>(() => api(background).refreshJourney(recon.value, true));
 onMounted(j.run);
+usePageTitle(() => {
+  const legs = j.data.value?.legs;
+  if (!legs?.length) return [t("journeys.title")];
+  return [
+    `${legs[0]!.origin.name} → ${legs.at(-1)!.destination.name}`,
+    j.data.value!.dep.planned.slice(0, 10),
+  ];
+});
 useAutoRefresh(() => {
   background = true; // periodic refresh: low fetch priority
   void j.run();

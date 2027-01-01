@@ -9,6 +9,7 @@ import LineBadge from "../components/LineBadge.vue";
 import ToggleTip from "../components/ToggleTip.vue";
 import Status from "../components/Status.vue";
 import { useKeys } from "../lib/keys.ts";
+import { usePageTitle } from "../lib/title.ts";
 import { normalize } from "../lib/normalize.ts";
 import {
   catRank,
@@ -301,6 +302,14 @@ const quickLabel = (g: QuickFilter) =>
     suburban: t("trains.suburban"),
     night: t("trains.night"),
   })[g];
+usePageTitle(() => [
+  t("trains.title"),
+  countryName.value,
+  op.value,
+  cat.value || (quick.value !== defaultQuick.value && quickLabel(quick.value)),
+  at.value && stationName(at.value),
+  day.value,
+]);
 
 useKeys({
   j: () => (sel.value = Math.min(shown.value.length - 1, sel.value + 1)),

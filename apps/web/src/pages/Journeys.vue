@@ -9,6 +9,7 @@ import LegList from "../components/LegList.vue";
 import LineBadge from "../components/LineBadge.vue";
 import Platform from "../components/Platform.vue";
 import Status from "../components/Status.vue";
+import { t as translate } from "../i18n/index.ts";
 import { api } from "../lib/api.ts";
 import { fmtDuration, fromLocalInput, instant, toLocalInput } from "../lib/format.ts";
 import { useKeys } from "../lib/keys.ts";
@@ -51,7 +52,10 @@ const expanded = ref<number | undefined>(route.hash ? Number(route.hash.slice(1)
 const compare = ref(new Set<number>());
 const names = ref({ from: "", to: "", via: "" });
 usePageTitle(() => [
-  names.value.from && names.value.to && `${names.value.from} → ${names.value.to}`,
+  names.value.from && names.value.to
+    ? `${names.value.from} → ${names.value.to}`
+    : translate("journeys.title"),
+  names.value.via && `${translate("search.via")} ${names.value.via}`,
 ]);
 const { copy: copyText, copied } = useClipboard({ copiedDuring: 2000 });
 

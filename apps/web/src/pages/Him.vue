@@ -3,8 +3,10 @@ import type { Warning } from "@zugx/hafas";
 import { computed, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import Status from "../components/Status.vue";
+import { t } from "../i18n/index.ts";
 import { api } from "../lib/api.ts";
 import { useAsync } from "../lib/async.ts";
+import { usePageTitle } from "../lib/title.ts";
 
 /**
  * kinds of message (HIM categories, as the ÖBB journey planner's filter): construction work
@@ -44,6 +46,12 @@ const selected = computed(
       ),
     ),
 );
+usePageTitle(() => [
+  t("him.title"),
+  KINDS.filter((k) => selected.value.has(k.id))
+    .map((k) => t(`him.kind.${k.id}`))
+    .join(", "),
+]);
 function toggleKind(k: KindId | "all") {
   const next = new Set(selected.value);
   if (k === "all") next.clear();

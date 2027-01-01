@@ -14,6 +14,7 @@ import Remarks from "../components/Remarks.vue";
 import TrainParts from "../components/TrainParts.vue";
 import TripStops from "../components/TripStops.vue";
 import { useKeys } from "../lib/keys.ts";
+import { usePageTitle } from "../lib/title.ts";
 import Status from "../components/Status.vue";
 import { api } from "../lib/api.ts";
 import { lineBadgeColor, lineColor, PRODUCT_GROUPS, RAIL_CLS } from "../lib/products.ts";
@@ -205,6 +206,16 @@ useKeys({ Escape: () => selectedId.value && closePanel() });
 const selectedMovement = computed(() =>
   movements.value.find((m) => m.journeyId === selectedId.value),
 );
+usePageTitle(() => {
+  const line = selected.value?.line ?? selectedMovement.value?.line;
+  const direction = selected.value?.direction ?? selectedMovement.value?.direction;
+  return [
+    t("radar.title"),
+    shownRegion.value?.name,
+    ago.value > 0 && agoClock.value,
+    selectedId.value && line && [line.name, direction].filter(Boolean).join(" → "),
+  ];
+});
 /** the coupled parts of the selected train set (one badge each; a click switches the run shown) */
 const selectedParts = computed(
   () => groups.value.find((g) => g.some((p) => p.journeyId === selectedId.value)) ?? [],

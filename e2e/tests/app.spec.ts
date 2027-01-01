@@ -427,6 +427,56 @@ test("document titles: view · selection · zugx", async ({ page }) => {
   await expect(page).toHaveTitle(/ · Tirol · .+ · zugx$/);
 });
 
+test("document titles: every page, its subviews and the way back", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.addInitScript(() => localStorage.setItem("zugx:lang", "en"));
+  for (const [path, title] of [
+    ["/", "zugx"],
+    ["/s?q=Linz", "Search · Linz · zugx"],
+    ["/stations", "Stations · zugx"],
+    ["/station/8100013", /^Departures · Linz.* · zugx$/],
+    ["/station/8100013?arr", /^Arrivals · Linz.* · zugx$/],
+    ["/station/8100013/clock?d=2027-03-09", /^Node clock · Linz.* · zugx$/],
+    ["/station/8100013/tracks?d=2027-03-09", /^Track occupancy · Linz.* · zugx$/],
+    ["/station/8100013/plan?d=2027-03-09", /^Departure poster · Linz.* · zugx$/],
+    ["/j/8100013/8100002", /^Linz.* → Salzburg.* · zugx$/],
+    ["/trip/x", /^.+ · zugx$/],
+    ["/train/RJX-162?d=2027-03-09", /^.+ · 2027-03-09 · zugx$/],
+    ["/trains?land=at", "Train index · Austria · zugx"],
+    ["/trains/all/rjx?land=at", "Train index · Austria · RJX · zugx"],
+    ["/trains?land=at&g=night", "Train index · Austria · Night · zugx"],
+    ["/stats?by=op&d=2027-03-09&land=at", "Statistics · Operator · 2027-03-09 · zugx"],
+    ["/radar", /^Live radar.* · zugx$/],
+    ["/him?typ=ausfall,sev", /· Cancellation, Replacement service · zugx$/],
+    ["/netz?region=AT-7&day=sunday&land=at", "Netzgrafik · Tirol · Sun/holiday · zugx"],
+    ["/bf", "Graphic timetable · zugx"],
+    [
+      "/bf/400?d=2027-03-09&plan=reserve",
+      /^Graphic timetable · 400 .+ · Running-time reserve · zugx$/,
+    ],
+    ["/bf/400?d=2027-03-09&train=RJX-162", /^Graphic timetable · 400 .+ · RJX 162 · zugx$/],
+    ["/buchfahrplan/RJX-162", /· RJX 162 · zugx$/],
+    ["/kursbuch?d=2027-03-09", "Timetable book · 2027-03-09 · zugx"],
+    ["/planung", /^Planning.* · zugx$/],
+    ["/vzg", "VzG chart · zugx"],
+    ["/help", "Help · zugx"],
+    ["/imprint", "Imprint · zugx"],
+    ["/privacy", "Privacy · zugx"],
+    ["/copyright", "Copyright & data sources · zugx"],
+    ["/no/such/page", "404 · zugx"],
+  ] as const)
+    await test.step(path, async () => {
+      await page.goto(path);
+      await expect(page).toHaveTitle(title);
+    });
+  // inside the app: a page doesn't keep the title of the one before
+  await page.goto("/help");
+  await page.locator('a[href="/imprint"]').first().click();
+  await expect(page).toHaveTitle("Imprint · zugx");
+  await page.goBack();
+  await expect(page).toHaveTitle("Help · zugx");
+});
+
 test("bildfahrplan planning: running-time reserve", async ({ page }) => {
   // a smaller sheet than the Westbahn: loads quickly also on slow CI runners
   await page.goto("/bf/101?from=6&h=4&d=2027-03-09&plan=reserve");

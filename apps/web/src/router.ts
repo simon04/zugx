@@ -1,21 +1,7 @@
 import { useLocalStorage, usePreferredReducedMotion } from "@vueuse/core";
 import { nextTick } from "vue";
 import { createRouter, createWebHistory } from "vue-router";
-import { t, type MessageKey } from "./i18n/index.ts";
 import { country, linkCountry, needsCountry } from "./lib/country.ts";
-
-const TITLES: Record<string, MessageKey> = {
-  "/trains": "nav.trains",
-  "/radar": "nav.radar",
-  "/bf": "nav.bildfahrplan",
-  "/vzg": "nav.vzg",
-  "/netz": "nav.netz",
-  "/him": "nav.him",
-  "/help": "nav.help",
-  "/imprint": "common.imprint",
-  "/privacy": "common.privacy",
-  "/copyright": "common.copyright",
-};
 
 /** the element a #hash names, if there is one (a malformed escape names none) */
 function hashTarget(hash: string): HTMLElement | null {
@@ -92,16 +78,6 @@ export const router = createRouter({
 router.beforeEach((to) => {
   if (!needsCountry(to) || linkCountry(to.query)) return;
   return { path: to.path, hash: to.hash, query: { ...to.query, land: country.value } };
-});
-
-// document title per page (detail pages set a more specific title themselves)
-router.afterEach((to, from) => {
-  // query changes on the same page (filters, date, section …): the page's own title stays
-  if (to.path === from.path && from.matched.length) return;
-  const key = Object.entries(TITLES).find(
-    ([p]) => to.path === p || to.path.startsWith(`${p}/`),
-  )?.[1];
-  document.title = key ? `${t(key)} · zugx` : "zugx";
 });
 
 // Start page: the search, or the radar if that was used more recently than the search (feedback:

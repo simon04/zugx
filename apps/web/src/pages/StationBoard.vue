@@ -11,6 +11,7 @@ import Remarks from "../components/Remarks.vue";
 import SortHeader from "../components/SortHeader.vue";
 import StationFacilities from "../components/StationFacilities.vue";
 import Status from "../components/Status.vue";
+import { t as translate } from "../i18n/index.ts";
 import { api } from "../lib/api.ts";
 import { useAsync } from "../lib/async.ts";
 import { fromLocalInput, hhmm, instant, ms, toLocalInput } from "../lib/format.ts";
@@ -34,7 +35,10 @@ const products = computed(() =>
   typeof route.query.p === "string" ? Number(route.query.p) : RAIL_CLS,
 );
 const name = ref("");
-usePageTitle(() => [name.value]);
+usePageTitle(() => [
+  translate(arrivals.value ? "board.arrivals" : "board.departures"),
+  name.value || id.value,
+]);
 const sel = ref(-1);
 const expanded = ref<string>();
 const auto = ref(true);

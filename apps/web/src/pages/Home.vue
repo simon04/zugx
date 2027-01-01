@@ -5,8 +5,10 @@ import StationInput from "../components/StationInput.vue";
 import { toLocalInput } from "../lib/format.ts";
 import { addRecent, addRecentJourney, state, type SavedStation } from "../lib/store.ts";
 import { trainLink } from "../lib/country.ts";
+import { usePageTitle } from "../lib/title.ts";
 
 const router = useRouter();
+usePageTitle(() => []);
 const from = ref<SavedStation>();
 const to = ref<SavedStation>();
 const via = ref<SavedStation>();
