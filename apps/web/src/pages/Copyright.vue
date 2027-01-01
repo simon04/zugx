@@ -101,8 +101,7 @@ const HR_NOTICE =
         <a href="https://www.naturalearthdata.com/">Natural Earth</a> (<a
           href="https://www.naturalearthdata.com/about/terms-of-use/"
           rel="license"
-          >{{ t("copyright.publicDomain") }}</a
-        >)
+          >{{ t("copyright.publicDomain") }}</a>)
       </li>
       <li>
         {{ t("copyright.terrain") }}: <a href="https://mapterhorn.com/attribution">Mapterhorn</a> —
