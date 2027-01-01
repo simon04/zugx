@@ -47,9 +47,13 @@ async function stopsIn(m: TripMatch, inCountry: string): Promise<boolean> {
   return !!trip?.stopovers.some((x) => countryOfStation(x.stop.id) === inCountry);
 }
 
+/** the sources don't agree which is which: EC 205 Kraków – Wien was the IC 205 in Austria's 2026 */
+const ALIAS: Record<string, string> = { IC: "EC", EC: "IC" };
+
 /**
  * the trains of a name in a country's timetable on a day (several: the number exists more than
- * once, see entriesOf); empty if the index doesn't have it or doesn't cover the day
+ * once, see entriesOf), an IC also as EC and vice versa; empty if the index doesn't have it or
+ * doesn't cover the day
  */
 export async function indexEntries(
   name: string,
@@ -64,8 +68,10 @@ export async function indexEntries(
   for (const full of [false, true]) {
     const idx = await loadTrains(year, full, inCountry);
     if (!idx || date < idx.begin || date > idx.end) continue;
-    const found = entriesOf(idx, cat, nr, date, at);
-    if (found.length) return found;
+    for (const c of [cat, ALIAS[cat.toUpperCase()]]) {
+      const found = c ? entriesOf(idx, c, nr, date, at) : [];
+      if (found.length) return found;
+    }
   }
   return [];
 }
