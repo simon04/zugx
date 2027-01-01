@@ -1,0 +1,39 @@
+id = "6h"
+ref = "6h"
+operator = "Société Nationale des Chemins de fer Luxembourgeois"
+gauge = "1435"
+wikidata = "Q52681532"
+from = "Pétange"
+to = "Rodange-Frontière (Mont-Saint-Martin)"
+source = "OpenStreetMap (luxembourg-261231.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 5.196
+length = 5.196
+speeds = [[0, 5.196, 100, 100]]
+curves = [[1.4, 1.56, 960], [1.75, 1.95, 530], [2.34, 2.55, 1340], [3.62, 3.84, 560], [4.5, 4.71, 560]]
+points = [
+  { km = 2.416, kind = "signal", signal = "catenary_mast,main,traversable", dir = -1 },
+  { km = 2.678, kind = "station", label = "Rodange", pos = [49.55138, 5.84519], uic = "8200940" },
+  { km = 3.851, kind = "station", label = "Lamadelaine", pos = [49.55342, 5.86087], uic = "8200143" },
+  { km = 5.196, kind = "station", label = "Pétange", pos = [49.55438, 5.87922], uic = "8200930" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 3.93, kmTo = 3.962, length = 32 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "ilkmHozmb@gGa\\y[gsAiFi]wB_y@_NqcBbA}lAcFaq@", v = 100 },
+]
+posts = [[0, 49.54325, 5.81048], [1, 49.54723, 5.8229], [2, 49.55051, 5.83568], [3, 49.55186, 5.84935], [4, 49.55329, 5.86293], [5, 49.55374, 5.87666]]
+
+[[connections]]
+km = 5.196
+station = "Pétange"
+lines = [
+  { id = "6f", ref = "6f", km = 0 },
+  { id = "7", ref = "7", km = 19.866 },
+]

@@ -779,6 +779,53 @@ fixups = [
   "update stops set parent_station = '00000' || substr(stop_id, 4, 7) where length(stop_id) = 12 and stop_id like '000%' and substr(stop_id, 4, 1) <> '0'",
 ]
 
+[lu]
+name = { de = "Luxemburg", en = "Luxembourg", it = "Lussemburgo", sl = "Luksemburg", es = "Luxemburgo", fr = "Luxembourg", ro = "Luxemburg", hr = "Luksemburg", fi = "Luxemburg", nb = "Luxembourg", sv = "Luxemburg", da = "Luxembourg", et = "Luksemburg", lv = "Luksemburga", lt = "Liuksemburgas", hu = "Luxemburg" }
+uic = "82"
+timezone = "Europe/Luxembourg"
+# ATP's GTFS of all public transport (CC BY 4.0, data.public.lu; anonymous, new about weekly, about
+# six months ahead; the file's URL changes, docs/data-flow.md has the lookup):
+#   vp run gtfs:rail -- .cache/lu-download/gtfs-<from>-<to>.zip .cache/lu-rail
+# Trains end at the first station abroad (Thionville, Longwy, Arlon, Gouvy, Trier).
+feeds = [".cache/lu-rail"]
+# https://download.geofabrik.de/europe/luxembourg-latest.osm.pbf
+osm = "luxembourg"
+# CFL's line numbers on the ways ("1" Nordstrecke, "6a", "6f"); the German, French and Belgian
+# lines in the extract have longer ones
+lineRef = '^[1-7][a-k]?$'
+# km positions only here and there: the lines' ends from their ways
+osmFewPositions = 0.9
+# the stations' names from the feed, cleaned below. Thionville's entry in gtfs-hafas-map.toml is set
+# by hand (HAFAS 8700059 lies 2.6 km off the station, so the lookup rejects it); the build keeps it
+gtfsStationNames = true
+day = "2027-01-12"
+licence = { name = "CC BY 4.0", url = "https://creativecommons.org/licenses/by/4.0/", source = "Administration des transports publics (data.public.lu), modified by zugx", page = "https://data.public.lu/fr/datasets/horaires-et-arrets-des-transport-publics-gtfs/" }
+fixups = [
+  # the category is the route's short name (RB, RE, IC, TER, TGV), the number is zero-padded ("02800")
+  """
+  update trips set trip_short_name = (
+    select r.route_short_name || ' ' || cast(cast(trim(trips.trip_short_name) as integer) as text)
+    from routes r where r.route_id = trips.route_id)
+  where trim(coalesce(trip_short_name, '')) <> ''
+  """,
+  # "Mersch, Gare", "Belval (Université), Gare", "Trier, Hauptbahnhof" → as CFL writes them:
+  # Mersch, Belval-Université, Trier Hbf
+  "update stops set stop_name = replace(replace(stop_name, ' (', '-'), '), Gare', '') where stop_name like '%), Gare'",
+  """
+  update stops set stop_name = case stop_name
+    when 'Wecker-Gare, Gare' then 'Wecker'
+    when 'Dudelange, Gare-Burange' then 'Dudelange-Burange'
+    when 'Rodange-Gr.' then 'Rodange-Frontière'
+    else replace(replace(replace(replace(replace(stop_name, ', Gare Centrale', ''), ', Gare SNCF', ''),
+      ', Gare', ''), ', Hauptbahnhof', ' Hbf'), ', ', ' ') end
+  """,
+  """
+  update trips set trip_headsign = (
+    select s.stop_name from stop_times st join stops s using (stop_id)
+     where st.trip_id = trips.trip_id order by st.stop_sequence desc limit 1)
+  """,
+]
+
 [ee]
 name = { de = "Estland", en = "Estonia", it = "Estonia", sl = "Estonija", es = "Estonia", fr = "Estonie", ro = "Estonia", hr = "Estonija", fi = "Viro", nb = "Estland", sv = "Estland", da = "Estland", et = "Eesti", lv = "Igaunija", lt = "Estija", hu = "Észtország" }
 uic = "26"

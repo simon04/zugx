@@ -1,0 +1,63 @@
+id = "6j"
+ref = "6j"
+operator = "Société Nationale des Chemins de fer Luxembourgeois"
+gauge = "1435"
+wikidata = "Q52681528"
+from = "Pétange"
+to = "Rodange-Frontière (Athus)"
+source = "OpenStreetMap (luxembourg-261231.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = -0.043
+kmTo = 4.061
+length = 4.101
+speeds = [[-0.043, 2.886, 100, 100], [2.886, 3.199, "", ""], [3.199, 4.061, 70, ""]]
+curves = [[0.448, 0.648, 560], [1.308, 1.528, 550], [2.568, 2.878, 2880], [3.209, 3.448, 570], [3.457, 3.524, 2900], [3.534, 3.961, 290]]
+points = [
+  { km = -0.043, kind = "station", label = "Pétange", pos = [49.55438, 5.87922], uic = "8200930" },
+  { km = 1.301, kind = "station", label = "Lamadelaine", pos = [49.55342, 5.86087], uic = "8200143" },
+  { km = 2.447, kind = "station", label = "Rodange", pos = [49.55138, 5.84519], uic = "8200940" },
+  { km = 2.557, kind = "signal", signal = "catenary_mast,stop", dir = 1 },
+  { km = 2.564, kind = "signal", label = "H 102", signal = "catenary_mast,main,speed_limit_distant,traversable", dir = 1 },
+  { km = 3.2, kind = "signal", signal = "catenary_mast,speed_limit,switch", dir = 1 },
+  { km = 3.247, kind = "signal", signal = "catenary_mast,shunting", dir = 1 },
+  { km = 3.283, kind = "signal", signal = "catenary_mast,wrong_road", dir = 1 },
+  { km = 3.291, kind = "signal", signal = "catenary_mast,workrules", dir = 1 },
+  { km = 3.302, kind = "signal", signal = "catenary_mast,speed_limit", dir = 1 },
+  { km = 3.312, kind = "signal", signal = "catenary_mast,distant", dir = 1 },
+  { km = 3.56, kind = "signal", signal = "catenary_mast,speed_limit_distant", dir = 1 },
+  { km = 3.621, kind = "signal", signal = "catenary_mast,radio", dir = 1 },
+  { km = 3.623, kind = "signal", signal = "catenary_mast,electricity", dir = 1 },
+  { km = 4.014, kind = "signal", signal = "catenary_mast", dir = -1 },
+  { km = 4.039, kind = "signal", signal = "catenary_mast,electricity", dir = 1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 1.191, kmTo = 1.223, length = 32 },
+  { kind = "bridge", kmFrom = 3.745, kmTo = 3.756, length = 11 },
+  { kind = "bridge", kmFrom = 4.048, kmTo = 4.061, length = 13 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "wammHiupb@rCsAdCqCzAuDx@qFAoIqCkSa@gK", v = 70 },
+  { line = "}ylmH{trb@e@cY" },
+  { line = "c{lmH_osb@w@oUwMcbBbA_mAuFyp@", v = 100 },
+]
+posts = [[4, 49.55127, 5.82528], [3, 49.55067, 5.83778], [2, 49.55219, 5.85142], [1, 49.55324, 5.86505], [0, 49.55418, 5.87868]]
+
+[[connections]]
+km = -0.043
+station = "Pétange"
+lines = [
+  { id = "6f", ref = "6f", km = 0 },
+  { id = "6h", ref = "6h", km = 5.196 },
+  { id = "7", ref = "7", km = 19.866 },
+]
+
+[[connections]]
+km = 2.447
+station = "Rodange"
+lines = [
+  { id = "6h", ref = "6h", km = 2.678 },
+]

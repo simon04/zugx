@@ -1,0 +1,50 @@
+id = "4"
+ref = "4"
+name = "Ligne Luxembourg - Oetrange"
+operator = "CFL"
+gauge = "1435"
+source = "OpenStreetMap (luxembourg-261231.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 11.657
+length = 11.657
+speeds = [[0, 0.196, "", ""], [0.196, 1.363, 80, 80], [1.363, 11.657, 100, 100]]
+curves = [[0.35, 0.8, 530], [2.18, 2.46, 540], [2.72, 3.03, 500], [3.91, 4.13, 1070], [5.8, 6.13, 470], [7.86, 8.08, 1080], [9.69, 10.19, 520]]
+points = [
+  { km = 11.162, kind = "station", label = "Oetrange", pos = [49.60273, 6.25802], uic = "8270830" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 0.479, kmTo = 0.508, length = 30 },
+  { kind = "bridge", kmFrom = 0.638, kmTo = 0.656, length = 18 },
+  { kind = "bridge", kmFrom = 0.779, kmTo = 0.791, length = 12 },
+  { kind = "bridge", kmFrom = 0.886, kmTo = 0.897, length = 11 },
+  { kind = "bridge", kmFrom = 1.047, kmTo = 1.058, length = 10 },
+  { kind = "bridge", kmFrom = 1.185, kmTo = 1.196, length = 11 },
+  { kind = "bridge", kmFrom = 1.381, kmTo = 1.399, length = 18 },
+  { kind = "bridge", kmFrom = 1.635, kmTo = 1.673, length = 38 },
+  { kind = "tunnel", kmFrom = 4.957, kmTo = 5.602, length = 645, name = "Tunnel de Syren" },
+  { kind = "bridge", kmFrom = 6.041, kmTo = 6.057, length = 16 },
+  { kind = "bridge", kmFrom = 8.811, kmTo = 8.832, length = 21 },
+  { kind = "bridge", kmFrom = 9.755, kmTo = 9.781, length = 27 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "e}lmHoind@iHaH" },
+  { line = "ofmmHqrnd@sKuJkE}JeBcJoHmo@", v = 80 },
+  { line = "efnmHweqd@qL_dA", v = 100 },
+  { line = "wsnmHwjsd@OyA", tunnel = true, v = 100 },
+  { line = "gtnmHqmsd@]{KvAm`@IgJuUuwAkJcpA", v = 100 },
+  { line = "ytomH}pzd@sFsu@", tunnel = true, v = 100 },
+  { line = "m|omHqg|d@}BwWsC}JmmAspBo{@ssBgEkHgEiDeHcBwkAqE_Gu@", v = 100 },
+]
+posts = [[0, 49.55107, 6.14056], [1, 49.55668, 6.15051], [2, 49.5593, 6.16377], [3, 49.5599, 6.17737], [4, 49.56327, 6.19023], [5, 49.56517, 6.20377], [6, 49.56737, 6.21717], [7, 49.57386, 6.22675], [8, 49.5804, 6.23627], [9, 49.58602, 6.2471], [10, 49.5921, 6.25709], [11, 49.60105, 6.25813]]
+
+[[connections]]
+km = 11.162
+station = "Oetrange"
+lines = [
+  { id = "3", ref = "3", km = 12.041 },
+]

@@ -1,0 +1,59 @@
+id = "6b"
+ref = "6b"
+operator = "Société Nationale des Chemins de fer Luxembourgeois"
+gauge = "1435"
+wikidata = "Q801958"
+from = "Bettembourg"
+to = "Volmerange-les-Mines"
+source = "OpenStreetMap (luxembourg-261231.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0.066
+kmTo = 7.013
+length = 6.949
+speeds = [[0.066, 0.312, "", ""], [0.312, 7.013, 80, 80]]
+curves = [[0.174, 0.254, 330], [0.264, 0.444, 850], [1.004, 1.384, 770], [1.654, 1.844, 980], [2.474, 2.674, 690], [2.754, 3.044, 410], [3.124, 3.324, 680], [3.964, 4.226, 990], [4.474, 4.642, 530], [5.307, 5.436, 350], [5.446, 5.614, 2080], [6.388, 6.556, 860]]
+points = [
+  { km = 0.066, kind = "station", label = "Bettembourg", pos = [49.51654, 6.10155], uic = "8200603" },
+  { km = 0.087, kind = "signal", label = "Vb 3", signal = "catenary_mast,minor,traversable", dir = 1 },
+  { km = 2.959, kind = "halt", label = "Burange", uic = "8200002", pos = [49.49239, 6.08619] },
+  { km = 2.98, kind = "stop", label = "Dudelange-Burange", pos = [49.4922, 6.08619] },
+  { km = 3.853, kind = "signal", signal = "catenary_mast,distant", dir = 1 },
+  { km = 3.93, kind = "signal", signal = "catenary_mast,distant", dir = 1 },
+  { km = 3.941, kind = "signal", signal = "catenary_mast,stop", dir = -1 },
+  { km = 3.967, kind = "signal", signal = "catenary_mast,stop", dir = -1 },
+  { km = 3.979, kind = "signal", signal = "catenary_mast,distant", dir = 1 },
+  { km = 3.985, kind = "stop", label = "Dudelange-Ville", pos = [49.48342, 6.0831], uic = "8200613" },
+  { km = 4.023, kind = "signal", signal = "catenary_mast,crossing_info", dir = 1 },
+  { km = 4.025, kind = "signal", signal = "catenary_mast,stop", dir = 1 },
+  { km = 4.029, kind = "signal", signal = "catenary_mast,station_distant", dir = 1 },
+  { km = 4.075, kind = "signal", signal = "catenary_mast,crossing_info", dir = -1 },
+  { km = 4.127, kind = "signal", signal = "catenary_mast,distant", dir = 1 },
+  { km = 4.535, kind = "stop", label = "Dudelange-Centre", pos = [49.47869, 6.08214], uic = "8200003" },
+  { km = 5.226, kind = "station", label = "Dudelange-Usines", uic = "8270370", pos = [49.47269, 6.07938] },
+  { km = 5.228, kind = "stop", label = "Dudelange (Usines)", pos = [49.47266, 6.07949] },
+  { km = 6.693, kind = "signal", label = "F", signal = "catenary_mast,main,traversable", dir = -1 },
+  { km = 7.013, kind = "stop", label = "Volmerange-les-Mines", pos = [49.45656, 6.079] },
+]
+structures = [
+  { kind = "tunnel", kmFrom = 2.022, kmTo = 2.115, length = 94 },
+  { kind = "bridge", kmFrom = 3.336, kmTo = 3.356, length = 20 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "onzlHwhbd@s]yAsr@fCeI[}j@_SoY}Bmk@cRaQiBmDuB_LsMmTcO", v = 80 },
+  { line = "wwbmH_ydd@wCoB", tunnel = true, v = 80 },
+  { line = "o|bmHo|dd@uLqIeReSmDeC}HcCqg@sI", v = 80 },
+  { line = "iuemHenfd@sEwBsEy@" },
+]
+posts = [[7, 49.45667, 6.07902], [7, 49.45667, 6.07902], [6, 49.46572, 6.079], [5, 49.47464, 6.0804], [4, 49.4833, 6.08298], [3, 49.49202, 6.08615], [2, 49.49993, 6.09253], [1, 49.50787, 6.09875]]
+
+[[connections]]
+km = 0.066
+station = "Bettembourg"
+lines = [
+  { id = "6", ref = "6", km = 5.154 },
+  { id = "6a", ref = "6a", km = 0.329 },
+]

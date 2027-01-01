@@ -1,0 +1,58 @@
+id = "6a"
+ref = "6a"
+operator = "CFL"
+gauge = "1435"
+source = "OpenStreetMap (luxembourg-261231.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 0
+kmTo = 9.801
+length = 9.801
+speeds = [[0, 1.601, "", ""], [1.601, 5.597, 100, 100], [5.597, 5.728, "", ""], [5.728, 8.402, 100, 100], [8.402, 9.468, "", ""], [9.468, 9.801, 90, 90]]
+curves = [[0.22, 0.33, 750], [0.34, 0.41, 610], [0.42, 0.95, 260], [0.96, 1.02, 1360], [1.1, 1.52, 530], [2.26, 2.48, 920], [3.45, 3.66, 660], [3.88, 4.16, 530], [4.4, 4.66, 550], [5.78, 6.17, 490], [6.63, 6.83, 740], [7.79, 8.01, 560], [8.58, 8.78, 540]]
+points = [
+  { km = 0.275, kind = "signal", label = "Vv / Vb 5c", signal = "catenary_mast,main,speed_limit_distant,traversable,wrong_road", dir = -1 },
+  { km = 0.329, kind = "station", label = "Bettembourg", pos = [49.51654, 6.10155], uic = "8200603" },
+  { km = 4.151, kind = "station", label = "Noertzange", pos = [49.50803, 6.05085], uic = "8270800" },
+  { km = 7.442, kind = "station", label = "Schifflange", pos = [49.50639, 6.00973], uic = "8200630" },
+  { km = 9.801, kind = "station", label = "Esch-sur-Alzette", pos = [49.49391, 5.98508], uic = "8200640" },
+]
+structures = [
+  { kind = "bridge", kmFrom = 5.583, kmTo = 5.597, length = 15 },
+  { kind = "bridge", kmFrom = 6.815, kmTo = 6.826, length = 11 },
+  { kind = "bridge", kmFrom = 9.452, kmTo = 9.468, length = 17 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "utfmH_yfd@`Y|GpCjC|A|Eb@fHU|FqGvT}A`KUtIb@|L" },
+  { line = "w}emHcycd@pDd{@v@`JdStwAhL~_@~A|MfA~WC~I_MfuA", v = 100 },
+  { line = "y}dmH_oyc@{@~I" },
+  { line = "u_emH_dyc@w@~LZlLnOvu@hOzzAtAtGzLv^", v = 100 },
+  { line = "eocmHomrc@jIlTx\\fc@" },
+  { line = "_gbmHyspc@dMvQ", v = 90 },
+]
+posts = [[0, 49.51899, 6.10208], [1, 49.51411, 6.09453], [2, 49.51482, 6.08126], [3, 49.51248, 6.06795], [4, 49.50867, 6.05549], [5, 49.50889, 6.04194], [6, 49.51074, 6.02845], [7, 49.50744, 6.01563], [8, 49.50477, 6.00246], [9, 49.49906, 5.99192]]
+
+[[connections]]
+km = 0.329
+station = "Bettembourg"
+lines = [
+  { id = "6", ref = "6", km = 5.154 },
+  { id = "6b", ref = "6b", km = 0.066 },
+]
+
+[[connections]]
+km = 4.151
+station = "Noertzange"
+lines = [
+  { id = "6c", ref = "6c", km = 4.128 },
+]
+
+[[connections]]
+km = 9.801
+station = "Esch-sur-Alzette"
+lines = [
+  { id = "6f", ref = "6f", km = 15.775 },
+]

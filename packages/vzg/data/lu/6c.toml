@@ -1,0 +1,43 @@
+id = "6c"
+ref = "6c"
+operator = "Société Nationale des Chemins de fer Luxembourgeois"
+gauge = "1435"
+wikidata = "Q4442849"
+from = "Noertzange"
+to = "Rumelange"
+source = "OpenStreetMap (luxembourg-261231.osm.pbf), © OpenStreetMap contributors, ODbL 1.0"
+
+[[tracks]]
+track = "1"
+kmFrom = 4.106
+kmTo = 10.008
+length = 5.879
+speeds = [[4.106, 4.23, 75, 75], [4.23, 4.421, "", ""], [4.421, 10.008, 75, 75]]
+curves = [[4.206, 4.396, 390], [4.656, 4.836, 650], [5.216, 5.546, 840], [5.786, 6.056, 480], [6.196, 6.506, 510], [6.696, 6.936, 530], [7.566, 7.756, 770], [8.246, 8.426, 390], [8.476, 8.806, 490], [8.956, 9.346, 530], [9.486, 9.876, 480]]
+points = [
+  { km = 4.128, kind = "station", label = "Noertzange", pos = [49.50803, 6.05085], uic = "8270800" },
+  { km = 7.049, kind = "station", label = "Kayl", pos = [49.48574, 6.0354], uic = "8270640" },
+  { km = 7.979, kind = "station", label = "Tétange", pos = [49.4774, 6.03498] },
+  { km = 9.884, kind = "station", label = "Rumelange", pos = [49.46031, 6.03267], uic = "8270910" },
+  { km = 9.896, kind = "signal", signal = "catenary_mast,minor,traversable", dir = 1 },
+  { km = 9.969, kind = "signal", label = "311 II", signal = "catenary_mast,minor,traversable", dir = -1 },
+]
+structures = [
+  { kind = "bridge", kmFrom = 4.86, kmTo = 4.932, length = 72 },
+  { kind = "bridge", kmFrom = 8.294, kmTo = 8.303, length = 10 },
+]
+
+[tracks.geo]
+segments = [
+  { line = "_pdmH_w|c@j@nI", v = 75 },
+  { line = "sndmHol|c@|@rEpBlF" },
+  { line = "cidmHm~{c@rKhU~VdZhIjFpR|F`FDzRsC~Dn@|SfHbm@u@xc@tFdPyA~D|@bMrGlEjAzFCfNaEfE[pF`AtHlE", v = 75 },
+]
+posts = [[5, 49.50318, 6.04109], [6, 49.49498, 6.03626], [7, 49.48618, 6.03525], [8, 49.47722, 6.03488], [9, 49.46847, 6.03308], [10, 49.45997, 6.03248]]
+
+[[connections]]
+km = 4.128
+station = "Noertzange"
+lines = [
+  { id = "6a", ref = "6a", km = 4.151 },
+]

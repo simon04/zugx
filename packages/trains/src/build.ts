@@ -76,6 +76,8 @@ const OPERATORS: [RegExp, string][] = [
   [/sihltal-zürich-uetliberg/i, "szu"],
   [/chemins de fer français/i, "sncf"],
   [/^db\b|deutsche bahn/i, "db"],
+  // Luxembourg
+  [/chemins de fer luxembourgeois|^cfl\b/i, "cfl"],
 ];
 
 export function operatorSlug(agencyName: string): string {
