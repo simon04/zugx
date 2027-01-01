@@ -430,6 +430,8 @@ export default {
     total: "Summe",
     none: "Keine Statistik für dieses Land.",
     showAll: "Alle {n} zeigen",
+    regionNote:
+      "Bundesland oder Region: nur die Kilometer, Stunden und Halte darin; ein Zug über die Grenze zählt mit seinem Anteil.",
     note: "Zug-km aus der Streckenlänge der Fahrplandaten (sonst aus dem Linienverlauf oder der Luftlinie zwischen den Bahnhöfen), Zugstunden von der ersten Abfahrt bis zur letzten Ankunft. Züge: verschiedene Zugnummern; Fahrten: Züge × Verkehrstage; Betriebstage: Tage mit mindestens einer Fahrt.",
     by: {
       cat: "Gattung",

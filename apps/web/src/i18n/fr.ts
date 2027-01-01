@@ -439,6 +439,8 @@ export default {
     total: "Total",
     none: "Pas de statistiques pour ce pays.",
     showAll: "Tout afficher ({n})",
+    regionNote:
+      "Région : seulement les kilomètres, heures et arrêts qui s’y trouvent ; un train qui franchit la limite compte pour sa part.",
     note: "Trains-km d’après la longueur du parcours dans les données horaires (à défaut, le tracé ou la distance à vol d’oiseau entre les gares), trains-heures du premier départ à la dernière arrivée. Trains : numéros de train distincts ; circulations : trains × jours de circulation ; jours d’exploitation : jours avec au moins une circulation.",
     by: {
       cat: "Catégorie",

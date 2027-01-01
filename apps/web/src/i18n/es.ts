@@ -428,6 +428,8 @@ export default {
     total: "Total",
     none: "No hay estadísticas para este país.",
     showAll: "Mostrar los {n}",
+    regionNote:
+      "Región: solo los kilómetros, horas y paradas dentro de ella; un tren que cruza el límite cuenta con su parte.",
     note: "Tren-km según la longitud del recorrido en los datos del horario (si no, la geometría o la línea recta entre las estaciones); horas-tren desde la primera salida hasta la última llegada. Trenes: números de tren distintos; circulaciones: trenes × días de circulación; días de servicio: días con al menos una circulación.",
     by: {
       cat: "Categoría",

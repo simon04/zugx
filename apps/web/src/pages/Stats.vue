@@ -1,11 +1,12 @@
 <script setup lang="ts">
-// Timetable statistics (/stats?d=&by=&scope=): train-km, train-hours, trains and operating days
+// Timetable statistics (/stats?d=&by=&scope=&region=AT-7): train-km, train-hours, trains and operating days
 // per category, operator or line, scheduled stops per station, for one day or the timetable
-// year, from packages/netz/data[/<country>]/stats-<year>.toml (netz:build). Sortable, with a
+// year, of the country or only what runs in one federal state, from
+// packages/netz/data[/<country>]/{stats,region-stats}-<year>.toml (netz:build). Sortable, with a
 // total row and CSV download. See docs/planning-features.md.
 import { computed, ref, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import type { StatsFile, StatsStation } from "@zugx/netz/stats";
+import type { StatsFile, StatsRegions, StatsStation } from "@zugx/netz/stats";
 import { useI18n } from "../i18n/index.ts";
 import { addDays, daysBetween, viennaDate } from "../lib/format.ts";
 import { country, ofCountry, usableFiles } from "../lib/country.ts";
@@ -16,6 +17,12 @@ import { usePageTitle } from "../lib/title.ts";
 
 const files = usableFiles(
   import.meta.glob<{ default: StatsFile }>("../../../../packages/netz/data/**/stats-*.toml"),
+);
+/** the parts of the trains per federal state, loaded when one is chosen */
+const regionFiles = usableFiles(
+  import.meta.glob<{ default: StatsRegions }>(
+    "../../../../packages/netz/data/**/region-stats-*.toml",
+  ),
 );
 /** the train rows of a station (delta-encoded, as stationRows of @zugx/netz/stats) */
 function stationRows(s: StatsStation): number[] {
@@ -47,7 +54,7 @@ const mine = computed(() =>
     .map(([p, load]) => ({ year: Number(/stats-(\d{4})/.exec(p)?.[1]), load }))
     .sort((a, b) => b.year - a.year),
 );
-const data = shallowRef<StatsFile & { year: number }>();
+const data = shallowRef<StatsFile & { year: number; country: string }>();
 const loading = ref(false);
 const qDate = computed(() =>
   typeof route.query.d === "string" && /^\d{4}-\d\d-\d\d$/.test(route.query.d)
@@ -57,16 +64,18 @@ const qDate = computed(() =>
 watch(
   [mine, qDate],
   async ([list, d]) => {
+    const c = country.value;
     const y = Number(d.slice(0, 4));
     const pick = list.find((f) => f.year === (d.slice(5) >= "12-13" ? y + 1 : y)) ?? list[0];
     if (!pick) {
       data.value = undefined;
       return;
     }
-    if (data.value?.year === pick.year && data.value.begin) return;
+    if (data.value?.year === pick.year && data.value.country === c) return;
     loading.value = true;
     try {
-      data.value = { ...(await pick.load()).default, year: pick.year };
+      const file = (await pick.load()).default;
+      if (c === country.value) data.value = { ...file, year: pick.year, country: c };
     } finally {
       loading.value = false;
     }
@@ -83,13 +92,50 @@ const weekday = computed(() =>
 );
 const setDate = (d?: string) => setQuery({ d });
 
+// ---- federal state (?region=AT-7): only the kilometres, minutes and stops in it ----
+const regions = computed(() =>
+  (data.value?.regions ?? [])
+    .map(([code, name], i) => ({ code, name, i }))
+    .sort((a, b) => a.name.localeCompare(b.name)),
+);
+const region = computed(() => regions.value.find((r) => r.code === route.query.region));
+const split = shallowRef<{ of: StatsFile; file: StatsRegions }>();
+watch(
+  [data, region],
+  async ([d, r]) => {
+    if (!d || !r || split.value?.of === d) return;
+    const load = Object.entries(ofCountry(regionFiles, d.country)).find(([p]) =>
+      p.endsWith(`/region-stats-${d.year}.toml`),
+    )?.[1];
+    const file = (await load?.())?.default;
+    if (file && data.value === d) split.value = { of: d, file };
+  },
+  { immediate: true },
+);
+/** the chosen state's file is still loading: no zeros meanwhile */
+const splitting = computed(() => !!region.value && split.value?.of !== data.value);
+/** per train row its 0.1 km and minutes in the chosen state (the whole country: all of them) */
+const parts = computed<([km10: number, min: number] | undefined)[]>(() => {
+  const d = data.value;
+  if (!d) return [];
+  const r = region.value;
+  if (!r) return d.trains.map((x) => [x[2], x[3]]);
+  if (split.value?.of !== d) return []; // loading
+  return split.value.file.trains.map((s, k) => {
+    const x = d.trains[k]!;
+    if (typeof s === "number") return s === r.i ? [x[2], x[3]] : undefined;
+    for (let j = 0; j < s.length; j += 3) if (s[j] === r.i) return [s[j + 1]!, s[j + 2]!];
+    return undefined;
+  });
+});
+
 // operator per train from the full train index of the year
 const ops = shallowRef<Map<string, string>>(new Map());
 watch(
-  () => data.value?.year,
-  async (y) => {
-    if (!y) return;
-    const idx = await loadTrains(y, true, country.value);
+  data,
+  async (d) => {
+    if (!d) return;
+    const idx = await loadTrains(d.year, true, d.country);
     ops.value = new Map(idx?.trains.map((x) => [`${x.cat} ${x.nr}`, x.op]) ?? []);
   },
   { immediate: true },
@@ -141,7 +187,9 @@ const rows = computed<Row[]>(() => {
     for (let k = 0; k < bits.length; k++) r.bits[k]! |= bits[k]!;
   };
   if (by.value === "station") {
-    for (const s of d.stations) {
+    const at = region.value && split.value?.of === d ? split.value.file.stations : undefined;
+    for (const [k, s] of d.stations.entries()) {
+      if (region.value && at?.[k] !== region.value.i) continue;
       for (const i of stationRows(s)) {
         const c = cs[d.trains[i]![4]]!;
         if (year ? c.n === 0 : !c.on) continue;
@@ -151,7 +199,9 @@ const rows = computed<Row[]>(() => {
       }
     }
   } else {
-    for (const [cat, nr, km10, min, ci] of d.trains) {
+    for (const [k, [cat, nr, , , ci]] of d.trains.entries()) {
+      const part = parts.value[k];
+      if (!part) continue;
       const c = cs[ci]!;
       const runs = year ? c.n : c.on ? 1 : 0;
       if (!runs) continue;
@@ -164,8 +214,8 @@ const rows = computed<Row[]>(() => {
       const r = get(key);
       r.names.add(`${cat} ${nr}`);
       r.runs += runs;
-      r.km += (km10 / 10) * runs;
-      r.hours += (min / 60) * runs;
+      r.km += (part[0] / 10) * runs;
+      r.hours += (part[1] / 60) * runs;
       if (year) unite(r, c.bits);
     }
   }
@@ -214,7 +264,7 @@ const total = computed<Row>(() => {
   // operating days of the total: the days of any calendar in use
   let days = 0;
   if (scope.value === "year" && data.value) {
-    const used = new Set(data.value.trains.map((x) => x[4]));
+    const used = new Set(data.value.trains.filter((_, k) => parts.value[k]).map((x) => x[4]));
     const all = new Uint8Array(cals.value[0]?.bits.length ?? 0);
     for (const ci of used) {
       const b = cals.value[ci]!.bits;
@@ -238,8 +288,9 @@ const sumTrains = computed(() => {
   if (!d) return 0;
   const year = scope.value === "year";
   const s = new Set<string>();
-  for (const [cat, nr, , , ci] of d.trains) {
+  for (const [k, [cat, nr, , , ci]] of d.trains.entries()) {
     const c = cals.value[ci]!;
+    if (!parts.value[k]) continue;
     if (year ? c.n : c.on) s.add(`${cat} ${nr}`);
   }
   return s.size;
@@ -278,7 +329,7 @@ function csv() {
   const when = scope.value === "year" ? String(data.value?.year ?? "") : date.value;
   download(
     `${lines.join("\n")}\n`,
-    `zugx-stats-${country.value}-${by.value}-${when}.csv`,
+    `zugx-stats-${region.value?.code ?? country.value}-${by.value}-${when}.csv`,
     "text/csv",
   );
 }
@@ -340,11 +391,22 @@ const shown = computed(() => (showAll.value ? sorted.value : sorted.value.slice(
           {{ $t(`stats.by.${b}`) }}
         </button>
       </span>
+      <select
+        v-if="regions.length"
+        class="btn ml-2"
+        :class="region && 'btn-on'"
+        :aria-label="$t('radar.region')"
+        :value="region?.code ?? ''"
+        @change="setQuery({ region: ($event.target as HTMLSelectElement).value || undefined })"
+      >
+        <option value="">{{ $t("radar.allRegions") }}</option>
+        <option v-for="r in regions" :key="r.code" :value="r.code">{{ r.name }}</option>
+      </select>
       <button class="btn ml-auto" :disabled="!rows.length" @click="csv">CSV</button>
     </div>
 
     <p v-if="!mine.length" class="muted">{{ $t("stats.none") }}</p>
-    <p v-else-if="loading && !data" class="muted">…</p>
+    <p v-else-if="(loading && !data) || splitting" class="muted">…</p>
     <template v-else-if="data">
       <div class="overflow-x-auto">
         <table class="dense">
@@ -385,6 +447,7 @@ const shown = computed(() => (showAll.value ? sorted.value : sorted.value.slice(
         {{ $t("stats.showAll", { n: sorted.length }) }}
       </button>
       <p class="muted mt-2 text-xs">{{ $t("stats.note") }}</p>
+      <p v-if="region" class="muted text-xs">{{ $t("stats.regionNote") }}</p>
       <p v-if="data.source" class="muted text-xs">{{ data.source }}</p>
     </template>
   </section>

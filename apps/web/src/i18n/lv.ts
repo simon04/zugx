@@ -424,6 +424,8 @@ export default {
     total: "Kopā",
     none: "Šai valstij nav statistikas.",
     showAll: "Rādīt visus ({n})",
+    regionNote:
+      "Reģions: tikai kilometri, stundas un pieturas tajā; vilciens pāri robežai tiek skaitīts ar savu daļu.",
     note: "Vilcienkilometri pēc maršruta garuma saraksta datos (citādi pēc maršruta ģeometrijas vai taisnā līnijā starp stacijām), vilcienstundas no pirmās atiešanas līdz pēdējai pienākšanai. Vilcieni: atšķirīgi vilcienu numuri; reisi: vilcieni × kursēšanas dienas; kustības dienas: dienas ar vismaz vienu reisu.",
     by: {
       cat: "Kategorija",

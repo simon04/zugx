@@ -434,6 +434,8 @@ export default {
     total: "Összesen",
     none: "Ehhez az országhoz nincs statisztika.",
     showAll: "Mind megjelenítése ({n})",
+    regionNote:
+      "Régió: csak a területén lévő kilométerek, órák és megállások; a határát átlépő vonat az ottani részével számít.",
     note: "Vonatkilométer a menetrendi adatok útvonalhosszából (ennek hiányában az útvonal geometriájából vagy az állomások közti légvonalból), vonatóra az első indulástól az utolsó érkezésig. Vonatok: különböző vonatszámok; közlekedések: vonatok × közlekedési napok; üzemnapok: legalább egy közlekedéssel bíró napok.",
     by: {
       cat: "Vonatnem",

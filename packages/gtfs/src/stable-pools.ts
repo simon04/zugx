@@ -1,10 +1,11 @@
 // Keeps the index of the calendars (running-day bitsets, stored once per file) as it was, so that a
 // rebuild changes only the rows that are different: the build numbers them in order of appearance,
-// where one calendar more or less renumbers all after it. The same for the statistics' train rows.
+// where one calendar more or less renumbers all after it. The same for the statistics' train rows;
+// region-stats-<year>.toml beside them has one entry per row and is put in the same order.
 //   stable-pools.ts <directory with the data before> <data file or directory>…
 // Paths are relative to the repo, the directory with the data before has the same ones.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fromToml, toToml } from "@zugx/toml";
 
 /**
@@ -31,8 +32,9 @@ export function stablePool(before: string[], now: string[]): { pool: string[]; i
  * the statistics' trains in the order of before (the stations refer to them by index): the same
  * row first, then the same train with the same stops, then the same train; the others as in
  * stablePool. Without this one train more or less renumbers the lists of most stations.
+ * Returns the new index of each row.
  */
-function stableTrains(before: PoolFile, now: PoolFile): void {
+function stableTrains(before: PoolFile, now: PoolFile): number[] {
   // per train row its keys, the most exact first
   const keys = (f: PoolFile) => {
     const rows = f.trains as Row[];
@@ -73,15 +75,28 @@ function stableTrains(before: PoolFile, now: PoolFile): void {
     }
   }
   const { index } = stablePool(old, names);
-  const rows = now.trains as Row[];
-  const trains: Row[] = [];
-  rows.forEach((r, i) => (trains[index[i]!] = r));
-  now.trains = trains;
+  now.trains = reorder(now.trains as Row[], index);
   now.stations = now.stations!.map(([id, name, ...deltas]) => {
     let i = 0;
     const at = deltas.map((d) => index[(i += d as number)]!).sort((x, y) => x - y);
     return [id!, name!, ...at.map((x, k) => x - (at[k - 1] ?? 0))];
   });
+  return index;
+}
+
+/** the rows at their new index */
+function reorder<T>(rows: T[], index: number[]): T[] {
+  const out: T[] = [];
+  rows.forEach((r, i) => (out[index[i]!] = r));
+  return out;
+}
+
+/** the statistics' region file, its trains in the new order of the statistics' */
+export function reorderRegions(regions: string, index: number[]): string {
+  const f = fromToml<{ trains: unknown[] }>(regions);
+  if (f.trains.length !== index.length)
+    throw new Error(`region-stats: ${f.trains.length} trains, statistics: ${index.length}`);
+  return toToml({ ...f, trains: reorder(f.trains, index) });
 }
 
 type Row = (string | number | null)[];
@@ -96,8 +111,11 @@ interface PoolFile {
   stations?: Row[];
 }
 
-/** a data file with the calendars (and a sheet's texts) numbered as before */
-export function stableFile(before: string, now: string): string {
+/**
+ * a data file with the calendars (and a sheet's texts) numbered as before; `moved` gets the new
+ * index of each of the statistics' trains
+ */
+export function stableFile(before: string, now: string, moved?: (index: number[]) => void): string {
   if (before === now) return now;
   // a station's departures: written by hand, one JSON row per line
   const days = /^days = (\[.*\])$/m;
@@ -124,7 +142,10 @@ export function stableFile(before: string, now: string): string {
     for (const r of rows) r[col] = index[r[col] as number]!;
   };
   // sheets have stations as well, but no list of rows
-  if (o.stations && Array.isArray(n.stations?.[0])) stableTrains(o as PoolFile, n);
+  if (o.stations && Array.isArray(n.stations?.[0])) {
+    const index = stableTrains(o as PoolFile, n);
+    moved?.(index);
+  }
   const { pool, index } = stablePool(o.calendars, n.calendars);
   n.calendars = pool;
   if (n.texts) {
@@ -150,7 +171,11 @@ if (import.meta.main) {
     const old = join(before, f);
     if (!existsSync(old)) continue;
     const now = readFileSync(f, "utf8");
-    const text = stableFile(readFileSync(old, "utf8"), now);
+    const regions = join(dirname(f), `region-${basename(f)}`);
+    const text = stableFile(readFileSync(old, "utf8"), now, (index) => {
+      if (existsSync(regions))
+        writeFileSync(regions, reorderRegions(readFileSync(regions, "utf8"), index));
+    });
     if (text !== now) writeFileSync(f, text);
   }
 }

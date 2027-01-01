@@ -1138,3 +1138,17 @@ test("a plan is named, downloaded and uploaded again", async ({ page }) => {
   await dialog;
   await expect(name).toHaveValue("Westbahn");
 });
+
+test("statistics: only one federal state", async ({ page }) => {
+  await page.goto("/stats?d=2027-03-09&land=at");
+  const km = async () =>
+    Number((await page.locator("tfoot th").nth(2).innerText()).replace(/\D/g, ""));
+  await expect.poll(km, { timeout: 15_000 }).toBeGreaterThan(100_000);
+  const all = await km();
+  await page.locator("select", { hasText: "Tirol" }).selectOption("AT-7");
+  await expect(page).toHaveURL(/region=AT-7/);
+  // never zeros while the state's file is loading
+  await expect.poll(km, { timeout: 15_000 }).not.toBe(all);
+  expect(await km()).toBeLessThan(all / 5);
+  expect(await km()).toBeGreaterThan(all / 50);
+});

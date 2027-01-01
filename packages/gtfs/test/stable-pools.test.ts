@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { toToml } from "@zugx/toml";
-import { stableFile, stablePool } from "../src/stable-pools.ts";
+import { reorderRegions, stableFile, stablePool } from "../src/stable-pools.ts";
 
 describe("stablePool", () => {
   it("keeps the index of what is still there", () => {
@@ -68,5 +68,18 @@ describe("stableFile", () => {
       file([t1, t2, t3, t0], [0, 1, 2], [1, 1]),
     );
     expect(stableFile(old, file([slow, t3], [0], [0, 1]))).toBe(file([t3, slow], [1], [0, 1]));
+  });
+  it("the regions follow the statistics' trains", () => {
+    const file = (nrs: string[]) =>
+      toToml({
+        calendars: ["a"],
+        trains: nrs.map((nr) => ["TER", nr, 5, 6, 0]),
+        stations: [["1", "A", 0]],
+      });
+    let index: number[] = [];
+    stableFile(file(["1", "2"]), file(["0", "1", "2"]), (x) => (index = x));
+    const regions = (trains: unknown[]) => toToml({ trains, stations: [4] });
+    expect(reorderRegions(regions([0, 1, [2, 30, 5]]), index)).toBe(regions([1, [2, 30, 5], 0]));
+    expect(() => reorderRegions(regions([0]), index)).toThrow("1 trains");
   });
 });

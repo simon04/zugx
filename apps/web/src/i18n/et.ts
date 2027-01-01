@@ -426,6 +426,8 @@ export default {
     total: "Kokku",
     none: "Selle riigi kohta statistikat pole.",
     showAll: "Näita kõiki ({n})",
+    regionNote:
+      "Piirkond: ainult selle sees olevad kilomeetrid, tunnid ja peatused; piiri ületav rong läheb arvesse oma osaga.",
     note: "Rongikilomeetrid sõiduplaaniandmete teekonna pikkusest (selle puudumisel marsruudi geomeetriast või jaamade linnulennulisest vahemaast), rongitunnid esimesest väljumisest viimase saabumiseni. Rongid: erinevad rongi numbrid; sõidud: rongid × sõidupäevad; liikluspäevad: päevad, mil on vähemalt üks sõit.",
     by: {
       cat: "Liik",

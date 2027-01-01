@@ -425,6 +425,8 @@ export default {
     total: "I alt",
     none: "Ingen statistik for dette land.",
     showAll: "Vis alle {n}",
+    regionNote:
+      "Region: kun kilometer, timer og stop inden for den; et tog over grænsen tæller med sin del.",
     note: "Togkm ud fra rutelængden i køreplansdataene (ellers rutens geometri eller luftlinjen mellem stationerne), togtimer fra første afgang til sidste ankomst. Tog: forskellige tognumre; ture: tog × køredage; driftsdage: dage med mindst én tur.",
     by: {
       cat: "Kategori",

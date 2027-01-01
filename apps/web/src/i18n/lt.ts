@@ -432,6 +432,8 @@ export default {
     total: "Iš viso",
     none: "Šios šalies statistikos nėra.",
     showAll: "Rodyti visus ({n})",
+    regionNote:
+      "Regionas: tik jame esantys kilometrai, valandos ir sustojimai; ribą kertantis traukinys skaičiuojamas savo dalimi.",
     note: "Traukinio km – pagal maršruto ilgį tvarkaraščio duomenyse (kitu atveju pagal maršruto geometriją arba tiesų atstumą tarp stočių), traukinio valandos – nuo pirmojo išvykimo iki paskutinio atvykimo. Traukiniai: skirtingi traukinių numeriai; reisai: traukiniai × kursavimo dienos; eismo dienos: dienos, kai yra bent vienas reisas.",
     by: {
       cat: "Kategorija",

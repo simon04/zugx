@@ -425,6 +425,8 @@ export default {
     total: "Yhteensä",
     none: "Tästä maasta ei ole tilastoja.",
     showAll: "Näytä kaikki {n}",
+    regionNote:
+      "Alue: vain sen sisällä olevat kilometrit, tunnit ja pysähdykset; rajan ylittävä juna lasketaan osuudellaan.",
     note: "Junakilometrit aikataulutietojen reittipituudesta (muuten reitin geometriasta tai asemien välisestä linnuntiestä), junatunnit ensimmäisestä lähdöstä viimeiseen saapumiseen. Junat: eri junanumerot; vuorot: junat × kulkupäivät; liikennöintipäivät: päivät, joina on vähintään yksi vuoro.",
     by: {
       cat: "Junalaji",

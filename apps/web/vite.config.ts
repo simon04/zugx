@@ -315,6 +315,7 @@ export default defineConfig({
           // vehicle workings per train-number bucket (~830 files) and the statistics page's data
           "**/work-*.js",
           "**/stats-2*.js",
+          "**/region-stats-2*.js",
           "**/trains-*.full-*.js",
           "**/punctuality-2*.js",
           // the federal states' Netzgrafiks and all Netzgrafik-Editor exports
@@ -326,7 +327,7 @@ export default defineConfig({
         runtimeCaching: [
           {
             urlPattern:
-              /\/assets\/((corridor-|vzg-|dep-|runs-|work-|netzr-|departure-files-|stats-\d{4}-|trains-\d{4}\.full-|punctuality-\d{4}-)[^/]+\.js|nge-[^/]+\.json)$/,
+              /\/assets\/((corridor-|vzg-|dep-|runs-|work-|netzr-|departure-files-|(?:region-)?stats-\d{4}-|trains-\d{4}\.full-|punctuality-\d{4}-)[^/]+\.js|nge-[^/]+\.json)$/,
             handler: "CacheFirst",
             options: { cacheName: "zugx-data", expiration: { maxEntries: 40 } },
           },

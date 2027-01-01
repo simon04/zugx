@@ -429,6 +429,8 @@ export default {
     total: "Total",
     none: "Nu există statistici pentru această țară.",
     showAll: "Arată toate ({n})",
+    regionNote:
+      "Regiune: doar kilometrii, orele și opririle din interiorul ei; un tren care trece limita contează cu partea sa.",
     note: "Tren-km din lungimea rutei din datele de orar (altfel din geometria rutei sau distanța în linie dreaptă dintre stații), tren-ore de la prima plecare la ultima sosire. Trenuri: numere de tren diferite; circulații: trenuri × zile de circulație; zile de exploatare: zile cu cel puțin o circulație.",
     by: {
       cat: "Categorie",

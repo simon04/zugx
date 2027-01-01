@@ -199,6 +199,8 @@ async function main() {
       "netz-only": { type: "boolean", default: false },
       // only the traffic density of --day (density.toml), from the day's trips: quick rebuild
       "density-only": { type: "boolean", default: false },
+      // only the statistics (stats-<year>.toml, region-stats-<year>.toml)
+      "stats-only": { type: "boolean", default: false },
       // federal states to rebuild (AT-7,AT-8), default all; "none" skips them
       regions: { type: "string" },
     },
@@ -231,7 +233,8 @@ async function main() {
   mkdirSync(join(out, "corridors"), { recursive: true });
   const hafas = loadHafasMap();
   // a Netzgrafik where the country has nodes (Austria; countries/<id>.toml `nodes`)
-  for (const dt of NODES.length ? DAY_TYPES : []) {
+  const statsOnly = values["stats-only"];
+  for (const dt of NODES.length && !statsOnly ? DAY_TYPES : []) {
     const d = dt.type === "weekday" ? day : dt.day;
     const f = d === day ? feed : loadFeed(src, d);
     const model = buildNetz(f, { day: d, source: SOURCE, cats, nodes: NODES, hafas });
@@ -242,7 +245,7 @@ async function main() {
     );
   }
 
-  if (COUNTRY.id === "at" && values.regions !== "none") {
+  if (COUNTRY.id === "at" && values.regions !== "none" && !statsOnly) {
     const abbr = loadAbbr();
     buildRegions({
       src,
@@ -275,7 +278,7 @@ async function main() {
     return day >= timetableYear(y + 1).begin ? y + 1 : y;
   })();
   // per train: comes from / continues as (train page), workings-<year>/<nn>.toml
-  {
+  if (!statsOnly) {
     const dir = join(out, `workings-${sheetYear}`);
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
@@ -301,7 +304,14 @@ async function main() {
   console.log(`${shapes.size} shapes (${Date.now() - t0} ms)`);
   // statistics (train-km, train-hours, stops per station) of the timetable year
   {
-    const stats = buildStats(
+    // the federal states: the OSM borders of vzg:boundaries ("AT-7"; not the country itself)
+    const areas = readToml<{ areas: { code: string; name: string; rings: string[] }[] }>(
+      join(vzgDir, "boundaries.toml"),
+      { areas: [] },
+    )
+      .areas.filter((a) => a.code.includes("-"))
+      .map((a) => ({ ...a, rings: a.rings.map((r) => decodePolyline(r) as [number, number][]) }));
+    const { stats, regions } = buildStats(
       year.feed.trips,
       year.days,
       year.feed.stations,
@@ -309,10 +319,15 @@ async function main() {
       encodeDays,
       (id) => names.get(id) ?? year.feed.stations.get(id)?.name ?? id,
       shapes,
+      areas,
     );
+    const regionFile = join(out, `region-stats-${sheetYear}.toml`);
+    if (regions) writeFileSync(regionFile, toToml(regions));
+    else rmSync(regionFile, { force: true });
     writeFileSync(join(out, `stats-${sheetYear}.toml`), toToml({ ...stats, source: SOURCE }));
     console.log(`stats: ${stats.trains.length} trains, ${stats.stations.length} stations`);
   }
+  if (statsOnly) return;
   const dayIdx = Temporal.PlainDate.from(period.begin).until(day).days;
   const runsOnDay = (b64: string) => {
     const b = Buffer.from(b64, "base64")[dayIdx >> 3] ?? 0;

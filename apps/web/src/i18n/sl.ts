@@ -425,6 +425,8 @@ export default {
     total: "Skupaj",
     none: "Za to državo ni statistike.",
     showAll: "Pokaži vseh {n}",
+    regionNote:
+      "Regija: samo kilometri, ure in postanki v njej; vlak čez mejo šteje s svojim deležem.",
     note: "Vlak-km iz dolžine poti v voznorednih podatkih (sicer iz geometrije ali zračne razdalje med postajami), vlak-ure od prvega odhoda do zadnjega prihoda. Vlaki: različne številke vlakov; vožnje: vlaki × dnevi vožnje; obratovalni dnevi: dnevi z vsaj eno vožnjo.",
     by: {
       cat: "Kategorija",

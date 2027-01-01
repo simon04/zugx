@@ -4,6 +4,12 @@
  * whole timetable year (stats-<year>.toml).
  */
 import { haversineKm, type Shape, type Station, type Trip } from "./gtfs.ts";
+import {
+  regionLookup,
+  regionSplitter,
+  type RegionArea,
+  type RegionSplit,
+} from "./stats-regions.ts";
 
 /** [category, number, length in 0.1 km, running time in minutes, calendar index] */
 export type StatsTrain = [cat: string, nr: string, km10: number, min: number, cal: number];
@@ -21,8 +27,21 @@ export interface StatsFile {
   calendars: string[];
   trains: StatsTrain[];
   stations: StatsStation[];
+  /** the federal states (regions, provinces …) the region file splits the trains by: [code, name] */
+  regions?: [code: string, name: string][];
   /** attribution of the timetable data */
   source?: string;
+}
+
+/**
+ * region-stats-<year>.toml: the statistics per federal state, loaded only when one is chosen. Its
+ * rows are those of the StatsFile, states as indexes of its `regions` (−1: abroad).
+ */
+export interface StatsRegions {
+  /** per train: its state if it stays in one, else [state, 0.1 km, minutes, state, …] */
+  trains: RegionSplit[];
+  /** per station */
+  stations: number[];
 }
 
 /** Track length of a trip in km: shape_dist_traveled, else its shape, else the stations' beeline. */
@@ -82,11 +101,14 @@ export function buildStats(
   encode: (days: Iterable<number>, n: number) => string,
   stationName: (id: string) => string,
   shapes?: Map<string, Shape>,
-): StatsFile {
+  areas: RegionArea[] = [],
+): { stats: StatsFile; regions?: StatsRegions } {
+  const at = regionLookup(areas);
+  const split = regionSplitter(stations, shapes, at);
   const n = Temporal.PlainDate.from(period.begin).until(period.end).days + 1;
   const rows = new Map<
     string,
-    { row: [string, string, number, number]; stops: string[]; days: Set<number> }
+    { row: [string, string, number, number]; stops: string[]; days: Set<number>; trip: Trip }
   >();
   for (const t of trips) {
     const ds = days.get(t.service);
@@ -96,7 +118,7 @@ export function buildStats(
     const stops = t.stops.filter((s) => !s.pass).map((s) => s.st);
     const k = `${t.cat}|${t.nr}|${km10}|${min}|${stops.join(",")}`;
     let e = rows.get(k);
-    if (!e) rows.set(k, (e = { row: [t.cat, t.nr, km10, min], stops, days: new Set() }));
+    if (!e) rows.set(k, (e = { row: [t.cat, t.nr, km10, min], stops, days: new Set(), trip: t }));
     for (const d of ds) e.days.add(d);
   }
   const calendars: string[] = [];
@@ -115,21 +137,32 @@ export function buildStats(
       a.row[3] - b.row[3],
   );
   const out: StatsTrain[] = list.map(({ row, days: ds }) => [...row, cal(ds)]);
-  const at = new Map<string, number[]>();
+  const stopping = new Map<string, number[]>();
   list.forEach(({ stops }, i) => {
     for (const st of stops) {
-      let a = at.get(st);
-      if (!a) at.set(st, (a = []));
+      let a = stopping.get(st);
+      if (!a) stopping.set(st, (a = []));
       a.push(i);
     }
   });
-  const st: StatsStation[] = [...at].map(([id, idx]) => [
+  const st: StatsStation[] = [...stopping].map(([id, idx]) => [
     id,
     stationName(id),
     ...idx.map((x, k) => x - (idx[k - 1] ?? 0)),
   ]);
   st.sort((a, b) => a[1].localeCompare(b[1]) || a[0].localeCompare(b[0]));
-  return { ...period, calendars, trains: out, stations: st };
+  const stats: StatsFile = { ...period, calendars, trains: out, stations: st };
+  if (!areas.length) return { stats };
+  return {
+    stats: { ...stats, regions: areas.map((a) => [a.code, a.name]) },
+    regions: {
+      trains: list.map(({ row, trip }) => split(trip, row[2], row[3])),
+      stations: st.map(([id]) => {
+        const s = stations.get(id);
+        return s ? at(s.lat, s.lon) : -1;
+      }),
+    },
+  };
 }
 
 /** the train rows of a station (undoes the delta encoding of {@link StatsStation}) */

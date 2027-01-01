@@ -429,6 +429,8 @@ export default {
     total: "Totale",
     none: "Nessuna statistica per questo paese.",
     showAll: "Mostra tutti i {n}",
+    regionNote:
+      "Regione: solo i chilometri, le ore e le fermate al suo interno; un treno che supera il confine conta per la sua parte.",
     note: "Treni-km dalla lunghezza del percorso nei dati d'orario (altrimenti dalla geometria o dalla linea d'aria tra le stazioni), ore-treno dalla prima partenza all'ultimo arrivo. Treni: numeri di treno diversi; corse: treni × giorni di circolazione; giorni di esercizio: giorni con almeno una corsa.",
     by: {
       cat: "Categoria",

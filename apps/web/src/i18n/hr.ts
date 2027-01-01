@@ -426,6 +426,8 @@ export default {
     total: "Ukupno",
     none: "Za ovu državu nema statistike.",
     showAll: "Prikaži sve ({n})",
+    regionNote:
+      "Regija: samo kilometri, sati i zaustavljanja unutar nje; vlak koji prelazi granicu broji se svojim dijelom.",
     note: "Vlak-kilometri iz duljine puta u podacima o voznom redu (inače iz geometrije puta ili zračne udaljenosti između kolodvora), vlak-sati od prvog polaska do posljednjeg dolaska. Vlakovi: različiti brojevi vlakova; vožnje: vlakovi × dani prometovanja; dani prometa: dani s barem jednom vožnjom.",
     by: {
       cat: "Vrsta",

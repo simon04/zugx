@@ -426,6 +426,8 @@ export default {
     total: "Totalt",
     none: "Ingen statistik för det här landet.",
     showAll: "Visa alla {n}",
+    regionNote:
+      "Region: endast kilometer, timmar och uppehåll inom den; ett tåg över gränsen räknas med sin del.",
     note: "Tågkilometer från sträckans längd i tidtabellsdata (annars sträckans geometri eller fågelvägen mellan stationerna), tågtimmar från första avgång till sista ankomst. Tåg: olika tågnummer; turer: tåg × trafikdagar; trafikdagar: dagar med minst en tur.",
     by: {
       cat: "Tågslag",

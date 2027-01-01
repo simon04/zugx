@@ -423,6 +423,8 @@ export default {
     total: "Total",
     none: "No statistics for this country.",
     showAll: "Show all {n}",
+    regionNote:
+      "Federal state or region: only the kilometres, hours and stops inside it; a train crossing the border counts with its part.",
     note: "Train-km from the route length in the timetable data (else the route geometry or the beeline between the stations), train-hours from first departure to last arrival. Trains: different train numbers; runs: trains × running days; operating days: days with at least one run.",
     by: {
       cat: "Category",
